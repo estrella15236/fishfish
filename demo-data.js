@@ -89,6 +89,26 @@ window.FISHFISH_DEMO = {
         local_mae_mm: 22.28, local_mape: 5.37,
         source: "Monkman et al. 2019, Methods Ecol. Evol. (doi:10.1111/2041-210X.13282)"
       }
+    },
+
+    // ---------- 场景四：虹鳟 · 同尾实称对照 ----------
+    {
+      id: "trout",
+      type: "gallery",
+      name: "虹鳟 · 同尾实称对照",
+      tag: "Zenodo 17090764 · 固定机位侧照 · 带同尾实称",
+      poster: "assets/trout-39544.jpg",
+      species: "Oncorhynchus mykiss",
+      speciesZh: "虹鳟",
+      images: [
+        { src: "assets/trout-39544.jpg", name: "虹鳟 39544",
+          length_cm: 20.48, ruler_cm: 20.5, weight_g: 111.65, actual_g: 99.0,
+          bbox: [0.154, 0.381, 0.7, 0.270], measure: [[0.154, 0.516], [0.854, 0.516]] },
+        { src: "assets/trout-29629.jpg", name: "虹鳟 29629",
+          length_cm: 25.54, ruler_cm: 24.0, weight_g: 219.07, actual_g: 208.0,
+          bbox: [0.07, 0.329, 0.873, 0.354], measure: [[0.07, 0.507], [0.943, 0.507]] }
+      ],
+      summary: { source: "Zenodo 17090764 · 虹鳟 36 尾留出测试 MAE 6.94 g（MAPE 5.00%）" }
     }
   ],
 
