@@ -7,7 +7,16 @@ window.FISHFISH_DEMO = {
   modelNote: "识别模型：Fishial ConvNeXt-Tiny v9.2 EMA（演示占位，接入中）",
 
   scenes: [
-    // ---------- 场景一：双目标定海鲈（游动 + 点选锁定 + 测重）----------
+    // ---------- 场景一：两尾海鲈同框（多鱼检测 + 参考尺量估重）----------
+    {
+      id: "multifish",
+      type: "multi",
+      name: "两尾海鲈同框 · 多鱼检测",
+      tag: "FishSizing Dataset B · r50-end · 参考尺量 29.1 / 32.3 cm",
+      poster: "assets/hero-multifish-poster.jpg"
+    },
+
+    // ---------- 场景二：双目标定海鲈（游动 + 点选锁定 + 测重）----------
     {
       id: "bass-stereo",
       type: "video",
