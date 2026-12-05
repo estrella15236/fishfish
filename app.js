@@ -72,7 +72,13 @@
       still.onload = () => drawOverlay();
       drawOverlay();
     } else {
-      // 视频场景
+      // 视频场景（video 或 multi）
+      if (sc.type === "multi") {
+        const md = window.fishfishMultifish;
+        Object.assign(sc, { src: md.video, poster: md.poster, fps: md.fps, width: md.width, height: md.height,
+          species: md.species, speciesZh: md.speciesZh, frames: md.frames, fish: md.fish, note: md.note });
+        currentScene = sc;
+      }
       still.style.display = "none";
       video.style.display = "block";
       $("#stage-controls").style.display = "flex";
@@ -80,7 +86,7 @@
       imageStrip.innerHTML = "";
       video.src = sc.src; video.poster = sc.poster; video.currentTime = 0;
       rpEmpty.textContent = "← 点击画面中的鱼，锁定该帧并测重";
-      stageHint.textContent = "点击画面中的鱼：锁定当前帧，输出鱼种与体重";
+      stageHint.textContent = sc.type === "multi" ? "两尾海鲈同框：点击其中一条查看识别与估重" : "点击画面中的鱼：锁定当前帧，输出鱼种与体重";
       video.muted = true;
       video.play().catch(() => {});
       drawOverlay();
@@ -107,14 +113,14 @@
 
   // ---------- playback (video only) ----------
   playBtn.addEventListener("click", () => {
-    if (!currentScene || currentScene.type !== "video") return;
+    if (!currentScene || (currentScene.type !== "video" && currentScene.type !== "multi")) return;
     if (video.paused) { clearSelection(); video.play().catch(() => {}); }
     else video.pause();
   });
   video.addEventListener("play", () => { playing = true; playBtn.textContent = "⏸ 暂停"; stageHint.classList.add("fade"); });
   video.addEventListener("pause", () => { playing = false; playBtn.textContent = "▶ 播放"; });
   video.addEventListener("timeupdate", () => {
-    if (!currentScene || currentScene.type !== "video") return;
+    if (!currentScene || (currentScene.type !== "video" && currentScene.type !== "multi")) return;
     timePill.textContent = video.currentTime.toFixed(2) + "s";
     const fi = currentFrameIndex();
     if (scrub.max > 0) scrub.value = Math.min(fi, Number(scrub.max));
@@ -125,7 +131,7 @@
     drawOverlay();
   });
   scrub.addEventListener("input", () => {
-    if (!currentScene || currentScene.type !== "video") return;
+    if (!currentScene || (currentScene.type !== "video" && currentScene.type !== "multi")) return;
     video.currentTime = (Number(scrub.value) + 0.5) / currentScene.fps;
     drawOverlay();
   });
@@ -156,6 +162,8 @@
 
     if (currentScene.type === "gallery") {
       drawGalleryOverlay(ctx, f);
+    } else if (currentScene.type === "multi") {
+      drawMultiOverlay(ctx, f);
     } else {
       drawVideoOverlay(ctx, f);
     }
@@ -180,6 +188,26 @@
     const frozen = selected && selected.scene.id === "bass-stereo";
     const label = (frozen && m) ? `${currentScene.speciesZh} · ${fmt(m.wt)} g` : `${currentScene.speciesZh} · 点击测重`;
     chip(ctx, bx, by - 26, label, (frozen && m) ? "rgba(61,214,195,.95)" : "rgba(61,214,195,.5)");
+  }
+
+  function drawMultiOverlay(ctx, f) {
+    const fi = currentFrameIndex();
+    framePill.textContent = `帧 ${Math.min(fi, currentScene.frames.length - 1)}`;
+    const frame = currentScene.frames[Math.min(fi, currentScene.frames.length - 1)];
+    if (!frame) return;
+    frame.fishes.forEach((fish, idx) => {
+      const [bx, by] = n2p(fish.bbox[0], fish.bbox[1], f);
+      const bw = fish.bbox[2] * f.vw * f.scale, bh = fish.bbox[3] * f.vh * f.scale;
+      const meta = currentScene.fish[idx % currentScene.fish.length];
+      const frozen = selected && selected.type === "multi" && selected.multiIdx === idx;
+      ctx.fillStyle = "rgba(245,184,77,.12)";
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeStyle = frozen ? "rgba(245,184,77,1)" : "rgba(245,184,77,.75)";
+      ctx.lineWidth = frozen ? 2.5 : 1.5;
+      ctx.strokeRect(bx, by, bw, bh);
+      chip(ctx, bx, by - 26, meta ? `${meta.name} · ${meta.weight_g} g` : "海鲈",
+        frozen ? "rgba(245,184,77,.98)" : "rgba(245,184,77,.55)");
+    });
   }
 
   function drawGalleryOverlay(ctx, f) {
@@ -217,11 +245,22 @@
 
   // ---------- click (video) ----------
   overlay.addEventListener("click", (e) => {
-    if (!currentScene || currentScene.type !== "video") return;
+    if (!currentScene || (currentScene.type !== "video" && currentScene.type !== "multi")) return;
     const f = fitRect(); if (!f) return;
     const rect = overlay.getBoundingClientRect();
     const px = e.clientX - rect.left, py = e.clientY - rect.top;
     const nx = (px - f.dx) / (f.vw * f.scale), ny = (py - f.dy) / (f.vh * f.scale);
+    if (currentScene.type === "multi") {
+      const fi = Math.min(currentFrameIndex(), currentScene.frames.length - 1);
+      const frame = currentScene.frames[fi];
+      if (!frame) return;
+      const idx = frame.fishes.findIndex(fish => {
+        const [bx, by, bw, bh] = fish.bbox;
+        return nx >= bx && nx <= bx + bw && ny >= by && ny <= by + bh;
+      });
+      if (idx >= 0) selectMultiFish(currentScene, idx);
+      return;
+    }
     if (currentScene.id === "bass-stereo") {
       const m = currentScene.frames[sourceFrame()];
       selectFish(currentScene, currentScene.fish, m ? { len: m.len, wt: m.wt } : null);
@@ -244,6 +283,35 @@
     selected = { scene, fish, current, frames };
     rpEmpty.textContent = "已选中 · " + (fish.displayId || scene.speciesZh);
     renderPanel();
+  }
+
+  function selectMultiFish(scene, idx) {
+    video.pause(); // 锁定当前帧
+    const meta = scene.fish[idx % scene.fish.length];
+    selected = { scene, type: "multi", multiIdx: idx, fish: meta };
+    rpEmpty.textContent = "已选中 · " + meta.name;
+    renderMultiPanel();
+  }
+
+  function renderMultiPanel() {
+    if (!selected || selected.type !== "multi") return;
+    const { scene, fish } = selected;
+    const lwr = lwrOf(scene.species);
+    rpBody.innerHTML = "";
+    rpBody.appendChild(card("鱼种识别", `
+      <div class="spec-row"><span class="rank">#1</span><span class="name">${scene.speciesZh}<small>${scene.species}</small></span><span class="conf">数据集标签</span></div>
+      <div class="conf-bar"><i style="width:85%"></i></div>
+      <div class="tagline">FishSizing Dataset B 受控水池，两尾带标签海鲈同框，分割模型自动检出。</div>`));
+    rpBody.appendChild(card("体长", `
+      <div class="big">${fish.ref_cm}<span class="unit">cm</span></div>
+      <div class="sub">参考尺量（${fish.name}）</div>
+      <div class="tagline">该片段自由游动、两鱼常重叠，自动立体测长仍不可靠，故采用数据集参考尺量，已如实标注。</div>`));
+    rpBody.appendChild(card("体重估计", `
+      <div class="big">${fish.weight_g}<span class="unit">g</span></div>
+      <div class="sub">由参考尺量经 ${lwr ? "W=" + lwr.a + "·L^" + lwr.b : "长重公式"} 换算</div>
+      ${kv("长重公式", "W = " + (lwr ? lwr.a : "a") + "·L^" + (lwr ? lwr.b : "b"))}
+      <div class="tagline">${lwr ? "参数来源：" + lwr.src + "（" + lwr.status + "）。" : ""}长度来自数据集参考尺量，体重为长重公式推导值。</div>`));
+    rpBody.appendChild(card("说明", `<div class="tagline">${scene.note}</div>`));
   }
 
   function card(title, inner) { const c = document.createElement("div"); c.className = "card"; c.innerHTML = `<h3>${title}</h3>` + inner; return c; }
