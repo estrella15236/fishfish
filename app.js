@@ -56,23 +56,26 @@
     if (el) el.classList.add("active");
     sceneTag.textContent = sc.tag;
     video.src = sc.src; video.poster = sc.poster; video.currentTime = 0;
-    playing = false; playBtn.textContent = "▶ 播放";
-    rpEmpty.textContent = "← 点击画面中的鱼开始";
+    rpEmpty.textContent = "← 点击画面中的鱼，锁定该帧并测重";
     rpBody.innerHTML = "";
     stageHint.classList.remove("fade");
+    video.muted = true;
+    video.play().catch(() => {});
     drawOverlay();
   }
 
   // ---------- playback ----------
   playBtn.addEventListener("click", () => {
     if (!currentScene) return;
-    if (video.paused) { video.play(); playing = true; playBtn.textContent = "⏸ 暂停"; stageHint.classList.add("fade"); }
-    else { video.pause(); playing = false; playBtn.textContent = "▶ 播放"; }
+    if (video.paused) { clearSelection(); video.play().catch(() => {}); }
+    else video.pause();
   });
-  video.addEventListener("play", () => { playBtn.textContent = "⏸ 暂停"; stageHint.classList.add("fade"); });
-  video.addEventListener("pause", () => { playBtn.textContent = "▶ 播放"; });
+  video.addEventListener("play", () => { playing = true; playBtn.textContent = "⏸ 暂停"; stageHint.classList.add("fade"); });
+  video.addEventListener("pause", () => { playing = false; playBtn.textContent = "▶ 播放"; });
   video.addEventListener("timeupdate", () => {
     timePill.textContent = video.currentTime.toFixed(2) + "s";
+    const fi = currentFrameIndex();
+    if (scrub.max > 0) scrub.value = Math.min(fi, Number(scrub.max));
     drawOverlay();
   });
   video.addEventListener("loadedmetadata", () => {
@@ -134,8 +137,9 @@
       fi.keypoints.forEach(([nx, ny]) => { const [x, y] = n2p(nx, ny, f); ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fillStyle = "#4f9cff"; ctx.fill(); });
       // label chip
       const [bx, by] = n2p(fi.bbox[0], fi.bbox[1], f);
-      const label = m ? `${currentScene.speciesZh} · ${fmt(m.wt)} g` : `${currentScene.speciesZh} · 无尺度`;
-      chip(ctx, bx, by - 26, label, m ? "rgba(61,214,195,.95)" : "rgba(245,184,77,.95)");
+      const frozen = selected && selected.scene.id === "bass-stereo";
+      const label = (frozen && m) ? `${currentScene.speciesZh} · ${fmt(m.wt)} g` : `${currentScene.speciesZh} · 点击测重`;
+      chip(ctx, bx, by - 26, label, (frozen && m) ? "rgba(61,214,195,.95)" : "rgba(61,214,195,.5)");
     } else if (currentScene.id === "tilapia-ras") {
       (currentScene.snapshot || []).forEach(sf => {
         const [nx, ny, nw, nh] = sf.bbox;
@@ -143,7 +147,8 @@
         ctx.strokeStyle = "rgba(245,184,77,.9)"; ctx.lineWidth = 1.5;
         ctx.strokeRect(x, y, x2 - x, y2 - y);
         sf.keypoints.forEach(([kx, ky]) => { const [px, py] = n2p(kx, ky, f); ctx.beginPath(); ctx.arc(px, py, 3.5, 0, Math.PI * 2); ctx.fillStyle = "#f5b84d"; ctx.fill(); });
-        chip(ctx, x, y - 24, `${sf.speciesZh} · 无尺度`, "rgba(245,184,77,.95)");
+        const frozen = selected && selected.scene.id === "tilapia-ras" && selected.fish.id === sf.id;
+        chip(ctx, x, y - 24, frozen ? `${sf.speciesZh} · 无尺度` : `${sf.speciesZh} · 点击测重`, frozen ? "rgba(245,184,77,.95)" : "rgba(245,184,77,.55)");
       });
     }
   }
@@ -189,6 +194,7 @@
 
   // ---------- selection + panel ----------
   function selectFish(scene, fish, current) {
+    video.pause(); // 锁定当前帧
     const frames = [];
     if (scene.id === "bass-stereo") {
       Object.entries(scene.frames).forEach(([sf, m]) => frames.push({ sf: +sf, len: m.len, wt: m.wt }));
@@ -252,8 +258,8 @@
       const lwr = D.lwr.find(x => x.species === scene.species);
       wCard.innerHTML = `
         <h3>体重估计</h3>
-        <div class="big">${fmt(medW, 0)}<span class="unit">g</span></div>
-        <div class="sub">多帧中位数 · 四分位区间 [${fmt(q1, 0)} – ${fmt(q3, 0)}] g</div>
+        <div class="big">${fmt(current ? current.wt : medW, 0)}<span class="unit">g</span></div>
+        <div class="sub">本帧锁定值 · 多帧中位数 ${fmt(medW, 0)} g · 四分位区间 [${fmt(q1, 0)}–${fmt(q3, 0)}] g</div>
         <div class="kv"><span class="k">单帧范围</span><span class="v">${fmt(Math.min(...wts), 0)} – ${fmt(Math.max(...wts), 0)} g</span></div>
         <div class="kv"><span class="k">长重公式</span><span class="v">W = ${lwr ? lwr.a : "a"}·L^${lwr ? lwr.b : "b"}</span></div>
         <div class="tagline">${lwr ? `参数来源：${lwr.src}（${lwr.status}）。` : ""}本尾无同尾实称，无法验证绝对误差，以下区间为逐帧波动。</div>`;
