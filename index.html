@@ -33,6 +33,7 @@
     <div class="stage-wrap">
       <div class="stage">
         <video id="video" muted loop playsinline preload="auto"></video>
+        <img id="still" alt="" style="display:none" />
         <canvas id="overlay"></canvas>
         <div class="stage-top-left">
           <span class="pill" id="scene-tag">双目标定水池 · 同尾尺量 29.10 cm</span>
@@ -40,7 +41,7 @@
         <div class="stage-top-right">
           <span class="pill dim" id="frame-pill">帧 —</span>
         </div>
-        <div class="stage-controls">
+        <div class="stage-controls" id="stage-controls">
           <button id="play-btn" class="ctrl">▶ 播放</button>
           <input id="scrub" type="range" min="0" max="0" step="1" value="0" />
           <span id="time-pill" class="mono">0.00s</span>
@@ -50,6 +51,8 @@
 
       <!-- 场景切换条 -->
       <div class="scene-strip" id="scene-strip"></div>
+      <!-- 图集缩略图（ArUco 场景） -->
+      <div class="image-strip" id="image-strip" style="display:none"></div>
     </div>
 
     <!-- 结果面板 -->
