@@ -69,7 +69,8 @@
   <main id="view-upload" class="view hidden">
     <section class="upload-card">
       <h2>上传视频 · 浏览器内推理</h2>
-      <p class="muted">视频在本地浏览器处理，不离开你的设备。支持 mp4 / webm / mov。</p>
+      <p class="muted">视频在本地浏览器处理，不离开你的设备。支持 mp4 / webm / mov。模型 85MB 首次加载约几秒。</p>
+
       <div class="dropzone" id="dropzone">
         <div class="dz-inner">
           <div class="dz-icon">⬆</div>
@@ -77,11 +78,43 @@
           <input id="file-input" type="file" accept="video/*" hidden />
         </div>
       </div>
-      <div class="ref-section">
-        <h3>尺度参照（决定能否给出绝对体重）</h3>
-        <div class="ref-tiers" id="ref-tiers"></div>
+
+      <div id="upload-workspace" style="display:none">
+        <div class="upload-stage">
+          <video id="upload-video" muted playsinline></video>
+          <canvas id="upload-canvas"></canvas>
+        </div>
+        <div class="upload-controls">
+          <input id="upload-scrub" type="range" min="0" max="0" step="1" value="0" />
+          <button id="upload-detect" class="ctrl">🔍 检测画面中的鱼</button>
+          <span id="upload-status" class="muted small"></span>
+        </div>
+
+        <div class="ref-section">
+          <h3>尺度参照（决定能否给出绝对体重）</h3>
+          <div class="ref-tiers" id="ref-tiers"></div>
+          <div id="scale-info" class="muted small"></div>
+          <div class="marker-size">
+            <label class="muted small">ArUco 标定卡边长（毫米）：</label>
+            <input id="marker-mm" type="number" value="50" min="5" step="1" style="width:80px" />
+          </div>
+          <div class="manual-scale" id="manual-scale" style="display:none">
+            <p class="muted small">手动两点定标：在画面里点两个已知距离的点，然后输入真实长度（毫米）</p>
+            <input id="manual-mm" type="number" placeholder="两点实际距离 mm" />
+            <button id="manual-apply" class="ctrl">应用</button>
+          </div>
+        </div>
+
+        <div class="species-section">
+          <h3>鱼种（用于长重公式）</h3>
+          <select id="species-select"></select>
+          <span id="species-lwr" class="muted small"></span>
+        </div>
+
+        <div id="upload-results" class="upload-results"></div>
       </div>
-      <p class="muted small" id="upload-note">当前为静态原型：上传与模型推理接入中，此处展示交互与参照物三档兜底。</p>
+
+      <p class="muted small" id="upload-note">运行需要较新的 Chrome / Edge（WebGPU）。首次推理会加载模型。</p>
     </section>
   </main>
 
@@ -120,5 +153,9 @@
 <script src="demo-data.js"></script>
 <script src="multifish-data.js"></script>
 <script src="app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/js-aruco2@2.0.0/src/cv.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/js-aruco2@2.0.0/src/aruco.js"></script>
+<script src="upload-infer.js"></script>
 </body>
 </html>
