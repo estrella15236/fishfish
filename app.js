@@ -3,33 +3,30 @@
   "use strict";
   const D = window.FISHFISH_DEMO;
 
-  // ---------- DOM ----------
   const $ = (s) => document.querySelector(s);
   const tabs = $(".tabs");
   const views = { demo: $("#view-demo"), upload: $("#view-upload"), method: $("#view-method"), about: $("#view-about") };
-  const video = $("#video"), overlay = $("#overlay");
+  const video = $("#video"), still = $("#still"), overlay = $("#overlay");
   const stage = $(".stage");
   const playBtn = $("#play-btn"), scrub = $("#scrub"), timePill = $("#time-pill");
   const framePill = $("#frame-pill"), sceneTag = $("#scene-tag"), sceneStrip = $("#scene-strip");
+  const imageStrip = $("#image-strip");
   const resultPanel = $("#result-panel"), rpBody = $("#rp-body"), rpEmpty = $("#rp-empty"), rpClose = $("#rp-close");
   const stageHint = $("#stage-hint"), footNote = $("#foot-note");
 
   let currentScene = null;
-  let selected = null; // {scene, fish, frames[], stats}
+  let selected = null;      // {scene, fish, current, frames, stats} for video
+  let galleryIndex = 0;     // current image index for gallery scenes
   let playing = false;
 
   // ---------- helpers ----------
   const fmt = (n, d = 1) => (n == null || !isFinite(n)) ? "—" : Number(n).toFixed(d);
-
-  function quantile(sorted, q) {
-    const pos = (sorted.length - 1) * q;
-    const lo = Math.floor(pos), hi = Math.ceil(pos);
-    if (lo === hi) return sorted[lo];
-    return sorted[lo] + (sorted[hi] - sorted[lo]) * (pos - lo);
-  }
+  function quantile(sorted, q) { const pos = (sorted.length - 1) * q; const lo = Math.floor(pos), hi = Math.ceil(pos); return lo === hi ? sorted[lo] : sorted[lo] + (sorted[hi] - sorted[lo]) * (pos - lo); }
   function median(a) { const s = [...a].sort((x, y) => x - y); return quantile(s, 0.5); }
+  function lwrWeight(species, lenCm) { const m = D.lwr.find(x => x.species === species); if (!m || lenCm == null) return null; return m.a * Math.pow(lenCm, m.b); }
+  function lwrOf(species) { return D.lwr.find(x => x.species === species) || null; }
 
-  // ---------- tab switching ----------
+  // ---------- tabs ----------
   tabs.addEventListener("click", (e) => {
     const btn = e.target.closest(".tab"); if (!btn) return;
     tabs.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
@@ -50,29 +47,74 @@
       sceneStrip.appendChild(el);
     });
   }
+
   function loadScene(sc, el) {
-    currentScene = sc; selected = null;
+    currentScene = sc; selected = null; galleryIndex = 0;
     sceneStrip.querySelectorAll(".scene-card").forEach(c => c.classList.remove("active"));
     if (el) el.classList.add("active");
     sceneTag.textContent = sc.tag;
-    video.src = sc.src; video.poster = sc.poster; video.currentTime = 0;
-    rpEmpty.textContent = "← 点击画面中的鱼，锁定该帧并测重";
     rpBody.innerHTML = "";
     stageHint.classList.remove("fade");
-    video.muted = true;
-    video.play().catch(() => {});
-    drawOverlay();
+
+    if (sc.type === "gallery") {
+      // 静图场景：隐藏视频与播放条，显示图片
+      video.pause();
+      video.style.display = "none";
+      still.style.display = "block";
+      still.src = sc.images[0].src;
+      $("#stage-controls").style.display = "none";
+      buildImageStrip(sc);
+      imageStrip.style.display = "flex";
+      framePill.textContent = "图 1 / " + sc.images.length;
+      rpEmpty.textContent = "单目 + ArUco 参照物自动测长";
+      stageHint.textContent = "画面内 ArUco 标定卡 → 换算像素比例尺 → 自动测长 → 长重估重";
+      renderGalleryPanel(sc.images[0]);
+      still.onload = () => drawOverlay();
+      drawOverlay();
+    } else {
+      // 视频场景
+      still.style.display = "none";
+      video.style.display = "block";
+      $("#stage-controls").style.display = "flex";
+      imageStrip.style.display = "none";
+      imageStrip.innerHTML = "";
+      video.src = sc.src; video.poster = sc.poster; video.currentTime = 0;
+      rpEmpty.textContent = "← 点击画面中的鱼，锁定该帧并测重";
+      stageHint.textContent = "点击画面中的鱼：锁定当前帧，输出鱼种与体重";
+      video.muted = true;
+      video.play().catch(() => {});
+      drawOverlay();
+    }
   }
 
-  // ---------- playback ----------
+  function buildImageStrip(sc) {
+    imageStrip.innerHTML = "";
+    sc.images.forEach((img, i) => {
+      const t = document.createElement("div");
+      t.className = "image-thumb" + (i === 0 ? " active" : "");
+      t.innerHTML = `<img src="${img.src}" alt="">`;
+      t.addEventListener("click", () => {
+        galleryIndex = i;
+        imageStrip.querySelectorAll(".image-thumb").forEach(x => x.classList.remove("active"));
+        t.classList.add("active");
+        still.src = img.src;
+        framePill.textContent = "图 " + (i + 1) + " / " + sc.images.length;
+        renderGalleryPanel(img);
+      });
+      imageStrip.appendChild(t);
+    });
+  }
+
+  // ---------- playback (video only) ----------
   playBtn.addEventListener("click", () => {
-    if (!currentScene) return;
+    if (!currentScene || currentScene.type !== "video") return;
     if (video.paused) { clearSelection(); video.play().catch(() => {}); }
     else video.pause();
   });
   video.addEventListener("play", () => { playing = true; playBtn.textContent = "⏸ 暂停"; stageHint.classList.add("fade"); });
   video.addEventListener("pause", () => { playing = false; playBtn.textContent = "▶ 播放"; });
   video.addEventListener("timeupdate", () => {
+    if (!currentScene || currentScene.type !== "video") return;
     timePill.textContent = video.currentTime.toFixed(2) + "s";
     const fi = currentFrameIndex();
     if (scrub.max > 0) scrub.value = Math.min(fi, Number(scrub.max));
@@ -83,75 +125,85 @@
     drawOverlay();
   });
   scrub.addEventListener("input", () => {
-    if (!currentScene) return;
-    const f = currentScene.fps;
-    video.currentTime = (Number(scrub.value) + 0.5) / f;
+    if (!currentScene || currentScene.type !== "video") return;
+    video.currentTime = (Number(scrub.value) + 0.5) / currentScene.fps;
     drawOverlay();
   });
+  function currentFrameIndex() { return Math.round(video.currentTime * (currentScene?.fps || 5)); }
+  function sourceFrame() { const i = currentFrameIndex(); return (currentScene && currentScene.id === "bass-stereo") ? 1833 + i : null; }
 
-  function currentFrameIndex() {
-    return Math.round(video.currentTime * (currentScene?.fps || 5));
-  }
-  function sourceFrame() {
-    const i = currentFrameIndex();
-    if (currentScene && currentScene.id === "bass-stereo") return 1833 + i;
-    return null;
-  }
-
-  // ---------- overlay drawing ----------
+  // ---------- fit / mapping ----------
   function fitRect() {
-    const vw = video.videoWidth, vh = video.videoHeight;
+    const vw = currentScene && currentScene.type === "gallery" ? still.naturalWidth : video.videoWidth;
+    const vh = currentScene && currentScene.type === "gallery" ? still.naturalHeight : video.videoHeight;
     if (!vw || !vh) return null;
     const r = stage.getBoundingClientRect();
     const s = Math.min(r.width / vw, r.height / vh);
     return { scale: s, dx: (r.width - vw * s) / 2, dy: (r.height - vh * s) / 2, vw, vh, rw: r.width, rh: r.height };
   }
   function n2p(nx, ny, f) { return [f.dx + nx * f.vw * f.scale, f.dy + ny * f.vh * f.scale]; }
+  function i2p(px, py, f) { return [f.dx + px * f.scale, f.dy + py * f.scale]; }
 
+  // ---------- overlay ----------
   function drawOverlay() {
     const f = fitRect();
-    if (!f) return;
+    if (!f || !currentScene) return;
     const dpr = window.devicePixelRatio || 1;
     overlay.width = f.rw * dpr; overlay.height = f.rh * dpr;
     const ctx = overlay.getContext("2d");
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, f.rw, f.rh);
-    if (!currentScene) return;
 
-    framePill.textContent = currentScene.id === "bass-stereo" ? `源帧 ${sourceFrame()}` : "帧快照";
-
-    if (currentScene.id === "bass-stereo") {
-      const fi = currentScene.fish;
-      const m = currentScene.frames[sourceFrame()];
-      // mask polygon
-      ctx.beginPath();
-      fi.polygon.forEach(([nx, ny], i) => { const [x, y] = n2p(nx, ny, f); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
-      ctx.closePath();
-      ctx.fillStyle = "rgba(61,214,195,.16)";
-      ctx.fill();
-      ctx.strokeStyle = "rgba(61,214,195,.9)"; ctx.lineWidth = 1.5; ctx.stroke();
-      // keypoints + polyline (论文 B 三点)
-      ctx.beginPath();
-      fi.keypoints.forEach(([nx, ny], i) => { const [x, y] = n2p(nx, ny, f); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
-      ctx.strokeStyle = "rgba(79,156,255,.9)"; ctx.setLineDash([4, 3]); ctx.lineWidth = 1.5; ctx.stroke(); ctx.setLineDash([]);
-      fi.keypoints.forEach(([nx, ny]) => { const [x, y] = n2p(nx, ny, f); ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fillStyle = "#4f9cff"; ctx.fill(); });
-      // label chip
-      const [bx, by] = n2p(fi.bbox[0], fi.bbox[1], f);
-      const frozen = selected && selected.scene.id === "bass-stereo";
-      const label = (frozen && m) ? `${currentScene.speciesZh} · ${fmt(m.wt)} g` : `${currentScene.speciesZh} · 点击测重`;
-      chip(ctx, bx, by - 26, label, (frozen && m) ? "rgba(61,214,195,.95)" : "rgba(61,214,195,.5)");
-    } else if (currentScene.id === "tilapia-ras") {
-      (currentScene.snapshot || []).forEach(sf => {
-        const [nx, ny, nw, nh] = sf.bbox;
-        const [x, y] = n2p(nx, ny, f); const [x2, y2] = n2p(nx + nw, ny + nh, f);
-        ctx.strokeStyle = "rgba(245,184,77,.9)"; ctx.lineWidth = 1.5;
-        ctx.strokeRect(x, y, x2 - x, y2 - y);
-        sf.keypoints.forEach(([kx, ky]) => { const [px, py] = n2p(kx, ky, f); ctx.beginPath(); ctx.arc(px, py, 3.5, 0, Math.PI * 2); ctx.fillStyle = "#f5b84d"; ctx.fill(); });
-        const frozen = selected && selected.scene.id === "tilapia-ras" && selected.fish.id === sf.id;
-        chip(ctx, x, y - 24, frozen ? `${sf.speciesZh} · 无尺度` : `${sf.speciesZh} · 点击测重`, frozen ? "rgba(245,184,77,.95)" : "rgba(245,184,77,.55)");
-      });
+    if (currentScene.type === "gallery") {
+      drawGalleryOverlay(ctx, f);
+    } else {
+      drawVideoOverlay(ctx, f);
     }
   }
+
+  function drawVideoOverlay(ctx, f) {
+    framePill.textContent = currentScene.id === "bass-stereo" ? `源帧 ${sourceFrame()}` : "帧快照";
+    const fi = currentScene.fish;
+    const m = currentScene.frames[sourceFrame()];
+    // mask
+    ctx.beginPath();
+    fi.polygon.forEach(([nx, ny], i) => { const [x, y] = n2p(nx, ny, f); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+    ctx.closePath();
+    ctx.fillStyle = "rgba(61,214,195,.16)"; ctx.fill();
+    ctx.strokeStyle = "rgba(61,214,195,.9)"; ctx.lineWidth = 1.5; ctx.stroke();
+    // keypoints polyline
+    ctx.beginPath();
+    fi.keypoints.forEach(([nx, ny], i) => { const [x, y] = n2p(nx, ny, f); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+    ctx.strokeStyle = "rgba(79,156,255,.9)"; ctx.setLineDash([4, 3]); ctx.lineWidth = 1.5; ctx.stroke(); ctx.setLineDash([]);
+    fi.keypoints.forEach(([nx, ny]) => { const [x, y] = n2p(nx, ny, f); ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fillStyle = "#4f9cff"; ctx.fill(); });
+    const [bx, by] = n2p(fi.bbox[0], fi.bbox[1], f);
+    const frozen = selected && selected.scene.id === "bass-stereo";
+    const label = (frozen && m) ? `${currentScene.speciesZh} · ${fmt(m.wt)} g` : `${currentScene.speciesZh} · 点击测重`;
+    chip(ctx, bx, by - 26, label, (frozen && m) ? "rgba(61,214,195,.95)" : "rgba(61,214,195,.5)");
+  }
+
+  function drawGalleryOverlay(ctx, f) {
+    const img = currentScene.images[galleryIndex];
+    if (!img) return;
+    // ArUco 标定卡四角
+    ctx.beginPath();
+    img.marker_corners.forEach(([px, py], i) => { const [x, y] = i2p(px, py, f); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+    ctx.closePath();
+    ctx.fillStyle = "rgba(245,184,77,.18)"; ctx.fill();
+    ctx.strokeStyle = "rgba(245,184,77,.95)"; ctx.lineWidth = 2; ctx.stroke();
+    // 测长线（吻端 → 尾端）
+    const [sx, sy] = i2p(img.snout[0], img.snout[1], f);
+    const [tx, ty] = i2p(img.tail[0], img.tail[1], f);
+    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(tx, ty);
+    ctx.strokeStyle = "rgba(79,156,255,.95)"; ctx.lineWidth = 2; ctx.stroke();
+    [img.snout, img.tail].forEach(([px, py]) => { const [x, y] = i2p(px, py, f); ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.fillStyle = "#4f9cff"; ctx.fill(); });
+    // 标签
+    const err = Math.abs(img.homography_mm - img.ref_mm);
+    const [mx, my] = i2p(img.marker_corners[0][0], img.marker_corners[0][1], f);
+    chip(ctx, mx, my - 26, `ArUco 标定卡`, "rgba(245,184,77,.95)");
+    chip(ctx, sx, sy - 28, `${currentScene.speciesZh} · 实测 ${img.ref_mm}mm · 测算 ${fmt(img.homography_mm, 0)}mm（差 ${fmt(err, 1)}mm）`, "rgba(79,156,255,.95)");
+  }
+
   function chip(ctx, x, y, text, bg) {
     ctx.font = "12.5px -apple-system, Segoe UI, sans-serif";
     const w = ctx.measureText(text).width + 18, h = 22;
@@ -161,139 +213,130 @@
     ctx.fill();
     ctx.fillStyle = "#04130f"; ctx.textBaseline = "middle"; ctx.fillText(text, x + 9, y + h / 2 + 0.5);
   }
-
   window.addEventListener("resize", drawOverlay);
 
-  // ---------- click hit-test ----------
+  // ---------- click (video) ----------
   overlay.addEventListener("click", (e) => {
-    if (!currentScene) return;
+    if (!currentScene || currentScene.type !== "video") return;
     const f = fitRect(); if (!f) return;
     const rect = overlay.getBoundingClientRect();
     const px = e.clientX - rect.left, py = e.clientY - rect.top;
     const nx = (px - f.dx) / (f.vw * f.scale), ny = (py - f.dy) / (f.vh * f.scale);
-
     if (currentScene.id === "bass-stereo") {
-      selectFish(currentScene, currentScene.fish, { len: sourceFrame() ? currentScene.frames[sourceFrame()]?.len : null,
-        wt: sourceFrame() ? currentScene.frames[sourceFrame()]?.wt : null });
-    } else {
-      const hit = (currentScene.snapshot || []).find(sf => {
-        const [bx, by, bw, bh] = sf.bbox;
-        return nx >= bx && nx <= bx + bw && ny >= by && ny <= by + bh;
-      });
-      if (hit) selectFish(currentScene, hit, null);
-      else clearSelection();
+      const m = currentScene.frames[sourceFrame()];
+      selectFish(currentScene, currentScene.fish, m ? { len: m.len, wt: m.wt } : null);
     }
   });
   rpClose.addEventListener("click", clearSelection);
 
   function clearSelection() {
     selected = null;
-    rpEmpty.textContent = "← 点击画面中的鱼开始";
+    rpEmpty.textContent = currentScene && currentScene.type === "gallery" ? "单目 + ArUco 参照物自动测长" : "← 点击画面中的鱼，锁定该帧并测重";
     rpBody.innerHTML = "";
+    if (currentScene && currentScene.type === "gallery") renderGalleryPanel(currentScene.images[galleryIndex]);
   }
 
-  // ---------- selection + panel ----------
+  // ---------- selection + panels ----------
   function selectFish(scene, fish, current) {
     video.pause(); // 锁定当前帧
     const frames = [];
-    if (scene.id === "bass-stereo") {
-      Object.entries(scene.frames).forEach(([sf, m]) => frames.push({ sf: +sf, len: m.len, wt: m.wt }));
-    }
+    if (scene.id === "bass-stereo") Object.entries(scene.frames).forEach(([sf, m]) => frames.push({ sf: +sf, len: m.len, wt: m.wt }));
     selected = { scene, fish, current, frames };
     rpEmpty.textContent = "已选中 · " + (fish.displayId || scene.speciesZh);
     renderPanel();
   }
 
+  function card(title, inner) { const c = document.createElement("div"); c.className = "card"; c.innerHTML = `<h3>${title}</h3>` + inner; return c; }
+  function kv(k, v, extra) { return `<div class="kv"><span class="k">${k}</span><span class="v" ${extra || ""}>${v}</span></div>`; }
+
   function renderPanel() {
     if (!selected) return;
     const { scene, fish, frames, current } = selected;
-    const el = rpBody;
-    el.innerHTML = "";
-    const W = frames.length;
+    rpBody.innerHTML = "";
     const wts = frames.map(f => f.wt).sort((a, b) => a - b);
     const lens = frames.map(f => f.len);
     const medW = median(wts), q1 = quantile(wts, 0.25), q3 = quantile(wts, 0.75);
     const medL = median(lens);
     const maeL = scene.refLength ? lens.reduce((s, l) => s + Math.abs(l - scene.refLength), 0) / lens.length : null;
+    const lwr = lwrOf(scene.species);
 
-    // --- 物种卡 ---
-    const specCard = document.createElement("div"); specCard.className = "card";
-    specCard.innerHTML = `
-      <h3>鱼种识别</h3>
-      <div class="spec-row">
-        <span class="rank">#1</span>
-        <span class="name">${scene.speciesZh}<small>${scene.species}</small></span>
-        <span class="conf">参考标签</span>
-      </div>
-      <div class="conf-bar"><i style="width:${scene.id === "bass-stereo" ? "60" : "55"}%"></i></div>
-      <div class="tagline">识别模型接入中。旧 Fishial 模型在水下帧首选命中仅 9/15，故本演示以数据集参考标签为准；接入后将展示 Top-K 候选与置信度。</div>`;
+    rpBody.appendChild(card("鱼种识别", `
+      <div class="spec-row"><span class="rank">#1</span><span class="name">${scene.speciesZh}<small>${scene.species}</small></span><span class="conf">参考标签</span></div>
+      <div class="conf-bar"><i style="width:60%"></i></div>
+      <div class="tagline">识别模型接入中。旧 Fishial 模型水下帧首选命中 9/15，本演示以数据集参考标签为准。</div>`));
 
-    // --- 测量卡 ---
-    const mCard = document.createElement("div"); mCard.className = "card";
-    const curLen = current && current.len != null ? current.len : (scene.refLength != null ? null : null);
-    mCard.innerHTML = `
-      <h3>体长测量</h3>
+    rpBody.appendChild(card("体长测量", `
       <div class="stat-tiles">
-        <div class="stat"><div class="label">当前帧体长</div><div class="value">${fmt(current?.len)} <small class="unit">cm</small></div></div>
-        <div class="stat"><div class="label">多帧中位数</div><div class="value">${fmt(medL)} <small class="unit">cm</small></div></div>
+        <div class="stat"><div class="label">当前帧体长</div><div class="value">${fmt(current?.len)}<small class="unit">cm</small></div></div>
+        <div class="stat"><div class="label">多帧中位数</div><div class="value">${fmt(medL)}<small class="unit">cm</small></div></div>
       </div>
-      <div class="kv"><span class="k">同尾尺量参考</span><span class="v">${fmt(scene.refLength)} cm</span></div>
-      <div class="tagline">三点折线全长近似（吻端—体中点—尾鳍，论文 B 思路）。${scene.id === "bass-stereo" ? "尺度来自双目三角化。" : "无厘米尺度，仅相对尺寸。"}</div>`;
+      ${kv("同尾尺量参考", fmt(scene.refLength) + " cm")}
+      <div class="tagline">三点折线全长近似（吻端—体中点—尾鳍，论文 B 思路）。尺度来自双目三角化。</div>`));
 
-    // --- 尺度卡 ---
-    const sCard = document.createElement("div"); sCard.className = "card";
-    sCard.innerHTML = scene.scale ? `
-      <h3>尺度来源</h3>
-      <div class="kv"><span class="k">类型</span><span class="v">${scene.scale.label}</span></div>
-      <div class="kv"><span class="k">说明</span><span class="v" style="text-align:right;max-width:60%">${scene.scale.detail}</span></div>
-      <div class="tagline">上传路径的参照物三档兜底见「上传视频」页：ArUco / 银行卡 / 手动两点。</div>`
-      : `
-      <h3>尺度来源</h3>
-      <div class="kv"><span class="k">状态</span><span class="v warn">无参照物</span></div>
-      <div class="tagline">画面内未检测到可用比例尺，因此不给出绝对体重，仅识别鱼种与相对尺寸。</div>`;
+    rpBody.appendChild(card("尺度来源", `
+      ${kv("类型", scene.scale.label)}${kv("说明", scene.scale.detail, `style="text-align:right;max-width:60%"`)}
+      <div class="tagline">上传路径三档兜底见「上传视频」页：ArUco / 银行卡 / 手动两点。</div>`));
 
-    // --- 估重卡 ---
-    const wCard = document.createElement("div"); wCard.className = "card";
-    if (scene.scale && W) {
-      const lwr = D.lwr.find(x => x.species === scene.species);
-      wCard.innerHTML = `
-        <h3>体重估计</h3>
-        <div class="big">${fmt(current ? current.wt : medW, 0)}<span class="unit">g</span></div>
-        <div class="sub">本帧锁定值 · 多帧中位数 ${fmt(medW, 0)} g · 四分位区间 [${fmt(q1, 0)}–${fmt(q3, 0)}] g</div>
-        <div class="kv"><span class="k">单帧范围</span><span class="v">${fmt(Math.min(...wts), 0)} – ${fmt(Math.max(...wts), 0)} g</span></div>
-        <div class="kv"><span class="k">长重公式</span><span class="v">W = ${lwr ? lwr.a : "a"}·L^${lwr ? lwr.b : "b"}</span></div>
-        <div class="tagline">${lwr ? `参数来源：${lwr.src}（${lwr.status}）。` : ""}本尾无同尾实称，无法验证绝对误差，以下区间为逐帧波动。</div>`;
-    } else {
-      wCard.innerHTML = `<h3>体重估计</h3><div class="big">—<span class="unit">g</span></div><div class="sub">无尺度，无法估计绝对体重</div><div class="tagline">画面内提供 ArUco / 银行卡 / 手动两点定标后即可换算。</div>`;
-    }
+    rpBody.appendChild(card("体重估计", `
+      <div class="big">${fmt(current ? current.wt : medW, 0)}<span class="unit">g</span></div>
+      <div class="sub">本帧锁定值 · 多帧中位数 ${fmt(medW, 0)} g · 四分位区间 [${fmt(q1, 0)}–${fmt(q3, 0)}] g</div>
+      ${kv("长重公式", "W = " + (lwr ? lwr.a : "a") + "·L^" + (lwr ? lwr.b : "b"))}
+      <div class="tagline">${lwr ? "参数来源：" + lwr.src + "（" + lwr.status + "）。" : ""}本尾无同尾实称，区间为逐帧波动。</div>`));
 
-    // --- 多帧卡 ---
-    const fCard = document.createElement("div"); fCard.className = "card";
-    fCard.innerHTML = `<h3>多帧聚合 · 体重 vs 帧</h3>`;
-    if (scene.scale && W) {
-      const svg = weightChart(frames, medW, q1, q3);
-      fCard.innerHTML += svg;
-      fCard.innerHTML += `<div class="tagline">同一尾鱼（tracker ${fish.trackerId}）跨 ${W} 帧，取中位数并自动剔除低质量帧。小样本（${W} 帧），区间仅供展示波动，非 95% 置信区间。</div>`;
-    } else {
-      fCard.innerHTML += `<div class="tagline">本场景无逐帧尺度，未启用多帧聚合。</div>`;
-    }
+    rpBody.appendChild(card("多帧聚合 · 体重 vs 帧", weightChart(frames, medW, q1, q3) +
+      `<div class="tagline">同一尾鱼（tracker ${fish.trackerId}）跨 ${frames.length} 帧取中位数，自动剔除低质量帧。小样本（${frames.length} 帧），区间仅展示波动。</div>`));
 
-    // --- 严谨性卡 ---
-    const rCard = document.createElement("div"); rCard.className = "card";
-    rCard.innerHTML = `
-      <h3>严谨性与误差</h3>
-      ${scene.refLength != null ? `<div class="kv"><span class="k">体长 MAE（vs 尺量 ${fmt(scene.refLength)} cm）</span><span class="v">${fmt(maeL, 2)} cm</span></div>
-      <div class="kv"><span class="k">体长 MAPE</span><span class="v">${fmt(maeL / scene.refLength * 100, 1)}%</span></div>` : ""}
-      <div class="kv"><span class="k">体重真值</span><span class="v">${scene.refWeight != null ? fmt(scene.refWeight, 1) + " g" : "无同尾实称"}</span></div>
-      <div class="tagline">单目+参照物路线的文献精度：体长 ~3–5%，体重 ~10–20%。权重真值缺失时，仅能展示体长误差与逐帧波动。</div>`;
+    rpBody.appendChild(card("严谨性与误差", `
+      ${scene.refLength != null ? kv("体长 MAE（vs 尺量 " + fmt(scene.refLength) + " cm）", fmt(maeL, 2) + " cm") + kv("体长 MAPE", fmt(maeL / scene.refLength * 100, 1) + "%") : ""}
+      ${kv("体重真值", scene.refWeight != null ? fmt(scene.refWeight, 1) + " g" : "无同尾实称")}
+      <div class="tagline">单目+参照物路线的文献精度：体长 ~3–5%，体重 ~10–20%。</div>`));
+  }
 
-    [specCard, mCard, sCard, wCard, fCard, rCard].forEach(c => el.appendChild(c));
+  function renderGalleryPanel(img) {
+    if (!currentScene || currentScene.type !== "gallery") return;
+    rpBody.innerHTML = "";
+    const s = currentScene;
+    const lwr = lwrOf(s.species);
+    const err = img.homography_mm - img.ref_mm;
+    const errPct = Math.abs(err) / img.ref_mm * 100;
+    const wMeasured = lwrWeight(s.species, img.homography_mm / 10);
+    const wRef = lwrWeight(s.species, img.ref_mm / 10);
+
+    rpBody.appendChild(card("鱼种识别", `
+      <div class="spec-row"><span class="rank">#1</span><span class="name">${s.speciesZh}<small>${s.species}</small></span><span class="conf">标注真值</span></div>
+      <div class="conf-bar"><i style="width:90%"></i></div>
+      <div class="tagline">Monkman 2019 公开数据集，物种为欧洲海鲈；此处展示参照物测长与估重。</div>`));
+
+    rpBody.appendChild(card("体长测量 · 真值对照", `
+      <div class="stat-tiles">
+        <div class="stat"><div class="label">实测真值</div><div class="value">${img.ref_mm}<small class="unit">mm</small></div></div>
+        <div class="stat"><div class="label">ArUco 测算</div><div class="value">${fmt(img.homography_mm, 1)}<small class="unit">mm</small></div></div>
+      </div>
+      ${kv("误差", (err >= 0 ? "+" : "") + fmt(err, 1) + " mm · " + fmt(errPct, 1) + "%")}
+      ${kv("局部比例法对照", fmt(img.local_mm, 1) + " mm（差 " + fmt(img.local_mm - img.ref_mm, 1) + " mm）")}
+      <div class="tagline">单应法用 ArUco 四角透视纠正，自动消除斜拍带来的畸变，精度更高。</div>`));
+
+    rpBody.appendChild(card("尺度来源", `
+      ${kv("类型", "ArUco 标定卡")}
+      ${kv("边长", img.marker_side_mm + " mm 方格")}
+      <div class="tagline">检测四角 → 透视变换 → 像素→毫米比例尺。无需固定机位或双目。</div>`));
+
+    rpBody.appendChild(card("体重估计（由测长换算）", `
+      <div class="big">${fmt(wMeasured, 0)}<span class="unit">g</span></div>
+      <div class="sub">由测算长度 ${fmt(img.homography_mm / 10, 1)} cm 经 ${lwr ? "W=" + lwr.a + "·L^" + lwr.b : "长重公式"} 换算</div>
+      ${kv("按真值长度换算", fmt(wRef, 0) + " g")}
+      <div class="tagline">${lwr ? "参数来源：" + lwr.src + "（" + lwr.status + "）。" : ""}长度有真值，体重为长重公式推导值（无同尾实称）。</div>`));
+
+    rpBody.appendChild(card("严谨性 · 6 尾汇总", `
+      ${kv("单应法 MAE", s.summary.homography_mae_mm + " mm · " + s.summary.homography_mape + "%")}
+      ${kv("局部比例法 MAE", s.summary.local_mae_mm + " mm · " + s.summary.local_mape + "%")}
+      <div class="tagline">${s.summary.source}。单目 + 画面内参照物，体长误差可压到约 3%。</div>`));
   }
 
   // ---------- SVG chart ----------
   function weightChart(frames, med, q1, q3) {
     const W = 360, H = 150, padL = 34, padR = 8, padT = 10, padB = 22;
-    const xs = frames.map(f => f.sf); const ys = frames.map(f => f.wt);
+    const xs = frames.map(f => f.sf), ys = frames.map(f => f.wt);
     const x0 = Math.min(...xs), x1 = Math.max(...xs);
     const y0 = Math.min(...ys) * 0.92, y1 = Math.max(...ys) * 1.05;
     const X = v => padL + (v - x0) / (x1 - x0 || 1) * (W - padL - padR);
@@ -317,7 +360,7 @@
       const el = document.createElement("div");
       el.className = "ref-tier";
       el.innerHTML = `<div class="t-name">${t.name}</div><div class="t-desc">${t.desc}</div>`;
-      el.addEventListener("click", () => box.querySelectorAll(".ref-tier").forEach(x => x.classList.remove("sel")) || el.classList.add("sel"));
+      el.addEventListener("click", () => { box.querySelectorAll(".ref-tier").forEach(x => x.classList.remove("sel")); el.classList.add("sel"); });
       box.appendChild(el);
     });
   }
@@ -330,7 +373,7 @@
   // ---------- init ----------
   document.getElementById("brand-name").textContent = D.brand;
   document.getElementById("brand-sub").textContent = D.title;
-  footNote.textContent = "FishFish · 静态演示原型 · 数据来自本机真实算法输出 · 参照物兜底：ArUco / 银行卡 / 手动两点";
+  footNote.textContent = "FishFish · 静态演示原型 · 数据来自真实公开数据与算法输出 · 参照物兜底：ArUco / 银行卡 / 手动两点";
   buildScenes();
   buildRefTiers();
   loadScene(D.scenes[0], sceneStrip.querySelector(".scene-card"));
