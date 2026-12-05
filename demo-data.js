@@ -1,25 +1,24 @@
-// 演示数据 —— 全部来自本机真实算法输出，非虚构。
-// 来源：real-demo/observatory-data/results.json（FishSizing Dataset B 双目标定海鲈）。
-// 体重 = 双目三角化体长 → 海鲈长重公式 W=0.008·L^3.095（doi:10.3390/fishes9050173）。
-// 同尾参考：Red Tag 欧洲海鲈，尺量 29.10 cm，无同尾实称（ref_weight_g 为 null）。
+// 演示数据 —— 全部来自真实公开数据与真实算法输出，非虚构。
+// 场景一：FishSizing Dataset B 双目标定海鲈（本机真实输出）
+// 场景二：Monkman et al. 2019 单目+ArUco 参照测长（公开数据 + 真值，doi:10.1111/2041-210X.13282）
 window.FISHFISH_DEMO = {
   brand: "FishFish",
   title: "单目影像 · 鱼种识别与体重估计",
   modelNote: "识别模型：Fishial ConvNeXt-Tiny v9.2 EMA（演示占位，接入中）",
 
-  // ---- 主场景：双目标定海鲈（尺度来自三角化，观感最好）----
   scenes: [
+    // ---------- 场景一：双目标定海鲈（游动 + 点选锁定 + 测重）----------
     {
       id: "bass-stereo",
-      name: "欧洲海鲈 · Red Tag",
+      type: "video",
+      name: "欧洲海鲈 · 游动点选",
       tag: "双目标定水池 · 同尾尺量 29.10 cm",
       src: "assets/hero-bass.webm",
       poster: "assets/hero-bass-poster.jpg",
       fps: 5, width: 1024, height: 768,
       species: "Dicentrarchus labrax",
       speciesZh: "欧洲海鲈",
-      scale: { type: "stereo", label: "双目三角化", detail: "基线 120.38 mm，无画面内参照物" },
-      // 单尾跨 15 帧，tracker_id=1；frame 1842 无测量值。
+      scale: { type: "stereo", label: "双目三角化", detail: "基线 120.38 mm，尺度来自三角化" },
       fish: {
         displayId: "Red Tag",
         trackerId: 1,
@@ -27,7 +26,6 @@ window.FISHFISH_DEMO = {
         polygon: [[0.4326,0.4922],[0.4336,0.5026],[0.4307,0.5052],[0.4307,0.5169],[0.4473,0.5169],[0.4893,0.5339],[0.5098,0.5339],[0.5205,0.5299],[0.5254,0.5247],[0.5254,0.5195],[0.5166,0.5091],[0.4980,0.4961],[0.4678,0.4922],[0.4551,0.5000],[0.4463,0.4974],[0.4404,0.4922]],
         bbox: [0.4307, 0.4922, 0.0947, 0.0417]
       },
-      // source_frame -> {len_cm, weight_g}
       frames: {
         1833: { len: 26.77, wt: 209.7 },
         1834: { len: 26.43, wt: 201.5 },
@@ -46,24 +44,42 @@ window.FISHFISH_DEMO = {
       },
       refLength: 29.10, refWeight: null
     },
+
+    // ---------- 场景二：单目 + ArUco 参照测长（真值对照）----------
     {
-      id: "tilapia-ras",
-      name: "尼罗罗非鱼 · 同框两尾",
-      tag: "淡水 RAS · 无厘米尺度",
-      src: "assets/hero-tilapia.webm",
-      poster: "assets/hero-tilapia-poster.jpg",
-      fps: 7.5, width: 720, height: 630,
-      species: "Oreochromis niloticus",
-      speciesZh: "尼罗罗非鱼",
-      scale: null, // 无尺度 → 只给相对尺寸与鱼种
-      fish: null,
-      // 静态快照：frame 7 同框两尾（无长度/体重，展示“无尺度”诚实状态）
-      snapshot: [
-        { id: "t1", displayId: "罗非鱼 1", speciesZh: "尼罗罗非鱼", species: "Oreochromis niloticus",
-          bbox: [0.249, 0.346, 0.265, 0.154], keypoints: [[0.265,0.40],[0.380,0.40],[0.50,0.40]], len: null, wt: null },
-        { id: "t2", displayId: "罗非鱼 2", speciesZh: "尼罗罗非鱼", species: "Oreochromis niloticus",
-          bbox: [0.157, 0.533, 0.087, 0.230], keypoints: [[0.165,0.60],[0.200,0.60],[0.240,0.60]], len: null, wt: null }
-      ]
+      id: "aruco-monkman",
+      type: "gallery",
+      name: "单目 + ArUco 参照测长",
+      tag: "Monkman 2019 · 欧洲海鲈 6 尾实测 · 误差 2.85%",
+      poster: "assets/aruco/374_1_UND.jpg",
+      species: "Dicentrarchus labrax",
+      speciesZh: "欧洲海鲈",
+      scale: { type: "aruco", label: "ArUco 标定卡", detail: "画面内 25–30 mm 方格 ArUco，透视纠正换算像素→毫米" },
+      images: [
+        { src: "assets/aruco/374_1_UND.jpg", ref_mm: 374, marker_side_mm: 25,
+          marker_corners: [[507,462],[563,466],[559,521],[504,517]], snout: [247,509], tail: [1091,444],
+          homography_mm: 373.3, local_mm: 382.2 },
+        { src: "assets/aruco/375_UND.jpg", ref_mm: 375, marker_side_mm: 25,
+          marker_corners: [[541,411],[598,416],[593,474],[536,469]], snout: [292,391], tail: [1102,438],
+          homography_mm: 354.5, local_mm: 351.5 },
+        { src: "assets/aruco/424_UND.jpg", ref_mm: 424, marker_side_mm: 30,
+          marker_corners: [[519,396],[574,405],[565,460],[510,451]], snout: [278,439], tail: [1034,458],
+          homography_mm: 407.1, local_mm: 407.1 },
+        { src: "assets/aruco/425_UND.jpg", ref_mm: 425, marker_side_mm: 30,
+          marker_corners: [[536,425],[604,433],[597,502],[528,494]], snout: [292,416], tail: [1214,433],
+          homography_mm: 412.0, local_mm: 399.9 },
+        { src: "assets/aruco/430_UND.jpg", ref_mm: 430, marker_side_mm: 30,
+          marker_corners: [[627,479],[686,483],[682,542],[624,539]], snout: [385,542], tail: [1172,590],
+          homography_mm: 445.0, local_mm: 400.3 },
+        { src: "assets/aruco/433_UND.jpg", ref_mm: 433, marker_side_mm: 30,
+          marker_corners: [[513,458],[583,463],[579,534],[509,530]], snout: [225,470], tail: [1170,582],
+          homography_mm: 437.0, local_mm: 402.8 }
+      ],
+      summary: {
+        homography_mae_mm: 11.68, homography_mape: 2.85,
+        local_mae_mm: 22.28, local_mape: 5.37,
+        source: "Monkman et al. 2019, Methods Ecol. Evol. (doi:10.1111/2041-210X.13282)"
+      }
     }
   ],
 
@@ -77,9 +93,8 @@ window.FISHFISH_DEMO = {
     { species: "Cyprinus carpio", zh: "鲤", a: 0.0200, b: 2.90, range: "待核", src: "FishBase · 待核", status: "待核" }
   ],
 
-  // 参照物兜底三档（用户已确认）
   referenceTiers: [
-    { id: "aruco", name: "ArUco 标定卡", desc: "自动检测四角 + 透视纠斜，换算像素→毫米（推荐）" },
+    { id: "aruco", name: "ArUco 标定卡", desc: "自动检测四角 + 透视纠斜，换算像素→毫米（推荐，实测误差 2.85%）" },
     { id: "card", name: "标准银行卡", desc: "85.60 × 53.98 mm，按矩形宽高比自动识别" },
     { id: "manual", name: "手动两点定标", desc: "画面内点两点、输入真实距离（标尺/已知尺寸）" },
     { id: "none", name: "无参照物", desc: "仅识别鱼种与相对尺寸，不给出绝对体重" }
