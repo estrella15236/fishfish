@@ -196,23 +196,39 @@
     const frame = currentScene.frames[Math.min(fi, currentScene.frames.length - 1)];
     if (!frame) return;
     frame.fishes.forEach((fish, idx) => {
-      const [bx, by] = n2p(fish.bbox[0], fish.bbox[1], f);
-      const bw = fish.bbox[2] * f.vw * f.scale, bh = fish.bbox[3] * f.vh * f.scale;
       const meta = currentScene.fish[idx % currentScene.fish.length];
       const frozen = selected && selected.type === "multi" && selected.multiIdx === idx;
-      ctx.fillStyle = "rgba(245,184,77,.12)";
-      ctx.fillRect(bx, by, bw, bh);
-      ctx.strokeStyle = frozen ? "rgba(245,184,77,1)" : "rgba(245,184,77,.75)";
-      ctx.lineWidth = frozen ? 2.5 : 1.5;
-      ctx.strokeRect(bx, by, bw, bh);
-      chip(ctx, bx, by - 26, meta ? `${meta.name} · ${meta.weight_g} g` : "海鲈",
-        frozen ? "rgba(245,184,77,.98)" : "rgba(245,184,77,.55)");
+      // 鱼体轮廓柔和高亮（不画框）
+      if (fish.polygon && fish.polygon.length > 3) {
+        ctx.beginPath();
+        fish.polygon.forEach(([nx, ny], i) => { const [x, y] = n2p(nx, ny, f); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+        ctx.closePath();
+        ctx.fillStyle = frozen ? "rgba(245,184,77,.30)" : "rgba(245,184,77,.13)";
+        ctx.fill();
+        ctx.strokeStyle = frozen ? "rgba(245,184,77,.95)" : "rgba(245,184,77,.45)";
+        ctx.lineWidth = frozen ? 2 : 1.1;
+        ctx.stroke();
+      }
+      const [bx, by] = n2p(fish.bbox[0], fish.bbox[1], f);
+      chip(ctx, bx, by - 26, meta ? meta.name : "海鲈",
+        frozen ? "rgba(245,184,77,.98)" : "rgba(245,184,77,.6)");
     });
   }
 
   function drawGalleryOverlay(ctx, f) {
     const img = currentScene.images[galleryIndex];
     if (!img) return;
+    if (currentScene.id === "trout") {
+      // 虹鳟：测长线（吻端→尾端）
+      const [[ax, ay], [bx2, by2]] = img.measure;
+      const [sx, sy] = n2p(ax, ay, f), [tx, ty] = n2p(bx2, by2, f);
+      ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(tx, ty);
+      ctx.strokeStyle = "rgba(79,156,255,.95)"; ctx.lineWidth = 2; ctx.stroke();
+      [[ax, ay], [bx2, by2]].forEach(([px, py]) => { const [x, y] = n2p(px, py, f); ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.fillStyle = "#4f9cff"; ctx.fill(); });
+      const [bx0, by0] = n2p(img.bbox[0], img.bbox[1], f);
+      chip(ctx, bx0, by0 - 26, `${img.name} · ${img.length_cm} cm · 实称 ${img.actual_g} g`, "rgba(79,156,255,.95)");
+      return;
+    }
     // ArUco 标定卡四角
     ctx.beginPath();
     img.marker_corners.forEach(([px, py], i) => { const [x, y] = i2p(px, py, f); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
@@ -242,6 +258,21 @@
     ctx.fillStyle = "#04130f"; ctx.textBaseline = "middle"; ctx.fillText(text, x + 9, y + h / 2 + 0.5);
   }
   window.addEventListener("resize", drawOverlay);
+
+  // 悬停时把可点击的鱼变成手型光标
+  overlay.addEventListener("mousemove", (e) => {
+    if (!currentScene || currentScene.type !== "multi") { overlay.style.cursor = "crosshair"; return; }
+    const f = fitRect(); if (!f) return;
+    const rect = overlay.getBoundingClientRect();
+    const nx = (e.clientX - rect.left - f.dx) / (f.vw * f.scale), ny = (e.clientY - rect.top - f.dy) / (f.vh * f.scale);
+    const fi = Math.min(currentFrameIndex(), currentScene.frames.length - 1);
+    const frame = currentScene.frames[fi];
+    const hit = frame && frame.fishes.some(fish => {
+      const [bx, by, bw, bh] = fish.bbox;
+      return nx >= bx && nx <= bx + bw && ny >= by && ny <= by + bh;
+    });
+    overlay.style.cursor = hit ? "pointer" : "crosshair";
+  });
 
   // ---------- click (video) ----------
   overlay.addEventListener("click", (e) => {
@@ -364,6 +395,31 @@
     if (!currentScene || currentScene.type !== "gallery") return;
     rpBody.innerHTML = "";
     const s = currentScene;
+    if (s.id === "trout") {
+      const lerr = img.length_cm - img.ruler_cm;
+      const werr = img.weight_g - img.actual_g;
+      const werrPct = Math.abs(werr) / img.actual_g * 100;
+      rpBody.appendChild(card("鱼种识别", `
+        <div class="spec-row"><span class="rank">#1</span><span class="name">${s.speciesZh}<small>${s.species}</small></span><span class="conf">数据集标签</span></div>
+        <div class="conf-bar"><i style="width:77%"></i></div>
+        <div class="tagline">固定机位侧面照，Fishial 首选命中。体长与体重均与同尾实测对照。</div>`));
+      rpBody.appendChild(card("体长 · 尺量对照", `
+        <div class="stat-tiles">
+          <div class="stat"><div class="label">算法测长</div><div class="value">${img.length_cm}<small class="unit">cm</small></div></div>
+          <div class="stat"><div class="label">尺量</div><div class="value">${img.ruler_cm}<small class="unit">cm</small></div></div>
+        </div>
+        ${kv("体长误差", (lerr >= 0 ? "+" : "") + fmt(lerr, 2) + " cm")}
+        <div class="tagline">固定机位像素跨度换算，误差来自尺度标定与端点选取。</div>`));
+      rpBody.appendChild(card("体重 · 同尾实称对照", `
+        <div class="stat-tiles">
+          <div class="stat"><div class="label">估重</div><div class="value">${fmt(img.weight_g, 1)}<small class="unit">g</small></div></div>
+          <div class="stat"><div class="label">实称</div><div class="value pos">${fmt(img.actual_g, 1)}<small class="unit">g</small></div></div>
+        </div>
+        ${kv("估重误差", (werr >= 0 ? "+" : "") + fmt(werr, 1) + " g · " + fmt(werrPct, 1) + "%")}
+        <div class="tagline">估重由体长经长重公式换算；本尾有同尾实称，可给出真实误差。</div>`));
+      rpBody.appendChild(card("严谨性", `<div class="tagline">${s.summary.source}。</div>`));
+      return;
+    }
     const lwr = lwrOf(s.species);
     const err = img.homography_mm - img.ref_mm;
     const errPct = Math.abs(err) / img.ref_mm * 100;
