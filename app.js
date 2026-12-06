@@ -452,7 +452,11 @@
       fishes.forEach(x => { (byCls[x.cls] = byCls[x.cls] || []).push(x.size); });
       const rows = Object.entries(byCls).sort((a, b) => b[1].length - a[1].length).map(([cls, sizes]) => {
         const lo = Math.min(...sizes), hi = Math.max(...sizes);
-        return kv(cls.replace(/_/g, " "), `${sizes.length} 尾 · ${lo.toFixed(1)}–${hi.toFixed(1)} cm`);
+        const lw = lwrOf(cls);
+        const wLo = lw ? lw.a * Math.pow(lo, lw.b) : null;
+        const wHi = lw ? lw.a * Math.pow(hi, lw.b) : null;
+        const wtxt = lw ? ` · 估重 ${fmt(wLo, 0)}–${fmt(wHi, 0)} g` : "";
+        return kv(cls.replace(/_/g, " "), `${sizes.length} 尾 · ${lo.toFixed(1)}–${hi.toFixed(1)} cm${wtxt}`);
       }).join("");
       rpBody.appendChild(card("数据集 · 这一帧", `
         <div class="stat-tiles">
@@ -466,7 +470,8 @@
       rpBody.appendChild(card("关于这组素材", `
         <div class="tagline">DeepFish（García-d'Urso et al. 2022, Zenodo 6475675, CC BY 4.0），
         西班牙阿利坎特鱼市托盘图像，59 类、7,339 尾；本页只取 9 张有体长标注的图，已裁剪/缩放。
-        这些鱼种尚未配置 LWR，因此不显示估重；估重演示见海鲈/虹鳟场景。</div>`));
+        体长为数据集托盘定标真值；估重由 FishBase 贝叶斯 LWR（W=a·L^b，TL）推导，仅估计值，
+        超出该种适用体长范围时仅供参考。</div>`));
       return;
     }
     const lwr = lwrOf(s.species);

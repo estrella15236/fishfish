@@ -9,7 +9,7 @@
   本项目将其 TorchScript 权重导出为 ONNX（fp16）用于浏览器推理。
 - **FishSizing 分割模型**（`fish-seg.onnx`）：来自 FishSizing 项目公开权重，用于水下小目标 fallback。
 - **长重参数 W = a·L^b**：FishBase 贝叶斯估计（Froese, Thorson & Reyes Jr. 2014,
-  doi:10.1111/jai.12299）；其余逐种来源见 `demo-data.js` / `upload-infer.js` 注释。
+  doi:10.1111/jai.12299，FishBase Ref 93245）；逐种参数与适用体长见 `demo-data.js` / `upload-infer.js`。
 
 ## 演示视频
 

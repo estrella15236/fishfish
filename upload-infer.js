@@ -21,7 +21,17 @@
     { zh: "大西洋鲭", sci: "Scomber scombrus", a: 0.00631, b: 3.07 },
     { zh: "真鲷", sci: "Pagrus major", a: 0.01288, b: 3.03 },
     { zh: "红笛鲷", sci: "Lutjanus campechanus", a: 0.01479, b: 2.96 },
-    { zh: "欧洲鳗鲡", sci: "Anguilla anguilla", a: 0.00095, b: 3.17 }
+    { zh: "欧洲鳗鲡", sci: "Anguilla anguilla", a: 0.00095, b: 3.17 },
+    // DeepFish 地中海鱼种（FishBase Bayesian, TL, Ref 93245）
+    { zh: "纹首鮨", sci: "Serranus scriba", a: 0.00977, b: 3.04, range: "1.5–24.1 cm TL" },
+    { zh: "腋斑小鲷", sci: "Pagellus acarne", a: 0.01122, b: 3.05, range: "1.7–36.5 cm TL" },
+    { zh: "绯小鲷", sci: "Pagellus erythrinus", a: 0.01000, b: 3.01, range: "1.2–58.0 cm TL" },
+    { zh: "赤鲷", sci: "Pagrus pagrus", a: 0.01318, b: 3.02, range: "4.0–90.0 cm TL" },
+    { zh: "尾斑重牙鲷", sci: "Diplodus annularis", a: 0.01230, b: 3.06, range: "1.1–28.0 cm TL" },
+    { zh: "黑斑棒鲈", sci: "Spicara maena", a: 0.01096, b: 3.02, range: "3.2–26.0 cm TL" },
+    { zh: "丁卡扁隆头鱼", sci: "Symphodus tinca", a: 0.00933, b: 3.03, range: "2.1–42.5 cm TL" },
+    { zh: "石鲉", sci: "Scorpaena porcus", a: 0.01349, b: 3.02, range: "3.0–40.5 cm TL" },
+    { zh: "欧洲魣", sci: "Sphyraena sphyraena", a: 0.00759, b: 2.92, range: "8.5–93.2 cm TL" }
   ];
 
   const $ = (s) => document.querySelector(s);

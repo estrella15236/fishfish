@@ -97,7 +97,18 @@ window.FISHFISH_DEMO = {
     { species: "Carassius auratus", zh: "鲫鱼", a: 0.0138, b: 3.10, range: "待核", src: "FishBase · 待核", status: "待核" },
     { species: "Oreochromis niloticus", zh: "尼罗罗非鱼", a: 0.0190, b: 3.00, range: "待核", src: "FishBase · 待核", status: "待核" },
     { species: "Oncorhynchus mykiss", zh: "虹鳟", a: 0.0102, b: 3.00, range: "待核", src: "FishBase · 待核", status: "待核" },
-    { species: "Cyprinus carpio", zh: "鲤", a: 0.0200, b: 2.90, range: "待核", src: "FishBase · 待核", status: "待核" }
+    { species: "Cyprinus carpio", zh: "鲤", a: 0.0200, b: 2.90, range: "待核", src: "FishBase · 待核", status: "待核" },
+
+    // DeepFish 地中海鱼种（FishBase Bayesian, TL, Ref 93245）
+    { species: "Serranus scriba", zh: "纹首鮨", a: 0.00977, b: 3.04, range: "1.5–24.1 cm TL", src: "FishBase Bayesian · doi:10.1111/jai.12299", status: "已核" },
+    { species: "Pagellus acarne", zh: "腋斑小鲷", a: 0.01122, b: 3.05, range: "1.7–36.5 cm TL", src: "FishBase Bayesian · doi:10.1111/jai.12299", status: "已核" },
+    { species: "Pagellus erythrinus", zh: "绯小鲷", a: 0.01000, b: 3.01, range: "1.2–58.0 cm TL", src: "FishBase Bayesian · doi:10.1111/jai.12299", status: "已核" },
+    { species: "Pagrus pagrus", zh: "赤鲷", a: 0.01318, b: 3.02, range: "4.0–90.0 cm TL", src: "FishBase Bayesian · doi:10.1111/jai.12299", status: "已核" },
+    { species: "Diplodus annularis", zh: "尾斑重牙鲷", a: 0.01230, b: 3.06, range: "1.1–28.0 cm TL", src: "FishBase Bayesian · doi:10.1111/jai.12299", status: "已核" },
+    { species: "Spicara maena", zh: "黑斑棒鲈", a: 0.01096, b: 3.02, range: "3.2–26.0 cm TL", src: "FishBase Bayesian · doi:10.1111/jai.12299", status: "已核" },
+    { species: "Symphodus tinca", zh: "丁卡扁隆头鱼", a: 0.00933, b: 3.03, range: "2.1–42.5 cm TL", src: "FishBase Bayesian · doi:10.1111/jai.12299", status: "已核" },
+    { species: "Scorpaena porcus", zh: "石鲉", a: 0.01349, b: 3.02, range: "3.0–40.5 cm TL", src: "FishBase Bayesian · doi:10.1111/jai.12299", status: "已核" },
+    { species: "Sphyraena sphyraena", zh: "欧洲魣", a: 0.00759, b: 2.92, range: "8.5–93.2 cm TL", src: "FishBase Bayesian · doi:10.1111/jai.12299", status: "已核" }
   ],
 
   referenceTiers: [
