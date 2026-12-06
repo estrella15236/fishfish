@@ -16,12 +16,12 @@ window.FISHFISH_DEMO = {
       poster: "assets/hero-multifish-poster.jpg"
     },
 
-    // ---------- 场景二：双目标定海鲈（游动 + 点选锁定 + 测重）----------
+    // ---------- 场景二：双目标定海鲈（近距悬停 + 点选锁定 + 测重）----------
     {
       id: "bass-stereo",
       type: "video",
-      name: "欧洲海鲈 · 游动点选",
-      tag: "双目标定水池 · 同尾尺量 29.10 cm",
+      name: "欧洲海鲈 · 悬停慢放",
+      tag: "双目标定水池 · 15 帧连续约 0.94 秒 · 同尾尺量 29.10 cm",
       src: "assets/hero-bass.webm",
       poster: "assets/hero-bass-poster.jpg",
       fps: 5, width: 1024, height: 768,

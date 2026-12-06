@@ -29,9 +29,19 @@ python -m http.server 8773 --bind 127.0.0.1 --directory claude-track/site
 - **尼罗罗非鱼同框两尾**：淡水 RAS，无厘米尺度 → 展示“无尺度”诚实状态。
 - 体重 = 双目三角化体长 → 海鲈长重公式 W=0.008·L^3.095（doi:10.3390/fishes9050173）。
 
+## 模型与数据来源
+
+- **Fishial 鱼检测/分割**（`models/fishial-det-fp16.onnx`、`models/fishial-seg-fp16.onnx`）：
+  来自 [Wye-Foundation/Fishial-Fish-Identification](https://github.com/Wye-Foundation/Fishial-Fish-Identification)，
+  MIT License，© Wye Foundation。原始 TorchScript 权重由本项目导出为 ONNX（fp16）。
+- **FishSizing 分割模型**（`models/fish-seg.onnx`）：用于水下小目标 fallback。
+- 长重参数：FishBase 贝叶斯估计（Froese, Thorson & Reyes Jr. 2014, doi:10.1111/jai.12299）。
+- 演示素材：FishSizing Dataset B（海鲈双目）、Monkman et al. 2019（ArUco 单目）、
+  Zenodo / USGS FishScale 公开数据（虹鳟、圆虾虎鱼、湖鳟等，逐项标注许可）。
+
 ## 待接入（下一阶段）
 
-1. 真实模型推理（浏览器 onnxruntime-web）：实例分割 + 鱼种分类 + ArUco 检测。
-2. 完整长重关系表（FishBase 逐种核实 a、b 与适用体长）。
-3. 首页“多鱼同框 + 标定尺度”抓眼球片段（FishSizing Dataset B 的 multiple_fish 包）。
-4. 同尾实称验证集（决定是否能在页面展示自算 MAE）。
+1. 鱼种分类（10–20 类，Top-K + 低置信度人工确认）。
+2. 首页多鱼种素材：优先使用有明确许可的公开数据集，并逐项署名。
+3. 量鱼板/标尺的 3 点以上透视校正（无 ArUco 时）。
+4. 同尾实称验证集与 MAE 展示。

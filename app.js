@@ -370,7 +370,7 @@
         <div class="stat"><div class="label">多帧中位数</div><div class="value">${fmt(medL)}<small class="unit">cm</small></div></div>
       </div>
       ${kv("同尾尺量参考", fmt(scene.refLength) + " cm")}
-      <div class="tagline">三点折线全长近似（吻端—体中点—尾鳍，论文 B 思路）。尺度来自双目三角化。</div>`));
+      <div class="tagline">三点折线全长近似（吻端—体中点—尾鳍，论文 B 思路）。尺度来自双目三角化。源片为约 0.94 秒内的连续 15 帧，按 5 fps 慢放，鱼体近悬停，所以画面看起来几乎静止。</div>`));
 
     rpBody.appendChild(card("尺度来源", `
       ${kv("类型", scene.scale.label)}${kv("说明", scene.scale.detail, `style="text-align:right;max-width:60%"`)}
