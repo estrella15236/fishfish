@@ -54,42 +54,9 @@ window.FISHFISH_DEMO = {
       refLength: 29.10, refWeight: null
     },
 
-    // ---------- 场景二：单目 + ArUco 参照测长（真值对照）----------
-    {
-      id: "aruco-monkman",
-      type: "gallery",
-      name: "单目 + ArUco 参照测长",
-      tag: "Monkman 2019 · 欧洲海鲈 6 尾实测 · 误差 2.85%",
-      poster: "assets/aruco/374_1_UND.jpg",
-      species: "Dicentrarchus labrax",
-      speciesZh: "欧洲海鲈",
-      scale: { type: "aruco", label: "ArUco 标定卡", detail: "画面内 25–30 mm 方格 ArUco，透视纠正换算像素→毫米" },
-      images: [
-        { src: "assets/aruco/374_1_UND.jpg", ref_mm: 374, marker_side_mm: 25,
-          marker_corners: [[507,462],[563,466],[559,521],[504,517]], snout: [247,509], tail: [1091,444],
-          homography_mm: 373.3, local_mm: 382.2 },
-        { src: "assets/aruco/375_UND.jpg", ref_mm: 375, marker_side_mm: 25,
-          marker_corners: [[541,411],[598,416],[593,474],[536,469]], snout: [292,391], tail: [1102,438],
-          homography_mm: 354.5, local_mm: 351.5 },
-        { src: "assets/aruco/424_UND.jpg", ref_mm: 424, marker_side_mm: 30,
-          marker_corners: [[519,396],[574,405],[565,460],[510,451]], snout: [278,439], tail: [1034,458],
-          homography_mm: 407.1, local_mm: 407.1 },
-        { src: "assets/aruco/425_UND.jpg", ref_mm: 425, marker_side_mm: 30,
-          marker_corners: [[536,425],[604,433],[597,502],[528,494]], snout: [292,416], tail: [1214,433],
-          homography_mm: 412.0, local_mm: 399.9 },
-        { src: "assets/aruco/430_UND.jpg", ref_mm: 430, marker_side_mm: 30,
-          marker_corners: [[627,479],[686,483],[682,542],[624,539]], snout: [385,542], tail: [1172,590],
-          homography_mm: 445.0, local_mm: 400.3 },
-        { src: "assets/aruco/433_UND.jpg", ref_mm: 433, marker_side_mm: 30,
-          marker_corners: [[513,458],[583,463],[579,534],[509,530]], snout: [225,470], tail: [1170,582],
-          homography_mm: 437.0, local_mm: 402.8 }
-      ],
-      summary: {
-        homography_mae_mm: 11.68, homography_mape: 2.85,
-        local_mae_mm: 22.28, local_mape: 5.37,
-        source: "Monkman et al. 2019, Methods Ecol. Evol. (doi:10.1111/2041-210X.13282)"
-      }
-    },
+    // 注：原「Monkman 2019 单目 + ArUco」图集因数据集许可不是 CC BY，
+    // 已从公开站点下线（图片仅保留在本机 notes/local-assets/aruco-monkman/ 供验证）。
+    // 对应的方法验证数字仍保留在「方法验证」页，但不再公开展示原图。
 
     // ---------- 场景四：虹鳟 · 同尾实称对照 ----------
     {

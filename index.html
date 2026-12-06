@@ -87,6 +87,7 @@
         <div class="upload-controls">
           <input id="upload-scrub" type="range" min="0" max="0" step="1" value="0" />
           <button id="upload-detect" class="ctrl">🔍 检测画面中的鱼</button>
+          <button id="upload-analyze" class="ctrl">📈 多帧分析</button>
           <span id="upload-status" class="muted small"></span>
         </div>
 
@@ -144,6 +145,7 @@
       <p class="muted">估重核心为长重关系 <code>W = a·L<sup>b</sup></code>，参数引用 FishBase / 公开文献，并展示置信区间与误差。</p>
       <p class="muted small">参照物三档兜底：ArUco 标定卡 / 标准银行卡 / 手动两点定标；无参照时诚实标注“相对尺寸，无绝对体重”。</p>
       <p class="muted small">检测/分割模型：Fishial（Wye Foundation，MIT License）。长重参数：FishBase（Froese et al. 2014）。</p>
+      <p class="muted small">数据与模型的逐项许可：<a href="CREDITS.md">CREDITS.md</a>。</p>
     </section>
   </main>
 
