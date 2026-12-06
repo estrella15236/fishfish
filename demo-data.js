@@ -24,7 +24,7 @@ window.FISHFISH_DEMO = {
       tag: "双目标定水池 · 15 帧连续约 0.94 秒 · 同尾尺量 29.10 cm",
       src: "assets/hero-bass.webm",
       poster: "assets/hero-bass-poster.jpg",
-      fps: 5, width: 1024, height: 768,
+      fps: 5, width: 1024, height: 768, duration: 3.0,
       species: "Dicentrarchus labrax",
       speciesZh: "欧洲海鲈",
       scale: { type: "stereo", label: "双目三角化", detail: "基线 120.38 mm，尺度来自三角化" },

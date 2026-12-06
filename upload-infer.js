@@ -67,6 +67,15 @@
     }
   }
 
+  let modelsPromise = null;
+  // 模型只在进入「上传视频」页时加载，避免首页播放时被 45MB 推理模型阻塞主线程
+  function ensureModels() {
+    if (!modelsPromise) modelsPromise = loadModel();
+    return modelsPromise;
+  }
+  const uploadTabBtn = document.querySelector('button[data-view="upload"]');
+  if (uploadTabBtn) uploadTabBtn.addEventListener("click", ensureModels);
+
   async function loadModel() {
     try {
       status.textContent = "加载 Fishial 检测模型（约 19MB）…";
@@ -117,6 +126,7 @@
   fileInput.addEventListener("change", (e) => { if (e.target.files[0]) loadVideo(e.target.files[0]); });
 
   function loadVideo(file) {
+    ensureModels();
     // 换视频时清空上一段的状态，避免旧比例尺/旧选框/旧鱼种串到新视频
     detections = []; selectedFish = null; manualPts = []; manualMode = false;
     scaleMmPerPx = null; arucoH = null; results.innerHTML = ""; scaleInfo.textContent = "";
@@ -352,7 +362,10 @@
   }
 
   async function detect() {
-    if (!detSession && !legacySession) { status.textContent = "模型还没加载完，请稍等"; return; }
+    if (!detSession && !legacySession) {
+      await ensureModels();
+      if (!detSession && !legacySession) { status.textContent = "模型加载失败，请刷新重试"; return; }
+    }
     status.textContent = "推理中…";
     const { dets, engine, imageData } = await runDetection();
     status.textContent = dets.length ? ("检测到 " + dets.length + " 条鱼（" + engine + "）") : "未检测到鱼（Fishial + 旧模型）";
@@ -409,7 +422,10 @@
   }
 
   async function analyzeVideo() {
-    if (!detSession && !legacySession) { status.textContent = "模型还没加载完，请稍等"; return; }
+    if (!detSession && !legacySession) {
+      await ensureModels();
+      if (!detSession && !legacySession) { status.textContent = "模型加载失败，请刷新重试"; return; }
+    }
     if (!video.duration || !isFinite(video.duration)) { status.textContent = "视频还没加载完"; return; }
     analyzeBtn.disabled = true; detectBtn.disabled = true;
     video.pause();
@@ -710,7 +726,7 @@
 
   // ---------- 初始化 ----------
   buildSpecies();
-  loadModel();
+  // 不在首页预加载模型：首次点击「上传视频」或选择文件时再加载（ensureModels）
   arDetectors = [
     new AR.Detector({ dictionaryName: "ARUCO", maxHammingDistance: 2 }),
     new AR.Detector({ dictionaryName: "ARUCO_MIP_36h12", maxHammingDistance: 2 }),

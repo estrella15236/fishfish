@@ -50,6 +50,7 @@
 
   function loadScene(sc, el) {
     currentScene = sc; selected = null; galleryIndex = 0;
+    clearOverlay();   // 切换场景时立刻清掉上一个场景的框，避免“别的图片的框卡住”
     if (sc.type === "gallery" && sc.id === "deepfish" && window.DEEPFISH_DATA) sc.images = window.DEEPFISH_DATA;
     sceneStrip.querySelectorAll(".scene-card").forEach(c => c.classList.remove("active"));
     if (el) el.classList.add("active");
@@ -62,6 +63,7 @@
       video.pause();
       video.style.display = "none";
       still.style.display = "block";
+      still.onload = () => drawOverlay();   // 先挂 onload，再设 src，避免缓存命中时漏画
       still.src = sc.images[0].src;
       $("#stage-controls").style.display = "none";
       buildImageStrip(sc);
@@ -70,18 +72,21 @@
       if (sc.id === "deepfish") {
         rpEmpty.textContent = "DeepFish 公开数据集 · 托盘定标体长真值";
         stageHint.textContent = "颜色框为数据集标注（鱼种 + 体长）；展示多鱼种与多鱼检测，鱼种识别与估重见上传页";
+      } else if (sc.id === "trout") {
+        rpEmpty.textContent = "单目 + 刻度尺参照 · 同尾实称对照";
+        stageHint.textContent = "底部刻度尺 → 像素跨度换算 → 体长 / 体重，与同尾实称对照";
       } else {
-        rpEmpty.textContent = "单目 + ArUco 参照物自动测长";
-        stageHint.textContent = "画面内 ArUco 标定卡 → 换算像素比例尺 → 自动测长 → 长重估重";
+        rpEmpty.textContent = "单目 + 参照物自动测长";
+        stageHint.textContent = "画面内参照物 → 换算像素比例尺 → 自动测长 → 长重估重";
       }
       renderGalleryPanel(sc.images[0]);
-      still.onload = () => drawOverlay();
       drawOverlay();
     } else {
       // 视频场景（video 或 multi）
       if (sc.type === "multi") {
         const md = window.fishfishMultifish;
         Object.assign(sc, { src: md.video, poster: md.poster, fps: md.fps, width: md.width, height: md.height,
+          duration: md.frames.length / md.fps,
           species: md.species, speciesZh: md.speciesZh, frames: md.frames, fish: md.fish, note: md.note });
         currentScene = sc;
       }
@@ -133,7 +138,10 @@
     drawOverlay();
   });
   video.addEventListener("loadedmetadata", () => {
-    scrub.max = Math.max(0, Math.round(video.duration * (currentScene?.fps || 5)) - 1);
+    // 有些 WebM 没有时长元数据，video.duration 为 Infinity；用场景里已知的帧数/时长兜底
+    const fps = currentScene?.fps || 5;
+    const dur = isFinite(video.duration) ? video.duration : (currentScene?.duration || 0);
+    scrub.max = Math.max(0, Math.round(dur * fps) - 1);
     drawOverlay();
   });
   scrub.addEventListener("input", () => {
@@ -157,11 +165,20 @@
   function i2p(px, py, f) { return [f.dx + px * f.scale, f.dy + py * f.scale]; }
 
   // ---------- overlay ----------
+  function clearOverlay() {
+    if (!overlay.width || !overlay.height) return;
+    const c = overlay.getContext("2d");
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.clearRect(0, 0, overlay.width, overlay.height);
+  }
   function drawOverlay() {
     const f = fitRect();
-    if (!f || !currentScene) return;
+    if (!f || !currentScene) { clearOverlay(); return; }
     const dpr = window.devicePixelRatio || 1;
-    overlay.width = f.rw * dpr; overlay.height = f.rh * dpr;
+    // 只在尺寸变化时重设 canvas，避免每次 timeupdate 都重建缓冲区导致卡顿
+    const cw = Math.round(f.rw * dpr), ch = Math.round(f.rh * dpr);
+    if (overlay.width !== cw) overlay.width = cw;
+    if (overlay.height !== ch) overlay.height = ch;
     const ctx = overlay.getContext("2d");
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, f.rw, f.rh);
