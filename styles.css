@@ -154,6 +154,10 @@ html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); f
   border-radius: 12px; padding: 26px; width: 100%;
 }
 .upload-card h2, .doc-card h2 { margin-top: 0; }
+.doc-card h3 { margin: 24px 0 6px; font-size: 15px; }
+.doc-card { overflow-x: auto; }
+.refs a { color: var(--accent); text-decoration: none; }
+.refs a:hover { text-decoration: underline; }
 .dropzone {
   border: 2px dashed var(--border); border-radius: 12px; padding: 40px; text-align: center;
   margin: 18px 0; background: var(--bg-2); transition: border-color .15s;

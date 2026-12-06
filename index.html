@@ -124,16 +124,92 @@
   <main id="view-method" class="view hidden">
     <section class="doc-card">
       <h2>方法验证</h2>
-      <p class="muted">两篇 2026 论文的方法，以及本项目的单目路线，在公开数据上的复现结果。</p>
+      <p class="muted">按「已复现 / 已实现 / 仅引用」三档列出本项目接触过的工作。只有前两档有本机数值；第三档只作为方法参考，不能当作我们的精度。</p>
+
+      <h3>一、已复现 / 已实现（有本机数值）</h3>
       <table class="doc-table">
-        <thead><tr><th>方法</th><th>数据</th><th>结果</th></tr></thead>
+        <thead><tr><th>方法</th><th>文献</th><th>我们做了什么</th><th>本机结果</th></tr></thead>
         <tbody>
-          <tr><td>双目三角化 + 长重公式（论文 B 思想）</td><td>FishSizing Dataset B · Red Tag 海鲈 14 帧</td><td>体长 MAE 2.01 cm（6.9%），估重 175–247 g，无同尾实称</td></tr>
-          <tr><td>APT-SGBM + DMR-KDT 视差修复（论文 A）</td><td>同上双目左右帧</td><td>修复后掩膜视差覆盖率 100%，关键点可测</td></tr>
-          <tr><td>单目 + 参照物（Monkman / Biswas 路线）</td><td>文献</td><td>体长误差 ~3–5%，体重误差 ~10–20%</td></tr>
+          <tr>
+            <td>双目三角化 + 视差修复 + 关键点 3D 体长</td>
+            <td>Zhang 2025（论文 A）<br>Kylili 2026（论文 B）</td>
+            <td>独立实现校正 → SGBM 参数自适应 → KDT 视差修复 → 关键点深度 → 三角化</td>
+            <td>FishSizing Dataset B 海鲈 14 帧：三角化 MAE <b>3.12 cm</b>；视差修复后 <b>2.01 cm（6.9%）</b>；估重 175–247 g，无同尾实称</td>
+          </tr>
+          <tr>
+            <td>单目 + ArUco 四角 homography</td>
+            <td>Monkman 2019（Methods Ecol. Evol.）</td>
+            <td>ArUco 检测 → 四角 DLT 单应 → 鱼体端点映射到标定卡平面</td>
+            <td>6 张公开海鲈图 MAE <b>11.68 mm（2.85%）</b>；网页自动掩膜端点 374→389.8 mm（+4.2%）、430→437.9 mm（+1.8%）</td>
+          </tr>
+          <tr>
+            <td>掩膜 Feret 全长 + 长重公式</td>
+            <td>FishBase Bayesian（Froese 2014）</td>
+            <td>Fishial 分割 → 最大连通域 → Feret 直径 → W=a·L^b</td>
+            <td>鲫鱼 22.86 cm / 182.6 g，真值 22.6 cm / 176.4 g（+1.2% / +3.5%）</td>
+          </tr>
+          <tr>
+            <td>多帧 IoU 关联 + 中位数/IQR</td>
+            <td>ByteTrack 2022 / FishTally 2026（思路）</td>
+            <td>当前时刻附近 6 s 采 20 帧 → IoU≥0.3 关联 → MAD 剔除 → 中位数</td>
+            <td>鲫鱼中位 <b>22.78 cm</b>，IQR 22.77–22.83；大口黑鲈 40.84 cm（高 18%，举鱼/透视系统偏差）</td>
+          </tr>
+          <tr>
+            <td>通用鱼检测 + 分割</td>
+            <td>Fishial（Wye Foundation, MIT）</td>
+            <td>TorchScript → ONNX fp16，浏览器 WebGPU/WASM 推理</td>
+            <td>大口黑鲈量鱼板 0.937；DeepFish 9 张多鱼托盘图可检出多尾</td>
+          </tr>
         </tbody>
       </table>
-      <p class="muted small">详细数值见 <code>claude-track/repro/repro-results.json</code> 与 <code>notes/</code>。</p>
+
+      <h3>二、已实现但尚未在本数据上验证</h3>
+      <table class="doc-table">
+        <thead><tr><th>方法</th><th>文献</th><th>状态</th></tr></thead>
+        <tbody>
+          <tr><td>骨架/中轴弧长（弯曲鱼体）</td><td>AutoFish 2025（SKL 基线：Zhang-Suen + 多项式 + homography）</td><td>原型已写（Zhang-Suen + 最长路径）；直鱼上不如 Feret，弯曲鱼待 AutoFish 子集验证</td></tr>
+          <tr><td>鱼种自动分类</td><td>Heretix ConvNeXt-Tiny 40 类（MIT）；OzFish 507 种（CC BY 3.0 AU）</td><td>候选已选，未导出/未接入；当前仍为手动下拉</td></tr>
+          <tr><td>3 点以上标尺透视校正</td><td>1D projective / homography</td><td>未实现；无 ArUco 的量鱼板仍用单点比例尺</td></tr>
+        </tbody>
+      </table>
+
+      <h3>三、仅引用（未复现，不能当作我们的精度）</h3>
+      <table class="doc-table">
+        <thead><tr><th>工作</th><th>做法</th><th>文献报告</th><th>未复现原因</th></tr></thead>
+        <tbody>
+          <tr><td>Biswas 2024, Springer CCIS</td><td>单相机俯拍 + Mask R-CNN/YOLO + B 样条像素长度 + 长重回归</td><td>体长 3.32%，质量 12.24%</td><td>无公开代码/数据</td></tr>
+          <tr><td>MorphoCal 2026, Front. Mar. Sci.</td><td>单目 + 棋盘格标定 + YOLOv8 关键点（9 点）</td><td>—</td><td>需标定图与逐种关键点训练</td></tr>
+          <tr><td>RT-DETR + ARCore 2024, Fishes</td><td>手机 ToF 测距 + 11 种鱼</td><td>体长 &gt;95%，识别 96.5%</td><td>浏览器无 ToF/ARCore 深度</td></tr>
+          <tr><td>FishPose 2026</td><td>YOLOv8-Pose + 时序平滑，5 种</td><td>97.45%</td><td>需逐种关键点标注</td></tr>
+          <tr><td>BézierFusion 2025 / DePondFi'24</td><td>贝塞尔曲线拟合 / 公开关键点数据</td><td>—</td><td>未接入；数据可作后续训练</td></tr>
+          <tr><td>AutoFish 2025</td><td>实例分割 + 骨架 + 多项式 + homography，6 类</td><td>长度 MAE 0.62 cm（无遮挡）/1.38 cm（有遮挡）</td><td>骨架基线只做了原型；数据集 CC BY 4.0 可后续验证</td></tr>
+          <tr><td>Monkman 2019 ICES JMS</td><td>单目 action camera + fiducial marker + 视差校正</td><td>%MBE −0.6%</td><td>无公开代码；图像许可不允许公开搬运</td></tr>
+        </tbody>
+      </table>
+
+      <h3>四、两篇 2026 论文为什么不能直接支撑产品</h3>
+      <p class="muted small">
+        论文 A（Zhang 2025）：ZED 2 双目 + 棋盘格标定；体长来自视差三角化，掩膜只到 GrabCut + 最小外接矩形；只验证鲫鱼 1 种；
+        6.1 g MAE 来自 65 尾/130 图、图像级随机划分（同鱼泄漏风险），数据与代码未公开。
+        论文 B（Kylili 2026）：OAK-D RGB-D；ChArUco 只用于相机标定；3 个关键点；只验证金头鲷 1 种；
+        1.12% 是 100 图/193 尾的群体均值误差，不是逐尾体重误差。
+      </p>
+
+      <h3>参考文献</h3>
+      <p class="muted small refs">
+        <a href="https://doi.org/10.1016/j.aquaeng.2025.102535" target="_blank" rel="noopener">Zhang 2025, Aquacult. Eng. 110:102535</a> ·
+        <a href="https://doi.org/10.1016/j.aquaeng.2026.102705" target="_blank" rel="noopener">Kylili 2026, Aquacult. Eng. 113:102705</a> ·
+        <a href="https://doi.org/10.1111/2041-210X.13282" target="_blank" rel="noopener">Monkman 2019, Methods Ecol. Evol.</a> ·
+        <a href="https://doi.org/10.1093/icesjms/fsz030" target="_blank" rel="noopener">Monkman 2019, ICES J. Mar. Sci.</a> ·
+        <a href="https://doi.org/10.1111/jai.12299" target="_blank" rel="noopener">Froese, Thorson &amp; Reyes 2014（FishBase LWR）</a> ·
+        <a href="https://doi.org/10.1007/978-3-031-20047-2_1" target="_blank" rel="noopener">ByteTrack 2022</a> ·
+        <a href="https://doi.org/10.1016/j.softx.2026.102643" target="_blank" rel="noopener">FishTally 2026</a> ·
+        <a href="https://doi.org/10.1109/WACVW65960.2025.00174" target="_blank" rel="noopener">AutoFish 2025</a> ·
+        <a href="https://doi.org/10.3389/fmars.2022.944582" target="_blank" rel="noopener">OzFish 2022</a> ·
+        <a href="https://github.com/Wye-Foundation/Fishial-Fish-Identification" target="_blank" rel="noopener">Fishial（MIT）</a> ·
+        <a href="https://huggingface.co/Heretix/convnext-fish-classifier" target="_blank" rel="noopener">Heretix 40 类（MIT）</a>
+      </p>
+      <p class="muted small">详细数值见 <code>claude-track/repro/repro-results.json</code>、<code>notes/08-paper-gap-and-methods.md</code> 与 <code>validation/aruco-benchmark.json</code>。</p>
     </section>
   </main>
 
