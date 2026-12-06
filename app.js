@@ -50,6 +50,7 @@
 
   function loadScene(sc, el) {
     currentScene = sc; selected = null; galleryIndex = 0;
+    if (sc.type === "gallery" && sc.id === "deepfish" && window.DEEPFISH_DATA) sc.images = window.DEEPFISH_DATA;
     sceneStrip.querySelectorAll(".scene-card").forEach(c => c.classList.remove("active"));
     if (el) el.classList.add("active");
     sceneTag.textContent = sc.tag;
@@ -66,8 +67,13 @@
       buildImageStrip(sc);
       imageStrip.style.display = "flex";
       framePill.textContent = "图 1 / " + sc.images.length;
-      rpEmpty.textContent = "单目 + ArUco 参照物自动测长";
-      stageHint.textContent = "画面内 ArUco 标定卡 → 换算像素比例尺 → 自动测长 → 长重估重";
+      if (sc.id === "deepfish") {
+        rpEmpty.textContent = "DeepFish 公开数据集 · 托盘定标体长真值";
+        stageHint.textContent = "颜色框为数据集标注（鱼种 + 体长）；展示多鱼种与多鱼检测，鱼种识别与估重见上传页";
+      } else {
+        rpEmpty.textContent = "单目 + ArUco 参照物自动测长";
+        stageHint.textContent = "画面内 ArUco 标定卡 → 换算像素比例尺 → 自动测长 → 长重估重";
+      }
       renderGalleryPanel(sc.images[0]);
       still.onload = () => drawOverlay();
       drawOverlay();
@@ -218,6 +224,26 @@
   function drawGalleryOverlay(ctx, f) {
     const img = currentScene.images[galleryIndex];
     if (!img) return;
+    if (currentScene.id === "deepfish") {
+      const fishes = img.fishes || [];
+      const focus = fishes.filter(x => x.cls === img.focus);
+      fishes.forEach((fish) => {
+        const [bx, by, bw, bh] = fish.box;
+        const [x0, y0] = n2p(bx, by, f), [x1, y1] = n2p(bx + bw, by + bh, f);
+        const isFocus = fish.cls === img.focus;
+        ctx.strokeStyle = isFocus ? "rgba(79,156,255,.95)" : "rgba(245,184,77,.55)";
+        ctx.lineWidth = isFocus ? 2 : 1.1;
+        ctx.strokeRect(x0, y0, x1 - x0, y1 - y0);
+      });
+      // 只给重点鱼种加标签，避免 10+ 尾时文字重叠
+      focus.slice(0, 3).forEach((fish) => {
+        const [bx, by, bw, bh] = fish.box;
+        const [x0, y0] = n2p(bx, by, f);
+        chip(ctx, x0, Math.max(4, y0 - 26), `${fish.cls.replace(/_/g, " ")} · ${fish.size} cm`, "rgba(79,156,255,.95)");
+      });
+      chip(ctx, 8, 8, `DeepFish 标注 · ${fishes.length} 尾 / ${new Set(fishes.map(x => x.cls)).size} 种`, "rgba(245,184,77,.95)");
+      return;
+    }
     if (currentScene.id === "trout") {
       // 虹鳟：测长线（吻端→尾端）
       const [[ax, ay], [bx2, by2]] = img.measure;
@@ -418,6 +444,29 @@
         ${kv("估重误差", (werr >= 0 ? "+" : "") + fmt(werr, 1) + " g · " + fmt(werrPct, 1) + "%")}
         <div class="tagline">估重由体长经长重公式换算；本尾有同尾实称，可给出真实误差。</div>`));
       rpBody.appendChild(card("严谨性", `<div class="tagline">${s.summary.source}。</div>`));
+      return;
+    }
+    if (currentScene.id === "deepfish") {
+      const fishes = img.fishes || [];
+      const byCls = {};
+      fishes.forEach(x => { (byCls[x.cls] = byCls[x.cls] || []).push(x.size); });
+      const rows = Object.entries(byCls).sort((a, b) => b[1].length - a[1].length).map(([cls, sizes]) => {
+        const lo = Math.min(...sizes), hi = Math.max(...sizes);
+        return kv(cls.replace(/_/g, " "), `${sizes.length} 尾 · ${lo.toFixed(1)}–${hi.toFixed(1)} cm`);
+      }).join("");
+      rpBody.appendChild(card("数据集 · 这一帧", `
+        <div class="stat-tiles">
+          <div class="stat"><div class="label">标注鱼数</div><div class="value">${fishes.length}<small class="unit">尾</small></div></div>
+          <div class="stat"><div class="label">鱼种</div><div class="value">${Object.keys(byCls).length}<small class="unit">种</small></div></div>
+        </div>
+        ${kv("重点鱼种", img.focus.replace(/_/g, " "))}
+        <div class="tagline">体长来自 DeepFish 托盘尺寸定标（数据集真值），不是本页模型输出。</div>`));
+      rpBody.appendChild(card("逐种体长（数据集真值）", rows +
+        `<div class="tagline">同一帧内多尾鱼的逐尾体长；颜色框为数据集标注。</div>`));
+      rpBody.appendChild(card("关于这组素材", `
+        <div class="tagline">DeepFish（García-d'Urso et al. 2022, Zenodo 6475675, CC BY 4.0），
+        西班牙阿利坎特鱼市托盘图像，59 类、7,339 尾；本页只取 9 张有体长标注的图，已裁剪/缩放。
+        这些鱼种尚未配置 LWR，因此不显示估重；估重演示见海鲈/虹鳟场景。</div>`));
       return;
     }
     const lwr = lwrOf(s.species);

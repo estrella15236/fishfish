@@ -58,6 +58,17 @@ window.FISHFISH_DEMO = {
     // 已从公开站点下线（图片仅保留在本机 notes/local-assets/aruco-monkman/ 供验证）。
     // 对应的方法验证数字仍保留在「方法验证」页，但不再公开展示原图。
 
+    // ---------- 场景：多鱼种鱼市托盘（DeepFish 公开数据集）----------
+    {
+      id: "deepfish",
+      type: "gallery",
+      name: "多鱼种鱼市托盘 · 公开数据集",
+      tag: "DeepFish · CC BY 4.0 · 9 种 · 托盘定标体长真值",
+      poster: "assets/deepfish/7_06_21-B15.jpg",
+      speciesZh: "多鱼种",
+      images: []
+    },
+
     // ---------- 场景四：虹鳟 · 同尾实称对照 ----------
     {
       id: "trout",
