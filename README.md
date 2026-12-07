@@ -19,6 +19,7 @@ python -m http.server 8773 --bind 127.0.0.1 --directory claude-track/site
 - `app.js` —— 交互逻辑（播放、overlay 绘制、点选、结果面板、多帧图表）
 - `demo-data.js` —— 演示数据（真实算法输出，见下）
 - `assets/` —— 演示视频与封面
+- `vendor/` —— 第三方库本地副本（onnxruntime-web 1.20.1、js-aruco2 2.0.0）
 
 ## 数据说明（非虚构）
 

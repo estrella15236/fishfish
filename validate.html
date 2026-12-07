@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FishFish 批量验证</title>
+<style>
+  body { font-family: -apple-system, Segoe UI, sans-serif; background:#0b1512; color:#e6f1ee; margin:0; padding:24px; }
+  h1 { font-size: 20px; margin:0 0 6px; }
+  p, li { color:#9fb3ad; font-size:13px; line-height:1.6; }
+  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:16px 0; }
+  button { background:#3dd6c3; color:#04130f; border:0; border-radius:8px; padding:8px 14px; cursor:pointer; font-weight:600; }
+  button:disabled { opacity:.5; cursor:default; }
+  table { border-collapse:collapse; width:100%; font-size:12px; margin-top:16px; }
+  th, td { border-bottom:1px solid #223a33; padding:6px 8px; text-align:left; }
+  th { color:#9fb3ad; font-weight:600; }
+  .ok { color:#3dd6c3; } .bad { color:#ff6b6b; }
+  #v-summary { margin-top:14px; font-size:13px; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<h1>FishFish 批量验证</h1>
+<p>选择包含图片/视频与 <code>truth.csv</code> 的文件夹。验证跑的是站点自己的 <code>upload-infer.js</code>（FishCore），不是另外一套 Python 实现。</p>
+<p>truth.csv 表头：<code>file,frame_time_s,species_sci,true_length_mm,true_weight_g,scale_type,scale_value,fish_x,fish_y</code>；
+scale_type 支持 <code>aruco</code>（标定卡边长 mm）、<code>mmpx</code>（每像素毫米数）、<code>rect</code>（四点 x1;y1;...;wMm;hMm）。</p>
+
+<div class="row">
+  <input id="folder" type="file" webkitdirectory multiple />
+  <button id="run">开始验证</button>
+  <button id="download" disabled>下载结果 CSV</button>
+  <span id="v-status"></span>
+</div>
+<div id="v-summary"></div>
+<div style="overflow:auto"><table id="v-table"><thead></thead><tbody></tbody></table></div>
+
+<!-- upload-infer.js 需要的 DOM（隐藏） -->
+<div class="hidden">
+  <div id="dropzone"></div>
+  <input id="file-input" type="file" accept="video/*" />
+  <div id="upload-workspace" style="display:none">
+    <video id="upload-video" muted playsinline></video>
+    <canvas id="upload-canvas"></canvas>
+    <input id="upload-scrub" type="range" min="0" max="0" value="0" />
+    <button id="upload-detect"></button>
+    <button id="upload-analyze"></button>
+    <span id="upload-status"></span>
+    <div id="ref-tiers"></div>
+    <div class="marker-size"><input id="marker-mm" type="number" value="50" /></div>
+    <div class="manual-scale" id="manual-scale" style="display:none">
+      <button id="manual-start"></button><input id="manual-mm" type="number" /><button id="manual-apply"></button>
+    </div>
+    <div id="rect-scale" style="display:none">
+      <select id="rect-preset"><option value="85.60x53.98">卡</option><option value="297x210">A4</option><option value="custom">自定义</option></select>
+      <input id="rect-w" type="number" /><input id="rect-h" type="number" /><button id="rect-start"></button><span id="rect-info"></span>
+    </div>
+    <div id="ruler-scale" style="display:none">
+      <button id="ruler-start"></button><button id="ruler-done"></button><ul id="ruler-list"></ul><span id="ruler-info"></span>
+    </div>
+    <div id="laser-scale" style="display:none">
+      <input id="laser-mm" type="number" value="100" /><button id="laser-auto"></button><button id="laser-manual"></button><span id="laser-info"></span>
+    </div>
+    <span id="scale-info"></span>
+    <select id="species-select"></select><span id="species-lwr"></span>
+    <select id="weight-model"><option value="lwr">lwr</option><option value="custom">custom</option><option value="calibrated" disabled>calibrated</option></select>
+    <span id="custom-lwr" style="display:none"><input id="custom-a" /><input id="custom-b" /></span>
+    <span id="weight-model-note"></span>
+    <details id="calib-block"><summary>calib</summary>
+      <button id="calib-add"></button><button id="calib-export"></button><input id="calib-import" type="file" />
+      <span id="calib-info"></span><ul id="calib-list"></ul>
+    </details>
+    <div id="upload-results"></div>
+    <p id="upload-note"></p>
+  </div>
+</div>
+
+<script src="vendor/ort/ort.min.js"></script>
+<script src="vendor/aruco/cv.js"></script>
+<script src="vendor/aruco/aruco.js"></script>
+<script src="lwr-data.js"></script>
+<script src="upload-infer.js"></script>
+<script>
+(function () {
+  "use strict";
+  const folder = document.getElementById("folder");
+  const runBtn = document.getElementById("run");
+  const dlBtn = document.getElementById("download");
+  const statusEl = document.getElementById("v-status");
+  const summaryEl = document.getElementById("v-summary");
+  const table = document.getElementById("v-table");
+  const canvas = document.getElementById("upload-canvas");
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  let rows = [], results = [];
+
+  function parseCSV(text) {
+    const lines = text.replace(/\r/g, "").split("\n").filter(l => l.trim());
+    if (!lines.length) return [];
+    const parseLine = (line) => {
+      const out = []; let cur = "", q = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') { if (q && line[i + 1] === '"') { cur += '"'; i++; } else q = !q; }
+        else if (ch === "," && !q) { out.push(cur); cur = ""; }
+        else cur += ch;
+      }
+      out.push(cur);
+      return out;
+    };
+    const head = parseLine(lines[0]).map(s => s.trim());
+    return lines.slice(1).map(l => {
+      const cells = parseLine(l); const o = {};
+      head.forEach((h, i) => o[h] = (cells[i] ?? "").trim());
+      return o;
+    });
+  }
+
+  function loadFrame(file, frameTime) {
+    return new Promise(async (resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      try {
+        if (file.type.startsWith("image/") || /\.(jpe?g|png|webp|bmp)$/i.test(file.name)) {
+          const img = new Image();
+          img.src = url;
+          await img.decode();
+          canvas.width = img.naturalWidth; canvas.height = img.naturalHeight;
+          ctx.drawImage(img, 0, 0);
+          URL.revokeObjectURL(url);
+          resolve();
+          return;
+        }
+        const video = document.getElementById("upload-video");
+        video.src = url; video.muted = true;
+        await new Promise((res, rej) => {
+          video.onloadeddata = res;
+          video.onerror = () => rej(new Error("视频无法解码"));
+          setTimeout(res, 15000);
+        });
+        if (frameTime && isFinite(Number(frameTime))) {
+          video.currentTime = Number(frameTime);
+          await new Promise(res => { video.onseeked = res; setTimeout(res, 5000); });
+        }
+        canvas.width = video.videoWidth; canvas.height = video.videoHeight;
+        ctx.drawImage(video, 0, 0);
+        URL.revokeObjectURL(url);
+        resolve();
+      } catch (e) { URL.revokeObjectURL(url); reject(e); }
+    });
+  }
+
+  function makeScale(row) {
+    const t = (row.scale_type || "").toLowerCase();
+    const v = row.scale_value;
+    if (t === "mmpx") return { mmPerPx: Number(v) };
+    if (t === "aruco") {
+      const im = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const a = window.FishCore.findAruco(im, Number(v));
+      return a ? { H: a.H, mmPerPx: a.mmPerPx } : null;
+    }
+    if (t === "rect") {
+      const p = v.split(";").map(Number);
+      if (p.length < 10) return null;
+      const r = window.FishCore.homographyFromRect([[p[0], p[1]], [p[2], p[3]], [p[4], p[5]], [p[6], p[7]]], p[8], p[9]);
+      return r ? { H: r.H, mmPerPx: r.mmPerPx } : null;
+    }
+    return null;
+  }
+
+  function pct(err) { return err == null || !isFinite(err) ? "" : (err * 100).toFixed(1); }
+  function mean(a) { return a.length ? a.reduce((x, y) => x + y, 0) / a.length : null; }
+
+  runBtn.addEventListener("click", async () => {
+    const files = [...folder.files];
+    const truthFile = files.find(f => f.name.toLowerCase() === "truth.csv");
+    if (!truthFile) { statusEl.textContent = "缺少 truth.csv"; return; }
+    rows = parseCSV(await truthFile.text());
+    if (!rows.length) { statusEl.textContent = "truth.csv 没有数据行"; return; }
+    runBtn.disabled = true; dlBtn.disabled = true; results = [];
+    try {
+      statusEl.textContent = "加载模型…";
+      await window.FishCore.ensureModels();
+      const byName = {};
+      files.forEach(f => { byName[f.name] = f; byName[f.webkitRelativePath] = f; });
+      for (let i = 0; i < rows.length; i++) {
+        const row = rows[i];
+        statusEl.textContent = `验证 ${i + 1}/${rows.length}：${row.file}`;
+        const file = byName[row.file] || files.find(f => f.name === row.file);
+        if (!file) { results.push({ row, error: "找不到文件" }); continue; }
+        try {
+          await loadFrame(file, row.frame_time_s);
+          const dets = await window.FishCore.detectOnCanvas(canvas);
+          const scale = makeScale(row);
+          let det = null;
+          const fx = Number(row.fish_x), fy = Number(row.fish_y);
+          if (isFinite(fx) && row.fish_x !== "" && isFinite(fy) && row.fish_y !== "") {
+            const cand = dets.filter(d => fx >= d.x1 && fx <= d.x2 && fy >= d.y1 && fy <= d.y2);
+            if (cand.length) {
+              cand.sort((a, b) => (a.x2 - a.x1) * (a.y2 - a.y1) - (b.x2 - b.x1) * (b.y2 - b.y1));
+              det = cand[0];
+            }
+          }
+          if (!det && dets.length) {
+            det = dets.slice().sort((a, b) => (b.x2 - b.x1) * (b.y2 - b.y1) - (a.x2 - a.x1) * (a.y2 - a.y1))[0];
+          }
+          let m = null;
+          if (det && scale) m = window.FishCore.measure(det, scale);
+          const lenCm = m && m.lenMm ? m.lenMm / 10 : null;
+          const lwr = window.FISHFISH_LWR.find(x => x.sci === row.species_sci);
+          const wPred = (lwr && lenCm) ? lwr.a * Math.pow(lenCm, lwr.b) : null;
+          const trueLen = row.true_length_mm !== "" ? Number(row.true_length_mm) : null;
+          const trueW = row.true_weight_g !== "" ? Number(row.true_weight_g) : null;
+          const lwrOnly = (lwr && trueLen) ? lwr.a * Math.pow(trueLen / 10, lwr.b) : null;
+          results.push({
+            row, file: row.file, hit: !!m,
+            lenCm, trueLenCm: trueLen != null ? trueLen / 10 : null,
+            lenErr: (m && trueLen) ? (m.lenMm - trueLen) / trueLen : null,
+            wPred, trueW,
+            wErr: (wPred && trueW) ? (wPred - trueW) / trueW : null,
+            lwrOnlyErr: (lwrOnly && trueW) ? (lwrOnly - trueW) / trueW : null,
+            method: m ? m.method : "", warnings: m ? m.flags.map(f => f.text).join("；") : ""
+          });
+        } catch (e) {
+          results.push({ row, file: row.file, error: e.message });
+        }
+      }
+      render();
+      statusEl.textContent = "完成：" + results.length + " 行";
+      dlBtn.disabled = false;
+    } catch (e) {
+      statusEl.textContent = "失败：" + e.message;
+      console.error(e);
+    } finally {
+      runBtn.disabled = false;
+    }
+  });
+
+  function render() {
+    const head = ["文件", "命中", "估计体长 cm", "真实体长 cm", "体长误差 %", "估计体重 g", "真实体重 g", "体重误差 %", "公式本身误差 %", "方式", "警告/错误"];
+    table.querySelector("thead").innerHTML = "<tr>" + head.map(h => `<th>${h}</th>`).join("") + "</tr>";
+    table.querySelector("tbody").innerHTML = results.map(r => {
+      if (r.error) return `<tr><td>${r.file}</td><td class="bad">否</td><td colspan="9">${r.error}</td></tr>`;
+      return `<tr>
+        <td>${r.file}</td>
+        <td class="${r.hit ? "ok" : "bad"}">${r.hit ? "是" : "否"}</td>
+        <td>${r.lenCm != null ? r.lenCm.toFixed(2) : ""}</td>
+        <td>${r.trueLenCm != null ? r.trueLenCm.toFixed(2) : ""}</td>
+        <td>${pct(r.lenErr)}</td>
+        <td>${r.wPred != null ? r.wPred.toFixed(1) : ""}</td>
+        <td>${r.trueW != null ? r.trueW.toFixed(1) : ""}</td>
+        <td>${pct(r.wErr)}</td>
+        <td>${pct(r.lwrOnlyErr)}</td>
+        <td>${r.method || ""}</td>
+        <td>${r.warnings || ""}</td>
+      </tr>`;
+    }).join("");
+    const valid = results.filter(r => !r.error);
+    const hitRate = valid.length ? valid.filter(r => r.hit).length / valid.length : 0;
+    const lenErrs = valid.map(r => r.lenErr).filter(v => v != null && isFinite(v)).map(Math.abs);
+    const wErrs = valid.map(r => r.wErr).filter(v => v != null && isFinite(v)).map(Math.abs);
+    const lwrErrs = valid.map(r => r.lwrOnlyErr).filter(v => v != null && isFinite(v)).map(Math.abs);
+    const blocked = valid.filter(r => !r.hit).length;
+    summaryEl.innerHTML = `<b>汇总</b>：命中率 ${(hitRate * 100).toFixed(1)}%（${valid.filter(r => r.hit).length}/${valid.length}） · ` +
+      `体长 MAPE ${mean(lenErrs) != null ? (mean(lenErrs) * 100).toFixed(1) + "%" : "—"} · ` +
+      `体重 MAPE ${mean(wErrs) != null ? (mean(wErrs) * 100).toFixed(1) + "%" : "—"} · ` +
+      `公式本身 MAPE ${mean(lwrErrs) != null ? (mean(lwrErrs) * 100).toFixed(1) + "%" : "—"} · ` +
+      `未出具 ${blocked} 行`;
+    window.__validation = { hitRate, lenMape: mean(lenErrs), weightMape: mean(wErrs), lwrMape: mean(lwrErrs), blocked, n: valid.length };
+  }
+
+  dlBtn.addEventListener("click", () => {
+    const head = ["file", "hit", "len_cm", "true_len_cm", "len_err_pct", "weight_g", "true_weight_g", "weight_err_pct", "lwr_only_err_pct", "method", "warnings"];
+    const lines = [head.join(",")];
+    for (const r of results) {
+      if (r.error) { lines.push([r.file, "0", "", "", "", "", "", "", "", "", r.error].map(s => `"${String(s).replace(/"/g, '""')}"`).join(",")); continue; }
+      lines.push([
+        r.file, r.hit ? 1 : 0,
+        r.lenCm != null ? r.lenCm.toFixed(3) : "",
+        r.trueLenCm != null ? r.trueLenCm.toFixed(3) : "",
+        r.lenErr != null ? (r.lenErr * 100).toFixed(2) : "",
+        r.wPred != null ? r.wPred.toFixed(2) : "",
+        r.trueW != null ? r.trueW.toFixed(2) : "",
+        r.wErr != null ? (r.wErr * 100).toFixed(2) : "",
+        r.lwrOnlyErr != null ? (r.lwrOnlyErr * 100).toFixed(2) : "",
+        r.method, r.warnings
+      ].map(s => `"${String(s).replace(/"/g, '""')}"`).join(","));
+    }
+    const blob = new Blob([lines.join("\n")], { type: "text/csv" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "fishfish-validation.csv"; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  });
+})();
+</script>
+</body>
+</html>

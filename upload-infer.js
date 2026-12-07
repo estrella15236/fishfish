@@ -1,47 +1,39 @@
 /* FishFish 上传管线：Fishial 检测+分割（主）→ 旧模型（fallback）→ ArUco 比例尺 → 体长 → 选种 → 估重 */
 (function () {
   "use strict";
+  if (window.ort && ort.env && ort.env.wasm) ort.env.wasm.wasmPaths = new URL("vendor/ort/", document.baseURI).href;
   const IMG = 1024, NM = 32, CONF = 0.25, IOU = 0.45;
   const DET_IMG = 640, SEG_IMG = 416, DET_CONF = 0.25, DET_IOU = 0.45;
   const MEAN = [0.485, 0.456, 0.406], STD = [0.229, 0.224, 0.225];
 
-  // ---- 15 种鱼长重参数（FishBase 贝叶斯估计，Froese et al. 2014）----
-  const LWR = [
-    { zh: "欧洲海鲈", sci: "Dicentrarchus labrax", a: 0.00933, b: 3.02 },
-    { zh: "金头鲷", sci: "Sparus aurata", a: 0.01202, b: 3.02 },
-    { zh: "虹鳟", sci: "Oncorhynchus mykiss", a: 0.00933, b: 3.03 },
-    { zh: "尼罗罗非鱼", sci: "Oreochromis niloticus", a: 0.01778, b: 2.99 },
-    { zh: "鲤", sci: "Cyprinus carpio", a: 0.01778, b: 2.95 },
-    { zh: "鲫", sci: "Carassius carassius", a: 0.01349, b: 3.04 },
-    { zh: "金鱼", sci: "Carassius auratus", a: 0.01148, b: 3.04 },
-    { zh: "草鱼", sci: "Ctenopharyngodon idella", a: 0.00933, b: 3.09 },
-    { zh: "大口黑鲈", sci: "Micropterus salmoides", a: 0.01047, b: 3.08 },
-    { zh: "大西洋鲑", sci: "Salmo salar", a: 0.01023, b: 3.03 },
-    { zh: "斑点叉尾鮰", sci: "Ictalurus punctatus", a: 0.00525, b: 3.13 },
-    { zh: "大西洋鲭", sci: "Scomber scombrus", a: 0.00631, b: 3.07 },
-    { zh: "真鲷", sci: "Pagrus major", a: 0.01288, b: 3.03 },
-    { zh: "红笛鲷", sci: "Lutjanus campechanus", a: 0.01479, b: 2.96 },
-    { zh: "欧洲鳗鲡", sci: "Anguilla anguilla", a: 0.00095, b: 3.17 },
-    // DeepFish 地中海鱼种（FishBase Bayesian, TL, Ref 93245）
-    { zh: "纹首鮨", sci: "Serranus scriba", a: 0.00977, b: 3.04, range: "1.5–24.1 cm TL" },
-    { zh: "腋斑小鲷", sci: "Pagellus acarne", a: 0.01122, b: 3.05, range: "1.7–36.5 cm TL" },
-    { zh: "绯小鲷", sci: "Pagellus erythrinus", a: 0.01000, b: 3.01, range: "1.2–58.0 cm TL" },
-    { zh: "赤鲷", sci: "Pagrus pagrus", a: 0.01318, b: 3.02, range: "4.0–90.0 cm TL" },
-    { zh: "尾斑重牙鲷", sci: "Diplodus annularis", a: 0.01230, b: 3.06, range: "1.1–28.0 cm TL" },
-    { zh: "黑斑棒鲈", sci: "Spicara maena", a: 0.01096, b: 3.02, range: "3.2–26.0 cm TL" },
-    { zh: "丁卡扁隆头鱼", sci: "Symphodus tinca", a: 0.00933, b: 3.03, range: "2.1–42.5 cm TL" },
-    { zh: "石鲉", sci: "Scorpaena porcus", a: 0.01349, b: 3.02, range: "3.0–40.5 cm TL" },
-    { zh: "欧洲魣", sci: "Sphyraena sphyraena", a: 0.00759, b: 2.92, range: "8.5–93.2 cm TL" }
-  ];
+  // 唯一的长重参数表在 lwr-data.js（window.FISHFISH_LWR）
+  const LWR = window.FISHFISH_LWR;
+
+  function rangeWarning(s, lenCm) {
+    if (!s || lenCm == null) return "";
+    if (s.minCm != null && lenCm < s.minCm) return `体长 ${lenCm.toFixed(1)} cm 低于该公式适用下限 ${s.minCm} cm，体重不可信`;
+    if (s.maxCm != null && lenCm > s.maxCm) return `体长 ${lenCm.toFixed(1)} cm 超过该公式适用上限 ${s.maxCm} cm，体重不可信`;
+    return "";
+  }
 
   const $ = (s) => document.querySelector(s);
   const dropzone = $("#dropzone"), fileInput = $("#file-input");
   const workspace = $("#upload-workspace"), video = $("#upload-video"), canvas = $("#upload-canvas");
   const scrub = $("#upload-scrub"), detectBtn = $("#upload-detect"), status = $("#upload-status");
   const speciesSelect = $("#species-select"), speciesLwr = $("#species-lwr");
+  const weightModel = $("#weight-model"), customLwr = $("#custom-lwr"), customA = $("#custom-a"),
+    customB = $("#custom-b"), weightModelNote = $("#weight-model-note");
+  const calibAdd = $("#calib-add"), calibExport = $("#calib-export"), calibImport = $("#calib-import"),
+    calibInfo = $("#calib-info"), calibList = $("#calib-list");
   const results = $("#upload-results"), scaleInfo = $("#scale-info");
   const manualScale = $("#manual-scale"), manualMm = $("#manual-mm"), manualApply = $("#manual-apply");
   const markerMmInput = $("#marker-mm");
+  const rectScale = $("#rect-scale"), rectPreset = $("#rect-preset"), rectW = $("#rect-w"), rectH = $("#rect-h"),
+    rectStart = $("#rect-start"), rectInfo = $("#rect-info");
+  const rulerScale = $("#ruler-scale"), rulerStart = $("#ruler-start"), rulerDone = $("#ruler-done"),
+    rulerList = $("#ruler-list"), rulerInfo = $("#ruler-info");
+  const laserScale = $("#laser-scale"), laserMm = $("#laser-mm"), laserAuto = $("#laser-auto"),
+    laserManual = $("#laser-manual"), laserInfo = $("#laser-info");
 
   let detSession = null, segSession = null, legacySession = null;
   let arDetectors = [];   // 同时支持 DICT_ARUCO_ORIGINAL（demo/文献卡）与 ARUCO_MIP_36h12
@@ -49,16 +41,270 @@
   let scaleMmPerPx = null;    // 像素 -> 毫米（无 homography 时的兜底）
   let arucoH = null;          // 3×3 单应矩阵（原图像素 → 标定卡平面 mm）
   let arucoInfo = "";
+  let scaleSource = null;   // "aruco" | "manual" | null
+  let analyzing = false;
+  let detecting = false;
+  let lastTracks = null, lastTrackN = 0;
+  let lastQuality = null;
+  let videoNotes = "";
   let selectedFish = null;
   let manualPts = [];         // 手动定标两点（像素）
   let manualMode = false;     // 仅「开始标定」后，点击才被当作定标点
   const manualStart = $("#manual-start");
+  let rectMode = false, rectPts = [], rectPresetName = "";
+  let rulerMode = false, rulerPts = [], rulerFit = null;
+  let laserMode = false, laserPts = [];
+
+  function customParams() {
+    const a = Number(customA.value), b = Number(customB.value);
+    return (a > 0 && b > 0) ? { a, b } : null;
+  }
+  function weightParams(s) {
+    if (weightModel.value === "custom") {
+      const p = customParams();
+      return p ? { a: p.a, b: p.b, label: "自定义 a·L^b", warnRange: false } : null;
+    }
+    if (weightModel.value === "calibrated") return null; // T16 接入
+    if (!s) return null;
+    return { a: s.a, b: s.b, label: "长重公式", warnRange: true };
+  }
+  weightModel.addEventListener("change", () => {
+    customLwr.style.display = weightModel.value === "custom" ? "" : "none";
+    weightModelNote.textContent = weightModel.value === "custom"
+      ? "从 FishBase 物种页的 Length-weight 部分查 a、b（注意长度类型 TL/FL/SL）" : "";
+    if (selectedFish != null) renderResult(selectedFish);
+    else if (lastTracks) renderTracks(lastTracks, lastTrackN);
+  });
+  [customA, customB].forEach(el => el.addEventListener("input", () => {
+    if (selectedFish != null) renderResult(selectedFish);
+    else if (lastTracks) renderTracks(lastTracks, lastTrackN);
+  }));
+
+  // ---------- 本地标定（T16）----------
+  const CALIB_KEY = "fishfish-calib-v1";
+  let calibSamples = [];
+  let calibModel = null;
+
+  function solveLinear(A, b) {
+    const n = A.length;
+    const M = A.map((r, i) => r.concat([b[i]]));
+    for (let col = 0; col < n; col++) {
+      let piv = col;
+      for (let r = col + 1; r < n; r++) if (Math.abs(M[r][col]) > Math.abs(M[piv][col])) piv = r;
+      if (Math.abs(M[piv][col]) < 1e-12) return null;
+      [M[col], M[piv]] = [M[piv], M[col]];
+      for (let r = 0; r < n; r++) {
+        if (r === col) continue;
+        const f = M[r][col] / M[col][col];
+        for (let c = col; c <= n; c++) M[r][c] -= f * M[col][c];
+      }
+    }
+    return M.map((r, i) => r[n] / r[i]);
+  }
+  function ols(rows, y) {
+    if (!rows.length) return null;
+    const k = rows[0].length;
+    const M = Array.from({ length: k }, () => new Array(k).fill(0)), v = new Array(k).fill(0);
+    for (let i = 0; i < rows.length; i++) {
+      for (let a = 0; a < k; a++) {
+        v[a] += rows[i][a] * y[i];
+        for (let b = 0; b < k; b++) M[a][b] += rows[i][a] * rows[i][b];
+      }
+    }
+    return solveLinear(M, v);
+  }
+  function fitOne(type, samples) {
+    if (type === "A") {
+      const rows = [], y = [];
+      for (const s of samples) { if (!(s.lenCm > 0) || !(s.weightG > 0)) continue; rows.push([1, Math.log(s.lenCm)]); y.push(Math.log(s.weightG)); }
+      if (rows.length < 5) return null;
+      const p = ols(rows, y); if (!p) return null;
+      return { type, params: p, predict: (s) => (s.lenCm > 0 ? Math.exp(p[0]) * Math.pow(s.lenCm, p[1]) : null) };
+    }
+    if (type === "B") {
+      const rows = [], y = [];
+      for (const s of samples) { if (!(s.areaCm2 > 0) || !(s.weightG > 0)) continue; rows.push([1, Math.log(s.areaCm2)]); y.push(Math.log(s.weightG)); }
+      if (rows.length < 5) return null;
+      const p = ols(rows, y); if (!p) return null;
+      return { type, params: p, predict: (s) => (s.areaCm2 > 0 ? Math.exp(p[0]) * Math.pow(s.areaCm2, p[1]) : null) };
+    }
+    if (type === "C") {
+      const rows = [], y = [];
+      for (const s of samples) { if (!(s.lenCm > 0) || !(s.heightCm > 0) || !(s.weightG > 0)) continue; rows.push([1, Math.log(s.lenCm), Math.log(s.heightCm)]); y.push(Math.log(s.weightG)); }
+      if (rows.length < 8) return null;
+      const p = ols(rows, y); if (!p) return null;
+      return { type, params: p, predict: (s) => (s.lenCm > 0 && s.heightCm > 0 ? Math.exp(p[0] + p[1] * Math.log(s.lenCm) + p[2] * Math.log(s.heightCm)) : null) };
+    }
+    return null;
+  }
+  function looMape(fit) {
+    const errs = [];
+    for (let i = 0; i < calibSamples.length; i++) {
+      const rest = calibSamples.filter((_, j) => j !== i);
+      const m = fit.type === "A" ? fitOne("A", rest) : fit.type === "B" ? fitOne("B", rest) : fitOne("C", rest);
+      if (!m) continue;
+      const p = m.predict(calibSamples[i]);
+      if (p != null && calibSamples[i].weightG > 0) errs.push(Math.abs(p / calibSamples[i].weightG - 1) * 100);
+    }
+    if (!errs.length) return null;
+    const sorted = [...errs].sort((a, b) => a - b);
+    return { mape: errs.reduce((a, b) => a + b, 0) / errs.length, resid80: sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * 0.8))] / 100 };
+  }
+  function refitCalib() {
+    calibModel = null;
+    if (calibSamples.length >= 5) {
+      const candidates = [];
+      for (const type of ["A", "B", "C"]) {
+        const m = fitOne(type, calibSamples);
+        if (!m) continue;
+        const cv = looMape(m);
+        if (cv) candidates.push({ ...m, mape: cv.mape, resid80: cv.resid80 });
+      }
+      candidates.sort((a, b) => a.mape - b.mape);
+      calibModel = candidates[0] || null;
+    }
+    const opt = weightModel.querySelector('option[value="calibrated"]');
+    if (calibModel) {
+      opt.disabled = false;
+      opt.textContent = "本地标定（模型" + calibModel.type + "，MAPE " + calibModel.mape.toFixed(1) + "%）";
+      const p = calibModel.params;
+      const eq = calibModel.type === "A" ? `a=${Math.exp(p[0]).toFixed(5)}, b=${p[1].toFixed(3)}`
+        : calibModel.type === "B" ? `a=${Math.exp(p[0]).toFixed(5)}, b=${p[1].toFixed(3)}`
+          : `c0=${p[0].toFixed(3)}, c1=${p[1].toFixed(3)}, c2=${p[2].toFixed(3)}`;
+      calibInfo.textContent = "已拟合模型 " + calibModel.type + "（" + eq + "），留一交叉验证 MAPE " + calibModel.mape.toFixed(1) + "%";
+    } else {
+      opt.disabled = true;
+      opt.textContent = "本地标定（还差 " + Math.max(0, 5 - calibSamples.length) + " 个样本）";
+      if (weightModel.value === "calibrated") { weightModel.value = "lwr"; customLwr.style.display = "none"; }
+      calibInfo.textContent = calibSamples.length ? "样本不足 5 个，暂不拟合" : "";
+    }
+    renderCalibList();
+  }
+  function renderCalibList() {
+    calibList.innerHTML = calibSamples.map((s, i) =>
+      `<li>#${i + 1}: L=${s.lenCm != null ? s.lenCm.toFixed(2) : "—"} cm` +
+      (s.areaCm2 != null ? ` · A=${s.areaCm2.toFixed(1)} cm²` : "") +
+      (s.heightCm != null ? ` · H=${s.heightCm.toFixed(2)} cm` : "") +
+      ` · W=${s.weightG} g · ${s.species || "—"} <button class="ghost calib-del" data-i="${i}">删除</button></li>`
+    ).join("");
+    calibList.querySelectorAll(".calib-del").forEach(btn => btn.addEventListener("click", () => {
+      calibSamples.splice(Number(btn.dataset.i), 1);
+      saveCalib(); refitCalib();
+      if (selectedFish != null) renderResult(selectedFish);
+    }));
+  }
+  function saveCalib() { try { localStorage.setItem(CALIB_KEY, JSON.stringify(calibSamples)); } catch (e) { console.warn("标定样本保存失败", e); } }
+  function loadCalib() {
+    try {
+      const raw = localStorage.getItem(CALIB_KEY);
+      calibSamples = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(calibSamples)) calibSamples = [];
+    } catch (e) { calibSamples = []; }
+  }
+  calibAdd.addEventListener("click", () => {
+    if (selectedFish == null || !detections[selectedFish]) { calibInfo.textContent = "请先检测并点选一条鱼"; return; }
+    const d = detections[selectedFish];
+    const lenMm = detLengthMm(d);
+    if (!lenMm) { calibInfo.textContent = "这条鱼还没有体长（缺比例尺）"; return; }
+    const sh = shapeMetrics(d);
+    const v = prompt("这条鱼的实称体重（g）？");
+    if (v == null) return;
+    const w = Number(v);
+    if (!w || w <= 0) { calibInfo.textContent = "体重输入无效"; return; }
+    calibSamples.push({
+      lenCm: lenMm / 10,
+      areaCm2: sh.areaMm2 ? sh.areaMm2 / 100 : null,
+      heightCm: sh.heightMm ? sh.heightMm / 10 : null,
+      weightG: w,
+      species: speciesSelect.value,
+      time: new Date().toISOString()
+    });
+    saveCalib(); refitCalib();
+    const fitA = calibInfo.textContent;
+    calibInfo.textContent = "已加入样本（" + calibSamples.length + " 个）" + (fitA ? "；" + fitA : "") + "。标定样本必须与待测鱼同一鱼种、同一养殖条件";
+    if (selectedFish != null) renderResult(selectedFish);
+  });
+  calibExport.addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(calibSamples, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "fishfish-calib.json"; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  });
+  calibImport.addEventListener("change", (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const arr = JSON.parse(reader.result);
+        if (!Array.isArray(arr)) throw new Error("not array");
+        calibSamples = arr.filter(s => s && s.weightG > 0);
+        saveCalib(); refitCalib();
+        const fitI = calibInfo.textContent;
+        calibInfo.textContent = "已导入 " + calibSamples.length + " 个样本" + (fitI ? "；" + fitI : "");
+        if (selectedFish != null) renderResult(selectedFish);
+      } catch (err) { calibInfo.textContent = "导入失败：" + err.message; }
+    };
+    reader.readAsText(f);
+  });
+  function predictCalib(lenCm, areaCm2, heightCm) {
+    if (!calibModel) return null;
+    return calibModel.predict({ lenCm, areaCm2, heightCm });
+  }
+  function calibRangeCheck(lenCm) {
+    const lens = calibSamples.map(s => s.lenCm).filter(v => v != null);
+    if (!lens.length || lenCm == null) return null;
+    const lo = Math.min(...lens), hi = Math.max(...lens);
+    if (lenCm < lo * 0.9 || lenCm > hi * 1.1) return `体长 ${lenCm.toFixed(1)} cm 超出标定样本范围（${lo.toFixed(1)}–${hi.toFixed(1)} cm ±10%），外推不可靠`;
+    return null;
+  }
+
 
   // ---------- 模型加载 ----------
+  const CACHE = "fishfish-models-v1";
+
+  async function fetchWithProgress(path, label) {
+    if ("caches" in window) {
+      try {
+        const hit = await (await caches.open(CACHE)).match(path);
+        if (hit) { status.textContent = `从缓存载入${label}…`; return await hit.arrayBuffer(); }
+      } catch (e) { console.warn("读取模型缓存失败", e); }
+    }
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 180000);
+    try {
+      const resp = await fetch(path, { signal: ctrl.signal });
+      if (!resp.ok) throw new Error(path + " HTTP " + resp.status);
+      const total = Number(resp.headers.get("content-length")) || 0;
+      const reader = resp.body.getReader();
+      const chunks = []; let got = 0;
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        chunks.push(value); got += value.length;
+        status.textContent = `加载${label}：${(got / 1048576).toFixed(1)}${total ? " / " + (total / 1048576).toFixed(1) : ""} MB`;
+      }
+      const buf = new Uint8Array(got); let off = 0;
+      for (const c of chunks) { buf.set(c, off); off += c.length; }
+      if ("caches" in window) {
+        try { await (await caches.open(CACHE)).put(path, new Response(buf.slice(0), { headers: { "content-type": "application/octet-stream" } })); }
+        catch (e) { console.warn("模型缓存失败", e); }
+      }
+      return buf.buffer;
+    } finally { clearTimeout(timer); }
+  }
+
+  function showRetryButton() {
+    if (document.getElementById("retry-models")) return;
+    const b = document.createElement("button");
+    b.id = "retry-models"; b.className = "ctrl"; b.textContent = "重试加载模型";
+    b.addEventListener("click", () => { b.remove(); ensureModels(); });
+    // status 在 #upload-workspace 里，未选视频时不可见；把按钮放到始终可见的上传卡片底部
+    const anchor = document.getElementById("upload-note") || status;
+    anchor.parentNode.insertBefore(b, anchor.nextSibling);
+  }
+
   async function loadOnnx(path, label) {
-    const resp = await fetch(path);
-    if (!resp.ok) throw new Error(path + " HTTP " + resp.status);
-    const buf = await resp.arrayBuffer();
+    const buf = await fetchWithProgress(path, label);
     try {
       return await ort.InferenceSession.create(buf, { executionProviders: ["webgpu", "wasm"] });
     } catch (e) {
@@ -85,11 +331,19 @@
       status.textContent = "模型预热中…";
       await detSession.run({ [detSession.inputNames[0]]: new ort.Tensor("float32", new Float32Array(3 * DET_IMG * DET_IMG), [1, 3, DET_IMG, DET_IMG]) });
       await segSession.run({ [segSession.inputNames[0]]: new ort.Tensor("float32", new Float32Array(3 * SEG_IMG * SEG_IMG), [1, 3, SEG_IMG, SEG_IMG]) });
-      status.textContent = "模型就绪（Fishial 检测+分割）";
+      status.textContent = "模型就绪（Fishial 检测+分割）" + (videoNotes ? "；" + videoNotes : "");
     } catch (e) {
       console.warn("Fishial 模型加载失败，改用旧模型", e);
       status.textContent = "Fishial 加载失败，回退旧模型…";
-      try { await ensureLegacy(); } catch (e2) { status.textContent = "模型加载失败：" + e2.message; console.error(e2); }
+      try {
+        await ensureLegacy();
+        status.textContent = "已回退旧分割模型（Fishial 加载失败）";
+      } catch (e2) {
+        status.textContent = "模型加载失败：" + e2.message;
+        console.error(e2);
+        modelsPromise = null;
+        showRetryButton();
+      }
     }
   }
 
@@ -111,9 +365,13 @@
     });
     speciesSelect.addEventListener("change", () => {
       const s = LWR.find(x => x.sci === speciesSelect.value);
-      speciesLwr.textContent = s ? "W = " + s.a + "·L^" + s.b + "（L=cm, W=g）" : "";
+      speciesLwr.textContent = s
+        ? `W = ${s.a}·L^${s.b}（L=cm ${s.lengthType}，W=g）· 来源：${s.src} · ${s.status}`
+        : "";
       if (selectedFish != null) renderResult(selectedFish);
+      else if (lastTracks) renderTracks(lastTracks, lastTrackN);
     });
+    speciesSelect.dispatchEvent(new Event("change"));
   }
 
   // ---------- 文件上传 ----------
@@ -124,19 +382,64 @@
     const f = e.dataTransfer.files[0]; if (f) loadVideo(f);
   });
   fileInput.addEventListener("change", (e) => { if (e.target.files[0]) loadVideo(e.target.files[0]); });
+  video.addEventListener("error", () => {
+    status.textContent = "浏览器无法解码该视频（常见于 HEVC/H.265 编码的 iPhone 视频），请转成 H.264 mp4 后重试";
+  });
 
   function loadVideo(file) {
+    if (!file.type || !file.type.startsWith("video/")) { status.textContent = "请上传视频文件"; return; }
     ensureModels();
     // 换视频时清空上一段的状态，避免旧比例尺/旧选框/旧鱼种串到新视频
     detections = []; selectedFish = null; manualPts = []; manualMode = false;
-    scaleMmPerPx = null; arucoH = null; results.innerHTML = ""; scaleInfo.textContent = "";
+    scaleMmPerPx = null; arucoH = null; scaleSource = null; lastTracks = null; lastTrackN = 0;
+    results.innerHTML = ""; scaleInfo.textContent = "";
     manualApply.style.display = "none"; manualStart.textContent = "开始标定";
+    if (video.src && video.src.startsWith("blob:")) URL.revokeObjectURL(video.src);
     video.src = URL.createObjectURL(file);
     video.onloadedmetadata = () => {
       workspace.style.display = "block";
-      scrub.max = Math.max(0, Math.round(video.duration * 30) - 1);
-      drawFrame();
+      scrub.max = Math.max(0, Math.floor(video.duration * 100));
+      const base = [];
+      if (video.videoHeight < 720 && video.videoWidth < 720) base.push("分辨率低于 720p，体长误差会增大");
+      if (video.duration > 60) base.push("视频超过 60 秒，多帧分析只取当前时刻附近 6 秒");
+      if (video.duration < 1) base.push("视频过短");
+      videoNotes = base.join("；");
+      status.textContent = videoNotes || "视频已载入";
+      // 等第一帧真正解码后再算清晰度，否则 canvas 还是空白
+      const computeQ = () => {
+        drawFrame();
+        lastQuality = frameQuality(canvas);
+        window.__lastQuality = lastQuality;
+        const qn = [];
+        if (lastQuality.sharp < 30) qn.push("画面模糊或水体浑浊，体长误差会增大");
+        if (lastQuality.contrast < 20) qn.push("画面对比度过低");
+        if (qn.length) {
+          videoNotes = base.concat(qn).join("；");
+          status.textContent = videoNotes;
+        }
+      };
+      if (video.readyState >= 2) setTimeout(computeQ, 200);
+      else video.addEventListener("loadeddata", () => setTimeout(computeQ, 200), { once: true });
     };
+  }
+
+  // 清晰度/对比度：320 宽缩略图上的拉普拉斯方差与灰度标准差
+  function frameQuality(srcCanvas) {
+    const W = 320, H = Math.round(srcCanvas.height * W / srcCanvas.width);
+    const c = document.createElement("canvas"); c.width = W; c.height = H;
+    const g = c.getContext("2d", { willReadFrequently: true });
+    g.drawImage(srcCanvas, 0, 0, W, H);
+    const p = g.getImageData(0, 0, W, H).data, gray = new Float32Array(W * H);
+    for (let i = 0; i < W * H; i++) gray[i] = 0.299 * p[4 * i] + 0.587 * p[4 * i + 1] + 0.114 * p[4 * i + 2];
+    let sum = 0, sum2 = 0, n = 0, gs = 0, gs2 = 0;
+    for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
+      const i = y * W + x;
+      const lap = gray[i - 1] + gray[i + 1] + gray[i - W] + gray[i + W] - 4 * gray[i];
+      sum += lap; sum2 += lap * lap; n++; gs += gray[i]; gs2 += gray[i] * gray[i];
+    }
+    const sharp = sum2 / n - (sum / n) ** 2;
+    const contrast = Math.sqrt(gs2 / n - (gs / n) ** 2);
+    return { sharp, contrast };
   }
 
   // ---------- 取帧 ----------
@@ -147,12 +450,11 @@
     ctx.drawImage(video, 0, 0, w, h);
   }
   scrub.addEventListener("input", () => {
-    video.currentTime = (Number(scrub.value) + 0.5) / 30;
-    video.onseeked = () => { drawFrame(); clearDetections(); };
+    video.currentTime = Number(scrub.value) / 100;
   });
-  video.addEventListener("seeked", () => { drawFrame(); clearDetections(); });
+  video.addEventListener("seeked", () => { if (analyzing) return; drawFrame(); clearDetections(); });
 
-  function clearDetections() { detections = []; selectedFish = null; results.innerHTML = ""; drawOverlay(); }
+  function clearDetections() { detections = []; selectedFish = null; lastTracks = null; lastTrackN = 0; results.innerHTML = ""; drawOverlay(); }
 
   // ---------- 推理 ----------
   function letterbox(imageData, w, h) {
@@ -345,7 +647,10 @@
           const d = await segmentFishial(b, canvas, w, h);
           if (d) dets.push(d);
         }
-      } catch (e) { console.warn("Fishial 推理失败，回退旧模型", e); }
+      } catch (e) {
+        console.warn("Fishial 推理失败，回退旧模型", e);
+        status.textContent = "Fishial 推理失败，尝试旧模型…（" + e.message + "）";
+      }
     }
 
     if (dets.length === 0) {
@@ -362,17 +667,25 @@
   }
 
   async function detect() {
+    if (analyzing || detecting) return;
     if (!detSession && !legacySession) {
       await ensureModels();
       if (!detSession && !legacySession) { status.textContent = "模型加载失败，请刷新重试"; return; }
     }
-    status.textContent = "推理中…";
-    const { dets, engine, imageData } = await runDetection();
-    status.textContent = dets.length ? ("检测到 " + dets.length + " 条鱼（" + engine + "）") : "未检测到鱼（Fishial + 旧模型）";
+    detecting = true; detectBtn.disabled = true; analyzeBtn.disabled = true; scrub.disabled = true;
+    try {
+      status.textContent = "推理中…";
+      drawFrame();
+      lastQuality = frameQuality(canvas);
+      const { dets, engine, imageData } = await runDetection();
+      status.textContent = dets.length ? ("检测到 " + dets.length + " 条鱼（" + engine + "）") : "未检测到鱼（Fishial + 旧模型）";
 
-    detections = dets;
-    detectScale(imageData, canvas.width, canvas.height);
-    drawOverlay();
+      detections = dets;
+      detectScale(imageData, canvas.width, canvas.height);
+      drawOverlay();
+    } finally {
+      detecting = false; detectBtn.disabled = false; analyzeBtn.disabled = false; scrub.disabled = false;
+    }
   }
   detectBtn.addEventListener("click", detect);
 
@@ -383,27 +696,66 @@
   function seekTo(t) {
     return new Promise((resolve) => {
       const v = video;
-      const done = () => { v.removeEventListener("seeked", done); setTimeout(resolve, 60); };
+      const target = Math.min(Math.max(0, t), Math.max(0, v.duration - 0.05));
+      const finish = () => {
+        if (typeof v.requestVideoFrameCallback === "function") v.requestVideoFrameCallback(() => resolve());
+        else setTimeout(resolve, 120);
+        // 兜底：2 秒内没有回调也要 resolve，避免卡死
+        setTimeout(resolve, 2000);
+      };
+      if (Math.abs(v.currentTime - target) < 1e-3) { finish(); return; }
+      const done = () => { v.removeEventListener("seeked", done); finish(); };
       v.addEventListener("seeked", done);
-      v.currentTime = Math.min(Math.max(0, t), Math.max(0, v.duration - 0.05));
+      v.currentTime = target;
     });
   }
 
   function detLengthPx(d) {
-    if (!d._feret) d._feret = maskFeretPx(d.mask, d.bw, d.bh);
-    return d._feret.len * d.pxPerProto;
+    const g = fishGeometry(d);
+    return (g.useMid ? g.mid.len : g.feret.len) * d.pxPerProto;
   }
 
-  function detLengthMm(d) {
-    const f = d._feret || (d._feret = maskFeretPx(d.mask, d.bw, d.bh));
+  function detLengthMm(d, scale) {
+    const g = fishGeometry(d);
+    const line = g.useMid ? g.mid : g.feret;
+    const H = scale ? (scale.H || null) : arucoH;
+    const mmPerPx = scale ? (scale.mmPerPx || null) : scaleMmPerPx;
+    const ruler = scale ? (scale.ruler || null) : rulerFit;
     let mm = null;
-    if (arucoH && f.a && f.b) {
-      const toOrig = (p) => [d.maskX0 + p[0] * d.pxPerProto, d.maskY0 + p[1] * d.pxPerProto];
-      const p1 = applyHomography(arucoH, ...toOrig(f.a));
-      const p2 = applyHomography(arucoH, ...toOrig(f.b));
-      if (p1 && p2) mm = Math.hypot(p1[0] - p2[0], p1[1] - p2[1]);
+    const toOrig = (p) => [d.maskX0 + p[0] * d.pxPerProto, d.maskY0 + p[1] * d.pxPerProto];
+    if (H && line.a && line.b) {
+      if (g.useMid && line.path && line.path.length > 1) {
+        let sum = 0, ok = true;
+        for (let i = 1; i < line.path.length; i++) {
+          const p1 = applyHomography(H, ...toOrig(line.path[i - 1]));
+          const p2 = applyHomography(H, ...toOrig(line.path[i]));
+          if (!p1 || !p2) { ok = false; break; }
+          sum += Math.hypot(p1[0] - p2[0], p1[1] - p2[1]);
+        }
+        if (ok) mm = sum;
+      } else {
+        const p1 = applyHomography(H, ...toOrig(line.a));
+        const p2 = applyHomography(H, ...toOrig(line.b));
+        if (p1 && p2) mm = Math.hypot(p1[0] - p2[0], p1[1] - p2[1]);
+      }
     }
-    if (mm == null && scaleMmPerPx) mm = f.len * d.pxPerProto * scaleMmPerPx;
+    if (mm == null && ruler && line.a && line.b) {
+      if (g.useMid && line.path && line.path.length > 1) {
+        // 弯曲鱼：用鱼体中点附近的局部比例尺
+        const mid = line.path[Math.floor(line.path.length / 2)];
+        const [mx, my] = toOrig(mid);
+        const m1 = ruler.toMm(mx - 10, my), m2 = ruler.toMm(mx + 10, my);
+        if (m1 != null && m2 != null) {
+          const local = Math.abs(m2 - m1) / 20;
+          mm = line.len * d.pxPerProto * local;
+        }
+      } else {
+        const m1 = ruler.toMm(...toOrig(line.a));
+        const m2 = ruler.toMm(...toOrig(line.b));
+        if (m1 != null && m2 != null) mm = Math.abs(m2 - m1);
+      }
+    }
+    if (mm == null && mmPerPx) mm = line.len * d.pxPerProto * mmPerPx;
     return mm;
   }
 
@@ -422,14 +774,17 @@
   }
 
   async function analyzeVideo() {
+    if (analyzing || detecting) return;
     if (!detSession && !legacySession) {
       await ensureModels();
       if (!detSession && !legacySession) { status.textContent = "模型加载失败，请刷新重试"; return; }
     }
     if (!video.duration || !isFinite(video.duration)) { status.textContent = "视频还没加载完"; return; }
-    analyzeBtn.disabled = true; detectBtn.disabled = true;
+    analyzing = true;
+    analyzeBtn.disabled = true; detectBtn.disabled = true; scrub.disabled = true;
     video.pause();
-    const N = 20, dur = video.duration;
+    const startTime = video.currentTime;
+    const N = 30, dur = video.duration;
     // 只在当前时刻附近取窗：避免整段视频里机位/焦距/姿态变化让比例尺失效
     const center = Math.min(Math.max(video.currentTime || dur / 2, 0), dur);
     const win = Math.min(6, Math.max(2, dur * 0.25));
@@ -440,33 +795,48 @@
         const t = t0 + (t1 - t0) * (N === 1 ? 0 : i / (N - 1));
         status.textContent = "多帧分析 " + (i + 1) + "/" + N + "…";
         await seekTo(t);
-        const { dets } = await runDetection();
-        samples.push({ t, dets });
+        const { dets, imageData, w, h } = await runDetection();
+        // 每帧用自己的标定；手动定标跨帧沿用，不重复检测
+        if (scaleSource !== "manual") detectScale(imageData, w, h, true);
+        for (const d of dets) {
+          d._px = detLengthPx(d); d._mm = detLengthMm(d);
+          const sh = shapeMetrics(d);
+          d._h = sh.heightMm; d._a = sh.areaMm2;
+        }
+        samples.push({ t, dets, hasScale: dets.length ? dets.some(d => d._mm != null) : null });
       }
       status.textContent = "关联多帧轨迹…";
       const tracks = [];
       samples.forEach((s, fi) => {
-        for (const d of s.dets) {
-          let best = null, bestScore = 0;
-          for (const tr of tracks) {
-            if (fi - tr.lastFrame > 2) continue;
-            const score = boxIoU(tr.box, d);
-            if (score > bestScore) { bestScore = score; best = tr; }
-          }
-          if (best && bestScore >= 0.3) {
-            best.lengths.push(detLengthPx(d));
-            best.mms.push(detLengthMm(d));
-            best.box = d; best.lastFrame = fi; best.hits++;
-          } else {
-            tracks.push({ lengths: [detLengthPx(d)], mms: [detLengthMm(d)], box: d, lastFrame: fi, hits: 1, firstFrame: fi });
-          }
+        const pairs = [];
+        tracks.forEach((tr, ti) => {
+          if (fi - tr.lastFrame > 3) return;
+          s.dets.forEach((d, di) => {
+            const iouV = boxIoU(tr.box, d);
+            const cdist = Math.hypot((tr.box.x1 + tr.box.x2) / 2 - (d.x1 + d.x2) / 2, (tr.box.y1 + tr.box.y2) / 2 - (d.y1 + d.y2) / 2);
+            const diag = Math.hypot(tr.box.x2 - tr.box.x1, tr.box.y2 - tr.box.y1);
+            const near = cdist < 0.5 * diag;
+            if (iouV >= 0.2 || near) pairs.push({ ti, di, score: iouV + (near ? 0.1 : 0) });
+          });
+        });
+        pairs.sort((a, b) => b.score - a.score);
+        const usedT = new Set(), usedD = new Set();
+        for (const p of pairs) {
+          if (usedT.has(p.ti) || usedD.has(p.di)) continue;
+          usedT.add(p.ti); usedD.add(p.di);
+          const tr = tracks[p.ti], d = s.dets[p.di];
+          tr.lengths.push(d._px); tr.mms.push(d._mm); tr.heights.push(d._h); tr.areas.push(d._a);
+          tr.box = d; tr.lastFrame = fi; tr.hits++;
         }
+        s.dets.forEach((d, di) => {
+          if (!usedD.has(di)) tracks.push({ lengths: [d._px], mms: [d._mm], heights: [d._h], areas: [d._a], box: d, lastFrame: fi, hits: 1, firstFrame: fi });
+        });
       });
       const minHits = Math.max(2, Math.ceil(N * 0.2));
       const keep = tracks.filter(t => t.hits >= minHits).sort((a, b) => b.hits - a.hits);
       // MAD 离群帧剔除：只保留 |x-中位数| ≤ 2×MAD 的帧（lengths 与 mms 同步）
       for (const tr of keep) {
-        const pairs = tr.lengths.map((v, i) => ({ v, m: tr.mms[i] }));
+        const pairs = tr.lengths.map((v, i) => ({ v, m: tr.mms[i], h: tr.heights[i], a: tr.areas[i] }));
         const med = quantile(pairs.map(p => p.v), 0.5);
         const mad = quantile(pairs.map(p => Math.abs(p.v - med)), 0.5);
         if (mad > 1e-6) {
@@ -474,16 +844,23 @@
           if (inl.length >= Math.max(2, Math.ceil(pairs.length * 0.5))) {
             tr.lengths = inl.map(p => p.v);
             tr.mms = inl.map(p => p.m);
+            tr.heights = inl.map(p => p.h);
+            tr.areas = inl.map(p => p.a);
           }
         }
       }
       window.__fishTracks = keep.map(tr => ({ hits: tr.hits, lengths: tr.lengths.slice() }));
+      lastTracks = keep; lastTrackN = N;
       renderTracks(keep, N);
       status.textContent = keep.length ? ("多帧分析完成：" + keep.length + " 条轨迹（采样 " + N + " 帧）") : "多帧分析：没有稳定的鱼轨迹";
     } catch (e) {
       console.error(e); status.textContent = "多帧分析失败：" + e.message;
     } finally {
-      analyzeBtn.disabled = false; detectBtn.disabled = false;
+      // 回跳期间保持 analyzing=true，避免全局 seeked 监听器清空刚算出的轨迹和结果
+      await seekTo(startTime);
+      analyzing = false;
+      analyzeBtn.disabled = false; detectBtn.disabled = false; scrub.disabled = false;
+      drawFrame(); drawOverlay();
     }
   }
   if (analyzeBtn) analyzeBtn.addEventListener("click", analyzeVideo);
@@ -491,66 +868,128 @@
   function renderTracks(tracks, N) {
     const s = LWR.find(x => x.sci === speciesSelect.value);
     if (!tracks.length) { results.innerHTML = ""; return; }
+    const wp = weightParams(s);
+    const allNoScale = tracks.every(tr => tr.mms.every(v => v == null));
     let html = `<div class="card"><h3>多帧分析</h3><div class="tagline">采样当前时刻附近 ${N} 帧；按 IoU≥0.3 关联同一尾鱼；长度取中位数，区间为 IQR。要求机位/焦距固定、鱼与参照物共面，否则比例尺会失效。</div></div>`;
+    if (allNoScale) html += `<div class="card"><div class="warn">⚠ 所有采样帧都没有比例尺：请在画面中放置 ArUco 标定卡，或先手动两点定标</div></div>`;
+    if (weightModel.value === "custom" && !wp) html += `<div class="card"><div class="warn">⚠ 自定义 a、b 未填写或不合法，无法用自定义模型估重</div></div>`;
     tracks.forEach((tr, i) => {
       const px = tr.lengths;
-      const medPx = quantile(px, 0.5), q1Px = quantile(px, 0.25), q3Px = quantile(px, 0.75);
+      const medPx = quantile(px, 0.5);
       const usable = tr.mms.filter(v => v != null);
       const medMm = usable.length ? quantile(usable, 0.5) : null;
       const q1Mm = usable.length ? quantile(usable, 0.25) : null;
       const q3Mm = usable.length ? quantile(usable, 0.75) : null;
       const medCm = medMm != null ? medMm / 10 : null;
-      const medW = (medCm && s) ? s.a * Math.pow(medCm, s.b) : null;
-      const wLo = (q1Mm != null && s) ? s.a * Math.pow(q1Mm / 10, s.b) : null;
-      const wHi = (q3Mm != null && s) ? s.a * Math.pow(q3Mm / 10, s.b) : null;
+      const hs = tr.heights.filter(v => v != null), as = tr.areas.filter(v => v != null);
+      const medH = hs.length ? quantile(hs, 0.5) : null;
+      const h1 = hs.length ? quantile(hs, 0.25) : null, h3 = hs.length ? quantile(hs, 0.75) : null;
+      const medA = as.length ? quantile(as, 0.5) : null;
+      const a1 = as.length ? quantile(as, 0.25) : null, a3 = as.length ? quantile(as, 0.75) : null;
+      let medW = null, wLo = null, wHi = null;
+      if (weightModel.value === "calibrated" && calibModel && medCm) {
+        medW = predictCalib(medCm, medA != null ? medA / 100 : null, medH != null ? medH / 10 : null);
+        if (medW) { const r = calibModel.resid80; wLo = medW * (1 - r); wHi = medW * (1 + r); }
+      } else if (medCm && wp) {
+        medW = wp.a * Math.pow(medCm, wp.b);
+        if (q1Mm != null) wLo = wp.a * Math.pow(q1Mm / 10, wp.b);
+        if (q3Mm != null) wHi = wp.a * Math.pow(q3Mm / 10, wp.b);
+      }
+      const warn = (wp && wp.warnRange) ? rangeWarning(s, medCm) : "";
       html += `<div class="card"><h3>轨迹 #${i + 1} · ${tr.hits}/${N} 帧</h3>
         <div class="stat-tiles">
           <div class="stat"><div class="label">体长中位数</div><div class="value">${medCm != null ? medCm.toFixed(2) : "—"}<small class="unit">cm</small></div></div>
           <div class="stat"><div class="label">单帧中位像素</div><div class="value">${medPx.toFixed(0)}<small class="unit">px</small></div></div>
         </div>
         ${q1Mm != null ? kv("体长 IQR", (q1Mm / 10).toFixed(2) + "–" + (q3Mm / 10).toFixed(2) + " cm") : ""}
+        ${medH != null ? kv("体高中位数", (medH / 10).toFixed(2) + " cm" + (h1 != null ? "（IQR " + (h1 / 10).toFixed(2) + "–" + (h3 / 10).toFixed(2) + "）" : "")) : ""}
+        ${medA != null ? kv("侧面积中位数", (medA / 100).toFixed(2) + " cm²" + (a1 != null ? "（IQR " + (a1 / 100).toFixed(2) + "–" + (a3 / 100).toFixed(2) + "）" : "")) : ""}
         ${medW ? kv("估重中位数", medW.toFixed(1) + " g") : ""}
         ${wLo && wHi ? kv("估重 IQR", wLo.toFixed(1) + "–" + wHi.toFixed(1) + " g") : ""}
         ${kv("鱼种", s ? s.zh : "未选")}
-        <div class="tagline">${tr.mms.some(v => v == null) ? "部分帧无比例尺，仅统计有效帧。" : ""}体重由 W=a·L^b 推导，仅为估计值。</div>
+        ${kv("估重模型", wp ? wp.label : "—")}
+        ${warn ? `<div class="warn">⚠ ${warn}</div>` : ""}
+        <div class="tagline">画面中虚线框 #${i + 1} 为该轨迹最后一次出现的位置。${tr.mms.some(v => v == null) ? "部分帧无比例尺，仅统计有效帧。" : ""}体重由模型推导，仅为估计值。</div>
       </div>`;
     });
     results.innerHTML = html;
   }
 
-  // ---------- 比例尺（ArUco homography + 手动）----------
-  function detectScale(imageData, w, h) {
-    scaleMmPerPx = null; arucoH = null; arucoInfo = ""; scaleInfo.textContent = "";
-    // 检测完成/无 marker 时，手动面板都应可见（修复“有 marker 帧上仍被当定标点”的旧 bug）
-    manualScale.style.display = "block";
-    if (!arDetectors.length) {
-      scaleInfo.textContent = "ArUco 检测器不可用 —— 请手动两点定标";
-      return;
-    }
-    // 只接受低汉明距离、尺寸合理的 marker，避免把纹理/文字误判成标定卡（ARUCO_MIP_36h12 默认 tau=12 过于宽松）
+  function findAruco(imageData, markerMm) {
+    if (!arDetectors.length) return null;
     const markers = arDetectors.flatMap(d => d.detect(imageData)).filter((m) => {
       const c = sortCorners(m.corners);
       const sides = [dist(c[0], c[1]), dist(c[1], c[2]), dist(c[2], c[3]), dist(c[3], c[0])];
       const minSide = Math.min(...sides), maxSide = Math.max(...sides);
       return (m.hammingDistance == null || m.hammingDistance <= 2) && minSide >= 24 && maxSide / minSide <= 1.6;
     });
-    if (markers.length) {
-      const m = markers[0];
-      const markerMm = Number(markerMmInput.value) || 50;
-      const c = sortCorners(m.corners);
-      const square = [[0, 0], [markerMm, 0], [markerMm, markerMm], [0, markerMm]];
-      const H = solveHomography(c.map(p => [p.x, p.y]), square);
-      if (H) {
-        arucoH = H;
-        const side = (dist(c[0], c[1]) + dist(c[1], c[2]) + dist(c[2], c[3]) + dist(c[3], c[0])) / 4;
-        scaleMmPerPx = markerMm / side;   // 仅作显示与兜底
-        arucoInfo = "ArUco id=" + m.id;
-        scaleInfo.textContent = "✅ 检测到 ArUco 标定卡 id=" + m.id + "（边长 " + markerMm + " mm）：已用四角单应把鱼体端点映射到标定卡平面，斜拍会做透视纠正。";
-      } else {
-        scaleInfo.textContent = "检测到 ArUco 标定卡，但四角单应求解失败 —— 请手动两点定标";
-      }
+    if (!markers.length) return null;
+    const m = markers[0];
+    const rect = homographyFromRect(m.corners, markerMm, markerMm);
+    return rect ? { H: rect.H, mmPerPx: rect.mmPerPx, id: m.id } : null;
+  }
+
+  async function detectOnCanvas(cv) {
+    const w = cv.width, h = cv.height;
+    const imageData = cv.getContext("2d").getImageData(0, 0, w, h);
+    let dets = [];
+    if (detSession && segSession) {
+      try {
+        const boxes = await detectFishial(imageData, w, h);
+        for (const b of boxes) {
+          const d = await segmentFishial(b, cv, w, h);
+          if (d) dets.push(d);
+        }
+      } catch (e) { console.warn("Fishial 推理失败，回退旧模型", e); }
+    }
+    if (dets.length === 0) {
+      await ensureLegacy();
+      dets = await detectLegacy(imageData, w, h);
+    }
+    return dets;
+  }
+
+  function measure(d, scale) {
+    const g = fishGeometry(d);
+    const mm = detLengthMm(d, scale || null);
+    const sh = shapeMetrics(d, scale || null);
+    return {
+      lenMm: mm,
+      lenPx: detLengthPx(d),
+      method: g.useMid ? "midline" : "feret",
+      heightMm: sh.heightMm,
+      areaMm2: sh.areaMm2,
+      flags: []
+    };
+  }
+
+  // ---------- 比例尺（ArUco homography + 手动）----------
+  function detectScale(imageData, w, h, quiet) {
+    // 只有 ArUco 定标需要逐帧重找；矩形/刻度尺/激光/手动定标跨帧沿用
+    if (scaleSource === "aruco") { arucoH = null; arucoInfo = ""; }
+    if (!arDetectors.length) {
+      if (!quiet) scaleInfo.textContent = "ArUco 检测器不可用 —— 请手动两点定标";
+      return;
+    }
+    const markerMm = Number(markerMmInput.value) || 50;
+    const found = findAruco(imageData, markerMm);
+    if (found) {
+      arucoH = found.H;
+      scaleMmPerPx = found.mmPerPx;
+      scaleSource = "aruco";
+      arucoInfo = "ArUco id=" + found.id;
+      if (!quiet) scaleInfo.textContent = "✅ 检测到 ArUco 标定卡 id=" + found.id + "（边长 " + markerMm + " mm）：已用四角单应把鱼体端点映射到标定卡平面，斜拍会做透视纠正。";
+    } else if (scaleSource === "rect") {
+      if (!quiet) scaleInfo.textContent = "本帧未检测到 ArUco，沿用矩形参照物定标（四点单应）";
+    } else if (scaleSource === "ruler" && rulerFit) {
+      if (!quiet) scaleInfo.textContent = "沿用刻度尺定标（拟合误差 " + rulerFit.maxResid.toFixed(1) + " mm）";
+    } else if (scaleSource === "laser") {
+      if (!quiet) scaleInfo.textContent = "沿用激光标尺 " + scaleMmPerPx.toFixed(4) + " mm/像素";
+    } else if (scaleSource === "manual") {
+      if (!quiet) scaleInfo.textContent = "本帧未检测到 ArUco，沿用手动定标 " + scaleMmPerPx.toFixed(4) + " mm/像素";
     } else {
-      scaleInfo.textContent = "未检测到 ArUco 标定卡 —— 可手动两点定标，或跳过（只出相对尺寸）";
+      scaleMmPerPx = null; scaleSource = null;
+      if (!quiet) scaleInfo.textContent = "未检测到 ArUco 标定卡 —— 可手动两点定标，或跳过（只出相对尺寸）";
     }
   }
   function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
@@ -570,21 +1009,189 @@
     scaleInfo.textContent = "手动定标中：请在画面里点两个已知距离的点（再点一次「开始标定」可取消）。";
     drawOverlay();
   });
-  canvas.addEventListener("click", (e) => {
-    if (!manualMode) { clickFish(e); return; }
+  function canvasPoint(e) {
     const r = canvas.getBoundingClientRect();
-    const px = (e.clientX - r.left) * canvas.width / r.width, py = (e.clientY - r.top) * canvas.height / r.height;
-    manualPts.push({ x: px, y: py });
+    return { x: (e.clientX - r.left) * canvas.width / r.width, y: (e.clientY - r.top) * canvas.height / r.height };
+  }
+
+  // ---- 已知尺寸矩形（T13a）----
+  function rectDims() {
+    if (rectPreset.value === "custom") return [Number(rectW.value), Number(rectH.value)];
+    const [w, h] = rectPreset.value.split("x").map(Number);
+    return [w, h];
+  }
+  function validQuad(pts) {
+    let sign = 0;
+    for (let i = 0; i < 4; i++) {
+      const a = pts[i], b = pts[(i + 1) % 4], c = pts[(i + 2) % 4];
+      const cr = (b.x - a.x) * (c.y - b.y) - (b.y - a.y) * (c.x - b.x);
+      if (Math.abs(cr) < 1e-6) return false;
+      const s = Math.sign(cr);
+      if (sign && s !== sign) return false;
+      sign = s;
+    }
+    const side = (i) => Math.hypot(pts[i].x - pts[(i + 1) % 4].x, pts[i].y - pts[(i + 1) % 4].y);
+    const s0 = side(0), s1 = side(1), s2 = side(2), s3 = side(3);
+    if (Math.min(s0, s1, s2, s3) < 30) return false;
+    const r1 = s0 / s2, r2 = s1 / s3;
+    return r1 >= 0.5 && r1 <= 2 && r2 >= 0.5 && r2 <= 2;
+  }
+  rectPreset.addEventListener("change", () => {
+    const custom = rectPreset.value === "custom";
+    rectW.style.display = custom ? "" : "none";
+    rectH.style.display = custom ? "" : "none";
+  });
+  rectStart.addEventListener("click", () => {
+    rectMode = true; rectPts = []; manualMode = false; rulerMode = false; laserMode = false;
+    rectInfo.textContent = "已点击 0/4 个角";
+    scaleInfo.textContent = "矩形定标中：请依次点击参照物四个角（顺序不限）";
+    drawOverlay();
+  });
+  function handleRectClick(e) {
+    rectPts.push(canvasPoint(e));
+    rectInfo.textContent = "已点击 " + rectPts.length + "/4 个角";
+    drawOverlay();
+    if (rectPts.length < 4) return;
+    const [wMm, hMm] = rectDims();
+    if (!wMm || !hMm) { rectInfo.textContent = "请先填写矩形的长和宽（mm）"; rectPts = []; drawOverlay(); return; }
+    if (!validQuad(rectPts)) { rectInfo.textContent = "四点不构成合理凸四边形（或边太短），请重新点击"; rectPts = []; drawOverlay(); return; }
+    const r = homographyFromRect(rectPts, wMm, hMm);
+    if (!r) { rectInfo.textContent = "单应求解失败，请重新点击"; rectPts = []; return; }
+    arucoH = r.H; scaleMmPerPx = r.mmPerPx; scaleSource = "rect"; arucoInfo = "矩形参照物";
+    rectPresetName = rectPreset.options[rectPreset.selectedIndex].text.split("（")[0];
+    rectMode = false;
+    rectInfo.textContent = "✅ 矩形定标完成：" + wMm + "×" + hMm + " mm，比例尺 " + r.mmPerPx.toFixed(4) + " mm/像素";
+    scaleInfo.textContent = "✅ 矩形参照物定标：四点单应，斜拍会做透视纠正";
+    if (selectedFish != null) renderResult(selectedFish);
+    drawOverlay();
+  }
+
+  // ---- 刻度尺 / 量鱼板（T13b）----
+  rulerStart.addEventListener("click", () => {
+    rulerMode = true; rulerPts = []; rulerList.innerHTML = ""; rulerDone.disabled = true;
+    manualMode = false; rectMode = false; laserMode = false;
+    rulerInfo.textContent = "已点 0 个刻度";
+    scaleInfo.textContent = "刻度尺定标中：沿尺子点击刻度并输入读数（mm）";
+    drawOverlay();
+  });
+  function handleRulerClick(e) {
+    const p = canvasPoint(e);
+    const v = prompt("这个刻度的读数（mm）？");
+    if (v == null) return;
+    const mm = Number(v);
+    if (!v.trim() || !isFinite(mm)) { rulerInfo.textContent = "读数无效，已忽略这个点"; return; }
+    rulerPts.push({ x: p.x, y: p.y, mm });
+    rulerList.innerHTML = rulerPts.map((q, i) => `<li>#${i + 1}: ${q.mm} mm @ (${q.x.toFixed(0)}, ${q.y.toFixed(0)})</li>`).join("");
+    rulerDone.disabled = rulerPts.length < 3;
+    rulerInfo.textContent = "已点 " + rulerPts.length + " 个刻度";
+    drawOverlay();
+  }
+  rulerDone.addEventListener("click", () => {
+    if (rulerPts.length < 3) return;
+    const fit = fitRuler(rulerPts);
+    if (!fit) { rulerInfo.textContent = "拟合失败：请检查刻度读数"; return; }
+    rulerFit = fit; scaleSource = "ruler"; arucoH = null; scaleMmPerPx = null; rulerMode = false;
+    rulerInfo.textContent = "✅ 刻度尺定标完成，最大拟合残差 " + fit.maxResid.toFixed(2) + " mm" + (fit.maxResid > 3 ? "（建议重新点选）" : "");
+    scaleInfo.textContent = rulerInfo.textContent;
+    if (selectedFish != null) renderResult(selectedFish);
+    drawOverlay();
+  });
+
+  // ---- 平行激光标尺（T13c）----
+  function findLaserSpots(imageData) {
+    const W = 320, H = Math.round(imageData.height * W / imageData.width);
+    const c = document.createElement("canvas"); c.width = W; c.height = H;
+    const g = c.getContext("2d", { willReadFrequently: true });
+    const tmp = document.createElement("canvas"); tmp.width = imageData.width; tmp.height = imageData.height;
+    tmp.getContext("2d").putImageData(imageData, 0, 0);
+    g.drawImage(tmp, 0, 0, W, H);
+    const p = g.getImageData(0, 0, W, H).data;
+    const mask = new Uint8Array(W * H);
+    for (let i = 0; i < W * H; i++) {
+      const r = p[4 * i], gg = p[4 * i + 1], b = p[4 * i + 2];
+      if ((r > 200 && r - gg > 80 && r - b > 80) || (gg > 200 && gg - r > 80 && gg - b > 60)) mask[i] = 1;
+    }
+    const label = new Int32Array(W * H).fill(-1), stack = new Int32Array(W * H), comps = [];
+    let next = 0;
+    for (let i = 0; i < mask.length; i++) {
+      if (!mask[i] || label[i] >= 0) continue;
+      let top = 0, count = 0, sx = 0, sy = 0;
+      stack[top++] = i; label[i] = next;
+      while (top) {
+        const q = stack[--top]; count++; sx += q % W; sy += (q / W) | 0;
+        const x = q % W, y = (q / W) | 0;
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+          if (!dx && !dy) continue;
+          const nx = x + dx, ny = y + dy;
+          if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
+          const k = ny * W + nx;
+          if (mask[k] && label[k] < 0) { label[k] = next; stack[top++] = k; }
+        }
+      }
+      comps.push({ area: count, x: sx / count, y: sy / count });
+      next++;
+    }
+    comps.sort((a, b) => b.area - a.area);
+    return comps.slice(0, 2).filter(cp => cp.area >= 3).map(cp => ({ x: cp.x * imageData.width / W, y: cp.y * imageData.height / H }));
+  }
+  laserAuto.addEventListener("click", () => {
+    drawFrame();
+    const im = canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height);
+    const spots = findLaserSpots(im);
+    const mm = Number(laserMm.value) || 100;
+    if (spots.length < 2) { laserInfo.textContent = "没有找到两个光点，请点「手动点光点」"; return; }
+    const dPx = Math.hypot(spots[0].x - spots[1].x, spots[0].y - spots[1].y);
+    if (dPx < 5) { laserInfo.textContent = "两个光点太近，无法定标"; return; }
+    scaleMmPerPx = mm / dPx; scaleSource = "laser"; arucoH = null;
+    laserInfo.textContent = "✅ 激光标尺：间距 " + mm + " mm / " + dPx.toFixed(0) + " px = " + scaleMmPerPx.toFixed(4) + " mm/像素";
+    scaleInfo.textContent = laserInfo.textContent;
+    if (selectedFish != null) renderResult(selectedFish);
+  });
+  laserManual.addEventListener("click", () => {
+    laserMode = true; laserPts = []; manualMode = false; rectMode = false; rulerMode = false;
+    laserInfo.textContent = "请点击两个激光光点（0/2）";
+  });
+  function handleLaserClick(e) {
+    laserPts.push(canvasPoint(e));
+    laserInfo.textContent = "请点击两个激光光点（" + laserPts.length + "/2）";
+    drawOverlay();
+    if (laserPts.length < 2) return;
+    const mm = Number(laserMm.value) || 100;
+    const dPx = Math.hypot(laserPts[0].x - laserPts[1].x, laserPts[0].y - laserPts[1].y);
+    laserMode = false;
+    if (dPx < 5) { laserInfo.textContent = "两点太近，请重新点"; laserPts = []; return; }
+    scaleMmPerPx = mm / dPx; scaleSource = "laser"; arucoH = null;
+    laserInfo.textContent = "✅ 激光标尺：间距 " + mm + " mm / " + dPx.toFixed(0) + " px = " + scaleMmPerPx.toFixed(4) + " mm/像素";
+    scaleInfo.textContent = laserInfo.textContent;
+    if (selectedFish != null) renderResult(selectedFish);
+    drawOverlay();
+  }
+
+  canvas.addEventListener("click", (e) => {
+    if (rectMode) { handleRectClick(e); return; }
+    if (rulerMode) { handleRulerClick(e); return; }
+    if (laserMode) { handleLaserClick(e); return; }
+    if (!manualMode) { clickFish(e); return; }
+    const p = canvasPoint(e);
+    manualPts.push(p);
     if (manualPts.length >= 2) { manualApply.style.display = "inline-block"; manualMode = false; manualStart.textContent = "重新标定"; }
     drawOverlay();
   });
+
+  // 切换参照物方案时清除未完成的点
+  document.querySelectorAll("#ref-tiers .ref-tier").forEach(el => el.addEventListener("click", () => {
+    rectMode = false; rectPts = []; rulerMode = false; rulerPts = []; laserMode = false; laserPts = [];
+    rectInfo.textContent = ""; rulerInfo.textContent = ""; laserInfo.textContent = ""; rulerDone.disabled = true;
+    drawOverlay();
+  }));
   manualApply.addEventListener("click", () => {
     const mm = Number(manualMm.value);
     if (!mm || manualPts.length < 2) return;
     const px = dist(manualPts[0], manualPts[1]);
     scaleMmPerPx = mm / px;
     arucoH = null;
-    scaleInfo.textContent = "✅ 手动定标：比例尺 " + scaleMmPerPx.toFixed(4) + " mm/像素（" + mm + " mm / " + px.toFixed(0) + " px）。重新点击「检测」可重新定标。";
+    scaleSource = "manual";
+    scaleInfo.textContent = "✅ 手动定标：比例尺 " + scaleMmPerPx.toFixed(4) + " mm/像素（" + mm + " mm / " + px.toFixed(0) + " px）。换帧后仍沿用此定标；点「重新标定」可修改。";
     manualPts = [];
     manualMode = false;
     if (selectedFish != null) renderResult(selectedFish);
@@ -622,6 +1229,227 @@
     return { len: Math.sqrt(best), a: pa, b: pb };
   }
 
+  // ---------- 中轴长度（弯曲鱼体，T14）----------
+  function zhangSuen(bin, w, h) {
+    const img = new Uint8Array(bin);
+    let changed = true;
+    const at = (x, y) => img[y * w + x];
+    while (changed) {
+      changed = false;
+      for (let step = 0; step < 2; step++) {
+        const del = [];
+        for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
+          if (!at(x, y)) continue;
+          const p2 = at(x, y - 1), p3 = at(x + 1, y - 1), p4 = at(x + 1, y), p5 = at(x + 1, y + 1),
+            p6 = at(x, y + 1), p7 = at(x - 1, y + 1), p8 = at(x - 1, y), p9 = at(x - 1, y - 1);
+          const B = p2 + p3 + p4 + p5 + p6 + p7 + p8 + p9;
+          if (B < 2 || B > 6) continue;
+          const seq = [p2, p3, p4, p5, p6, p7, p8, p9, p2];
+          let A = 0; for (let k = 0; k < 8; k++) if (!seq[k] && seq[k + 1]) A++;
+          if (A !== 1) continue;
+          if (step === 0) { if (p2 * p4 * p6 || p4 * p6 * p8) continue; }
+          else { if (p2 * p4 * p8 || p2 * p6 * p8) continue; }
+          del.push(y * w + x);
+        }
+        if (del.length) { for (const i of del) img[i] = 0; changed = true; }
+      }
+    }
+    return img;
+  }
+
+  function skeletonDiameter(sk, w, h) {
+    const pts = [];
+    for (let i = 0; i < sk.length; i++) if (sk[i]) pts.push(i);
+    if (pts.length < 10) return null;
+    const nbrs = (i) => {
+      const x = i % w, y = (i / w) | 0, out = [];
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        if (!dx && !dy) continue;
+        const nx = x + dx, ny = y + dy;
+        if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+        const q = ny * w + nx;
+        if (sk[q]) out.push(q);
+      }
+      return out;
+    };
+    // BFS 找最远点
+    const bfsFar = (start) => {
+      const dist = new Map([[start, 0]]), q = [start];
+      let far = start;
+      for (let qi = 0; qi < q.length; qi++) {
+        const u = q[qi];
+        for (const v of nbrs(u)) {
+          if (!dist.has(v)) { dist.set(v, dist.get(u) + 1); q.push(v); if (dist.get(v) > dist.get(far)) far = v; }
+        }
+      }
+      return far;
+    };
+    const A = bfsFar(pts[0]);
+    // Dijkstra（斜向 √2），同时记录路径
+    const dist = new Map([[A, 0]]), prev = new Map(), pq = [[0, A]];
+    while (pq.length) {
+      pq.sort((a, b) => a[0] - b[0]);
+      const [d, u] = pq.shift();
+      if (d > dist.get(u)) continue;
+      const ux = u % w, uy = (u / w) | 0;
+      for (const v of nbrs(u)) {
+        const wgt = Math.hypot((v % w) - ux, ((v / w) | 0) - uy);
+        const nd = d + wgt;
+        if (nd < (dist.get(v) ?? Infinity)) { dist.set(v, nd); prev.set(v, u); pq.push([nd, v]); }
+      }
+    }
+    let B = A;
+    for (const [k, v] of dist) if (v > (dist.get(B) ?? -1)) B = k;
+    const path = []; let cur = B;
+    while (cur !== undefined) { path.push(cur); if (cur === A) break; cur = prev.get(cur); }
+    path.reverse(); // A → B
+    return { path, len: dist.get(B) || 0 };
+  }
+
+  function maskMidlinePx(mask, w, h) {
+    let m = mask, mw = w, mh = h, k = 1;
+    if (w * h > 250000) {
+      k = Math.max(w, h) / 500;
+      mw = Math.max(4, Math.round(w / k)); mh = Math.max(4, Math.round(h / k));
+      const small = new Uint8Array(mw * mh);
+      for (let y = 0; y < mh; y++) for (let x = 0; x < mw; x++) {
+        small[y * mw + x] = mask[Math.min(h - 1, Math.floor(y * k)) * w + Math.min(w - 1, Math.floor(x * k))];
+      }
+      m = small; w = mw; h = mh;
+    }
+    const sk = zhangSuen(m, w, h);
+    const res = skeletonDiameter(sk, w, h);
+    if (!res) return { len: 0, a: null, b: null, path: [] };
+    const path = res.path;
+    const extend = (fromStart) => {
+      const idxs = fromStart ? path : [...path].reverse();
+      const p0 = idxs[0], p1 = idxs[Math.min(10, idxs.length - 1)];
+      let x0 = p0 % w, y0 = (p0 / w) | 0, x1 = p1 % w, y1 = (p1 / w) | 0;
+      let dx = x0 - x1, dy = y0 - y1; const L = Math.hypot(dx, dy) || 1; dx /= L; dy /= L;
+      let x = x0, y = y0, ext = 0;
+      for (let s = 0; s < 200; s++) {
+        x += dx; y += dy;
+        const xi = Math.round(x), yi = Math.round(y);
+        if (xi < 0 || yi < 0 || xi >= w || yi >= h || !m[yi * w + xi]) break;
+        ext++;
+      }
+      return { x, y, ext };
+    };
+    const eA = extend(true), eB = extend(false);
+    // 平滑：每 5 个点取一次
+    const pts = [];
+    for (let i = 0; i < path.length; i += 5) pts.push([path[i] % w, (path[i] / w) | 0]);
+    const last = path[path.length - 1];
+    pts.push([last % w, (last / w) | 0]);
+    let len = 0;
+    for (let i = 1; i < pts.length; i++) len += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+    len += eA.ext + eB.ext;
+    const scale = (p) => [p[0] * k, p[1] * k];
+    const a = scale([eA.x, eA.y]), b = scale([eB.x, eB.y]);
+    const chord = Math.hypot(a[0] - b[0], a[1] - b[1]);
+    return { len: len * k, chord, curved: len * k > chord * 1.10, a, b, path: pts.map(scale) };
+  }
+
+  // 轮廓追踪（Moore 邻域，顺时针）
+  function traceContour(mask, w, h) {
+    let sx = -1, sy = -1;
+    for (let y = 0; y < h && sx < 0; y++) for (let x = 0; x < w; x++) if (mask[y * w + x]) { sx = x; sy = y; break; }
+    if (sx < 0) return [];
+    const dirs = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]];
+    const pts = [];
+    let x = sx, y = sy, dir = 0, guard = 0;
+    do {
+      pts.push([x, y]);
+      let found = false;
+      for (let k = 0; k < 8; k++) {
+        const d = (dir + 6 + k) % 8;
+        const nx = x + dirs[d][0], ny = y + dirs[d][1];
+        if (nx >= 0 && ny >= 0 && nx < w && ny < h && mask[ny * w + nx]) { x = nx; y = ny; dir = d; found = true; break; }
+      }
+      if (!found) break;
+    } while ((x !== sx || y !== sy) && ++guard < 200000);
+    return pts;
+  }
+  function polygonArea(pts) {
+    if (pts.length < 3) return 0;
+    let s = 0;
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[i], b = pts[(i + 1) % pts.length];
+      s += a[0] * b[1] - b[0] * a[1];
+    }
+    return Math.abs(s) / 2;
+  }
+
+  // 体高 / 侧面积（mm、mm²）
+  function shapeMetrics(d, scale) {
+    if (!scale && d._shape) return d._shape;
+    const H = scale ? (scale.H || null) : arucoH;
+    const mmPerPx = scale ? (scale.mmPerPx || null) : scaleMmPerPx;
+    const g = fishGeometry(d);
+    const line = g.useMid ? g.mid : g.feret;
+    if (!line.a || !line.b) { d._shape = { heightMm: null, areaMm2: null }; return d._shape; }
+    const [ax, ay] = line.a, [bx, by] = line.b;
+    const ux = bx - ax, uy = by - ay, L = Math.hypot(ux, uy) || 1;
+    const vx = ux / L, vy = uy / L;
+    const B = 50, mins = new Float64Array(B).fill(Infinity), maxs = new Float64Array(B).fill(-Infinity);
+    for (let y = 0; y < d.bh; y++) for (let x = 0; x < d.bw; x++) {
+      if (!d.mask[y * d.bw + x]) continue;
+      const dx = x - ax, dy = y - ay;
+      const t = dx * vx + dy * vy;
+      const bi = Math.floor(t / L * B);
+      if (bi < 0 || bi >= B) continue;
+      const s = -dx * vy + dy * vx;
+      if (s < mins[bi]) mins[bi] = s;
+      if (s > maxs[bi]) maxs[bi] = s;
+    }
+    let best = 0, bestTs = 0, bestS0 = 0, bestS1 = 0;
+    for (let bi = 0; bi < B; bi++) {
+      if (mins[bi] === Infinity) continue;
+      const r = maxs[bi] - mins[bi];
+      if (r > best) { best = r; bestTs = (bi + 0.5) / B; bestS0 = mins[bi]; bestS1 = maxs[bi]; }
+    }
+    const contour = traceContour(d.mask, d.bw, d.bh);
+    const areaPx = polygonArea(contour);
+    const toOrig = (p) => [d.maskX0 + p[0] * d.pxPerProto, d.maskY0 + p[1] * d.pxPerProto];
+    let heightMm = null, areaMm2 = null;
+    if (H && contour.length > 3) {
+      const q0 = [ax + bestTs * ux + bestS0 * (-vy), ay + bestTs * uy + bestS0 * vx];
+      const q1 = [ax + bestTs * ux + bestS1 * (-vy), ay + bestTs * uy + bestS1 * vx];
+      const p0 = applyHomography(H, ...toOrig(q0));
+      const p1 = applyHomography(H, ...toOrig(q1));
+      if (p0 && p1) heightMm = Math.hypot(p0[0] - p1[0], p0[1] - p1[1]);
+      const mapped = [];
+      let ok = true;
+      for (const p of contour) {
+        const q = applyHomography(H, ...toOrig(p));
+        if (!q) { ok = false; break; }
+        mapped.push(q);
+      }
+      if (ok) areaMm2 = polygonArea(mapped);
+    } else if (mmPerPx) {
+      const s = d.pxPerProto * mmPerPx;
+      heightMm = best * s;
+      areaMm2 = areaPx * s * s;
+    }
+    const out = { heightMm, areaMm2 };
+    if (!scale) d._shape = out;
+    return out;
+  }
+
+  function fishGeometry(d) {
+    if (d._geom) return d._geom;
+    const t0 = performance.now();
+    const feret = maskFeretPx(d.mask, d.bw, d.bh);
+    const mid = maskMidlinePx(d.mask, d.bw, d.bh);
+    // 只有骨架明显弯曲（弧长/弦长 > 1.10）才用中轴；直鱼继续用 Feret 更稳
+    const useMid = mid.curved && mid.len > feret.len * 1.05;
+    d._geom = { feret, mid, useMid };
+    d._geomMs = performance.now() - t0;
+    window.__geomMs = d._geomMs;
+    window.__lastGeom = { feret: feret.len, mid: mid.len, chord: mid.chord, curved: mid.curved, useMid };
+    return d._geom;
+  }
+
   // ---------- 四角单应（ArUco 平面 → mm）----------
   function solveHomography(src, dst) {
     // src/dst: 4 个 [x,y]；解 8×8 线性系统
@@ -654,6 +1482,54 @@
     return [(H[0] * x + H[1] * y + H[2]) / d, (H[3] * x + H[4] * y + H[5]) / d];
   }
 
+  // 四点矩形 → 单应（图像像素 → 真实 mm 平面）
+  function homographyFromRect(imgPts, wMm, hMm) {
+    const c = sortCorners(imgPts.map(p => ({ x: p.x ?? p[0], y: p.y ?? p[1] })));
+    const top = dist(c[0], c[1]), left = dist(c[0], c[3]);
+    const [W, Hh] = (top >= left) === (wMm >= hMm) ? [wMm, hMm] : [hMm, wMm];
+    const H = solveHomography(c.map(p => [p.x, p.y]), [[0, 0], [W, 0], [W, Hh], [0, Hh]]);
+    if (!H) return null;
+    const perim = dist(c[0], c[1]) + dist(c[1], c[2]) + dist(c[2], c[3]) + dist(c[3], c[0]);
+    return { H, mmPerPx: 2 * (W + Hh) / perim };
+  }
+
+  function solve3(M, v) {
+    const A = M.map((r, i) => r.concat([v[i]]));
+    for (let col = 0; col < 3; col++) {
+      let piv = col;
+      for (let r = col + 1; r < 3; r++) if (Math.abs(A[r][col]) > Math.abs(A[piv][col])) piv = r;
+      if (Math.abs(A[piv][col]) < 1e-12) return null;
+      [A[col], A[piv]] = [A[piv], A[col]];
+      for (let r = 0; r < 3; r++) {
+        if (r === col) continue;
+        const f = A[r][col] / A[col][col];
+        for (let c = col; c < 4; c++) A[r][c] -= f * A[col][c];
+      }
+    }
+    return [A[0][3] / A[0][0], A[1][3] / A[1][1], A[2][3] / A[2][2]];
+  }
+
+  // 刻度尺多点拟合：s = (p·t + q) / (r·t + 1)
+  function fitRuler(pts) {
+    if (pts.length < 3) return null;
+    const a = pts[0], b = pts[pts.length - 1];
+    const L = Math.hypot(b.x - a.x, b.y - a.y);
+    if (L < 1e-6) return null;
+    const ux = (b.x - a.x) / L, uy = (b.y - a.y) / L;
+    const proj = (x, y) => (x - a.x) * ux + (y - a.y) * uy;
+    const rows = pts.map(P => { const t = proj(P.x, P.y); return [t, 1, -t * P.mm, P.mm]; });
+    const M = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], v = [0, 0, 0];
+    for (const [t, one, ts, s] of rows) {
+      const r = [t, one, ts];
+      for (let i = 0; i < 3; i++) { v[i] += r[i] * s; for (let j = 0; j < 3; j++) M[i][j] += r[i] * r[j]; }
+    }
+    const sol = solve3(M, v); if (!sol) return null;
+    const [p, q, rr] = sol;
+    const toMm = (x, y) => { const t = proj(x, y), d = rr * t + 1; return Math.abs(d) < 1e-9 ? null : (p * t + q) / d; };
+    const resid = pts.map(P => Math.abs(toMm(P.x, P.y) - P.mm));
+    return { toMm, ux, uy, maxResid: Math.max(...resid) };
+  }
+
   // ---------- 点击选鱼 ----------
   function clickFish(e) {
     const r = canvas.getBoundingClientRect();
@@ -668,27 +1544,120 @@
     else results.innerHTML = "";
   }
 
+  // ---------- 可信度检查 ----------
+  function qualityChecks(d, idx) {
+    const out = [];
+    if (d.score < 0.5) out.push({ level: "warn", text: `检测置信度较低（${(d.score * 100).toFixed(0)}%）` });
+    // 掩膜触碰裁切边界 → 鱼体可能被截断或连到画面外
+    let touch = 0;
+    for (let x = 0; x < d.bw; x++) { if (d.mask[x]) touch++; if (d.mask[(d.bh - 1) * d.bw + x]) touch++; }
+    for (let y = 0; y < d.bh; y++) { if (d.mask[y * d.bw]) touch++; if (d.mask[y * d.bw + d.bw - 1]) touch++; }
+    if (touch > 0.05 * (d.bw + d.bh)) out.push({ level: "block", text: "鱼体掩膜触到裁切边界：可能被画面截断或与其他物体粘连" });
+    // 与其他检测框重叠
+    for (let j = 0; j < detections.length; j++) {
+      if (j !== idx && boxIoU(d, detections[j]) > 0.15) { out.push({ level: "block", text: "与其他鱼重叠，长度不可信，请让鱼分开摆放" }); break; }
+    }
+    // 鱼体贴着画面边缘
+    const W = canvas.width, H = canvas.height, m = 3;
+    if (d.x1 <= m || d.y1 <= m || d.x2 >= W - m || d.y2 >= H - m) out.push({ level: "block", text: "鱼体贴到画面边缘，可能不完整" });
+    if (d.pxPerProto !== 1) out.push({ level: "warn", text: "使用旧模型（fallback），掩膜分辨率较低" });
+    if (lastQuality) {
+      if (lastQuality.sharp < 30) out.push({ level: "warn", text: "画面模糊或水体浑浊，体长误差会增大" });
+      if (lastQuality.contrast < 20) out.push({ level: "warn", text: "画面对比度过低" });
+    }
+    return out;
+  }
+
+  function lengthErrorFrac() {
+    if (scaleSource === "aruco") return 0.03;
+    if (scaleSource === "rect") return 0.04;
+    if (scaleSource === "ruler" || scaleSource === "laser") return 0.03;
+    if (scaleSource === "manual") return 0.05;
+    return 0.05;
+  }
+
   // ---------- 结果 ----------
   function renderResult(idx) {
     const d = detections[idx];
     const s = LWR.find(x => x.sci === speciesSelect.value);
     // 掩膜在裁切/网格坐标上，按检测时记录的换算系数换回原图像素
-    const feret = maskFeretPx(d.mask, d.bw, d.bh);
-    const lenPx = feret.len * d.pxPerProto;
+    const g = fishGeometry(d);
+    const line = g.useMid ? g.mid : g.feret;
+    const lenPx = line.len * d.pxPerProto;
     const lenMm = detLengthMm(d);
-    const usedH = !!(arucoH && feret.a && feret.b);
-    const scaleNote = usedH ? ("四角单应（" + arucoInfo + "）把鱼体端点映射到标定卡平面。")
-      : (scaleMmPerPx ? "手动两点定标（单点比例尺，斜拍会有误差）。" : "");
+    const usedH = !!(arucoH && line.a && line.b);
+    const scaleNote = usedH
+      ? (scaleSource === "rect" ? ("四点矩形参照物（" + rectPresetName + "）单应纠正。") : ("四角单应（" + arucoInfo + "）把鱼体端点映射到标定卡平面。"))
+      : (scaleSource === "ruler" ? "刻度尺多点拟合定标。"
+        : (scaleSource === "laser" ? "平行激光标尺定标。"
+          : (scaleMmPerPx ? "手动两点定标（单点比例尺，斜拍会有误差）。" : "")));
     const lenCm = lenMm ? lenMm / 10 : null;
-    const weight = (lenCm && s) ? s.a * Math.pow(lenCm, s.b) : null;
+    const shape = shapeMetrics(d);
+    const wp = weightParams(s);
+    let weight = null, wLo = null, wHi = null, modelLabel = "—";
+    if (weightModel.value === "calibrated") {
+      if (calibModel && lenCm) {
+        weight = predictCalib(lenCm, shape.areaMm2 ? shape.areaMm2 / 100 : null, shape.heightMm ? shape.heightMm / 10 : null);
+        if (weight) {
+          const r = calibModel.resid80;
+          wLo = weight * (1 - r); wHi = weight * (1 + r);
+          modelLabel = "本地标定（模型" + calibModel.type + "）";
+        }
+      }
+      if (!weight) modelLabel = "本地标定（样本不足）";
+    } else if (wp && lenCm) {
+      weight = wp.a * Math.pow(lenCm, wp.b);
+      const e = lengthErrorFrac();
+      wLo = wp.a * Math.pow(lenCm * (1 - e), wp.b);
+      wHi = wp.a * Math.pow(lenCm * (1 + e), wp.b);
+      modelLabel = wp.label;
+    }
+    const checks = qualityChecks(d, idx);
+    if (weightModel.value === "calibrated" && calibModel) {
+      const cw = calibRangeCheck(lenCm);
+      if (cw) checks.push({ level: "warn", text: cw });
+    }
+    if (weightModel.value === "custom" && !wp) checks.push({ level: "warn", text: "自定义 a、b 未填写或不合法，无法用自定义模型估重" });
+    if (scaleSource === "ruler" && rulerFit && line.a && line.b) {
+      if (g.useMid) {
+        checks.push({ level: "warn", text: "鱼体弯曲，刻度尺定标仅沿尺子方向准确" });
+      } else {
+        const toOrig = (p) => [d.maskX0 + p[0] * d.pxPerProto, d.maskY0 + p[1] * d.pxPerProto];
+        const a1 = toOrig(line.a), b1 = toOrig(line.b);
+        const dx = b1[0] - a1[0], dy = b1[1] - a1[1];
+        const ang = Math.acos(Math.min(1, Math.abs(dx * rulerFit.ux + dy * rulerFit.uy) / (Math.hypot(dx, dy) || 1))) * 180 / Math.PI;
+        if (ang > 15) checks.push({ level: "block", text: "鱼体与尺子不平行，刻度尺定标不适用" });
+      }
+    }
+    const blocked = checks.some(c => c.level === "block");
+    const warn = (wp && wp.warnRange) ? rangeWarning(s, lenCm) : "";
+    let weightText = "—";
+    let rangeText = "";
+    if (weight) {
+      if (blocked) {
+        weightText = "不出具（见下方原因）";
+      } else {
+        weightText = weight.toFixed(1) + " g";
+        if (wLo != null && wHi != null) rangeText = `（约 ${wLo.toFixed(0)}–${wHi.toFixed(0)} g）`;
+      }
+    } else if (weightModel.value === "calibrated") {
+      weightText = "未标定";
+    }
+    const warnHtml = checks.map(c => `<div class="warn">${c.level === "block" ? "⛔" : "⚠"} ${c.text}</div>`).join("")
+      + (warn ? `<div class="warn">⚠ ${warn}</div>` : "");
     results.innerHTML = `
       <div class="card"><h3>检测结果</h3>
         ${kv("鱼种", (s ? s.zh + " <small>(" + s.sci + ")</small>" : "未选"))}
         ${kv("掩膜全长像素", lenPx.toFixed(0) + " px")}
+        ${kv("测长方式", g.useMid ? "中轴（弯曲鱼体）" : "Feret 直线")}
         ${kv("体长", lenCm ? lenCm.toFixed(2) + " cm" : (scaleMmPerPx || arucoH ? "—" : "无比例尺，无法换算"))}
-        ${kv("估重", weight ? weight.toFixed(1) + " g" : "—")}
+        ${kv("体高", shape.heightMm ? (shape.heightMm / 10).toFixed(2) + " cm" : "—")}
+        ${kv("侧面积", shape.areaMm2 ? (shape.areaMm2 / 100).toFixed(2) + " cm²" : "—")}
+        ${kv("估重模型", weightModel.value === "custom" && !wp ? "自定义（参数无效）" : modelLabel)}
+        ${kv("估重", weightText + rangeText)}
         ${kv("置信度", (d.score * 100).toFixed(0) + "%")}
-        <div class="tagline">${lenMm ? scaleNote + " 体长为掩膜 Feret 全长近似；体重为长重公式换算。" : "画面内未提供参照物，只给出像素相对尺寸，无法算绝对体重。"}</div>
+        ${warnHtml}
+        <div class="tagline">${lenMm ? scaleNote + " 体长为掩膜 Feret 全长近似；体重为长重公式换算。区间只考虑测长误差，未包含长重公式本身的个体差异。" : "画面内未提供参照物，只给出像素相对尺寸，无法算绝对体重。"}</div>
       </div>`;
   }
   function kv(k, v) { return `<div class="kv"><span class="k">${k}</span><span class="v">${v}</span></div>`; }
@@ -706,11 +1675,20 @@
       ctx.lineWidth = sel ? 3 : 2;
       ctx.strokeRect(d.x1, d.y1, d.x2 - d.x1, d.y2 - d.y1);
       if (sel) {
-        const f = maskFeretPx(d.mask, d.bw, d.bh);
-        if (f.a && f.b) {
-          const ax = d.maskX0 + f.a[0] * d.pxPerProto, ay = d.maskY0 + f.a[1] * d.pxPerProto;
-          const bx = d.maskX0 + f.b[0] * d.pxPerProto, by = d.maskY0 + f.b[1] * d.pxPerProto;
-          ctx.strokeStyle = "rgba(245,184,77,.95)"; ctx.lineWidth = 2;
+        const g = fishGeometry(d);
+        const line = g.useMid ? g.mid : g.feret;
+        const toOrig = (p) => [d.maskX0 + p[0] * d.pxPerProto, d.maskY0 + p[1] * d.pxPerProto];
+        ctx.strokeStyle = "rgba(245,184,77,.95)"; ctx.lineWidth = 2;
+        if (g.useMid && line.path && line.path.length > 1) {
+          ctx.beginPath();
+          line.path.forEach((p, i) => { const [x, y] = toOrig(p); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+          ctx.stroke();
+          [line.path[0], line.path[line.path.length - 1]].forEach((p) => {
+            const [x, y] = toOrig(p);
+            ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fillStyle = "#f5b84d"; ctx.fill();
+          });
+        } else if (line.a && line.b) {
+          const [ax, ay] = toOrig(line.a), [bx, by] = toOrig(line.b);
           ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
           [[ax, ay], [bx, by]].forEach(([x, y]) => { ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fillStyle = "#f5b84d"; ctx.fill(); });
         }
@@ -722,9 +1700,55 @@
       ctx.strokeStyle = "#f5b84d"; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(manualPts[0].x, manualPts[0].y); ctx.lineTo(manualPts[1].x, manualPts[1].y); ctx.stroke();
     }
+    // 矩形四点 / 刻度尺点 / 激光点
+    const drawPts = (pts, color, close) => {
+      pts.forEach(p => { ctx.fillStyle = color; ctx.beginPath(); ctx.arc(p.x, p.y, 5, 0, Math.PI * 2); ctx.fill(); });
+      if (pts.length > 1) {
+        ctx.strokeStyle = color; ctx.lineWidth = 2;
+        ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
+        if (close && pts.length === 4) ctx.closePath();
+        ctx.stroke();
+      }
+    };
+    if (rectPts.length) drawPts(rectPts, "#4f9cff", true);
+    if (rulerPts.length) drawPts(rulerPts, "#f5b84d", false);
+    if (laserPts.length) drawPts(laserPts, "#ff6b6b", false);
+    // 多帧轨迹最后一次出现的位置
+    if (lastTracks && lastTracks.length) {
+      const fs = Math.max(14, Math.round(canvas.width / 60));
+      ctx.save();
+      ctx.setLineDash([6, 4]);
+      ctx.strokeStyle = "#f5b84d";
+      ctx.lineWidth = 2;
+      ctx.fillStyle = "#f5b84d";
+      ctx.font = fs + "px -apple-system, Segoe UI, sans-serif";
+      lastTracks.forEach((tr, i) => {
+        const b = tr.box;
+        ctx.strokeRect(b.x1, b.y1, b.x2 - b.x1, b.y2 - b.y1);
+        ctx.fillText("#" + (i + 1), b.x1 + 4, Math.max(fs, b.y1 - 4));
+      });
+      ctx.restore();
+      ctx.setLineDash([]);
+    }
   }
 
+  // 供演示页“用实时算法重跑”调用
+  window.FishCore = { ensureModels, detectOnCanvas, findAruco, homographyFromRect, measure, LWR, applyHomography, solveHomography, fitRuler };
+  window.FishUpload = {
+    async loadFromUrl(url, name) {
+      status.textContent = "正在载入演示视频…";
+      try {
+        const blob = await (await fetch(url)).blob();
+        loadVideo(new File([blob], name || url.split("/").pop(), { type: blob.type || "video/webm" }));
+      } catch (e) {
+        status.textContent = "演示视频载入失败：" + e.message;
+      }
+    }
+  };
+
   // ---------- 初始化 ----------
+  loadCalib();
+  refitCalib();
   buildSpecies();
   // 不在首页预加载模型：首次点击「上传视频」或选择文件时再加载（ensureModels）
   arDetectors = [

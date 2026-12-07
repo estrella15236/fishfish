@@ -212,3 +212,5 @@ code { font-family: var(--mono); background: var(--bg-2); padding: 1px 6px; bord
   .brand { min-width: auto; }
   .badge { display: none; }
 }
+
+.warn{color:#ff6b6b;font-size:13px;margin-top:6px}

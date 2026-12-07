@@ -1,0 +1,71 @@
+{
+  "generated": "2026-12-07",
+  "method": "validate.html 调用站点自身的 upload-infer.js（FishCore），不是另外一套 Python 实现。",
+  "datasets": [
+    {
+      "name": "USGS FishScale · Round Goby TankDataset",
+      "url": "https://doi.org/10.5066/P9E1DTYB",
+      "license": "CC0 1.0",
+      "n": 29,
+      "scale_type": "mmpx（25 mm 棋盘格 @ 0.381 m 换算 0.11327 mm/px）",
+      "hit_rate": 0.724,
+      "length_mape": 0.223,
+      "weight_mape": null,
+      "lwr_only_mape": null,
+      "blocked": 8,
+      "notes": "逐尾人工体长/体重真值；鱼常呈 C 形弯曲，中轴测长被启用。分割掩膜与数据集人工掩膜面积接近（377k vs 372k px），主要误差来自棋盘格换算的比例尺与拍摄场次/相机设置不一致，体长整体高估约 20%。未配置圆虾虎鱼 LWR，因此不报体重 MAPE。"
+    },
+    {
+      "name": "DeepFish（候选）",
+      "url": "https://doi.org/10.5281/zenodo.6475675",
+      "license": "CC BY 4.0",
+      "n": 0,
+      "scale_type": "托盘已知尺寸（需自行解算单应）",
+      "hit_rate": null,
+      "length_mape": null,
+      "weight_mape": null,
+      "lwr_only_mape": null,
+      "blocked": 0,
+      "notes": "有逐尾体长真值，但站点没有读取托盘角点/真实托盘尺寸，尚未用本站算法定量验证；未纳入。"
+    },
+    {
+      "name": "AutoFish（候选）",
+      "url": "https://doi.org/10.57967/hf/3990",
+      "license": "CC BY 4.0",
+      "n": 0,
+      "scale_type": "相机标定",
+      "hit_rate": null,
+      "length_mape": null,
+      "weight_mape": null,
+      "lwr_only_mape": null,
+      "blocked": 0,
+      "notes": "6 类、454 尾、逐尾体长；数据集约 16 GB，本次未下载，未纳入。"
+    },
+    {
+      "name": "FishSizing Dataset B（候选）",
+      "url": "https://doi.org/10.5281/zenodo.19408363",
+      "license": "CC BY 4.0",
+      "n": 0,
+      "scale_type": "双目标定",
+      "hit_rate": null,
+      "length_mape": null,
+      "weight_mape": null,
+      "lwr_only_mape": null,
+      "blocked": 0,
+      "notes": "同一尾海鲈的 14 帧，不满足“至少 20 尾”；双目尺度不能直接用于单目上传路径，未纳入本站算法验证。"
+    },
+    {
+      "name": "Zenodo 虹鳟（候选）",
+      "url": "https://doi.org/10.5281/zenodo.17090764",
+      "license": "CC BY 4.0",
+      "n": 0,
+      "scale_type": "画面刻度尺",
+      "hit_rate": null,
+      "length_mape": null,
+      "weight_mape": null,
+      "lwr_only_mape": null,
+      "blocked": 0,
+      "notes": "站点现有 2 尾；不足 20 尾，未纳入批量验证。"
+    }
+  ]
+}

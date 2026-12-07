@@ -3,8 +3,8 @@
 // 场景二：Monkman et al. 2019 单目+ArUco 参照测长（公开数据 + 真值，doi:10.1111/2041-210X.13282）
 window.FISHFISH_DEMO = {
   brand: "FishFish",
-  title: "单目影像 · 鱼种识别与体重估计",
-  modelNote: "识别模型：Fishial ConvNeXt-Tiny v9.2 EMA（演示占位，接入中）",
+  title: "单目视频 · 鱼体测长与体重估计",
+  modelNote: "鱼种由用户选择；本站自动完成的是鱼体检测、分割、测长与估重",
 
   scenes: [
     // ---------- 场景一：两尾海鲈同框（多鱼检测 + 参考尺量估重）----------
@@ -90,30 +90,12 @@ window.FISHFISH_DEMO = {
     }
   ],
 
-  // ---- 长重关系表（W = a·L^b，L 单位 cm，W 单位 g）----
-  lwr: [
-    { species: "Dicentrarchus labrax", zh: "欧洲海鲈", a: 0.008, b: 3.095, range: "11.4–42.5 cm", src: "doi:10.3390/fishes9050173", status: "已核" },
-    { species: "Sparus aurata", zh: "金头鲷", a: 0.0123, b: 3.0284, range: "成鱼 ≤35 cm", src: "Mehanna 2007 (论文 B)", status: "已核" },
-    { species: "Carassius auratus", zh: "鲫鱼", a: 0.0138, b: 3.10, range: "待核", src: "FishBase · 待核", status: "待核" },
-    { species: "Oreochromis niloticus", zh: "尼罗罗非鱼", a: 0.0190, b: 3.00, range: "待核", src: "FishBase · 待核", status: "待核" },
-    { species: "Oncorhynchus mykiss", zh: "虹鳟", a: 0.0102, b: 3.00, range: "待核", src: "FishBase · 待核", status: "待核" },
-    { species: "Cyprinus carpio", zh: "鲤", a: 0.0200, b: 2.90, range: "待核", src: "FishBase · 待核", status: "待核" },
-
-    // DeepFish 地中海鱼种（FishBase Bayesian, TL, Ref 93245）
-    { species: "Serranus scriba", zh: "纹首鮨", a: 0.00977, b: 3.04, range: "1.5–24.1 cm TL", src: "FishBase Bayesian · doi:10.1111/jai.12299", status: "已核" },
-    { species: "Pagellus acarne", zh: "腋斑小鲷", a: 0.01122, b: 3.05, range: "1.7–36.5 cm TL", src: "FishBase Bayesian · doi:10.1111/jai.12299", status: "已核" },
-    { species: "Pagellus erythrinus", zh: "绯小鲷", a: 0.01000, b: 3.01, range: "1.2–58.0 cm TL", src: "FishBase Bayesian · doi:10.1111/jai.12299", status: "已核" },
-    { species: "Pagrus pagrus", zh: "赤鲷", a: 0.01318, b: 3.02, range: "4.0–90.0 cm TL", src: "FishBase Bayesian · doi:10.1111/jai.12299", status: "已核" },
-    { species: "Diplodus annularis", zh: "尾斑重牙鲷", a: 0.01230, b: 3.06, range: "1.1–28.0 cm TL", src: "FishBase Bayesian · doi:10.1111/jai.12299", status: "已核" },
-    { species: "Spicara maena", zh: "黑斑棒鲈", a: 0.01096, b: 3.02, range: "3.2–26.0 cm TL", src: "FishBase Bayesian · doi:10.1111/jai.12299", status: "已核" },
-    { species: "Symphodus tinca", zh: "丁卡扁隆头鱼", a: 0.00933, b: 3.03, range: "2.1–42.5 cm TL", src: "FishBase Bayesian · doi:10.1111/jai.12299", status: "已核" },
-    { species: "Scorpaena porcus", zh: "石鲉", a: 0.01349, b: 3.02, range: "3.0–40.5 cm TL", src: "FishBase Bayesian · doi:10.1111/jai.12299", status: "已核" },
-    { species: "Sphyraena sphyraena", zh: "欧洲魣", a: 0.00759, b: 2.92, range: "8.5–93.2 cm TL", src: "FishBase Bayesian · doi:10.1111/jai.12299", status: "已核" }
-  ],
 
   referenceTiers: [
     { id: "aruco", name: "ArUco 标定卡", desc: "自动检测四角 + 透视纠斜，换算像素→毫米（推荐，实测误差 2.85%）" },
-    { id: "card", name: "标准银行卡", desc: "85.60 × 53.98 mm，按矩形宽高比自动识别" },
+    { id: "rect", name: "已知尺寸矩形（点四角）", desc: "银行卡 / A4 纸 / 量鱼板：依次点击四个角，自动纠正透视" },
+    { id: "ruler", name: "刻度尺 / 量鱼板（点 3 个以上刻度）", desc: "沿尺子点击 3 个以上刻度并输入读数，纠正斜拍透视" },
+    { id: "laser", name: "平行激光标尺（水下）", desc: "两束平行激光打在鱼身上，输入激光间距" },
     { id: "manual", name: "手动两点定标", desc: "画面内点两点、输入真实距离（标尺/已知尺寸）" },
     { id: "none", name: "无参照物", desc: "仅识别鱼种与相对尺寸，不给出绝对体重" }
   ]

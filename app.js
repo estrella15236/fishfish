@@ -13,6 +13,7 @@
   const imageStrip = $("#image-strip");
   const resultPanel = $("#result-panel"), rpBody = $("#rp-body"), rpEmpty = $("#rp-empty"), rpClose = $("#rp-close");
   const stageHint = $("#stage-hint"), footNote = $("#foot-note");
+  const rerunBtn = $("#rerun-live");
 
   let currentScene = null;
   let selected = null;      // {scene, fish, current, frames, stats} for video
@@ -23,8 +24,8 @@
   const fmt = (n, d = 1) => (n == null || !isFinite(n)) ? "—" : Number(n).toFixed(d);
   function quantile(sorted, q) { const pos = (sorted.length - 1) * q; const lo = Math.floor(pos), hi = Math.ceil(pos); return lo === hi ? sorted[lo] : sorted[lo] + (sorted[hi] - sorted[lo]) * (pos - lo); }
   function median(a) { const s = [...a].sort((x, y) => x - y); return quantile(s, 0.5); }
-  function lwrWeight(species, lenCm) { const m = D.lwr.find(x => x.species === species); if (!m || lenCm == null) return null; return m.a * Math.pow(lenCm, m.b); }
-  function lwrOf(species) { return D.lwr.find(x => x.species === species) || null; }
+  function lwrWeight(species, lenCm) { const m = window.FISHFISH_LWR.find(x => x.sci === species); if (!m || lenCm == null) return null; return m.a * Math.pow(lenCm, m.b); }
+  function lwrOf(species) { return window.FISHFISH_LWR.find(x => x.sci === species) || null; }
 
   // ---------- tabs ----------
   tabs.addEventListener("click", (e) => {
@@ -50,6 +51,7 @@
 
   function loadScene(sc, el) {
     currentScene = sc; selected = null; galleryIndex = 0;
+    if (rerunBtn) rerunBtn.style.display = sc.type === "gallery" ? "none" : "";
     clearOverlay();   // 切换场景时立刻清掉上一个场景的框，避免“别的图片的框卡住”
     if (sc.type === "gallery" && sc.id === "deepfish" && window.DEEPFISH_DATA) sc.images = window.DEEPFISH_DATA;
     sceneStrip.querySelectorAll(".scene-card").forEach(c => c.classList.remove("active"));
@@ -342,6 +344,15 @@
   });
   rpClose.addEventListener("click", clearSelection);
 
+  // 用上传页的真实算法重跑当前演示视频
+  if (rerunBtn) rerunBtn.addEventListener("click", () => {
+    if (!currentScene || currentScene.type === "gallery") return;
+    const src = currentScene.type === "multi" ? window.fishfishMultifish.video : currentScene.src;
+    const uploadTab = document.querySelector('button[data-view="upload"]');
+    if (uploadTab) uploadTab.click();
+    if (window.FishUpload) window.FishUpload.loadFromUrl(src);
+  });
+
   function clearSelection() {
     selected = null;
     rpEmpty.textContent = currentScene && currentScene.type === "gallery" ? "单目 + ArUco 参照物自动测长" : "← 点击画面中的鱼，锁定该帧并测重";
@@ -551,19 +562,36 @@
   function buildRefTiers() {
     const box = $("#ref-tiers");
     box.innerHTML = "";
+    let first = null;
     D.referenceTiers.forEach(t => {
       const el = document.createElement("div");
       el.className = "ref-tier";
       el.innerHTML = `<div class="t-name">${t.name}</div><div class="t-desc">${t.desc}</div>`;
-      el.addEventListener("click", () => { box.querySelectorAll(".ref-tier").forEach(x => x.classList.remove("sel")); el.classList.add("sel"); });
+      el.addEventListener("click", () => {
+        box.querySelectorAll(".ref-tier").forEach(x => x.classList.remove("sel"));
+        el.classList.add("sel");
+        document.querySelector(".marker-size").style.display = (t.id === "aruco") ? "" : "none";
+        document.getElementById("manual-scale").style.display = (t.id === "manual") ? "" : "none";
+        document.getElementById("rect-scale").style.display = (t.id === "rect") ? "" : "none";
+        document.getElementById("ruler-scale").style.display = (t.id === "ruler") ? "" : "none";
+        document.getElementById("laser-scale").style.display = (t.id === "laser") ? "" : "none";
+      });
       box.appendChild(el);
+      if (!first) first = el;
     });
+    // 默认选中第一项（ArUco），但初始不隐藏手动面板：两个控件都可见
+    if (first) first.classList.add("sel");
   }
-  const dz = $("#dropzone");
-  dz.addEventListener("dragover", e => { e.preventDefault(); dz.classList.add("drag"); });
-  dz.addEventListener("dragleave", () => dz.classList.remove("drag"));
-  dz.addEventListener("drop", e => { e.preventDefault(); dz.classList.remove("drag"); $("#upload-note").textContent = "已接收文件（原型阶段不上传，模型推理接入中）。"; });
-  $("#file-input").addEventListener("change", e => { if (e.target.files[0]) $("#upload-note").textContent = "已选择：" + e.target.files[0].name + "（原型阶段不处理，模型接入中）。"; });
+  // ---------- 验证报告 ----------
+  (function loadValidationReport() {
+    const box = document.getElementById("validation-table");
+    if (!box) return;
+    fetch("validation/report.json").then(r => r.json()).then(rep => {
+      const pct = v => v == null ? "—" : (v * 100).toFixed(1) + "%";
+      const rows = (rep.datasets || []).map(d => `<tr><td>${d.name}</td><td>${d.license || ""}</td><td>${d.n || "—"}</td><td>${pct(d.hit_rate)}</td><td>${pct(d.length_mape)}</td><td>${pct(d.weight_mape)}</td><td>${d.blocked || 0}</td><td>${d.notes || ""}</td></tr>`).join("");
+      box.innerHTML = `<table class="doc-table"><thead><tr><th>数据集</th><th>许可</th><th>n</th><th>命中率</th><th>体长 MAPE</th><th>体重 MAPE</th><th>未出具</th><th>说明</th></tr></thead><tbody>${rows}</tbody></table><p class="muted small">报告生成：${rep.generated || ""}。${rep.method || ""}</p>`;
+    }).catch(e => { box.textContent = "验证报告加载失败：" + e.message; });
+  })();
 
   // ---------- init ----------
   document.getElementById("brand-name").textContent = D.brand;
