@@ -82,6 +82,7 @@
           <li>水下拍摄时，参照物必须贴着鱼或与鱼在同一距离；鱼离镜头比参照物近或远，长度都会算错。水下推荐使用平行激光标尺</li>
           <li>水体清晰、对焦清楚、光线均匀</li>
           <li>机位固定，不要变焦</li>
+          <li>不要使用广角 / 超广角 / 鱼眼镜头；手机请用 1× 主摄。鱼和参照物尽量放在画面中央</li>
           <li>视频时长 3–60 秒，分辨率不低于 720p</li>
         </ul>
       </details>
@@ -193,6 +194,11 @@
   <!-- ============ 方法验证视图 ============ -->
   <main id="view-method" class="view hidden">
     <section class="doc-card">
+      <h2>当前结论</h2>
+      <div id="conclusion-block" class="muted small">加载中…</div>
+    </section>
+
+    <section class="doc-card">
       <h2>方法验证</h2>
       <p class="muted">按「已复现 / 已实现 / 仅引用」三档列出本项目接触过的工作。只有前两档有本机数值；第三档只作为方法参考，不能当作我们的精度。</p>
 
@@ -295,7 +301,7 @@
     <section class="doc-card">
       <h2>关于本项目</h2>
       <p class="muted">FishFish 是一个 demo track 演示：从视频自动测量鱼体长度并估计体重；鱼种由用户选择。</p>
-      <p class="muted">估重核心为长重关系 <code>W = a·L<sup>b</sup></code>，参数引用 FishBase / 公开文献，并展示置信区间与误差。</p>
+      <p class="muted">估重核心为长重关系 <code>W = a·L<sup>b</sup></code>，参数引用 FishBase / 公开文献，并展示置信区间与误差。区间为 90% 区间，包含测长误差和长重公式的个体差异。</p>
       <p class="muted small">参照物三档兜底：ArUco 标定卡 / 标准银行卡 / 手动两点定标；无参照时诚实标注“相对尺寸，无绝对体重”。</p>
       <p class="muted small">检测/分割模型：Fishial（Wye Foundation，MIT License）。长重参数：FishBase（Froese et al. 2014）。</p>
       <p class="muted small">数据与模型的逐项许可：<a href="CREDITS.md">CREDITS.md</a>。</p>
@@ -308,6 +314,7 @@
 </div>
 
 <script src="lwr-data.js"></script>
+<script src="uncertainty.js"></script>
 <script src="demo-data.js"></script>
 <script src="deepfish-data.js"></script>
 <script src="multifish-data.js"></script>

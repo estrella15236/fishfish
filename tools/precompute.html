@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FishFish 逐帧预计算</title>
+<style>
+  body { font-family: -apple-system, Segoe UI, sans-serif; background:#0b1512; color:#e6f1ee; margin:0; padding:24px; }
+  h1 { font-size:20px; margin:0 0 6px; }
+  p,label,span { color:#9fb3ad; font-size:13px; }
+  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:12px 0; }
+  input,select { background:#101f1a; color:#e6f1ee; border:1px solid #24443a; border-radius:6px; padding:6px 8px; }
+  button { background:#3dd6c3; color:#04130f; border:0; border-radius:8px; padding:8px 14px; cursor:pointer; font-weight:600; }
+  button:disabled { opacity:.5; }
+  #log { font-family:ui-monospace,Consolas,monospace; font-size:12px; white-space:pre-wrap; background:#0f1d18; padding:12px; border-radius:8px; max-height:400px; overflow:auto; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<h1>FishFish 逐帧预计算</h1>
+<p>用站点自己的 FishCore 对整段视频逐帧检测/分割/测长，输出 <code>scene-*.json</code>。视频只在本机处理。</p>
+<div class="row"><label>视频 <input id="pc-file" type="file" accept="video/*" /></label>
+  <label>fps <input id="pc-fps" type="number" value="10" style="width:70px" /></label>
+  <label>鱼种 <select id="pc-species"></select></label>
+  <label>场景名 <input id="pc-name" value="scene" style="width:120px" /></label>
+</div>
+<div class="row"><label>尺度类型
+  <select id="pc-scale-type">
+    <option value="none">无（只出像素）</option>
+    <option value="mmpx">mm/px</option>
+    <option value="aruco">ArUco（每帧检测）</option>
+    <option value="rect">四点矩形（固定）</option>
+  </select></label>
+  <label>mm/px 或 ArUco 边长 mm <input id="pc-scale-value" type="number" value="0.1" step="0.0001" style="width:110px" /></label>
+  <label>矩形四点 x1;y1;...;wMm;hMm <input id="pc-rect" value="" style="width:300px" /></label>
+</div>
+<div class="row"><button id="pc-run">开始逐帧预计算</button><span id="pc-status"></span></div>
+<div id="log"></div>
+
+<div class="hidden">
+  <div id="dropzone"></div>
+  <input id="file-input" type="file" accept="video/*" />
+  <div id="upload-workspace" style="display:none">
+    <video id="upload-video" muted playsinline></video>
+    <canvas id="upload-canvas"></canvas>
+    <input id="upload-scrub" type="range" min="0" max="0" value="0" />
+    <button id="upload-detect"></button>
+    <button id="upload-analyze"></button>
+    <span id="upload-status"></span>
+    <div id="ref-tiers"></div>
+    <div class="marker-size"><input id="marker-mm" type="number" value="50" /></div>
+    <div id="manual-scale" style="display:none"><button id="manual-start"></button><input id="manual-mm" type="number" /><button id="manual-apply"></button></div>
+    <div id="rect-scale" style="display:none"><select id="rect-preset"><option value="85.60x53.98">卡</option><option value="297x210">A4</option><option value="custom">自定义</option></select><input id="rect-w" type="number" /><input id="rect-h" type="number" /><button id="rect-start"></button><span id="rect-info"></span></div>
+    <div id="ruler-scale" style="display:none"><button id="ruler-start"></button><button id="ruler-done"></button><ul id="ruler-list"></ul><span id="ruler-info"></span></div>
+    <div id="laser-scale" style="display:none"><input id="laser-mm" type="number" value="100" /><button id="laser-auto"></button><button id="laser-manual"></button><span id="laser-info"></span></div>
+    <span id="scale-info"></span>
+    <select id="species-select"></select><span id="species-lwr"></span>
+    <select id="weight-model"><option value="lwr">lwr</option><option value="custom">custom</option><option value="calibrated" disabled>calibrated</option></select>
+    <span id="custom-lwr" style="display:none"><input id="custom-a" /><input id="custom-b" /></span>
+    <span id="weight-model-note"></span>
+    <details id="calib-block"><summary>calib</summary><button id="calib-add"></button><button id="calib-export"></button><input id="calib-import" type="file" /><span id="calib-info"></span><ul id="calib-list"></ul></details>
+    <div id="upload-results"></div>
+    <p id="upload-note"></p>
+  </div>
+</div>
+
+<script src="../vendor/ort/ort.min.js"></script>
+<script src="../vendor/aruco/cv.js"></script>
+<script src="../vendor/aruco/aruco.js"></script>
+<script src="../lwr-data.js"></script>
+<script src="../uncertainty.js"></script>
+<script>window.FISHFISH_MODEL_BASE = "../";
+window.FISHFISH_ASSET_BASE = "../";</script>
+<script src="../upload-infer.js"></script>
+<script>
+(function () {
+  "use strict";
+  const q = id => document.getElementById(id);
+  const fileIn = q("pc-file"), fpsIn = q("pc-fps"), speciesSel = q("pc-species"), nameIn = q("pc-name");
+  const scaleType = q("pc-scale-type"), scaleValue = q("pc-scale-value"), rectIn = q("pc-rect");
+  const runBtn = q("pc-run"), status = q("pc-status"), logEl = q("log");
+  const canvas = q("upload-canvas"), video = q("upload-video");
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  let busy = false;
+
+  window.FISHFISH_LWR.forEach(s => {
+    const o = document.createElement("option");
+    o.value = s.sci; o.textContent = s.zh + "（" + s.sci + "）";
+    speciesSel.appendChild(o);
+  });
+
+  function log(s) { logEl.textContent += s + "\n"; logEl.scrollTop = logEl.scrollHeight; }
+  function seek(t) {
+    return new Promise(res => {
+      const target = Math.min(Math.max(0, t), Math.max(0, video.duration - 0.03));
+      const done = () => {
+        if (typeof video.requestVideoFrameCallback === "function") video.requestVideoFrameCallback(() => res());
+        else setTimeout(res, 60);
+        setTimeout(res, 1500);
+      };
+      if (Math.abs(video.currentTime - target) < 1e-3) { done(); return; }
+      const h = () => { video.removeEventListener("seeked", h); done(); };
+      video.addEventListener("seeked", h);
+      video.currentTime = target;
+    });
+  }
+  function fixedScale() {
+    const t = scaleType.value;
+    if (t === "mmpx") return { mmPerPx: Number(scaleValue.value) || null };
+    if (t === "rect") {
+      const p = rectIn.value.split(";").map(Number);
+      if (p.length < 10) return null;
+      const r = window.FishCore.homographyFromRect([[p[0],p[1]],[p[2],p[3]],[p[4],p[5]],[p[6],p[7]]], p[8], p[9]);
+      return r ? { H: r.H, mmPerPx: r.mmPerPx } : null;
+    }
+    return null;
+  }
+  function rdp(points, eps) {
+    if (points.length < 3) return points;
+    const [a, b] = [points[0], points[points.length - 1]];
+    let idx = -1, dmax = 0;
+    const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1;
+    for (let i = 1; i < points.length - 1; i++) {
+      const d = Math.abs((points[i][0] - a[0]) * dy - (points[i][1] - a[1]) * dx) / L;
+      if (d > dmax) { dmax = d; idx = i; }
+    }
+    if (dmax <= eps || idx < 0) return [a, b];
+    return rdp(points.slice(0, idx + 1), eps).slice(0, -1).concat(rdp(points.slice(idx), eps));
+  }
+
+  runBtn.addEventListener("click", async () => {
+    if (busy) return;
+    const file = fileIn.files[0];
+    if (!file) { status.textContent = "请选择视频"; return; }
+    busy = true; runBtn.disabled = true; logEl.textContent = "";
+    try {
+      status.textContent = "加载模型…";
+      await window.FishCore.ensureModels();
+      video.src = URL.createObjectURL(file); video.muted = true;
+      await new Promise((res, rej) => { video.onloadeddata = res; video.onerror = () => rej(new Error("decode")); setTimeout(res, 15000); });
+      const fps = Number(fpsIn.value) || 10;
+      const n = Math.max(1, Math.floor(video.duration * fps));
+      canvas.width = video.videoWidth; canvas.height = video.videoHeight;
+      const W = canvas.width, H = canvas.height;
+      const species = speciesSel.value;
+      const lwr = window.FISHFISH_LWR.find(x => x.sci === species);
+      const frames = [], tracks = [];
+      let nextId = 1;
+      const scaleErr = scaleType.value === "aruco" ? 0.03 : scaleType.value === "rect" ? 0.04 : scaleType.value === "mmpx" ? 0.03 : 0;
+      status.textContent = "逐帧推理 0/" + n;
+      for (let f = 0; f < n; f++) {
+        await seek(f / fps);
+        ctx.drawImage(video, 0, 0, W, H);
+        let scale = fixedScale();
+        if (scaleType.value === "aruco") {
+          const im = ctx.getImageData(0, 0, W, H);
+          const a = window.FishCore.findAruco(im, Number(scaleValue.value) || 50);
+          scale = a ? { H: a.H, mmPerPx: a.mmPerPx } : null;
+        }
+        const dets = await window.FishCore.detectOnCanvas(canvas);
+        const fishes = [];
+        const used = new Set();
+        for (const d of dets) {
+          const m = window.FishCore.measure(d, scale);
+          let tr = tracks.find(t => t.lastFrame >= f - 1 && !used.has(t.id) && iouBox(t.box, d) > 0.2);
+          if (!tr) { tr = { id: nextId++, mms: [], heights: [], areas: [], lastFrame: f, box: d }; tracks.push(tr); }
+          used.add(tr.id);
+          tr.lastFrame = f; tr.box = d;
+          if (m.lenMm != null) tr.mms.push(m.lenMm);
+          if (m.heightMm != null) tr.heights.push(m.heightMm);
+          if (m.areaMm2 != null) tr.areas.push(m.areaMm2);
+          const g = window.FishCore.fishGeometry(d);
+          const line = g.useMid ? g.mid : g.feret;
+          const contour = window.FishCore.traceContour(d.mask, d.bw, d.bh);
+          const toOrig = p => [d.maskX0 + p[0] * d.pxPerProto, d.maskY0 + p[1] * d.pxPerProto];
+          const poly = rdp(contour.map(toOrig), 1.5).map(p => [p[0] / W, p[1] / H]);
+          const pts = (g.useMid && line.path && line.path.length > 1) ? [line.path[0], line.path[line.path.length - 1]] : [line.a, line.b];
+          const lp = pts.filter(Boolean).map(p => { const o = toOrig(p); return [o[0] / W, o[1] / H]; });
+          fishes.push({
+            trackId: tr.id,
+            bbox: [d.x1 / W, d.y1 / H, (d.x2 - d.x1) / W, (d.y2 - d.y1) / H],
+            polygon: poly, line: lp,
+            lenMm: m.lenMm, heightMm: m.heightMm, areaMm2: m.areaMm2,
+            method: m.method, score: d.score, flags: m.flags
+          });
+        }
+        frames.push({ t: f / fps, fishes });
+        if (f % 5 === 0) { status.textContent = `逐帧推理 ${f + 1}/${n}`; log(`frame ${f}: ${dets.length} det`); }
+      }
+      const summaries = tracks.filter(t => t.mms.length).map(t => {
+        const arr = [...t.mms].sort((a, b) => a - b);
+        const med = arr[Math.floor(arr.length / 2)];
+        const sigmaLen = window.FishUncertainty.lenSigmaFromFrames(arr, scaleErr);
+        const Wt = lwr ? lwr.a * Math.pow(med / 10, lwr.b) : null;
+        const unc = (Wt && lwr) ? window.FishUncertainty.interval(Wt, lwr.b, sigmaLen, lwr.sigmaRes) : null;
+        const hs = [...t.heights].sort((a, b) => a - b), as = [...t.areas].sort((a, b) => a - b);
+        return {
+          trackId: t.id, frames: t.mms.length, lenMmMedian: med, lenSigmaFrac: sigmaLen,
+          heightMmMedian: hs.length ? hs[Math.floor(hs.length / 2)] : null,
+          areaMm2Median: as.length ? as[Math.floor(as.length / 2)] : null,
+          weightG: Wt, interval90: unc ? [unc.lo, unc.hi] : null
+        };
+      });
+      const out = {
+        generatedBy: "FishFish tools/precompute.html", generated: new Date().toISOString().slice(0, 10),
+        fps, width: W, height: H, duration: video.duration, frameCount: n,
+        model: "fishial-det-fp16.onnx + fishial-seg-fp16.onnx",
+        species, speciesZh: lwr ? lwr.zh : species,
+        scale: { type: scaleType.value, value: scaleValue.value, rect: rectIn.value },
+        frames, tracks: summaries
+      };
+      const blob = new Blob([JSON.stringify(out)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = "scene-" + (nameIn.value || "demo") + ".json"; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      status.textContent = "完成：" + n + " 帧，" + summaries.length + " 条轨迹";
+      log("done. tracks: " + JSON.stringify(summaries.map(s => ({ id: s.trackId, frames: s.frames, lenMm: Math.round(s.lenMmMedian) }))));
+    } catch (e) {
+      status.textContent = "失败：" + e.message; console.error(e);
+    } finally { busy = false; runBtn.disabled = false; }
+  });
+  function iouBox(a, b) {
+    const ix = Math.max(0, Math.min(a.x2, b.x2) - Math.max(a.x1, b.x1));
+    const iy = Math.max(0, Math.min(a.y2, b.y2) - Math.max(a.y1, b.y1));
+    const inter = ix * iy, ua = (a.x2 - a.x1) * (a.y2 - a.y1), ub = (b.x2 - b.x1) * (b.y2 - b.y1);
+    return ua + ub - inter > 0 ? inter / (ua + ub - inter) : 0;
+  }
+})();
+</script>
+</body>
+</html>

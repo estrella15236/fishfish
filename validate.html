@@ -29,6 +29,7 @@ scale_type 支持 <code>aruco</code>（标定卡边长 mm）、<code>mmpx</code>
   <input id="folder" type="file" webkitdirectory multiple />
   <button id="run">开始验证</button>
   <button id="download" disabled>下载结果 CSV</button>
+  <label><input id="use-mask" type="checkbox" /> 使用外部掩膜（truth.csv 的 mask_file 列）</label>
   <span id="v-status"></span>
 </div>
 <div id="v-summary"></div>
@@ -78,6 +79,7 @@ scale_type 支持 <code>aruco</code>（标定卡边长 mm）、<code>mmpx</code>
 <script src="vendor/aruco/cv.js"></script>
 <script src="vendor/aruco/aruco.js"></script>
 <script src="lwr-data.js"></script>
+<script src="uncertainty.js"></script>
 <script src="upload-infer.js"></script>
 <script>
 (function () {
@@ -91,6 +93,9 @@ scale_type 支持 <code>aruco</code>（标定卡边长 mm）、<code>mmpx</code>
   const canvas = document.getElementById("upload-canvas");
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
   let rows = [], results = [];
+  const qs = new URLSearchParams(location.search);
+  const rowStart = Math.max(0, Number(qs.get("start") || 0));
+  const rowEnd = qs.has("end") ? Number(qs.get("end")) : Infinity;
 
   function parseCSV(text) {
     const lines = text.replace(/\r/g, "").split("\n").filter(l => l.trim());
@@ -121,7 +126,7 @@ scale_type 支持 <code>aruco</code>（标定卡边长 mm）、<code>mmpx</code>
         if (file.type.startsWith("image/") || /\.(jpe?g|png|webp|bmp)$/i.test(file.name)) {
           const img = new Image();
           img.src = url;
-          await img.decode();
+          await Promise.race([img.decode(), new Promise((_, rej) => setTimeout(() => rej(new Error("图片解码超时")), 15000))]);
           canvas.width = img.naturalWidth; canvas.height = img.naturalHeight;
           ctx.drawImage(img, 0, 0);
           URL.revokeObjectURL(url);
@@ -145,6 +150,35 @@ scale_type 支持 <code>aruco</code>（标定卡边长 mm）、<code>mmpx</code>
         resolve();
       } catch (e) { URL.revokeObjectURL(url); reject(e); }
     });
+  }
+
+  async function loadMaskDet(name, byName, files) {
+    const base = name.split("/").pop();
+    const f = byName[name] || files.find(x => x.name === name || x.name === base || (x.webkitRelativePath || "").endsWith("/" + name));
+    if (!f) return null;
+    const url = URL.createObjectURL(f);
+    try {
+      const img = new Image(); img.src = url;
+      await Promise.race([img.decode(), new Promise((_, rej) => setTimeout(() => rej(new Error("掩膜解码超时")), 15000))]);
+      const c = document.createElement("canvas"); c.width = img.naturalWidth; c.height = img.naturalHeight;
+      const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(img, 0, 0);
+      const px = g.getImageData(0, 0, c.width, c.height).data;
+      const W = c.width, H = c.height, bin = new Uint8Array(W * H);
+      let minx = W, miny = H, maxx = -1, maxy = -1;
+      for (let i = 0; i < W * H; i++) {
+        if (px[4 * i] > 127) {
+          bin[i] = 1;
+          const x = i % W, y = (i / W) | 0;
+          if (x < minx) minx = x; if (x > maxx) maxx = x;
+          if (y < miny) miny = y; if (y > maxy) maxy = y;
+        }
+      }
+      if (maxx < 0) return null;
+      const bw = maxx - minx + 1, bh = maxy - miny + 1, mask = new Uint8Array(bw * bh);
+      for (let y = 0; y < bh; y++) for (let x = 0; x < bw; x++) mask[y * bw + x] = bin[(miny + y) * W + minx + x];
+      const sx = canvas.width / W, sy = canvas.height / H;
+      return { x1: minx * sx, y1: miny * sy, x2: (maxx + 1) * sx, y2: (maxy + 1) * sy, score: 1, mask, bw, bh, pxPerProto: 1, maskX0: minx * sx, maskY0: miny * sy };
+    } finally { URL.revokeObjectURL(url); }
   }
 
   function makeScale(row) {
@@ -180,14 +214,22 @@ scale_type 支持 <code>aruco</code>（标定卡边长 mm）、<code>mmpx</code>
       await window.FishCore.ensureModels();
       const byName = {};
       files.forEach(f => { byName[f.name] = f; byName[f.webkitRelativePath] = f; });
-      for (let i = 0; i < rows.length; i++) {
-        const row = rows[i];
-        statusEl.textContent = `验证 ${i + 1}/${rows.length}：${row.file}`;
+      const batch = rows.slice(rowStart, rowEnd);
+      for (let i = 0; i < batch.length; i++) {
+        const row = batch[i];
+        statusEl.textContent = `验证 ${i + 1}/${batch.length}：${row.file}`;
         const file = byName[row.file] || files.find(f => f.name === row.file);
         if (!file) { results.push({ row, error: "找不到文件" }); continue; }
         try {
           await loadFrame(file, row.frame_time_s);
-          const dets = await window.FishCore.detectOnCanvas(canvas);
+          const useMask = document.getElementById("use-mask").checked;
+          let dets;
+          if (useMask && row.mask_file) {
+            const md = await loadMaskDet(row.mask_file, byName, files);
+            dets = md ? [md] : [];
+          } else {
+            dets = await window.FishCore.detectOnCanvas(canvas);
+          }
           const scale = makeScale(row);
           let det = null;
           const fx = Number(row.fish_x), fy = Number(row.fish_y);
@@ -216,13 +258,16 @@ scale_type 支持 <code>aruco</code>（标定卡边长 mm）、<code>mmpx</code>
             wPred, trueW,
             wErr: (wPred && trueW) ? (wPred - trueW) / trueW : null,
             lwrOnlyErr: (lwrOnly && trueW) ? (lwrOnly - trueW) / trueW : null,
-            method: m ? m.method : "", warnings: m ? m.flags.map(f => f.text).join("；") : ""
+            method: m ? m.method : "", warnings: m ? m.flags.map(f => f.text).join("；") : "",
+            heightCm: m && m.heightMm ? m.heightMm / 10 : null,
+            areaCm2: m && m.areaMm2 ? m.areaMm2 / 100 : null
           });
         } catch (e) {
           results.push({ row, file: row.file, error: e.message });
         }
       }
       render();
+      window.__results = results;
       statusEl.textContent = "完成：" + results.length + " 行";
       dlBtn.disabled = false;
     } catch (e) {
@@ -234,7 +279,7 @@ scale_type 支持 <code>aruco</code>（标定卡边长 mm）、<code>mmpx</code>
   });
 
   function render() {
-    const head = ["文件", "命中", "估计体长 cm", "真实体长 cm", "体长误差 %", "估计体重 g", "真实体重 g", "体重误差 %", "公式本身误差 %", "方式", "警告/错误"];
+    const head = ["文件", "命中", "估计体长 cm", "真实体长 cm", "体长误差 %", "体高 cm", "侧面积 cm²", "估计体重 g", "真实体重 g", "体重误差 %", "公式本身误差 %", "方式", "警告/错误"];
     table.querySelector("thead").innerHTML = "<tr>" + head.map(h => `<th>${h}</th>`).join("") + "</tr>";
     table.querySelector("tbody").innerHTML = results.map(r => {
       if (r.error) return `<tr><td>${r.file}</td><td class="bad">否</td><td colspan="9">${r.error}</td></tr>`;
@@ -244,6 +289,8 @@ scale_type 支持 <code>aruco</code>（标定卡边长 mm）、<code>mmpx</code>
         <td>${r.lenCm != null ? r.lenCm.toFixed(2) : ""}</td>
         <td>${r.trueLenCm != null ? r.trueLenCm.toFixed(2) : ""}</td>
         <td>${pct(r.lenErr)}</td>
+        <td>${r.heightCm != null ? r.heightCm.toFixed(2) : ""}</td>
+        <td>${r.areaCm2 != null ? r.areaCm2.toFixed(1) : ""}</td>
         <td>${r.wPred != null ? r.wPred.toFixed(1) : ""}</td>
         <td>${r.trueW != null ? r.trueW.toFixed(1) : ""}</td>
         <td>${pct(r.wErr)}</td>
@@ -267,7 +314,7 @@ scale_type 支持 <code>aruco</code>（标定卡边长 mm）、<code>mmpx</code>
   }
 
   dlBtn.addEventListener("click", () => {
-    const head = ["file", "hit", "len_cm", "true_len_cm", "len_err_pct", "weight_g", "true_weight_g", "weight_err_pct", "lwr_only_err_pct", "method", "warnings"];
+    const head = ["file", "hit", "len_cm", "true_len_cm", "len_err_pct", "height_cm", "area_cm2", "weight_g", "true_weight_g", "weight_err_pct", "lwr_only_err_pct", "method", "warnings"];
     const lines = [head.join(",")];
     for (const r of results) {
       if (r.error) { lines.push([r.file, "0", "", "", "", "", "", "", "", "", r.error].map(s => `"${String(s).replace(/"/g, '""')}"`).join(",")); continue; }
@@ -276,6 +323,8 @@ scale_type 支持 <code>aruco</code>（标定卡边长 mm）、<code>mmpx</code>
         r.lenCm != null ? r.lenCm.toFixed(3) : "",
         r.trueLenCm != null ? r.trueLenCm.toFixed(3) : "",
         r.lenErr != null ? (r.lenErr * 100).toFixed(2) : "",
+        r.heightCm != null ? r.heightCm.toFixed(3) : "",
+        r.areaCm2 != null ? r.areaCm2.toFixed(2) : "",
         r.wPred != null ? r.wPred.toFixed(2) : "",
         r.trueW != null ? r.trueW.toFixed(2) : "",
         r.wErr != null ? (r.wErr * 100).toFixed(2) : "",

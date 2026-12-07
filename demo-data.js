@@ -12,7 +12,7 @@ window.FISHFISH_DEMO = {
       id: "multifish",
       type: "multi",
       name: "两尾海鲈同框 · 多鱼检测",
-      tag: "FishSizing Dataset B · r50-end · 参考尺量 29.1 / 32.3 cm",
+      tag: "检测困难的水下场景示例 · FishSizing Dataset B · 非主演示",
       poster: "assets/hero-multifish-poster.jpg"
     },
 
@@ -21,7 +21,7 @@ window.FISHFISH_DEMO = {
       id: "bass-stereo",
       type: "video",
       name: "欧洲海鲈 · 悬停慢放",
-      tag: "双目标定水池 · 15 帧连续约 0.94 秒 · 同尾尺量 29.10 cm",
+      tag: "检测困难的水下场景示例 · 近距离单尾 · 非主演示（原生 10 fps，素材仅 15 帧）",
       src: "assets/hero-bass.webm",
       poster: "assets/hero-bass-poster.jpg",
       fps: 5, width: 1024, height: 768, duration: 3.0,

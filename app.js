@@ -19,6 +19,7 @@
   let selected = null;      // {scene, fish, current, frames, stats} for video
   let galleryIndex = 0;     // current image index for gallery scenes
   let playing = false;
+  let overlayTime = 0, rvfcHandle = null, rafHandle = null;
 
   // ---------- helpers ----------
   const fmt = (n, d = 1) => (n == null || !isFinite(n)) ? "—" : Number(n).toFixed(d);
@@ -26,6 +27,11 @@
   function median(a) { const s = [...a].sort((x, y) => x - y); return quantile(s, 0.5); }
   function lwrWeight(species, lenCm) { const m = window.FISHFISH_LWR.find(x => x.sci === species); if (!m || lenCm == null) return null; return m.a * Math.pow(lenCm, m.b); }
   function lwrOf(species) { return window.FISHFISH_LWR.find(x => x.sci === species) || null; }
+  function uncOf(W, b, sL, sRes) {
+    if (!window.FishUncertainty || !(W > 0) || b == null) return null;
+    return window.FishUncertainty.interval(W, b, sL, sRes);
+  }
+  function uncLine(u) { return u ? `90% 区间 ${u.lo.toFixed(0)}–${u.hi.toFixed(0)} g · 测长 ${(u.shareLen*100).toFixed(0)}% · 个体差异 ${((1-u.shareLen)*100).toFixed(0)}%` : ""; }
 
   // ---------- tabs ----------
   tabs.addEventListener("click", (e) => {
@@ -34,7 +40,7 @@
     btn.classList.add("active");
     Object.keys(views).forEach(k => views[k].classList.add("hidden"));
     views[btn.dataset.view].classList.remove("hidden");
-    if (btn.dataset.view !== "demo") video.pause();
+    if (btn.dataset.view !== "demo") { stopOverlayLoop(); video.pause(); }
   });
 
   // ---------- scene strip ----------
@@ -51,6 +57,7 @@
 
   function loadScene(sc, el) {
     currentScene = sc; selected = null; galleryIndex = 0;
+    stopOverlayLoop(); overlayTime = 0;
     if (rerunBtn) rerunBtn.style.display = sc.type === "gallery" ? "none" : "";
     clearOverlay();   // 切换场景时立刻清掉上一个场景的框，避免“别的图片的框卡住”
     if (sc.type === "gallery" && sc.id === "deepfish" && window.DEEPFISH_DATA) sc.images = window.DEEPFISH_DATA;
@@ -124,34 +131,61 @@
     });
   }
 
+  // ---------- overlay frame loop ----------
+  function startOverlayLoop() {
+    stopOverlayLoop();
+    if (typeof video.requestVideoFrameCallback === "function") {
+      const onFrame = (now, meta) => {
+        overlayTime = meta.mediaTime;
+        drawOverlay();
+        rvfcHandle = video.requestVideoFrameCallback(onFrame);
+      };
+      rvfcHandle = video.requestVideoFrameCallback(onFrame);
+    } else {
+      const tick = () => {
+        overlayTime = video.currentTime;
+        drawOverlay();
+        rafHandle = requestAnimationFrame(tick);
+      };
+      rafHandle = requestAnimationFrame(tick);
+    }
+  }
+  function stopOverlayLoop() {
+    if (rvfcHandle != null && video.cancelVideoFrameCallback) video.cancelVideoFrameCallback(rvfcHandle);
+    if (rafHandle != null) cancelAnimationFrame(rafHandle);
+    rvfcHandle = rafHandle = null;
+  }
+
   // ---------- playback (video only) ----------
   playBtn.addEventListener("click", () => {
     if (!currentScene || (currentScene.type !== "video" && currentScene.type !== "multi")) return;
     if (video.paused) { clearSelection(); video.play().catch(() => {}); }
     else video.pause();
   });
-  video.addEventListener("play", () => { playing = true; playBtn.textContent = "⏸ 暂停"; stageHint.classList.add("fade"); });
-  video.addEventListener("pause", () => { playing = false; playBtn.textContent = "▶ 播放"; });
+  video.addEventListener("play", () => { playing = true; playBtn.textContent = "⏸ 暂停"; stageHint.classList.add("fade"); startOverlayLoop(); });
+  video.addEventListener("pause", () => { playing = false; playBtn.textContent = "▶ 播放"; stopOverlayLoop(); overlayTime = video.currentTime; drawOverlay(); });
+  video.addEventListener("ended", () => { stopOverlayLoop(); overlayTime = video.currentTime; drawOverlay(); });
   video.addEventListener("timeupdate", () => {
     if (!currentScene || (currentScene.type !== "video" && currentScene.type !== "multi")) return;
     timePill.textContent = video.currentTime.toFixed(2) + "s";
     const fi = currentFrameIndex();
     if (scrub.max > 0) scrub.value = Math.min(fi, Number(scrub.max));
-    drawOverlay();
   });
   video.addEventListener("loadedmetadata", () => {
     // 有些 WebM 没有时长元数据，video.duration 为 Infinity；用场景里已知的帧数/时长兜底
     const fps = currentScene?.fps || 5;
     const dur = isFinite(video.duration) ? video.duration : (currentScene?.duration || 0);
     scrub.max = Math.max(0, Math.round(dur * fps) - 1);
+    overlayTime = 0;
     drawOverlay();
   });
   scrub.addEventListener("input", () => {
     if (!currentScene || (currentScene.type !== "video" && currentScene.type !== "multi")) return;
     video.currentTime = (Number(scrub.value) + 0.5) / currentScene.fps;
+    overlayTime = video.currentTime;
     drawOverlay();
   });
-  function currentFrameIndex() { return Math.round(video.currentTime * (currentScene?.fps || 5)); }
+  function currentFrameIndex() { return Math.floor((playing || overlayTime ? overlayTime : video.currentTime) * (currentScene?.fps || 5) + 1e-3); }
   function sourceFrame() { const i = currentFrameIndex(); return (currentScene && currentScene.id === "bass-stereo") ? 1833 + i : null; }
 
   // ---------- fit / mapping ----------
@@ -216,17 +250,41 @@
   }
 
   function drawMultiOverlay(ctx, f) {
-    const fi = currentFrameIndex();
-    framePill.textContent = `帧 ${Math.min(fi, currentScene.frames.length - 1)}`;
-    const frame = currentScene.frames[Math.min(fi, currentScene.frames.length - 1)];
+    const fps = currentScene.fps || 5;
+    const n = currentScene.frames.length;
+    const t = Math.max(0, overlayTime * fps);
+    const i = Math.min(n - 1, Math.floor(t + 1e-3));
+    const alpha = Math.max(0, Math.min(1, t - i));
+    framePill.textContent = `帧 ${i}`;
+    const frame = currentScene.frames[i];
     if (!frame) return;
+    const next = currentScene.frames[Math.min(i + 1, n - 1)];
+    const center = b => [b[0] + b[2] / 2, b[1] + b[3] / 2];
+    const matchFish = (fish) => {
+      if (!next || next === frame) return null;
+      if (fish.trackId != null) return next.fishes.find(x => x.trackId === fish.trackId) || null;
+      const [cx, cy] = center(fish.bbox);
+      let best = null, bd = Infinity;
+      next.fishes.forEach(x => {
+        const [nx, ny] = center(x.bbox);
+        const d = Math.hypot(nx - cx, ny - cy);
+        if (d < bd) { bd = d; best = x; }
+      });
+      return bd < 0.2 ? best : null;
+    };
     frame.fishes.forEach((fish, idx) => {
       const meta = currentScene.fish[idx % currentScene.fish.length];
       const frozen = selected && selected.type === "multi" && selected.multiIdx === idx;
-      // 鱼体轮廓柔和高亮（不画框）
+      const m = matchFish(fish);
+      let dx = 0, dy = 0, bbox = fish.bbox;
+      if (m) {
+        const [cx, cy] = center(fish.bbox), [nx, ny] = center(m.bbox);
+        dx = (nx - cx) * alpha; dy = (ny - cy) * alpha;
+        bbox = fish.bbox.map((v, k) => v + (m.bbox[k] - v) * alpha);
+      }
       if (fish.polygon && fish.polygon.length > 3) {
         ctx.beginPath();
-        fish.polygon.forEach(([nx, ny], i) => { const [x, y] = n2p(nx, ny, f); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+        fish.polygon.forEach(([nx0, ny0], k) => { const [x, y] = n2p(nx0 + dx, ny0 + dy, f); k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
         ctx.closePath();
         ctx.fillStyle = frozen ? "rgba(245,184,77,.30)" : "rgba(245,184,77,.13)";
         ctx.fill();
@@ -234,7 +292,7 @@
         ctx.lineWidth = frozen ? 2 : 1.1;
         ctx.stroke();
       }
-      const [bx, by] = n2p(fish.bbox[0], fish.bbox[1], f);
+      const [bx, by] = n2p(bbox[0], bbox[1], f);
       chip(ctx, bx, by - 26, meta ? meta.name : "海鲈",
         frozen ? "rgba(245,184,77,.98)" : "rgba(245,184,77,.6)");
     });
@@ -391,11 +449,14 @@
       <div class="big">${fish.ref_cm}<span class="unit">cm</span></div>
       <div class="sub">参考尺量（${fish.name}）</div>
       <div class="tagline">该片段自由游动、两鱼常重叠，自动立体测长仍不可靠，故采用数据集参考尺量，已如实标注。</div>`));
+    const wMulti = lwr ? lwr.a * Math.pow(fish.ref_cm, lwr.b) : fish.weight_g;
+    const uMulti = lwr ? uncOf(wMulti, lwr.b, 0.01, lwr.sigmaRes) : null;
     rpBody.appendChild(card("体重估计", `
-      <div class="big">${fish.weight_g}<span class="unit">g</span></div>
+      <div class="big">${fmt(wMulti, 0)}<span class="unit">g</span></div>
       <div class="sub">由参考尺量经 ${lwr ? "W=" + lwr.a + "·L^" + lwr.b : "长重公式"} 换算</div>
       ${kv("长重公式", "W = " + (lwr ? lwr.a : "a") + "·L^" + (lwr ? lwr.b : "b"))}
-      <div class="tagline">${lwr ? "参数来源：" + lwr.src + "（" + lwr.status + "）。" : ""}长度来自数据集参考尺量，体重为长重公式推导值。</div>`));
+      ${uMulti ? kv("90% 区间", uMulti.lo.toFixed(0) + "–" + uMulti.hi.toFixed(0) + " g") : ""}
+      <div class="tagline">${lwr ? "参数来源：" + lwr.src + "（" + lwr.status + "）。" : ""}长度来自数据集参考尺量（σ_L=1%），区间包含测长误差与长重公式个体差异。</div>`));
     rpBody.appendChild(card("说明", `<div class="tagline">${scene.note}</div>`));
   }
 
@@ -430,11 +491,16 @@
       ${kv("类型", scene.scale.label)}${kv("说明", scene.scale.detail, `style="text-align:right;max-width:60%"`)}
       <div class="tagline">上传路径三档兜底见「上传视频」页：ArUco / 银行卡 / 手动两点。</div>`));
 
+    const wNow = current ? current.wt : medW;
+    const sLen = window.FishUncertainty ? window.FishUncertainty.lenSigmaFromFrames(lens, 0.03) : 0.03;
+    const uNow = lwr ? uncOf(wNow, lwr.b, sLen, lwr.sigmaRes) : null;
     rpBody.appendChild(card("体重估计", `
-      <div class="big">${fmt(current ? current.wt : medW, 0)}<span class="unit">g</span></div>
-      <div class="sub">本帧锁定值 · 多帧中位数 ${fmt(medW, 0)} g · 四分位区间 [${fmt(q1, 0)}–${fmt(q3, 0)}] g</div>
+      <div class="big">${fmt(wNow, 0)}<span class="unit">g</span></div>
+      <div class="sub">本帧锁定值 · 多帧中位数 ${fmt(medW, 0)} g</div>
       ${kv("长重公式", "W = " + (lwr ? lwr.a : "a") + "·L^" + (lwr ? lwr.b : "b"))}
-      <div class="tagline">${lwr ? "参数来源：" + lwr.src + "（" + lwr.status + "）。" : ""}本尾无同尾实称，区间为逐帧波动。</div>`));
+      ${uNow ? kv("90% 区间", uNow.lo.toFixed(0) + "–" + uNow.hi.toFixed(0) + " g") : ""}
+      ${uNow ? kv("误差来源", "测长 " + (uNow.shareLen*100).toFixed(0) + "% · 个体差异 " + ((1-uNow.shareLen)*100).toFixed(0) + "%") : ""}
+      <div class="tagline">${lwr ? "参数来源：" + lwr.src + "（" + lwr.status + "）。" : ""}σ_L 由逐帧体长波动（稳健标准差/√n）与 3% 比例尺误差合成；区间包含长重公式个体差异。</div>`));
 
     rpBody.appendChild(card("多帧聚合 · 体重 vs 帧", weightChart(frames, medW, q1, q3) +
       `<div class="tagline">同一尾鱼（tracker ${fish.trackerId}）跨 ${frames.length} 帧取中位数，自动剔除低质量帧。小样本（${frames.length} 帧），区间仅展示波动。</div>`));
@@ -464,13 +530,16 @@
         </div>
         ${kv("体长误差", (lerr >= 0 ? "+" : "") + fmt(lerr, 2) + " cm")}
         <div class="tagline">固定机位像素跨度换算，误差来自尺度标定与端点选取。</div>`));
+      const lwrT = lwrOf(s.species);
+      const uT = lwrT ? uncOf(img.weight_g, lwrT.b, 0.01, lwrT.sigmaRes) : null;
       rpBody.appendChild(card("体重 · 同尾实称对照", `
         <div class="stat-tiles">
           <div class="stat"><div class="label">估重</div><div class="value">${fmt(img.weight_g, 1)}<small class="unit">g</small></div></div>
           <div class="stat"><div class="label">实称</div><div class="value pos">${fmt(img.actual_g, 1)}<small class="unit">g</small></div></div>
         </div>
         ${kv("估重误差", (werr >= 0 ? "+" : "") + fmt(werr, 1) + " g · " + fmt(werrPct, 1) + "%")}
-        <div class="tagline">估重由体长经长重公式换算；本尾有同尾实称，可给出真实误差。</div>`));
+        ${uT ? kv("90% 区间", uT.lo.toFixed(0) + "–" + uT.hi.toFixed(0) + " g") : ""}
+        <div class="tagline">估重由体长经长重公式换算（σ_L=1% 尺量误差）；本尾有同尾实称，可给出真实误差。</div>`));
       rpBody.appendChild(card("严谨性", `<div class="tagline">${s.summary.source}。</div>`));
       return;
     }
@@ -481,9 +550,11 @@
       const rows = Object.entries(byCls).sort((a, b) => b[1].length - a[1].length).map(([cls, sizes]) => {
         const lo = Math.min(...sizes), hi = Math.max(...sizes);
         const lw = lwrOf(cls);
-        const wLo = lw ? lw.a * Math.pow(lo, lw.b) : null;
-        const wHi = lw ? lw.a * Math.pow(hi, lw.b) : null;
-        const wtxt = lw ? ` · 估重 ${fmt(wLo, 0)}–${fmt(wHi, 0)} g` : "";
+        const sorted = [...sizes].sort((a, b) => a - b);
+        const med = quantile(sorted, 0.5);
+        const wMed = lw ? lw.a * Math.pow(med, lw.b) : null;
+        const u = lw ? uncOf(wMed, lw.b, 0.01, lw.sigmaRes) : null;
+        const wtxt = lw ? ` · 估重 ${fmt(wMed, 0)} g${u ? "（90% " + u.lo.toFixed(0) + "–" + u.hi.toFixed(0) + " g）" : ""}` : "";
         return kv(cls.replace(/_/g, " "), `${sizes.length} 尾 · ${lo.toFixed(1)}–${hi.toFixed(1)} cm${wtxt}`);
       }).join("");
       rpBody.appendChild(card("数据集 · 这一帧", `
@@ -589,8 +660,52 @@
     fetch("validation/report.json").then(r => r.json()).then(rep => {
       const pct = v => v == null ? "—" : (v * 100).toFixed(1) + "%";
       const rows = (rep.datasets || []).map(d => `<tr><td>${d.name}</td><td>${d.license || ""}</td><td>${d.n || "—"}</td><td>${pct(d.hit_rate)}</td><td>${pct(d.length_mape)}</td><td>${pct(d.weight_mape)}</td><td>${d.blocked || 0}</td><td>${d.notes || ""}</td></tr>`).join("");
-      box.innerHTML = `<table class="doc-table"><thead><tr><th>数据集</th><th>许可</th><th>n</th><th>命中率</th><th>体长 MAPE</th><th>体重 MAPE</th><th>未出具</th><th>说明</th></tr></thead><tbody>${rows}</tbody></table><p class="muted small">报告生成：${rep.generated || ""}。${rep.method || ""}</p>`;
+      let extra = "";
+      const fsd = (rep.datasets || []).find(d => /FishScale/i.test(d.name) && d.experiments);
+      if (fsd) {
+        const pct = v => v == null ? "—" : (v * 100).toFixed(1) + "%";
+        const er = ["E1", "E2", "E3", "E4"].filter(k => fsd.experiments[k]).map(k => {
+          const e = fsd.experiments[k];
+          return `<tr><td>${k}</td><td>${e.n || 0}</td><td>${pct(e.hit_rate)}</td><td>${pct(e.len_bias)}</td><td>${pct(e.len_mape)}</td><td>${pct(e.edge_bias)}（n=${e.edge_n || 0}）</td><td>${pct(e.center_bias)}（n=${e.center_n || 0}）</td></tr>`;
+        }).join("");
+        extra += `<h3>FishScale 四组实验</h3><table class="doc-table"><thead><tr><th>实验</th><th>n</th><th>命中率</th><th>体长平均偏差</th><th>体长 MAPE</th><th>边缘偏差</th><th>中心偏差</th></tr></thead><tbody>${er}</tbody></table>`;
+        if (fsd.weight) {
+          const w = fsd.weight;
+          const p = v => v == null ? "—" : (v * 100).toFixed(1) + "%";
+          const mr = (w.models || []).map(m => `<tr><td>模型 ${m.type}</td><td>${p(m.mape)}</td><td>${m.sigma_ln != null ? m.sigma_ln.toFixed(3) : "—"}</td><td>${m.n || ""}</td></tr>`).join("");
+          extra += `<h3>体重验证（留一尾鱼）</h3><table class="doc-table"><thead><tr><th>模型</th><th>体重 MAPE</th><th>σ_ln</th><th>n</th></tr></thead><tbody>${mr}</tbody></table>
+            <p class="muted small">90% 区间覆盖率 ${p(w.coverage90)}；真值自身 LWR 的 σ_res = ${w.truth_only && w.truth_only.sigma_ln != null ? w.truth_only.sigma_ln.toFixed(3) : "—"}（圆虾虎鱼）。</p>`;
+        }
+      }
+      box.innerHTML = `<table class="doc-table"><thead><tr><th>数据集</th><th>许可</th><th>n</th><th>命中率</th><th>体长 MAPE</th><th>体重 MAPE</th><th>未出具</th><th>说明</th></tr></thead><tbody>${rows}</tbody></table>` + extra + `<p class="muted small">报告生成：${rep.generated || ""}。${rep.method || ""}</p>`;
     }).catch(e => { box.textContent = "验证报告加载失败：" + e.message; });
+  })();
+
+  // ---------- 当前结论（R7）----------
+  (function loadConclusions() {
+    const box = document.getElementById("conclusion-block");
+    if (!box) return;
+    Promise.all([
+      fetch("validation/report.json").then(r => r.json()).catch(() => null),
+      fetch("validation/detection-report.json").then(r => r.json()).catch(() => null)
+    ]).then(([rep, det]) => {
+      const fs = rep && (rep.datasets || []).find(d => /FishScale/i.test(d.name) && d.weight);
+      const w = fs && fs.weight;
+      const bestModel = w && w.models ? (w.models.find(m => m.type === w.best) || w.models[0]) : null;
+      const wMape = bestModel ? bestModel.mape : (w && w.mape);
+      const e3 = fs && fs.experiments && fs.experiments.E3;
+      const e4 = fs && fs.experiments && fs.experiments.E4;
+      const pct = v => v == null ? "—" : (v * 100).toFixed(1) + "%";
+      const recalls = det && det.summary && det.summary.recall ? det.summary.recall : null;
+      const lim = (rep && rep.limitations) || [];
+      box.innerHTML = `
+        <ul>
+          <li><b>估重精度</b>：${w ? "FishScale 留一尾鱼交叉验证体重 MAPE " + pct(wMape) + "（模型 " + (w.best || "") + "），90% 区间覆盖率 " + pct(w.coverage90) : "尚未完成（等待 R4 验证结果）"}</li>
+          <li><b>测长精度</b>：${e3 || e4 ? "去畸变 + 本站分割 MAPE " + pct(e3 && e3.len_mape) + "；原始 GoPro 画面 MAPE " + pct(e4 && e4.len_mape) : "尚未完成（等待 R4 验证结果）"}</li>
+          <li><b>检测可靠性</b>：${recalls ? "召回率 " + pct(recalls.min) + "–" + pct(recalls.max) + "（多鱼种视频测试）" : "尚未完成（等待 R6 多鱼种测试）"}</li>
+          <li><b>已知局限</b>：${lim.length ? lim.map(x => "• " + x).join("<br>") : "广角/鱼眼镜头、鱼体靠近画面边缘、鱼与参照物不共面、浑浊水体、鱼体过小或重叠时，结果不可信"}</li>
+        </ul>`;
+    }).catch(e => { box.textContent = "结论加载失败：" + e.message; });
   })();
 
   // ---------- init ----------
