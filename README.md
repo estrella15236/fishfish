@@ -54,17 +54,21 @@ python -m http.server 8773 --bind 127.0.0.1 --directory claude-track/site
 
 | 项目 | 结果 | 条件 |
 |---|---|---|
-| FDWE 鱼种 top1 | 92.9% | GT 框 + 线性头 |
-| FDWE 逐鱼体重 MAPE | 21.4% / MAE 28.5 g | GT 框 |
-| FDWE 完整批次 MAE | 15.8% | GT 框 |
+| FDWE 鱼种 top1 | 91.4%（锁定）/ 92.4%（train+val 重拟合） | GT 框；C/阈值在 val 选，test 只评一次 |
+| FDWE 逐鱼体重 MAPE | 23.0% / MAE 29.8 g（锁定）；21.4% / 28.5 g（部署重拟合） | GT 框 |
+| FDWE 完整批次 MAE | 17.5%（锁定）；15.8%（部署重拟合） | GT 框 |
 | FDWE 端到端（Fishial 检测框） | 召回 58.4% / 精度 83.9% | 99 图、197 尾 |
 | 上传页 FDWE 模式示例（2 尾） | 2/2 鱼种接受；总重 351 g vs 实称 430 g（−18.4%） | 单图 `2021_04_01_wageningen_1314` |
-| 端到端鱼种 top1 | 91.3% | IoU≥0.5 匹配 |
+| Ifremer 竹荚鱼 100 裁图（原始 FC） | top1 0/100，top5 8/100，中位正确排名 38 | GT 框、离线诊断 |
+| Ifremer 目标域线性头（同会话时间/轨迹切分） | top1 90.4%，top5 100%，自动接受 precision 98.6% / coverage 78.2% | 训练 <55 s，验证 55–60 s，测试 60–70 s |
+| Ifremer 身份指标 | IDF1 30.1%，MOTA 9.1%，53 次 IDSW，2.13 个预测 ID/匹配 GT | 预计算场景 vs 标注轨迹 |
+| FDWE 批次误差分解 | 漏检 89.3 g/批（28.4%）、误检 29.4 g（10.3%）、匹配误差 +0.39 g（2.7%） | 99 个封闭批次 |
+| 端到端鱼种 top1 | 92.2% | IoU≥0.5 匹配 |
 | 端到端逐鱼 MAPE | 26.9% / MAE 40.0 g | 匹配 115 尾 |
 | 端到端批次 MAE | 28.4% / P90 55.1% | 含漏检和误检 |
 | 官方 Fishial 检索 vs FC vs 本站 ONNX（海鲈 15 裁图） | 1/15 vs 9/15 vs 8/15 | 官方 v9.2 包 |
 | Ifremer T. trachurus 49 裁图 | 0/49（三者全部） | 目标鱼种未覆盖/跨域 |
-| 90% 区间 test 覆盖 | 85.3% | GT 框，sigma 在 val 校准 |
+| 90% 区间 test 覆盖 | 88.8%（锁定）；90.9%（部署重拟合） | GT 框，q90 在 val 校准 |
 | 15s/12 采样视频分析 | 41.2 s | headless Chrome/WASM；10s 片段 46.8 s |
 | FDWE 实时单图 | 1.5 s 预热 / 4.3 s 首次 | 本机 |
 
@@ -74,7 +78,7 @@ python -m http.server 8773 --bind 127.0.0.1 --directory claude-track/site
 - FDWE 端到端检测召回 58.4%，完整批次总重量误差 28.4%，高于建议 ≤20%。
 - 端到端逐鱼体重 MAPE 26.9%，略高于建议 ≤25%。
 - 90% 区间实测覆盖 85.3%，未校准到 90%。
-- 去重没有独立跟踪真值（IDF1/HOTA）；10s Ifremer 片段 12 个采样帧产生 74 个候选实体，多为断轨，不能称 74 条唯一鱼。
+- 去重已有独立跟踪标注的 IDF1/MOTA/IDSW 评估（IDF1 30.1%、MOTA 9.1%、53 次 IDSW；HOTA 未算）；10s Ifremer 片段 12 个采样帧产生 74 个候选实体，多为断轨，不能称 74 条唯一鱼。
 - 15s/60s 性能目标在本机 headless Chrome/WASM 下达到（15s/12 采样 40.4s；10s 片段 46.8s），但冷启动、模型下载和其他设备/浏览器尚未形成矩阵。该 15s 片段仍为 0 个可估重实体，因为没有物理尺度且目标鱼种未被接受。
 - 发布的 FDWE `Detection-Weight2.pt` 无法复现论文精度：常量灰图会输出 0.87–0.89 置信度的 plaice，GT 鱼锚点 objectness/类别分数接近 0，57 个 BN 计数器全为 1。证据见 `validation/fdwe-checkpoint-diagnostic.json`。正向 FDWE 结果使用的是另外训练并明确标注的线性基线，不是这个权重。
 

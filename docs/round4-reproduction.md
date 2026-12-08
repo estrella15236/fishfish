@@ -23,12 +23,16 @@ Training data (not committed): `D:/fishfish/validation-data/fdwe/dataset/...`.
 .venv/Scripts/python.exe tools/extract_fdwe_logits.py
 ```
 
-2. Fit/export the 9-class species head and the log-weight head on train+val:
+2. Fit/export the 9-class species head and the log-weight head under the clean
+   protocol (train-only fit, C/alpha/threshold/q90 selected on val, test once;
+   deployment refit on train+val with frozen hyperparameters):
 
 ```bash
-.venv/Scripts/python.exe tools/export_fdwe_heads.py
-# writes site/fdwe-heads.js
+.venv/Scripts/python.exe tools/export_fdwe_heads_protocol.py
+# writes site/fdwe-heads.js and site/validation/fdwe-protocol-report.json
 ```
+
+`tools/export_fdwe_heads.py` is the earlier v1 script and is deprecated.
 
 3. End-to-end evaluation with Fishial detector boxes:
 
@@ -55,6 +59,26 @@ The released checkpoint is loaded with the minimal `tools/fdwe_compat` YOLOv5
 module reimplementation (no author training code). The diagnostic documents the
 constant-image false detections, near-zero objectness at GT fish and BN counters
 of 1; it does not claim reproduction of the paper.
+
+## Ifremer follow-up diagnostics
+
+```bash
+# 0/100 root cause (GT crops; offline only)
+.venv/Scripts/python.exe tools/ifremer_zero49_diagnostic.py
+
+# per-batch total error decomposition
+.venv/Scripts/python.exe tools/fdwe_error_decomposition.py
+
+# identity metrics vs GT track IDs
+.venv/Scripts/python.exe tools/ifremer_identity_eval.py
+
+# same-session targeted head (track-level temporal split)
+.venv/Scripts/python.exe tools/extract_ifremer_logits.py
+.venv/Scripts/python.exe tools/train_ifremer_target_head.py
+
+# FDWE checkpoint channel-layout search
+.venv/Scripts/python.exe tools/fdwe_layout_search.py
+```
 
 ## Fishial official reference comparison
 

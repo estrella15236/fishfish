@@ -38,7 +38,7 @@
     for (let j = 0; j < logits.length; j++) z += coef[j] * logits[j];
     for (let j = 0; j < 3; j++) z += coef[logits.length + j] * geo[j];
     const W = Math.exp(z) * 1000.0; // heads predict log(kg); site displays grams
-    const sig = heads.weightHead.sigmaLog || 0.22;
+    const sig = (heads.interval && heads.interval.q90Log != null) ? heads.interval.q90Log : (heads.weightHead.sigmaLog || 0.22);
     return { W, lo: W * Math.exp(-1.645 * sig), hi: W * Math.exp(1.645 * sig) };
   }
 
@@ -106,7 +106,7 @@
       out.push({
         bbox: [d.x1 / cv.width, d.y1 / cv.height, (d.x2 - d.x1) / cv.width, (d.y2 - d.y1) / cv.height],
         score: d.score, species: heads.speciesNames[sp.cls], speciesZh: heads.speciesZh[sp.cls],
-        speciesProb: sp.prob, speciesAccepted: sp.prob >= 0.8,
+        speciesProb: sp.prob, speciesAccepted: sp.prob >= ((heads.acceptThreshold != null) ? heads.acceptThreshold : 0.8),
         estW: wt.W, lo: wt.lo, hi: wt.hi, trueW: truth, trueSpecies: truthSp,
         iou: truth != null ? bestIou : null, lenPx: Math.hypot(d.x2 - d.x1, d.y2 - d.y1), areaPx: (d.x2 - d.x1) * (d.y2 - d.y1),
         model: heads.modelVersion + " · live"

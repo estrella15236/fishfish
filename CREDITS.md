@@ -65,6 +65,19 @@
   检测与轨迹由本站 FishCore 逐帧计算。该数据集无体长、体重真值，本场景不显示体重。
   本改编作品按 **CC BY-SA 4.0** 共享。
 
+## 离线诊断与目标域训练（不进入用户推理）
+
+- **Ifremer 竹荚鱼 0/49 根因诊断**：`validation/ifremer-zero49-diagnostic.json`、`ifremer-zero49-montage.jpg`。
+  只用 GT 框构建评估裁图；预测不读取真值。结论：FC top1 0/100、top5 8/100，错误集中于鲹科/鲭科近缘种；
+  原图分辨率只改善中位排名，不改善 top1；Sardina/Engraulis 不在 639 类词表且检索库无 embedding。
+- **Ifremer 同会话目标域线性头**：`validation/ifremer-targeted-training.json`、`ifremer-heads.js`。
+  按轨迹切分（训练 <55 s、验证 55–60 s、测试 60–70 s，无轨迹跨切分），只用 Fishial logits 训练；
+  基准 top1 0/353，目标头 top1 90.4%、自动接受 precision 98.6% / coverage 78.2%。**同会话，不是跨会话泛化，未接入站点。**
+- **身份指标**：`validation/ifremer-identity-report.json`。预计算场景 vs 标注轨迹，IDF1 30.1%、MOTA 9.1%、53 IDSW。
+- **FDWE 批次误差分解**：`validation/fdwe-error-decomposition.json`。漏检 89.3 g/批、误检 29.4 g、匹配误差 +0.39 g。
+- **FDWE 权重原生输出诊断**：`validation/fdwe-checkpoint-diagnostic.json`、`fdwe-layout-search.json`。
+  110 种通道布局均未出现训练好的检测器行为；该发布权重未接入。
+
 ## 方法验证用数据（不上首页）
 
 - **USGS FishScale**（圆虾虎鱼，逐尾体长+体重）：doi:10.5066/P9E1DTYB，**CC0 1.0**。

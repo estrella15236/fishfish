@@ -38,7 +38,7 @@
     const C = heads.speciesHead.coef, b = heads.speciesHead.bias, z = new Float64Array(C.length);
     for (let k = 0; k < C.length; k++) { let s = b[k]; const row = C[k]; for (let j = 0; j < row.length; j++) s += row[j] * logits[j]; z[k] = s; }
     const p = softmaxArr(z); let best = 0; for (let k = 1; k < p.length; k++) if (p[k] > p[best]) best = k;
-    const accepted = p[best] >= 0.8;
+    const accepted = p[best] >= ((heads.acceptThreshold != null) ? heads.acceptThreshold : 0.8);
     let mass = null;
     if (bbox) {
       const coef = heads.weightHead.coef, geo = [Math.log(bbox.w * 1280 / canvas.width), Math.log(bbox.h * 1280 / canvas.height), Math.log(bbox.w * bbox.h * Math.pow(1280 / canvas.width, 2))];
@@ -46,7 +46,7 @@
       for (let j = 0; j < logits.length; j++) zw += coef[j] * logits[j];
       for (let j = 0; j < 3; j++) zw += coef[logits.length + j] * geo[j];
       const W = Math.exp(zw) * 1000.0;
-      const sig = heads.weightHead.sigmaLog || 0.22;
+      const sig = (heads.interval && heads.interval.q90Log != null) ? heads.interval.q90Log : (heads.weightHead.sigmaLog || 0.22);
       mass = { g: W, lo: W * Math.exp(-1.645 * sig), hi: W * Math.exp(1.645 * sig), status: accepted ? "valid" : "unavailable", method: "direct_regression", modelVersion: heads.modelVersion, domain: heads.domain, reasons: accepted ? [] : ["species_below_threshold"] };
     }
     return { species: heads.speciesNames[best], zh: heads.speciesZh[best], prob: p[best], accepted, mass, modelVersion: heads.modelVersion, domain: heads.domain };
