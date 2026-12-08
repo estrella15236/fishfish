@@ -937,8 +937,8 @@
       box.innerHTML = `
         <ul>
           <li><b>估重精度</b>：${w ? "FishScale " + (refit ? "E2 298 图/92 尾" : "留一尾鱼") + "体重 MAPE " + pct(wMape) + "（模型 " + (w.best || "") + "），90% 区间覆盖率 " + pct(wCov) : "—"}${fdwe ? "；FDWE 测试集体重 MAPE " + pct(fdwe.weight_mape) + "（区间覆盖 " + pct(fdwe.weight && fdwe.weight.test_cov90) + "），论文基线 23.78%" : ""}</li>
-          <li><b>测长精度</b>：${e3 || e4 ? "FishScale 去畸变 " + pct(e3 && e3.len_mape) + "，原始 GoPro " + pct(e4 && e4.len_mape) : "—"}${lenAuto != null ? "；AutoFish 传送带 " + pct(lenAuto) + "（Set1/2）" : ""}</li>
-          <li><b>参照物 / 透视</b>：${sy ? "ArUco 单帧体长 MAPE " + pct(synRef) + "（图像）；四角矩形 Feret 0.23–0.30%（角点由脚本精确给出，代表误差下限）" : "—"}</li>
+          <li><b>测长精度</b>：${e3 || e4 ? "FishScale 去畸变 " + pct(e3 && e3.len_mape) + "（E3 alpha=0 裁黑边 4.9%），原始 GoPro " + pct(e4 && e4.len_mape) + "（E4 1920 主模型 11.3%）" : "—"}${lenAuto != null ? "；AutoFish 传送带 " + pct(lenAuto) + "（Set1/2）" : ""}</li>
+          <li><b>参照物 / 透视</b>：${sy ? "ArUco 单帧体长 MAPE " + pct(synRef) + "（图像）；四角矩形 Feret 0.23–0.37%（角点由脚本精确给出，代表误差下限）" : "—"}</li>
           <li><b>检测可靠性</b>：${fdwe ? "FDWE 九鱼种召回 " + pct(fdwe.hit_rate) : "—"}${br ? "；Brackish 水下鱼召回 " + pct(br.recall_by_class && br.recall_by_class.fish_all && br.recall_by_class.fish_all.recall) : ""}${aqRecalls.length ? "；观赏鱼 13 种召回 " + pct(Math.min(...aqRecalls)) + "–" + pct(Math.max(...aqRecalls)) : ""}</li>
           <li><b>端到端误差（手机拍摄任意场景）</b>：<b>这是分段验证，不是端到端验证</b>；手机任意场景的总误差尚未直接测量。按各环节误差合成（以 MAPE 近似标准差；前提：非广角镜头、鱼在画面中央、平铺、侧面朝上）：σ_L = √(${pct(lenAuto)}² + ${pct(synRef)}²) = ${pct(sigL)}；σ_lnW = √((b·σ_L)² + σ_res²)，b=${B_EXP}（圆虾虎鱼真值 LWR 拟合）、σ_res=${SIG_RES} → ${sigTot != null ? sigTot.toFixed(3) : "—"}；90% 区间约 <b>${loPct != null ? (loPct * 100).toFixed(0) : "—"}% / +${hiPct != null ? (hiPct * 100).toFixed(0) : "—"}%</b>。若使用广角/鱼眼镜头，还要额外叠加 E4 的系统偏差（原图 +15.6%，1920 主模型 +9.0%），此时上述区间不成立。</li>
           <li><b>已知局限</b>：${lim.length ? lim.map(x => "• " + x).join("<br>") : "广角/鱼眼镜头、鱼体靠近画面边缘、鱼与参照物不共面、浑浊水体、鱼体过小或重叠时，结果不可信"}</li>
