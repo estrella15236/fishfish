@@ -70,7 +70,9 @@
 <script src="../lwr-data.js"></script>
 <script src="../uncertainty.js"></script>
 <script>window.FISHFISH_MODEL_BASE = "../";
-window.FISHFISH_ASSET_BASE = "../";</script>
+window.FISHFISH_ASSET_BASE = "../";
+window.FISHFISH_NO_CACHE = true;
+window.FISHFISH_NO_FALLBACK = true;</script>
 <script src="../upload-infer.js"></script>
 <script>
 (function () {
@@ -209,6 +211,7 @@ window.FISHFISH_ASSET_BASE = "../";</script>
         scale: { type: scaleType.value, value: scaleValue.value, rect: rectIn.value },
         frames, tracks: summaries
       };
+      window.__scene = out;
       const blob = new Blob([JSON.stringify(out)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob); a.download = "scene-" + (nameIn.value || "demo") + ".json"; a.click();

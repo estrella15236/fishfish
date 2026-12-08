@@ -2,7 +2,8 @@
 window.FishUncertainty = (function () {
   const Z90 = 1.645;
   // 长重公式个体误差的默认值（ln 空间标准差）。
-  // R4 用 FishScale 圆虾虎鱼真值 LWR 做留一尾鱼交叉验证：n=92 尾，σ_ln = 0.153（MAPE 10.9%）。
+  // R4 用 FishScale 圆虾虎鱼真值 LWR 做留一尾鱼交叉验证：n=92 尾，σ_ln = 0.153（MAPE 10.9%）；
+  // R4 体重模型 B（W=a·面积^b，留一尾鱼）的 90% 区间覆盖率为 95.5%。
   // 取 0.15 作为保守默认值；逐种可用 lwr-data.js 的 sigmaRes 覆盖。
   const DEFAULT_SIGMA_RES = 0.15;
   function interval(W, b, sigmaLenFrac, sigmaRes) {

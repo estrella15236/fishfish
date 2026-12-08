@@ -7,86 +7,49 @@ window.FISHFISH_DEMO = {
   modelNote: "鱼种由用户选择；本站自动完成的是鱼体检测、分割、测长与估重",
 
   scenes: [
-    // ---------- 场景一：两尾海鲈同框（多鱼检测 + 参考尺量估重）----------
+    // ---------- 场景一（主）：FDWE 测试集估重对照 ----------
     {
-      id: "multifish",
-      type: "multi",
-      name: "两尾海鲈同框 · 多鱼检测",
-      tag: "检测困难的水下场景示例 · FishSizing Dataset B · 非主演示",
-      poster: "assets/hero-multifish-poster.jpg"
-    },
-
-    // ---------- 场景二：双目标定海鲈（近距悬停 + 点选锁定 + 测重）----------
-    {
-      id: "bass-stereo",
-      type: "video",
-      name: "欧洲海鲈 · 悬停慢放",
-      tag: "检测困难的水下场景示例 · 近距离单尾 · 非主演示（原生 10 fps，素材仅 15 帧）",
-      src: "assets/hero-bass.webm",
-      poster: "assets/hero-bass-poster.jpg",
-      fps: 5, width: 1024, height: 768, duration: 3.0,
-      species: "Dicentrarchus labrax",
-      speciesZh: "欧洲海鲈",
-      scale: { type: "stereo", label: "双目三角化", detail: "基线 120.38 mm，尺度来自三角化" },
-      fish: {
-        displayId: "Red Tag",
-        trackerId: 1,
-        keypoints: [[0.4326, 0.5052], [0.4814, 0.5117], [0.5215, 0.5221]],
-        polygon: [[0.4326,0.4922],[0.4336,0.5026],[0.4307,0.5052],[0.4307,0.5169],[0.4473,0.5169],[0.4893,0.5339],[0.5098,0.5339],[0.5205,0.5299],[0.5254,0.5247],[0.5254,0.5195],[0.5166,0.5091],[0.4980,0.4961],[0.4678,0.4922],[0.4551,0.5000],[0.4463,0.4974],[0.4404,0.4922]],
-        bbox: [0.4307, 0.4922, 0.0947, 0.0417]
-      },
-      frames: {
-        1833: { len: 26.77, wt: 209.7 },
-        1834: { len: 26.43, wt: 201.5 },
-        1835: { len: 30.05, wt: 299.8 },
-        1836: { len: 24.25, wt: 154.5 },
-        1837: { len: 24.83, wt: 166.2 },
-        1838: { len: 24.32, wt: 155.8 },
-        1839: { len: 23.74, wt: 144.7 },
-        1840: { len: 24.97, wt: 169.2 },
-        1841: { len: 24.63, wt: 162.0 },
-        1843: { len: 24.95, wt: 168.6 },
-        1844: { len: 29.09, wt: 271.3 },
-        1845: { len: 26.85, wt: 211.6 },
-        1846: { len: 27.29, wt: 222.7 },
-        1847: { len: 30.78, wt: 322.9 }
-      },
-      refLength: 29.10, refWeight: null
-    },
-
-    // 注：原「Monkman 2019 单目 + ArUco」图集因数据集许可不是 CC BY，
-    // 已从公开站点下线（图片仅保留在本机 notes/local-assets/aruco-monkman/ 供验证）。
-    // 对应的方法验证数字仍保留在「方法验证」页，但不再公开展示原图。
-
-    // ---------- 场景：多鱼种鱼市托盘（DeepFish 公开数据集）----------
-    {
-      id: "deepfish",
+      id: "fdwe",
       type: "gallery",
-      name: "多鱼种鱼市托盘 · 公开数据集",
-      tag: "DeepFish · CC BY 4.0 · 9 种 · 托盘定标体长真值",
-      poster: "assets/deepfish/7_06_21-B15.jpg",
-      speciesZh: "多鱼种",
+      sceneKey: "fdwe",
+      name: "估重对照 · FDWE 测试集",
+      tag: "预计算 · 本站算法逐帧输出（非实时） · 9 鱼种 · CC BY 4.0",
+      poster: "assets/fdwe/2021_04_01_wageningen_1346_rgb.jpg",
+      speciesZh: "9 个鱼种",
       images: []
     },
 
-    // ---------- 场景四：虹鳟 · 同尾实称对照 ----------
+    // ---------- 场景二：合成 ArUco 视频 ----------
     {
-      id: "trout",
-      type: "gallery",
-      name: "虹鳟 · 同尾实称对照",
-      tag: "Zenodo 17090764 · 固定机位侧照 · 带同尾实称",
-      poster: "assets/trout-39544.jpg",
-      species: "Oncorhynchus mykiss",
-      speciesZh: "虹鳟",
-      images: [
-        { src: "assets/trout-39544.jpg", name: "虹鳟 39544",
-          length_cm: 20.48, ruler_cm: 20.5, weight_g: 111.65, actual_g: 99.0,
-          bbox: [0.154, 0.381, 0.7, 0.270], measure: [[0.154, 0.516], [0.854, 0.516]] },
-        { src: "assets/trout-29629.jpg", name: "虹鳟 29629",
-          length_cm: 25.54, ruler_cm: 24.0, weight_g: 219.07, actual_g: 208.0,
-          bbox: [0.07, 0.329, 0.873, 0.354], measure: [[0.07, 0.507], [0.943, 0.507]] }
-      ],
-      summary: { source: "Zenodo 17090764 · 虹鳟 36 尾留出测试 MAE 6.94 g（MAPE 5.00%）" }
+      id: "synthetic",
+      type: "frames",
+      sceneKey: "synthetic",
+      name: "参照物测长 · 合成 ArUco 视频",
+      tag: "合成视频：真实鱼图像 + 数字合成的标定卡 · 预计算 · 本站算法逐帧输出（非实时）",
+      src: "assets/synthetic/aruco-single-final.mp4",
+      webm: "assets/synthetic/aruco-single-final.webm",
+      poster: "assets/synthetic/single-poster.jpg",
+      fps: 15,
+      species: "Dummy",
+      speciesZh: "真实鱼图像 + 数字标定卡",
+      truthLenCm: 46.0,
+      note: "5 秒、15 fps 手持抖动合成视频；真实鱼图 + 数字合成 50 mm 标定卡，鱼与卡在同一平面，故真实体长已知（46.0 cm）。为便于逐帧演示，背景已替换为纯色，仅保留目标鱼。"
+    },
+
+    // ---------- 场景三：Brackish 水下检测与跟踪 ----------
+    {
+      id: "brackish",
+      type: "frames",
+      sceneKey: "brackish",
+      name: "水下检测与跟踪 · Brackish",
+      tag: "检测与跟踪演示（无体长/体重真值） · 本段检出率 75.6%，浑浊水体下的真实表现 · 预计算 · 本站算法逐帧输出（非实时）",
+      src: "assets/brackish/bigfish640.mp4",
+      webm: "assets/brackish/bigfish640.webm",
+      poster: "assets/brackish/poster.jpg",
+      fps: 15,
+      species: "Dummy",
+      speciesZh: "Brackish 水下鱼群",
+      note: "Brackish Dataset（Pedersen et al. 2019，CC BY-SA 4.0）日间大型鱼片段，6 秒，按原片 15 fps 播放。检测不到的帧不画框，也不沿用上一帧。8 条轨迹中 track 1/2/4/8 的中心与尺寸相近，应为同一条大鱼被拆开，实际画面约 4–5 条鱼。本场景只展示检测与跟踪，不显示体重。"
     }
   ],
 

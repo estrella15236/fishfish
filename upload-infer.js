@@ -275,7 +275,7 @@
   const CACHE = "fishfish-models-v1";
 
   async function fetchWithProgress(path, label) {
-    if ("caches" in window) {
+    if ("caches" in window && !window.FISHFISH_NO_CACHE) {
       try {
         const hit = await (await caches.open(CACHE)).match(path);
         if (hit) { status.textContent = `从缓存载入${label}…`; return await hit.arrayBuffer(); }
@@ -297,7 +297,7 @@
       }
       const buf = new Uint8Array(got); let off = 0;
       for (const c of chunks) { buf.set(c, off); off += c.length; }
-      if ("caches" in window) {
+      if ("caches" in window && !window.FISHFISH_NO_CACHE) {
         try { await (await caches.open(CACHE)).put(path, new Response(buf.slice(0), { headers: { "content-type": "application/octet-stream" } })); }
         catch (e) { console.warn("模型缓存失败", e); }
       }
@@ -884,7 +884,7 @@
     if (!tracks.length) { results.innerHTML = ""; return; }
     const wp = weightParams(s);
     const allNoScale = tracks.every(tr => tr.mms.every(v => v == null));
-    let html = `<div class="card"><h3>多帧分析</h3><div class="tagline">采样当前时刻附近 ${N} 帧；按 IoU≥0.3 关联同一尾鱼；长度取中位数，区间为 IQR。要求机位/焦距固定、鱼与参照物共面，否则比例尺会失效。</div></div>`;
+    let html = `<div class="card"><h3>多帧分析</h3><div class="tagline">采样当前时刻附近 ${N} 帧；按 IoU≥0.3 关联同一尾鱼；体长取中位数（IQR 仅作帧间波动参考）。估重与 90% 区间由 uncertainty.js 统一计算，区间包含测长误差与长重公式个体差异。要求机位/焦距固定、鱼与参照物共面，否则比例尺会失效。</div></div>`;
     if (allNoScale) html += `<div class="card"><div class="warn">⚠ 所有采样帧都没有比例尺：请在画面中放置 ArUco 标定卡，或先手动两点定标</div></div>`;
     if (weightModel.value === "custom" && !wp) html += `<div class="card"><div class="warn">⚠ 自定义 a、b 未填写或不合法，无法用自定义模型估重</div></div>`;
     tracks.forEach((tr, i) => {
@@ -946,7 +946,16 @@
       return (m.hammingDistance == null || m.hammingDistance <= 2) && minSide >= 24 && maxSide / minSide <= 1.6;
     });
     if (!markers.length) return null;
-    const m = markers[0];
+    // 画面里可能同时出现伪标记；取面积最大的那个，而不是数组第一个。
+    const m = markers.reduce((best, x) => {
+      const area = (mm) => {
+        const c = sortCorners(mm.corners);
+        let s = 0;
+        for (let i = 0; i < 4; i++) { const a = c[i], b = c[(i + 1) % 4]; s += a.x * b.y - b.x * a.y; }
+        return Math.abs(s) / 2;
+      };
+      return area(x) > area(best) ? x : best;
+    });
     const rect = homographyFromRect(m.corners, markerMm, markerMm);
     if (!rect) return null;
     const cs = sortCorners(m.corners);
@@ -967,7 +976,7 @@
         }
       } catch (e) { console.warn("Fishial 推理失败，回退旧模型", e); }
     }
-    if (dets.length === 0) {
+    if (dets.length === 0 && !window.FISHFISH_NO_FALLBACK) {
       await ensureLegacy();
       dets = await detectLegacy(imageData, w, h);
     }
@@ -1019,12 +1028,18 @@
   }
   function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
   function sortCorners(c) {
-    const s = c.map(p => ({ x: p.x, y: p.y, sum: p.x + p.y, diff: p.y - p.x }));
-    const tl = s.reduce((a, b) => b.sum < a.sum ? b : a);
-    const br = s.reduce((a, b) => b.sum > a.sum ? b : a);
-    const tr = s.reduce((a, b) => b.diff < a.diff ? b : a);
-    const bl = s.reduce((a, b) => b.diff > a.diff ? b : a);
-    return [tl, tr, br, bl].map(p => ({ x: p.x, y: p.y }));
+    // 按质心角度排序，再从左上角开始。旧实现用 x+y / y-x 猜四角，
+    // 当矩形/ArUco 旋转超过约 45° 时会排错顺序，导致单应矩阵错位。
+    const pts = c.map(p => ({ x: p.x, y: p.y }));
+    const cx = pts.reduce((s, p) => s + p.x, 0) / pts.length;
+    const cy = pts.reduce((s, p) => s + p.y, 0) / pts.length;
+    pts.sort((a, b) => Math.atan2(a.y - cy, a.x - cx) - Math.atan2(b.y - cy, b.x - cx));
+    let k = 0;
+    for (let i = 1; i < pts.length; i++) if (pts[i].x + pts[i].y < pts[k].x + pts[k].y) k = i;
+    const out = pts.slice(k).concat(pts.slice(0, k));
+    // y 轴向下时，顺时针 TL→TR→BR→BL 的叉积为正；若为负则反转
+    const cr = (out[1].x - out[0].x) * (out[2].y - out[1].y) - (out[1].y - out[0].y) * (out[2].x - out[1].x);
+    return cr < 0 ? [out[0], out[3], out[2], out[1]] : out;
   }
 
   // 手动两点定标：只有「开始标定」后，点击才被当作定标点
@@ -1476,13 +1491,16 @@
     return out;
   }
 
+  // 中轴法暂时停用：R9/R10/E2 三处实测高估 25–37%，实现有 bug。
+  // 代码保留，线索见 notes/11-midline-bug.md；修复后把 USE_MIDLINE 改回 true。
+  const USE_MIDLINE = false;
   function fishGeometry(d) {
     if (d._geom) return d._geom;
     const t0 = performance.now();
     const feret = maskFeretPx(d.mask, d.bw, d.bh);
-    const mid = maskMidlinePx(d.mask, d.bw, d.bh);
-    // 只有骨架明显弯曲（弧长/弦长 > 1.10）才用中轴；直鱼继续用 Feret 更稳
-    const useMid = mid.curved && mid.len > feret.len * 1.05;
+    const mid = USE_MIDLINE ? maskMidlinePx(d.mask, d.bw, d.bh)
+      : { len: 0, chord: 0, curved: false, a: null, b: null, path: [] };
+    const useMid = USE_MIDLINE && mid.curved && mid.len > feret.len * 1.05;
     d._geom = { feret, mid, useMid };
     d._geomMs = performance.now() - t0;
     window.__geomMs = d._geomMs;
@@ -1525,11 +1543,13 @@
   // 四点矩形 → 单应（图像像素 → 真实 mm 平面）
   function homographyFromRect(imgPts, wMm, hMm) {
     const c = sortCorners(imgPts.map(p => ({ x: p.x ?? p[0], y: p.y ?? p[1] })));
-    const top = dist(c[0], c[1]), left = dist(c[0], c[3]);
-    const [W, Hh] = (top >= left) === (wMm >= hMm) ? [wMm, hMm] : [hMm, wMm];
+    // 用两组对边的平均长度判断长边；只看 top/left 在透视或旋转时会判反。
+    const top = dist(c[0], c[1]), right = dist(c[1], c[2]), bottom = dist(c[2], c[3]), left = dist(c[3], c[0]);
+    const topAvg = (top + bottom) / 2, leftAvg = (left + right) / 2;
+    const [W, Hh] = (topAvg >= leftAvg) === (wMm >= hMm) ? [wMm, hMm] : [hMm, wMm];
     const H = solveHomography(c.map(p => [p.x, p.y]), [[0, 0], [W, 0], [W, Hh], [0, Hh]]);
     if (!H) return null;
-    const perim = dist(c[0], c[1]) + dist(c[1], c[2]) + dist(c[2], c[3]) + dist(c[3], c[0]);
+    const perim = top + right + bottom + left;
     return { H, mmPerPx: 2 * (W + Hh) / perim };
   }
 
@@ -1703,7 +1723,7 @@
     const uncDetails = unc ? `<details class="unc"><summary>区间是怎么算的</summary>
       <p class="tagline">测长相对误差 σ_L = ${(unc.sigmaLenFrac * 100).toFixed(1)}%，长重公式个体误差 σ_res = ${(unc.sigmaRes * 100).toFixed(1)}%。
       按 ln 空间合成 σ = √((b·σ_L)² + σ_res²) = ${unc.sigma.toFixed(3)}，90% 区间 = W·exp(±1.645·σ)。
-      区间假设鱼与参照物在同一平面；不满足时区间不成立。${weightModel.value === "custom" ? "自定义参数的个体误差未知，按默认 10% 计。" : ""}</p></details>` : "";
+      区间假设鱼与参照物在同一平面；不满足时区间不成立。${weightModel.value === "custom" ? "自定义参数的个体误差未知，按默认 15% 计。" : ""}</p></details>` : "";
     results.innerHTML = `
       <div class="card"><h3>检测结果</h3>
         ${kv("鱼种", (s ? s.zh + " <small>(" + s.sci + ")</small>" : "未选"))}
@@ -1719,7 +1739,7 @@
         ${kv("检测置信度", (d.score * 100).toFixed(0) + "%")}
         ${warnHtml}
         ${uncDetails}
-        <div class="tagline">${lenMm ? scaleNote + " " + (g.useMid ? "体长为鱼体中轴弧长" : "体长为掩膜 Feret 直线全长") + "。" : "画面内未提供参照物，只给出像素相对尺寸，无法算绝对体重。"}</div>
+        <div class="tagline">${lenMm ? scaleNote + " " + "体长为掩膜 Feret 直线全长，鱼体请平直摆放。" : "画面内未提供参照物，只给出像素相对尺寸，无法算绝对体重。"}</div>
       </div>`;
   }
   function kv(k, v) { return `<div class="kv"><span class="k">${k}</span><span class="v">${v}</span></div>`; }

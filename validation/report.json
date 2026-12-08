@@ -1,183 +1,1585 @@
 {
-  "generated": "2026-12-07",
-  "method": "validate.html 调用站点自身的 upload-infer.js（FishCore），不是另外一套 Python 实现。",
-  "datasets": [
-    {
-      "name": "USGS FishScale · Round Goby TankDataset",
-      "url": "https://doi.org/10.5066/P9E1DTYB",
-      "license": "CC0 1.0",
-      "n": 298,
-      "scale_type": "E1/E4: 0.11327 mm/px（原始标定图）；E2/E3: 0.11578 mm/px（去畸变后）",
-      "hit_rate": 0.4865771812080537,
-      "length_mape": 0.17010326407010906,
-      "weight_mape": null,
-      "lwr_only_mape": null,
-      "blocked": 153,
-      "notes": "E4（原始 GoPro 画面、本站分割）命中 48.7%，体长平均偏差 +15.6%，MAPE 17.0%；E3（去畸变）MAPE 5.4%。误差与鱼在画面中的位置相关：边缘偏差 +44.3%（n=6），中心 +14.3%（n=139）。",
-      "experiments": {
-        "E1": {
-          "n": 298,
-          "hit": 298,
-          "hit_rate": 1.0,
-          "len_bias": 0.21060349449821805,
-          "len_mape": 0.21141054504930856,
-          "edge_bias": 0.40488733458766774,
-          "edge_n": 11,
-          "center_bias": 0.20315707554008583,
-          "center_n": 287
-        },
-        "E2": {
-          "n": 298,
-          "hit": 298,
-          "hit_rate": 1.0,
-          "len_bias": 0.0450338719436235,
-          "len_mape": 0.05713802512361184,
-          "edge_bias": 0.0932105349941315,
-          "edge_n": 11,
-          "center_bias": 0.04318737963158313,
-          "center_n": 287
-        },
-        "E3": {
-          "n": 298,
-          "hit": 89,
-          "hit_rate": 0.2986577181208054,
-          "len_bias": 0.0018427856553795943,
-          "len_mape": 0.053774915389459686,
-          "edge_bias": -0.005622238043965767,
-          "edge_n": 2,
-          "center_bias": 0.0020143953955944305,
-          "center_n": 87
-        },
-        "E4": {
-          "n": 298,
-          "hit": 145,
-          "hit_rate": 0.4865771812080537,
-          "len_bias": 0.15552951401536344,
-          "len_mape": 0.17010326407010906,
-          "edge_bias": 0.4433180757702782,
-          "edge_n": 6,
-          "center_bias": 0.14310698616982756,
-          "center_n": 139
-        },
-        "weight": {
-          "models": {
-            "A": {
-              "n": 89,
-              "mape": 0.2282961383118568,
-              "sigma_ln": 0.44893781010842054
-            },
-            "B": {
-              "n": 89,
-              "mape": 0.17532839805722997,
-              "sigma_ln": 0.2614191785768859
-            },
-            "C": {
-              "n": 88,
-              "mape": 0.25473127923805233,
-              "sigma_ln": 0.4608236124409523
-            }
-          },
-          "best": "B",
-          "coverage90": 0.9550561797752809,
-          "n": 89,
-          "truth_only": {
-            "n_fish": 92,
-            "mape": 0.10915574927584232,
-            "sigma_ln": 0.15258730982203114
-          }
-        }
+ "generated": "2026-12-07",
+ "method": "validate.html 调用站点自身的 upload-infer.js（FishCore），不是另外一套 Python 实现。",
+ "datasets": [
+  {
+   "name": "USGS FishScale · Round Goby TankDataset",
+   "url": "https://doi.org/10.5066/P9E1DTYB",
+   "license": "CC0 1.0",
+   "n": 298,
+   "scale_type": "E1/E4: 0.11327 mm/px（原始标定图）；E2/E3: 0.11578 mm/px（去畸变后）",
+   "hit_rate": 0.4865771812080537,
+   "length_mape": 0.17010326407010906,
+   "weight_mape": null,
+   "lwr_only_mape": null,
+   "blocked": 153,
+   "notes": "E4（原始 GoPro 画面、本站分割）命中 48.7%，体长平均偏差 +15.6%，MAPE 17.0%；E3（去畸变）MAPE 5.4%。误差与鱼在画面中的位置相关：边缘偏差 +44.3%（n=6），中心 +14.3%（n=139）。",
+   "experiments": {
+    "E1": {
+     "n": 298,
+     "hit": 298,
+     "hit_rate": 1.0,
+     "len_bias": 0.21060349449821805,
+     "len_mape": 0.21141054504930856,
+     "edge_bias": 0.40488733458766774,
+     "edge_n": 11,
+     "center_bias": 0.20315707554008583,
+     "center_n": 287
+    },
+    "E2": {
+     "n": 298,
+     "hit": 298,
+     "hit_rate": 1.0,
+     "len_bias": 0.0450338719436235,
+     "len_mape": 0.05713802512361184,
+     "edge_bias": 0.0932105349941315,
+     "edge_n": 11,
+     "center_bias": 0.04318737963158313,
+     "center_n": 287
+    },
+    "E3": {
+     "n": 298,
+     "hit": 89,
+     "hit_rate": 0.2986577181208054,
+     "len_bias": 0.0018427856553795943,
+     "len_mape": 0.053774915389459686,
+     "edge_bias": -0.005622238043965767,
+     "edge_n": 2,
+     "center_bias": 0.0020143953955944305,
+     "center_n": 87
+    },
+    "E4": {
+     "n": 298,
+     "hit": 145,
+     "hit_rate": 0.4865771812080537,
+     "len_bias": 0.15552951401536344,
+     "len_mape": 0.17010326407010906,
+     "edge_bias": 0.4433180757702782,
+     "edge_n": 6,
+     "center_bias": 0.14310698616982756,
+     "center_n": 139
+    },
+    "weight": {
+     "models": {
+      "A": {
+       "n": 89,
+       "mape": 0.2282961383118568,
+       "sigma_ln": 0.44893781010842054
       },
-      "weight": {
-        "sigma_res_ln": 0.15258730982203114,
-        "models": [
-          {
-            "type": "A",
-            "mape": 0.2282961383118568,
-            "sigma_ln": 0.44893781010842054,
-            "n": 89
-          },
-          {
-            "type": "B",
-            "mape": 0.17532839805722997,
-            "sigma_ln": 0.2614191785768859,
-            "n": 89
-          },
-          {
-            "type": "C",
-            "mape": 0.25473127923805233,
-            "sigma_ln": 0.4608236124409523,
-            "n": 88
-          }
-        ],
-        "coverage90": 0.9550561797752809,
-        "best": "B",
-        "truth_only": {
-          "n_fish": 92,
-          "mape": 0.10915574927584232,
-          "sigma_ln": 0.15258730982203114
-        },
-        "group_by": "fish (length,weight pair)"
+      "B": {
+       "n": 89,
+       "mape": 0.17532839805722997,
+       "sigma_ln": 0.2614191785768859
+      },
+      "C": {
+       "n": 88,
+       "mape": 0.25473127923805233,
+       "sigma_ln": 0.4608236124409523
       }
+     },
+     "best": "B",
+     "coverage90": 0.9550561797752809,
+     "n": 89,
+     "truth_only": {
+      "n_fish": 92,
+      "mape": 0.10915574927584232,
+      "sigma_ln": 0.15258730982203114
+     }
     },
-    {
-      "name": "DeepFish（候选）",
-      "url": "https://doi.org/10.5281/zenodo.6475675",
-      "license": "CC BY 4.0",
-      "n": 0,
-      "scale_type": "托盘已知尺寸（需自行解算单应）",
-      "hit_rate": null,
-      "length_mape": null,
-      "weight_mape": null,
-      "lwr_only_mape": null,
-      "blocked": 0,
-      "notes": "有逐尾体长真值，但站点没有读取托盘角点/真实托盘尺寸，尚未用本站算法定量验证；未纳入。"
+    "E3_hit_subset": {
+     "note": "在 E3 主模型命中的同一批 66 张上重算；E4 在这批上命中 65/66。",
+     "E1": {
+      "n": 66,
+      "bias": 0.1749,
+      "mape": 0.175
+     },
+     "E2": {
+      "n": 66,
+      "bias": 0.0456,
+      "mape": 0.0524
+     },
+     "E3": {
+      "n": 66,
+      "bias": 0.0327,
+      "mape": 0.0422
+     },
+     "E4": {
+      "n": 65,
+      "bias": 0.1541,
+      "mape": 0.1547
+     },
+     "conclusion": "同一批 66 张：E1 +17.5%→E2 +4.6%，E4 +15.4%→E3 +3.3%；去畸变消掉约 12–13 个百分点。E3 原报告 +0.18% 是含旧模型 fallback 的 89 张选中集，不代表主模型精度。"
     },
-    {
-      "name": "AutoFish（候选）",
-      "url": "https://doi.org/10.57967/hf/3990",
-      "license": "CC BY 4.0",
-      "n": 0,
-      "scale_type": "相机标定",
-      "hit_rate": null,
-      "length_mape": null,
-      "weight_mape": null,
-      "lwr_only_mape": null,
-      "blocked": 0,
-      "notes": "6 类、454 尾、逐尾体长；数据集约 16 GB，本次未下载，未纳入。"
-    },
-    {
-      "name": "FishSizing Dataset B（候选）",
-      "url": "https://doi.org/10.5281/zenodo.19408363",
-      "license": "CC BY 4.0",
-      "n": 0,
-      "scale_type": "双目标定",
-      "hit_rate": null,
-      "length_mape": null,
-      "weight_mape": null,
-      "lwr_only_mape": null,
-      "blocked": 0,
-      "notes": "同一尾海鲈的 14 帧，不满足“至少 20 尾”；双目尺度不能直接用于单目上传路径，未纳入本站算法验证。"
-    },
-    {
-      "name": "Zenodo 虹鳟（候选）",
-      "url": "https://doi.org/10.5281/zenodo.17090764",
-      "license": "CC BY 4.0",
-      "n": 0,
-      "scale_type": "画面刻度尺",
-      "hit_rate": null,
-      "length_mape": null,
-      "weight_mape": null,
-      "lwr_only_mape": null,
-      "blocked": 0,
-      "notes": "站点现有 2 尾；不足 20 尾，未纳入批量验证。"
+    "E2_feret": {
+     "n": 298,
+     "bias": -0.0158,
+     "mape": 0.039,
+     "note": "中轴停用后重跑；原 E2 偏差 +4.50%、MAPE 5.71%。"
     }
+   },
+   "weight": {
+    "sigma_res_ln": 0.15258730982203114,
+    "models": [
+     {
+      "type": "A",
+      "mape": 0.2282961383118568,
+      "sigma_ln": 0.44893781010842054,
+      "n": 89
+     },
+     {
+      "type": "B",
+      "mape": 0.17532839805722997,
+      "sigma_ln": 0.2614191785768859,
+      "n": 89
+     },
+     {
+      "type": "C",
+      "mape": 0.25473127923805233,
+      "sigma_ln": 0.4608236124409523,
+      "n": 88
+     }
+    ],
+    "coverage90": 0.9550561797752809,
+    "best": "B",
+    "truth_only": {
+     "n_fish": 92,
+     "mape": 0.10915574927584232,
+     "sigma_ln": 0.15258730982203114
+    },
+    "group_by": "fish (length,weight pair)",
+    "n_images": 89,
+    "n_fish": 89,
+    "n_groups_note": "89 尾鱼/89 张图（E3 命中集）；元数据没有鱼 ID，留一尾鱼按 (体长,体重) 对分组，共 43 个唯一测量对。论文/数据集说明每尾鱼约 6 张图，本验证未拆分同一尾鱼的多张图。",
+    "refit_E2_298": {
+     "n_images": 298,
+     "n_fish_pairs": 92,
+     "group_by": "(体长,体重) 对，作为鱼的身份代理",
+     "models": {
+      "A": {
+       "mape": 0.1786,
+       "sigma_ln": 0.2404,
+       "cov90": 0.9128,
+       "cov90_fixed015": 0.7517
+      },
+      "B": {
+       "mape": 0.174,
+       "sigma_ln": 0.2177,
+       "cov90": 0.8893,
+       "cov90_fixed015": 0.7617
+      },
+      "C": {
+       "mape": 0.1799,
+       "sigma_ln": 0.241,
+       "cov90": 0.9094,
+       "cov90_fixed015": 0.7617
+      }
+     },
+     "best": "B",
+     "note": "E2 人工掩膜+去畸变，全部 298 张 / 92 个 (L,W) 对；留一鱼交叉验证。B 最优 17.40%，σ_ln=0.218，覆盖率 88.9%；统一 0.15 时只有 76.2%，说明逐鱼 σ_res 必要。"
+    }
+   },
+   "r4_supplement": "未完成：没有获取到 FishBase 上其他鱼种的原始逐尾长度—体重数据，未编造其他 σ_res。目前实测只有圆虾虎鱼 n=92 尾、σ_ln=0.153（MAPE 10.9%）。",
+   "counts": {
+    "E3": {
+     "hit": 89,
+     "missed": 209,
+     "quality_blocked": 0,
+     "annotations": 298
+    },
+    "E4": {
+     "hit": 145,
+     "missed": 153,
+     "quality_blocked": 0,
+     "annotations": 298
+    },
+    "note": "validate.html 的 E3/E4 批量实验只调用 FishCore.detectOnCanvas/measure，未调用质量检查 qualityChecks，因此 quality_blocked=0；209/153 是漏检，不是被规则拦下。原报告把 E4 的 blocked 写成 153 是错标，应为 missed。E3 命中率从 E4 的 48.7% 降到 29.9%：E3 漏检且 E4 命中的 61 张里，去畸变图有 32.4% 像素是黑边，鱼在鱼缸外缘附近；抽查 G0035821/G0045828，原图 Fishial 检出 1 条，去畸变图 0 条——是检测失败，不是掩膜裁剪或比例尺。",
+    "E3_primary_only": {
+     "hit": 66,
+     "missed": 232,
+     "quality_blocked": 0,
+     "score_warn": 17,
+     "note": "关闭旧模型 fallback 后重跑；66 命中是 Fishial 主模型；原批量 89 命中包含 23 条旧模型 fallback 检出。质量检查规则未产生 block，只有 17 条 score<0.5 警告。"
+    },
+    "E3_crop_alpha0_1920": {
+     "hit": 107,
+     "hit_unblocked": 95,
+     "blocked": 12,
+     "missed": 191,
+     "score_warn": 27,
+     "rules": {
+      "touches_crop": 11,
+      "image_edge": 10
+     },
+     "bias_unblocked": -0.027,
+     "mape_unblocked": 0.0493,
+     "bias_blocked": -0.0494,
+     "mape_blocked": 0.0814,
+     "note": "getOptimalNewCameraMatrix(alpha=0) 去畸变并裁掉黑边，缩到 1920 宽，mm/px=0.23912；主模型、无 fallback。黑边移除后命中 107（全画幅主模型只有 66），证明命中率下降确实是黑边/鱼缸外缘造成的。"
+    },
+    "E4_1920": {
+     "hit": 110,
+     "hit_unblocked": 108,
+     "blocked": 2,
+     "missed": 188,
+     "score_warn": 26,
+     "rules": {
+      "touches_crop": 2
+     },
+     "bias_unblocked": 0.0903,
+     "mape_unblocked": 0.1128,
+     "bias_blocked": 0.1841,
+     "mape_blocked": 0.1841,
+     "note": "原图缩到 1920 宽，mm/px=0.305829（=0.11327×5184/1920）；主模型、无 fallback。"
+    }
+   },
+   "missed": 153,
+   "quality_blocked": 0,
+   "blocked_definition": "E4 的 153 是漏检（未检出），不是质量检查拦截；质量检查在本批未启用。",
+   "e2_worst": {
+    "note": "E2 偏差最大的 5 张，红色线为站点计算的测长线；全部走 midline，说明误差来自中轴法，不是 Feret 或畸变。",
+    "files": [
+     "G0466122.JPG",
+     "G0846394.JPG",
+     "G0956471.JPG",
+     "G0205943.JPG",
+     "G0766335.JPG"
+    ],
+    "annotated_png": [
+     "notes/e2-worst/G0466122.png",
+     "notes/e2-worst/G0846394.png",
+     "notes/e2-worst/G0956471.png",
+     "notes/e2-worst/G0205943.png",
+     "notes/e2-worst/G0766335.png"
+    ]
+   },
+   "r5_validation": {
+    "threshold": "鱼体中心到画面中心 > 0.35×对角线",
+    "dataset": "E4 1920（主模型、无 fallback）；仅未拦截命中",
+    "edge_warned": {
+     "n": 6,
+     "bias": 0.3165,
+     "mape": 0.3165
+    },
+    "center": {
+     "n": 102,
+     "bias": 0.077,
+     "mape": 0.1008
+    },
+    "conclusion": "被警告的 6 张误差 +31.7%，未警告 +7.7%/MAPE 10.1%；警告有效。参照物距离 >2× 体长的规则在 FishScale 上无法验证（无参照物）。"
+   }
+  },
+  {
+   "name": "FDWE · 拖网鱼传送带估重（Wageningen UR）",
+   "url": "https://doi.org/10.4121/a6d5a40e-0358-47cf-9ec1-335df0e4a3c3",
+   "license": "CC BY 4.0",
+   "n": 2216,
+   "scale_type": "固定机位像素比例尺（未知 mm/px 并入模型截距），官方 train/val/test 划分",
+   "hit_rate": 0.6597472924187726,
+   "length_mape": null,
+   "weight_mape": 0.2603761887060992,
+   "lwr_only_mape": null,
+   "blocked": 0.20869565217391303,
+   "notes": "拖网丢弃渔获，固定机位俯拍传送带，逐尾实称体重，无体长。用站点 FishCore 检测/分割，检测框与标注 IoU≥0.5 匹配；按鱼种在 train+val 上拟合 T16 的 A/B/C 三种模型，test 集只做预测。最优为模型 B（W=a·侧面积^b），测试集体重 MAPE 26.0%，与论文 Detection-Weight2 的 23.78% 并排。被质量检查拦下的鱼如果硬算，MAPE 37.0%，未拦下的 23.1%，说明拦截有效。",
+   "paper_baseline_mape": 0.2378,
+   "detection": {
+    "recall": 0.6597472924187726,
+    "precision": 0.8775510204081632,
+    "recall_by_species": {
+     "plaice": {
+      "annotations": 1183,
+      "matched": 814,
+      "recall": 0.6880811496196112
+     },
+     "common_sole": {
+      "annotations": 242,
+      "matched": 122,
+      "recall": 0.5041322314049587
+     },
+     "brill": {
+      "annotations": 59,
+      "matched": 47,
+      "recall": 0.7966101694915254
+     },
+     "grey_gurnard": {
+      "annotations": 310,
+      "matched": 160,
+      "recall": 0.5161290322580645
+     },
+     "turbot": {
+      "annotations": 74,
+      "matched": 69,
+      "recall": 0.9324324324324325
+     },
+     "dab": {
+      "annotations": 172,
+      "matched": 110,
+      "recall": 0.6395348837209303
+     },
+     "starry_ray": {
+      "annotations": 59,
+      "matched": 40,
+      "recall": 0.6779661016949152
+     },
+     "whiting": {
+      "annotations": 87,
+      "matched": 75,
+      "recall": 0.8620689655172413
+     },
+     "lesser_spotted_dogfish": {
+      "annotations": 30,
+      "matched": 25,
+      "recall": 0.8333333333333334
+     }
+    },
+    "test_annotations": 197,
+    "test_matched": 115,
+    "test_recall": 0.583756345177665,
+    "overall_annotations": 2216,
+    "overall_matched": 1462
+   },
+   "experiments": {
+    "A": {
+     "test_mape": 0.29528850537534396,
+     "test_cov90": 0.8451994354695057,
+     "n_train": 1347,
+     "n_test": 115,
+     "per_species": {
+      "brill": {
+       "n_train": 44,
+       "n_test": 3,
+       "params": [
+        -10.481150242268516,
+        1.50156200710893
+       ],
+       "sigma_res_ln": 0.2890219458066304,
+       "train_mape": 0.22038392860243106,
+       "test_mape": 0.2925063282158468,
+       "test_cov90": 0.6666666666666666,
+       "test_bias_ln": -0.19952265707488728
+      },
+      "common_sole": {
+       "n_train": 113,
+       "n_test": 9,
+       "params": [
+        -13.963627902861527,
+        1.9302538439273653
+       ],
+       "sigma_res_ln": 0.2795159659542727,
+       "train_mape": 0.21757769803407645,
+       "test_mape": 0.4384036323530478,
+       "test_cov90": 0.6666666666666666,
+       "test_bias_ln": -0.31177502615334196
+      },
+      "dab": {
+       "n_train": 101,
+       "n_test": 9,
+       "params": [
+        -8.493175211684775,
+        0.9998191362461956
+       ],
+       "sigma_res_ln": 0.3466601489581399,
+       "train_mape": 0.2930279607149196,
+       "test_mape": 0.3403753231054471,
+       "test_cov90": 0.8888888888888888,
+       "test_bias_ln": -0.12820376362968514
+      },
+      "grey_gurnard": {
+       "n_train": 143,
+       "n_test": 17,
+       "params": [
+        -12.328862833557658,
+        1.6837700417014079
+       ],
+       "sigma_res_ln": 0.3704316996389898,
+       "train_mape": 0.2783412035201098,
+       "test_mape": 0.334661163813991,
+       "test_cov90": 0.9411764705882353,
+       "test_bias_ln": -0.17061015615064096
+      },
+      "lesser_spotted_dogfish": {
+       "n_train": 20,
+       "n_test": 5,
+       "params": [
+        -2.556198318362519,
+        0.2851246255437039
+       ],
+       "sigma_res_ln": 0.23568206991861917,
+       "train_mape": 0.1511562030101033,
+       "test_mape": 0.11488478777403839,
+       "test_cov90": 1.0,
+       "test_bias_ln": -0.10608619033784102
+      },
+      "plaice": {
+       "n_train": 761,
+       "n_test": 53,
+       "params": [
+        -9.318965890330343,
+        1.1767394991692681
+       ],
+       "sigma_res_ln": 0.3271230138665617,
+       "train_mape": 0.24352786455900574,
+       "test_mape": 0.24635460473480864,
+       "test_cov90": 0.9433962264150944,
+       "test_bias_ln": -0.18597251940716622
+      },
+      "starry_ray": {
+       "n_train": 35,
+       "n_test": 5,
+       "params": [
+        -12.589228099465467,
+        1.7277030713988015
+       ],
+       "sigma_res_ln": 0.4241528928026901,
+       "train_mape": 0.322393078787015,
+       "test_mape": 0.5909406505726378,
+       "test_cov90": 0.6,
+       "test_bias_ln": 0.15889393581518746
+      },
+      "turbot": {
+       "n_train": 59,
+       "n_test": 10,
+       "params": [
+        -17.197736319235876,
+        2.5751563183100776
+       ],
+       "sigma_res_ln": 0.3433106014454019,
+       "train_mape": 0.2983416670327057,
+       "test_mape": 0.34022356705651674,
+       "test_cov90": 0.9,
+       "test_bias_ln": -0.1630907124488951
+      },
+      "whiting": {
+       "n_train": 71,
+       "n_test": 4,
+       "params": [
+        -10.630454506997168,
+        1.3739793779560043
+       ],
+       "sigma_res_ln": 0.23050321979744365,
+       "train_mape": 0.15779863407591052,
+       "test_mape": 0.09856295907732529,
+       "test_cov90": 1.0,
+       "test_bias_ln": 0.0911738363683306
+      }
+     }
+    },
+    "B": {
+     "test_mape": 0.2603761887060992,
+     "test_cov90": 0.8739767884791932,
+     "n_train": 1347,
+     "n_test": 115,
+     "per_species": {
+      "brill": {
+       "n_train": 44,
+       "n_test": 3,
+       "params": [
+        -12.574089226610296,
+        0.9974448979005492
+       ],
+       "sigma_res_ln": 0.24962620775415262,
+       "train_mape": 0.18244091316265187,
+       "test_mape": 0.17388402063763672,
+       "test_cov90": 1.0,
+       "test_bias_ln": -0.13759920288759017
+      },
+      "common_sole": {
+       "n_train": 113,
+       "n_test": 9,
+       "params": [
+        -13.418215389932085,
+        1.0451753604246516
+       ],
+       "sigma_res_ln": 0.2546205169987551,
+       "train_mape": 0.1994248895636948,
+       "test_mape": 0.2764542146040786,
+       "test_cov90": 0.7777777777777778,
+       "test_bias_ln": -0.21320214929079123
+      },
+      "dab": {
+       "n_train": 101,
+       "n_test": 9,
+       "params": [
+        -11.549576797692396,
+        0.8568202977634598
+       ],
+       "sigma_res_ln": 0.29299602679791653,
+       "train_mape": 0.23995712122036938,
+       "test_mape": 0.22671978290348077,
+       "test_cov90": 1.0,
+       "test_bias_ln": -0.030229238821845004
+      },
+      "grey_gurnard": {
+       "n_train": 143,
+       "n_test": 17,
+       "params": [
+        -12.632008536230801,
+        1.0503031559103093
+       ],
+       "sigma_res_ln": 0.29213530895685313,
+       "train_mape": 0.23213832405336363,
+       "test_mape": 0.3868282833833567,
+       "test_cov90": 0.8823529411764706,
+       "test_bias_ln": -0.22631250545812953
+      },
+      "lesser_spotted_dogfish": {
+       "n_train": 20,
+       "n_test": 5,
+       "params": [
+        -3.9292045377608384,
+        0.29326407593350967
+       ],
+       "sigma_res_ln": 0.22556058376485721,
+       "train_mape": 0.1484993240159564,
+       "test_mape": 0.11709839381357481,
+       "test_cov90": 1.0,
+       "test_bias_ln": -0.10305552649408527
+      },
+      "plaice": {
+       "n_train": 761,
+       "n_test": 53,
+       "params": [
+        -10.438695338132183,
+        0.7637778599702398
+       ],
+       "sigma_res_ln": 0.291957216653611,
+       "train_mape": 0.216894933953682,
+       "test_mape": 0.2605945274608101,
+       "test_cov90": 0.9056603773584906,
+       "test_bias_ln": -0.19262432803013704
+      },
+      "starry_ray": {
+       "n_train": 35,
+       "n_test": 5,
+       "params": [
+        -16.484242694148158,
+        1.3075535529308608
+       ],
+       "sigma_res_ln": 0.20747261159035904,
+       "train_mape": 0.1584618872155622,
+       "test_mape": 0.36287745732712773,
+       "test_cov90": 0.4,
+       "test_bias_ln": -0.008518723161951925
+      },
+      "turbot": {
+       "n_train": 59,
+       "n_test": 10,
+       "params": [
+        -18.20461989342539,
+        1.485292030685442
+       ],
+       "sigma_res_ln": 0.15436404609473245,
+       "train_mape": 0.12091013709934342,
+       "test_mape": 0.168527848205684,
+       "test_cov90": 0.9,
+       "test_bias_ln": -0.02872042544692799
+      },
+      "whiting": {
+       "n_train": 71,
+       "n_test": 4,
+       "params": [
+        -11.292207023557202,
+        0.8864093319250651
+       ],
+       "sigma_res_ln": 0.19172146349340743,
+       "train_mape": 0.1302511540120385,
+       "test_mape": 0.10507378775502635,
+       "test_cov90": 1.0,
+       "test_bias_ln": -0.008522390298291993
+      }
+     }
+    },
+    "C": {
+     "test_mape": 0.2775254143369282,
+     "test_cov90": 0.8949644428001808,
+     "n_train": 1347,
+     "n_test": 115,
+     "per_species": {
+      "brill": {
+       "n_train": 44,
+       "n_test": 3,
+       "params": [
+        -11.202810271284026,
+        1.2573842588778574,
+        0.38723205620009926
+       ],
+       "sigma_res_ln": 0.3088873733122945,
+       "train_mape": 0.21579368934892337,
+       "test_mape": 0.23081253603527974,
+       "test_cov90": 1.0,
+       "test_bias_ln": -0.16874557310752128
+      },
+      "common_sole": {
+       "n_train": 113,
+       "n_test": 9,
+       "params": [
+        -13.875685781651939,
+        1.889243734634592,
+        0.03165342081724865
+       ],
+       "sigma_res_ln": 0.280943455697585,
+       "train_mape": 0.21844049457281617,
+       "test_mape": 0.4385975984307103,
+       "test_cov90": 0.7777777777777778,
+       "test_bias_ln": -0.31228811478462226
+      },
+      "dab": {
+       "n_train": 101,
+       "n_test": 9,
+       "params": [
+        -9.019029715618299,
+        0.7074231382093251,
+        0.43778812559936636
+       ],
+       "sigma_res_ln": 0.34421365214218,
+       "train_mape": 0.2869905550627701,
+       "test_mape": 0.31334943662816633,
+       "test_cov90": 0.8888888888888888,
+       "test_bias_ln": -0.10336561240587204
+      },
+      "grey_gurnard": {
+       "n_train": 143,
+       "n_test": 17,
+       "params": [
+        -11.814233232427405,
+        1.4493609010861754,
+        0.1975850269653493
+       ],
+       "sigma_res_ln": 0.3713104672703289,
+       "train_mape": 0.2842785413294372,
+       "test_mape": 0.350412174229968,
+       "test_cov90": 0.8823529411764706,
+       "test_bias_ln": -0.19003118870960395
+      },
+      "lesser_spotted_dogfish": {
+       "n_train": 20,
+       "n_test": 5,
+       "params": [
+        -2.919192898373911,
+        0.13926523093330462,
+        0.247910639434237
+       ],
+       "sigma_res_ln": 0.23865799434519536,
+       "train_mape": 0.14343937047816374,
+       "test_mape": 0.1386491087776426,
+       "test_cov90": 1.0,
+       "test_bias_ln": -0.1273343995255329
+      },
+      "plaice": {
+       "n_train": 761,
+       "n_test": 53,
+       "params": [
+        -9.719141165910761,
+        0.6634011906450549,
+        0.6505751412162997
+       ],
+       "sigma_res_ln": 0.31022389391742405,
+       "train_mape": 0.23377126312614271,
+       "test_mape": 0.24786237005114228,
+       "test_cov90": 0.9056603773584906,
+       "test_bias_ln": -0.17123144257405523
+      },
+      "starry_ray": {
+       "n_train": 35,
+       "n_test": 5,
+       "params": [
+        -13.92902945667388,
+        1.3292648091872783,
+        0.6658931381599349
+       ],
+       "sigma_res_ln": 0.439499707362232,
+       "train_mape": 0.2962452682043868,
+       "test_mape": 0.4909692947588697,
+       "test_cov90": 0.8,
+       "test_bias_ln": 0.162811219036185
+      },
+      "turbot": {
+       "n_train": 59,
+       "n_test": 10,
+       "params": [
+        -17.82973207388811,
+        0.6710332195880627,
+        2.145067952709078
+       ],
+       "sigma_res_ln": 0.21268106598860978,
+       "train_mape": 0.17161636393441487,
+       "test_mape": 0.18655640534869017,
+       "test_cov90": 0.8,
+       "test_bias_ln": 0.10250319779358344
+      },
+      "whiting": {
+       "n_train": 71,
+       "n_test": 4,
+       "params": [
+        -10.551592994438941,
+        1.27568018541041,
+        0.11185389846650177
+       ],
+       "sigma_res_ln": 0.2316301834979334,
+       "train_mape": 0.15495375680487386,
+       "test_mape": 0.08702326983038722,
+       "test_cov90": 1.0,
+       "test_bias_ln": 0.0564271268937811
+      }
+     }
+    }
+   },
+   "weight": {
+    "best_model": "B",
+    "test_mape": 0.2603761887060992,
+    "test_cov90": 0.8739767884791932,
+    "n_test": 115,
+    "models": [
+     {
+      "type": "A",
+      "mape": 0.29528850537534396,
+      "cov90": 0.8451994354695057
+     },
+     {
+      "type": "B",
+      "mape": 0.2603761887060992,
+      "cov90": 0.8739767884791932
+     },
+     {
+      "type": "C",
+      "mape": 0.2775254143369282,
+      "cov90": 0.8949644428001808
+     }
+    ],
+    "group_by": "image (5-fold grouped CV for sigma_res)"
+   },
+   "occlusion": {
+    "00_00": {
+     "n": 91,
+     "mape": 0.21767411051652724
+    },
+    "01_30": {
+     "n": 17,
+     "mape": 0.26804005247117063
+    },
+    "31_60": {
+     "n": 6,
+     "mape": 0.6953620369911921
+    },
+    "61_90": {
+     "n": 1,
+     "mape": 1.4060645302403727
+    }
+   },
+   "blocked_detail": {
+    "n_blocked": 24,
+    "frac_blocked": 0.20869565217391303,
+    "mape_blocked_if_forced": 0.37036959198140407,
+    "mape_unblocked": 0.2313669394906341,
+    "by_rule": {
+     "touches_crop": 16,
+     "overlap": 13,
+     "score": 5,
+     "image_edge": 3,
+     "note": "24 尾可同时触发多条规则，故计数之和大于 24。"
+    }
+   },
+   "scene": "assets/fdwe/scene-fdwe.json",
+   "paper_comparison": {
+    "all_matched_mape": 0.2603761887060992,
+    "unblocked_mape": 0.2313669394906341,
+    "paper_mape": 0.2378,
+    "paper_scope": "论文只统计检测正确的鱼（IoU 匹配），不额外做我们这种重叠/边界质量拦截；因此 26.04% 是与论文同口径的首选对比，23.14% 是加上本站拦截后的结果。"
+   }
+  },
+  {
+   "name": "Synthetic-reference · 数字合成参照物",
+   "url": "https://huggingface.co/datasets/vapaau/autofish",
+   "license": "CC BY 4.0（AutoFish 底图）",
+   "n": 300,
+   "scale_type": "ArUco 50 mm 四角单应 / 银行卡 85.60×53.98 mm 四点单应",
+   "hit_rate": 1.0,
+   "length_mape": 0.021427693621312353,
+   "weight_mape": null,
+   "lwr_only_mape": null,
+   "blocked": null,
+   "notes": "真实 AutoFish 鱼图（去畸变）+ 数字合成参照物 + 已知透视变换；30 张底图 × 2 种参照物 × 5 个倾斜角 = 300 张，每个倾斜档 30 张。最小测试（0°、无模糊、无 JPEG、无旋转、3 张）矩形 −0.19…+0.23%、ArUco +0.41…+0.77%，均 <1%。中轴停用后全部 300 张为 Feret；矩形 0.23–0.37% MAPE（0–40°），ArUco 3.26/4.16/4.43/3.45/6.14%（0/10/20/30/40°）。ArUco 的残差来自检测角点噪声，40° 时中位绝对误差 4.0%、P90 10.7%，不是角点顺序或 50 mm 定义问题。视频 90% 区间覆盖为 9/10 段（不是 90% 的泛化承诺）。中轴法（midline）在 19/300 张上触发并把体长高估 27–37%；这是测长算法问题，已单独列出。修复：sortCorners 改为质心角度排序（原来旋转 >45° 会排错角点）；homographyFromRect 用两组对边平均长度判断长边；findAruco 取面积最大的标记而不是第一个。",
+   "images": {
+    "aruco": {
+     "0": {
+      "n": 30,
+      "bias": 0.0043,
+      "mape": 0.0326,
+      "median_abs": null,
+      "p90_abs": null,
+      "max_abs": 0.256,
+      "detection_rate": 1.0,
+      "total": 30
+     },
+     "10": {
+      "n": 30,
+      "bias": -0.01,
+      "mape": 0.0416,
+      "max_abs": 0.19,
+      "detection_rate": 1.0,
+      "total": 30
+     },
+     "20": {
+      "n": 30,
+      "bias": -0.0032,
+      "mape": 0.0443,
+      "max_abs": 0.173,
+      "detection_rate": 1.0,
+      "total": 30
+     },
+     "30": {
+      "n": 30,
+      "bias": 0.015,
+      "mape": 0.0345,
+      "max_abs": 0.114,
+      "detection_rate": 1.0,
+      "total": 30
+     },
+     "40": {
+      "n": 30,
+      "bias": 0.0349,
+      "mape": 0.0614,
+      "max_abs": 0.375,
+      "detection_rate": 1.0,
+      "total": 30
+     }
+    },
+    "rect": {
+     "0": {
+      "n": 30,
+      "bias": -0.0003,
+      "mape": 0.0028,
+      "detection_rate": 1.0,
+      "total": 30
+     },
+     "10": {
+      "n": 30,
+      "bias": 0.0006,
+      "mape": 0.0037,
+      "detection_rate": 1.0,
+      "total": 30
+     },
+     "20": {
+      "n": 30,
+      "bias": -0.0008,
+      "mape": 0.0023,
+      "detection_rate": 1.0,
+      "total": 30
+     },
+     "30": {
+      "n": 30,
+      "bias": -0.0014,
+      "mape": 0.0028,
+      "detection_rate": 1.0,
+      "total": 30
+     },
+     "40": {
+      "n": 30,
+      "bias": -0.0016,
+      "mape": 0.0026,
+      "detection_rate": 1.0,
+      "total": 30
+     }
+    }
+   },
+   "images_midline": {
+    "aruco": {
+     "0": {
+      "n": 4,
+      "bias": 0.3317323884331061,
+      "mape": 0.3317323884331061,
+      "median_abs": 0.3490517664463893,
+      "p90_abs": 0.44981795677054887,
+      "max_abs": 0.4866144101765842,
+      "gt5": 4,
+      "detection_rate": 1.0,
+      "total": 30
+     },
+     "10": {
+      "n": 4,
+      "bias": 0.2999624310332049,
+      "mape": 0.2999624310332049,
+      "median_abs": 0.3438575983916662,
+      "p90_abs": 0.4379244833023388,
+      "max_abs": 0.45316820518886586,
+      "gt5": 4,
+      "detection_rate": 1.0,
+      "total": 30
+     },
+     "20": {
+      "n": 3,
+      "bias": 0.29782399487956374,
+      "mape": 0.29782399487956374,
+      "median_abs": 0.32768318460404855,
+      "p90_abs": 0.3682893127129335,
+      "max_abs": 0.37844084474015477,
+      "gt5": 3,
+      "detection_rate": 1.0,
+      "total": 30
+     },
+     "30": {
+      "n": 4,
+      "bias": 0.3733253206934913,
+      "mape": 0.3733253206934913,
+      "median_abs": 0.38645960354590103,
+      "p90_abs": 0.47940313245110383,
+      "max_abs": 0.5021318158528577,
+      "gt5": 4,
+      "detection_rate": 1.0,
+      "total": 30
+     },
+     "40": {
+      "n": 4,
+      "bias": 0.3407422235574644,
+      "mape": 0.3407422235574644,
+      "median_abs": 0.359858237720033,
+      "p90_abs": 0.4952097409561206,
+      "max_abs": 0.5203279220555185,
+      "gt5": 4,
+      "detection_rate": 1.0,
+      "total": 30
+     }
+    },
+    "rect": {
+     "0": {
+      "n": 4,
+      "bias": 0.29277279254716493,
+      "mape": 0.29277279254716493,
+      "median_abs": 0.3097049199825826,
+      "p90_abs": 0.42531993991573647,
+      "max_abs": 0.4732341497501569,
+      "gt5": 4,
+      "detection_rate": 1.0,
+      "total": 30
+     },
+     "10": {
+      "n": 4,
+      "bias": 0.2699089392599531,
+      "mape": 0.2699089392599531,
+      "median_abs": 0.30775133883634587,
+      "p90_abs": 0.3934972914932511,
+      "max_abs": 0.4252977453105657,
+      "gt5": 3,
+      "detection_rate": 1.0,
+      "total": 30
+     },
+     "20": {
+      "n": 4,
+      "bias": 0.3056933539662632,
+      "mape": 0.3056933539662632,
+      "median_abs": 0.32749887154924384,
+      "p90_abs": 0.45243687045347464,
+      "max_abs": 0.5042772195767873,
+      "gt5": 4,
+      "detection_rate": 1.0,
+      "total": 30
+     },
+     "30": {
+      "n": 4,
+      "bias": 0.2771881071382049,
+      "mape": 0.2771881071382049,
+      "median_abs": 0.27495720415068065,
+      "p90_abs": 0.42340215453162444,
+      "max_abs": 0.4822499205560866,
+      "gt5": 4,
+      "detection_rate": 1.0,
+      "total": 30
+     },
+     "40": {
+      "n": 3,
+      "bias": 0.3519408556487604,
+      "mape": 0.3519408556487604,
+      "median_abs": 0.32697497502264716,
+      "p90_abs": 0.4078482552683603,
+      "max_abs": 0.4280665753297886,
+      "gt5": 3,
+      "detection_rate": 1.0,
+      "total": 30
+     }
+    }
+   },
+   "images_all_methods": {
+    "aruco": {
+     "0": {
+      "n": 30,
+      "bias": 0.044222966846874,
+      "mape": 0.06280165292955152,
+      "median_abs": 0.009759226925085929,
+      "p90_abs": 0.16140484633705354,
+      "max_abs": 0.4866144101765842,
+      "gt5": 7
+     },
+     "10": {
+      "n": 30,
+      "bias": 0.031183656901884033,
+      "mape": 0.0767224101190567,
+      "median_abs": 0.03996130508636386,
+      "p90_abs": 0.19963581025750807,
+      "max_abs": 0.45316820518886586,
+      "gt5": 14
+     },
+     "20": {
+      "n": 30,
+      "bias": 0.032082075468492066,
+      "mape": 0.06852413513259133,
+      "median_abs": 0.032024955895941724,
+      "p90_abs": 0.17450135339208594,
+      "max_abs": 0.37844084474015477,
+      "gt5": 12
+     },
+     "30": {
+      "n": 30,
+      "bias": 0.057501863132807626,
+      "mape": 0.07703252422056811,
+      "median_abs": 0.0290549988796888,
+      "p90_abs": 0.23108020077085406,
+      "max_abs": 0.5021318158528577,
+      "gt5": 9
+     },
+     "40": {
+      "n": 30,
+      "bias": 0.07426158592319586,
+      "mape": 0.0953897466270661,
+      "median_abs": 0.0456910087189845,
+      "p90_abs": 0.29233213162245675,
+      "max_abs": 0.5203279220555185,
+      "gt5": 14
+     }
+    },
+    "rect": {
+     "0": {
+      "n": 30,
+      "bias": 0.03845922457661562,
+      "mape": 0.04115457118230559,
+      "median_abs": 0.0017273530498563528,
+      "p90_abs": 0.10119143472564505,
+      "max_abs": 0.4732341497501569,
+      "gt5": 4
+     },
+     "10": {
+      "n": 30,
+      "bias": 0.035768110900747205,
+      "mape": 0.038563857381785534,
+      "median_abs": 0.0029417451256517446,
+      "p90_abs": 0.0645724451595506,
+      "max_abs": 0.4252977453105657,
+      "gt5": 3
+     },
+     "20": {
+      "n": 30,
+      "bias": 0.03986589653207637,
+      "mape": 0.04274191368017895,
+      "median_abs": 0.0025741099977783168,
+      "p90_abs": 0.0895007765974079,
+      "max_abs": 0.5042772195767873,
+      "gt5": 4
+     },
+     "30": {
+      "n": 30,
+      "bias": 0.035780833798116043,
+      "mape": 0.03947343532526736,
+      "median_abs": 0.0020748376995459216,
+      "p90_abs": 0.09531166050851632,
+      "max_abs": 0.4822499205560866,
+      "gt5": 4
+     },
+     "40": {
+      "n": 30,
+      "bias": 0.03407846804171058,
+      "mape": 0.037269866697267805,
+      "median_abs": 0.0014928269633408427,
+      "p90_abs": 0.04287397909515242,
+      "max_abs": 0.4280665753297886,
+      "gt5": 3
+     }
+    }
+   },
+   "minimal_test": {
+    "note": "0°、无模糊、无 JPEG、无旋转；矩形角点精确给定",
+    "rows": [
+     {
+      "file": "rect_g1.png",
+      "err": -0.001946489074247937,
+      "method": "feret"
+     },
+     {
+      "file": "aruco_g1.png",
+      "err": 0.007724066123252533,
+      "method": "feret"
+     },
+     {
+      "file": "rect_g2.png",
+      "err": -0.0014817591885202697,
+      "method": "feret"
+     },
+     {
+      "file": "aruco_g2.png",
+      "err": 0.006689523819452389,
+      "method": "feret"
+     },
+     {
+      "file": "rect_g3.png",
+      "err": 0.0023032621748530348,
+      "method": "feret"
+     },
+     {
+      "file": "aruco_g3.png",
+      "err": 0.0041292968265513085,
+      "method": "feret"
+     }
+    ]
+   },
+   "videos": {
+    "videos/aruco-a0.mp4": {
+     "ref": "aruco",
+     "tilt": 0,
+     "hits": 10,
+     "frames": 10,
+     "median_cm": 45.16564342683272,
+     "truth_cm": 46,
+     "bias": -0.01813818637320167,
+     "sigma": 0.03594227743584596,
+     "covered": true
+    },
+    "videos/aruco-a10.mp4": {
+     "ref": "aruco",
+     "tilt": 10,
+     "hits": 10,
+     "frames": 10,
+     "median_cm": 46.57937429230927,
+     "truth_cm": 46,
+     "bias": 0.012595093311071042,
+     "sigma": 0.05034975468496919,
+     "covered": true
+    },
+    "videos/aruco-a20.mp4": {
+     "ref": "aruco",
+     "tilt": 20,
+     "hits": 10,
+     "frames": 10,
+     "median_cm": 49.231082065558724,
+     "truth_cm": 46,
+     "bias": 0.0702409144686679,
+     "sigma": 0.033966539697373864,
+     "covered": false
+    },
+    "videos/aruco-a30.mp4": {
+     "ref": "aruco",
+     "tilt": 30,
+     "hits": 10,
+     "frames": 10,
+     "median_cm": 45.32801994146844,
+     "truth_cm": 46,
+     "bias": -0.014608262141990427,
+     "sigma": 0.037238443772785526,
+     "covered": true
+    },
+    "videos/aruco-a40.mp4": {
+     "ref": "aruco",
+     "tilt": 40,
+     "hits": 10,
+     "frames": 10,
+     "median_cm": 46.94028884528922,
+     "truth_cm": 46,
+     "bias": 0.020441061854113415,
+     "sigma": 0.036238320462455044,
+     "covered": true
+    },
+    "videos/rect-a0.mp4": {
+     "ref": "rect",
+     "tilt": 0,
+     "hits": 10,
+     "frames": 10,
+     "median_cm": 45.837157856849586,
+     "truth_cm": 46,
+     "bias": -0.003540046590226384,
+     "sigma": 0.04000554809556948,
+     "covered": true
+    },
+    "videos/rect-a10.mp4": {
+     "ref": "rect",
+     "tilt": 10,
+     "hits": 10,
+     "frames": 10,
+     "median_cm": 45.740239320110774,
+     "truth_cm": 46,
+     "bias": -0.005646971301939691,
+     "sigma": 0.04000961245566057,
+     "covered": true
+    },
+    "videos/rect-a20.mp4": {
+     "ref": "rect",
+     "tilt": 20,
+     "hits": 10,
+     "frames": 10,
+     "median_cm": 45.79528954272692,
+     "truth_cm": 46,
+     "bias": -0.0044502273320234835,
+     "sigma": 0.04000445410127804,
+     "covered": true
+    },
+    "videos/rect-a30.mp4": {
+     "ref": "rect",
+     "tilt": 30,
+     "hits": 10,
+     "frames": 10,
+     "median_cm": 45.802887592691135,
+     "truth_cm": 46,
+     "bias": -0.004285052332801404,
+     "sigma": 0.040019714537275354,
+     "covered": true
+    },
+    "videos/rect-a40.mp4": {
+     "ref": "rect",
+     "tilt": 40,
+     "hits": 10,
+     "frames": 10,
+     "median_cm": 45.86361149521576,
+     "truth_cm": 46,
+     "bias": -0.002964967495309631,
+     "sigma": 0.040009608314063166,
+     "covered": true
+    },
+    "overall": {
+     "coverage90": 0.9,
+     "n_covered": 9,
+     "n_videos": 10,
+     "median_bias": 0.004964335606635966,
+     "coverage_text": "9/10"
+    }
+   },
+   "blur_groups": {
+    "method": "Laplacian variance median split (ArUco Feret images)",
+    "low_sharpness": {
+     "n": 66,
+     "hit": 66
+    },
+    "high_sharpness": {
+     "n": 65,
+     "hit": 65
+    }
+   },
+   "limitations": [
+    "合成测试中参照物与鱼严格在同一平面，无镜头畸变、无鱼体厚度；真实拍摄误差会更大，合成结果是误差下限。",
+    "矩形组四角由生成脚本精确给出，只检验透视纠正数学本身；ArUco 组使用站点真实检测器。",
+    "ArUco 检测的角点噪声在 40° 时最大：Feret 中位绝对误差 4.0%，P90 10.7%。",
+    "中轴法（midline）在 19/300 张上触发并把体长高估约 30%；这是测长算法问题，不是参照物问题。",
+    "300 张图来自 30 张 AutoFish 底图（6 组 × 5 张），每张底图重复用于 5 个倾斜角。"
+   ],
+   "midline_disabled": {
+    "note": "中轴法已停用；全部 300 张改为 Feret。原 19 张中轴异常消失。",
+    "old_midline_bias_range": [
+     0.27,
+     0.37
+    ]
+   },
+   "homepage_scene": {
+    "file": "assets/synthetic/aruco-single-final.mp4",
+    "fps": 15,
+    "frames": 75,
+    "target_detection_rate": 1.0,
+    "aruco_frames": 75,
+    "median_cm": 47.04,
+    "truth_cm": 46.0,
+    "error": 0.023,
+    "interval90_cm": [
+     44.61,
+     49.59
+    ],
+    "note": "用最终代码（Feret、中线停用）重跑 precompute；75/75 帧有体长。"
+   }
+  },
+  {
+   "name": "AutoFish · 传送带体长基准（Aalborg University）",
+   "url": "https://huggingface.co/datasets/vapaau/autofish",
+   "license": "CC BY 4.0",
+   "n": 2200,
+   "scale_type": "1500 mm / 平均焦距 ≈ 0.400–0.410 mm/px（各组），相机据论文位于传送带上方 1.5 m",
+   "hit_rate": 0.9563636363636364,
+   "length_mape": 0.0431,
+   "weight_mape": null,
+   "lwr_only_mape": null,
+   "blocked": 0.21448467966573817,
+   "notes": "中轴停用后 Feret：Set1/2 合并 n=2103，偏差 +3.26%，MAPE 4.31%（Set1 4.40%、Set2 4.21%）。同一批 127 尾原中轴鱼：旧中轴 bias +26.23%/MAPE 27.42%，新 Feret +2.69%/MAPE 13.83%——这些是选中集，仍优于中轴。Set1/Set2 命中率 95.6%；All 重叠组拦截 35.3%；重复性 CV 3.1–3.3%。比例尺 1500/f；标定图无平放，与论文描述不符。",
+   "details": {
+    "by_set": {
+     "Set1": {
+      "n": 1077,
+      "bias": 0.04597306199782091,
+      "mape": 0.04910068995198082,
+      "mae_cm": 1.741839007575924,
+      "rmse_cm": 3.338446800183129,
+      "blocked_frac": 0.21448467966573817,
+      "unblocked": {
+       "n": 846,
+       "bias": 0.03549956956222677,
+       "mape": 0.03688077263831071,
+       "mae_cm": 1.2792157973188008,
+       "rmse_cm": 1.5254850378192912
+      },
+      "blocked_if_forced": {
+       "n": 231,
+       "bias": 0.08433052780090596,
+       "mape": 0.0938541533604869,
+       "mae_cm": 3.436121413972141,
+       "rmse_cm": 6.590915638205233
+      },
+      "detection_recall": 0.9616071428571429,
+      "annotations": 1120
+     },
+     "Set2": {
+      "n": 1027,
+      "bias": 0.04729124001563317,
+      "mape": 0.053796614605579086,
+      "mae_cm": 1.9252018662463695,
+      "rmse_cm": 4.058929767690168,
+      "blocked_frac": 0.21518987341772153,
+      "unblocked": {
+       "n": 806,
+       "bias": 0.03477464200841043,
+       "mape": 0.039324724540648774,
+       "mae_cm": 1.3801613282507696,
+       "rmse_cm": 1.9547828957852336
+      },
+      "blocked_if_forced": {
+       "n": 221,
+       "bias": 0.09294000921844553,
+       "mape": 0.10657644896003077,
+       "mae_cm": 3.9129967695244403,
+       "rmse_cm": 7.913521694452472
+      },
+      "detection_recall": 0.950925925925926,
+      "annotations": 1080
+     },
+     "All": {
+      "n": 1172,
+      "bias": 0.036583948219782385,
+      "mape": 0.0766985171952994,
+      "mae_cm": 2.751539342751047,
+      "rmse_cm": 4.236159024876521,
+      "blocked_frac": 0.3532423208191126,
+      "unblocked": {
+       "n": 758,
+       "bias": 0.028665180846520224,
+       "mape": 0.06264265020261595,
+       "mae_cm": 2.220639413129996,
+       "rmse_cm": 3.3234700489869025
+      },
+      "blocked_if_forced": {
+       "n": 414,
+       "bias": 0.051082560946673024,
+       "mape": 0.10243365531233821,
+       "mae_cm": 3.7235735134098786,
+       "rmse_cm": 5.5297039845036045
+      },
+      "detection_recall": 0.5327272727272727,
+      "annotations": 2200
+     }
+    },
+    "by_species": {
+     "cod": {
+      "n": 439,
+      "bias": 0.0427464521136119,
+      "mape": 0.04523480625529338,
+      "mae_cm": 1.3415400772120665,
+      "rmse_cm": 2.0765966729932663
+     },
+     "haddock": {
+      "n": 473,
+      "bias": 0.04992572188254,
+      "mape": 0.05028518879027727,
+      "mae_cm": 1.601480206671305,
+      "rmse_cm": 3.037890709370279
+     },
+     "hake": {
+      "n": 223,
+      "bias": 0.07837034700685554,
+      "mape": 0.09589622272260578,
+      "mae_cm": 3.793712474432624,
+      "rmse_cm": 7.621780264746159
+     },
+     "horse_mackerel": {
+      "n": 270,
+      "bias": 0.03723745820957293,
+      "mape": 0.038770870702510125,
+      "mae_cm": 1.4076018143702518,
+      "rmse_cm": 2.4214609794516124
+     },
+     "other": {
+      "n": 93,
+      "bias": 0.0515826432305289,
+      "mape": 0.06236486487339654,
+      "mae_cm": 2.771917388444199,
+      "rmse_cm": 5.6478223771290725
+     },
+     "saithe": {
+      "n": 97,
+      "bias": 0.037226191218905386,
+      "mape": 0.04936313661920383,
+      "mae_cm": 2.311146604519035,
+      "rmse_cm": 3.411344368722707
+     },
+     "whiting": {
+      "n": 509,
+      "bias": 0.038824567527710914,
+      "mape": 0.043313246743085745,
+      "mae_cm": 1.5691292469559273,
+      "rmse_cm": 2.8144941284635023
+     }
+    },
+    "repeatability": {
+     "Set1": {
+      "n_fish": 56,
+      "cv_median": 0.03114521111090713,
+      "cv_mean": 0.05176592434172994,
+      "cv_p90": 0.12367138716899068
+     },
+     "Set2": {
+      "n_fish": 54,
+      "cv_median": 0.03308653314607722,
+      "cv_mean": 0.0597059765417399,
+      "cv_p90": 0.18771464518899442
+     }
+    },
+    "side": {
+     "L": {
+      "n": 1060,
+      "bias": 0.0463971100278275,
+      "mape": 0.051240529141618585,
+      "mae_cm": 1.8212541143957064,
+      "rmse_cm": 3.491493253713904
+     },
+     "R": {
+      "n": 1044,
+      "bias": 0.0468392285806621,
+      "mape": 0.05154751473955685,
+      "mae_cm": 1.8415838759912286,
+      "rmse_cm": 3.9149465925383247
+     }
+    },
+    "paper": {
+     "SKL_gt_separated_mae_cm": 0.59,
+     "SKL_gt_separated_mape": 0.0179,
+     "SKL_pd_separated_mae_cm": 0.62,
+     "SKL_pd_separated_mape": 0.0187,
+     "SKL_pd_touching_mae_cm": 2.43,
+     "SKL_pd_touching_mape": 0.0742
+    },
+    "note_on_checkerboard": "数据集附带的 20 张标定图全部是手持棋盘格（约 0.7 m 处），并不在传送带上；若用其单应矩阵会得到约 0.196 mm/px，使体长系统性偏小约一半。因此改用论文给出的相机高度 1.5 m 与内参焦距计算传送带平面比例尺。",
+    "method": "undistort with cv2 K/dist; belt scale = 1500 mm / f (f from 20 checkerboard images per group)",
+    "scale_text": "1500 mm / 平均焦距 ≈ 0.400–0.410 mm/px（各组），相机据论文位于传送带上方 1.5 m",
+    "groups_used": "groups 1–6（validation-data/autofish，共 6 组 ×60 图 = 360 图）",
+    "checkerboard_scan": {
+     "groups": 6,
+     "images_checked": 120,
+     "detected": 116,
+     "spacing_px_min_median_max": [
+      90.7,
+      102.7,
+      127.7
+     ],
+     "flat_on_belt_expected_px": 49,
+     "flat_on_belt_images_found": 0,
+     "conclusion": "6 组 120 张标定图中没有一张棋盘格平放在传送带上；若平放于 1.5 m，20 mm 方格应约 49 px。论文写“包括平放在传送带上”，与数据实际不符。"
+    },
+    "sensitivity": {
+     "height": "相机高度 1.5 m；高度差 ±3 cm 时，比例尺变化约 ±2%（3/150），体长 ±2%，体重约 ±6.6%（b≈3.29）。"
+    },
+    "method_comparison": {
+     "note": "Set1+Set2 匹配鱼；Feret 与中轴在同一检测掩膜上计算。",
+     "feret": {
+      "n": 1976,
+      "bias": 0.0329,
+      "mape": 0.0369,
+      "mae_cm": 1.28
+     },
+     "midline": {
+      "n": 128,
+      "bias": 0.2578,
+      "mape": 0.2744,
+      "mae_cm": 10.3
+     },
+     "conclusion": "Feret 明显优于中轴；中轴法当前会把体长高估约 25–27%，在 R10 的 19/300 张上也高估 27–37%。在中轴法修正前，网站不应把它作为默认测长方式。"
+    },
+    "by_set_feret": {
+     "Set1": {
+      "n": 1077,
+      "bias": 0.0324,
+      "mape": 0.044
+     },
+     "Set2": {
+      "n": 1026,
+      "bias": 0.0328,
+      "mape": 0.0421
+     },
+     "combined": {
+      "n": 2103,
+      "bias": 0.0326,
+      "mape": 0.0431
+     },
+     "note": "中轴停用后，原有 Feret 1976 尾 + 原中轴 127 尾的新 Feret 结果合并。"
+    },
+    "same_fish_comparison": {
+     "n": 127,
+     "note": "同一批原中轴鱼；旧中轴 vs 新 Feret。这些鱼是被中轴触发的弯曲/困难子集。",
+     "midline": {
+      "bias": 0.2623,
+      "mape": 0.2742
+     },
+     "feret": {
+      "bias": 0.0269,
+      "mape": 0.1383
+     },
+     "by_set": {
+      "Set1": {
+       "n": 60,
+       "midline_bias": 0.2401,
+       "midline_mape": 0.2524,
+       "feret_bias": -0.0035,
+       "feret_mape": 0.1603
+      },
+      "Set2": {
+       "n": 67,
+       "midline_bias": 0.2821,
+       "midline_mape": 0.2937,
+       "feret_bias": 0.0542,
+       "feret_mape": 0.1187
+      }
+     }
+    }
+   }
+  }
+ ],
+ "limitations": [
+  "不要使用广角/超广角/鱼眼镜头；手机请用 1× 主摄，鱼和参照物放在画面中央。广角镜头还要叠加 E4 的系统偏差（原图 +15.6%，1920 主模型 +9.0%）。",
+  "FishScale 实测：GoPro 原图 E4（1920 主模型）偏差 +9.0%、MAPE 11.3%；alpha=0 去畸变+裁黑边 E3 偏差 −2.7%、MAPE 4.9%，命中 107/298。",
+  "鱼体长应大于画面宽度 15%：FishScale E3 中 5–15% 命中率 26.9%，>15% 命中率 83.3%；Brackish 水下 <5% 的鱼召回率 0%。",
+  "鱼与参照物不在同一平面、或参照物离鱼超过 2 倍体长时，比例尺不成立。",
+  "鱼体靠近画面边缘、被截断、与其它鱼重叠时，结果应判为不可信；E4 1920 被边缘警告的 6 张偏差 +31.7%，未警告 +7.7%（MAPE 10.1%）。",
+  "浑浊或暗水体不可用：Brackish 水下鱼群整体召回率约 7%，仅有大型鱼（>15% 画面宽）在部分帧被检出；首页片段检出率 75.6%。",
+  "重叠鱼群检测不可靠：FDWE 测试集 197 尾只匹配 115 尾（58.4%），全数据召回 66.0%；漏检的鱼不会出具结果。",
+  "中轴法（midline）已停用：R10 19/300 高估 27–37%、R9 同批 127 尾高估 26%/MAPE 27%；修复前默认 Feret。",
+  "合成参照物测试是误差下限：矩形 Feret 0.23–0.37%，ArUco Feret 3.3–6.1%（40° 最差，P90 10.7%）。",
+  "R4 的 E3/E4 质量检查已补跑：E3 alpha=0 12 条拦截（touches_crop 11、image_edge 10），E4 1920 2 条（touches_crop 2）。",
+  "端到端（手机任意场景）未直接验证；按 R4/R9/R10 合成估计，估重 90% 区间约为 −34%/+51%，且不适用于广角镜头。"
+ ],
+ "end_to_end": {
+  "validated_directly": false,
+  "sigma_l": 0.06079724006893734,
+  "sigma_l_source": "sqrt(0.0514^2 + 0.0392^2)",
+  "b": 3.2908,
+  "sigma_res": 0.1526,
+  "sigma_lnW": 0.2516254918883149,
+  "range90_lo": -0.3389487672267001,
+  "range90_hi": 0.5127420545072015,
+  "text": "分段验证（非端到端）；以 MAPE 近似标准差。前提：非广角、鱼在中央、平铺、侧面朝上。σ_L=√(4.3%²+4.3%²)=6.1%；b=3.2908（圆虾虎鱼真值拟合）、σ_res=0.1526 → σ_lnW=0.252；90% 区间约 -34% / +51%。广角镜头还要叠加 E4 的 +9.0%（1920 主模型）或原 +15.6%。",
+  "conditions": [
+   "非广角镜头（手机 1× 主摄）",
+   "鱼在画面中央",
+   "鱼平铺、侧面朝上",
+   "鱼与参照物在同一平面"
   ],
-  "limitations": [
-    "不要使用广角/超广角/鱼眼镜头；手机请用 1× 主摄，鱼和参照物放在画面中央",
-    "FishScale 实测：GoPro 原始画面体长整体偏大（E4 约 +18.5%），去畸变后 E3 约 +0.2%；广角/鱼眼镜头不可用",
-    "鱼体长应大于画面宽度 15%：FishScale E3 中 5–15% 命中率 26.9%，>15% 命中率 83.3%",
-    "鱼与参照物不在同一平面、或参照物离鱼超过 2 倍体长时，比例尺不成立",
-    "鱼体靠近画面边缘、被截断、与其它鱼重叠时，结果应判为不可信",
-    "浑浊/低对比度水体与小于画面宽度 5% 的鱼体，检测与测长稳定性不足（R6 待补）"
-  ]
+  "sigma_approx": "以 MAPE 近似标准差；不是严格的 σ。",
+  "b_source": "b=3.2908：FishScale 圆虾虎鱼真值 LWR 的 ln W = ln a + b ln L 拟合（n=92 尾）。",
+  "wide_lens_warning": "广角/鱼眼镜头还要额外叠加 E4 的 +15.6% 系统偏差，上面的 −35%/+54% 不适用。"
+ }
 }

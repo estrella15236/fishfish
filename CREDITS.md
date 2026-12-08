@@ -9,34 +9,51 @@
   本项目将其 TorchScript 权重导出为 ONNX（fp16）用于浏览器推理。
 - **FishSizing 分割模型**（`fish-seg.onnx`）：来自 FishSizing 项目公开权重，用于水下小目标 fallback。
 - **长重参数 W = a·L^b**：FishBase 贝叶斯估计（Froese, Thorson & Reyes Jr. 2014,
-  doi:10.1111/jai.12299，FishBase Ref 93245）；逐种参数与适用体长见 `demo-data.js` / `upload-infer.js`。
+  doi:10.1111/jai.12299，FishBase Ref 93245）；逐种参数与适用体长见 `lwr-data.js` / `upload-infer.js`。
 
-## 演示视频
+## 首页场景一：FDWE 估重对照
 
-- **`assets/hero-bass.webm`、`assets/hero-multifish.webm`**：FishSizing Dataset（Zenodo 19408363），
-  **CC BY 4.0**。作者：Muntaner, C., Martin-Abadal, M., & Gonzalez-Cid, Y. (2026).
-  *Fish length estimation dataset linked to the work “Autonomous underwater stereo vision system for
-  non-invasive fish length estimation in marine environments”.* Zenodo.
-  https://doi.org/10.5281/zenodo.19408363
-  修改说明：抽取片段、转码为 WebM、缩放。
+- **`assets/fdwe/*.jpg`、`assets/fdwe/scene-fdwe.json`**：FDWE（Fish Detection and Weight Estimation），
+  Wageningen University & Research，**CC BY 4.0**。
+  DOI: https://doi.org/10.4121/a6d5a40e-0358-47cf-9ec1-335df0e4a3c3
+  作者：Sokolova et al. (2023), ICES Journal of Marine Science 80(7):1911, doi:10.1093/icesjms/fsad118。
+  修改说明：测试集随机抽样 10 张，缩放为 900 px 宽、JPEG 重编码；轮廓、估重与区间由本站 FishCore 离线计算。
+  随机种子 20261207，抽样过程见方法页。
 
-## 演示图片
+## 首页场景二：合成参照物视频
 
-- **`assets/trout-29629.jpg`、`assets/trout-39544.jpg`**：Zenodo 17090764（虹鳟，CC BY 4.0）。
-  作者：Císař, P., Ziaei, M.M., & Schmidt, J.G. (2026). *Red mark syndron disease - Rainbow trout -
-  image data - modified dataset structure.* Zenodo. https://doi.org/10.5281/zenodo.23767410
-  （v2 为 CC0 1.0；本页图片来自 v1 CC BY 4.0，已裁剪/缩放。）
+- **`assets/synthetic/aruco-single.mp4/.webm`、`assets/synthetic/scene-synthetic.json`**：
+  底图来自 **AutoFish** 数据集（Aalborg University，**CC BY 4.0**），
+  https://huggingface.co/datasets/vapaau/autofish
+  在真实鱼图上数字合成了 50 mm ArUco 标定卡、透视变换与手持抖动，并用本站 FishCore 逐帧测量。
+  为便于逐帧演示，画面中的其他鱼已用图像修复（inpainting）遮盖，仅保留目标鱼；这一修改已写在页面标签中。
+  标签已写明“合成视频：真实鱼图像 + 数字合成的标定卡”。
 
-## 已下线（许可不允许公开再分发）
+## 首页场景三：Brackish 水下检测与跟踪
+
+- **`assets/brackish/bigfish.mp4/.webm`、`assets/brackish/scene-brackish.json`**：
+  The Brackish Dataset，Visual Analysis of People Lab, Aalborg University，**CC BY-SA 4.0**。
+  Pedersen, Haurum, Gade, Moeslund & Madsen (2019), *Detection of Marine Animals in a New Underwater
+  Dataset with Varying Visibility*, CVPRW 2019。
+  https://www.kaggle.com/datasets/aalborguniversity/brackish-dataset
+  修改说明：截取 `2019-02-22_22-22-16to2019-02-22_22-22-27_1.avi`，缩放为 960×540，转码为 MP4/WebM；
+  检测与轨迹由本站 FishCore 逐帧计算。该数据集无体长、体重真值，本场景不显示体重。
+  本改编作品按 **CC BY-SA 4.0** 共享。
+
+## 方法验证用数据（不上首页）
+
+- **USGS FishScale**（圆虾虎鱼，逐尾体长+体重）：doi:10.5066/P9E1DTYB，**CC0 1.0**。
+- **AutoFish**（6 类，逐尾体长+掩膜）：https://huggingface.co/datasets/vapaau/autofish，**CC BY 4.0**。
+- **FDWE**（9 种北海鱼，逐尾体重）：doi:10.4121/a6d5a40e-0358-47cf-9ec1-335df0e4a3c3，**CC BY 4.0**。
+- **Brackish**（6 类水下动物，检测框）：https://www.kaggle.com/datasets/aalborguniversity/brackish-dataset，**CC BY-SA 4.0**。
+- **Aquarium fish detection**（13 种观赏鱼，YOLO 框）：Kaggle `zehraatlgan/fish-detection`，
+  Roboflow 导出，**CC BY 4.0**。
+
+## 已下线（许可不允许公开再分发或检测率不足）
 
 - Monkman et al. 2019（Methods Ecol. Evol., doi:10.1111/2041-210X.13282）Appendix S2 的
   6 张欧洲海鲈 ArUco 照片：Crossref 许可为 Wiley 条款，不是 Creative Commons。
   已从 `assets/aruco/` 移除；仅保留在本机 `notes/local-assets/aruco-monkman/` 用于内部验证。
-  对应的“单目 + ArUco 单应”方法验证数字仍可在「方法验证」页以文字引用。
-
-## 待接入的公开数据（许可已核实）
-
-- **DeepFish**（Alicante 鱼市托盘，59 类、7,339 尾）：Zenodo 6475675，CC BY 4.0。
-- **USGS FishScale**（圆虾虎鱼 / 湖鳟，逐尾体长+体重）：doi:10.5066/P9E1DTYB，CC0 1.0。
-- **FDWE**（9 种北海鱼，逐尾体重）：doi:10.4121/a6d5a40e-0358-47cf-9ec1-335df0e4a3c3，CC BY 4.0。
-- **AutoFish**（6 类，逐尾体长+掩膜）：HF `vapaau/autofish`，CC BY 4.0。
+- **`assets/hero-bass.webm`、`assets/hero-multifish.webm`**：FishSizing Dataset（Zenodo 19408363），
+  CC BY 4.0。原片仅 5 fps、时长不足 1 秒，且本站算法在双鱼同框帧检测率 1/6，已不再用于首页；
+  文件保留供内部复现。

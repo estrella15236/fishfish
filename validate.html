@@ -190,6 +190,10 @@ scale_type 支持 <code>aruco</code>（标定卡边长 mm）、<code>mmpx</code>
       const a = window.FishCore.findAruco(im, Number(v));
       return a ? { H: a.H, mmPerPx: a.mmPerPx } : null;
     }
+    if (t === "homography") {
+      const p = v.split(";").map(Number);
+      return p.length >= 9 ? { H: p.slice(0, 9) } : null;
+    }
     if (t === "rect") {
       const p = v.split(";").map(Number);
       if (p.length < 10) return null;
@@ -218,7 +222,8 @@ scale_type 支持 <code>aruco</code>（标定卡边长 mm）、<code>mmpx</code>
       for (let i = 0; i < batch.length; i++) {
         const row = batch[i];
         statusEl.textContent = `验证 ${i + 1}/${batch.length}：${row.file}`;
-        const file = byName[row.file] || files.find(f => f.name === row.file);
+        const baseName = String(row.file).split("/").pop();
+        const file = byName[row.file] || files.find(f => f.name === row.file || f.name === baseName || (f.webkitRelativePath || "").endsWith("/" + row.file));
         if (!file) { results.push({ row, error: "找不到文件" }); continue; }
         try {
           await loadFrame(file, row.frame_time_s);

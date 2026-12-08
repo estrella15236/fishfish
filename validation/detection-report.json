@@ -1,0 +1,1796 @@
+{
+ "generatedBy": "FishFish tools/detect-eval.html",
+ "generated": "2026-12-07",
+ "note": "本报告只测检测与测长稳定性，不代表估重精度。Brackish 统计 fish/small_fish；Aquarium 的 13 个类别全部是鱼。",
+ "datasets": [
+  {
+   "tool": "FishFish tools/detect-eval.html",
+   "note": "只测检测与测长稳定性，不代表估重精度。召回率只统计 fish 与 small_fish 类。",
+   "n_images": 134,
+   "n_annotations": 559,
+   "n_detections": 71,
+   "n_fish_detections": 18,
+   "n_nonfish_detections": 2,
+   "n_unmatched": 51,
+   "precision_fish": 0.2535211267605634,
+   "precision_any_animal": 0.28169014084507044,
+   "recall_by_class": {
+    "small_fish": {
+     "anns": 226,
+     "hit": 7,
+     "recall": 0.030973451327433628
+    },
+    "fish_all": {
+     "anns": 252,
+     "hit": 18,
+     "recall": 0.07142857142857142
+    },
+    "fish": {
+     "anns": 26,
+     "hit": 11,
+     "recall": 0.4230769230769231
+    }
+   },
+   "recall_by_visibility": {
+    "clear": {
+     "anns": 161,
+     "hit": 0,
+     "recall": 0
+    },
+    "turbid": {
+     "anns": 5,
+     "hit": 1,
+     "recall": 0.2
+    },
+    "dark": {
+     "anns": 86,
+     "hit": 17,
+     "recall": 0.19767441860465115
+    }
+   },
+   "recall_by_size": {
+    "<5%": {
+     "anns": 89,
+     "hit": 0,
+     "recall": 0
+    },
+    "5-15%": {
+     "anns": 143,
+     "hit": 8,
+     "recall": 0.055944055944055944
+    },
+    ">15%": {
+     "anns": 20,
+     "hit": 10,
+     "recall": 0.5
+    }
+   },
+   "recall_by_visibility_size": {
+    "clear|<5%": {
+     "anns": 37,
+     "hit": 0,
+     "recall": 0
+    },
+    "clear|5-15%": {
+     "anns": 124,
+     "hit": 0,
+     "recall": 0
+    },
+    "turbid|5-15%": {
+     "anns": 2,
+     "hit": 0,
+     "recall": 0
+    },
+    "turbid|>15%": {
+     "anns": 3,
+     "hit": 1,
+     "recall": 0.3333333333333333
+    },
+    "dark|<5%": {
+     "anns": 52,
+     "hit": 0,
+     "recall": 0
+    },
+    "dark|5-15%": {
+     "anns": 17,
+     "hit": 8,
+     "recall": 0.47058823529411764
+    },
+    "dark|>15%": {
+     "anns": 17,
+     "hit": 9,
+     "recall": 0.5294117647058824
+    }
+   },
+   "blocked_fraction": 0.7777777777777778,
+   "stability_cv": {
+    "n_tracks": 3,
+    "median": 0.20096366319643216,
+    "mean": 0.27969041533616323,
+    "p90": 0.41804840043905217
+   },
+   "per_image": [
+    {
+     "file": "2019-03-19_18-01-56to2019-03-19_18-02-13_1-0001.png",
+     "visibility": "clear",
+     "n_ann": 16,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-19_18-01-56to2019-03-19_18-02-13_1-0043.png",
+     "visibility": "clear",
+     "n_ann": 19,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-19_18-01-56to2019-03-19_18-02-13_1-0052.png",
+     "visibility": "clear",
+     "n_ann": 20,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-19_18-01-56to2019-03-19_18-02-13_1-0101.png",
+     "visibility": "clear",
+     "n_ann": 19,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-19_18-01-56to2019-03-19_18-02-13_1-0133.png",
+     "visibility": "clear",
+     "n_ann": 12,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-19_18-01-56to2019-03-19_18-02-13_1-0147.png",
+     "visibility": "clear",
+     "n_ann": 15,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-19_18-01-56to2019-03-19_18-02-13_1-0156.png",
+     "visibility": "clear",
+     "n_ann": 13,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-19_18-01-56to2019-03-19_18-02-13_1-0165.png",
+     "visibility": "clear",
+     "n_ann": 11,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-19_18-01-56to2019-03-19_18-02-13_1-0166.png",
+     "visibility": "clear",
+     "n_ann": 11,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-19_18-01-56to2019-03-19_18-02-13_1-0170.png",
+     "visibility": "clear",
+     "n_ann": 11,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-19_18-01-56to2019-03-19_18-02-13_1-0173.png",
+     "visibility": "clear",
+     "n_ann": 11,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-19_18-01-56to2019-03-19_18-02-13_1-0186.png",
+     "visibility": "clear",
+     "n_ann": 6,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-19_18-01-56to2019-03-19_18-02-13_1-0189.png",
+     "visibility": "clear",
+     "n_ann": 6,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-19_18-01-56to2019-03-19_18-02-13_1-0203.png",
+     "visibility": "clear",
+     "n_ann": 4,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-19_18-01-56to2019-03-19_18-02-13_1-0211.png",
+     "visibility": "clear",
+     "n_ann": 2,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-19_18-01-56to2019-03-19_18-02-13_1-0229.png",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-19_18-01-56to2019-03-19_18-02-13_1-0231.png",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-19_18-01-56to2019-03-19_18-02-13_1-0237.png",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-07_08-57-30to2019-03-07_08-57-40_1-0006.png",
+     "visibility": "turbid",
+     "n_ann": 3,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-07_08-57-30to2019-03-07_08-57-40_1-0010.png",
+     "visibility": "turbid",
+     "n_ann": 3,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-07_08-57-30to2019-03-07_08-57-40_1-0027.png",
+     "visibility": "turbid",
+     "n_ann": 3,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-07_08-57-30to2019-03-07_08-57-40_1-0039.png",
+     "visibility": "turbid",
+     "n_ann": 3,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-07_08-57-30to2019-03-07_08-57-40_1-0045.png",
+     "visibility": "turbid",
+     "n_ann": 4,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-07_08-57-30to2019-03-07_08-57-40_1-0050.png",
+     "visibility": "turbid",
+     "n_ann": 4,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-07_08-57-30to2019-03-07_08-57-40_1-0077.png",
+     "visibility": "turbid",
+     "n_ann": 5,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-07_08-57-30to2019-03-07_08-57-40_1-0086.png",
+     "visibility": "turbid",
+     "n_ann": 4,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "2019-03-07_08-57-30to2019-03-07_08-57-40_1-0102.png",
+     "visibility": "turbid",
+     "n_ann": 4,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-07_08-57-30to2019-03-07_08-57-40_1-0105.png",
+     "visibility": "turbid",
+     "n_ann": 3,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-07_08-57-30to2019-03-07_08-57-40_1-0110.png",
+     "visibility": "turbid",
+     "n_ann": 3,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-07_08-57-30to2019-03-07_08-57-40_1-0116.png",
+     "visibility": "turbid",
+     "n_ann": 4,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-07_08-57-30to2019-03-07_08-57-40_1-0132.png",
+     "visibility": "turbid",
+     "n_ann": 4,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-07_08-57-30to2019-03-07_08-57-40_1-0135.png",
+     "visibility": "turbid",
+     "n_ann": 4,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-07_08-57-30to2019-03-07_08-57-40_1-0143.png",
+     "visibility": "turbid",
+     "n_ann": 4,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-07_08-57-30to2019-03-07_08-57-40_1-0146.png",
+     "visibility": "turbid",
+     "n_ann": 4,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-06_22-46-20to2019-03-06_22-46-32_1-0006.png",
+     "visibility": "dark",
+     "n_ann": 3,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-06_22-46-20to2019-03-06_22-46-32_1-0010.png",
+     "visibility": "dark",
+     "n_ann": 3,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-06_22-46-20to2019-03-06_22-46-32_1-0050.png",
+     "visibility": "dark",
+     "n_ann": 4,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-06_22-46-20to2019-03-06_22-46-32_1-0054.png",
+     "visibility": "dark",
+     "n_ann": 4,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-06_22-46-20to2019-03-06_22-46-32_1-0068.png",
+     "visibility": "dark",
+     "n_ann": 4,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "2019-03-06_22-46-20to2019-03-06_22-46-32_1-0090.png",
+     "visibility": "dark",
+     "n_ann": 4,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "2019-03-06_22-46-20to2019-03-06_22-46-32_1-0095.png",
+     "visibility": "dark",
+     "n_ann": 4,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "2019-03-06_22-46-20to2019-03-06_22-46-32_1-0103.png",
+     "visibility": "dark",
+     "n_ann": 4,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-06_22-46-20to2019-03-06_22-46-32_1-0119.png",
+     "visibility": "dark",
+     "n_ann": 4,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "2019-03-06_22-46-20to2019-03-06_22-46-32_1-0120.png",
+     "visibility": "dark",
+     "n_ann": 4,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "2019-03-06_22-46-20to2019-03-06_22-46-32_1-0126.png",
+     "visibility": "dark",
+     "n_ann": 4,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "2019-03-06_22-46-20to2019-03-06_22-46-32_1-0129.png",
+     "visibility": "dark",
+     "n_ann": 4,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "2019-03-06_22-46-20to2019-03-06_22-46-32_1-0134.png",
+     "visibility": "dark",
+     "n_ann": 4,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-06_22-46-20to2019-03-06_22-46-32_1-0157.png",
+     "visibility": "dark",
+     "n_ann": 3,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-06_22-46-20to2019-03-06_22-46-32_1-0158.png",
+     "visibility": "dark",
+     "n_ann": 3,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-06_22-46-20to2019-03-06_22-46-32_1-0175.png",
+     "visibility": "dark",
+     "n_ann": 3,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-06_22-46-20to2019-03-06_22-46-32_1-0176.png",
+     "visibility": "dark",
+     "n_ann": 3,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-06_22-46-20to2019-03-06_22-46-32_1-0178.png",
+     "visibility": "dark",
+     "n_ann": 3,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-06_22-03-36to2019-03-06_22-04-08_1-0021.png",
+     "visibility": "dark",
+     "n_ann": 4,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-06_22-03-36to2019-03-06_22-04-08_1-0034.png",
+     "visibility": "dark",
+     "n_ann": 4,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-06_22-03-36to2019-03-06_22-04-08_1-0064.png",
+     "visibility": "dark",
+     "n_ann": 4,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-06_22-03-36to2019-03-06_22-04-08_1-0097.png",
+     "visibility": "dark",
+     "n_ann": 4,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-06_22-03-36to2019-03-06_22-04-08_1-0132.png",
+     "visibility": "dark",
+     "n_ann": 4,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-06_22-03-36to2019-03-06_22-04-08_1-0138.png",
+     "visibility": "dark",
+     "n_ann": 4,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "2019-03-06_22-03-36to2019-03-06_22-04-08_1-0154.png",
+     "visibility": "dark",
+     "n_ann": 4,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "2019-03-06_22-03-36to2019-03-06_22-04-08_1-0187.png",
+     "visibility": "dark",
+     "n_ann": 4,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "2019-03-06_22-03-36to2019-03-06_22-04-08_1-0212.png",
+     "visibility": "dark",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "2019-03-06_22-03-36to2019-03-06_22-04-08_1-0247.png",
+     "visibility": "dark",
+     "n_ann": 1,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-06_22-03-36to2019-03-06_22-04-08_1-0257.png",
+     "visibility": "dark",
+     "n_ann": 3,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-06_22-03-36to2019-03-06_22-04-08_1-0310.png",
+     "visibility": "dark",
+     "n_ann": 3,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "2019-03-06_22-03-36to2019-03-06_22-04-08_1-0349.png",
+     "visibility": "dark",
+     "n_ann": 3,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-06_22-03-36to2019-03-06_22-04-08_1-0406.png",
+     "visibility": "dark",
+     "n_ann": 3,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-06_22-03-36to2019-03-06_22-04-08_1-0444.png",
+     "visibility": "dark",
+     "n_ann": 2,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-06_22-03-36to2019-03-06_22-04-08_1-0452.png",
+     "visibility": "dark",
+     "n_ann": 2,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-06_22-03-36to2019-03-06_22-04-08_1-0464.png",
+     "visibility": "dark",
+     "n_ann": 2,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-06_22-03-36to2019-03-06_22-04-08_1-0482.png",
+     "visibility": "dark",
+     "n_ann": 2,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-06_22-11-06to2019-03-06_22-11-17_1-0021.png",
+     "visibility": "dark",
+     "n_ann": 5,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-06_22-11-06to2019-03-06_22-11-17_1-0024.png",
+     "visibility": "dark",
+     "n_ann": 5,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-06_22-11-06to2019-03-06_22-11-17_1-0032.png",
+     "visibility": "dark",
+     "n_ann": 5,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-06_22-11-06to2019-03-06_22-11-17_1-0042.png",
+     "visibility": "dark",
+     "n_ann": 5,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-06_22-11-06to2019-03-06_22-11-17_1-0045.png",
+     "visibility": "dark",
+     "n_ann": 5,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-06_22-11-06to2019-03-06_22-11-17_1-0049.png",
+     "visibility": "dark",
+     "n_ann": 5,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-06_22-11-06to2019-03-06_22-11-17_1-0056.png",
+     "visibility": "dark",
+     "n_ann": 5,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-06_22-11-06to2019-03-06_22-11-17_1-0060.png",
+     "visibility": "dark",
+     "n_ann": 5,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-06_22-11-06to2019-03-06_22-11-17_1-0069.png",
+     "visibility": "dark",
+     "n_ann": 5,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-06_22-11-06to2019-03-06_22-11-17_1-0083.png",
+     "visibility": "dark",
+     "n_ann": 5,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-06_22-11-06to2019-03-06_22-11-17_1-0096.png",
+     "visibility": "dark",
+     "n_ann": 5,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-06_22-11-06to2019-03-06_22-11-17_1-0101.png",
+     "visibility": "dark",
+     "n_ann": 5,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-06_22-11-06to2019-03-06_22-11-17_1-0104.png",
+     "visibility": "dark",
+     "n_ann": 5,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-06_22-11-06to2019-03-06_22-11-17_1-0108.png",
+     "visibility": "dark",
+     "n_ann": 5,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-06_22-11-06to2019-03-06_22-11-17_1-0128.png",
+     "visibility": "dark",
+     "n_ann": 6,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-06_22-11-06to2019-03-06_22-11-17_1-0136.png",
+     "visibility": "dark",
+     "n_ann": 6,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-06_22-11-06to2019-03-06_22-11-17_1-0145.png",
+     "visibility": "dark",
+     "n_ann": 6,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-06_22-11-06to2019-03-06_22-11-17_1-0160.png",
+     "visibility": "dark",
+     "n_ann": 6,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-02-26_00-44-33to2019-02-26_00-44-47_1-0002.png",
+     "visibility": "dark",
+     "n_ann": 2,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-02-26_00-44-33to2019-02-26_00-44-47_1-0028.png",
+     "visibility": "dark",
+     "n_ann": 2,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-02-26_00-44-33to2019-02-26_00-44-47_1-0032.png",
+     "visibility": "dark",
+     "n_ann": 2,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-02-26_00-44-33to2019-02-26_00-44-47_1-0035.png",
+     "visibility": "dark",
+     "n_ann": 3,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-02-26_00-44-33to2019-02-26_00-44-47_1-0038.png",
+     "visibility": "dark",
+     "n_ann": 3,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-02-26_00-44-33to2019-02-26_00-44-47_1-0045.png",
+     "visibility": "dark",
+     "n_ann": 3,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-02-26_00-44-33to2019-02-26_00-44-47_1-0050.png",
+     "visibility": "dark",
+     "n_ann": 3,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-02-26_00-44-33to2019-02-26_00-44-47_1-0056.png",
+     "visibility": "dark",
+     "n_ann": 3,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-02-26_00-44-33to2019-02-26_00-44-47_1-0069.png",
+     "visibility": "dark",
+     "n_ann": 3,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-02-26_00-44-33to2019-02-26_00-44-47_1-0071.png",
+     "visibility": "dark",
+     "n_ann": 3,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-02-26_00-44-33to2019-02-26_00-44-47_1-0106.png",
+     "visibility": "dark",
+     "n_ann": 3,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-02-26_00-44-33to2019-02-26_00-44-47_1-0110.png",
+     "visibility": "dark",
+     "n_ann": 3,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-02-26_00-44-33to2019-02-26_00-44-47_1-0112.png",
+     "visibility": "dark",
+     "n_ann": 3,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-02-26_00-44-33to2019-02-26_00-44-47_1-0116.png",
+     "visibility": "dark",
+     "n_ann": 3,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-02-26_00-44-33to2019-02-26_00-44-47_1-0122.png",
+     "visibility": "dark",
+     "n_ann": 3,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-02-26_00-44-33to2019-02-26_00-44-47_1-0165.png",
+     "visibility": "dark",
+     "n_ann": 3,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-02-26_00-44-33to2019-02-26_00-44-47_1-0178.png",
+     "visibility": "dark",
+     "n_ann": 3,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-02-26_00-44-33to2019-02-26_00-44-47_1-0185.png",
+     "visibility": "dark",
+     "n_ann": 3,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-20_15-15-12to2019-03-20_15-15-19_1-0029.png",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-20_15-15-12to2019-03-20_15-15-19_1-0035.png",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-20_15-15-12to2019-03-20_15-15-19_1-0049.png",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-20_15-15-12to2019-03-20_15-15-19_1-0057.png",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-20_15-15-12to2019-03-20_15-15-19_1-0066.png",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-20_15-15-12to2019-03-20_15-15-19_1-0071.png",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-20_15-15-12to2019-03-20_15-15-19_1-0084.png",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-20_15-15-12to2019-03-20_15-15-19_1-0089.png",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-20_15-15-12to2019-03-20_15-15-19_1-0095.png",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-03-20_15-15-12to2019-03-20_15-15-19_1-0097.png",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-02-22_23-28-21to2019-02-22_23-28-34_1-0022.png",
+     "visibility": "dark",
+     "n_ann": 2,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-02-22_23-28-21to2019-02-22_23-28-34_1-0024.png",
+     "visibility": "dark",
+     "n_ann": 2,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-02-22_23-28-21to2019-02-22_23-28-34_1-0043.png",
+     "visibility": "dark",
+     "n_ann": 2,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-02-22_23-28-21to2019-02-22_23-28-34_1-0051.png",
+     "visibility": "dark",
+     "n_ann": 3,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-02-22_23-28-21to2019-02-22_23-28-34_1-0057.png",
+     "visibility": "dark",
+     "n_ann": 3,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-02-22_23-28-21to2019-02-22_23-28-34_1-0061.png",
+     "visibility": "dark",
+     "n_ann": 3,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-02-22_23-28-21to2019-02-22_23-28-34_1-0075.png",
+     "visibility": "dark",
+     "n_ann": 3,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-02-22_23-28-21to2019-02-22_23-28-34_1-0084.png",
+     "visibility": "dark",
+     "n_ann": 3,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "2019-02-22_23-28-21to2019-02-22_23-28-34_1-0103.png",
+     "visibility": "dark",
+     "n_ann": 3,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-02-22_23-28-21to2019-02-22_23-28-34_1-0121.png",
+     "visibility": "dark",
+     "n_ann": 3,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "2019-02-22_23-28-21to2019-02-22_23-28-34_1-0130.png",
+     "visibility": "dark",
+     "n_ann": 3,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "2019-02-22_23-28-21to2019-02-22_23-28-34_1-0132.png",
+     "visibility": "dark",
+     "n_ann": 3,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "2019-02-22_23-28-21to2019-02-22_23-28-34_1-0143.png",
+     "visibility": "dark",
+     "n_ann": 3,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "2019-02-22_23-28-21to2019-02-22_23-28-34_1-0149.png",
+     "visibility": "dark",
+     "n_ann": 3,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-02-22_23-28-21to2019-02-22_23-28-34_1-0165.png",
+     "visibility": "dark",
+     "n_ann": 2,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-02-22_23-28-21to2019-02-22_23-28-34_1-0173.png",
+     "visibility": "dark",
+     "n_ann": 2,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-02-22_23-28-21to2019-02-22_23-28-34_1-0181.png",
+     "visibility": "dark",
+     "n_ann": 2,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "2019-02-22_23-28-21to2019-02-22_23-28-34_1-0196.png",
+     "visibility": "dark",
+     "n_ann": 2,
+     "n_det": 0,
+     "n_fish_hit": 0
+    }
+   ],
+   "name": "Brackish · 水下视频帧",
+   "url": "https://www.kaggle.com/datasets/aalborguniversity/brackish-dataset",
+   "license": "CC BY-SA 4.0",
+   "clips": [
+    {
+     "id": 0,
+     "video": "2019-03-19_18-01-56to2019-03-19_18-02-13_1",
+     "folder": "fish-school",
+     "visibility": "clear",
+     "hour": 18,
+     "lum": 120.72250771604938,
+     "contrast": 56.100007378729096
+    },
+    {
+     "id": 1,
+     "video": "2019-03-07_08-57-30to2019-03-07_08-57-40_1",
+     "folder": "fish-big",
+     "visibility": "turbid",
+     "hour": 8,
+     "lum": 112.23210648148148,
+     "contrast": 38.85749908804671
+    },
+    {
+     "id": 2,
+     "video": "2019-03-06_22-46-20to2019-03-06_22-46-32_1",
+     "folder": "fish-small-shrimp",
+     "visibility": "dark",
+     "hour": 22,
+     "lum": 103.92418547453704,
+     "contrast": 40.73230810013929
+    },
+    {
+     "id": 3,
+     "video": "2019-03-06_22-03-36to2019-03-06_22-04-08_1",
+     "folder": "fish-big",
+     "visibility": "dark",
+     "hour": 22,
+     "lum": 105.44894097222222,
+     "contrast": 43.06001780233863
+    },
+    {
+     "id": 4,
+     "video": "2019-03-06_22-11-06to2019-03-06_22-11-17_1",
+     "folder": "crab",
+     "visibility": "dark",
+     "hour": 22,
+     "lum": 105.27350115740741,
+     "contrast": 42.208134898289515
+    },
+    {
+     "id": 5,
+     "video": "2019-02-26_00-44-33to2019-02-26_00-44-47_1",
+     "folder": "fish-small-shrimp",
+     "visibility": "dark",
+     "hour": 0,
+     "lum": 104.75968364197531,
+     "contrast": 46.973350267931124
+    },
+    {
+     "id": 6,
+     "video": "2019-03-20_15-15-12to2019-03-20_15-15-19_1",
+     "folder": "jellyfish",
+     "visibility": "clear",
+     "hour": 15,
+     "lum": 128.48488329475308,
+     "contrast": 56.06909016893861
+    },
+    {
+     "id": 7,
+     "video": "2019-02-22_23-28-21to2019-02-22_23-28-34_1",
+     "folder": "fish-big",
+     "visibility": "dark",
+     "hour": 23,
+     "lum": 99.36305796682099,
+     "contrast": 44.04144978927903
+    }
+   ],
+   "visibility_rule": "dark = 本地时间 19:00-05:59；白天按首帧对比度 <48 记为 turbid，否则 clear"
+  },
+  {
+   "tool": "FishFish tools/detect-eval.html",
+   "note": "只测检测与测长稳定性，不代表估重精度。Aquarium 的 13 个类别全部是鱼。",
+   "n_images": 75,
+   "n_annotations": 122,
+   "n_detections": 125,
+   "n_fish_detections": 102,
+   "n_nonfish_detections": 0,
+   "n_unmatched": 23,
+   "precision_fish": 0.816,
+   "precision_any_animal": 0.816,
+   "recall_by_class": {
+    "ThreeStripedDamselfish": {
+     "anns": 6,
+     "hit": 2,
+     "recall": 0.3333333333333333
+    },
+    "ClownFish": {
+     "anns": 12,
+     "hit": 8,
+     "recall": 0.6666666666666666
+    },
+    "AngelFish": {
+     "anns": 6,
+     "hit": 6,
+     "recall": 1.0
+    },
+    "Gourami": {
+     "anns": 6,
+     "hit": 6,
+     "recall": 1.0
+    },
+    "YellowCichlid": {
+     "anns": 11,
+     "hit": 11,
+     "recall": 1.0
+    },
+    "BlueTang": {
+     "anns": 24,
+     "hit": 17,
+     "recall": 0.7083333333333334
+    },
+    "YellowTang": {
+     "anns": 6,
+     "hit": 3,
+     "recall": 0.5
+    },
+    "ZebraFish": {
+     "anns": 17,
+     "hit": 17,
+     "recall": 1.0
+    },
+    "GoldFish": {
+     "anns": 7,
+     "hit": 7,
+     "recall": 1.0
+    },
+    "PlatyFish": {
+     "anns": 11,
+     "hit": 10,
+     "recall": 0.9090909090909091
+    },
+    "ButterflyFish": {
+     "anns": 3,
+     "hit": 2,
+     "recall": 0.6666666666666666
+    },
+    "MorishIdol": {
+     "anns": 6,
+     "hit": 6,
+     "recall": 1.0
+    },
+    "RibbonedSweetlips": {
+     "anns": 7,
+     "hit": 7,
+     "recall": 1.0
+    }
+   },
+   "recall_by_visibility": {
+    "clear": {
+     "anns": 122,
+     "hit": 102,
+     "recall": 0.8360655737704918
+    }
+   },
+   "recall_by_size": {
+    ">15%": {
+     "anns": 117,
+     "hit": 100,
+     "recall": 0.8547008547008547
+    },
+    "5-15%": {
+     "anns": 5,
+     "hit": 2,
+     "recall": 0.4
+    }
+   },
+   "recall_by_visibility_size": {
+    "clear|>15%": {
+     "anns": 117,
+     "hit": 100,
+     "recall": 0.8547008547008547
+    },
+    "clear|5-15%": {
+     "anns": 5,
+     "hit": 2,
+     "recall": 0.4
+    }
+   },
+   "blocked_fraction": 0.29411764705882354,
+   "stability_cv": {
+    "n_tracks": 0,
+    "median": null,
+    "mean": null,
+    "p90": null
+   },
+   "per_image": [
+    {
+     "file": "10_jpeg.rf.94951c0379fe621911e4e48a35dc44e1.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "13_jpeg.rf.e9aefe712874f442cb303ffecee5025e.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "27810124356_df827be192_b_jpg.rf.f00300dea06207e8a40f4bc3de9dd277.jpg",
+     "visibility": "clear",
+     "n_ann": 3,
+     "n_det": 4,
+     "n_fish_hit": 3
+    },
+    {
+     "file": "3-stripe-damsel_jpeg.rf.0dbc05009e67e92d465df6537438cc8c.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "3-striped-damselfish-in-the-marine-aquarium_mp4-2_jpg.rf.9a0c6d65e8a78d13c3d7f77772e74ce9.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "3-striped-damselfish_jpeg.rf.b98f0fb4295dfa60feb74b4062b65458.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "41_jpeg.rf.d39a0eba7f9929a4e81a89463c537fe8.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "9becb8b1699ad10ea12b30afe9275791_jpg.rf.05b9a7da4472947843b4d3a702490380.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "AmphiprionPercula-121-_jpg.rf.db393c029288707d38b91c64f54f5b76.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "AmphiprionPercula-218-_jpg.rf.1da6d7faab76e42c4cd21b5f2b0e7c80.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "AmphiprionPercula-351-_jpg.rf.75e5cd84e8dcc15add1ddbfd4ac73d3f.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "AmphiprionPercula-366-_jpg.rf.6f26b9e2be77a1f59e4d3cfb75bc0d86.jpg",
+     "visibility": "clear",
+     "n_ann": 3,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "AngelFish_image_100_jpg.rf.230725c2c1461c888cf919b86b1629ed.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "AngelFish_image_102_jpg.rf.0ea01520ebac96b0e4bf439984c43e8d.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "AngelFish_image_105_jpg.rf.b0e8ca38fa0eb4634a0639ed7f53afb2.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "AngelFish_image_108_jpg.rf.8f23142f9562d1117d065988cc96d28a.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "AngelFish_image_118_jpg.rf.0822f9ab76c3c9fe3a3ea169af07c557.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "AngelFish_image_122_jpg.rf.0af357063d526cdc3702f32791b9d76d.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "Dwarf-Gourami_original_110-png_83337141-e155-4582-aee1-27ab8571e1d7_png_jpg.rf.05e191a1f551477219a89cba6138b337.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "Dwarf-Gourami_original_111-png_c9177905-6afd-4ba1-8879-9ac6df252042_png_jpg.rf.58f91fdf6f45c35c99fb19ad72146d1a.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "Dwarf-Gourami_original_114-png_885d85ef-c5c6-47e0-ae49-7135de57fb5d_png_jpg.rf.2ceaa8c1be7fbb19b1d84c056d073b29.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "Dwarf-Gourami_original_115-png_61aaab93-690b-44ed-9ff2-6c15edf6fa8e_png_jpg.rf.7c0acd8c6f0c83b4962c9b213806802e.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "Dwarf-Gourami_original_116-png_d4ea8257-dc75-424c-9329-67c1128c43a7_png_jpg.rf.589ff30f5be632055a0be2fffb2b3159.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "Dwarf-Gourami_original_125-png_84fd3562-3fa9-4318-a380-a6472226f256_png_jpg.rf.aef8930ffb9dfe7e7a89b8774993f0cb.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "IMG_2915_JPG_jpg.rf.028044aeaa45fe5ce219cc6db0e4fd58.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "IMG_2939_JPG_jpg.rf.1de459173965d127f482f2e98f20519d.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "IMG_2940_JPG_jpg.rf.75a29596e5822cefba08654dfa7ece9d.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "IMG_2946_JPG_jpg.rf.479cc2c824c03b903027e6cec4d3c0ce.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "IMG_2948_JPG_jpg.rf.f420a0b9cb97bf2c28297b82c3c4d2aa.jpg",
+     "visibility": "clear",
+     "n_ann": 6,
+     "n_det": 6,
+     "n_fish_hit": 6
+    },
+    {
+     "file": "IMG_2949_JPG_jpg.rf.73f85bb55009011773b2f567f7b6d750.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 3,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "Paletten_Doktorfisch_-Paracanthurus_hepatus-_01_jpg.rf.b8abd360508aee6351cacbe3c6940e00.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "ParacanthHepatMarkRosenstein_jpg.rf.71e47439909e29ae323a7c159aeb017f.jpg",
+     "visibility": "clear",
+     "n_ann": 4,
+     "n_det": 3,
+     "n_fish_hit": 2
+    },
+    {
+     "file": "ParacanthHepatMarkRosenstein_jpg.rf.729d3a3254a60849743e3219c38f56c4.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "Paracanthurus-hepatus-paletten-doktorfisch_jpg.rf.b3a76d5b5b3c739d4207c6bed513d39b.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "Paracanthurus-hepatus_jpg.rf.0a6a721d43f03664867dbf55f69b9401.jpg",
+     "visibility": "clear",
+     "n_ann": 4,
+     "n_det": 4,
+     "n_fish_hit": 3
+    },
+    {
+     "file": "Paracanthurus-hepatus_jpg.rf.862a7d259be0ad3c2b7329038b85da05.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "ParacanthurusHepatus-218-_jpg.rf.1776afe91c2ccb52d48f44ee98ca7ef4.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "ParacanthurusHepatus-254-_jpg.rf.be8f8534fdaf6566310e037d58fec6c1.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "ParacanthurusHepatus-255-_jpg.rf.e83eccd217fa3f49ef87d8bf8c9e2b62.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "ParacanthurusHepatus-454-_jpg.rf.493ebe4e0b94c1b243cfce73f814e0ef.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "Zebrafish-Green-24-_png_jpg.rf.d7a67e64e1e92f1c648f6d91b90ecfed.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "Zebrafish-Green-3-_png_jpg.rf.665b1a65c315478c4504d0fa97dc01b2.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "Zebrafish-Green-33-_png_jpg.rf.92c0badd62ef89262c133ebbd7c28069.jpg",
+     "visibility": "clear",
+     "n_ann": 6,
+     "n_det": 6,
+     "n_fish_hit": 6
+    },
+    {
+     "file": "Zebrafish-Green-4-_png_jpg.rf.151d64989b48f86f30ffeb278deff195.jpg",
+     "visibility": "clear",
+     "n_ann": 3,
+     "n_det": 6,
+     "n_fish_hit": 3
+    },
+    {
+     "file": "Zebrafish-Green-46-_png_jpg.rf.c6d300cb2b4740d33ffb6afed34b3ba9.jpg",
+     "visibility": "clear",
+     "n_ann": 3,
+     "n_det": 6,
+     "n_fish_hit": 3
+    },
+    {
+     "file": "Zebrafish-Green-46-_png_jpg.rf.d851b5b76102e6110bf49f99f793dbac.jpg",
+     "visibility": "clear",
+     "n_ann": 3,
+     "n_det": 6,
+     "n_fish_hit": 3
+    },
+    {
+     "file": "ZebrasomaFlavescens-119-_jpg.rf.af3afb78e1ec89fd01d7e9b20caf9a3f.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "ZebrasomaFlavescens-133-_jpg.rf.781763efd0cd63961a8ef3ea0929df59.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "batch_1_34_goldfish_13_jpg.rf.1b580706c56b9d6ad7c2e4bed832a9bc.jpg",
+     "visibility": "clear",
+     "n_ann": 2,
+     "n_det": 2,
+     "n_fish_hit": 2
+    },
+    {
+     "file": "batch_1_34_goldfish_16_jpg.rf.73d3b54fcd78397e84ddf0279b677a85.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "batch_1_34_goldfish_1_jpg.rf.dba75dd6bb547d0ade2b9b03e5ed1b78.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "batch_1_34_goldfish_20_jpg.rf.23c0122b0663b999cd86d97a8c3b879e.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "batch_1_34_goldfish_24_jpg.rf.be51dc4fca15814ee94d540f4a6357bf.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "batch_1_34_goldfish_5_jpg.rf.4c09ba87ee809dd4a8703257e85852d7.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "batch_google_40_molly_14_jpg.rf.23b99e9a629271aa0ee445805fac1e29.jpg",
+     "visibility": "clear",
+     "n_ann": 2,
+     "n_det": 2,
+     "n_fish_hit": 2
+    },
+    {
+     "file": "batch_google_40_molly_28_jpg.rf.a9f92da9fe4e60b18775af1b8c1c66b6.jpg",
+     "visibility": "clear",
+     "n_ann": 5,
+     "n_det": 5,
+     "n_fish_hit": 5
+    },
+    {
+     "file": "batch_google_40_molly_40_jpg.rf.18ac026073529816c2961ddf83b2414a.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "batch_ytvideo_165_molly_102_jpg.rf.e7465b9062bf6ee307ec32b86896d555.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 0,
+     "n_fish_hit": 0
+    },
+    {
+     "file": "batch_ytvideo_165_molly_105_jpg.rf.e2f9eb335c46385979f5db2fe4ff3051.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 2,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "batch_ytvideo_165_molly_110_jpg.rf.0c5203463f79a25d44fec68622aa79fc.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "iStock_91240281_SMALL_jpg.rf.0ffce9d63425690f897b1d62c29d6bff.jpg",
+     "visibility": "clear",
+     "n_ann": 6,
+     "n_det": 3,
+     "n_fish_hit": 3
+    },
+    {
+     "file": "images-2023-05-20T172340-041_jpeg_jpg.rf.89b85f9009c9776f0dc39a5a4224ab85.jpg",
+     "visibility": "clear",
+     "n_ann": 5,
+     "n_det": 2,
+     "n_fish_hit": 2
+    },
+    {
+     "file": "images-64-_jpeg_jpg.rf.7f0eaa5bdaaee8b3ae14f38751f8c8dc.jpg",
+     "visibility": "clear",
+     "n_ann": 6,
+     "n_det": 5,
+     "n_fish_hit": 5
+    },
+    {
+     "file": "moorish_idol_115_jpg.rf.865b16f5d58bbda1b2c28a0f3fabefc5.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 2,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "moorish_idol_16_jpg.rf.1f2e66058c1cfeb848c2ffb0b10e10ba.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "moorish_idol_22_jpg.rf.04d80678e350fb62d793d33de69a8135.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "moorish_idol_40_jpg.rf.5d04fc8d009e09ed92c06fa67c2be7c1.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 2,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "moorish_idol_63_jpg.rf.573623eca99519e6de356bd0734818a5.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "moorish_idol_68_jpg.rf.0ed3a05763824bddaa68b8973c48727f.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "ribboned_sweetlips_120_jpg.rf.b0d8c985ede286dae840225148cb1735.jpg",
+     "visibility": "clear",
+     "n_ann": 2,
+     "n_det": 2,
+     "n_fish_hit": 2
+    },
+    {
+     "file": "ribboned_sweetlips_140_jpg.rf.10c707e9434ec1e61ed3385e81befdfb.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "ribboned_sweetlips_17_jpg.rf.f79c3f647a660ff876fb9f1fe97f13e6.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "ribboned_sweetlips_22_jpg.rf.c00db85b649bf4dd5756d5f9d3b02802.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "ribboned_sweetlips_59_jpg.rf.4186329fa7f0e30138f22169b8082eb0.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 1
+    },
+    {
+     "file": "ribboned_sweetlips_73_jpg.rf.53449fd1d172dc7ea2c8d30be55da627.jpg",
+     "visibility": "clear",
+     "n_ann": 1,
+     "n_det": 1,
+     "n_fish_hit": 1
+    }
+   ],
+   "name": "Aquarium · 13 种观赏鱼",
+   "url": "https://www.kaggle.com/datasets/zehraatlgan/fish-detection",
+   "license": "CC BY 4.0"
+  }
+ ],
+ "summary": {
+  "fish_recall_min": 0.030973451327433628,
+  "fish_recall_max": 1.0,
+  "aquarium_species_count": 13,
+  "aquarium_species_recall_min": 0.3333333333333333,
+  "aquarium_species_recall_max": 1.0,
+  "visibility_conditions": [
+   "clear",
+   "dark",
+   "turbid"
+  ]
+ },
+ "legacy_fallback": {
+  "tested": "Brackish 夜间帧（Fishial 0 检测）",
+  "result": "旧模型 fish-seg.onnx 同样 0 检测",
+  "note": "只抽查 1 帧，未做系统评估；说明在该类浑浊/夜间场景，换旧模型不能解决漏检。"
+ }
+}

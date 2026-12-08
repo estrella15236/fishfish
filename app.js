@@ -20,6 +20,7 @@
   let galleryIndex = 0;     // current image index for gallery scenes
   let playing = false;
   let overlayTime = 0, rvfcHandle = null, rafHandle = null;
+  let sceneData = {};       // scene-*.json from scene-data.js
 
   // ---------- helpers ----------
   const fmt = (n, d = 1) => (n == null || !isFinite(n)) ? "—" : Number(n).toFixed(d);
@@ -46,16 +47,52 @@
   // ---------- scene strip ----------
   function buildScenes() {
     sceneStrip.innerHTML = "";
-    D.scenes.forEach((sc, i) => {
+    const scenes = D.scenes.filter(sc => !sc.sceneKey || sceneData[sc.sceneKey]);
+    scenes.forEach((sc, i) => {
       const el = document.createElement("div");
       el.className = "scene-card" + (i === 0 ? " active" : "");
       el.innerHTML = `<img src="${sc.poster}" alt=""><div class="sc-meta"><div class="sc-name">${sc.name}</div><div class="sc-tag">${sc.tag}</div></div>`;
       el.addEventListener("click", () => loadScene(sc, el));
       sceneStrip.appendChild(el);
     });
+    return scenes;
+  }
+
+  function setVideoSources(sc) {
+    video.pause();
+    video.querySelectorAll("source").forEach(s => s.remove());
+    video.removeAttribute("src");
+    video.poster = sc.poster || "";
+    const add = (src, type) => {
+      if (!src) return;
+      const s = document.createElement("source");
+      s.src = src; s.type = type; video.appendChild(s);
+    };
+    add(sc.src, "video/mp4");
+    add(sc.webm, "video/webm");
+    video.load();
   }
 
   function loadScene(sc, el) {
+    // 首页的逐帧数据来自 scene-*.json（离线跑本站 FishCore 得到）
+    if (sc.sceneKey && sceneData[sc.sceneKey]) {
+      const sd = sceneData[sc.sceneKey];
+      sc.sceneJson = sd;
+      if (sc.type === "gallery") sc.images = sd.images || [];
+      if (sc.type === "frames") {
+        sc.frames = sd.frames || [];
+        sc.width = sd.width; sc.height = sd.height;
+        sc.tracks = sd.tracks || [];
+        sc.generatedBy = sd.generatedBy;
+        sc.scaleInfo = sd.scale;
+        sc._targetId = null;
+        const withLen = (sc.tracks || []).filter(t => t.lenMmMedian != null);
+        if (withLen.length) {
+          withLen.sort((a, b) => b.lenMmMedian - a.lenMmMedian);
+          sc._targetId = withLen[0].trackId;
+        }
+      }
+    }
     currentScene = sc; selected = null; galleryIndex = 0;
     stopOverlayLoop(); overlayTime = 0;
     if (rerunBtn) rerunBtn.style.display = sc.type === "gallery" ? "none" : "";
@@ -72,13 +109,17 @@
       video.pause();
       video.style.display = "none";
       still.style.display = "block";
+      if (!sc.images || !sc.images.length) { rpEmpty.textContent = "场景数据缺失"; return; }
       still.onload = () => drawOverlay();   // 先挂 onload，再设 src，避免缓存命中时漏画
       still.src = sc.images[0].src;
       $("#stage-controls").style.display = "none";
       buildImageStrip(sc);
       imageStrip.style.display = "flex";
       framePill.textContent = "图 1 / " + sc.images.length;
-      if (sc.id === "deepfish") {
+      if (sc.id === "fdwe") {
+        rpEmpty.textContent = "FDWE 测试集 · 估重、90% 区间与实称体重";
+        stageHint.textContent = "画面为本站检测/分割输出；每尾鱼标注估重与 90% 区间，括号内为实称体重";
+      } else if (sc.id === "deepfish") {
         rpEmpty.textContent = "DeepFish 公开数据集 · 托盘定标体长真值";
         stageHint.textContent = "颜色框为数据集标注（鱼种 + 体长）；展示多鱼种与多鱼检测，鱼种识别与估重见上传页";
       } else if (sc.id === "trout") {
@@ -91,7 +132,7 @@
       renderGalleryPanel(sc.images[0]);
       drawOverlay();
     } else {
-      // 视频场景（video 或 multi）
+      // 视频场景（video / multi / frames）
       if (sc.type === "multi") {
         const md = window.fishfishMultifish;
         Object.assign(sc, { src: md.video, poster: md.poster, fps: md.fps, width: md.width, height: md.height,
@@ -104,11 +145,26 @@
       $("#stage-controls").style.display = "flex";
       imageStrip.style.display = "none";
       imageStrip.innerHTML = "";
-      video.src = sc.src; video.poster = sc.poster; video.currentTime = 0;
-      rpEmpty.textContent = "← 点击画面中的鱼，锁定该帧并测重";
-      stageHint.textContent = sc.type === "multi" ? "两尾海鲈同框：点击其中一条查看识别与估重" : "点击画面中的鱼：锁定当前帧，输出鱼种与体重";
+      setVideoSources(sc);
+      video.currentTime = 0;
+      if (sc.type === "frames") {
+        const n = (sc.frames || []).length;
+        rpEmpty.textContent = sc.id === "synthetic"
+          ? "合成 ArUco 视频 · 逐帧测长与真值对照"
+          : "水下检测与跟踪 · 该数据集无体长/体重真值";
+        stageHint.textContent = sc.id === "synthetic"
+          ? "画面中的卡尺与鱼同平面；逐帧单应纠正透视，标签为算法测长"
+          : "逐帧检测与 trackId 跟踪；不显示体重（无真值）";
+        renderFramesPanel(sc);
+        if (!n) { rpEmpty.textContent = "场景数据缺失"; return; }
+      } else {
+        rpEmpty.textContent = "← 点击画面中的鱼，锁定该帧并测重";
+        stageHint.textContent = sc.type === "multi" ? "两尾海鲈同框：点击其中一条查看识别与估重" : "点击画面中的鱼：锁定当前帧，输出鱼种与体重";
+      }
       video.muted = true;
-      video.play().catch(() => {});
+      const kick = () => video.play().catch(() => {});
+      if (video.readyState >= 2) kick();
+      else video.addEventListener("loadeddata", kick, { once: true });
       drawOverlay();
     }
   }
@@ -223,8 +279,61 @@
       drawGalleryOverlay(ctx, f);
     } else if (currentScene.type === "multi") {
       drawMultiOverlay(ctx, f);
+    } else if (currentScene.type === "frames") {
+      drawFramesOverlay(ctx, f);
     } else {
       drawVideoOverlay(ctx, f);
+    }
+  }
+
+  function drawFramesOverlay(ctx, f) {
+    const n = currentScene.frames.length;
+    const t = Math.max(0, overlayTime * currentScene.fps);
+    const i = Math.min(n - 1, Math.floor(t + 1e-3));
+    const alpha = Math.max(0, Math.min(1, t - i));
+    const frame = currentScene.frames[i];
+    const next = currentScene.frames[Math.min(i + 1, n - 1)];
+    framePill.textContent = `帧 ${i}`;
+    if (!frame) return;
+    const ctr = b => [b[0] + b[2] / 2, b[1] + b[3] / 2];
+    const target = currentScene._targetId;
+    frame.fishes.forEach(fish => {
+      let dx = 0, dy = 0, bbox = fish.bbox;
+      const m = (next && next !== frame) ? next.fishes.find(x => x.trackId === fish.trackId) : null;
+      if (m) {
+        const [cx, cy] = ctr(fish.bbox), [nx, ny] = ctr(m.bbox);
+        dx = (nx - cx) * alpha; dy = (ny - cy) * alpha;
+        bbox = fish.bbox.map((v, k) => v + (m.bbox[k] - v) * alpha);
+      }
+      const isTarget = target != null && fish.trackId === target;
+      if (fish.polygon && fish.polygon.length > 3) {
+        ctx.beginPath();
+        fish.polygon.forEach(([nx0, ny0], k) => { const [x, y] = n2p(nx0 + dx, ny0 + dy, f); k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+        ctx.closePath();
+        ctx.fillStyle = isTarget ? "rgba(61,214,195,.26)" : "rgba(79,156,255,.12)";
+        ctx.fill();
+        ctx.strokeStyle = isTarget ? "rgba(61,214,195,.95)" : "rgba(79,156,255,.7)";
+        ctx.lineWidth = isTarget ? 2 : 1.2;
+        ctx.stroke();
+      }
+      const [bx, by] = n2p(bbox[0], bbox[1], f);
+      let label;
+      if (currentScene.id === "brackish") label = `#${fish.trackId}`;
+      else if (fish.lenMm != null) label = `${isTarget ? "目标 · " : ""}${fmt(fish.lenMm / 10, 1)} cm`;
+      else label = `#${fish.trackId}`;
+      chip(ctx, bx, Math.max(4, by - 24), label, isTarget ? "rgba(61,214,195,.98)" : "rgba(79,156,255,.82)");
+    });
+    if (currentScene.id === "synthetic") {
+      const tgt = (currentScene.tracks || []).find(x => x.trackId === target);
+      const med = tgt && tgt.lenMmMedian != null ? tgt.lenMmMedian / 10 : null;
+      const truth = currentScene.truthLenCm;
+      const txt = med != null
+        ? `多帧中位数 ${fmt(med, 1)} cm · 真值 ${fmt(truth, 1)} cm · 误差 ${((med - truth) / truth * 100 >= 0 ? "+" : "")}${fmt((med - truth) / truth * 100, 1)}%`
+        : `真值 ${fmt(truth, 1)} cm`;
+      chip(ctx, 8, 8, txt, "rgba(245,184,77,.96)");
+    } else {
+      const ids = new Set(); (currentScene.frames || []).forEach(fr => (fr.fishes || []).forEach(x => ids.add(x.trackId)));
+      chip(ctx, 8, 8, `检测 ${frame.fishes.length} 尾 · 轨迹 ${ids.size} 条`, "rgba(79,156,255,.9)");
     }
   }
 
@@ -301,6 +410,26 @@
   function drawGalleryOverlay(ctx, f) {
     const img = currentScene.images[galleryIndex];
     if (!img) return;
+    if (currentScene.id === "fdwe") {
+      const fishes = img.fishes || [];
+      fishes.forEach((fish) => {
+        if (fish.contour && fish.contour.length > 3) {
+          ctx.beginPath();
+          fish.contour.forEach(([nx, ny], i) => { const [x, y] = n2p(nx, ny, f); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+          ctx.closePath();
+          ctx.fillStyle = fish.inside ? "rgba(61,214,195,.16)" : "rgba(245,184,77,.16)";
+          ctx.fill();
+          ctx.strokeStyle = fish.inside ? "rgba(61,214,195,.95)" : "rgba(245,184,77,.95)";
+          ctx.lineWidth = 1.6; ctx.stroke();
+        }
+        const [bx, by] = n2p(fish.bbox[0], fish.bbox[1], f);
+        const label = `${fish.speciesZh || fish.species} · 估 ${fish.estW} g（90% ${fish.lo}–${fish.hi}）· 实称 ${fish.trueW} g`;
+        chip(ctx, bx, Math.max(4, by - 26), label, fish.inside ? "rgba(61,214,195,.95)" : "rgba(245,184,77,.95)");
+      });
+      const inside = fishes.filter(x => x.inside).length;
+      chip(ctx, 8, 8, `FDWE · ${fishes.length} 尾 · 区间命中 ${inside}/${fishes.length} · 测试集随机抽样`, "rgba(79,156,255,.92)");
+      return;
+    }
     if (currentScene.id === "deepfish") {
       const fishes = img.fishes || [];
       const focus = fishes.filter(x => x.cls === img.focus);
@@ -511,10 +640,73 @@
       <div class="tagline">单目+参照物路线的文献精度：体长 ~3–5%，体重 ~10–20%。</div>`));
   }
 
+  function renderFramesPanel(sc) {
+    rpBody.innerHTML = "";
+    if (sc.id === "synthetic") {
+      const t = (sc.tracks || []).find(x => x.trackId === sc._targetId);
+      const med = t && t.lenMmMedian != null ? t.lenMmMedian / 10 : null;
+      const truth = sc.truthLenCm;
+      const sig = t && t.lenSigmaFrac != null ? t.lenSigmaFrac : 0.03;
+      const lo = med ? med * Math.exp(-1.645 * sig) : null;
+      const hi = med ? med * Math.exp(1.645 * sig) : null;
+      rpBody.appendChild(card("合成视频 · 逐帧测长", `
+        <div class="stat-tiles">
+          <div class="stat"><div class="label">多帧中位数</div><div class="value">${fmt(med, 2)}<small class="unit">cm</small></div></div>
+          <div class="stat"><div class="label">真实体长</div><div class="value pos">${fmt(truth, 1)}<small class="unit">cm</small></div></div>
+        </div>
+        ${med ? kv("误差", `${med - truth >= 0 ? "+" : ""}${fmt(med - truth, 2)} cm · ${fmt((med - truth) / truth * 100, 1)}%`) : ""}
+        ${lo ? kv("90% 区间（长度）", `${fmt(lo, 2)}–${fmt(hi, 2)} cm`) : ""}
+        ${kv("颜色", "青色 = 多帧中位数对应的最大个体；蓝色 = 其余检测")}
+        <div class="tagline">逐帧检测 → ArUco 四角单应 → 体长；区间由逐帧波动与 3% 比例尺误差合成。显示为预计算结果，不是实时推理。</div>`));
+      rpBody.appendChild(card("尺度来源", `
+        ${kv("类型", "ArUco 50 mm 标定卡（每帧检测）")}
+        ${kv("预处理", "数字合成透视 + 手持抖动；鱼与卡在同一平面")}
+        <div class="tagline">这是合成测试：无镜头畸变、无鱼体厚度，结果是误差下限，不代表真实手机拍摄精度。</div>`));
+      rpBody.appendChild(card("为什么用合成视频", `<div class="tagline">${sc.note || ""} 标签已写明“合成视频：真实鱼图像 + 数字合成的标定卡”。</div>`));
+    } else if (sc.id === "brackish") {
+      const n = (sc.frames || []).length;
+      const dets = (sc.frames || []).reduce((s, f) => s + (f.fishes || []).length, 0);
+      rpBody.appendChild(card("检测与跟踪", `
+        <div class="stat-tiles">
+          <div class="stat"><div class="label">帧数</div><div class="value">${n}</div></div>
+          <div class="stat"><div class="label">轨迹数</div><div class="value">${new Set((sc.frames||[]).flatMap(f => (f.fishes||[]).map(x => x.trackId))).size}</div></div>
+          <div class="stat"><div class="label">逐帧检测合计</div><div class="value">${dets}</div></div>
+        </div>
+        <div class="tagline">同一尾鱼用 trackId 关联，帧间按 bbox 中心差插值。该数据集无体长、体重真值，因此本场景不显示体重。</div>`));
+      rpBody.appendChild(card("关于这段素材", `<div class="tagline">${sc.note || ""} 来源与许可见 CREDITS。水下浑浊/夜间场景对检测极具挑战；方法验证页给出该数据集上的召回率。</div>`));
+    }
+  }
+
   function renderGalleryPanel(img) {
     if (!currentScene || currentScene.type !== "gallery") return;
     rpBody.innerHTML = "";
     const s = currentScene;
+    if (s.id === "fdwe") {
+      const fishes = img.fishes || [];
+      const all = (s.sceneJson && s.sceneJson.images || []).flatMap(x => x.fishes || []);
+      const insideAll = all.filter(x => x.inside).length;
+      const species = new Set(fishes.map(x => x.species));
+      const rows = fishes.map(f => {
+        const u = window.FishUncertainty ? window.FishUncertainty.interval(f.estW, f.b, 0, f.sigmaRes) : null;
+        const lo = u ? Math.round(u.lo) : f.lo, hi = u ? Math.round(u.hi) : f.hi;
+        return `<tr><td>${f.speciesZh || f.species}</td><td>${f.estW} g</td><td>${lo}–${hi} g</td><td>${f.trueW} g</td><td class="${f.inside ? "pos" : "neg"}">${f.inside ? "在区间内" : "在区间外"}</td></tr>`;
+      }).join("");
+      rpBody.appendChild(card("数据集 · 这一帧", `
+        <div class="stat-tiles">
+          <div class="stat"><div class="label">匹配鱼数</div><div class="value">${fishes.length}<small class="unit">尾</small></div></div>
+          <div class="stat"><div class="label">鱼种</div><div class="value">${species.size}<small class="unit">种</small></div></div>
+        </div>
+        <div class="tagline">检测框与 FDWE 标注 IoU≥0.5 匹配；未匹配的鱼不展示。图像为原图缩放，轮廓来自本站分割。</div>`));
+      rpBody.appendChild(card("逐尾估重 · 90% 区间 · 实称", `
+        <table class="doc-table"><thead><tr><th>鱼种</th><th>估重</th><th>90% 区间</th><th>实称</th><th>结果</th></tr></thead><tbody>${rows || "<tr><td colspan=5>本帧无匹配鱼</td></tr>"}</tbody></table>
+        <div class="tagline">估重用模型 B（W=a·侧面积^b，按鱼种在 train+val 拟合）；区间用统一公式，σ_res 为该鱼种按图 5 折交叉验证的 ln 残差标准差（σ_L=0）。</div>`));
+      rpBody.appendChild(card("这组图怎么来的", `
+        ${kv("抽样", "测试集分层随机：种子 20261207，先随机 5 个鱼种各 1 张，再随机 5 张")}
+        ${kv("本组区间命中", `${insideAll}/${all.length} 尾（小样本，仅作展示）`)}
+        ${kv("数据", "FDWE（Wageningen UR）· CC BY 4.0 · 固定机位传送带 · 逐尾实称体重")}
+        <div class="tagline">测试集从未参与模型拟合。随机抽样可能包含误差较大的鱼，未按结果挑选。这是分段验证：图像→体重，不含手机拍摄的参照物换算。</div>`));
+      return;
+    }
     if (s.id === "trout") {
       const lerr = img.length_cm - img.ruler_cm;
       const werr = img.weight_g - img.actual_g;
@@ -657,13 +849,16 @@
   (function loadValidationReport() {
     const box = document.getElementById("validation-table");
     if (!box) return;
-    fetch("validation/report.json").then(r => r.json()).then(rep => {
+    Promise.all([
+      fetch("validation/report.json").then(r => r.json()),
+      fetch("validation/detection-report.json").then(r => r.json()).catch(() => null)
+    ]).then(([rep, det]) => {
       const pct = v => v == null ? "—" : (v * 100).toFixed(1) + "%";
-      const rows = (rep.datasets || []).map(d => `<tr><td>${d.name}</td><td>${d.license || ""}</td><td>${d.n || "—"}</td><td>${pct(d.hit_rate)}</td><td>${pct(d.length_mape)}</td><td>${pct(d.weight_mape)}</td><td>${d.blocked || 0}</td><td>${d.notes || ""}</td></tr>`).join("");
+      const blockedText = v => v == null ? "—" : (v <= 1 ? pct(v) : Math.round(v) + " 张");
+      const rows = (rep.datasets || []).map(d => `<tr><td>${d.name}</td><td>${d.license || ""}</td><td>${d.n || "—"}</td><td>${pct(d.hit_rate)}</td><td>${pct(d.length_mape)}</td><td>${pct(d.weight_mape)}</td><td>${blockedText(d.blocked)}</td><td>${d.notes || ""}</td></tr>`).join("");
       let extra = "";
       const fsd = (rep.datasets || []).find(d => /FishScale/i.test(d.name) && d.experiments);
       if (fsd) {
-        const pct = v => v == null ? "—" : (v * 100).toFixed(1) + "%";
         const er = ["E1", "E2", "E3", "E4"].filter(k => fsd.experiments[k]).map(k => {
           const e = fsd.experiments[k];
           return `<tr><td>${k}</td><td>${e.n || 0}</td><td>${pct(e.hit_rate)}</td><td>${pct(e.len_bias)}</td><td>${pct(e.len_mape)}</td><td>${pct(e.edge_bias)}（n=${e.edge_n || 0}）</td><td>${pct(e.center_bias)}（n=${e.center_n || 0}）</td></tr>`;
@@ -671,13 +866,36 @@
         extra += `<h3>FishScale 四组实验</h3><table class="doc-table"><thead><tr><th>实验</th><th>n</th><th>命中率</th><th>体长平均偏差</th><th>体长 MAPE</th><th>边缘偏差</th><th>中心偏差</th></tr></thead><tbody>${er}</tbody></table>`;
         if (fsd.weight) {
           const w = fsd.weight;
-          const p = v => v == null ? "—" : (v * 100).toFixed(1) + "%";
-          const mr = (w.models || []).map(m => `<tr><td>模型 ${m.type}</td><td>${p(m.mape)}</td><td>${m.sigma_ln != null ? m.sigma_ln.toFixed(3) : "—"}</td><td>${m.n || ""}</td></tr>`).join("");
+          const mr = (w.models || []).map(m => `<tr><td>模型 ${m.type}</td><td>${pct(m.mape)}</td><td>${m.sigma_ln != null ? m.sigma_ln.toFixed(3) : "—"}</td><td>${m.n || ""}</td></tr>`).join("");
           extra += `<h3>体重验证（留一尾鱼）</h3><table class="doc-table"><thead><tr><th>模型</th><th>体重 MAPE</th><th>σ_ln</th><th>n</th></tr></thead><tbody>${mr}</tbody></table>
-            <p class="muted small">90% 区间覆盖率 ${p(w.coverage90)}；真值自身 LWR 的 σ_res = ${w.truth_only && w.truth_only.sigma_ln != null ? w.truth_only.sigma_ln.toFixed(3) : "—"}（圆虾虎鱼）。</p>`;
+            <p class="muted small">90% 区间覆盖率 ${pct(w.coverage90)}；真值自身 LWR 的 σ_res = ${w.truth_only && w.truth_only.sigma_ln != null ? w.truth_only.sigma_ln.toFixed(3) : "—"}（圆虾虎鱼）。</p>`;
         }
       }
-      box.innerHTML = `<table class="doc-table"><thead><tr><th>数据集</th><th>许可</th><th>n</th><th>命中率</th><th>体长 MAPE</th><th>体重 MAPE</th><th>未出具</th><th>说明</th></tr></thead><tbody>${rows}</tbody></table>` + extra + `<p class="muted small">报告生成：${rep.generated || ""}。${rep.method || ""}</p>`;
+      // R6：多鱼种/多水体检测测试
+      let detHtml = "";
+      if (det && det.datasets) {
+        const ds = det.datasets.map(d => `<tr><td>${d.name}</td><td>${d.n_images}</td><td>${d.n_annotations}</td><td>${pct(d.precision_fish)}</td><td>${d.recall_by_class && d.recall_by_class.fish_all ? pct(d.recall_by_class.fish_all.recall) : "—"}</td><td>${pct(d.blocked_fraction)}</td><td>${d.stability_cv && d.stability_cv.median != null ? pct(d.stability_cv.median) : "—"}</td></tr>`).join("");
+        const tableFrom = obj => Object.entries(obj || {}).map(([k, v]) => `<tr><td>${k}</td><td>${v.hit}/${v.anns}</td><td>${pct(v.recall)}</td></tr>`).join("");
+        const br = det.datasets.find(d => /Brackish/i.test(d.name));
+        const aq = det.datasets.find(d => /Aquarium/i.test(d.name));
+        detHtml = `<h3>多鱼种检测测试</h3>
+          <table class="doc-table"><thead><tr><th>数据集</th><th>图</th><th>标注</th><th>精确率（检测中真是鱼）</th><th>鱼召回率</th><th>被拦下</th><th>测长 CV 中位数</th></tr></thead><tbody>${ds}</tbody></table>
+          <p class="muted small">本表只测检测与测长稳定性，不代表估重精度。召回率只统计 fish / small_fish（Brackish）或各鱼种（水族箱）。</p>`;
+        if (br) {
+          detHtml += `<h4>Brackish · 按水体条件</h4><table class="doc-table"><thead><tr><th>条件</th><th>命中/标注</th><th>召回</th></tr></thead><tbody>${tableFrom(br.recall_by_visibility)}</tbody></table>
+            <h4>Brackish · 按鱼体大小（占画面宽度）</h4><table class="doc-table"><thead><tr><th>大小</th><th>命中/标注</th><th>召回</th></tr></thead><tbody>${tableFrom(br.recall_by_size)}</tbody></table>
+            <p class="muted small">水体条件：夜间（19:00–05:59）记为 dark；白天按首帧对比度 &lt;48 记为 turbid，否则 clear。</p>`;
+        }
+        if (aq) {
+          detHtml += `<h4>Aquarium · 按鱼种（13 种）</h4><table class="doc-table"><thead><tr><th>鱼种</th><th>命中/标注</th><th>召回</th></tr></thead><tbody>${tableFrom(aq.recall_by_class)}</tbody></table>`;
+        }
+        if (det.legacy_fallback) {
+          detHtml += `<p class="muted small">旧模型抽查（${det.legacy_fallback.tested}）：${det.legacy_fallback.result}。${det.legacy_fallback.note}</p>`;
+        }
+      }
+      box.innerHTML = `<table class="doc-table"><thead><tr><th>数据集</th><th>许可</th><th>n</th><th>命中率</th><th>体长 MAPE</th><th>体重 MAPE</th><th>未出具</th><th>说明</th></tr></thead><tbody>${rows}</tbody></table>`
+        + `<p class="muted small">σ_res：默认 0.15（圆虾虎鱼实测）；有逐种训练数据时用逐种交叉验证值。FishScale E2 全部 298 图 / 92 尾：模型 B 体重 MAPE 17.4%、σ_ln=0.218、90% 覆盖率 88.9%；统一用 0.15 时只有 76.2%。FDWE 若统一用 0.15，覆盖率只有 72.2%。因此不能用一个默认值覆盖所有鱼种。个体差异 σ_res 目前只有圆虾虎鱼一个鱼种的实测值；使用 FishBase 公式估重时，个体差异可能大于默认值，区间可能偏窄。</p>`
+        + extra + detHtml + `<p class="muted small">报告生成：${rep.generated || ""}。${rep.method || ""}</p>`;
     }).catch(e => { box.textContent = "验证报告加载失败：" + e.message; });
   })();
 
@@ -689,20 +907,40 @@
       fetch("validation/report.json").then(r => r.json()).catch(() => null),
       fetch("validation/detection-report.json").then(r => r.json()).catch(() => null)
     ]).then(([rep, det]) => {
-      const fs = rep && (rep.datasets || []).find(d => /FishScale/i.test(d.name) && d.weight);
+      const pct = v => v == null ? "—" : (v * 100).toFixed(1) + "%";
+      const find = re => rep && (rep.datasets || []).find(d => re.test(d.name));
+      const fs = find(/FishScale/i), fdwe = find(/FDWE/), af = find(/AutoFish/), sy = find(/Synthetic/);
       const w = fs && fs.weight;
       const bestModel = w && w.models ? (w.models.find(m => m.type === w.best) || w.models[0]) : null;
-      const wMape = bestModel ? bestModel.mape : (w && w.mape);
+      const refit = w && w.refit_E2_298;
+      const wMape = refit ? refit.models[refit.best].mape : (bestModel ? bestModel.mape : (w && w.mape));
+      const wCov = refit ? refit.models[refit.best].cov90 : (w && w.coverage90);
       const e3 = fs && fs.experiments && fs.experiments.E3;
       const e4 = fs && fs.experiments && fs.experiments.E4;
-      const pct = v => v == null ? "—" : (v * 100).toFixed(1) + "%";
-      const recalls = det && det.summary && det.summary.recall ? det.summary.recall : null;
+      // R10 的 ArUco 图像误差（按各档 n 加权）
+      let synRef = null;
+      if (sy && sy.images && sy.images.aruco) {
+        const arr = Object.values(sy.images.aruco);
+        const num = arr.reduce((s, x) => s + x.n * x.mape, 0), den = arr.reduce((s, x) => s + x.n, 0);
+        if (den) synRef = num / den;
+      }
+      const lenAuto = af && af.length_mape;
+      const sigL = (lenAuto != null && synRef != null) ? Math.hypot(lenAuto, synRef) : null;
+      const B_EXP = 3.2908, SIG_RES = 0.1526;   // 圆虾虎鱼真值拟合 + 留一尾鱼 σ_res
+      const sigTot = sigL != null ? Math.sqrt((B_EXP * sigL) ** 2 + SIG_RES ** 2) : null;
+      const hiPct = sigTot != null ? (Math.exp(1.645 * sigTot) - 1) : null;
+      const loPct = sigTot != null ? (Math.exp(-1.645 * sigTot) - 1) : null;
+      const br = det && det.datasets && det.datasets.find(d => /Brackish/i.test(d.name));
+      const aq = det && det.datasets && det.datasets.find(d => /Aquarium/i.test(d.name));
+      const aqRecalls = aq && aq.recall_by_class ? Object.values(aq.recall_by_class).map(x => x.recall).filter(x => x != null) : [];
       const lim = (rep && rep.limitations) || [];
       box.innerHTML = `
         <ul>
-          <li><b>估重精度</b>：${w ? "FishScale 留一尾鱼交叉验证体重 MAPE " + pct(wMape) + "（模型 " + (w.best || "") + "），90% 区间覆盖率 " + pct(w.coverage90) : "尚未完成（等待 R4 验证结果）"}</li>
-          <li><b>测长精度</b>：${e3 || e4 ? "去畸变 + 本站分割 MAPE " + pct(e3 && e3.len_mape) + "；原始 GoPro 画面 MAPE " + pct(e4 && e4.len_mape) : "尚未完成（等待 R4 验证结果）"}</li>
-          <li><b>检测可靠性</b>：${recalls ? "召回率 " + pct(recalls.min) + "–" + pct(recalls.max) + "（多鱼种视频测试）" : "尚未完成（等待 R6 多鱼种测试）"}</li>
+          <li><b>估重精度</b>：${w ? "FishScale " + (refit ? "E2 298 图/92 尾" : "留一尾鱼") + "体重 MAPE " + pct(wMape) + "（模型 " + (w.best || "") + "），90% 区间覆盖率 " + pct(wCov) : "—"}${fdwe ? "；FDWE 测试集体重 MAPE " + pct(fdwe.weight_mape) + "（区间覆盖 " + pct(fdwe.weight && fdwe.weight.test_cov90) + "），论文基线 23.78%" : ""}</li>
+          <li><b>测长精度</b>：${e3 || e4 ? "FishScale 去畸变 " + pct(e3 && e3.len_mape) + "，原始 GoPro " + pct(e4 && e4.len_mape) : "—"}${lenAuto != null ? "；AutoFish 传送带 " + pct(lenAuto) + "（Set1/2）" : ""}</li>
+          <li><b>参照物 / 透视</b>：${sy ? "ArUco 单帧体长 MAPE " + pct(synRef) + "（图像）；四角矩形 Feret 0.23–0.30%（角点由脚本精确给出，代表误差下限）" : "—"}</li>
+          <li><b>检测可靠性</b>：${fdwe ? "FDWE 九鱼种召回 " + pct(fdwe.hit_rate) : "—"}${br ? "；Brackish 水下鱼召回 " + pct(br.recall_by_class && br.recall_by_class.fish_all && br.recall_by_class.fish_all.recall) : ""}${aqRecalls.length ? "；观赏鱼 13 种召回 " + pct(Math.min(...aqRecalls)) + "–" + pct(Math.max(...aqRecalls)) : ""}</li>
+          <li><b>端到端误差（手机拍摄任意场景）</b>：<b>这是分段验证，不是端到端验证</b>；手机任意场景的总误差尚未直接测量。按各环节误差合成（以 MAPE 近似标准差；前提：非广角镜头、鱼在画面中央、平铺、侧面朝上）：σ_L = √(${pct(lenAuto)}² + ${pct(synRef)}²) = ${pct(sigL)}；σ_lnW = √((b·σ_L)² + σ_res²)，b=${B_EXP}（圆虾虎鱼真值 LWR 拟合）、σ_res=${SIG_RES} → ${sigTot != null ? sigTot.toFixed(3) : "—"}；90% 区间约 <b>${loPct != null ? (loPct * 100).toFixed(0) : "—"}% / +${hiPct != null ? (hiPct * 100).toFixed(0) : "—"}%</b>。若使用广角/鱼眼镜头，还要额外叠加 E4 的系统偏差（原图 +15.6%，1920 主模型 +9.0%），此时上述区间不成立。</li>
           <li><b>已知局限</b>：${lim.length ? lim.map(x => "• " + x).join("<br>") : "广角/鱼眼镜头、鱼体靠近画面边缘、鱼与参照物不共面、浑浊水体、鱼体过小或重叠时，结果不可信"}</li>
         </ul>`;
     }).catch(e => { box.textContent = "结论加载失败：" + e.message; });
@@ -712,7 +950,11 @@
   document.getElementById("brand-name").textContent = D.brand;
   document.getElementById("brand-sub").textContent = D.title;
   footNote.textContent = "FishFish · 静态演示原型 · 数据来自真实公开数据与算法输出 · 参照物兜底：ArUco / 银行卡 / 手动两点";
-  buildScenes();
-  buildRefTiers();
-  loadScene(D.scenes[0], sceneStrip.querySelector(".scene-card"));
+  (async function init() {
+    try { sceneData = await (window.FISHFISH_SCENE_READY || Promise.resolve({})); }
+    catch (e) { console.warn("scene data", e); sceneData = {}; }
+    const scenes = buildScenes();
+    buildRefTiers();
+    if (scenes.length) loadScene(scenes[0], sceneStrip.querySelector(".scene-card"));
+  })();
 })();

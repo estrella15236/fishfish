@@ -76,7 +76,7 @@
       <details class="requirements" open>
         <summary>拍摄要求（不满足时结果不可信）</summary>
         <ul class="muted small">
-          <li>鱼体侧面朝向镜头，尽量平放或平行于镜头平面</li>
+          <li>鱼体侧面朝向镜头，尽量平放或平行于镜头平面；<b>鱼体弯曲时 Feret 体长会偏小，请平直摆放</b></li>
           <li>每条鱼完整出现在画面内，鱼与鱼之间不要重叠</li>
           <li>画面中有参照物，并且<b>与鱼处于同一平面、离镜头距离相同</b>：ArUco 标定卡（最准）、银行卡 / A4 纸、带刻度的尺子或量鱼板</li>
           <li>水下拍摄时，参照物必须贴着鱼或与鱼在同一距离；鱼离镜头比参照物近或远，长度都会算错。水下推荐使用平行激光标尺</li>
@@ -243,7 +243,7 @@
       <table class="doc-table">
         <thead><tr><th>方法</th><th>文献</th><th>状态</th></tr></thead>
         <tbody>
-          <tr><td>骨架/中轴弧长（弯曲鱼体）</td><td>AutoFish 2025（SKL 基线：Zhang-Suen + 多项式 + homography）</td><td>原型已写（Zhang-Suen + 最长路径）；直鱼上不如 Feret，弯曲鱼待 AutoFish 子集验证</td></tr>
+          <tr><td>骨架/中轴弧长（弯曲鱼体）</td><td>AutoFish 2025（SKL 基线：Zhang-Suen + 多项式 + homography）</td><td>已停用：实测高估 25–37%，待按论文方法修复（骨架 → 4 次多项式 → 凸包截断）</td></tr>
           <tr><td>鱼种自动分类</td><td>Heretix ConvNeXt-Tiny 40 类（MIT）；OzFish 507 种（CC BY 3.0 AU）</td><td>候选已选，未导出/未接入；当前仍为手动下拉</td></tr>
           <tr><td>3 点以上标尺透视校正</td><td>1D projective / homography</td><td>未实现；无 ArUco 的量鱼板仍用单点比例尺</td></tr>
         </tbody>
@@ -301,7 +301,7 @@
     <section class="doc-card">
       <h2>关于本项目</h2>
       <p class="muted">FishFish 是一个 demo track 演示：从视频自动测量鱼体长度并估计体重；鱼种由用户选择。</p>
-      <p class="muted">估重核心为长重关系 <code>W = a·L<sup>b</sup></code>，参数引用 FishBase / 公开文献，并展示置信区间与误差。区间为 90% 区间，包含测长误差和长重公式的个体差异。</p>
+      <p class="muted">估重核心为长重关系 <code>W = a·L<sup>b</sup></code>，参数引用 FishBase / 公开文献，并展示置信区间与误差。区间为 90% 区间，包含测长误差和长重公式的个体差异；未提供逐种 σ_res 时默认 0.15（圆虾虎鱼 FishScale 实测，留一尾鱼 σ_ln=0.153）。</p>
       <p class="muted small">参照物三档兜底：ArUco 标定卡 / 标准银行卡 / 手动两点定标；无参照时诚实标注“相对尺寸，无绝对体重”。</p>
       <p class="muted small">检测/分割模型：Fishial（Wye Foundation，MIT License）。长重参数：FishBase（Froese et al. 2014）。</p>
       <p class="muted small">数据与模型的逐项许可：<a href="CREDITS.md">CREDITS.md</a>。</p>
@@ -316,8 +316,7 @@
 <script src="lwr-data.js"></script>
 <script src="uncertainty.js"></script>
 <script src="demo-data.js"></script>
-<script src="deepfish-data.js"></script>
-<script src="multifish-data.js"></script>
+<script src="scene-data.js"></script>
 <script src="app.js"></script>
 <script src="vendor/ort/ort.min.js"></script>
 <script src="vendor/aruco/cv.js"></script>

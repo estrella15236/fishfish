@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FishFish 多鱼种检测测试</title>
+<style>
+  body { font-family: -apple-system, Segoe UI, sans-serif; background:#0b1512; color:#e6f1ee; margin:0; padding:24px; }
+  h1 { font-size:20px; margin:0 0 6px; }
+  p,label,span { color:#9fb3ad; font-size:13px; }
+  .row { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin:12px 0; }
+  input,select { background:#101f1a; color:#e6f1ee; border:1px solid #24443a; border-radius:6px; padding:6px 8px; }
+  button { background:#3dd6c3; color:#04130f; border:0; border-radius:8px; padding:8px 14px; cursor:pointer; font-weight:600; }
+  button:disabled { opacity:.5; }
+  #log { font-family:ui-monospace,Consolas,monospace; font-size:12px; white-space:pre-wrap; background:#0f1d18; padding:12px; border-radius:8px; max-height:320px; overflow:auto; }
+  img { max-width:100%; border-radius:8px; }
+  table { border-collapse:collapse; margin-top:12px; font-size:13px; }
+  th,td { border-bottom:1px solid #24443a; padding:5px 9px; text-align:right; }
+  th:first-child,td:first-child { text-align:left; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<h1>FishFish 多鱼种检测测试</h1>
+<p>选择 COCO 标注文件和图片文件夹。逐图调用站点 <code>FishCore.detectOnCanvas</code>，按 IoU≥0.5 与标注匹配。本工具只测检测与测长稳定性，不代表估重精度。</p>
+<div class="row">
+  <label>COCO JSON <input id="coco" type="file" accept=".json,application/json" /></label>
+  <label>图片文件夹 <input id="folder" type="file" webkitdirectory multiple /></label>
+  <button id="run">开始测试</button>
+  <span id="status"></span>
+</div>
+<div id="log"></div>
+<div id="summary"></div>
+<div class="hidden">
+  <div id="dropzone"></div>
+  <input id="file-input" type="file" accept="video/*" />
+  <div id="upload-workspace" style="display:none">
+    <video id="upload-video" muted playsinline></video>
+    <canvas id="upload-canvas"></canvas>
+    <input id="upload-scrub" type="range" min="0" max="0" />
+    <button id="upload-detect"></button>
+    <button id="upload-analyze"></button>
+    <span id="upload-status"></span>
+    <div id="ref-tiers"></div>
+    <div class="marker-size"><input id="marker-mm" type="number" value="50" /></div>
+    <div id="manual-scale" style="display:none"><button id="manual-start"></button><input id="manual-mm" type="number" /><button id="manual-apply"></button></div>
+    <div id="rect-scale" style="display:none"><select id="rect-preset"><option value="85.60x53.98">卡</option><option value="297x210">A4</option><option value="custom">自定义</option></select><input id="rect-w" type="number" /><input id="rect-h" type="number" /><button id="rect-start"></button><span id="rect-info"></span></div>
+    <div id="ruler-scale" style="display:none"><button id="ruler-start"></button><button id="ruler-done"></button><ul id="ruler-list"></ul><span id="ruler-info"></span></div>
+    <div id="laser-scale" style="display:none"><input id="laser-mm" type="number" value="100" /><button id="laser-auto"></button><button id="laser-manual"></button><span id="laser-info"></span></div>
+    <span id="scale-info"></span>
+    <select id="species-select"></select><span id="species-lwr"></span>
+    <select id="weight-model"><option value="lwr">lwr</option><option value="custom">custom</option><option value="calibrated" disabled>calibrated</option></select>
+    <span id="custom-lwr" style="display:none"><input id="custom-a" /><input id="custom-b" /></span>
+    <span id="weight-model-note"></span>
+    <details id="calib-block"><summary>calib</summary><button id="calib-add"></button><button id="calib-export"></button><input id="calib-import" type="file" /><span id="calib-info"></span><ul id="calib-list"></ul></details>
+    <div id="upload-results"></div>
+    <p id="upload-note"></p>
+  </div>
+</div>
+<canvas id="canvas" class="hidden"></canvas>
+<script src="../vendor/ort/ort.min.js"></script>
+<script src="../vendor/aruco/cv.js"></script>
+<script src="../vendor/aruco/aruco.js"></script>
+<script src="../lwr-data.js"></script>
+<script src="../uncertainty.js"></script>
+<script>window.FISHFISH_MODEL_BASE = "../"; window.FISHFISH_ASSET_BASE = "../"; window.FISHFISH_NO_CACHE = true; window.FISHFISH_NO_FALLBACK = true;</script>
+<script src="../upload-infer.js"></script>
+<script>
+(function () {
+  "use strict";
+  const q = id => document.getElementById(id);
+  const cocoIn = q("coco"), folderIn = q("folder"), runBtn = q("run"), statusEl = q("status"), logEl = q("log"), sumEl = q("summary"), canvas = q("canvas");
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  function log(s) { logEl.textContent += s + "\n"; logEl.scrollTop = logEl.scrollHeight; }
+  function iou(a, b) {
+    const ix = Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0]));
+    const iy = Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+    const inter = ix * iy;
+    const u = (a[2]-a[0])*(a[3]-a[1]) + (b[2]-b[0])*(b[3]-b[1]) - inter;
+    return u > 0 ? inter / u : 0;
+  }
+  function boxIoU(a, b) {
+    const ix = Math.max(0, Math.min(a.x2, b.x2) - Math.max(a.x1, b.x1));
+    const iy = Math.max(0, Math.min(a.y2, b.y2) - Math.max(a.y1, b.y1));
+    const inter = ix * iy;
+    const u = (a.x2-a.x1)*(a.y2-a.y1) + (b.x2-b.x1)*(b.y2-b.y1) - inter;
+    return u > 0 ? inter / u : 0;
+  }
+
+  runBtn.addEventListener("click", async () => {
+    const cocoFile = cocoIn.files[0];
+    if (!cocoFile) { statusEl.textContent = "请选择 COCO JSON"; return; }
+    const files = [...folderIn.files].filter(f => /\.(png|jpe?g|webp)$/i.test(f.name));
+    if (!files.length) { statusEl.textContent = "请选择图片文件夹"; return; }
+    const coco = JSON.parse(await cocoFile.text());
+    const catName = {};
+    coco.categories.forEach(c => catName[c.id] = c.name);
+    const byImg = {};
+    coco.annotations.forEach(a => (byImg[a.image_id] = byImg[a.image_id] || []).push(a));
+    const fileByName = {}; files.forEach(f => fileByName[f.name] = f);
+    runBtn.disabled = true; logEl.textContent = ""; sumEl.innerHTML = "";
+    try {
+      statusEl.textContent = "加载模型…";
+      await window.FishCore.ensureModels();
+      const results = [];
+      const start = performance.now();
+      for (let i = 0; i < coco.images.length; i++) {
+        const im = coco.images[i];
+        const f = fileByName[im.file_name] || files.find(x => (x.webkitRelativePath || "").endsWith("/" + im.file_name));
+        if (!f) { results.push({ image: im, error: "missing file" }); continue; }
+        statusEl.textContent = `检测 ${i + 1}/${coco.images.length}：${im.file_name}`;
+        const url = URL.createObjectURL(f);
+        let dets = [], k = 1;
+        try {
+          const img = new Image(); img.src = url;
+          await new Promise((res, rej) => { img.onload = res; img.onerror = rej; });
+          k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+          canvas.width = Math.round(img.naturalWidth * k);
+          canvas.height = Math.round(img.naturalHeight * k);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          dets = await window.FishCore.detectOnCanvas(canvas);
+        } finally { URL.revokeObjectURL(url); }
+        const anns = byImg[im.id] || [];
+        const boxes = anns.map(a => [a.bbox[0]*k, a.bbox[1]*k, (a.bbox[0]+a.bbox[2])*k, (a.bbox[1]+a.bbox[3])*k]);
+        const pairs = [];
+        dets.forEach((d, di) => boxes.forEach((b, ai) => {
+          const v = iou([d.x1, d.y1, d.x2, d.y2], b);
+          if (v >= 0.5) pairs.push([v, di, ai]);
+        }));
+        pairs.sort((a, b) => b[0] - a[0]);
+        const usedD = new Set(), usedA = new Set(), matches = [];
+        for (const [v, di, ai] of pairs) {
+          if (usedD.has(di) || usedA.has(ai)) continue;
+          usedD.add(di); usedA.add(ai); matches.push({ di, ai, iou: v });
+        }
+        const detOut = dets.map((d, di) => {
+          const m = window.FishCore.measure(d, { mmPerPx: 1 });
+          let touch = 0;
+          for (let x = 0; x < d.bw; x++) { if (d.mask[x]) touch++; if (d.mask[(d.bh-1)*d.bw+x]) touch++; }
+          for (let y = 0; y < d.bh; y++) { if (d.mask[y*d.bw]) touch++; if (d.mask[y*d.bw+d.bw-1]) touch++; }
+          const overlap = dets.some((o, j) => j !== di && boxIoU(d, o) > 0.15);
+          const blocked = touch > 0.05*(d.bw+d.bh) || overlap ||
+            d.x1 <= 3 || d.y1 <= 3 || d.x2 >= canvas.width-3 || d.y2 >= canvas.height-3;
+          const match = matches.find(x => x.di === di);
+          return { bbox: [d.x1, d.y1, d.x2, d.y2], score: d.score, lenPx: m.lenPx,
+                   blocked, matchedClass: match ? catName[anns[match.ai].category_id] : null,
+                   matchedTrack: match ? anns[match.ai].track_id : null };
+        });
+        results.push({ image: im, width: canvas.width, height: canvas.height, k, anns, dets: detOut, matches });
+        if ((i + 1) % 20 === 0) log(`done ${i + 1}`);
+      }
+      const out = aggregate(results, catName);
+      window.__detection_results = out;
+      window.__detection_raw = results;
+      render(out, results);
+      statusEl.textContent = `完成：${results.length} 图，${((performance.now()-start)/1000).toFixed(0)} 秒`;
+    } catch (e) {
+      statusEl.textContent = "失败：" + e.message;
+      console.error(e);
+    } finally { runBtn.disabled = false; }
+  });
+
+  function aggregate(results, catName) {
+    // Brackish has fish/small_fish plus non-fish animals; species datasets are all fish.
+    const names = new Set(Object.values(catName));
+    const fishClasses = (names.has("fish") || names.has("small_fish"))
+      ? new Set(["fish", "small_fish"]) : names;
+    const sizeBin = w => w < 0.05 ? "<5%" : w < 0.15 ? "5-15%" : ">15%";
+    const mk = () => ({ anns: 0, hit: 0 });
+    const byClass = {}, byVis = {}, bySize = {}, byCondSize = {};
+    let nDet = 0, nFishDet = 0, nNonFishDet = 0, nUnmatched = 0, nBlocked = 0, nMatchedFish = 0;
+    const tracks = {};
+    for (const r of results) {
+      if (!r.dets) continue;
+      const vis = r.image.visibility || "?";
+      const fishAnnIds = new Set(r.anns.filter(a => fishClasses.has(catName[a.category_id])).map(a => a.id));
+      const matchedFishAnn = new Set();
+      for (const d of r.dets) {
+        nDet++;
+        if (d.matchedClass) {
+          if (fishClasses.has(d.matchedClass)) { nFishDet++; nMatchedFish++; if (d.blocked) nBlocked++; }
+          else nNonFishDet++;
+        } else nUnmatched++;
+      }
+      for (const m of r.matches) {
+        const a = r.anns[m.ai];
+        if (fishAnnIds.has(a.id)) matchedFishAnn.add(a.id);
+      }
+      for (const a of r.anns) {
+        const cls = catName[a.category_id];
+        const isFish = fishClasses.has(cls);
+        const wFrac = a.bbox[2] * (r.k || 1) / r.width;
+        const bins = [
+          [byClass, cls], [byClass, isFish ? "fish_all" : "non_fish"], [byVis, vis],
+          [bySize, sizeBin(wFrac)], [byCondSize, vis + "|" + sizeBin(wFrac)]
+        ];
+        if (isFish) {
+          for (const [obj, key] of bins) { obj[key] = obj[key] || mk(); obj[key].anns++; if (matchedFishAnn.has(a.id)) obj[key].hit++; }
+        }
+      }
+      // stability: pixel length per track, only when aspect ratio change < 20%
+      for (const m of r.matches) {
+        const a = r.anns[m.ai]; if (!fishClasses.has(catName[a.category_id])) continue;
+        const d = r.dets[m.di];
+        const ar = a.bbox[2] / a.bbox[3];
+        const key = a.track_id;
+        const t = tracks[key] = tracks[key] || { lens: [], prevAR: null };
+        if (t.prevAR == null || Math.abs(ar - t.prevAR) / t.prevAR < 0.2) t.lens.push(d.lenPx);
+        t.prevAR = ar;
+      }
+    }
+    const cvs = [];
+    for (const k in tracks) {
+      const v = tracks[k].lens;
+      if (v.length >= 3) {
+        const mean = v.reduce((x, y) => x + y, 0) / v.length;
+        const sd = Math.sqrt(v.reduce((s, x) => s + (x-mean)**2, 0) / (v.length - 1));
+        if (mean > 0) cvs.push(sd / mean);
+      }
+    }
+    const withRate = obj => Object.fromEntries(Object.entries(obj).map(([k, v]) => [k, { ...v, recall: v.anns ? v.hit / v.anns : null }]));
+    return {
+      tool: "FishFish tools/detect-eval.html",
+      note: "只测检测与测长稳定性，不代表估重精度。召回率只统计 fish 与 small_fish 类。",
+      n_images: results.length, n_annotations: results.reduce((s, r) => s + (r.anns || []).length, 0),
+      n_detections: nDet, n_fish_detections: nFishDet, n_nonfish_detections: nNonFishDet, n_unmatched: nUnmatched,
+      precision_fish: nDet ? nFishDet / nDet : null,
+      precision_any_animal: nDet ? (nFishDet + nNonFishDet) / nDet : null,
+      recall_by_class: withRate(byClass),
+      recall_by_visibility: withRate(byVis),
+      recall_by_size: withRate(bySize),
+      recall_by_visibility_size: withRate(byCondSize),
+      blocked_fraction: nMatchedFish ? nBlocked / nMatchedFish : null,
+      stability_cv: { n_tracks: cvs.length, median: cvs.length ? quantile(cvs, 0.5) : null,
+                      mean: cvs.length ? cvs.reduce((a,b)=>a+b,0)/cvs.length : null,
+                      p90: cvs.length ? quantile(cvs, 0.9) : null },
+      per_image: results.map(r => ({ file: r.image.file_name, visibility: r.image.visibility,
+        n_ann: (r.anns||[]).length, n_det: (r.dets||[]).length,
+        n_fish_hit: (r.matches||[]).filter(m => fishClasses.has(catName[r.anns[m.ai].category_id])).length })),
+    };
+  }
+  function quantile(a, q) { const s = [...a].sort((x,y)=>x-y); const p = (s.length-1)*q, lo=Math.floor(p), hi=Math.ceil(p); return lo===hi?s[lo]:s[lo]+(s[hi]-s[lo])*(p-lo); }
+
+  function render(out, results) {
+    const pct = x => x == null ? "—" : (x*100).toFixed(1) + "%";
+    const rows = o => Object.entries(o).map(([k, v]) => `<tr><td>${k}</td><td>${v.hit}/${v.anns}</td><td>${pct(v.recall)}</td></tr>`).join("");
+    sumEl.innerHTML = `
+      <table>
+        <tr><th>项目</th><th>数值</th></tr>
+        <tr><td>图片 / 标注 / 检测</td><td>${out.n_images} / ${out.n_annotations} / ${out.n_detections}</td></tr>
+        <tr><td>精确率（检测中真是鱼）</td><td>${pct(out.precision_fish)}</td></tr>
+        <tr><td>精确率（匹配到任一动物）</td><td>${pct(out.precision_any_animal)}</td></tr>
+        <tr><td>非鱼类被检测成鱼</td><td>${out.n_nonfish_detections}</td></tr>
+        <tr><td>未匹配任何标注</td><td>${out.n_unmatched}</td></tr>
+        <tr><td>被质量检查拦下（匹配鱼中）</td><td>${pct(out.blocked_fraction)}</td></tr>
+        <tr><td>测长稳定性 CV 中位数 / P90</td><td>${pct(out.stability_cv.median)} / ${pct(out.stability_cv.p90)}（${out.stability_cv.n_tracks} 条轨迹）</td></tr>
+      </table>
+      <h3>按鱼种/类别</h3><table><tr><th>类别</th><th>命中/标注</th><th>召回</th></tr>${rows(out.recall_by_class)}</table>
+      <h3>按水体条件</h3><table><tr><th>条件</th><th>命中/标注</th><th>召回</th></tr>${rows(out.recall_by_visibility)}</table>
+      <h3>按鱼体大小（占画面宽度）</h3><table><tr><th>大小</th><th>命中/标注</th><th>召回</th></tr>${rows(out.recall_by_size)}</table>
+      <h3>按条件 × 大小</h3><table><tr><th>组合</th><th>命中/标注</th><th>召回</th></tr>${rows(out.recall_by_visibility_size)}</table>`;
+  }
+})();
+</script>
+</body>
+</html>
