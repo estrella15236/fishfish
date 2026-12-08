@@ -1,0 +1,225 @@
+{
+ "generated": "2026-12-08",
+ "baseline_commit": "08a6010ad9e41e7180f13eab89b95540c8408249",
+ "scope": "FishFish round 4: B01-B07 regressions, species/weight decoupling, Fishial reference comparison, FDWE automatic fixed-camera pipeline, homepage positive demo",
+ "overall_status": "partial_positive_core_demo",
+ "completed": [
+  {
+   "id": "B01",
+   "status": "fixed",
+   "evidence": "upload-workbench.js ensurePipeline loads/verifies both detector and classifier; classifier failure is surfaced as 分类模型不可用 and classifyDet is not called with an unloaded model.",
+   "test": "B01_pipeline_loads_and_reports_classifier_failure"
+  },
+  {
+   "id": "B02",
+   "status": "fixed",
+   "evidence": "qualityChecksFor receives the actual detection index and also excludes the same object by identity.",
+   "test": "B02_quality_check_uses_actual_index"
+  },
+  {
+   "id": "B03",
+   "status": "fixed",
+   "evidence": "massFor/weightFor return unavailable for a blocked detection; renderSelected shows BLOCKED; no total is produced.",
+   "test": "B03_blocked_measurement_has_no_weight"
+  },
+  {
+   "id": "B04",
+   "status": "fixed",
+   "evidence": "blocked measurements are not pushed into track measurements; the entity remains pending and the complete total stays null.",
+   "test": "B04_all_blocked_frames_not_aggregated"
+  },
+  {
+   "id": "B05",
+   "status": "fixed",
+   "evidence": "any scale mode/marker/manual-point revision increments calibVersion, clears the scale, re-measures stored detections and recomputes the summary/export.",
+   "test": "B05_scale_revision_invalidates_derived_values"
+  },
+  {
+   "id": "B06",
+   "status": "fixed",
+   "evidence": "manual species override is written to the canonical entity; the summary is always derived from current entity results.",
+   "test": "B06_manual_species_recomputes_total"
+  },
+  {
+   "id": "B07",
+   "status": "fixed",
+   "evidence": "classification uses stored off-screen best-frame canvases; after classification the video and overlay are restored to the last analysed frame.",
+   "test": "B07_seek_restores_matching_frame"
+  },
+  {
+   "id": "species_decoupling",
+   "status": "fixed",
+   "evidence": "speciesDecision no longer requires an LWR row. accepted/supported/weightEligible are separate.",
+   "test": "species_acceptance_independent_of_lwr"
+  },
+  {
+   "id": "cancellation_token",
+   "status": "implemented",
+   "evidence": "every file load and analysis increments S.task; async loops check the token before writing results."
+  },
+  {
+   "id": "unified_export",
+   "status": "implemented",
+   "evidence": "JSON and CSV exports both derive from the same entity results and summary."
+  },
+  {
+   "id": "fdwe_auto_pipeline",
+   "status": "done_in_domain",
+   "evidence": "Fishial detector boxes -> Fishial v9.2 639-d logits -> linear 9-class species head + log-weight head. Test species top1 92.9% with GT boxes; per-fish MAPE 21.4%; batch MAE 15.8% (GT boxes). End-to-end with Fishial detector boxes: recall 58.4%, precision 83.9%, species top1 91.3%, per-fish MAPE 26.9%, batch MAE 28.4%."
+  },
+  {
+   "id": "homepage_positive_demo",
+   "status": "done",
+   "evidence": "First homepage scene is FDWE: 10 real test images, precomputed automatic species/weights/intervals, live one-click reanalysis using the same browser detector/classifier/heads. First image shows two accepted fish; live run gives both species correct and -10%/-18% weight errors."
+  },
+  {
+   "id": "official_fishial_comparison",
+   "status": "done",
+   "evidence": "Official v9.2 package + EMA + database retrieval vs parallel FC vs site ONNX on 15 bass crops and 49 Ifremer T. trachurus crops. Bass: retrieval 1/15, FC 9/15, ONNX 8/15. Ifremer: 0/49 for all three."
+  },
+  {
+   "id": "fdwe_checkpoint_diagnostic",
+   "status": "done_negative",
+   "evidence": "Released Detection-Weight2.pt loads with nc=9,no=15 but produces 0.87-0.89 confidence plaice on constant grey images, near-zero objectness/class scores at GT fish, and all 57 BN counters are 1. It is not usable as the paper model without the authors' missing training/inference code or a corrected release. We do not claim reproduction."
+  },
+  {
+   "id": "upload_fdwe_mode",
+   "status": "done_in_domain",
+   "evidence": "Upload page has a 估重域 selector. In FDWE mode the 639 logits are also passed to the FDWE linear heads; the 2-fish example accepts 2/2 species and gives 351 g total vs 430 g true (-18.4%). General mode remains candidate-only."
+  },
+  {
+   "id": "species_support_gate",
+   "status": "done",
+   "evidence": "species-support.js gates general FC acceptance on independently validated entries. No general FC class currently meets precision>=95%, so the general page does not auto-accept unvalidated species; LWR availability remains a separate field."
+  }
+ ],
+ "not_met": [
+  "General-domain automatic species recognition is still not solved: Ifremer T. trachurus crops are 0/49 for official retrieval, official FC and the deployed ONNX. The site keeps them as candidates/unknown.",
+  "FDWE end-to-end detection recall is only 58.4% (precision 83.9%); missed fish make the complete-batch total error 28.4% (P90 55.1%, bias -15.3%), above the suggested <=20% target.",
+  "The FDWE per-fish weight MAPE with automatic detector boxes is 26.9%, just above the suggested <=25% target (GT boxes: 21.4%).",
+  "The 90% prediction interval (sigma_log 0.2236 calibrated on val) covers 85.3% of GT-box test residuals; it is not yet a verified 90% interval. End-to-end coverage was not separately recalibrated for detector-box errors.",
+  "Index/track dedup still has no independent tracking ground truth (IDF1/HOTA). The 10s Ifremer clip yields 74 candidate entities for 12 samples, mostly tracklet fragments; this is reported, not counted as 74 unique fish.",
+  "The released FDWE Detection-Weight2.pt could not be reproduced (see evidence). The positive FDWE result uses a different, documented baseline trained on the FDWE labels.",
+  "A deployment performance matrix (cold start, model download, other devices/browsers) is not complete. The 15 s/12-sample run met 60 s on this development machine (41.2 s), but that is not a production guarantee."
+ ],
+ "metrics": {
+  "regressions": {
+   "allPassed": true,
+   "cases": 9,
+   "file": "upload-regressions-results.json"
+  },
+  "classifier_reference": {
+   "bass_n": 15,
+   "bass_official_retrieval_top1": 1,
+   "bass_official_fc_top1": 9,
+   "bass_site_onnx_top1": 8,
+   "ifremer_n": 49,
+   "ifremer_official_retrieval_top1": 0,
+   "ifremer_official_fc_top1": 0,
+   "ifremer_site_onnx_top1": 0,
+   "file": "fishial-classifier-comparison.json"
+  },
+  "fdwe_gt_boxes": {
+   "species_top1": 0.9289,
+   "weight_mape": 0.2136,
+   "weight_mae_g": 28.5,
+   "batch_mae_rel": 0.1578,
+   "batch_p90_rel": 0.3319,
+   "interval90_coverage": 0.8528
+  },
+  "fdwe_end_to_end_fishial_detector": {
+   "n_images": 99,
+   "n_gt": 197,
+   "n_det": 137,
+   "n_matched": 115,
+   "recall": 0.5838,
+   "precision": 0.8394,
+   "species_top1_matched": 0.913,
+   "weight_mape_matched": 0.2695,
+   "weight_mae_matched_g": 40.0,
+   "batch_mae_rel": 0.2844,
+   "batch_p90_rel": 0.5515,
+   "batch_bias": -0.1535,
+   "file": "fdwe-e2e-report.json"
+  },
+  "detection_sweep": {
+   "baseline_conf025": {
+    "recall": 0.5888,
+    "precision": 0.8467
+   },
+   "conf010": {
+    "recall": 0.6144,
+    "precision": 0.7764
+   },
+   "conf005": {
+    "recall": 0.6447,
+    "precision": 0.7299
+   },
+   "tile2_conf025": {
+    "recall": 0.6746,
+    "precision": 0.5707
+   },
+   "tile2_conf010": {
+    "recall": 0.6853,
+    "precision": 0.486
+   },
+   "deployed": "conf 0.25, no tiling (precision-oriented)",
+   "file": "fishial-detection-sweep.json"
+  },
+  "performance": {
+   "environment": "Windows 11, Chrome headless, ONNX Runtime Web WASM (WebGPU exposed), local HTTP server",
+   "models_load_ms": 2334,
+   "classifier_load_ms": 291,
+   "fdwe_live_image_warm_ms": [
+    1461,
+    1501
+   ],
+   "fdwe_live_image_first_ms": 4254,
+   "upload_detect_boxes_ms": 1033,
+   "upload_classify_639_ms": 344,
+   "upload_detect_seg_ms": 2173,
+   "ifremer_10s_12samples_s": 46.8,
+   "aruco_5s_10samples_s": 25.9,
+   "target_15s_60s": "met in this development environment (15 s, 12 samples: 40.4 s); cold start, network/model download and other devices are not covered. 0 entities were weighable because the clip has no physical scale and the target species are not accepted.",
+   "ifremer_15s_12samples_s": 41.2
+  },
+  "checkpoint": {
+   "sha256": "92f858b2753820447e0950607a152f6a1951bfc9ca52f4818d88e45a664ed1e8",
+   "constant_image_max_score": [
+    0.892,
+    0.883,
+    0.869
+   ],
+   "constant_image_class": "plaice",
+   "bn_counters_unique": [
+    1.0
+   ],
+   "file": "fdwe-checkpoint-diagnostic.json"
+  },
+  "upload_fdwe_example": {
+   "image": "2021_04_01_wageningen_1314",
+   "n": 2,
+   "accepted": 2,
+   "pred_total_g": 351,
+   "true_total_g": 430,
+   "rel_err": -0.184
+  }
+ },
+ "artifacts": {
+  "homepage_live_module": "fdwe-live.js",
+  "fdwe_heads": "fdwe-heads.js",
+  "direct_weight_table": "direct-weight-data.js",
+  "precomputed_scene": "assets/fdwe/scene-fdwe.json",
+  "regression_test": "../tests/upload-regressions.test.cjs",
+  "official_reference_reimplementation": "../tools/fishial_reference.py",
+  "fdwe_checkpoint_loader": "../tools/fdwe_infer.py",
+  "fdwe_heads_training": "../tools/export_fdwe_heads.py",
+  "fdwe_e2e_eval": "../tools/eval_fdwe_e2e.py"
+ },
+ "honesty_notes": [
+  "No true species/weight is read by the detector/classifier/regressor. Truth is copied only after prediction for scoring/display.",
+  "The FDWE positive demo is a fixed-camera in-domain result; it is not presented as generalization to arbitrary underwater video.",
+  "The Ifremer scene remains a detection/tracking/classifier-candidate demo with no physical scale and no weight.",
+  "The paper's FDWE metrics are not claimed as site metrics; the site's metrics are independently computed on the official test split."
+ ]
+}

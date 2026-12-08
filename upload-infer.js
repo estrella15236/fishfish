@@ -40,6 +40,7 @@
 
   let detSession = null, segSession = null, legacySession = null;
   let clsSession = null, clsLabels = null, clsLoading = null;
+  let clsError = null, modelError = null;
   let arDetectors = [];   // 同时支持 DICT_ARUCO_ORIGINAL（demo/文献卡）与 ARUCO_MIP_36h12
   let detections = [];        // {x1,y1,x2,y2,score,mask,bw,bh,pxPerProto,maskX0,maskY0}
   let scaleMmPerPx = null;    // 像素 -> 毫米（无 homography 时的兜底）
@@ -347,12 +348,14 @@
       await segSession.run({ [segSession.inputNames[0]]: new ort.Tensor("float32", new Float32Array(3 * SEG_IMG * SEG_IMG), [1, 3, SEG_IMG, SEG_IMG]) });
       status.textContent = "模型就绪（Fishial 检测+分割）" + (videoNotes ? "；" + videoNotes : "");
     } catch (e) {
+      modelError = e && e.message ? e.message : String(e);
       console.warn("Fishial 模型加载失败，改用旧模型", e);
       status.textContent = "Fishial 加载失败，回退旧模型…";
       try {
         await ensureLegacy();
         status.textContent = "已回退旧分割模型（Fishial 加载失败）";
       } catch (e2) {
+        modelError = e2 && e2.message ? e2.message : String(e2);
         status.textContent = "模型加载失败：" + e2.message;
         console.error(e2);
         modelsPromise = null;
@@ -797,8 +800,9 @@
         const base = window.FISHFISH_MODEL_BASE || "";
         if (!clsLabels) clsLabels = await (await fetch(base + "models/fishial-cls-v9.2-labels.json")).json();
         clsSession = await loadOnnx("models/fishial-cls-v9.2-fp16.onnx", "Fishial 鱼种分类");
+        clsError = null;
         return true;
-      } catch (e) { console.warn("鱼种分类模型加载失败", e); clsSession = null; return false; }
+      } catch (e) { console.warn("鱼种分类模型加载失败", e); clsSession = null; clsError = e && e.message ? e.message : String(e); return false; }
       finally { clsLoading = null; }
     })();
     return clsLoading;
@@ -810,7 +814,7 @@
     for (let i = 0; i < a.length; i++) e[i] /= s;
     return e;
   }
-  async function classifyCrop(cv, box) {
+  async function runClassifierLogits(cv, box) {
     if (!clsSession || !clsLabels) return null;
     const x1 = Math.max(0, Math.round(box.x1)), y1 = Math.max(0, Math.round(box.y1));
     const x2 = Math.min(cv.width, Math.round(box.x2)), y2 = Math.min(cv.height, Math.round(box.y2));
@@ -828,20 +832,41 @@
     }
     try {
       const out = await clsSession.run({ input: new ort.Tensor("float32", data, [1, 3, 224, 224]) });
-      const logits = out[Object.keys(out)[0]].data;
-      const p = softmax(logits);
-      const idx = Array.from(p.keys()).sort((a, b) => p[b] - p[a]).slice(0, 5);
-      return idx.map(i => ({ name: clsLabels[String(i)] || String(i), prob: p[i] }));
+      return out[Object.keys(out)[0]].data;
     } catch (e) { console.warn("鱼种分类推理失败", e); return null; }
+  }
+  async function classifyLogits(cv, box) { return runClassifierLogits(cv, box); }
+  async function classifyCrop(cv, box) {
+    const logits = await runClassifierLogits(cv, box);
+    if (!logits) return null;
+    const p = softmax(logits);
+    const idx = Array.from(p.keys()).sort((a, b) => p[b] - p[a]).slice(0, 5);
+    const out = idx.map(i => ({ name: clsLabels[String(i)] || String(i), prob: p[i] }));
+    out.logits = logits;
+    return out;
   }
   async function classifyDet(d) { return classifyCrop(canvas, d); }
   function speciesDecision(probs) {
     if (!probs || !probs.length) return null;
     const a = probs[0], b = probs[1] || { prob: 0 };
-    // 只有本站有长重参数、且 top1/top2 间隔足够时才自动接受；否则保留候选但标不确定。
+    // 物种判断与「是否有长重公式」解耦：分类是否接受只看模型输出；
+    // supported/weightEligible 只描述后续估重是否具备模型，不再反过来抹掉鱼种。
     const lw = LWR.find(x => x.sci === a.name);
-    const accept = !!lw && a.prob >= 0.04 && a.prob >= 1.7 * (b.prob || 0);
-    return { name: a.name, prob: a.prob, margin: a.prob - (b.prob || 0), accepted: accept, supported: !!lw, top: probs };
+    const support = window.FISHFISH_SPECIES_SUPPORT && window.FISHFISH_SPECIES_SUPPORT.entries
+      ? window.FISHFISH_SPECIES_SUPPORT.entries[a.name] : null;
+    // Species acceptance is gated by an independently validated support entry,
+    // not by the existence of an LWR row. No general FC class currently meets
+    // the precision target, so most results stay candidates.
+    const accept = !!(support && support.autoAccept)
+      && a.prob >= (support.minProb != null ? support.minProb : 0.05)
+      && a.prob >= (support.minMargin != null ? support.minMargin : 1.7) * (b.prob || 0);
+    return {
+      name: a.name, prob: a.prob, margin: a.prob - (b.prob || 0),
+      accepted: accept, supported: !!lw, weightEligible: !!lw,
+      support: support || null, supportStatus: support ? (support.autoAccept ? "validated_auto" : "validated_review") : "unlisted",
+      scoreMeaning: "raw_softmax", modelVersion: "fishial-cls-v9.2-fc",
+      top: probs
+    };
   }
 
   async function analyzeVideo(local = false) {
@@ -1128,6 +1153,16 @@
   }
 
   // ---------- 比例尺（ArUco homography + 手动）----------
+  function pipelineStatus() {
+    return {
+      detector: !!(detSession || legacySession),
+      classifier: !!clsSession,
+      classifierError: clsError,
+      modelError: modelError,
+      classifierVersion: "fishial-cls-v9.2-fc"
+    };
+  }
+
   function resetCalibration() {
     arucoH = null; scaleMmPerPx = null; scaleSource = null; rulerFit = null; refCenter = null;
     manualPts = []; manualMode = false; rectPts = []; rulerPts = []; laserPts = [];
@@ -1768,18 +1803,20 @@
     const out = [];
     if (d.score < 0.5) out.push({ level: "warn", text: `检测置信度较低（${(d.score * 100).toFixed(0)}%）` });
     // 掩膜触碰裁切边界 → 鱼体可能被截断或连到画面外
-    let touch = 0;
-    for (let x = 0; x < d.bw; x++) { if (d.mask[x]) touch++; if (d.mask[(d.bh - 1) * d.bw + x]) touch++; }
-    for (let y = 0; y < d.bh; y++) { if (d.mask[y * d.bw]) touch++; if (d.mask[y * d.bw + d.bw - 1]) touch++; }
-    if (touch > 0.05 * (d.bw + d.bh)) out.push({ level: "block", text: "鱼体掩膜触到裁切边界：可能被画面截断或与其他物体粘连" });
+    if (d.mask && d.bw && d.bh) {
+      let touch = 0;
+      for (let x = 0; x < d.bw; x++) { if (d.mask[x]) touch++; if (d.mask[(d.bh - 1) * d.bw + x]) touch++; }
+      for (let y = 0; y < d.bh; y++) { if (d.mask[y * d.bw]) touch++; if (d.mask[y * d.bw + d.bw - 1]) touch++; }
+      if (touch > 0.05 * (d.bw + d.bh)) out.push({ level: "block", text: "鱼体掩膜触到裁切边界：可能被画面截断或与其他物体粘连" });
+    }
     // 与其他检测框重叠
     for (let j = 0; j < dets.length; j++) {
-      if (j !== idx && boxIoU(d, dets[j]) > 0.15) { out.push({ level: "block", text: "与其他鱼重叠，长度不可信，请让鱼分开摆放" }); break; }
+      if (j !== idx && dets[j] !== d && boxIoU(d, dets[j]) > 0.15) { out.push({ level: "block", text: "与其他鱼重叠，长度不可信，请让鱼分开摆放" }); break; }
     }
     // 鱼体贴着画面边缘
     const m = 3;
     if (d.x1 <= m || d.y1 <= m || d.x2 >= W - m || d.y2 >= H - m) out.push({ level: "block", text: "鱼体贴到画面边缘，可能不完整" });
-    if (d.pxPerProto !== 1) out.push({ level: "warn", text: "使用旧模型（fallback），掩膜分辨率较低" });
+    if (d.pxPerProto != null && d.pxPerProto !== 1) out.push({ level: "warn", text: "使用旧模型（fallback），掩膜分辨率较低" });
     if (lastQuality) {
       if (lastQuality.sharp < 30) out.push({ level: "warn", text: "画面模糊或水体浑浊，体长误差会增大" });
       if (lastQuality.contrast < 20) out.push({ level: "warn", text: "画面对比度过低" });
@@ -1975,7 +2012,7 @@
   }
 
   // 供演示页“用实时算法重跑”调用
-  window.FishCore = { ensureModels, ensureClassifier, classifyCrop, classifyDet, speciesDecision, qualityChecksFor, resetCalibration, detectOnCanvas, detectBoxesOnCanvas, findAruco, homographyFromRect, measure, LWR, applyHomography, solveHomography, fitRuler, traceContour, fishGeometry, shapeMetrics, detLengthMm, scaleErrorFrac };
+  window.FishCore = { ensureModels, ensureClassifier, classifyCrop, classifyLogits, classifyDet, speciesDecision, pipelineStatus, qualityChecksFor, resetCalibration, detectOnCanvas, detectBoxesOnCanvas, findAruco, homographyFromRect, measure, LWR, applyHomography, solveHomography, fitRuler, traceContour, fishGeometry, shapeMetrics, detLengthMm, scaleErrorFrac };
   window.FishUpload = {
     async loadFromUrl(url, name) {
       status.textContent = "正在载入演示视频…";

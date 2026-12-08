@@ -1,0 +1,2166 @@
+{
+ "bass": {
+  "n": 15,
+  "stats": {
+   "ref_ret": 1,
+   "ref_fc": 9,
+   "onnx": 8
+  },
+  "rows": [
+   {
+    "name": "red-tag-source-1833.png",
+    "ref_retrieval": [],
+    "ref_fc": [
+     [
+      "Pomadasys commersonnii",
+      0.08786486352338273
+     ],
+     [
+      "Dicentrarchus labrax",
+      0.06804912148228688
+     ],
+     [
+      "Menticirrhus littoralis",
+      0.033257586495790914
+     ]
+    ],
+    "onnx": [
+     [
+      "Pomadasys commersonnii",
+      0.09031554733701809
+     ],
+     [
+      "Dicentrarchus labrax",
+      0.06261058867571596
+     ],
+     [
+      "Menticirrhus littoralis",
+      0.02799658788712691
+     ]
+    ]
+   },
+   {
+    "name": "red-tag-source-1834.png",
+    "ref_retrieval": [
+     [
+      "Dicentrarchus labrax",
+      0.8028959035873413
+     ]
+    ],
+    "ref_fc": [
+     [
+      "Dicentrarchus labrax",
+      0.19634865774157068
+     ],
+     [
+      "Sphyraena barracuda",
+      0.048968542800160164
+     ],
+     [
+      "Pomadasys commersonnii",
+      0.04061195327962494
+     ]
+    ],
+    "onnx": [
+     [
+      "Dicentrarchus labrax",
+      0.15773457007057795
+     ],
+     [
+      "Sphyraena barracuda",
+      0.047309518353822584
+     ],
+     [
+      "Hypophthalmichthys molitrix",
+      0.044249029038529716
+     ]
+    ]
+   },
+   {
+    "name": "red-tag-source-1835.png",
+    "ref_retrieval": [],
+    "ref_fc": [
+     [
+      "Dicentrarchus labrax",
+      0.09548947474948256
+     ],
+     [
+      "Pomadasys commersonnii",
+      0.04823926412712543
+     ],
+     [
+      "Menticirrhus littoralis",
+      0.046296047182161
+     ]
+    ],
+    "onnx": [
+     [
+      "Dicentrarchus labrax",
+      0.0856983173285842
+     ],
+     [
+      "Menticirrhus littoralis",
+      0.04886794407897841
+     ],
+     [
+      "Pomadasys commersonnii",
+      0.048169701265002786
+     ]
+    ]
+   },
+   {
+    "name": "red-tag-source-1836.png",
+    "ref_retrieval": [],
+    "ref_fc": [
+     [
+      "Dicentrarchus labrax",
+      0.055493047077035826
+     ],
+     [
+      "Pomadasys commersonnii",
+      0.044087263515935074
+     ],
+     [
+      "Ctenopharyngodon idella",
+      0.03529865606173552
+     ]
+    ],
+    "onnx": [
+     [
+      "Dicentrarchus labrax",
+      0.045884414973186564
+     ],
+     [
+      "Ctenopharyngodon idella",
+      0.0432072279444327
+     ],
+     [
+      "Menticirrhus littoralis",
+      0.038121391264389806
+     ]
+    ]
+   },
+   {
+    "name": "red-tag-source-1837.png",
+    "ref_retrieval": [],
+    "ref_fc": [
+     [
+      "Dicentrarchus labrax",
+      0.05044759337327238
+     ],
+     [
+      "Hypophthalmichthys molitrix",
+      0.03682958397563175
+     ],
+     [
+      "Ctenopharyngodon idella",
+      0.03511865244831009
+     ]
+    ],
+    "onnx": [
+     [
+      "Hypophthalmichthys molitrix",
+      0.045561598001836574
+     ],
+     [
+      "Sphyraena barracuda",
+      0.043823557400184183
+     ],
+     [
+      "Dicentrarchus labrax",
+      0.03758894746128645
+     ]
+    ]
+   },
+   {
+    "name": "red-tag-source-1838.png",
+    "ref_retrieval": [],
+    "ref_fc": [
+     [
+      "Hypophthalmichthys molitrix",
+      0.10348530407545836
+     ],
+     [
+      "Pomatomus saltatrix",
+      0.08435375276967715
+     ],
+     [
+      "Dicentrarchus labrax",
+      0.028163674369863712
+     ]
+    ],
+    "onnx": [
+     [
+      "Hypophthalmichthys molitrix",
+      0.10461574741813996
+     ],
+     [
+      "Pomatomus saltatrix",
+      0.10051107308030804
+     ],
+     [
+      "Dicentrarchus labrax",
+      0.02724722528552085
+     ]
+    ]
+   },
+   {
+    "name": "red-tag-source-1839.png",
+    "ref_retrieval": [],
+    "ref_fc": [
+     [
+      "Dicentrarchus labrax",
+      0.053660573585587845
+     ],
+     [
+      "Menticirrhus littoralis",
+      0.03137468297043837
+     ],
+     [
+      "Hypophthalmichthys molitrix",
+      0.028722305161582924
+     ]
+    ],
+    "onnx": [
+     [
+      "Dicentrarchus labrax",
+      0.043747658654307686
+     ],
+     [
+      "Pomadasys commersonnii",
+      0.025864528413083922
+     ],
+     [
+      "Menticirrhus littoralis",
+      0.025760221869985722
+     ]
+    ]
+   },
+   {
+    "name": "red-tag-source-1840.png",
+    "ref_retrieval": [],
+    "ref_fc": [
+     [
+      "Hypophthalmichthys molitrix",
+      0.03877006933887591
+     ],
+     [
+      "Dicentrarchus labrax",
+      0.028715731186782657
+     ],
+     [
+      "Sphyraena barracuda",
+      0.025597597356004118
+     ]
+    ],
+    "onnx": [
+     [
+      "Hypophthalmichthys molitrix",
+      0.043667941164565474
+     ],
+     [
+      "Pomatomus saltatrix",
+      0.030415426363885882
+     ],
+     [
+      "Sphyraena barracuda",
+      0.028368983408123355
+     ]
+    ]
+   },
+   {
+    "name": "red-tag-source-1841.png",
+    "ref_retrieval": [],
+    "ref_fc": [
+     [
+      "Pomatomus saltatrix",
+      0.04611276366148598
+     ],
+     [
+      "Hypophthalmichthys molitrix",
+      0.037697423467372315
+     ],
+     [
+      "Dicentrarchus labrax",
+      0.032107232885128685
+     ]
+    ],
+    "onnx": [
+     [
+      "Pomatomus saltatrix",
+      0.039988936201154235
+     ],
+     [
+      "Dicentrarchus labrax",
+      0.03169234620975241
+     ],
+     [
+      "Sphyraena barracuda",
+      0.0300618709876519
+     ]
+    ]
+   },
+   {
+    "name": "red-tag-source-1842.png",
+    "ref_retrieval": [],
+    "ref_fc": [
+     [
+      "Dicentrarchus labrax",
+      0.11446053909191399
+     ],
+     [
+      "Hypophthalmichthys molitrix",
+      0.08840237431177836
+     ],
+     [
+      "Bidyanus bidyanus",
+      0.021643651985565854
+     ]
+    ],
+    "onnx": [
+     [
+      "Dicentrarchus labrax",
+      0.10999980516745585
+     ],
+     [
+      "Hypophthalmichthys molitrix",
+      0.07341901130431124
+     ],
+     [
+      "Pomadasys commersonnii",
+      0.027303424174425737
+     ]
+    ]
+   },
+   {
+    "name": "red-tag-source-1843.png",
+    "ref_retrieval": [],
+    "ref_fc": [
+     [
+      "Pomatomus saltatrix",
+      0.13131733123359132
+     ],
+     [
+      "Dicentrarchus labrax",
+      0.04664390651254173
+     ],
+     [
+      "Hypophthalmichthys molitrix",
+      0.044838038051532
+     ]
+    ],
+    "onnx": [
+     [
+      "Pomatomus saltatrix",
+      0.11865795756985979
+     ],
+     [
+      "Dicentrarchus labrax",
+      0.04035542936083335
+     ],
+     [
+      "Hypophthalmichthys molitrix",
+      0.03922243830630072
+     ]
+    ]
+   },
+   {
+    "name": "red-tag-source-1844.png",
+    "ref_retrieval": [],
+    "ref_fc": [
+     [
+      "Dicentrarchus labrax",
+      0.07824656463147266
+     ],
+     [
+      "Pomatomus saltatrix",
+      0.06583831426808544
+     ],
+     [
+      "Pomadasys commersonnii",
+      0.046394462685562035
+     ]
+    ],
+    "onnx": [
+     [
+      "Pomatomus saltatrix",
+      0.10760855190944991
+     ],
+     [
+      "Dicentrarchus labrax",
+      0.05429571290242444
+     ],
+     [
+      "Pomadasys commersonnii",
+      0.04777546610775536
+     ]
+    ]
+   },
+   {
+    "name": "red-tag-source-1845.png",
+    "ref_retrieval": [],
+    "ref_fc": [
+     [
+      "Dicentrarchus labrax",
+      0.06345921899737683
+     ],
+     [
+      "Pomadasys commersonnii",
+      0.0435881974166052
+     ],
+     [
+      "Menticirrhus littoralis",
+      0.036372773421336844
+     ]
+    ],
+    "onnx": [
+     [
+      "Dicentrarchus labrax",
+      0.06018601108602432
+     ],
+     [
+      "Pomadasys commersonnii",
+      0.039972952718668325
+     ],
+     [
+      "Menticirrhus littoralis",
+      0.03687005297495677
+     ]
+    ]
+   },
+   {
+    "name": "red-tag-source-1846.png",
+    "ref_retrieval": [],
+    "ref_fc": [
+     [
+      "Dicentrarchus labrax",
+      0.07680120648390244
+     ],
+     [
+      "Hypophthalmichthys molitrix",
+      0.043994263776247336
+     ],
+     [
+      "Menticirrhus littoralis",
+      0.0351920453704547
+     ]
+    ],
+    "onnx": [
+     [
+      "Dicentrarchus labrax",
+      0.057091241977745476
+     ],
+     [
+      "Hypophthalmichthys molitrix",
+      0.03826098877222119
+     ],
+     [
+      "Pomatomus saltatrix",
+      0.033132290777036826
+     ]
+    ]
+   },
+   {
+    "name": "red-tag-source-1847.png",
+    "ref_retrieval": [],
+    "ref_fc": [
+     [
+      "Ctenopharyngodon idella",
+      0.03521560623507886
+     ],
+     [
+      "Barbus barbus",
+      0.033230964369817345
+     ],
+     [
+      "Menticirrhus littoralis",
+      0.030527381748814923
+     ]
+    ],
+    "onnx": [
+     [
+      "Dicentrarchus labrax",
+      0.03209729179432218
+     ],
+     [
+      "Barbus barbus",
+      0.03192695486053522
+     ],
+     [
+      "Ctenopharyngodon idella",
+      0.030833369603324712
+     ]
+    ]
+   }
+  ]
+ },
+ "ifremer": {
+  "n": 49,
+  "stats": {
+   "ref_ret": 0,
+   "ref_fc": 0,
+   "onnx": 0
+  },
+  "rows": [
+   {
+    "name": "ifremer-trawl-10s.mp4@9.8",
+    "ref_retrieval": [],
+    "ref_fc": [
+     [
+      "Seriola dumerili",
+      0.10972898515816083
+     ],
+     [
+      "Seriola rivoliana",
+      0.10823163837887444
+     ],
+     [
+      "Lichia amia",
+      0.03232313922507833
+     ]
+    ],
+    "onnx": [
+     [
+      "Seriola rivoliana",
+      0.09571673249259595
+     ],
+     [
+      "Seriola dumerili",
+      0.0868459198425102
+     ],
+     [
+      "Lichia amia",
+      0.028646823413721444
+     ]
+    ]
+   },
+   {
+    "name": "ifremer-trawl-10s.mp4@0.0",
+    "ref_retrieval": [],
+    "ref_fc": [
+     [
+      "Sphyraena barracuda",
+      0.05680287424829649
+     ],
+     [
+      "Sphyraena viridensis",
+      0.0350198743553849
+     ],
+     [
+      "Tylosurus crocodilus",
+      0.03393532161665597
+     ]
+    ],
+    "onnx": [
+     [
+      "Sphyraena barracuda",
+      0.05365654347428469
+     ],
+     [
+      "Tylosurus crocodilus",
+      0.03203435472256689
+     ],
+     [
+      "Sphyraena viridensis",
+      0.031105643054757017
+     ]
+    ]
+   },
+   {
+    "name": "ifremer-trawl-10s.mp4@0.2",
+    "ref_retrieval": [],
+    "ref_fc": [
+     [
+      "Sphyraena barracuda",
+      0.0349009438399503
+     ],
+     [
+      "Chitala ornata",
+      0.02619153344631049
+     ],
+     [
+      "Prionace glauca",
+      0.01881840891464667
+     ]
+    ],
+    "onnx": [
+     [
+      "Sphyraena barracuda",
+      0.03205908393797011
+     ],
+     [
+      "Chitala ornata",
+      0.027660969082113837
+     ],
+     [
+      "Prionace glauca",
+      0.017471119930965798
+     ]
+    ]
+   },
+   {
+    "name": "ifremer-trawl-10s.mp4@0.4",
+    "ref_retrieval": [],
+    "ref_fc": [
+     [
+      "Scomber japonicus",
+      0.06691006650761974
+     ],
+     [
+      "Sphyraena viridensis",
+      0.04929023041756815
+     ],
+     [
+      "Tylosurus crocodilus",
+      0.03584069552911282
+     ]
+    ],
+    "onnx": [
+     [
+      "Scomber japonicus",
+      0.06543781086782129
+     ],
+     [
+      "Sphyraena viridensis",
+      0.043472423033003985
+     ],
+     [
+      "Tylosurus crocodilus",
+      0.03516304806718182
+     ]
+    ]
+   },
+   {
+    "name": "ifremer-trawl-10s.mp4@0.6",
+    "ref_retrieval": [],
+    "ref_fc": [
+     [
+      "Decapterus macarellus",
+      0.12905511838456502
+     ],
+     [
+      "Trachurus symmetricus",
+      0.10166152064882257
+     ],
+     [
+      "Trachurus novaezelandiae",
+      0.07855947022194308
+     ]
+    ],
+    "onnx": [
+     [
+      "Decapterus macarellus",
+      0.10586573658646675
+     ],
+     [
+      "Trachurus symmetricus",
+      0.1031479618082317
+     ],
+     [
+      "Trachurus novaezelandiae",
+      0.07608610063380868
+     ]
+    ]
+   },
+   {
+    "name": "ifremer-trawl-10s.mp4@0.8",
+    "ref_retrieval": [],
+    "ref_fc": [
+     [
+      "Decapterus macarellus",
+      0.31421562804536346
+     ],
+     [
+      "Selar crumenophthalmus",
+      0.1009637139515135
+     ],
+     [
+      "Trachurus symmetricus",
+      0.043776604672357104
+     ]
+    ],
+    "onnx": [
+     [
+      "Decapterus macarellus",
+      0.2971592563493076
+     ],
+     [
+      "Selar crumenophthalmus",
+      0.10310470586262359
+     ],
+     [
+      "Trachurus symmetricus",
+      0.04591784113368846
+     ]
+    ]
+   },
+   {
+    "name": "ifremer-trawl-10s.mp4@1.0",
+    "ref_retrieval": [],
+    "ref_fc": [
+     [
+      "Decapterus macarellus",
+      0.49580147003452824
+     ],
+     [
+      "Boops boops",
+      0.07742230308074674
+     ],
+     [
+      "Scomberomorus regalis",
+      0.06574283828722428
+     ]
+    ],
+    "onnx": [
+     [
+      "Decapterus macarellus",
+      0.4728778195323583
+     ],
+     [
+      "Boops boops",
+      0.07502341380605068
+     ],
+     [
+      "Scomberomorus regalis",
+      0.069284609951706
+     ]
+    ]
+   },
+   {
+    "name": "ifremer-trawl-10s.mp4@1.2",
+    "ref_retrieval": [],
+    "ref_fc": [
+     [
+      "Selar crumenophthalmus",
+      0.1424893548409514
+     ],
+     [
+      "Trachurus symmetricus",
+      0.11311987178853534
+     ],
+     [
+      "Decapterus macarellus",
+      0.08271022225013411
+     ]
+    ],
+    "onnx": [
+     [
+      "Selar crumenophthalmus",
+      0.13567765359633524
+     ],
+     [
+      "Trachurus symmetricus",
+      0.11033313681816631
+     ],
+     [
+      "Decapterus macarellus",
+      0.07394200357468016
+     ]
+    ]
+   },
+   {
+    "name": "ifremer-trawl-10s.mp4@1.4",
+    "ref_retrieval": [],
+    "ref_fc": [
+     [
+      "Decapterus macarellus",
+      0.25549696096396357
+     ],
+     [
+      "Clupea harengus",
+      0.084930843500668
+     ],
+     [
+      "Trachurus symmetricus",
+      0.08248380379672358
+     ]
+    ],
+    "onnx": [
+     [
+      "Decapterus macarellus",
+      0.21386228380072067
+     ],
+     [
+      "Clupea harengus",
+      0.106408665947938
+     ],
+     [
+      "Trachurus symmetricus",
+      0.07949710839050535
+     ]
+    ]
+   },
+   {
+    "name": "ifremer-trawl-10s.mp4@1.6",
+    "ref_retrieval": [
+     [
+      "Trachurus symmetricus",
+      0.8023560047149658
+     ]
+    ],
+    "ref_fc": [
+     [
+      "Decapterus macarellus",
+      0.16662066762125666
+     ],
+     [
+      "Trachurus symmetricus",
+      0.10049719487143523
+     ],
+     [
+      "Trachurus novaezelandiae",
+      0.08254624407278877
+     ]
+    ],
+    "onnx": [
+     [
+      "Decapterus macarellus",
+      0.13196476417637398
+     ],
+     [
+      "Trachurus symmetricus",
+      0.10128293961878786
+     ],
+     [
+      "Trachurus novaezelandiae",
+      0.07760620188037697
+     ]
+    ]
+   },
+   {
+    "name": "ifremer-trawl-10s.mp4@1.8",
+    "ref_retrieval": [
+     [
+      "Trachurus symmetricus",
+      0.8125156164169312
+     ]
+    ],
+    "ref_fc": [
+     [
+      "Trachurus symmetricus",
+      0.13766260931158966
+     ],
+     [
+      "Trachurus novaezelandiae",
+      0.08842121086730466
+     ],
+     [
+      "Trachurus trachurus",
+      0.0321426727524837
+     ]
+    ],
+    "onnx": [
+     [
+      "Trachurus symmetricus",
+      0.14741889779969547
+     ],
+     [
+      "Trachurus novaezelandiae",
+      0.08244779601684948
+     ],
+     [
+      "Scomber japonicus",
+      0.032337758531266914
+     ]
+    ]
+   },
+   {
+    "name": "ifremer-trawl-10s.mp4@2.0",
+    "ref_retrieval": [],
+    "ref_fc": [
+     [
+      "Selar crumenophthalmus",
+      0.07478479661661781
+     ],
+     [
+      "Seriola dumerili",
+      0.031038272288503154
+     ],
+     [
+      "Caranx crysos",
+      0.030420598541356633
+     ]
+    ],
+    "onnx": [
+     [
+      "Selar crumenophthalmus",
+      0.07584859159896287
+     ],
+     [
+      "Caranx crysos",
+      0.03327247352080101
+     ],
+     [
+      "Pomatomus saltatrix",
+      0.029344763718316264
+     ]
+    ]
+   },
+   {
+    "name": "ifremer-trawl-10s.mp4@2.2",
+    "ref_retrieval": [],
+    "ref_fc": [
+     [
+      "Clupea harengus",
+      0.1098667422411205
+     ],
+     [
+      "Trachurus novaezelandiae",
+      0.05088659951857234
+     ],
+     [
+      "Selar crumenophthalmus",
+      0.03798677680153321
+     ]
+    ],
+    "onnx": [
+     [
+      "Clupea harengus",
+      0.09229345054847728
+     ],
+     [
+      "Trachurus novaezelandiae",
+      0.05027996153957382
+     ],
+     [
+      "Selar crumenophthalmus",
+      0.03871083796700001
+     ]
+    ]
+   },
+   {
+    "name": "ifremer-trawl-10s.mp4@2.4",
+    "ref_retrieval": [],
+    "ref_fc": [
+     [
+      "Scomber japonicus",
+      0.08225413501532786
+     ],
+     [
+      "Scomberoides lysan",
+      0.07971650387621768
+     ],
+     [
+      "Caranx crysos",
+      0.07204918529100059
+     ]
+    ],
+    "onnx": [
+     [
+      "Scomber japonicus",
+      0.09677483788455533
+     ],
+     [
+      "Scomberoides lysan",
+      0.07814494502015058
+     ],
+     [
+      "Caranx crysos",
+      0.07106360753128634
+     ]
+    ]
+   },
+   {
+    "name": "ifremer-trawl-10s.mp4@0.0",
+    "ref_retrieval": [],
+    "ref_fc": [
+     [
+      "Decapterus macarellus",
+      0.19358461599295018
+     ],
+     [
+      "Sarda sarda",
+      0.10107240696365823
+     ],
+     [
+      "Pomatomus saltatrix",
+      0.08360199770082084
+     ]
+    ],
+    "onnx": [
+     [
+      "Decapterus macarellus",
+      0.20848991979927842
+     ],
+     [
+      "Sarda sarda",
+      0.08383214553931238
+     ],
+     [
+      "Pomatomus saltatrix",
+      0.08147680345038803
+     ]
+    ]
+   },
+   {
+    "name": "ifremer-trawl-10s.mp4@0.2",
+    "ref_retrieval": [
+     [
+      "Decapterus macarellus",
+      0.8142765641212464
+     ],
+     [
+      "Selar crumenophthalmus",
+      0.8116814374923706
+     ]
+    ],
+    "ref_fc": [
+     [
+      "Decapterus macarellus",
+      0.45521961861303484
+     ],
+     [
+      "Selar crumenophthalmus",
+      0.38678723618714417
+     ],
+     [
+      "Trachurus symmetricus",
+      0.01890617145109156
+     ]
+    ],
+    "onnx": [
+     [
+      "Decapterus macarellus",
+      0.4281203404115933
+     ],
+     [
+      "Selar crumenophthalmus",
+      0.4126786766133483
+     ],
+     [
+      "Trachurus symmetricus",
+      0.02347648156899268
+     ]
+    ]
+   },
+   {
+    "name": "ifremer-trawl-10s.mp4@0.4",
+    "ref_retrieval": [
+     [
+      "Selar crumenophthalmus",
+      0.8284267544746399
+     ]
+    ],
+    "ref_fc": [
+     [
+      "Selar crumenophthalmus",
+      0.5002465383231702
+     ],
+     [
+      "Decapterus macarellus",
+      0.12280979897018703
+     ],
+     [
+      "Caranx crysos",
+      0.08199755709865172
+     ]
+    ],
+    "onnx": [
+     [
+      "Selar crumenophthalmus",
+      0.551489223031583
+     ],
+     [
+      "Caranx crysos",
+      0.09880662636396188
+     ],
+     [
+      "Decapterus macarellus",
+      0.0788905752995532
+     ]
+    ]
+   },
+   {
+    "name": "ifremer-trawl-10s.mp4@0.6",
+    "ref_retrieval": [],
+    "ref_fc": [
+     [
+      "Decapterus macarellus",
+      0.34689790452282016
+     ],
+     [
+      "Selar crumenophthalmus",
+      0.14611703650083988
+     ],
+     [
+      "Caranx ruber",
+      0.09217709755202146
+     ]
+    ],
+    "onnx": [
+     [
+      "Decapterus macarellus",
+      0.32053652739634864
+     ],
+     [
+      "Selar crumenophthalmus",
+      0.14344114526016558
+     ],
+     [
+      "Caranx ruber",
+      0.09183617227224489
+     ]
+    ]
+   },
+   {
+    "name": "ifremer-trawl-10s.mp4@0.8",
+    "ref_retrieval": [
+     [
+      "Decapterus macarellus",
+      0.8135784864425659
+     ],
+     [
+      "Trachurus novaezelandiae",
+      0.8118954300880432
+     ],
+     [
+      "Trachurus symmetricus",
+      0.8076363801956177
+     ]
+    ],
+    "ref_fc": [
+     [
+      "Decapterus macarellus",
+      0.504867211671235
+     ],
+     [
+      "Trachurus symmetricus",
+      0.1664202290158077
+     ],
+     [
+      "Trachurus novaezelandiae",
+      0.08061690365939027
+     ]
+    ],
+    "onnx": [
+     [
+      "Decapterus macarellus",
+      0.39638248756821537
+     ],
+     [
+      "Trachurus symmetricus",
+      0.16769203124308266
+     ],
+     [
+      "Trachurus novaezelandiae",
+      0.12246984694336832
+     ]
+    ]
+   },
+   {
+    "name": "ifremer-trawl-10s.mp4@1.0",
+    "ref_retrieval": [
+     [
+      "Trachurus symmetricus",
+      0.8066004365682602
+     ]
+    ],
+    "ref_fc": [
+     [
+      "Decapterus macarellus",
+      0.3022167854997075
+     ],
+     [
+      "Selar crumenophthalmus",
+      0.14962742017270836
+     ],
+     [
+      "Trachurus symmetricus",
+      0.14299514257377174
+     ]
+    ],
+    "onnx": [
+     [
+      "Decapterus macarellus",
+      0.20264321098275428
+     ],
+     [
+      "Selar crumenophthalmus",
+      0.15271074313048055
+     ],
+     [
+      "Trachurus symmetricus",
+      0.12699623032443913
+     ]
+    ]
+   },
+   {
+    "name": "ifremer-trawl-10s.mp4@1.2",
+    "ref_retrieval": [],
+    "ref_fc": [
+     [
+      "Selar crumenophthalmus",
+      0.27308045877442283
+     ],
+     [
+      "Decapterus macarellus",
+      0.1922707329634597
+     ],
+     [
+      "Sarda sarda",
+      0.0608915909674621
+     ]
+    ],
+    "onnx": [
+     [
+      "Selar crumenophthalmus",
+      0.23416882709456355
+     ],
+     [
+      "Decapterus macarellus",
+      0.1829835779972194
+     ],
+     [
+      "Pomatomus saltatrix",
+      0.06288300469134646
+     ]
+    ]
+   },
+   {
+    "name": "ifremer-trawl-10s.mp4@1.4",
+    "ref_retrieval": [],
+    "ref_fc": [
+     [
+      "Decapterus macarellus",
+      0.3045668105918722
+     ],
+     [
+      "Selar crumenophthalmus",
+      0.2088157753305182
+     ],
+     [
+      "Trachurus symmetricus",
+      0.06117863017609202
+     ]
+    ],
+    "onnx": [
+     [
+      "Decapterus macarellus",
+      0.23483688580929568
+     ],
+     [
+      "Selar crumenophthalmus",
+      0.2321789917583715
+     ],
+     [
+      "Trachurus symmetricus",
+      0.062123208780665205
+     ]
+    ]
+   },
+   {
+    "name": "ifremer-trawl-10s.mp4@1.6",
+    "ref_retrieval": [
+     [
+      "Selar crumenophthalmus",
+      0.8040918906529745
+     ]
+    ],
+    "ref_fc": [
+     [
+      "Selar crumenophthalmus",
+      0.26334324286703387
+     ],
+     [
+      "Pomatomus saltatrix",
+      0.16302236852307203
+     ],
+     [
+      "Caranx crysos",
+      0.15742333781856752
+     ]
+    ],
+    "onnx": [
+     [
+      "Selar crumenophthalmus",
+      0.2614429306465751
+     ],
+     [
+      "Caranx crysos",
+      0.15490926468739047
+     ],
+     [
+      "Pomatomus saltatrix",
+      0.15439180967841448
+     ]
+    ]
+   },
+   {
+    "name": "ifremer-trawl-10s.mp4@1.8",
+    "ref_retrieval": [],
+    "ref_fc": [
+     [
+      "Caranx crysos",
+      0.11516273911793515
+     ],
+     [
+      "Pomatomus saltatrix",
+      0.07795284955483309
+     ],
+     [
+      "Selar crumenophthalmus",
+      0.06765042093954016
+     ]
+    ],
+    "onnx": [
+     [
+      "Caranx crysos",
+      0.11563681571662522
+     ],
+     [
+      "Pomatomus saltatrix",
+      0.082207606147969
+     ],
+     [
+      "Selar crumenophthalmus",
+      0.06326233855674614
+     ]
+    ]
+   },
+   {
+    "name": "ifremer-trawl-10s.mp4@2.0",
+    "ref_retrieval": [
+     [
+      "Selar crumenophthalmus",
+      0.8320775151252746
+     ]
+    ],
+    "ref_fc": [
+     [
+      "Selar crumenophthalmus",
+      0.6223236950356539
+     ],
+     [
+      "Decapterus macarellus",
+      0.22046726457853977
+     ],
+     [
+      "Trachurus symmetricus",
+      0.04295401223111339
+     ]
+    ],
+    "onnx": [
+     [
+      "Selar crumenophthalmus",
+      0.6357367557732524
+     ],
+     [
+      "Decapterus macarellus",
+      0.1796005182802064
+     ],
+     [
+      "Trachurus symmetricus",
+      0.04506576256074698
+     ]
+    ]
+   },
+   {
+    "name": "ifremer-trawl-10s.mp4@2.2",
+    "ref_retrieval": [
+     [
+      "Scomber scombrus",
+      0.8245832920074463
+     ]
+    ],
+    "ref_fc": [
+     [
+      "Decapterus macarellus",
+      0.16143974864664815
+     ],
+     [
+      "Sarda sarda",
+      0.07588404945682069
+     ],
+     [
+      "Selar crumenophthalmus",
+      0.07448851173487418
+     ]
+    ],
+    "onnx": [
+     [
+      "Decapterus macarellus",
+      0.15934429595784783
+     ],
+     [
+      "Scomber scombrus",
+      0.0799689121797561
+     ],
+     [
+      "Sarda sarda",
+      0.0729490125822705
+     ]
+    ]
+   },
+   {
+    "name": "ifremer-trawl-10s.mp4@2.4",
+    "ref_retrieval": [],
+    "ref_fc": [
+     [
+      "Trachurus novaezelandiae",
+      0.14939723775375774
+     ],
+     [
+      "Scomber japonicus",
+      0.07460759625639635
+     ],
+     [
+      "Selar crumenophthalmus",
+      0.05825631712846343
+     ]
+    ],
+    "onnx": [
+     [
+      "Trachurus novaezelandiae",
+      0.1599958974323992
+     ],
+     [
+      "Scomber japonicus",
+      0.0811399315633763
+     ],
+     [
+      "Trachurus symmetricus",
+      0.05568817517246782
+     ]
+    ]
+   },
+   {
+    "name": "ifremer-trawl-10s.mp4@2.6",
+    "ref_retrieval": [],
+    "ref_fc": [
+     [
+      "Caranx crysos",
+      0.19235735221682934
+     ],
+     [
+      "Caranx ruber",
+      0.10930306993427408
+     ],
+     [
+      "Seriola dumerili",
+      0.07814470129660066
+     ]
+    ],
+    "onnx": [
+     [
+      "Caranx crysos",
+      0.19137675918349575
+     ],
+     [
+      "Caranx ruber",
+      0.0888135158709504
+     ],
+     [
+      "Caranx bartholomaei",
+      0.0723565107923337
+     ]
+    ]
+   },
+   {
+    "name": "ifremer-trawl-10s.mp4@2.8",
+    "ref_retrieval": [],
+    "ref_fc": [
+     [
+      "Trachurus novaezelandiae",
+      0.057066167730534675
+     ],
+     [
+      "Pomatomus saltatrix",
+      0.052421722993291536
+     ],
+     [
+      "Trachurus trachurus",
+      0.03868310506611144
+     ]
+    ],
+    "onnx": [
+     [
+      "Trachurus novaezelandiae",
+      0.055766139630042746
+     ],
+     [
+      "Pomatomus saltatrix",
+      0.05217771436942746
+     ],
+     [
+      "Trachurus trachurus",
+      0.040164296297924916
+     ]
+    ]
+   },
+   {
+    "name": "ifremer-trawl-10s.mp4@3.0",
+    "ref_retrieval": [],
+    "ref_fc": [
+     [
+      "Decapterus macarellus",
+      0.15211077514855587
+     ],
+     [
+      "Trachurus symmetricus",
+      0.05781693251977009
+     ],
+     [
+      "Boops boops",
+      0.04724814468657749
+     ]
+    ],
+    "onnx": [
+     [
+      "Decapterus macarellus",
+      0.17306066532019673
+     ],
+     [
+      "Trachurus symmetricus",
+      0.06850738896673411
+     ],
+     [
+      "Boops boops",
+      0.04557294656811475
+     ]
+    ]
+   },
+   {
+    "name": "ifremer-trawl-10s.mp4@3.2",
+    "ref_retrieval": [
+     [
+      "Selar crumenophthalmus",
+      0.8170377254486084
+     ]
+    ],
+    "ref_fc": [
+     [
+      "Selar crumenophthalmus",
+      0.6149390793009664
+     ],
+     [
+      "Trachurus novaezelandiae",
+      0.08292482947046745
+     ],
+     [
+      "Scomber japonicus",
+      0.05353421815627577
+     ]
+    ],
+    "onnx": [
+     [
+      "Selar crumenophthalmus",
+      0.4877930298582866
+     ],
+     [
+      "Trachurus novaezelandiae",
+      0.09489363613667967
+     ],
+     [
+      "Scomber japonicus",
+      0.06059492773391948
+     ]
+    ]
+   },
+   {
+    "name": "ifremer-trawl-10s.mp4@3.4",
+    "ref_retrieval": [],
+    "ref_fc": [
+     [
+      "Caranx crysos",
+      0.2072002138631697
+     ],
+     [
+      "Scomber japonicus",
+      0.14936850868537385
+     ],
+     [
+      "Selar crumenophthalmus",
+      0.08860480410170381
+     ]
+    ],
+    "onnx": [
+     [
+      "Caranx crysos",
+      0.1723068051713676
+     ],
+     [
+      "Scomber japonicus",
+      0.16998093827499441
+     ],
+     [
+      "Selar crumenophthalmus",
+      0.0757351781058428
+     ]
+    ]
+   },
+   {
+    "name": "ifremer-trawl-10s.mp4@3.6",
+    "ref_retrieval": [],
+    "ref_fc": [
+     [
+      "Clupea harengus",
+      0.12131812853479444
+     ],
+     [
+      "Scomber japonicus",
+      0.06214758454874049
+     ],
+     [
+      "Decapterus macarellus",
+      0.06035407262994157
+     ]
+    ],
+    "onnx": [
+     [
+      "Clupea harengus",
+      0.12360024156930072
+     ],
+     [
+      "Scomber japonicus",
+      0.07429892951090418
+     ],
+     [
+      "Decapterus macarellus",
+      0.055614606040410644
+     ]
+    ]
+   },
+   {
+    "name": "ifremer-trawl-10s.mp4@3.8",
+    "ref_retrieval": [],
+    "ref_fc": [
+     [
+      "Selar crumenophthalmus",
+      0.7290995837623571
+     ],
+     [
+      "Scomberoides lysan",
+      0.05161367829384139
+     ],
+     [
+      "Scomber japonicus",
+      0.031873241052761715
+     ]
+    ],
+    "onnx": [
+     [
+      "Selar crumenophthalmus",
+      0.7117932746329292
+     ],
+     [
+      "Scomberoides lysan",
+      0.05545183066815833
+     ],
+     [
+      "Caranx crysos",
+      0.03471829694736228
+     ]
+    ]
+   },
+   {
+    "name": "ifremer-trawl-10s.mp4@4.0",
+    "ref_retrieval": [],
+    "ref_fc": [
+     [
+      "Clupea harengus",
+      0.30572152786697077
+     ],
+     [
+      "Selar crumenophthalmus",
+      0.13186372218712183
+     ],
+     [
+      "Elops saurus",
+      0.09896699842285124
+     ]
+    ],
+    "onnx": [
+     [
+      "Clupea harengus",
+      0.2996107168434961
+     ],
+     [
+      "Selar crumenophthalmus",
+      0.13215719506676235
+     ],
+     [
+      "Elops saurus",
+      0.07995972120728204
+     ]
+    ]
+   },
+   {
+    "name": "ifremer-trawl-10s.mp4@4.2",
+    "ref_retrieval": [],
+    "ref_fc": [
+     [
+      "Elops saurus",
+      0.2575444739020322
+     ],
+     [
+      "Decapterus macarellus",
+      0.05846392030586333
+     ],
+     [
+      "Clupea harengus",
+      0.04026905229562705
+     ]
+    ],
+    "onnx": [
+     [
+      "Elops saurus",
+      0.24192618838417868
+     ],
+     [
+      "Decapterus macarellus",
+      0.059283791784261006
+     ],
+     [
+      "Clupea harengus",
+      0.03705613423150803
+     ]
+    ]
+   },
+   {
+    "name": "ifremer-trawl-10s.mp4@4.4",
+    "ref_retrieval": [],
+    "ref_fc": [
+     [
+      "Sphyraena barracuda",
+      0.026498273065208525
+     ],
+     [
+      "Sphyraena viridensis",
+      0.02446771896859346
+     ],
+     [
+      "Scomber japonicus",
+      0.02331360519316799
+     ]
+    ],
+    "onnx": [
+     [
+      "Sphyraena barracuda",
+      0.022583226537316127
+     ],
+     [
+      "Scomber japonicus",
+      0.020087228114494784
+     ],
+     [
+      "Mugil cephalus",
+      0.01301800950511368
+     ]
+    ]
+   },
+   {
+    "name": "ifremer-trawl-10s.mp4@4.6",
+    "ref_retrieval": [],
+    "ref_fc": [
+     [
+      "Scomber japonicus",
+      0.28523112240429205
+     ],
+     [
+      "Selar crumenophthalmus",
+      0.1287571147419677
+     ],
+     [
+      "Mugil curema",
+      0.07820107906096412
+     ]
+    ],
+    "onnx": [
+     [
+      "Scomber japonicus",
+      0.29811837942434927
+     ],
+     [
+      "Selar crumenophthalmus",
+      0.12627202050282843
+     ],
+     [
+      "Mugil curema",
+      0.0746893332869135
+     ]
+    ]
+   },
+   {
+    "name": "ifremer-trawl-10s.mp4@4.8",
+    "ref_retrieval": [],
+    "ref_fc": [
+     [
+      "Selar crumenophthalmus",
+      0.28549160690082226
+     ],
+     [
+      "Pomatomus saltatrix",
+      0.14045214323450733
+     ],
+     [
+      "Scomber japonicus",
+      0.058610700685194556
+     ]
+    ],
+    "onnx": [
+     [
+      "Selar crumenophthalmus",
+      0.2327794975983419
+     ],
+     [
+      "Pomatomus saltatrix",
+      0.14526363130443312
+     ],
+     [
+      "Scomber japonicus",
+      0.085751001743803
+     ]
+    ]
+   },
+   {
+    "name": "ifremer-trawl-10s.mp4@5.0",
+    "ref_retrieval": [],
+    "ref_fc": [
+     [
+      "Trachurus novaezelandiae",
+      0.21949717708930797
+     ],
+     [
+      "Trachurus symmetricus",
+      0.18832402524661584
+     ],
+     [
+      "Scomber japonicus",
+      0.1590761052809953
+     ]
+    ],
+    "onnx": [
+     [
+      "Trachurus novaezelandiae",
+      0.2068699486452842
+     ],
+     [
+      "Trachurus symmetricus",
+      0.18382845936331163
+     ],
+     [
+      "Scomber japonicus",
+      0.1651842201265324
+     ]
+    ]
+   },
+   {
+    "name": "ifremer-trawl-10s.mp4@5.2",
+    "ref_retrieval": [],
+    "ref_fc": [
+     [
+      "Decapterus macarellus",
+      0.3644201268141242
+     ],
+     [
+      "Selar crumenophthalmus",
+      0.06154990594349174
+     ],
+     [
+      "Clupea harengus",
+      0.0570765922437581
+     ]
+    ],
+    "onnx": [
+     [
+      "Decapterus macarellus",
+      0.2915586070544501
+     ],
+     [
+      "Clupea harengus",
+      0.080719970547353
+     ],
+     [
+      "Selar crumenophthalmus",
+      0.05801598533627337
+     ]
+    ]
+   },
+   {
+    "name": "ifremer-trawl-10s.mp4@5.4",
+    "ref_retrieval": [],
+    "ref_fc": [
+     [
+      "Decapterus macarellus",
+      0.18337519696680812
+     ],
+     [
+      "Scomber japonicus",
+      0.1371052009220027
+     ],
+     [
+      "Trachurus novaezelandiae",
+      0.09028402119927807
+     ]
+    ],
+    "onnx": [
+     [
+      "Scomber japonicus",
+      0.160197353811698
+     ],
+     [
+      "Decapterus macarellus",
+      0.12220172465195062
+     ],
+     [
+      "Trachurus symmetricus",
+      0.0959561169233641
+     ]
+    ]
+   },
+   {
+    "name": "ifremer-trawl-10s.mp4@5.6",
+    "ref_retrieval": [],
+    "ref_fc": [
+     [
+      "Decapterus macarellus",
+      0.5399864764592618
+     ],
+     [
+      "Selar crumenophthalmus",
+      0.1997668121289928
+     ],
+     [
+      "Trachurus symmetricus",
+      0.03523574210193752
+     ]
+    ],
+    "onnx": [
+     [
+      "Decapterus macarellus",
+      0.42634940981379194
+     ],
+     [
+      "Selar crumenophthalmus",
+      0.2615477860841911
+     ],
+     [
+      "Scomber japonicus",
+      0.043851227864790336
+     ]
+    ]
+   },
+   {
+    "name": "ifremer-trawl-10s.mp4@5.8",
+    "ref_retrieval": [
+     [
+      "Decapterus macarellus",
+      0.8056622942288717
+     ]
+    ],
+    "ref_fc": [
+     [
+      "Decapterus macarellus",
+      0.5612432488674964
+     ],
+     [
+      "Selar crumenophthalmus",
+      0.12144064115714628
+     ],
+     [
+      "Trachurus symmetricus",
+      0.08756105168134215
+     ]
+    ],
+    "onnx": [
+     [
+      "Decapterus macarellus",
+      0.5307117347020851
+     ],
+     [
+      "Selar crumenophthalmus",
+      0.10734487836807476
+     ],
+     [
+      "Trachurus symmetricus",
+      0.10601710086594188
+     ]
+    ]
+   },
+   {
+    "name": "ifremer-trawl-10s.mp4@6.0",
+    "ref_retrieval": [
+     [
+      "Scomber japonicus",
+      0.8045605421066284
+     ]
+    ],
+    "ref_fc": [
+     [
+      "Clupea harengus",
+      0.20828941822021374
+     ],
+     [
+      "Scomber japonicus",
+      0.09488141864463322
+     ],
+     [
+      "Decapterus macarellus",
+      0.09334318504804286
+     ]
+    ],
+    "onnx": [
+     [
+      "Clupea harengus",
+      0.23147252239499633
+     ],
+     [
+      "Scomber japonicus",
+      0.09222192331792506
+     ],
+     [
+      "Decapterus macarellus",
+      0.08252265733074803
+     ]
+    ]
+   },
+   {
+    "name": "ifremer-trawl-10s.mp4@6.2",
+    "ref_retrieval": [
+     [
+      "Selar crumenophthalmus",
+      0.8071880340576172
+     ]
+    ],
+    "ref_fc": [
+     [
+      "Selar crumenophthalmus",
+      0.3464384296132637
+     ],
+     [
+      "Decapterus macarellus",
+      0.1823548105917183
+     ],
+     [
+      "Trachurus novaezelandiae",
+      0.08680732268933505
+     ]
+    ],
+    "onnx": [
+     [
+      "Selar crumenophthalmus",
+      0.2758173928157968
+     ],
+     [
+      "Decapterus macarellus",
+      0.19225560252715596
+     ],
+     [
+      "Trachurus novaezelandiae",
+      0.10283946139546055
+     ]
+    ]
+   },
+   {
+    "name": "ifremer-trawl-10s.mp4@6.4",
+    "ref_retrieval": [
+     [
+      "Scomber japonicus",
+      0.8316910862922668
+     ]
+    ],
+    "ref_fc": [
+     [
+      "Trachurus novaezelandiae",
+      0.23123342085380105
+     ],
+     [
+      "Selar crumenophthalmus",
+      0.1670312414220662
+     ],
+     [
+      "Scomber japonicus",
+      0.132000719363483
+     ]
+    ],
+    "onnx": [
+     [
+      "Trachurus novaezelandiae",
+      0.22544454108249012
+     ],
+     [
+      "Selar crumenophthalmus",
+      0.15658193050203514
+     ],
+     [
+      "Scomber japonicus",
+      0.13083072189850037
+     ]
+    ]
+   },
+   {
+    "name": "ifremer-trawl-10s.mp4@6.6",
+    "ref_retrieval": [
+     [
+      "Scomber japonicus",
+      0.8115843534469604
+     ],
+     [
+      "Scomber scombrus",
+      0.8075195848941803
+     ]
+    ],
+    "ref_fc": [
+     [
+      "Decapterus macarellus",
+      0.20405938359432338
+     ],
+     [
+      "Scomber japonicus",
+      0.1365832971892262
+     ],
+     [
+      "Trachurus symmetricus",
+      0.12261516785983112
+     ]
+    ],
+    "onnx": [
+     [
+      "Decapterus macarellus",
+      0.17928027189033932
+     ],
+     [
+      "Scomber japonicus",
+      0.1695969205969838
+     ],
+     [
+      "Trachurus symmetricus",
+      0.13223364635308454
+     ]
+    ]
+   },
+   {
+    "name": "ifremer-trawl-10s.mp4@6.8",
+    "ref_retrieval": [],
+    "ref_fc": [
+     [
+      "Clupea harengus",
+      0.17200427321658118
+     ],
+     [
+      "Decapterus macarellus",
+      0.09703151097930138
+     ],
+     [
+      "Trachurus symmetricus",
+      0.07337370110895587
+     ]
+    ],
+    "onnx": [
+     [
+      "Clupea harengus",
+      0.1607917078526842
+     ],
+     [
+      "Decapterus macarellus",
+      0.09235428412713995
+     ],
+     [
+      "Trachurus novaezelandiae",
+      0.07890518839611291
+     ]
+    ]
+   }
+  ]
+ }
+}

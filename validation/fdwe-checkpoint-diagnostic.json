@@ -1,0 +1,125 @@
+{
+ "file": "D:/fishfish/fdwe-detection-weight2.pt",
+ "sha256": "92f858b2753820447e0950607a152f6a1951bfc9ca52f4818d88e45a664ed1e8",
+ "bytes": 14510789,
+ "checkpoint_keys": [
+  "epoch",
+  "best_fitness",
+  "model",
+  "ema",
+  "updates",
+  "optimizer",
+  "wandb_id",
+  "date"
+ ],
+ "model_type": "Model",
+ "ema": "<class 'NoneType'>",
+ "nc": 9,
+ "names": [
+  "plaice",
+  "common_sole",
+  "brill",
+  "grey_gurnard",
+  "turbot",
+  "dab",
+  "starry_ray",
+  "whiting",
+  "lesser_spotted_dogfish"
+ ],
+ "epoch": -1,
+ "best_fitness": null,
+ "date": "2022-11-24T18:25:12.704373",
+ "detect": {
+  "no": 15,
+  "nl": 3,
+  "na": 3,
+  "nc": 9,
+  "stride": [
+   8.0,
+   16.0,
+   32.0
+  ],
+  "anchors_shape": [
+   3,
+   3,
+   2
+  ],
+  "head_conv_shapes": [
+   [
+    45,
+    128,
+    1,
+    1
+   ],
+   [
+    45,
+    256,
+    1,
+    1
+   ],
+   [
+    45,
+    512,
+    1,
+    1
+   ]
+  ]
+ },
+ "bn_num_batches_tracked_unique": [
+  1.0
+ ],
+ "constant_image_test": [
+  {
+   "pixel": 0,
+   "max_class_score": 0.8924883604049683,
+   "class": "plaice",
+   "objectness": 1.7618176570977084e-06,
+   "box_xywh": [
+    628.1,
+    2.1,
+    72.6,
+    77.6
+   ],
+   "exp_weight_kg": 0.6949436664581299
+  },
+  {
+   "pixel": 114,
+   "max_class_score": 0.8826383352279663,
+   "class": "plaice",
+   "objectness": 2.2950084712647367e-06,
+   "box_xywh": [
+    636.5,
+    1.4,
+    63.0,
+    73.9
+   ],
+   "exp_weight_kg": 0.6886892914772034
+  },
+  {
+   "pixel": 255,
+   "max_class_score": 0.8689307570457458,
+   "class": "plaice",
+   "objectness": 3.4024997148662806e-06,
+   "box_xywh": [
+    636.0,
+    1.1,
+    59.5,
+    74.4
+   ],
+   "exp_weight_kg": 0.6832234859466553
+  }
+ ],
+ "gt_anchor_diagnostic": [
+  {
+   "gt_species": "plaice",
+   "gt_weight_kg": 0.119,
+   "anchor_iou": 0.5378715991973877,
+   "objectness_sigmoid": 8.722199709154665e-05,
+   "class_max_sigmoid": 0.11760243773460388,
+   "class_true_sigmoid": 0.052587371319532394,
+   "predicted_class": "common_sole",
+   "exp_weight_kg": 0.3550034165382385
+  }
+ ],
+ "conclusion": "The released checkpoint yields high-confidence detections on constant images and near-zero objectness/class scores at ground-truth fish. All BN counters are 1. It cannot be used as the paper model without the authors' missing training/inference code or a corrected checkpoint. We did not claim reproduction."
+}

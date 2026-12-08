@@ -1,0 +1,46 @@
+{
+ "source": "https://storage.googleapis.com/fishial-ml-resources/classification_rectangle_v9-2.zip",
+ "info": {
+  "version": 9.2,
+  "crop_type": "rectangle",
+  "num_of_class": 639,
+  "date": "6-05-2025",
+  "author": "Codahead@Andrew"
+ },
+ "package_zip": {
+  "path": "tools/fishial-v92.zip",
+  "bytes": 330293432,
+  "sha256": "3f77c6d905ad3c1bed256019070b9e9cd0aed3d137c59174cef9e07671f22169"
+ },
+ "model.ckpt": {
+  "path": "tools/fishial-v92/model.ckpt",
+  "bytes": 235634261,
+  "sha256": "48fdd6c0ace697bcd7f8b311d2adae6a07a9517acc13d9d71e11c96d88e4e6bd"
+ },
+ "database.pt": {
+  "path": "tools/fishial-v92/database.pt",
+  "bytes": 127831281,
+  "sha256": "78b87f5dff072ce004fa23f7a7b72102b366f1a262eed06d3ba23e881e540e0c"
+ },
+ "labels.json": {
+  "path": "tools/fishial-v92/labels.json",
+  "bytes": 17707,
+  "sha256": "b1c4a1b44301c22ea6f88e73b8e8f2b11bbede6e114ffe46108faa734349f290"
+ },
+ "inference.py": {
+  "path": "tools/fishial-v92/inference.py",
+  "bytes": 11824,
+  "sha256": "21d6b2d87145de6d7b58b060a1aa9bb9f3966b5fec16af489709cb3850f9eb7e"
+ },
+ "site_onnx": {
+  "path": "site/models/fishial-cls-v9.2-fp16.onnx",
+  "bytes": 56677237,
+  "sha256": "3d5d0340cf1334cd1a8d3f1d5c4ee10cd368d7d354f513270bfac180bd094e49"
+ },
+ "site_labels": {
+  "path": "site/models/fishial-cls-v9.2-labels.json",
+  "bytes": 19627,
+  "sha256": "1d43adb66f09cbfd3fb323ac536a4151da5a6e02b6bc87a23a0c6f72be001c1e"
+ },
+ "official_contract": "ConvNeXt-Tiny features -> attention pooling -> 256-d embedding -> database nearest-neighbour retrieval (centroid threshold 0.7, neighbour threshold 0.8); parallel FC and ArcFace heads are reported separately. EMA parameters are loaded from model.ckpt."
+}

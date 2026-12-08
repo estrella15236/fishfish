@@ -7,6 +7,19 @@ window.FISHFISH_DEMO = {
   modelNote: "鱼种默认自动识别，低置信保留未知并可人工修正；本站自动完成鱼体检测、分割、测长与估重",
 
   scenes: [
+    // ---------- 场景一（主）：FDWE 固定机位自动鱼种 + 逐鱼估重 ----------
+    {
+      id: "fdwe",
+      type: "gallery",
+      sceneKey: "fdwe",
+      name: "自动鱼种 + 逐鱼估重 · FDWE 实称对照",
+      tag: "真实图像 · 固定传送带机位 · 自动检测/鱼种/逐鱼重量 · 预计算 + 一键本机重跑 · CC BY 4.0",
+      poster: "assets/fdwe/2021_04_01_wageningen_1314_rgb.jpg",
+      speciesZh: "9 种北海鱼",
+      note: "FDWE（Sokolova et al. 2023，CC BY 4.0）官方 test 划分的 10 张图。自动流程：Fishial 检测框 → Fishial v9.2 639 维 logits → 在 FDWE train+val 上拟合的 9 类线性鱼种头与 log 体重头。真值鱼种/实称只用于评分，不进入推理。固定机位直接估重在 test 上逐鱼 MAPE 21.4%（GT 框）／本页检测框条件约 26.9%；完整批次 MAE 15.8%／28.4%。这不是任意水下场景的泛化指标。"
+    },
+
+
     // ---------- 场景一（主）：IFREMER 拖网甲板真实多鱼种视频 ----------
     {
       id: "ifremer",
@@ -22,18 +35,6 @@ window.FISHFISH_DEMO = {
       speciesZh: "拖网鱼群（多鱼种）",
       note: "Ifremer Game of Trawls / FishTrack23（Dawkins et al.，CC BY 4.0）原片 55–70 秒段的 60–70 秒，裁剪为 10 秒、10 fps、1280×720。数据集标注含竹荚鱼（Trachurus trachurus）/沙丁鱼/鳀鱼；本场景只展示检测、跟踪与自动鱼种，不显示体重（无物理尺度）。"
     },
-    // ---------- 场景一（主）：FDWE 测试集估重对照 ----------
-    {
-      id: "fdwe",
-      type: "gallery",
-      sceneKey: "fdwe",
-      name: "估重对照 · FDWE 测试集",
-      tag: "预计算 · 本站算法逐帧输出（非实时） · 9 鱼种 · CC BY 4.0",
-      poster: "assets/fdwe/2021_04_01_wageningen_1346_rgb.jpg",
-      speciesZh: "9 个鱼种",
-      images: []
-    },
-
     // ---------- 场景二：合成 ArUco 视频 ----------
     {
       id: "synthetic",
