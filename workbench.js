@@ -262,7 +262,7 @@
       d.images.forEach(im => im.fishes.forEach(f => { nf++; totP += f.estW || 0; totT += f.trueW || 0; if (f.trueW > 0) errs.push(Math.abs(f.estW - f.trueW) / f.trueW); }));
       const mape = errs.length ? errs.reduce((a, b) => a + b, 0) / errs.length : null;
       status = "AUTO · WEIGHT GT"; cls = "bg-sky-50 text-sky-700 border-sky-200";
-      html = kv("图像 / 自动实体", `${d.images.length} / ${nf}`) + kv("逐鱼 MAPE（有实称）", pct(mape)) + kv("条件", "固定机位 + 自动鱼种 + 直接回归") + kv("本页总重 / 实称总重", `${fmt(totP, 0)} / ${fmt(totT, 0)} g`) + `<p class="text-[11px] text-slate-500 leading-relaxed pt-1">真值鱼种/实称只用于评分，不进入推理；固定机位模型不适用于任意水域。</p>`;
+      html = kv("图像 / 自动实体", `${d.images.length} / ${nf}`) + kv("逐鱼 MAPE（本页有实称）", pct(mape)) + kv("条件", "固定机位 + 自动鱼种 + 直接回归") + kv("本页总重 / 实称总重", `${fmt(totP, 0)} / ${fmt(totT, 0)} g`) + `<p class="text-[11px] text-slate-500 leading-relaxed pt-1">真值鱼种/实称只用于评分，不进入推理；固定机位模型不适用于任意水域。</p>`;
     } else if (state.scene.id === "synthetic") {
       const t = (d.tracks || [])[0];
       status = "PASS"; cls = "bg-emerald-50 text-emerald-700 border-emerald-200";
