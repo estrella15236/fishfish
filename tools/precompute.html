@@ -33,6 +33,7 @@
   </select></label>
   <label>mm/px 或 ArUco 边长 mm <input id="pc-scale-value" type="number" value="0.1" step="0.0001" style="width:110px" /></label>
   <label>矩形四点 x1;y1;...;wMm;hMm <input id="pc-rect" value="" style="width:300px" /></label>
+  <label><input id="pc-boxes-only" type="checkbox" /> 仅检测+跟踪（不分割/测长）</label>
 </div>
 <div class="row"><button id="pc-run">开始逐帧预计算</button><span id="pc-status"></span></div>
 <div id="log"></div>
@@ -81,6 +82,7 @@ window.FISHFISH_NO_FALLBACK = true;</script>
   const fileIn = q("pc-file"), fpsIn = q("pc-fps"), speciesSel = q("pc-species"), nameIn = q("pc-name");
   const scaleType = q("pc-scale-type"), scaleValue = q("pc-scale-value"), rectIn = q("pc-rect");
   const runBtn = q("pc-run"), status = q("pc-status"), logEl = q("log");
+  const boxesOnlyIn = q("pc-boxes-only");
   const canvas = q("upload-canvas"), video = q("upload-video");
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
   let busy = false;
@@ -130,14 +132,20 @@ window.FISHFISH_NO_FALLBACK = true;</script>
     return rdp(points.slice(0, idx + 1), eps).slice(0, -1).concat(rdp(points.slice(idx), eps));
   }
 
+  function cropCanvas(cv, d) {
+    const c = document.createElement("canvas"); c.width = 224; c.height = 224;
+    c.getContext("2d").drawImage(cv, d.x1, d.y1, d.x2 - d.x1, d.y2 - d.y1, 0, 0, 224, 224);
+    return c;
+  }
   runBtn.addEventListener("click", async () => {
     if (busy) return;
     const file = fileIn.files[0];
     if (!file) { status.textContent = "请选择视频"; return; }
     busy = true; runBtn.disabled = true; logEl.textContent = "";
     try {
-      status.textContent = "加载模型…";
+      status.textContent = "加载检测/分割 + 鱼种分类模型…";
       await window.FishCore.ensureModels();
+      await window.FishCore.ensureClassifier();
       video.src = URL.createObjectURL(file); video.muted = true;
       await new Promise((res, rej) => { video.onloadeddata = res; video.onerror = () => rej(new Error("decode")); setTimeout(res, 15000); });
       const fps = Number(fpsIn.value) || 10;
@@ -159,39 +167,59 @@ window.FISHFISH_NO_FALLBACK = true;</script>
           const a = window.FishCore.findAruco(im, Number(scaleValue.value) || 50);
           scale = a ? { H: a.H, mmPerPx: a.mmPerPx } : null;
         }
-        const dets = await window.FishCore.detectOnCanvas(canvas);
+        const boxesOnly = boxesOnlyIn.checked;
+        const dets = boxesOnly ? await window.FishCore.detectBoxesOnCanvas(canvas)
+                               : await window.FishCore.detectOnCanvas(canvas);
         const fishes = [];
         const used = new Set();
-        for (const d of dets) {
-          const m = window.FishCore.measure(d, scale);
+        for (let di = 0; di < dets.length; di++) {
+          const d = dets[di];
+          const checks = window.FishCore.qualityChecksFor(d, di, dets, W, H);
+          const blocked = checks.some(c => c.level === "block");
+          const m = (boxesOnly || blocked) ? null : window.FishCore.measure(d, scale);
           let tr = tracks.find(t => t.lastFrame >= f - 1 && !used.has(t.id) && iouBox(t.box, d) > 0.2);
-          if (!tr) { tr = { id: nextId++, mms: [], heights: [], areas: [], lastFrame: f, box: d }; tracks.push(tr); }
+          if (!tr) { tr = { id: nextId++, mms: [], heights: [], areas: [], lastFrame: f, box: d, bestScore: 0 }; tracks.push(tr); }
+          if (!tr.bestScore || d.score > tr.bestScore) { tr.bestScore = d.score; tr.bestCrop = cropCanvas(canvas, d); tr.bestBox = { x1: d.x1, y1: d.y1, x2: d.x2, y2: d.y2 }; }
           used.add(tr.id);
           tr.lastFrame = f; tr.box = d;
-          if (m.lenMm != null) tr.mms.push(m.lenMm);
-          if (m.heightMm != null) tr.heights.push(m.heightMm);
-          if (m.areaMm2 != null) tr.areas.push(m.areaMm2);
-          const g = window.FishCore.fishGeometry(d);
-          const line = g.useMid ? g.mid : g.feret;
-          const contour = window.FishCore.traceContour(d.mask, d.bw, d.bh);
-          const toOrig = p => [d.maskX0 + p[0] * d.pxPerProto, d.maskY0 + p[1] * d.pxPerProto];
-          const poly = rdp(contour.map(toOrig), 1.5).map(p => [p[0] / W, p[1] / H]);
-          const pts = (g.useMid && line.path && line.path.length > 1) ? [line.path[0], line.path[line.path.length - 1]] : [line.a, line.b];
-          const lp = pts.filter(Boolean).map(p => { const o = toOrig(p); return [o[0] / W, o[1] / H]; });
-          fishes.push({
+          if (m) {
+            if (m.lenMm != null) tr.mms.push(m.lenMm);
+            if (m.heightMm != null) tr.heights.push(m.heightMm);
+            if (m.areaMm2 != null) tr.areas.push(m.areaMm2);
+          }
+          const entry = {
             trackId: tr.id,
             bbox: [d.x1 / W, d.y1 / H, (d.x2 - d.x1) / W, (d.y2 - d.y1) / H],
-            polygon: poly, line: lp,
-            lenMm: m.lenMm, heightMm: m.heightMm, areaMm2: m.areaMm2,
-            method: m.method, score: d.score, flags: m.flags
-          });
+            score: d.score, blocked: blocked, checks: checks.map(c => c.text)
+          };
+          if (m) {
+            const g = window.FishCore.fishGeometry(d);
+            const line = g.useMid ? g.mid : g.feret;
+            const contour = window.FishCore.traceContour(d.mask, d.bw, d.bh);
+            const toOrig = p => [d.maskX0 + p[0] * d.pxPerProto, d.maskY0 + p[1] * d.pxPerProto];
+            const poly = rdp(contour.map(toOrig), 1.5).map(p => [p[0] / W, p[1] / H]);
+            const pts = (g.useMid && line.path && line.path.length > 1) ? [line.path[0], line.path[line.path.length - 1]] : [line.a, line.b];
+            entry.polygon = poly;
+            entry.line = pts.filter(Boolean).map(p => { const o = toOrig(p); return [o[0] / W, o[1] / H]; });
+            entry.lenMm = m.lenMm; entry.heightMm = m.heightMm; entry.areaMm2 = m.areaMm2;
+            entry.method = m.method; entry.flags = m.flags;
+          }
+          fishes.push(entry);
         }
         frames.push({ t: f / fps, fishes });
         if (f % 5 === 0) { status.textContent = `逐帧推理 ${f + 1}/${n}`; log(`frame ${f}: ${dets.length} det`); }
       }
-      const summaries = tracks.filter(t => t.mms.length).map(t => {
+      for (const tr of tracks) {
+        if (!tr.bestCrop) continue;
+        const probs = await window.FishCore.classifyCrop(tr.bestCrop, { x1: 0, y1: 0, x2: 224, y2: 224 });
+        tr.species = window.FishCore.speciesDecision(probs);
+        if (tr.species) tr.species.top = tr.species.top ? tr.species.top.slice(0, 5) : null;
+      }
+      const spByTrack = Object.fromEntries(tracks.map(t => [t.id, t.species || null]));
+      for (const fr of frames) for (const fish of fr.fishes) fish.species = spByTrack[fish.trackId] || null;
+      const summaries = tracks.filter(t => t.mms.length || t.bestCrop).map(t => {
         const arr = [...t.mms].sort((a, b) => a - b);
-        const med = arr[Math.floor(arr.length / 2)];
+        const med = arr.length ? arr[Math.floor(arr.length / 2)] : null;
         const sigmaLen = window.FishUncertainty.lenSigmaFromFrames(arr, scaleErr);
         const Wt = lwr ? lwr.a * Math.pow(med / 10, lwr.b) : null;
         const unc = (Wt && lwr) ? window.FishUncertainty.interval(Wt, lwr.b, sigmaLen, lwr.sigmaRes) : null;
@@ -200,13 +228,15 @@ window.FISHFISH_NO_FALLBACK = true;</script>
           trackId: t.id, frames: t.mms.length, lenMmMedian: med, lenSigmaFrac: sigmaLen,
           heightMmMedian: hs.length ? hs[Math.floor(hs.length / 2)] : null,
           areaMm2Median: as.length ? as[Math.floor(as.length / 2)] : null,
-          weightG: Wt, interval90: unc ? [unc.lo, unc.hi] : null
+          weightG: Wt, interval90: unc ? [unc.lo, unc.hi] : null,
+          species: t.species || null
         };
       });
       const out = {
         generatedBy: "FishFish tools/precompute.html", generated: new Date().toISOString().slice(0, 10),
         fps, width: W, height: H, duration: video.duration, frameCount: n,
         model: "fishial-det-fp16.onnx + fishial-seg-fp16.onnx",
+        classifier: "Fishial ConvNeXt-Tiny v9.2 EMA fp16 ONNX (639 classes)",
         species, speciesZh: lwr ? lwr.zh : species,
         scale: { type: scaleType.value, value: scaleValue.value, rect: rectIn.value },
         frames, tracks: summaries

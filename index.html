@@ -1,326 +1,241 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>FishFish · 鱼体测长与体重估计</title>
-<meta name="description" content="FishFish：上传带参照物的含鱼视频，在浏览器内自动测量鱼体长度并估计体重。" />
-<link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FishFish · 浏览器内鱼体形态测量与校准生物量</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = { theme: { extend: {
+      fontFamily: { sans: ['Inter','system-ui','-apple-system','sans-serif'], mono: ['JetBrains Mono','ui-monospace','SFMono-Regular','monospace'] },
+      colors: { slate: { 850: '#172033', 925: '#0d1320' } }
+    } } };
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; background: #f8fafc; color: #0f172a; overflow-x: hidden; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .canvas-stage-bg { background-color: #f1f5f9; background-image: linear-gradient(to right, rgba(148,163,184,.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,.16) 1px, transparent 1px); background-size: 24px 24px; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; } ::-webkit-scrollbar-track { background: transparent; } ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    input[type="range"] { -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; }
+    input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 9999px; background: #e2e8f0; }
+    input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 14px; height: 14px; border-radius: 9999px; background: #0284c7; border: 2px solid #fff; box-shadow: 0 1px 3px rgba(15,23,42,.3); margin-top: -4px; }
+    .preset-btn.sel { border-color: #0284c7; background: #f0f9ff; box-shadow: 0 1px 2px rgba(2,132,199,.12); }
+  </style>
 </head>
-<body>
-<div class="app">
+<body class="min-h-screen flex flex-col text-slate-900 antialiased selection:bg-sky-100 selection:text-sky-900">
 
-  <!-- ============ 顶栏 ============ -->
-  <header class="topbar">
-    <div class="brand">
-      <span class="brand-mark">🐟</span>
-      <div class="brand-text">
-        <h1 id="brand-name">FishFish</h1>
-        <p id="brand-sub">单目视频 · 鱼体测长与体重估计</p>
+<header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 px-4 py-2.5">
+  <div class="max-w-[1680px] mx-auto flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-lg bg-slate-900 text-white flex items-center justify-center shadow-sm shrink-0">
+        <svg class="w-5 h-5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 12c3.5-5 9.5-5 14 0 1.5-2 3-2.5 4-2.5-.5 2.5-.5 2.5 0 5-1 0-2.5-.5-4-2.5-4.5 5-10.5 5-14 0z" />
+          <circle cx="7" cy="11.5" r="1" fill="currentColor" />
+          <path stroke-linecap="round" d="M3 5v14M17 5v14M3 6h14" stroke-opacity="0.55" stroke-dasharray="2 2" />
+        </svg>
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <h1 class="text-base font-bold tracking-tight text-slate-900">FishFish</h1>
+          <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-slate-100 text-slate-700 border border-slate-200">工作台 · 零后端</span>
+        </div>
+        <p class="text-xs text-slate-500 hidden md:block">浏览器内鱼体形态测量 · 标定 · 校准生物量估计</p>
       </div>
     </div>
-    <nav class="tabs" id="tabs">
-      <button class="tab active" data-view="demo">演示</button>
-      <button class="tab" data-view="upload">上传视频</button>
-      <button class="tab" data-view="method">方法验证</button>
-      <button class="tab" data-view="about">关于</button>
-    </nav>
-    <span class="badge">demo track · 静态演示</span>
-  </header>
 
-  <!-- ============ 演示视图 ============ -->
-  <main id="view-demo" class="view">
-    <div class="stage-wrap">
-      <div class="stage">
-        <video id="video" muted loop playsinline preload="auto"></video>
-        <img id="still" alt="" style="display:none" />
-        <canvas id="overlay"></canvas>
-        <div class="stage-top-left">
-          <span class="pill" id="scene-tag">双目标定水池 · 同尾尺量 29.10 cm</span>
-          <span class="pill dim" id="precomputed-pill">预计算结果 · 非实时推理</span>
-        </div>
-        <div class="stage-top-right">
-          <span class="pill dim" id="frame-pill">帧 —</span>
-        </div>
-        <div class="stage-controls" id="stage-controls">
-          <button id="play-btn" class="ctrl">▶ 播放</button>
-          <input id="scrub" type="range" min="0" max="0" step="1" value="0" />
-          <span id="time-pill" class="mono">0.00s</span>
-          <button id="rerun-live" class="ctrl">⚡ 用实时算法重跑</button>
-        </div>
-        <div class="stage-hint" id="stage-hint">点击画面中的鱼：锁定当前帧，输出鱼种与体重</div>
+    <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+      <div class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs">
+        <span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span></span>
+        <span class="font-medium text-slate-600">推理：</span>
+        <span class="font-mono font-semibold text-slate-900">浏览器本地</span>
+        <span class="text-slate-300">|</span>
+        <span class="font-mono text-slate-700" id="runtimeTelemetry">ONNX Runtime Web</span>
       </div>
+      <button id="btnOpenBenchmark" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium shadow-sm transition">
+        <svg class="w-3.5 h-3.5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+        <span>跨数据集验证</span>
+      </button>
+      <button id="btnOpenApi" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs font-mono font-medium transition">
+        <span>&lt;FishCore /&gt;</span>
+      </button>
+    </div>
+  </div>
+</header>
 
-      <!-- 场景切换条 -->
-      <div class="scene-strip" id="scene-strip"></div>
-      <!-- 图集缩略图（ArUco 场景） -->
-      <div class="image-strip" id="image-strip" style="display:none"></div>
+<main class="flex-1 max-w-[1680px] w-full mx-auto p-3 sm:p-4 grid grid-cols-1 lg:grid-cols-[300px_minmax(0,1fr)_360px] gap-4 items-start">
+
+  <!-- LEFT -->
+  <aside class="bg-white rounded-xl border border-slate-200 shadow-sm p-3.5 space-y-4">
+    <div>
+      <div class="flex items-center justify-between mb-2">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">1. 真实场景</h2>
+        <span class="text-[11px] font-mono text-slate-400" id="presetCount">4 个</span>
+      </div>
+      <div class="space-y-2" id="presetList"></div>
     </div>
 
-    <!-- 结果面板 -->
-    <aside class="result-panel" id="result-panel">
-      <div class="panel-head">
-        <span id="rp-empty">← 点击画面中的鱼开始</span>
-        <button id="rp-close" class="ghost" title="关闭">✕</button>
+    <div id="sceneNote" class="hidden p-2.5 rounded-lg bg-sky-50/80 border border-sky-200 text-[11px] text-sky-900 leading-relaxed"></div>
+
+    <hr class="border-slate-100" />
+
+    <div>
+      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">2. 上传分析</h2>
+      <a href="upload.html" class="flex flex-col items-center justify-center w-full p-3 border border-dashed border-slate-300 rounded-lg bg-slate-50/70 hover:bg-slate-100/80 hover:border-sky-400 cursor-pointer transition text-center">
+        <svg class="w-5 h-5 text-slate-400 mb-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
+        <span class="text-xs font-medium text-slate-700">上传视频 / 图片</span>
+        <span class="text-[10px] text-slate-400 mt-0.5">整段分析 · 标定 · 逐实体汇总</span>
+      </a>
+      <p class="text-[10px] text-slate-400 mt-1.5 leading-snug">打开完整分析工作台（原有 FishCore 流程，包含手动两点/ArUco/视频整段分析）。</p>
+    </div>
+
+    <hr class="border-slate-100" />
+
+    <div>
+      <div class="flex items-center justify-between mb-2">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">3. 图层</h2>
+        <span class="text-[10px] text-slate-400">点击画面选鱼</span>
       </div>
-      <div id="rp-body" class="panel-body"></div>
-    </aside>
-  </main>
+      <div class="space-y-1.5 text-xs">
+        <label class="flex items-center justify-between p-1.5 rounded hover:bg-slate-50 cursor-pointer"><span class="flex items-center gap-2 text-slate-700"><span class="w-2.5 h-2.5 rounded-sm bg-sky-500/40 border border-sky-600"></span>分割掩膜</span><input type="checkbox" id="layerMask" checked class="rounded text-sky-600 border-slate-300" /></label>
+        <label class="flex items-center justify-between p-1.5 rounded hover:bg-slate-50 cursor-pointer"><span class="flex items-center gap-2 text-slate-700"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500/30 border border-emerald-600"></span>检测 / 轨迹框</span><input type="checkbox" id="layerBox" checked class="rounded text-sky-600 border-slate-300" /></label>
+        <label class="flex items-center justify-between p-1.5 rounded hover:bg-slate-50 cursor-pointer"><span class="flex items-center gap-2 text-slate-700"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>Feret 量尺</span><input type="checkbox" id="layerFeret" checked class="rounded text-sky-600 border-slate-300" /></label>
+        <label class="flex items-center justify-between p-1.5 rounded hover:bg-slate-50 cursor-pointer"><span class="flex items-center gap-2 text-slate-700"><span class="w-2.5 h-2.5 rounded-sm border border-dashed border-rose-500"></span>边缘安全区</span><input type="checkbox" id="layerSafe" checked class="rounded text-sky-600 border-slate-300" /></label>
+      </div>
+    </div>
+  </aside>
 
-  <!-- ============ 上传视图 ============ -->
-  <main id="view-upload" class="view hidden">
-    <section class="upload-card">
-      <h2>上传视频 · 浏览器内推理</h2>
-      <p class="muted">视频在本地浏览器处理，不离开你的设备。支持 mp4 / webm / mov。Fishial 检测+分割约 45MB；水下小目标自动回退旧模型（另 43MB）。</p>
-
-      <details class="requirements" open>
-        <summary>拍摄要求（不满足时结果不可信）</summary>
-        <ul class="muted small">
-          <li>鱼体侧面朝向镜头，尽量平放或平行于镜头平面；<b>鱼体弯曲时 Feret 体长会偏小，请平直摆放</b></li>
-          <li>每条鱼完整出现在画面内，鱼与鱼之间不要重叠</li>
-          <li>画面中有参照物，并且<b>与鱼处于同一平面、离镜头距离相同</b>：ArUco 标定卡（最准）、银行卡 / A4 纸、带刻度的尺子或量鱼板</li>
-          <li>水下拍摄时，参照物必须贴着鱼或与鱼在同一距离；鱼离镜头比参照物近或远，长度都会算错。水下推荐使用平行激光标尺</li>
-          <li>水体清晰、对焦清楚、光线均匀</li>
-          <li>机位固定，不要变焦</li>
-          <li>不要使用广角 / 超广角 / 鱼眼镜头；手机请用 1× 主摄。鱼和参照物尽量放在画面中央</li>
-          <li>视频时长 3–60 秒，分辨率不低于 720p</li>
-        </ul>
-      </details>
-
-      <div class="dropzone" id="dropzone">
-        <div class="dz-inner">
-          <div class="dz-icon">⬆</div>
-          <p>拖入视频，或 <label class="link" for="file-input">选择文件</label></p>
-          <input id="file-input" type="file" accept="video/*" hidden />
+  <!-- CENTER -->
+  <section class="flex flex-col gap-3 min-w-0">
+    <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="px-3.5 py-2 border-b border-slate-200 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="font-semibold text-slate-800 truncate" id="canvasTitle">加载场景…</span>
+          <span class="hidden sm:inline text-slate-300">|</span>
+          <span class="font-mono text-[11px] text-slate-500 truncate" id="canvasScale">—</span>
+        </div>
+        <div class="flex items-center gap-3 font-mono text-[11px] text-slate-600 tabular-nums">
+          <span id="cursorCoord">x: —, y: —</span>
+          <button type="button" id="btnReset" class="px-2 py-0.5 rounded bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-sans font-medium transition">重置</button>
         </div>
       </div>
-
-      <div id="upload-workspace" style="display:none">
-        <div class="upload-stage">
-          <video id="upload-video" muted playsinline></video>
-          <canvas id="upload-canvas"></canvas>
+      <div id="canvasContainer" class="relative w-full canvas-stage-bg select-none overflow-hidden" style="aspect-ratio: 16 / 9; min-height: 340px; max-height: 620px;">
+        <canvas id="inspectionCanvas" class="w-full h-full block cursor-crosshair touch-none"></canvas>
+        <video id="stageVideo" class="hidden" muted playsinline loop></video>
+        <img id="stageImage" class="hidden" alt="" />
+        <div class="absolute bottom-2.5 left-2.5 pointer-events-none flex flex-wrap items-center gap-2 bg-white/90 backdrop-blur-sm border border-slate-200/90 rounded-lg px-2.5 py-1 text-[11px] text-slate-600 shadow-sm">
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-sm bg-sky-500/60"></span>掩膜</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-500"></span>Feret</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-sm bg-emerald-500/50"></span>轨迹框</span>
+          <span class="text-slate-400 hidden sm:inline">· 点击画面中的鱼</span>
         </div>
-        <div class="upload-controls">
-          <input id="upload-scrub" type="range" min="0" max="0" step="1" value="0" />
-          <button id="upload-detect" class="ctrl">🔍 检测画面中的鱼</button>
-          <button id="upload-analyze" class="ctrl">📈 多帧分析</button>
-          <span id="upload-status" class="muted small"></span>
-        </div>
-
-        <div class="ref-section">
-          <h3>尺度参照（决定能否给出绝对体重）</h3>
-          <div class="ref-tiers" id="ref-tiers"></div>
-          <div id="scale-info" class="muted small"></div>
-          <div class="marker-size">
-            <label class="muted small">ArUco 标定卡边长（毫米）：</label>
-            <input id="marker-mm" type="number" value="50" min="5" step="1" style="width:80px" />
-          </div>
-          <div class="manual-scale" id="manual-scale">
-            <p class="muted small">手动两点定标：点「开始标定」后，在画面里点两个已知距离的点，然后输入真实长度（毫米）。</p>
-            <button id="manual-start" class="ctrl">开始标定</button>
-            <input id="manual-mm" type="number" placeholder="两点实际距离 mm" />
-            <button id="manual-apply" class="ctrl">应用</button>
-          </div>
-          <div class="rect-scale" id="rect-scale" style="display:none">
-            <p class="muted small">点「开始」后，在画面中依次点击矩形参照物的四个角（顺序不限）。参照物必须与鱼在同一平面。</p>
-            <select id="rect-preset">
-              <option value="85.60x53.98">银行卡 / 身份证尺寸 85.60 × 53.98 mm（ISO/IEC 7810 ID-1）</option>
-              <option value="297x210">A4 纸 297 × 210 mm</option>
-              <option value="279.4x215.9">US Letter 279.4 × 215.9 mm</option>
-              <option value="custom">自定义</option>
-            </select>
-            <input id="rect-w" type="number" placeholder="长 mm" style="width:90px;display:none" />
-            <input id="rect-h" type="number" placeholder="宽 mm" style="width:90px;display:none" />
-            <button id="rect-start" class="ctrl">开始</button>
-            <span id="rect-info" class="muted small"></span>
-          </div>
-          <div class="ruler-scale" id="ruler-scale" style="display:none">
-            <p class="muted small">点「开始」后，沿尺子点击 3 个以上刻度并输入读数（mm），再点「完成」。鱼体应与尺子大致平行。</p>
-            <button id="ruler-start" class="ctrl">开始</button>
-            <button id="ruler-done" class="ctrl" disabled>完成</button>
-            <ul id="ruler-list" class="muted small"></ul>
-            <span id="ruler-info" class="muted small"></span>
-          </div>
-          <div class="laser-scale" id="laser-scale" style="display:none">
-            <p class="muted small">水下平行激光：输入两束激光的间距（mm），点「自动找光点」；找不到时点「手动点光点」。</p>
-            <input id="laser-mm" type="number" value="100" placeholder="激光间距 mm" style="width:110px" />
-            <button id="laser-auto" class="ctrl">自动找光点</button>
-            <button id="laser-manual" class="ctrl">手动点光点</button>
-            <span id="laser-info" class="muted small"></span>
-          </div>
-        </div>
-
-        <div class="species-section">
-          <h3>鱼种（用于长重公式）</h3>
-          <select id="species-select"></select>
-          <span id="species-lwr" class="muted small"></span>
-        </div>
-
-        <div class="weight-model-section">
-          <h3>估重模型</h3>
-          <select id="weight-model">
-            <option value="lwr">长重公式 W = a·L^b（默认）</option>
-            <option value="custom">自定义 a、b</option>
-            <option value="calibrated" disabled>本地标定（样本不足）</option>
-          </select>
-          <span id="custom-lwr" style="display:none">
-            <input id="custom-a" type="number" step="0.00001" placeholder="a" style="width:100px" />
-            <input id="custom-b" type="number" step="0.001" placeholder="b" style="width:80px" />
-            <a href="https://www.fishbase.se/search.php" target="_blank" rel="noopener">在 FishBase 查 a、b</a>
-            <span class="muted small">注意长度类型（TL/FL/SL）</span>
-          </span>
-          <span id="weight-model-note" class="muted small"></span>
-        </div>
-
-        <details class="calib-block" id="calib-block">
-          <summary>本地标定（提高估重精度）</summary>
-          <div class="calib-body">
-            <p class="muted small">检测并点选一条鱼后，点「加入标定样本」并填写这条鱼的实称体重。样本 ≥5 个时自动拟合，并在「估重模型」里启用「本地标定」。样本只保存在本机浏览器。</p>
-            <button id="calib-add" class="ctrl">加入标定样本</button>
-            <button id="calib-export" class="ctrl">导出 JSON</button>
-            <label class="link" style="margin-left:8px">导入 JSON<input id="calib-import" type="file" accept="application/json" hidden /></label>
-            <span id="calib-info" class="muted small"></span>
-            <ul id="calib-list" class="muted small"></ul>
-          </div>
-        </details>
-
-        <div id="upload-results" class="upload-results"></div>
+        <div id="canvasBadge" class="absolute top-2.5 right-2.5 pointer-events-none"></div>
       </div>
+      <div class="px-3.5 py-2 border-t border-slate-200 bg-white flex items-center gap-3">
+        <button id="btnPlay" type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-900 hover:bg-slate-800 text-white transition" title="播放/暂停">
+          <svg id="iconPlay" class="w-3.5 h-3.5 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <svg id="iconPause" class="w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        </button>
+        <input id="scrub" type="range" min="0" max="100" value="0" class="flex-1" />
+        <span class="text-[11px] font-mono text-slate-500 tabular-nums w-28 text-right" id="timeLabel">0.00 s</span>
+        <span class="text-[11px] font-mono text-slate-500 tabular-nums w-20 text-right" id="frameLabel">帧 —</span>
+      </div>
+    </div>
 
-      <p class="muted small" id="upload-note">运行需要较新的 Chrome / Edge（WebGPU）。首次推理会加载模型。</p>
-    </section>
-  </main>
+    <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+        <div>
+          <div class="flex items-center gap-2">
+            <h3 class="text-xs font-bold text-slate-800">逐帧 / 逐实体汇总</h3>
+            <span class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-slate-100 text-slate-600 border border-slate-200" id="timelineBadge">—</span>
+          </div>
+          <p class="text-[11px] text-slate-500" id="timelineHint">点击柱形跳到对应帧；红柱为被质量门禁拦截或失败的帧。</p>
+        </div>
+        <div class="flex items-center gap-3 bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5">
+          <div><div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold" id="tlLabelA">—</div><div class="text-sm font-mono font-bold text-slate-900 tabular-nums" id="tlValueA">—</div></div>
+          <div class="h-6 w-px bg-slate-200"></div>
+          <div><div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold" id="tlLabelB">—</div><div class="text-xs font-mono font-semibold text-sky-700 tabular-nums" id="tlValueB">—</div></div>
+        </div>
+      </div>
+      <div id="timelineBars" class="grid gap-1 h-12 items-end bg-slate-50 p-1.5 rounded-lg border border-slate-200/80" style="grid-template-columns: repeat(20, minmax(0,1fr));"></div>
+      <div class="flex items-center justify-between text-[11px] font-mono text-slate-500 mt-1.5 tabular-nums">
+        <span id="tlStart">—</span><span id="tlEnd">—</span>
+      </div>
+    </div>
+  </section>
 
-  <!-- ============ 方法验证视图 ============ -->
-  <main id="view-method" class="view hidden">
-    <section class="doc-card">
-      <h2>当前结论</h2>
-      <div id="conclusion-block" class="muted small">加载中…</div>
-    </section>
+  <!-- RIGHT -->
+  <aside class="space-y-4">
+    <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div><h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">场景摘要</h2><p class="text-[11px] text-slate-400 mt-0.5">真实数据 / 空值不按 0 计</p></div>
+        <span id="summaryBadge" class="px-2.5 py-1 rounded-md text-xs font-mono font-bold bg-slate-100 text-slate-600 border border-slate-200">—</span>
+      </div>
+      <div id="summaryBody" class="space-y-2 text-xs"></div>
+    </div>
 
-    <section class="doc-card">
-      <h2>方法验证</h2>
-      <p class="muted">按「已复现 / 已实现 / 仅引用」三档列出本项目接触过的工作。只有前两档有本机数值；第三档只作为方法参考，不能当作我们的精度。</p>
+    <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div><h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">选中实体</h2><p class="text-[11px] text-slate-400 mt-0.5">点击画面中的鱼</p></div>
+        <span id="entityBadge" class="px-2.5 py-1 rounded-md text-xs font-mono font-bold bg-slate-100 text-slate-600 border border-slate-200">未选中</span>
+      </div>
+      <div id="entityBody" class="space-y-3 text-xs"><p class="text-slate-400 text-[11px]">选择一条鱼查看体长、面积、鱼种候选、重量与门禁原因。</p></div>
+    </div>
 
-      <h3>一、已复现 / 已实现（有本机数值）</h3>
-      <table class="doc-table">
-        <thead><tr><th>方法</th><th>文献</th><th>我们做了什么</th><th>本机结果</th></tr></thead>
-        <tbody>
-          <tr>
-            <td>双目三角化 + 视差修复 + 关键点 3D 体长</td>
-            <td>Zhang 2025（论文 A）<br>Kylili 2026（论文 B）</td>
-            <td>独立实现校正 → SGBM 参数自适应 → KDT 视差修复 → 关键点深度 → 三角化</td>
-            <td>FishSizing Dataset B 海鲈 14 帧：三角化 MAE <b>3.12 cm</b>；视差修复后 <b>2.01 cm（6.9%）</b>；估重 175–247 g，无同尾实称</td>
-          </tr>
-          <tr>
-            <td>单目 + ArUco 四角 homography</td>
-            <td>Monkman 2019（Methods Ecol. Evol.）</td>
-            <td>ArUco 检测 → 四角 DLT 单应 → 鱼体端点映射到标定卡平面</td>
-            <td>6 张公开海鲈图 MAE <b>11.68 mm（2.85%）</b>；网页自动掩膜端点 374→389.8 mm（+4.2%）、430→437.9 mm（+1.8%）</td>
-          </tr>
-          <tr>
-            <td>掩膜 Feret 全长 + 长重公式</td>
-            <td>FishBase Bayesian（Froese 2014）</td>
-            <td>Fishial 分割 → 最大连通域 → Feret 直径 → W=a·L^b</td>
-            <td>鲫鱼 22.86 cm / 182.6 g，真值 22.6 cm / 176.4 g（+1.2% / +3.5%）</td>
-          </tr>
-          <tr>
-            <td>多帧 IoU 关联 + 中位数/IQR</td>
-            <td>ByteTrack 2022 / FishTally 2026（思路）</td>
-            <td>当前时刻附近 6 s 采 20 帧 → IoU≥0.3 关联 → MAD 剔除 → 中位数</td>
-            <td>鲫鱼中位 <b>22.78 cm</b>，IQR 22.77–22.83；大口黑鲈 40.84 cm（高 18%，举鱼/透视系统偏差）</td>
-          </tr>
-          <tr>
-            <td>通用鱼检测 + 分割</td>
-            <td>Fishial（Wye Foundation, MIT）</td>
-            <td>TorchScript → ONNX fp16，浏览器 WebGPU/WASM 推理</td>
-            <td>大口黑鲈量鱼板 0.937；DeepFish 9 张多鱼托盘图可检出多尾</td>
-          </tr>
-        </tbody>
-      </table>
+    <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div><h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">质量门禁</h2><p class="text-[11px] text-slate-400 mt-0.5">单帧/多帧/预计算共用</p></div>
+        <span id="gateBadge" class="px-2.5 py-1 rounded-md text-xs font-mono font-bold bg-slate-100 text-slate-600 border border-slate-200">—</span>
+      </div>
+      <div id="gateBody" class="space-y-3 text-xs"></div>
+    </div>
 
-      <h3>二、已实现但尚未在本数据上验证</h3>
-      <table class="doc-table">
-        <thead><tr><th>方法</th><th>文献</th><th>状态</th></tr></thead>
-        <tbody>
-          <tr><td>骨架/中轴弧长（弯曲鱼体）</td><td>AutoFish 2025（SKL 基线：Zhang-Suen + 多项式 + homography）</td><td>已停用：实测高估 25–37%，待按论文方法修复（骨架 → 4 次多项式 → 凸包截断）</td></tr>
-          <tr><td>鱼种自动分类</td><td>Heretix ConvNeXt-Tiny 40 类（MIT）；OzFish 507 种（CC BY 3.0 AU）</td><td>候选已选，未导出/未接入；当前仍为手动下拉</td></tr>
-          <tr><td>3 点以上标尺透视校正</td><td>1D projective / homography</td><td>未实现；无 ArUco 的量鱼板仍用单点比例尺</td></tr>
-        </tbody>
-      </table>
+    <button id="btnExport" type="button" class="w-full py-2 px-3 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+      <svg class="w-3.5 h-3.5 text-slate-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+      导出当前场景 JSON
+    </button>
+  </aside>
+</main>
 
-      <h3>三、仅引用（未复现，不能当作我们的精度）</h3>
-      <table class="doc-table">
-        <thead><tr><th>工作</th><th>做法</th><th>文献报告</th><th>未复现原因</th></tr></thead>
-        <tbody>
-          <tr><td>Biswas 2024, Springer CCIS</td><td>单相机俯拍 + Mask R-CNN/YOLO + B 样条像素长度 + 长重回归</td><td>体长 3.32%，质量 12.24%</td><td>无公开代码/数据</td></tr>
-          <tr><td>MorphoCal 2026, Front. Mar. Sci.</td><td>单目 + 棋盘格标定 + YOLOv8 关键点（9 点）</td><td>—</td><td>需标定图与逐种关键点训练</td></tr>
-          <tr><td>RT-DETR + ARCore 2024, Fishes</td><td>手机 ToF 测距 + 11 种鱼</td><td>体长 &gt;95%，识别 96.5%</td><td>浏览器无 ToF/ARCore 深度</td></tr>
-          <tr><td>FishPose 2026</td><td>YOLOv8-Pose + 时序平滑，5 种</td><td>97.45%</td><td>需逐种关键点标注</td></tr>
-          <tr><td>BézierFusion 2025 / DePondFi'24</td><td>贝塞尔曲线拟合 / 公开关键点数据</td><td>—</td><td>未接入；数据可作后续训练</td></tr>
-          <tr><td>AutoFish 2025</td><td>实例分割 + 骨架 + 多项式 + homography，6 类</td><td>长度 MAE 0.62 cm（无遮挡）/1.38 cm（有遮挡）</td><td>骨架基线只做了原型；数据集 CC BY 4.0 可后续验证</td></tr>
-          <tr><td>Balaban 2010, J. Food Sci.</td><td>图像投影面积预测整鱼重量（4 种阿拉斯加鲑鱼）</td><td>面积可跨鱼种预测重量</td><td>无公开代码/数据；未复现</td></tr>
-          <tr><td>Konovalov 2019, DICTA</td><td>分割掩膜面积估重（亚洲尖吻鲈，LinkNet-34）</td><td>单因子整鱼掩膜面积 MAPE 4.36%；CNN 4.28%</td><td>无公开权重；未复现</td></tr>
-          <tr><td>Monkman 2019 ICES JMS</td><td>单目 action camera + fiducial marker + 视差校正</td><td>%MBE −0.6%</td><td>无公开代码；图像许可不允许公开搬运</td></tr>
-        </tbody>
-      </table>
-
-      <h3>四、两篇 2026 论文为什么不能直接支撑产品</h3>
-      <p class="muted small">
-        论文 A（Zhang 2025）：ZED 2 双目 + 棋盘格标定；体长来自视差三角化，掩膜只到 GrabCut + 最小外接矩形；只验证鲫鱼 1 种；
-        6.1 g MAE 来自 65 尾/130 图、图像级随机划分（同鱼泄漏风险），数据与代码未公开。
-        论文 B（Kylili 2026）：OAK-D RGB-D；ChArUco 只用于相机标定；3 个关键点；只验证金头鲷 1 种；
-        1.12% 是 100 图/193 尾的群体均值误差，不是逐尾体重误差。
-      </p>
-
-      <h3>五、本站算法在公开数据上的实测误差</h3>
-      <div id="validation-table" class="muted small">加载中…</div>
-
-      <h3>参考文献</h3>
-      <p class="muted small refs">
-        <a href="https://doi.org/10.1016/j.aquaeng.2025.102535" target="_blank" rel="noopener">Zhang 2025, Aquacult. Eng. 110:102535</a> ·
-        <a href="https://doi.org/10.1016/j.aquaeng.2026.102705" target="_blank" rel="noopener">Kylili 2026, Aquacult. Eng. 113:102705</a> ·
-        <a href="https://doi.org/10.1111/j.1750-3841.2010.01522.x" target="_blank" rel="noopener">Balaban 2010, J. Food Sci.</a> ·
-        <a href="https://doi.org/10.1109/DICTA47822.2019.8945971" target="_blank" rel="noopener">Konovalov 2019, DICTA</a> ·
-        <a href="https://doi.org/10.1111/2041-210X.13282" target="_blank" rel="noopener">Monkman 2019, Methods Ecol. Evol.</a> ·
-        <a href="https://doi.org/10.1093/icesjms/fsz030" target="_blank" rel="noopener">Monkman 2019, ICES J. Mar. Sci.</a> ·
-        <a href="https://doi.org/10.1111/jai.12299" target="_blank" rel="noopener">Froese, Thorson &amp; Reyes 2014（FishBase LWR）</a> ·
-        <a href="https://doi.org/10.1007/978-3-031-20047-2_1" target="_blank" rel="noopener">ByteTrack 2022</a> ·
-        <a href="https://doi.org/10.1016/j.softx.2026.102643" target="_blank" rel="noopener">FishTally 2026</a> ·
-        <a href="https://doi.org/10.1109/WACVW65960.2025.00174" target="_blank" rel="noopener">AutoFish 2025</a> ·
-        <a href="https://doi.org/10.3389/fmars.2022.944582" target="_blank" rel="noopener">OzFish 2022</a> ·
-        <a href="https://github.com/Wye-Foundation/Fishial-Fish-Identification" target="_blank" rel="noopener">Fishial（MIT）</a> ·
-        <a href="https://huggingface.co/Heretix/convnext-fish-classifier" target="_blank" rel="noopener">Heretix 40 类（MIT）</a>
-      </p>
-      <p class="muted small">详细数值见 <code>claude-track/repro/repro-results.json</code>、<code>notes/08-paper-gap-and-methods.md</code> 与 <code>validation/aruco-benchmark.json</code>。</p>
-    </section>
-  </main>
-
-  <!-- ============ 关于视图 ============ -->
-  <main id="view-about" class="view hidden">
-    <section class="doc-card">
-      <h2>关于本项目</h2>
-      <p class="muted">FishFish 是一个 demo track 演示：从视频自动测量鱼体长度并估计体重；鱼种由用户选择。</p>
-      <p class="muted">估重核心为长重关系 <code>W = a·L<sup>b</sup></code>，参数引用 FishBase / 公开文献，并展示置信区间与误差。区间为 90% 区间，包含测长误差和长重公式的个体差异；未提供逐种 σ_res 时默认 0.15（圆虾虎鱼 FishScale 实测，留一尾鱼 σ_ln=0.153）。</p>
-      <p class="muted small">参照物三档兜底：ArUco 标定卡 / 标准银行卡 / 手动两点定标；无参照时诚实标注“相对尺寸，无绝对体重”。</p>
-      <p class="muted small">检测/分割模型：Fishial（Wye Foundation，MIT License）。长重参数：FishBase（Froese et al. 2014）。</p>
-      <p class="muted small">数据与模型的逐项许可：<a href="CREDITS.md">CREDITS.md</a>。</p>
-    </section>
-  </main>
-
-  <footer class="foot">
-    <span id="foot-note"></span>
-  </footer>
+<!-- BENCHMARK MODAL -->
+<div id="benchmarkModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+  <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-5xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+    <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+      <div><h2 class="text-base font-bold text-slate-900">跨数据集验证与失败项</h2><p class="text-xs text-slate-500 mt-0.5">数字来自 validation/report.json 与 round3-report.json；未通过项不隐藏</p></div>
+      <button type="button" id="btnCloseBenchmark" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"/></svg></button>
+    </div>
+    <div class="p-5 overflow-y-auto space-y-5 text-xs" id="benchmarkBody"><p class="text-slate-400">加载中…</p></div>
+  </div>
 </div>
 
+<!-- API MODAL -->
+<div id="apiModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+  <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-2xl w-full overflow-hidden">
+    <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+      <div class="flex items-center gap-2"><span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-sky-100 text-sky-800">window.FishCore</span><h2 class="text-sm font-bold text-slate-900">浏览器推理与几何核心</h2></div>
+      <button type="button" id="btnCloseApi" class="p-1 rounded-lg text-slate-400 hover:text-slate-700"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"/></svg></button>
+    </div>
+    <div class="p-5 space-y-3 text-xs">
+      <p class="text-slate-600 leading-relaxed">首页场景读取本机预计算 JSON（检测/跟踪/测量/分类的真实输出）。需要重新推理时，完整上传工作台会调用同一 <code class="font-mono bg-slate-100 px-1 rounded">upload-infer.js</code> 里的 FishCore。</p>
+      <pre class="bg-slate-900 text-slate-100 p-3.5 rounded-xl font-mono text-[11px] overflow-x-auto leading-relaxed"><code>FishCore.ensureModels()
+FishCore.detectOnCanvas(canvas)      // Fishial det + seg
+FishCore.findAruco(imageData, mm)    // 4-corner DLT
+FishCore.measure(det, scale)         // Feret mm
+FishCore.classifyDet(det)            // Fishial v9.2 top-k
+FishCore.speciesDecision(probs)      // accept / unknown
+FishCore.qualityChecksFor(d, i, dets, W, H)</code></pre>
+      <p class="text-[11px] text-slate-500">分类自动接受只在 top1≥0.04、top1≥1.7×top2 且有长重参数时成立；实测精度不足，低置信保留未知。</p>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="fixed bottom-4 right-4 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 bg-slate-900 text-white text-xs px-3.5 py-2.5 rounded-xl shadow-lg border border-slate-700 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-sky-400"></span><span id="toastMsg"></span></div>
+
 <script src="lwr-data.js"></script>
-<script src="uncertainty.js"></script>
 <script src="demo-data.js"></script>
 <script src="scene-data.js"></script>
-<script src="app.js"></script>
-<script src="vendor/ort/ort.min.js"></script>
-<script src="vendor/aruco/cv.js"></script>
-<script src="vendor/aruco/aruco.js"></script>
-<script src="upload-infer.js"></script>
+<script src="workbench.js"></script>
 </body>
 </html>

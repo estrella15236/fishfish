@@ -4,9 +4,24 @@
 window.FISHFISH_DEMO = {
   brand: "FishFish",
   title: "单目视频 · 鱼体测长与体重估计",
-  modelNote: "鱼种由用户选择；本站自动完成的是鱼体检测、分割、测长与估重",
+  modelNote: "鱼种默认自动识别，低置信保留未知并可人工修正；本站自动完成鱼体检测、分割、测长与估重",
 
   scenes: [
+    // ---------- 场景一（主）：IFREMER 拖网甲板真实多鱼种视频 ----------
+    {
+      id: "ifremer",
+      type: "frames",
+      sceneKey: "ifremer",
+      name: "拖网甲板 · 多鱼种自动识别与跟踪",
+      tag: "真实视频 · FishTrack23 / Ifremer Game of Trawls · CC BY 4.0 · 自动检测/跟踪/鱼种 · 无尺度，不显示体重",
+      src: "assets/demo-videos/ifremer-trawl-10s.mp4",
+      webm: "assets/demo-videos/ifremer-trawl-10s.webm",
+      poster: "assets/demo-videos/ifremer-trawl-poster.jpg",
+      fps: 10,
+      species: "Dummy",
+      speciesZh: "拖网鱼群（多鱼种）",
+      note: "Ifremer Game of Trawls / FishTrack23（Dawkins et al.，CC BY 4.0）原片 55–70 秒段的 60–70 秒，裁剪为 10 秒、10 fps、1280×720。数据集标注含竹荚鱼（Trachurus trachurus）/沙丁鱼/鳀鱼；本场景只展示检测、跟踪与自动鱼种，不显示体重（无物理尺度）。"
+    },
     // ---------- 场景一（主）：FDWE 测试集估重对照 ----------
     {
       id: "fdwe",

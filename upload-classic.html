@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FishFish · 鱼体测长与体重估计</title>
+<meta name="description" content="FishFish：上传带参照物的含鱼视频，在浏览器内自动测量鱼体长度并估计体重。" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="app">
+
+  <!-- ============ 顶栏 ============ -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">🐟</span>
+      <div class="brand-text">
+        <h1 id="brand-name">FishFish</h1>
+        <p id="brand-sub">单目视频 · 鱼体测长与体重估计</p>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-view="demo">演示</button>
+      <button class="tab" data-view="upload">上传视频</button>
+      <button class="tab" data-view="method">方法验证</button>
+      <button class="tab" data-view="about">关于</button>
+    </nav>
+    <a class="badge" href="index.html" style="text-decoration:none">← 新版工作台</a>
+    <span class="badge">demo track · 静态演示</span>
+  </header>
+
+  <!-- ============ 演示视图 ============ -->
+  <main id="view-demo" class="view">
+    <div class="stage-wrap">
+      <div class="stage">
+        <video id="video" muted loop playsinline preload="auto"></video>
+        <img id="still" alt="" style="display:none" />
+        <canvas id="overlay"></canvas>
+        <div class="stage-top-left">
+          <span class="pill" id="scene-tag">双目标定水池 · 同尾尺量 29.10 cm</span>
+          <span class="pill dim" id="precomputed-pill">预计算结果 · 非实时推理</span>
+        </div>
+        <div class="stage-top-right">
+          <span class="pill dim" id="frame-pill">帧 —</span>
+        </div>
+        <div class="stage-controls" id="stage-controls">
+          <button id="play-btn" class="ctrl">▶ 播放</button>
+          <input id="scrub" type="range" min="0" max="0" step="1" value="0" />
+          <span id="time-pill" class="mono">0.00s</span>
+          <button id="rerun-live" class="ctrl">⚡ 用实时算法重跑</button>
+        </div>
+        <div class="stage-hint" id="stage-hint">点击画面中的鱼：锁定当前帧，输出鱼种与体重</div>
+      </div>
+
+      <!-- 场景切换条 -->
+      <div class="scene-strip" id="scene-strip"></div>
+      <!-- 图集缩略图（ArUco 场景） -->
+      <div class="image-strip" id="image-strip" style="display:none"></div>
+    </div>
+
+    <!-- 结果面板 -->
+    <aside class="result-panel" id="result-panel">
+      <div class="panel-head">
+        <span id="rp-empty">← 点击画面中的鱼开始</span>
+        <button id="rp-close" class="ghost" title="关闭">✕</button>
+      </div>
+      <div id="rp-body" class="panel-body"></div>
+    </aside>
+  </main>
+
+  <!-- ============ 上传视图 ============ -->
+  <main id="view-upload" class="view hidden">
+    <section class="upload-card">
+      <h2>上传视频 · 浏览器内推理</h2>
+      <p class="muted">视频在本地浏览器处理，不离开你的设备。支持 mp4 / webm / mov。Fishial 检测+分割约 45MB；水下小目标自动回退旧模型（另 43MB）。</p>
+
+      <details class="requirements" open>
+        <summary>拍摄要求（不满足时结果不可信）</summary>
+        <ul class="muted small">
+          <li>鱼体侧面朝向镜头，尽量平放或平行于镜头平面；<b>鱼体弯曲时 Feret 体长会偏小，请平直摆放</b></li>
+          <li>每条鱼完整出现在画面内，鱼与鱼之间不要重叠</li>
+          <li>画面中有参照物，并且<b>与鱼处于同一平面、离镜头距离相同</b>：ArUco 标定卡（最准）、银行卡 / A4 纸、带刻度的尺子或量鱼板</li>
+          <li>水下拍摄时，参照物必须贴着鱼或与鱼在同一距离；鱼离镜头比参照物近或远，长度都会算错。水下推荐使用平行激光标尺</li>
+          <li>水体清晰、对焦清楚、光线均匀</li>
+          <li>机位固定，不要变焦</li>
+          <li>不要使用广角 / 超广角 / 鱼眼镜头；手机请用 1× 主摄。鱼和参照物尽量放在画面中央</li>
+          <li>视频时长 3–60 秒，分辨率不低于 720p</li>
+        </ul>
+      </details>
+
+      <div class="dropzone" id="dropzone">
+        <div class="dz-inner">
+          <div class="dz-icon">⬆</div>
+          <p>拖入视频，或 <label class="link" for="file-input">选择文件</label></p>
+          <input id="file-input" type="file" accept="video/*" hidden />
+        </div>
+      </div>
+
+      <div id="upload-workspace" style="display:none">
+        <div class="upload-stage">
+          <video id="upload-video" muted playsinline></video>
+          <canvas id="upload-canvas"></canvas>
+        </div>
+        <div class="upload-controls">
+          <input id="upload-scrub" type="range" min="0" max="0" step="1" value="0" />
+          <button id="upload-detect" class="ctrl">🔍 检测画面中的鱼</button>
+          <button id="upload-analyze" class="ctrl">📈 自动分析整段视频</button>
+          <button id="upload-analyze-local" class="ctrl">⚡ 局部预览</button>
+          <span id="upload-status" class="muted small"></span>
+        </div>
+
+        <div class="ref-section">
+          <h3>尺度参照（决定能否给出绝对体重）</h3>
+          <div class="ref-tiers" id="ref-tiers"></div>
+          <div id="scale-info" class="muted small"></div>
+          <div class="marker-size">
+            <label class="muted small">ArUco 标定卡边长（毫米）：</label>
+            <input id="marker-mm" type="number" value="50" min="5" step="1" style="width:80px" />
+          </div>
+          <div class="manual-scale" id="manual-scale">
+            <p class="muted small">手动两点定标：点「开始标定」后，在画面里点两个已知距离的点，然后输入真实长度（毫米）。</p>
+            <button id="manual-start" class="ctrl">开始标定</button>
+            <input id="manual-mm" type="number" placeholder="两点实际距离 mm" />
+            <button id="manual-apply" class="ctrl">应用</button>
+          </div>
+          <div class="rect-scale" id="rect-scale" style="display:none">
+            <p class="muted small">点「开始」后，在画面中依次点击矩形参照物的四个角（顺序不限）。参照物必须与鱼在同一平面。</p>
+            <select id="rect-preset">
+              <option value="85.60x53.98">银行卡 / 身份证尺寸 85.60 × 53.98 mm（ISO/IEC 7810 ID-1）</option>
+              <option value="297x210">A4 纸 297 × 210 mm</option>
+              <option value="279.4x215.9">US Letter 279.4 × 215.9 mm</option>
+              <option value="custom">自定义</option>
+            </select>
+            <input id="rect-w" type="number" placeholder="长 mm" style="width:90px;display:none" />
+            <input id="rect-h" type="number" placeholder="宽 mm" style="width:90px;display:none" />
+            <button id="rect-start" class="ctrl">开始</button>
+            <span id="rect-info" class="muted small"></span>
+          </div>
+          <div class="ruler-scale" id="ruler-scale" style="display:none">
+            <p class="muted small">点「开始」后，沿尺子点击 3 个以上刻度并输入读数（mm），再点「完成」。鱼体应与尺子大致平行。</p>
+            <button id="ruler-start" class="ctrl">开始</button>
+            <button id="ruler-done" class="ctrl" disabled>完成</button>
+            <ul id="ruler-list" class="muted small"></ul>
+            <span id="ruler-info" class="muted small"></span>
+          </div>
+          <div class="laser-scale" id="laser-scale" style="display:none">
+            <p class="muted small">水下平行激光：输入两束激光的间距（mm），点「自动找光点」；找不到时点「手动点光点」。</p>
+            <input id="laser-mm" type="number" value="100" placeholder="激光间距 mm" style="width:110px" />
+            <button id="laser-auto" class="ctrl">自动找光点</button>
+            <button id="laser-manual" class="ctrl">手动点光点</button>
+            <span id="laser-info" class="muted small"></span>
+          </div>
+        </div>
+
+        <details class="advanced-settings">
+          <summary>高级设置：手动指定鱼种 / 估重模型</summary>
+        <div class="species-section">
+          <h3>鱼种（用于长重公式；默认自动识别）</h3>
+          <select id="species-select"></select>
+          <span id="species-lwr" class="muted small"></span>
+        </div>
+
+        <div class="weight-model-section">
+          <h3>估重模型</h3>
+          <select id="weight-model">
+            <option value="lwr">长重公式 W = a·L^b（默认）</option>
+            <option value="custom">自定义 a、b</option>
+            <option value="calibrated" disabled>本地标定（样本不足）</option>
+          </select>
+          <span id="custom-lwr" style="display:none">
+            <input id="custom-a" type="number" step="0.00001" placeholder="a" style="width:100px" />
+            <input id="custom-b" type="number" step="0.001" placeholder="b" style="width:80px" />
+            <a href="https://www.fishbase.se/search.php" target="_blank" rel="noopener">在 FishBase 查 a、b</a>
+            <span class="muted small">注意长度类型（TL/FL/SL）</span>
+          </span>
+          <span id="weight-model-note" class="muted small"></span>
+        </div>
+        </details>
+
+        <details class="calib-block" id="calib-block">
+          <summary>本地标定（提高估重精度）</summary>
+          <div class="calib-body">
+            <p class="muted small">检测并点选一条鱼后，点「加入标定样本」并填写这条鱼的实称体重。样本 ≥5 个时自动拟合，并在「估重模型」里启用「本地标定」。样本只保存在本机浏览器。</p>
+            <button id="calib-add" class="ctrl">加入标定样本</button>
+            <button id="calib-export" class="ctrl">导出 JSON</button>
+            <label class="link" style="margin-left:8px">导入 JSON<input id="calib-import" type="file" accept="application/json" hidden /></label>
+            <span id="calib-info" class="muted small"></span>
+            <ul id="calib-list" class="muted small"></ul>
+          </div>
+        </details>
+
+        <div id="upload-results" class="upload-results"></div>
+      </div>
+
+      <p class="muted small" id="upload-note">运行需要较新的 Chrome / Edge（WebGPU）。首次推理会加载模型。</p>
+    </section>
+  </main>
+
+  <!-- ============ 方法验证视图 ============ -->
+  <main id="view-method" class="view hidden">
+    <section class="doc-card">
+      <h2>当前结论</h2>
+      <div id="conclusion-block" class="muted small">加载中…</div>
+    </section>
+
+    <section class="doc-card">
+      <h2>方法验证</h2>
+      <p class="muted">按「已复现 / 已实现 / 仅引用」三档列出本项目接触过的工作。只有前两档有本机数值；第三档只作为方法参考，不能当作我们的精度。</p>
+
+      <h3>一、已复现 / 已实现（有本机数值）</h3>
+      <table class="doc-table">
+        <thead><tr><th>方法</th><th>文献</th><th>我们做了什么</th><th>本机结果</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>双目三角化 + 视差修复 + 关键点 3D 体长</td>
+            <td>Zhang 2025（论文 A）<br>Kylili 2026（论文 B）</td>
+            <td>独立实现校正 → SGBM 参数自适应 → KDT 视差修复 → 关键点深度 → 三角化</td>
+            <td>FishSizing Dataset B 海鲈 14 帧：三角化 MAE <b>3.12 cm</b>；视差修复后 <b>2.01 cm（6.9%）</b>；估重 175–247 g，无同尾实称</td>
+          </tr>
+          <tr>
+            <td>单目 + ArUco 四角 homography</td>
+            <td>Monkman 2019（Methods Ecol. Evol.）</td>
+            <td>ArUco 检测 → 四角 DLT 单应 → 鱼体端点映射到标定卡平面</td>
+            <td>6 张公开海鲈图 MAE <b>11.68 mm（2.85%）</b>；网页自动掩膜端点 374→389.8 mm（+4.2%）、430→437.9 mm（+1.8%）</td>
+          </tr>
+          <tr>
+            <td>掩膜 Feret 全长 + 长重公式</td>
+            <td>FishBase Bayesian（Froese 2014）</td>
+            <td>Fishial 分割 → 最大连通域 → Feret 直径 → W=a·L^b</td>
+            <td>鲫鱼 22.86 cm / 182.6 g，真值 22.6 cm / 176.4 g（+1.2% / +3.5%）</td>
+          </tr>
+          <tr>
+            <td>多帧 IoU 关联 + 中位数/IQR</td>
+            <td>ByteTrack 2022 / FishTally 2026（思路）</td>
+            <td>整段视频采样 → IoU≥0.2 或中心近邻关联 → 质量门禁 → 实体汇总；局部预览单独标注</td>
+            <td>鲫鱼中位 <b>22.78 cm</b>，IQR 22.77–22.83；大口黑鲈 40.84 cm（高 18%，举鱼/透视系统偏差）</td>
+          </tr>
+          <tr>
+            <td>通用鱼检测 + 分割</td>
+            <td>Fishial（Wye Foundation, MIT）</td>
+            <td>TorchScript → ONNX fp16，浏览器 WebGPU/WASM 推理</td>
+            <td>大口黑鲈量鱼板 0.937；DeepFish 9 张多鱼托盘图可检出多尾</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>二、已实现但尚未在本数据上验证</h3>
+      <table class="doc-table">
+        <thead><tr><th>方法</th><th>文献</th><th>状态</th></tr></thead>
+        <tbody>
+          <tr><td>骨架/中轴弧长（弯曲鱼体）</td><td>AutoFish 2025（SKL 基线：Zhang-Suen + 多项式 + homography）</td><td>已停用：实测高估 25–37%，待按论文方法修复（骨架 → 4 次多项式 → 凸包截断）</td></tr>
+          <tr><td>鱼种自动分类</td><td>Heretix ConvNeXt-Tiny 40 类（MIT）；OzFish 507 种（CC BY 3.0 AU）</td><td>候选已选，未导出/未接入；当前仍为手动下拉</td></tr>
+          <tr><td>3 点以上标尺透视校正</td><td>1D projective / homography</td><td>未实现；无 ArUco 的量鱼板仍用单点比例尺</td></tr>
+        </tbody>
+      </table>
+
+      <h3>三、仅引用（未复现，不能当作我们的精度）</h3>
+      <table class="doc-table">
+        <thead><tr><th>工作</th><th>做法</th><th>文献报告</th><th>未复现原因</th></tr></thead>
+        <tbody>
+          <tr><td>Biswas 2024, Springer CCIS</td><td>单相机俯拍 + Mask R-CNN/YOLO + B 样条像素长度 + 长重回归</td><td>体长 3.32%，质量 12.24%</td><td>无公开代码/数据</td></tr>
+          <tr><td>MorphoCal 2026, Front. Mar. Sci.</td><td>单目 + 棋盘格标定 + YOLOv8 关键点（9 点）</td><td>—</td><td>需标定图与逐种关键点训练</td></tr>
+          <tr><td>RT-DETR + ARCore 2024, Fishes</td><td>手机 ToF 测距 + 11 种鱼</td><td>体长 &gt;95%，识别 96.5%</td><td>浏览器无 ToF/ARCore 深度</td></tr>
+          <tr><td>FishPose 2026</td><td>YOLOv8-Pose + 时序平滑，5 种</td><td>97.45%</td><td>需逐种关键点标注</td></tr>
+          <tr><td>BézierFusion 2025 / DePondFi'24</td><td>贝塞尔曲线拟合 / 公开关键点数据</td><td>—</td><td>未接入；数据可作后续训练</td></tr>
+          <tr><td>AutoFish 2025</td><td>实例分割 + 骨架 + 多项式 + homography，6 类</td><td>长度 MAE 0.62 cm（无遮挡）/1.38 cm（有遮挡）</td><td>骨架基线只做了原型；数据集 CC BY 4.0 可后续验证</td></tr>
+          <tr><td>Balaban 2010, J. Food Sci.</td><td>图像投影面积预测整鱼重量（4 种阿拉斯加鲑鱼）</td><td>面积可跨鱼种预测重量</td><td>无公开代码/数据；未复现</td></tr>
+          <tr><td>Konovalov 2019, DICTA</td><td>分割掩膜面积估重（亚洲尖吻鲈，LinkNet-34）</td><td>单因子整鱼掩膜面积 MAPE 4.36%；CNN 4.28%</td><td>无公开权重；未复现</td></tr>
+          <tr><td>Monkman 2019 ICES JMS</td><td>单目 action camera + fiducial marker + 视差校正</td><td>%MBE −0.6%</td><td>无公开代码；图像许可不允许公开搬运</td></tr>
+        </tbody>
+      </table>
+
+      <h3>四、两篇 2026 论文为什么不能直接支撑产品</h3>
+      <p class="muted small">
+        论文 A（Zhang 2025）：ZED 2 双目 + 棋盘格标定；体长来自视差三角化，掩膜只到 GrabCut + 最小外接矩形；只验证鲫鱼 1 种；
+        6.1 g MAE 来自 65 尾/130 图、图像级随机划分（同鱼泄漏风险），数据与代码未公开。
+        论文 B（Kylili 2026）：OAK-D RGB-D；ChArUco 只用于相机标定；3 个关键点；只验证金头鲷 1 种；
+        1.12% 是 100 图/193 尾的群体均值误差，不是逐尾体重误差。
+      </p>
+
+      <h3>五、本站算法在公开数据上的实测误差</h3>
+      <div id="validation-table" class="muted small">加载中…</div>
+
+      <h3>参考文献</h3>
+      <p class="muted small refs">
+        <a href="https://doi.org/10.1016/j.aquaeng.2025.102535" target="_blank" rel="noopener">Zhang 2025, Aquacult. Eng. 110:102535</a> ·
+        <a href="https://doi.org/10.1016/j.aquaeng.2026.102705" target="_blank" rel="noopener">Kylili 2026, Aquacult. Eng. 113:102705</a> ·
+        <a href="https://doi.org/10.1111/j.1750-3841.2010.01522.x" target="_blank" rel="noopener">Balaban 2010, J. Food Sci.</a> ·
+        <a href="https://doi.org/10.1109/DICTA47822.2019.8945971" target="_blank" rel="noopener">Konovalov 2019, DICTA</a> ·
+        <a href="https://doi.org/10.1111/2041-210X.13282" target="_blank" rel="noopener">Monkman 2019, Methods Ecol. Evol.</a> ·
+        <a href="https://doi.org/10.1093/icesjms/fsz030" target="_blank" rel="noopener">Monkman 2019, ICES J. Mar. Sci.</a> ·
+        <a href="https://doi.org/10.1111/jai.12299" target="_blank" rel="noopener">Froese, Thorson &amp; Reyes 2014（FishBase LWR）</a> ·
+        <a href="https://doi.org/10.1007/978-3-031-20047-2_1" target="_blank" rel="noopener">ByteTrack 2022</a> ·
+        <a href="https://doi.org/10.1016/j.softx.2026.102643" target="_blank" rel="noopener">FishTally 2026</a> ·
+        <a href="https://doi.org/10.1109/WACVW65960.2025.00174" target="_blank" rel="noopener">AutoFish 2025</a> ·
+        <a href="https://doi.org/10.3389/fmars.2022.944582" target="_blank" rel="noopener">OzFish 2022</a> ·
+        <a href="https://github.com/Wye-Foundation/Fishial-Fish-Identification" target="_blank" rel="noopener">Fishial（MIT）</a> ·
+        <a href="https://huggingface.co/Heretix/convnext-fish-classifier" target="_blank" rel="noopener">Heretix 40 类（MIT）</a>
+      </p>
+      <p class="muted small">详细数值见 <code>claude-track/repro/repro-results.json</code>、<code>notes/08-paper-gap-and-methods.md</code> 与 <code>validation/aruco-benchmark.json</code>。</p>
+    </section>
+  </main>
+
+  <!-- ============ 关于视图 ============ -->
+  <main id="view-about" class="view hidden">
+    <section class="doc-card">
+      <h2>关于本项目</h2>
+      <p class="muted">FishFish 是一个 demo track 演示：从视频自动测量鱼体长度并估计体重；鱼种由用户选择。</p>
+      <p class="muted">估重核心为长重关系 <code>W = a·L<sup>b</sup></code>，参数引用 FishBase / 公开文献，并展示置信区间与误差。区间为 90% 区间，包含测长误差和长重公式的个体差异；未提供逐种 σ_res 时默认 0.15（圆虾虎鱼 FishScale 实测，留一尾鱼 σ_ln=0.153）。</p>
+      <p class="muted small">参照物三档兜底：ArUco 标定卡 / 标准银行卡 / 手动两点定标；无参照时诚实标注“相对尺寸，无绝对体重”。</p>
+      <p class="muted small">检测/分割模型：Fishial（Wye Foundation，MIT License）。长重参数：FishBase（Froese et al. 2014）。</p>
+      <p class="muted small">数据与模型的逐项许可：<a href="CREDITS.md">CREDITS.md</a>。</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span id="foot-note"></span>
+  </footer>
+</div>
+
+<script src="lwr-data.js"></script>
+<script src="uncertainty.js"></script>
+<script src="demo-data.js"></script>
+<script src="scene-data.js"></script>
+<script src="app.js"></script>
+<script src="vendor/ort/ort.min.js"></script>
+<script src="vendor/aruco/cv.js"></script>
+<script src="vendor/aruco/aruco.js"></script>
+<script src="upload-infer.js"></script>
+  <script>
+    // 独立上传页：加载后直接切到“上传视频”视图
+    window.addEventListener("load", () => setTimeout(() => {
+      const b = document.querySelector('button[data-view="upload"]');
+      if (b) b.click();
+    }, 80));
+  </script>
+</body>
+</html>

@@ -1,48 +1,55 @@
-# FishFish 静态演示原型
+# FishFish · 浏览器内鱼体测长与估重
 
-本目录是 Claude 独立工作区（`claude-track`）下的**前端原型**，与 ChatGPT 版（`real-demo/` 等）完全分离。
+纯静态站点（GitHub Pages），无服务端。视频不离开设备：检测、分割、参照物单应、测长、估重、鱼种分类都在浏览器里用 ONNX Runtime Web / JavaScript 完成。
 
 ## 运行
 
 ```bash
-# 在 D:\fishfish 下
 python -m http.server 8773 --bind 127.0.0.1 --directory claude-track/site
-# 浏览器打开 http://127.0.0.1:8773/
+# http://127.0.0.1:8773/
 ```
 
-纯静态文件（无构建、无 CDN 依赖），可直接推到 GitHub Pages。
+本地 `python -m http.server` **不支持 Range 请求**，视频拖动进度条可能失败；用支持 Range 的静态服务器或线上 GitHub Pages 测试。
 
-## 结构
+## 首页场景
 
-- `index.html` —— 页面骨架（演示 / 上传 / 方法验证 / 关于 四个视图）
-- `styles.css` —— 深色主题样式
-- `app.js` —— 交互逻辑（播放、overlay 绘制、点选、结果面板、多帧图表）
-- `demo-data.js` —— 演示数据（真实算法输出，见下）
-- `assets/` —— 演示视频与封面
-- `vendor/` —— 第三方库本地副本（onnxruntime-web 1.20.1、js-aruco2 2.0.0）
+1. **Ifremer Game of Trawls / FishTrack23 真实视频（默认）**：10 秒、10 fps、1280×720，CC BY 4.0。展示检测、跟踪、自动鱼种候选；无物理尺度，不显示体重。
+2. **FDWE 实称对照**：9 张测试图、12 尾鱼，估重/90% 区间/实称并排；这是条件性验证（固定机位、真值鱼种），不是视频总重。
+3. **合成 ArUco 视频**：真实鱼图 + 数字标定卡，验证参照物→体长链路；合成结果是误差下限。
+4. **Brackish 水下困难场景**：帧级检出、跟踪与拒绝行为；不代表实例召回或分类准确率。
 
-## 数据说明（非虚构）
+首页播放为预计算 JSON 回放（`assets/**/scene-*.json`，`generatedBy` 字段可查）；新版上传页的“检测当前帧”和“整段采样汇总”会真正重新执行当前 FishCore；经典页保留原有的整段分析/局部预览。
 
-演示数据来自本机真实算法输出 `real-demo/observatory-data/results.json`：
+## 页面
 
-- **欧洲海鲈 Red Tag**：双目标定水池，同尾尺量 29.10 cm。14 帧逐帧体长/体重
-  （体长中位数 24.97 cm，体重中位数约 185 g、四分位区间约 163–220 g）。
-- **尼罗罗非鱼同框两尾**：淡水 RAS，无厘米尺度 → 展示“无尺度”诚实状态。
-- 体重 = 双目三角化体长 → 海鲈长重公式 W=0.008·L^3.095（doi:10.3390/fishes9050173）。
+- `index.html`：浅色工作台首页；四个真实场景、点击鱼查看摘要/鱼种/门禁、跨数据集验证弹窗。
+- `upload.html`：同风格上传工作台；图片/视频、ArUco/手动两点/无尺度、逐帧检测、整段采样汇总。
+- `upload-classic.html`：保留的旧版完整参数页（矩形/刻度尺/激光/本地标定等）。
+- 线上入口以 `index.html` 为准；上传页与经典页互链。
 
-## 模型与数据来源
+### 上传页
 
-- **Fishial 鱼检测/分割**（`models/fishial-det-fp16.onnx`、`models/fishial-seg-fp16.onnx`）：
-  来自 [Wye-Foundation/Fishial-Fish-Identification](https://github.com/Wye-Foundation/Fishial-Fish-Identification)，
-  MIT License，© Wye Foundation。原始 TorchScript 权重由本项目导出为 ONNX（fp16）。
-- **FishSizing 分割模型**（`models/fish-seg.onnx`）：用于水下小目标 fallback。
-- 长重参数：FishBase 贝叶斯估计（Froese, Thorson & Reyes Jr. 2014, doi:10.1111/jai.12299）。
-- 演示素材：FishSizing Dataset B（海鲈双目）、Monkman et al. 2019（ArUco 单目）、
-  Zenodo / USGS FishScale 公开数据（虹鳟、圆虾虎鱼、湖鳟等，逐项标注许可）。
+- 新版：检测当前帧；整段采样 6–12 帧并汇总候选实体（无尺度/未识别保留待确认）。
+- 经典版：整段分析/局部预览，保留矩形、刻度尺、激光、本地标定等全部参数。
+- 逐实体保存轨迹、鱼种候选/top-k、人工修正、有效帧、拦截原因。
+- 汇总：已跟踪候选实体、已估重/待确认、已估算部分重量、完整批次总重量。未识别、无尺度、遮挡严重或身份不确定的实体为 null，不按 0 计。
+- 质量门禁（触边/重叠/贴画面边缘/低置信度）在单帧、多帧、预计算共用。
 
-## 待接入（下一阶段）
+## 模型
 
-1. 鱼种分类（10–20 类，Top-K + 低置信度人工确认）。
-2. 首页多鱼种素材：优先使用有明确许可的公开数据集，并逐项署名。
-3. 量鱼板/标尺的 3 点以上透视校正（无 ArUco 时）。
-4. 同尾实称验证集与 MAE 展示。
+- Fishial 检测/分割（`models/fishial-det-fp16.onnx`、`fishial-seg-fp16.onnx`），MIT。
+- Fishial ConvNeXt-Tiny v9.2 EMA 鱼种分类（`models/fishial-cls-v9.2-fp16.onnx` + `fishial-cls-v9.2-labels.json`），639 类。自动接受规则：top1 ≥ 0.04 且 top1 ≥ 1.7×top2，且该鱼种在本站有长重参数；否则保留“未知/待确认”。
+- 长重参数：FishBase 贝叶斯估计，逐种来源见 `lwr-data.js`。
+
+## 实际状态与限制
+
+见 `validation/round3-report.json` 与「方法验证」页。关键失败项：
+
+- 自动鱼种分类跨域精度不足：海鲈裁剪 top1 53.3%、自动接受覆盖 6.7%；Ifremer 真实视频 top1 0/50。未达到自动识别目标。
+- 没有同时具备物理尺度、逐鱼实称和自动流程的真实视频；完整批次总重量未达成。FDWE 固定机位图像批次（条件性、真值鱼种）MAE 23.3%，P90 49.9%，未达 20% 目标。
+- 身份去重没有独立跟踪真值/IDF1/HOTA；轨迹可能包含同一鱼的分裂。
+- headless WASM 下 3 秒视频整段分析约 148 秒；15 秒 60 秒性能目标未达。
+
+## 许可与来源
+
+见 `CREDITS.md`。验证用的原始数据集不提交到仓库。

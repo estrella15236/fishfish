@@ -1,0 +1,28 @@
+{
+ "schema_version": 1,
+ "media": {
+  "ifremer-trawl-gp024711-f3072-60-70s": {
+   "source_url": "https://viame.kitware.com/api/v1/dive_dataset/export?folderIds=%5B%2265a1a0b6cf5a99794eaa704b%22%5D",
+   "source_file": "IFREMER-Trawl-GP024711-F3072/IFREMER-Trawl-GP024711-F3072.mp4",
+   "license": "CC BY 4.0",
+   "attribution": "Ifremer Game of Trawls; FishTrack23 (Dawkins et al., 2023) via VIAME",
+   "original_sha256": "a713712f08b88fa994d81bbf86da1aa6d9e50f537ffef641d7ccdb2febd55fe2",
+   "derived_sha256": "3013b77067502c672e65099361864d249a429c1cb6cd9ea184dcd9990754ee9f",
+   "clip_start_s": 60,
+   "clip_end_s": 70,
+   "source_fps": 50,
+   "derived_fps": 10,
+   "dimensions": [
+    1280,
+    720
+   ],
+   "processing": "crop 60-70s, fps 15, H.264/VP9, no audio",
+   "species_label_source": "annotations.viame.csv (dataset labels, separate from model)",
+   "has_scale": false,
+   "has_length_gt": false,
+   "has_weight_gt": false,
+   "calibration_id": null,
+   "pipeline_version": "round3-2026-12-08"
+  }
+ }
+}

@@ -7,11 +7,24 @@
 - **Fishial 鱼检测 / 分割**：Wye Foundation，MIT License。
   原始权重：https://github.com/Wye-Foundation/Fishial-Fish-Identification
   本项目将其 TorchScript 权重导出为 ONNX（fp16）用于浏览器推理。
+- **Fishial ConvNeXt-Tiny v9.2 鱼种分类**（`models/fishial-cls-v9.2-fp16.onnx` + labels）：
+  来自 Fishial v9.2 公开权重（Wye Foundation，MIT License），639 类；本项目做 EMA 参数合并并导出 ONNX fp16，仅用于浏览器 top-k 候选；低置信不自动接受。
 - **FishSizing 分割模型**（`fish-seg.onnx`）：来自 FishSizing 项目公开权重，用于水下小目标 fallback。
 - **长重参数 W = a·L^b**：FishBase 贝叶斯估计（Froese, Thorson & Reyes Jr. 2014,
   doi:10.1111/jai.12299，FishBase Ref 93245）；逐种参数与适用体长见 `lwr-data.js` / `upload-infer.js`。
 
-## 首页场景一：FDWE 估重对照
+
+## 首页真实主视频：Ifremer Game of Trawls / FishTrack23
+
+- **`assets/demo-videos/ifremer-trawl-10s.mp4/.webm`、`ifremer-trawl-poster.jpg`、`ifremer-trawl-labels-60-70s.csv`**：
+  Ifremer Game of Trawls，经 FishTrack23（Dawkins et al., 2023）VIAME 导出，**CC BY 4.0**。
+  官方导出：https://viame.kitware.com/api/v1/dive_dataset/export?folderIds=%5B%2265a1a0b6cf5a99794eaa704b%22%5D
+  原文件：`IFREMER-Trawl-GP024711-F3072.mp4`（1920×1080，50 fps，81.4 s）。
+  修改说明：裁取原片 60–70 秒，缩放为 1280×720，转码为 MP4/WebM，去音频。
+  数据集标注含 *Trachurus trachurus*、*Sardina pilchardus*、*Engraulis encrasicolus*；标注 CSV 与模型预测分开保存，未喂给模型。
+  该片段没有物理尺度、体长或体重真值，因此只展示检测、跟踪与自动鱼种，不显示体重。
+
+## 首页场景二：FDWE 估重对照
 
 - **`assets/fdwe/*.jpg`、`assets/fdwe/scene-fdwe.json`**：FDWE（Fish Detection and Weight Estimation），
   Wageningen University & Research，**CC BY 4.0**。
@@ -20,7 +33,7 @@
   修改说明：测试集随机抽样 10 张，缩放为 900 px 宽、JPEG 重编码；轮廓、估重与区间由本站 FishCore 离线计算。
   随机种子 20261207，抽样过程见方法页。
 
-## 首页场景二：合成参照物视频
+## 首页场景三：合成参照物视频
 
 - **`assets/synthetic/aruco-single.mp4/.webm`、`assets/synthetic/scene-synthetic.json`**：
   底图来自 **AutoFish** 数据集（Aalborg University，**CC BY 4.0**），
@@ -29,7 +42,7 @@
   为便于逐帧演示，画面中的其他鱼已用图像修复（inpainting）遮盖，仅保留目标鱼；这一修改已写在页面标签中。
   标签已写明“合成视频：真实鱼图像 + 数字合成的标定卡”。
 
-## 首页场景三：Brackish 水下检测与跟踪
+## 首页场景四：Brackish 水下检测与跟踪
 
 - **`assets/brackish/bigfish.mp4/.webm`、`assets/brackish/scene-brackish.json`**：
   The Brackish Dataset，Visual Analysis of People Lab, Aalborg University，**CC BY-SA 4.0**。

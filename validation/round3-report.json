@@ -1,0 +1,238 @@
+{
+ "generated": "2026-12-08",
+ "baseline_commit": "8d6a863ed315c06c0508abeedb11dd0cad8938fd",
+ "branch": "round3",
+ "schema_version": "1",
+ "overall_status": "partial",
+ "user_requirements": [
+  {
+   "id": 1,
+   "name": "首页默认展示真实视频及核心功能",
+   "status": "done",
+   "evidence": "首页第一场景为 Ifremer Game of Trawls / FishTrack23 真实视频（10 秒、10 fps、1280×720），默认加载；检测框/轨迹/鱼种候选逐帧显示。"
+  },
+  {
+   "id": 2,
+   "name": "简化实时重跑和标定流程",
+   "status": "partial",
+   "evidence": "上传页主按钮改为整段分析、局部预览独立；手动两点支持取消/重选/正数校验；换视频/换标定模式/改 ArUco 边长会清除旧尺度与结果；缺少物理尺度时绝对重量为待确认。未完成：标定状态仍未完全对象化，复杂高级选项尚未全部折叠。"
+  },
+  {
+   "id": 3,
+   "name": "公开视频落实到站点资产",
+   "status": "done",
+   "evidence": "IFREMER-Trawl-GP024711-F3072.mp4 官方 VIAME 导出（CC BY 4.0）；站点交付 60–70 秒、1280×720、10 fps MP4/WebM；manifest 记录原始/派生 SHA-256、许可、裁剪、ffprobe 信息；标注 CSV 单独保存，未喂给模型。"
+  },
+  {
+   "id": 4,
+   "name": "默认自动识别每条鱼的鱼种",
+   "status": "failed_target",
+   "evidence": "已部署 Fishial ConvNeXt-Tiny v9.2 EMA（639 类，ONNX fp16），逐实体 top-k/置信度/自动接受/人工修正。但实测：欧洲海鲈 15 张裁剪 top1 8/15（53.3%），自动接受仅 1/15（覆盖率 6.7%，精确率 100%）；IFREMER 真实视频 50 尾裁剪 top1 0/50。未达到 macro-F1 ≥90%、自动接受 precision ≥95% 的目标；低置信结果保留为未知，不猜成已知鱼种。"
+  },
+  {
+   "id": 5,
+   "name": "高标准交付与真实交互验收",
+   "status": "partial",
+   "evidence": "已做真实视频逐帧预计算与上传页整段分析实测；检测/跟踪/实体汇总/空值处理可用。未完成：有尺度真实视频的完整批次总重量未达成；身份去重无独立跟踪真值验证；性能未达 15 秒视频 60 秒内（3 秒视频整段分析约 148 秒，headless WASM）。"
+  }
+ ],
+ "real_video": {
+  "id": "ifremer-trawl-gp024711-f3072-60-70s",
+  "title": "Ifremer Game of Trawls / FishTrack23 拖网甲板",
+  "license": "CC BY 4.0",
+  "source_file": "IFREMER-Trawl-GP024711-F3072.mp4",
+  "original_sha256": "a713712f08b88fa994d81bbf86da1aa6d9e50f537ffef641d7ccdb2febd55fe2",
+  "clip": "60–70 s",
+  "source_fps": 50,
+  "derived_fps": 10,
+  "dimensions": [
+   1280,
+   720
+  ],
+  "has_scale": false,
+  "has_length_gt": false,
+  "has_weight_gt": false,
+  "annotated_species": [
+   "Trachurus trachurus",
+   "Sardina pilchardus",
+   "Engraulis encrasicolus"
+  ],
+  "note": "只展示检测、跟踪与鱼种候选；没有物理尺度，不显示绝对体重。数据集 CSV 与模型预测分开。",
+  "detection_eval": {
+   "source": "annotations.viame.csv, 60–70s, IoU≥0.5, nearest 0.1s",
+   "n_annotations": 1956,
+   "n_detections": 911,
+   "matched": 575,
+   "recall": 0.294,
+   "precision": 0.631,
+   "note": "逐帧检测只覆盖标注鱼的一部分；高密度小目标场景召回不足。"
+  }
+ },
+ "classifier": {
+  "model": "Fishial ConvNeXt-Tiny v9.2 EMA",
+  "deployment": "ONNX fp16, 56.7 MB, browser onnxruntime-web",
+  "vocabulary": 639,
+  "accept_rule": "top1 probability >= 0.04 且 top1 >= 1.7 × top2；且 top1 必须在本站有长重参数（有支持矩阵）",
+  "validation": {
+   "bass_crops": {
+    "n": 15,
+    "top1_correct": 8,
+    "top1_accuracy": 0.533,
+    "accepted": 1,
+    "accept_coverage": 0.067,
+    "accept_precision": 1.0,
+    "source": "real-demo/observatory-data/red-tag-classifier-crops"
+   },
+   "ifremer_crops": {
+    "n": 50,
+    "top1_correct": 0,
+    "top1_accuracy": 0.0,
+    "accepted": 0,
+    "accept_coverage": 0.0,
+    "source": "IFREMER CSV 60–70s bbox"
+   }
+  },
+  "supported_species_matrix": [
+   {
+    "scientific_name": "Dicentrarchus labrax",
+    "weight_model": "LWR (a=0.008, b=3.095)",
+    "evidence": "15 crops, top1 53.3%",
+    "status": "low_accuracy"
+   },
+   {
+    "scientific_name": "Trachurus trachurus",
+    "weight_model": "none",
+    "evidence": "IFREMER top1 0/50",
+    "status": "unsupported"
+   },
+   {
+    "scientific_name": "Sardina pilchardus",
+    "weight_model": "none",
+    "evidence": "not in classifier vocabulary",
+    "status": "unsupported"
+   },
+   {
+    "scientific_name": "Engraulis encrasicolus",
+    "weight_model": "none",
+    "evidence": "not in classifier vocabulary",
+    "status": "unsupported"
+   }
+  ],
+  "conclusion": "分类模型已在浏览器真实运行，但跨域精度不足；自动接受覆盖率很低。不能宣称已满足自动鱼种识别目标。",
+  "model_sha256": "3d5d0340cf1334cd1a8d3f1d5c4ee10cd368d7d354f513270bfac180bd094e49",
+  "labels_sha256": "1d43adb66f09cbfd3fb323ac536a4151da5a6e02b6bc87a23a0c6f72be001c1e"
+ },
+ "entity_summary": {
+  "mode": "closed_batch",
+  "test": "IFREMER 3 秒片段，12 帧采样",
+  "tracked_entities": 13,
+  "weighed_entities": 0,
+  "pending_entities": 13,
+  "estimated_subtotal_g": null,
+  "complete_total_g": null,
+  "completeness_status": "pending",
+  "excluded_reason_counts": {
+   "missing_scale": 13
+  },
+  "note": "每个实体只贡献一次；null 不当 0；没有实称真值时这不是准确率。"
+ },
+ "total_weight": {
+  "real_video": {
+   "status": "not_achieved",
+   "reason": "没有同时具备物理尺度、逐鱼实称和自动流程的真实视频；IFREMER/Brackish/SEFSC 均无尺度。"
+  },
+  "fdwe_image_batch": {
+   "status": "failed_target",
+   "n_images": 92,
+   "complete_batch_mae_rel": 0.233,
+   "complete_batch_p90_rel": 0.499,
+   "conditional_on_true_species": true,
+   "note": "把每张 FDWE 测试图当作一个封闭批次；分母包含漏检鱼。使用真值鱼种选模型，属条件性验证，不是全自动。目标 ≤20% 未达到。"
+  }
+ },
+ "performance": {
+  "device": "headless Chrome, WASM (WebGPU unavailable)",
+  "ifremer_3s_analysis_seconds": 148,
+  "frames_sampled": 12,
+  "target_15s_cached_seconds": 60,
+  "status": "failed_target"
+ },
+ "regression_checks": [
+  {
+   "item": "frames 视频播放/暂停/时间/帧叠层",
+   "status": "pass",
+   "evidence": "合成 ArUco frames 场景（RangeHTTPServer）：播放 true、时间 1.33s、帧 20、暂停 true；拖动到 4.0s 后 currentTime=4.00、帧 60、seekable [0,5]。本地 python -m http.server 不支持 Range，会误报。"
+  },
+  {
+   "item": "currentTime=0 不跳到中间",
+   "status": "pass",
+   "evidence": "整段分析从 0.0–3.0 s 开始；局部预览独立。"
+  },
+  {
+   "item": "先标定再选 none 清空绝对值",
+   "status": "pass",
+   "evidence": "resetCalibration 清除 arucoH/mmPerPx/scaleSource/results；空 marker 直接拒绝出绝对尺度。"
+  },
+  {
+   "item": "换视频/改标定边长/换模式旧结果失效",
+   "status": "pass",
+   "evidence": "换视频、切 ref-tier、改 markerMm 均调用 resetCalibration；实测空 marker 返回“请先填写 ArUco 标定卡的实际边长”，手动按钮“取消标定→开始标定”可退出。"
+  },
+  {
+   "item": "单帧质量门禁不会在多帧/预计算绕过",
+   "status": "pass",
+   "evidence": "qualityChecksFor 共用；多帧拦截帧测量置 null，预计算 blocked 不测长。"
+  },
+  {
+   "item": "多鱼种各用自己的模型；人工改一尾只影响该尾",
+   "status": "partial",
+   "evidence": "逐实体 species/speciesOverride 与逐实体重量；人工修改只重渲染该实体与汇总。但分类精度不足，实际接受很少。"
+  },
+  {
+   "item": "同鱼多帧/交叉/遮挡/重入不重复计重",
+   "status": "not_verified",
+   "evidence": "只用 IoU/中心近邻轨迹；没有独立跟踪真值或 IDF1/HOTA；实体合并仍保守并标记不确定。"
+  },
+  {
+   "item": "未知/无尺度/遮挡/不适用返回原因而非 0 或默认海鲈",
+   "status": "pass",
+   "evidence": "status 为缺少尺度/鱼种不确定/无适用长重模型；重量 null。"
+  },
+  {
+   "item": "缩放/裁剪/高DPI坐标回映",
+   "status": "partial",
+   "evidence": "沿用现有 n2p/画布坐标；未做高DPI专项截图。"
+  },
+  {
+   "item": "换文件名仍能分析；无标签 JSON 实时流程真实运行",
+   "status": "pass",
+   "evidence": "上传页只依赖视频文件；分析不读取 scene JSON 或真值。"
+  },
+  {
+   "item": "冷启动/WASM回退/模型失败/取消状态",
+   "status": "partial",
+   "evidence": "分类模型加载失败会继续检测但无鱼种；取消任务按钮未完整实现。"
+  },
+  {
+   "item": "逐鱼 JSON/CSV 之和与页面一致",
+   "status": "partial",
+   "evidence": "页面汇总按实体一次求和；尚无 CSV 导出与自动一致性测试。"
+  }
+ ],
+ "failures": [
+  "真实视频检测召回不足：IFREMER 10 秒场景对 CSV 标注召回 29.4%（575/1956）、精度 63.1%；高密度小目标漏检明显。",
+  "自动鱼种识别未达到目标：海鲈 top1 53.3%、自动接受覆盖 6.7%；IFREMER top1 0/50。",
+  "没有有尺度真实视频的完整批次总重量；FDWE 固定机位图像批次 MAE 23.3%，且依赖真值鱼种，未达 20%。",
+  "身份去重没有独立跟踪真值/IDF1/HOTA；13 条轨迹可能包含同一鱼的分裂。",
+  "性能未达标：3 秒视频整段分析约 148 秒（headless WASM）；15 秒 60 秒目标未达。",
+  "取消任务、JSON/CSV 导出、完整标定状态对象化未完成。"
+ ],
+ "real_video_scene": {
+  "frames": 100,
+  "tracklets": 123,
+  "entities_ge3_frames": 70,
+  "tracklet_fragments": 53,
+  "accepted_species": 0,
+  "detections_total": 911
+ }
+}

@@ -151,10 +151,14 @@
         const n = (sc.frames || []).length;
         rpEmpty.textContent = sc.id === "synthetic"
           ? "合成 ArUco 视频 · 逐帧测长与真值对照"
-          : "水下检测与跟踪 · 该数据集无体长/体重真值";
+          : sc.id === "ifremer"
+            ? "拖网甲板真实视频 · 逐帧检测、跟踪与鱼种候选"
+            : "水下检测与跟踪 · 该数据集无体长/体重真值";
         stageHint.textContent = sc.id === "synthetic"
           ? "画面中的卡尺与鱼同平面；逐帧单应纠正透视，标签为算法测长"
-          : "逐帧检测与 trackId 跟踪；不显示体重（无真值）";
+          : sc.id === "ifremer"
+            ? "逐帧检测与 trackId 跟踪；无物理尺度，不显示体重；鱼种低置信保留未知"
+            : "逐帧检测与 trackId 跟踪；不显示体重（无真值）";
         renderFramesPanel(sc);
         if (!n) { rpEmpty.textContent = "场景数据缺失"; return; }
       } else {
@@ -214,7 +218,7 @@
 
   // ---------- playback (video only) ----------
   playBtn.addEventListener("click", () => {
-    if (!currentScene || (currentScene.type !== "video" && currentScene.type !== "multi")) return;
+    if (!currentScene || !["video","multi","frames"].includes(currentScene.type)) return;
     if (video.paused) { clearSelection(); video.play().catch(() => {}); }
     else video.pause();
   });
@@ -222,7 +226,7 @@
   video.addEventListener("pause", () => { playing = false; playBtn.textContent = "▶ 播放"; stopOverlayLoop(); overlayTime = video.currentTime; drawOverlay(); });
   video.addEventListener("ended", () => { stopOverlayLoop(); overlayTime = video.currentTime; drawOverlay(); });
   video.addEventListener("timeupdate", () => {
-    if (!currentScene || (currentScene.type !== "video" && currentScene.type !== "multi")) return;
+    if (!currentScene || !["video","multi","frames"].includes(currentScene.type)) return;
     timePill.textContent = video.currentTime.toFixed(2) + "s";
     const fi = currentFrameIndex();
     if (scrub.max > 0) scrub.value = Math.min(fi, Number(scrub.max));
@@ -236,7 +240,7 @@
     drawOverlay();
   });
   scrub.addEventListener("input", () => {
-    if (!currentScene || (currentScene.type !== "video" && currentScene.type !== "multi")) return;
+    if (!currentScene || !["video","multi","frames"].includes(currentScene.type)) return;
     video.currentTime = (Number(scrub.value) + 0.5) / currentScene.fps;
     overlayTime = video.currentTime;
     drawOverlay();
@@ -315,10 +319,20 @@
         ctx.strokeStyle = isTarget ? "rgba(61,214,195,.95)" : "rgba(79,156,255,.7)";
         ctx.lineWidth = isTarget ? 2 : 1.2;
         ctx.stroke();
+      } else {
+        const [x0, y0] = n2p(bbox[0], bbox[1], f);
+        const [x1, y1] = n2p(bbox[0] + bbox[2], bbox[1] + bbox[3], f);
+        ctx.strokeStyle = isTarget ? "rgba(61,214,195,.95)" : "rgba(79,156,255,.75)";
+        ctx.lineWidth = isTarget ? 2 : 1.4;
+        ctx.strokeRect(x0, y0, x1 - x0, y1 - y0);
       }
       const [bx, by] = n2p(bbox[0], bbox[1], f);
       let label;
       if (currentScene.id === "brackish") label = `#${fish.trackId}`;
+      else if (currentScene.id === "ifremer") {
+        const sp = fish.species && fish.species.accepted ? fish.species.name : null;
+        label = sp ? sp : `鱼 #${fish.trackId}（未识别）`;
+      }
       else if (fish.lenMm != null) label = `${isTarget ? "目标 · " : ""}${fmt(fish.lenMm / 10, 1)} cm`;
       else label = `#${fish.trackId}`;
       chip(ctx, bx, Math.max(4, by - 24), label, isTarget ? "rgba(61,214,195,.98)" : "rgba(79,156,255,.82)");
@@ -508,7 +522,7 @@
 
   // ---------- click (video) ----------
   overlay.addEventListener("click", (e) => {
-    if (!currentScene || (currentScene.type !== "video" && currentScene.type !== "multi")) return;
+    if (!currentScene || !["video","multi","frames"].includes(currentScene.type)) return;
     const f = fitRect(); if (!f) return;
     const rect = overlay.getBoundingClientRect();
     const px = e.clientX - rect.left, py = e.clientY - rect.top;
@@ -663,6 +677,29 @@
         ${kv("预处理", "数字合成透视 + 手持抖动；鱼与卡在同一平面")}
         <div class="tagline">这是合成测试：无镜头畸变、无鱼体厚度，结果是误差下限，不代表真实手机拍摄精度。</div>`));
       rpBody.appendChild(card("为什么用合成视频", `<div class="tagline">${sc.note || ""} 标签已写明“合成视频：真实鱼图像 + 数字合成的标定卡”。</div>`));
+    } else if (sc.id === "ifremer") {
+      const n = (sc.frames || []).length;
+      const dets = (sc.frames || []).reduce((a, f) => a + (f.fishes || []).length, 0);
+      const tracks = sc.tracks || [];
+      const entities = tracks.filter(t => (t.frames || 0) >= 3);
+      const spCount = {};
+      let accepted = 0;
+      for (const t of tracks) if (t.species && t.species.accepted) { spCount[t.species.name] = (spCount[t.species.name] || 0) + (t.frames || 0); accepted++; }
+      const spText = Object.keys(spCount).length ? Object.entries(spCount).map(([k, v]) => k + " " + v + " 帧").join(" · ") : "无高置信鱼种（均为待确认）";
+      rpBody.appendChild(card("整段分析汇总", `
+        <div class="stat-tiles">
+          <div class="stat"><div class="label">帧数</div><div class="value">${n}</div></div>
+          <div class="stat"><div class="label">候选实体（≥3 帧）</div><div class="value">${entities.length}</div></div>
+          <div class="stat"><div class="label">轨迹碎片</div><div class="value">${tracks.length - entities.length}</div></div>
+          <div class="stat"><div class="label">逐帧检测合计</div><div class="value">${dets}</div></div>
+        </div>
+        ${kv("分析范围", `0.0–${((sc.duration || (n / (sc.fps || 15))) || 0).toFixed(1)} s`)}
+        ${kv("已估重 / 待确认", `0 / ${entities.length}`)}
+        ${kv("已估算部分重量", "待确认")}
+        ${kv("完整批次总重量", "待确认（无物理尺度）")}
+        ${kv("高置信鱼种", spText)}
+        <div class="tagline">本场景只展示检测、跟踪与自动鱼种；无参照物/标定，绝对体长和重量为待确认。数据集标注单独的 CSV 不会被喂给模型；高置信鱼种按 top1/top2 间隔规则接受，其余保留未知。</div>`));
+      rpBody.appendChild(card("关于这段素材", `<div class="tagline">${sc.note || ""} 来源与许可见 CREDITS。</div>`));
     } else if (sc.id === "brackish") {
       const n = (sc.frames || []).length;
       const dets = (sc.frames || []).reduce((s, f) => s + (f.fishes || []).length, 0);
@@ -833,6 +870,7 @@
       el.addEventListener("click", () => {
         box.querySelectorAll(".ref-tier").forEach(x => x.classList.remove("sel"));
         el.classList.add("sel");
+        if (window.FishCore && window.FishCore.resetCalibration) window.FishCore.resetCalibration();
         document.querySelector(".marker-size").style.display = (t.id === "aruco") ? "" : "none";
         document.getElementById("manual-scale").style.display = (t.id === "manual") ? "" : "none";
         document.getElementById("rect-scale").style.display = (t.id === "rect") ? "" : "none";
@@ -851,8 +889,9 @@
     if (!box) return;
     Promise.all([
       fetch("validation/report.json").then(r => r.json()),
-      fetch("validation/detection-report.json").then(r => r.json()).catch(() => null)
-    ]).then(([rep, det]) => {
+      fetch("validation/detection-report.json").then(r => r.json()).catch(() => null),
+      fetch("validation/round3-report.json").then(r => r.json()).catch(() => null)
+    ]).then(([rep, det, r3]) => {
       const pct = v => v == null ? "—" : (v * 100).toFixed(1) + "%";
       const blockedText = v => v == null ? "—" : (v <= 1 ? pct(v) : Math.round(v) + " 张");
       const rows = (rep.datasets || []).map(d => `<tr><td>${d.name}</td><td>${d.license || ""}</td><td>${d.n || "—"}</td><td>${pct(d.hit_rate)}</td><td>${pct(d.length_mape)}</td><td>${pct(d.weight_mape)}</td><td>${blockedText(d.blocked)}</td><td>${d.notes || ""}</td></tr>`).join("");
@@ -893,9 +932,19 @@
           detHtml += `<p class="muted small">旧模型抽查（${det.legacy_fallback.tested}）：${det.legacy_fallback.result}。${det.legacy_fallback.note}</p>`;
         }
       }
+      let r3Html = "";
+      if (r3) {
+        const req = (r3.user_requirements || []).map(x => `<tr><td>${x.id}</td><td>${x.name}</td><td>${x.status}</td><td>${x.evidence}</td></tr>`).join("");
+        const fail = (r3.failures || []).map(x => `<li>${x}</li>`).join("");
+        const cls = r3.classifier && r3.classifier.validation;
+        r3Html = `<h3>第三轮：真实视频与自动识别（${r3.overall_status}）</h3>
+          <table class="doc-table"><thead><tr><th>#</th><th>原始要求</th><th>状态</th><th>证据</th></tr></thead><tbody>${req}</tbody></table>
+          ${cls ? `<p class="muted small">分类器：海鲈 top1 ${pct(cls.bass_crops.top1_accuracy)}（n=${cls.bass_crops.n}），自动接受覆盖 ${pct(cls.bass_crops.accept_coverage)}；IFREMER top1 ${pct(cls.ifremer_crops.top1_accuracy)}（n=${cls.ifremer_crops.n}）。</p>` : ""}
+          <h4>未通过项</h4><ul class="muted small">${fail}</ul>`;
+      }
       box.innerHTML = `<table class="doc-table"><thead><tr><th>数据集</th><th>许可</th><th>n</th><th>命中率</th><th>体长 MAPE</th><th>体重 MAPE</th><th>未出具</th><th>说明</th></tr></thead><tbody>${rows}</tbody></table>`
         + `<p class="muted small">σ_res：默认 0.15（圆虾虎鱼实测）；有逐种训练数据时用逐种交叉验证值。FishScale E2 全部 298 图 / 92 尾：模型 B 体重 MAPE 17.4%、σ_ln=0.218、90% 覆盖率 88.9%；统一用 0.15 时只有 76.2%。FDWE 若统一用 0.15，覆盖率只有 72.2%。因此不能用一个默认值覆盖所有鱼种。个体差异 σ_res 目前只有圆虾虎鱼一个鱼种的实测值；使用 FishBase 公式估重时，个体差异可能大于默认值，区间可能偏窄。</p>`
-        + extra + detHtml + `<p class="muted small">报告生成：${rep.generated || ""}。${rep.method || ""}</p>`;
+        + extra + detHtml + r3Html + `<p class="muted small">报告生成：${rep.generated || ""}。${rep.method || ""}</p>`;
     }).catch(e => { box.textContent = "验证报告加载失败：" + e.message; });
   })();
 

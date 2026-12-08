@@ -1,0 +1,14 @@
+{
+ "n_annotations": 1956,
+ "n_detections": 911,
+ "matched": 575,
+ "detection_recall": 0.2939672801635992,
+ "detection_precision": 0.6311745334796927,
+ "species_top1_correct": 0,
+ "species_top1_accuracy": 0.0,
+ "auto_accepted": 0,
+ "accept_coverage": 0.0,
+ "accept_precision": null,
+ "scene_generatedBy": "FishCore.detectBoxesOnCanvas + IoU tracking + Fishial v9.2 classifier, 640×360 extracted frames",
+ "scene_classifier": "Fishial ConvNeXt-Tiny v9.2 EMA fp16 ONNX (639 classes)"
+}
