@@ -13,7 +13,7 @@ URL: `/index.html`
   - Live result: grey gurnard 121 g vs 135 g (−10.3%), turbot 242 g vs 295 g (−17.8%).
   - Live status: `实时完成：2 尾，自动接受 2 尾；逐鱼 MAPE（有实称匹配）14.1%。真值只在预测后用于评分。`
   - Post-live gallery summary: 10 images / 15 entities, per-fish MAPE 25.6%, total 2723 g vs 2873 g (live mixture).
-- Evidence: `tests/home-fdwe.png`, `tests/home-fdwe-live.png`; Playwright output captured in `tests/home-smoke.cjs`.
+- Evidence: `docs/round4-home-fdwe-live.png`; Playwright output captured in `tests/home-smoke.cjs`.
 
 This demonstrates the required positive chain: real image -> automatic detection -> automatic species -> per-fish weight -> entity/interval -> batch total, with a working one-click reanalysis. It is explicitly an FDWE fixed-camera in-domain demo, not arbitrary underwater video.
 
@@ -23,7 +23,7 @@ This demonstrates the required positive chain: real image -> automatic detection
 - Image `2021_04_01_wageningen_1314_rgb.jpg`: 2 detections, 2/2 FDWE species accepted, complete total 351 g vs true 430 g (−18.4%). Per-fish: grey gurnard 103 g vs 135 g; turbot 242 g vs 295 g (live browser run).
 - Image `2021_04_01_wageningen_1346_rgb.jpg`: 1 detection, turbot 99.5% accepted, 291 g vs 305 g (−4.6%; species is the known brill/turbot confusion).
 - General mode on the same image: classifier top1 `Platichthys flesus` 49.1% is now a candidate (not accepted), because the support matrix has no validated general entry. The page does not fabricate a weight.
-- Evidence: `tests/upload-fdwe-mode.png`, `tests/upload-fdwe-mode-1314.cjs`.
+- Evidence: `docs/round4-upload-fdwe.png`, `tests/upload-fdwe-mode-1314.cjs`.
 
 ## 2. Upload page with a real image
 
@@ -32,7 +32,7 @@ URL: `/upload.html`
 - Loaded `assets/fdwe/2021_04_01_wageningen_1346_rgb.jpg`, clicked `检测当前帧`.
 - Result: 1 detection; general Fishial classifier top1 `Platichthys flesus` 49.1%, now a **candidate** (support matrix has no validated general entry), not auto-accepted. No scale and no LWR row, so weight stays pending with reason `species_not_accepted`.
 - This is the honest out-of-domain behavior: the general classifier does not know the FDWE species; the page does not fabricate a weight.
-- Evidence: `tests/upload-smoke.png`, `tests/upload-smoke.cjs`.
+- Evidence: `docs/round4-upload-video.png` (general-mode screenshot is in the same run log), `tests/upload-smoke.cjs`.
 
 ## 3. Upload page with the real 10 s Ifremer video
 
@@ -42,7 +42,7 @@ URL: `/upload.html`
   - Pending reasons: `geometry_blocked×34, no_physical_scale×34, species_not_accepted×38, species_unknown×2`.
   - This is not 74 unique fish: the tracklets fragment heavily. No physical scale and the target species are not accepted by the general classifier.
 - After analysis the video is restored to the last analysed frame (`9.58 s`) and the overlay boxes come from that frame (B07).
-- Evidence: `tests/upload-video.png`, `tests/upload-video-smoke.cjs`.
+- Evidence: `docs/round4-upload-video.png`, `tests/upload-video-smoke.cjs`.
 
 ## 4. Upload page with the synthetic ArUco video
 
@@ -52,7 +52,7 @@ URL: `/upload.html`
 - General classifier top1 `Thyrsites atun` 6.0% -> candidate not accepted; weight pending.
 - Manual override to `Dicentrarchus labrax`: the entity becomes human-corrected, but the measured 44.24 cm is above that LWR's 42.5 cm applicability ceiling, so the mass stays unavailable with `length_above_formula_range` instead of silently extrapolating.
 - This validates the species/LWR decoupling, manual correction, calibration-driven length, and range enforcement in a real browser.
-- Evidence: `tests/upload-aruco.png`, `tests/upload-aruco-smoke.cjs`, `tests/upload-aruco-override.cjs`.
+- Evidence: `docs/round4-upload-fdwe.png`, `tests/upload-aruco-smoke.cjs`, `tests/upload-aruco-override.cjs`.
 
 ## 5. Performance measurements
 
