@@ -71,7 +71,7 @@ From `tests/perf.cjs` (warm local server):
 | 15 s Ifremer (60–75 s, H.264), 12 samples | 41.2 s |
 | 5 s ArUco, 10 samples | 25.9 s |
 
-The 15 s / 60 s target was measured on a 15 s H.264 clip (60–75 s of the original): 41.2 s for 12 samples, so it is met in this development environment. It is not a deployment guarantee; cold start, model download and other devices still need a matrix. The 15 s clip still has 0 weighable entities because it has no physical scale and the target species are not accepted.
+The 15 s / 60 s target was measured on a 15 s H.264 clip (60–75 s of the original): 41.2 s for 12 samples, so it is met in this development environment. It is not a deployment guarantee. A fresh-context cross-browser matrix (Chrome default, Chrome --disable-gpu, Edge) is in `validation/performance-matrix.json`: cold models 6.1–6.5 s, classifier 0.7–0.9 s, detect boxes 2.5–2.8 s, classify 639 logits 1.0 s, FDWE live first 8.6–9.7 s / warm 3.3–3.7 s. Firefox/Safari/mobile and real network cold start are not tested. The 15 s clip still has 0 weighable entities because it has no physical scale and the target species are not accepted.
 
 ## 6. Regression suite
 
