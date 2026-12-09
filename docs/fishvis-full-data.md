@@ -30,6 +30,25 @@
 
 The 10-second window remains a display sample, not a random evaluation set.
 
+## Pilot result (batch_01 train -> batch_02 test)
+
+A first batch-held-out pilot used one best frame per object and the local
+partial ZIP, 319 train / 343 test objects, 9 classes with ≥5 train objects.
+Logistic regression on the 639 Fishial logits (C=0.03) gives:
+
+- Test top-1 **68.2%** (vs the general 639-class head's 2/15 on the 10 s window).
+- Per-class F1: Atlantic cod 0.84, Common dab 0.82, European plaice 0.80,
+  Whiting 0.60; Haddock recall 25%, herring 0%, rare classes unstable.
+- Train accuracy 100% — clear overfit; no independent validation was used in
+  this pilot.
+- Unseen test classes (American plaice, Norway lobster, etc.): 43.3% auto-accept
+  at 0.8 — the unknown rejection is not solved.
+
+This is a pilot signal, not the final FishVIS result. The full batch/object
+protocol (train batch_01-02, val batch_03, test batch_04) and a validation-based
+C/threshold are still required. Evidence: `validation/fishvis-pilot.json`.
+
 ## Current run
 
-`tools/fishvis_extract_logits_range.py` is fetching the selected members via HTTP Range (one best frame per object, 1,507 objects). The full 9 GB ZIP is not required for this step.
+`tools/fishvis_extract_logits_range.py` extracts selected members via HTTP
+Range/local ZIP. The full 9 GB image ZIP is not required for selected frames.

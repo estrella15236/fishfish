@@ -94,6 +94,15 @@ Per-fish species/weight is tentative for BY only (relative size: larger ~Yellowt
 
 Evidence: `validation/rockfish-video-analysis.json`, `docs/rockfish-BY-t10-two-fish.jpg`, `docs/rockfish-CQ-t10-three-fish.jpg`, full analysis under `validation-data/rockfish/analysis/`.
 
+## 3b. FishVIS target-domain pilot
+
+Batch_01 (319 train) → batch_02 (343 test), one best frame per object, 639
+logits → logistic regression (C=0.03): test top-1 **68.2%**, train accuracy
+100% (overfit), unseen-class auto-accept 43.3% at 0.8. Per-class F1 is useful
+for cod/dab/plaice/whiting (0.60–0.84) but herring/haddock are weak. This is a
+pilot, not the final full-split result; validation-based C/threshold and the
+full batch_04 test remain. Evidence: `validation/fishvis-pilot.json`.
+
 ## 4. Killifish status
 
 - Rockfish four author CSVs verified by SHA-256. Candidate table-level totals:

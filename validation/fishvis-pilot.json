@@ -1,0 +1,91 @@
+{
+ "protocol": "PILOT: FishVIS batch_01 run_01 train -> batch_02 run_01 test; local ZIP only; not the full 8-run split.",
+ "n_train": 319,
+ "n_test": 343,
+ "classes": [
+  "Atlantic cod",
+  "Atlantic herring",
+  "Common dab",
+  "European flounder",
+  "European hake",
+  "European plaice",
+  "European squid",
+  "Haddock",
+  "Whiting"
+ ],
+ "selection": {
+  "C": 0.03,
+  "cw": "None",
+  "train_acc": 1.0
+ },
+ "test_top1": 0.6822157434402333,
+ "per_class": {
+  "Atlantic cod": {
+   "n": 52,
+   "precision": 0.7833333333333333,
+   "recall": 0.9038461538461539,
+   "f1": 0.8392857142857143
+  },
+  "Atlantic herring": {
+   "n": 5,
+   "precision": null,
+   "recall": 0.0,
+   "f1": 0.0
+  },
+  "Common dab": {
+   "n": 58,
+   "precision": 0.8135593220338984,
+   "recall": 0.8275862068965517,
+   "f1": 0.8205128205128205
+  },
+  "European flounder": {
+   "n": 4,
+   "precision": 0.23529411764705882,
+   "recall": 1.0,
+   "f1": 0.38095238095238093
+  },
+  "European hake": {
+   "n": 2,
+   "precision": 0.4,
+   "recall": 1.0,
+   "f1": 0.5714285714285714
+  },
+  "European plaice": {
+   "n": 88,
+   "precision": 0.8666666666666667,
+   "recall": 0.7386363636363636,
+   "f1": 0.7975460122699386
+  },
+  "European squid": {
+   "n": 0,
+   "precision": null,
+   "recall": null,
+   "f1": null
+  },
+  "Haddock": {
+   "n": 84,
+   "precision": 1.0,
+   "recall": 0.25,
+   "f1": 0.4
+  },
+  "Whiting": {
+   "n": 50,
+   "precision": 0.44339622641509435,
+   "recall": 0.94,
+   "f1": 0.6025641025641025
+  }
+ },
+ "unknown": {
+  "n": 90,
+  "classes": {
+   "American plaice": 39,
+   "Lemon sole": 8,
+   "Gray gurnard": 4,
+   "Norway lobster": 38,
+   "Common sole": 1
+  },
+  "accepted_at_0.8": 39,
+  "false_accept_rate": 0.43333333333333335
+ },
+ "note": "Batch-held-out pilot; full split (batch_01-02 train / batch_03 val / batch_04 test) remains the final protocol."
+}
