@@ -1,0 +1,33 @@
+{
+ "protocol": "Same 197 FDWE test GT crops. Both routes output a mass for every crop (no rejection). Truth only scoring. Head coefficients fitted train+val with frozen protocol; geometry table fitted train+val.",
+ "routes": [
+  {
+   "name": "logits+geo head (v2, species-agnostic)",
+   "n": 197,
+   "mape": 0.2135536375796592,
+   "mae_g": 28.504114484427486,
+   "batch_mae_rel": 0.15784458626142625,
+   "batch_p90_rel": 0.3318948666000182,
+   "output_rate": 1.0
+  },
+  {
+   "name": "geometry species-conditioned (predicted species)",
+   "n": 197,
+   "mape": 0.23887175418028342,
+   "mae_g": 29.433549662044687,
+   "batch_mae_rel": 0.1879641720551251,
+   "batch_p90_rel": 0.3379940159914295,
+   "output_rate": 1.0
+  },
+  {
+   "name": "geometry species-conditioned (true species, diagnostic only)",
+   "n": 197,
+   "mape": 0.23637524661249418,
+   "mae_g": 29.211567120097733,
+   "batch_mae_rel": 0.1892547348758387,
+   "batch_p90_rel": 0.3379940159914295,
+   "output_rate": 1.0
+  }
+ ],
+ "note": "Geometry route uses the predicted FDWE species from the head; the true-species variant is a diagnostic upper bound, not deployable."
+}

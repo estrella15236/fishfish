@@ -1,0 +1,37 @@
+{
+ "gt_boxes": {
+  "N": 197,
+  "K": 191,
+  "C": 175,
+  "output_rate": 0.9695431472081218,
+  "conditional_coverage": 0.9162303664921466,
+  "overall_success": 0.8883248730964467,
+  "K_correct_species": 178,
+  "C_correct_species": 163,
+  "conditional_coverage_correct_species": 0.9157303370786517,
+  "overall_correct_species_and_interval": 0.8274111675126904,
+  "interval_width_rel_median": 0.8854543209234235,
+  "q90Log": 0.4294084090198195,
+  "acceptThreshold": 0.7999999999999999,
+  "note": "GT boxes; accepted species outputs only. N=all 197 GT test fish."
+ },
+ "end_to_end": {
+  "N": 197,
+  "K": 109,
+  "C": 94,
+  "output_rate": 0.5532994923857868,
+  "conditional_coverage": 0.8623853211009175,
+  "overall_success": 0.47715736040609136,
+  "K_correct_species": 102,
+  "C_correct_species": 88,
+  "conditional_coverage_correct_species": 0.8627450980392157,
+  "overall_correct_species_and_interval": 0.4467005076142132,
+  "matched": 116,
+  "accepted_matched": 109,
+  "interval_width_rel_median": 0.8854543209234235,
+  "q90Log": 0.4294084090198195,
+  "acceptThreshold": 0.7999999999999999,
+  "note": "Actual detector boxes; N=197 GT fish, K=accepted matched outputs, C=covered. FP intervals are reported separately."
+ },
+ "definition": "interval output rate=K/N; conditional coverage=C/K; overall success=C/N. K is a valid mass+interval output for a real GT fish; missed/rejected fish stay in N."
+}

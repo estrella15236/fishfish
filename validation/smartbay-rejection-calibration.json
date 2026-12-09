@@ -1,0 +1,634 @@
+{
+ "protocol": "Ifremer 3-class head; Smartbay valid used only to select a max-probability rejection threshold (unknown FAR<=0.05, max target coverage); Smartbay test evaluated once. Head was trained on Ifremer only; Smartbay is an external source.",
+ "valid_counts": {
+  "target": 597,
+  "unknown": 600
+ },
+ "test_counts": {
+  "target": 298,
+  "unknown": 600
+ },
+ "curve": [
+  {
+   "threshold": 0.5,
+   "target_coverage": 0.9882747068676717,
+   "target_precision": 0.8203389830508474,
+   "unknown_false_accept": 0.9816666666666667
+  },
+  {
+   "threshold": 0.505,
+   "target_coverage": 0.981574539363484,
+   "target_precision": 0.8225255972696246,
+   "unknown_false_accept": 0.9783333333333334
+  },
+  {
+   "threshold": 0.51,
+   "target_coverage": 0.9798994974874372,
+   "target_precision": 0.8239316239316239,
+   "unknown_false_accept": 0.9733333333333334
+  },
+  {
+   "threshold": 0.515,
+   "target_coverage": 0.9748743718592965,
+   "target_precision": 0.8247422680412371,
+   "unknown_false_accept": 0.97
+  },
+  {
+   "threshold": 0.52,
+   "target_coverage": 0.9698492462311558,
+   "target_precision": 0.8272884283246977,
+   "unknown_false_accept": 0.96
+  },
+  {
+   "threshold": 0.525,
+   "target_coverage": 0.9597989949748744,
+   "target_precision": 0.8254799301919721,
+   "unknown_false_accept": 0.9483333333333334
+  },
+  {
+   "threshold": 0.53,
+   "target_coverage": 0.9564489112227805,
+   "target_precision": 0.8283712784588442,
+   "unknown_false_accept": 0.9466666666666667
+  },
+  {
+   "threshold": 0.535,
+   "target_coverage": 0.9530988274706867,
+   "target_precision": 0.8295254833040422,
+   "unknown_false_accept": 0.9416666666666667
+  },
+  {
+   "threshold": 0.54,
+   "target_coverage": 0.948073701842546,
+   "target_precision": 0.833922261484099,
+   "unknown_false_accept": 0.9366666666666666
+  },
+  {
+   "threshold": 0.545,
+   "target_coverage": 0.9463986599664992,
+   "target_precision": 0.8336283185840708,
+   "unknown_false_accept": 0.9316666666666666
+  },
+  {
+   "threshold": 0.55,
+   "target_coverage": 0.9413735343383585,
+   "target_precision": 0.8327402135231317,
+   "unknown_false_accept": 0.93
+  },
+  {
+   "threshold": 0.555,
+   "target_coverage": 0.9396984924623115,
+   "target_precision": 0.8324420677361853,
+   "unknown_false_accept": 0.925
+  },
+  {
+   "threshold": 0.56,
+   "target_coverage": 0.9380234505862647,
+   "target_precision": 0.8339285714285715,
+   "unknown_false_accept": 0.9216666666666666
+  },
+  {
+   "threshold": 0.565,
+   "target_coverage": 0.9346733668341709,
+   "target_precision": 0.8351254480286738,
+   "unknown_false_accept": 0.915
+  },
+  {
+   "threshold": 0.5700000000000001,
+   "target_coverage": 0.931323283082077,
+   "target_precision": 0.8381294964028777,
+   "unknown_false_accept": 0.9066666666666666
+  },
+  {
+   "threshold": 0.575,
+   "target_coverage": 0.9262981574539364,
+   "target_precision": 0.8372513562386981,
+   "unknown_false_accept": 0.9033333333333333
+  },
+  {
+   "threshold": 0.58,
+   "target_coverage": 0.9229480737018425,
+   "target_precision": 0.838475499092559,
+   "unknown_false_accept": 0.895
+  },
+  {
+   "threshold": 0.585,
+   "target_coverage": 0.914572864321608,
+   "target_precision": 0.8406593406593407,
+   "unknown_false_accept": 0.8883333333333333
+  },
+  {
+   "threshold": 0.59,
+   "target_coverage": 0.9095477386934674,
+   "target_precision": 0.8434622467771639,
+   "unknown_false_accept": 0.8866666666666667
+  },
+  {
+   "threshold": 0.595,
+   "target_coverage": 0.9095477386934674,
+   "target_precision": 0.8434622467771639,
+   "unknown_false_accept": 0.8816666666666667
+  },
+  {
+   "threshold": 0.6,
+   "target_coverage": 0.9045226130653267,
+   "target_precision": 0.8444444444444444,
+   "unknown_false_accept": 0.8783333333333333
+  },
+  {
+   "threshold": 0.605,
+   "target_coverage": 0.9011725293132329,
+   "target_precision": 0.845724907063197,
+   "unknown_false_accept": 0.8716666666666667
+  },
+  {
+   "threshold": 0.61,
+   "target_coverage": 0.8944723618090452,
+   "target_precision": 0.8445692883895131,
+   "unknown_false_accept": 0.8683333333333333
+  },
+  {
+   "threshold": 0.615,
+   "target_coverage": 0.8860971524288107,
+   "target_precision": 0.8468809073724007,
+   "unknown_false_accept": 0.86
+  },
+  {
+   "threshold": 0.62,
+   "target_coverage": 0.8844221105527639,
+   "target_precision": 0.8484848484848485,
+   "unknown_false_accept": 0.8583333333333333
+  },
+  {
+   "threshold": 0.625,
+   "target_coverage": 0.8777219430485762,
+   "target_precision": 0.851145038167939,
+   "unknown_false_accept": 0.855
+  },
+  {
+   "threshold": 0.63,
+   "target_coverage": 0.8726968174204355,
+   "target_precision": 0.8541266794625719,
+   "unknown_false_accept": 0.855
+  },
+  {
+   "threshold": 0.635,
+   "target_coverage": 0.8710217755443886,
+   "target_precision": 0.8538461538461538,
+   "unknown_false_accept": 0.8516666666666667
+  },
+  {
+   "threshold": 0.64,
+   "target_coverage": 0.8710217755443886,
+   "target_precision": 0.8538461538461538,
+   "unknown_false_accept": 0.8466666666666667
+  },
+  {
+   "threshold": 0.645,
+   "target_coverage": 0.8659966499162479,
+   "target_precision": 0.8549323017408124,
+   "unknown_false_accept": 0.8433333333333334
+  },
+  {
+   "threshold": 0.65,
+   "target_coverage": 0.8576214405360134,
+   "target_precision": 0.857421875,
+   "unknown_false_accept": 0.8366666666666667
+  },
+  {
+   "threshold": 0.655,
+   "target_coverage": 0.8509212730318257,
+   "target_precision": 0.8582677165354331,
+   "unknown_false_accept": 0.835
+  },
+  {
+   "threshold": 0.66,
+   "target_coverage": 0.8442211055276382,
+   "target_precision": 0.8591269841269841,
+   "unknown_false_accept": 0.8266666666666667
+  },
+  {
+   "threshold": 0.665,
+   "target_coverage": 0.8375209380234506,
+   "target_precision": 0.86,
+   "unknown_false_accept": 0.825
+  },
+  {
+   "threshold": 0.67,
+   "target_coverage": 0.8358458961474037,
+   "target_precision": 0.8597194388777555,
+   "unknown_false_accept": 0.82
+  },
+  {
+   "threshold": 0.675,
+   "target_coverage": 0.8324958123953099,
+   "target_precision": 0.8631790744466801,
+   "unknown_false_accept": 0.82
+  },
+  {
+   "threshold": 0.6799999999999999,
+   "target_coverage": 0.830820770519263,
+   "target_precision": 0.8629032258064516,
+   "unknown_false_accept": 0.8166666666666667
+  },
+  {
+   "threshold": 0.685,
+   "target_coverage": 0.8274706867671692,
+   "target_precision": 0.8643724696356275,
+   "unknown_false_accept": 0.8116666666666666
+  },
+  {
+   "threshold": 0.69,
+   "target_coverage": 0.8257956448911222,
+   "target_precision": 0.8640973630831643,
+   "unknown_false_accept": 0.8066666666666666
+  },
+  {
+   "threshold": 0.6950000000000001,
+   "target_coverage": 0.8241206030150754,
+   "target_precision": 0.8658536585365854,
+   "unknown_false_accept": 0.7983333333333333
+  },
+  {
+   "threshold": 0.7,
+   "target_coverage": 0.8207705192629816,
+   "target_precision": 0.8673469387755102,
+   "unknown_false_accept": 0.7933333333333333
+  },
+  {
+   "threshold": 0.7050000000000001,
+   "target_coverage": 0.8123953098827471,
+   "target_precision": 0.8680412371134021,
+   "unknown_false_accept": 0.7916666666666666
+  },
+  {
+   "threshold": 0.71,
+   "target_coverage": 0.8056951423785594,
+   "target_precision": 0.8690228690228691,
+   "unknown_false_accept": 0.7833333333333333
+  },
+  {
+   "threshold": 0.715,
+   "target_coverage": 0.7973199329983249,
+   "target_precision": 0.8739495798319328,
+   "unknown_false_accept": 0.775
+  },
+  {
+   "threshold": 0.72,
+   "target_coverage": 0.7956448911222781,
+   "target_precision": 0.8736842105263158,
+   "unknown_false_accept": 0.7716666666666666
+  },
+  {
+   "threshold": 0.725,
+   "target_coverage": 0.7922948073701842,
+   "target_precision": 0.8731501057082452,
+   "unknown_false_accept": 0.765
+  },
+  {
+   "threshold": 0.73,
+   "target_coverage": 0.7889447236180904,
+   "target_precision": 0.8726114649681529,
+   "unknown_false_accept": 0.7566666666666667
+  },
+  {
+   "threshold": 0.735,
+   "target_coverage": 0.7839195979899497,
+   "target_precision": 0.8760683760683761,
+   "unknown_false_accept": 0.755
+  },
+  {
+   "threshold": 0.74,
+   "target_coverage": 0.7805695142378559,
+   "target_precision": 0.8755364806866953,
+   "unknown_false_accept": 0.7433333333333333
+  },
+  {
+   "threshold": 0.745,
+   "target_coverage": 0.7772194304857621,
+   "target_precision": 0.8793103448275862,
+   "unknown_false_accept": 0.7333333333333333
+  },
+  {
+   "threshold": 0.75,
+   "target_coverage": 0.7705192629815746,
+   "target_precision": 0.8804347826086957,
+   "unknown_false_accept": 0.7316666666666667
+  },
+  {
+   "threshold": 0.755,
+   "target_coverage": 0.7671691792294807,
+   "target_precision": 0.8799126637554585,
+   "unknown_false_accept": 0.725
+  },
+  {
+   "threshold": 0.76,
+   "target_coverage": 0.7587939698492462,
+   "target_precision": 0.8852097130242825,
+   "unknown_false_accept": 0.7166666666666667
+  },
+  {
+   "threshold": 0.765,
+   "target_coverage": 0.7571189279731994,
+   "target_precision": 0.8849557522123894,
+   "unknown_false_accept": 0.71
+  },
+  {
+   "threshold": 0.77,
+   "target_coverage": 0.7487437185929648,
+   "target_precision": 0.8881431767337807,
+   "unknown_false_accept": 0.7066666666666667
+  },
+  {
+   "threshold": 0.775,
+   "target_coverage": 0.7470686767169179,
+   "target_precision": 0.8878923766816144,
+   "unknown_false_accept": 0.6983333333333334
+  },
+  {
+   "threshold": 0.78,
+   "target_coverage": 0.7386934673366834,
+   "target_precision": 0.8934240362811792,
+   "unknown_false_accept": 0.69
+  },
+  {
+   "threshold": 0.785,
+   "target_coverage": 0.7386934673366834,
+   "target_precision": 0.8934240362811792,
+   "unknown_false_accept": 0.685
+  },
+  {
+   "threshold": 0.79,
+   "target_coverage": 0.7353433835845896,
+   "target_precision": 0.8952164009111617,
+   "unknown_false_accept": 0.68
+  },
+  {
+   "threshold": 0.7949999999999999,
+   "target_coverage": 0.7319932998324958,
+   "target_precision": 0.8947368421052632,
+   "unknown_false_accept": 0.675
+  },
+  {
+   "threshold": 0.8,
+   "target_coverage": 0.7269681742043551,
+   "target_precision": 0.8986175115207373,
+   "unknown_false_accept": 0.6566666666666666
+  },
+  {
+   "threshold": 0.8049999999999999,
+   "target_coverage": 0.7252931323283082,
+   "target_precision": 0.9006928406466512,
+   "unknown_false_accept": 0.65
+  },
+  {
+   "threshold": 0.81,
+   "target_coverage": 0.711892797319933,
+   "target_precision": 0.9035294117647059,
+   "unknown_false_accept": 0.645
+  },
+  {
+   "threshold": 0.815,
+   "target_coverage": 0.7035175879396985,
+   "target_precision": 0.9047619047619048,
+   "unknown_false_accept": 0.6366666666666667
+  },
+  {
+   "threshold": 0.8200000000000001,
+   "target_coverage": 0.695142378559464,
+   "target_precision": 0.908433734939759,
+   "unknown_false_accept": 0.63
+  },
+  {
+   "threshold": 0.825,
+   "target_coverage": 0.6884422110552764,
+   "target_precision": 0.9099756690997567,
+   "unknown_false_accept": 0.6233333333333333
+  },
+  {
+   "threshold": 0.8300000000000001,
+   "target_coverage": 0.6817420435510888,
+   "target_precision": 0.914004914004914,
+   "unknown_false_accept": 0.6133333333333333
+  },
+  {
+   "threshold": 0.835,
+   "target_coverage": 0.6767169179229481,
+   "target_precision": 0.9133663366336634,
+   "unknown_false_accept": 0.6016666666666667
+  },
+  {
+   "threshold": 0.8400000000000001,
+   "target_coverage": 0.6683417085427136,
+   "target_precision": 0.9147869674185464,
+   "unknown_false_accept": 0.5966666666666667
+  },
+  {
+   "threshold": 0.845,
+   "target_coverage": 0.6649916247906198,
+   "target_precision": 0.9168765743073047,
+   "unknown_false_accept": 0.5883333333333334
+  },
+  {
+   "threshold": 0.8500000000000001,
+   "target_coverage": 0.6566164154103853,
+   "target_precision": 0.9158163265306123,
+   "unknown_false_accept": 0.5833333333333334
+  },
+  {
+   "threshold": 0.855,
+   "target_coverage": 0.6465661641541038,
+   "target_precision": 0.9196891191709845,
+   "unknown_false_accept": 0.5666666666666667
+  },
+  {
+   "threshold": 0.86,
+   "target_coverage": 0.644891122278057,
+   "target_precision": 0.9194805194805195,
+   "unknown_false_accept": 0.555
+  },
+  {
+   "threshold": 0.865,
+   "target_coverage": 0.6331658291457286,
+   "target_precision": 0.9259259259259259,
+   "unknown_false_accept": 0.5466666666666666
+  },
+  {
+   "threshold": 0.87,
+   "target_coverage": 0.6298157453936348,
+   "target_precision": 0.925531914893617,
+   "unknown_false_accept": 0.5383333333333333
+  },
+  {
+   "threshold": 0.875,
+   "target_coverage": 0.626465661641541,
+   "target_precision": 0.9251336898395722,
+   "unknown_false_accept": 0.5316666666666666
+  },
+  {
+   "threshold": 0.88,
+   "target_coverage": 0.6164154103852596,
+   "target_precision": 0.9293478260869565,
+   "unknown_false_accept": 0.5233333333333333
+  },
+  {
+   "threshold": 0.885,
+   "target_coverage": 0.6063651591289783,
+   "target_precision": 0.9337016574585635,
+   "unknown_false_accept": 0.5183333333333333
+  },
+  {
+   "threshold": 0.89,
+   "target_coverage": 0.5946398659966499,
+   "target_precision": 0.9352112676056338,
+   "unknown_false_accept": 0.5083333333333333
+  },
+  {
+   "threshold": 0.895,
+   "target_coverage": 0.5829145728643216,
+   "target_precision": 0.9367816091954023,
+   "unknown_false_accept": 0.49
+  },
+  {
+   "threshold": 0.9,
+   "target_coverage": 0.576214405360134,
+   "target_precision": 0.936046511627907,
+   "unknown_false_accept": 0.48
+  },
+  {
+   "threshold": 0.905,
+   "target_coverage": 0.5661641541038526,
+   "target_precision": 0.9378698224852071,
+   "unknown_false_accept": 0.465
+  },
+  {
+   "threshold": 0.91,
+   "target_coverage": 0.5494137353433836,
+   "target_precision": 0.9420731707317073,
+   "unknown_false_accept": 0.45
+  },
+  {
+   "threshold": 0.915,
+   "target_coverage": 0.5393634840871022,
+   "target_precision": 0.9409937888198758,
+   "unknown_false_accept": 0.44333333333333336
+  },
+  {
+   "threshold": 0.9199999999999999,
+   "target_coverage": 0.5376884422110553,
+   "target_precision": 0.940809968847352,
+   "unknown_false_accept": 0.43333333333333335
+  },
+  {
+   "threshold": 0.925,
+   "target_coverage": 0.5192629815745393,
+   "target_precision": 0.9387096774193548,
+   "unknown_false_accept": 0.41833333333333333
+  },
+  {
+   "threshold": 0.9299999999999999,
+   "target_coverage": 0.5008375209380235,
+   "target_precision": 0.939799331103679,
+   "unknown_false_accept": 0.4
+  },
+  {
+   "threshold": 0.935,
+   "target_coverage": 0.4807370184254606,
+   "target_precision": 0.9407665505226481,
+   "unknown_false_accept": 0.385
+  },
+  {
+   "threshold": 0.94,
+   "target_coverage": 0.45896147403685095,
+   "target_precision": 0.948905109489051,
+   "unknown_false_accept": 0.365
+  },
+  {
+   "threshold": 0.9450000000000001,
+   "target_coverage": 0.44221105527638194,
+   "target_precision": 0.9545454545454546,
+   "unknown_false_accept": 0.35
+  },
+  {
+   "threshold": 0.95,
+   "target_coverage": 0.4288107202680067,
+   "target_precision": 0.953125,
+   "unknown_false_accept": 0.3383333333333333
+  },
+  {
+   "threshold": 0.9550000000000001,
+   "target_coverage": 0.40703517587939697,
+   "target_precision": 0.9547325102880658,
+   "unknown_false_accept": 0.32
+  },
+  {
+   "threshold": 0.96,
+   "target_coverage": 0.39028475711892796,
+   "target_precision": 0.9570815450643777,
+   "unknown_false_accept": 0.3016666666666667
+  },
+  {
+   "threshold": 0.9650000000000001,
+   "target_coverage": 0.36180904522613067,
+   "target_precision": 0.9629629629629629,
+   "unknown_false_accept": 0.26666666666666666
+  },
+  {
+   "threshold": 0.97,
+   "target_coverage": 0.34003350083752093,
+   "target_precision": 0.9704433497536946,
+   "unknown_false_accept": 0.24166666666666667
+  },
+  {
+   "threshold": 0.9750000000000001,
+   "target_coverage": 0.3082077051926298,
+   "target_precision": 0.967391304347826,
+   "unknown_false_accept": 0.21166666666666667
+  },
+  {
+   "threshold": 0.98,
+   "target_coverage": 0.2747068676716918,
+   "target_precision": 0.9634146341463414,
+   "unknown_false_accept": 0.185
+  },
+  {
+   "threshold": 0.985,
+   "target_coverage": 0.24790619765494137,
+   "target_precision": 0.972972972972973,
+   "unknown_false_accept": 0.15666666666666668
+  },
+  {
+   "threshold": 0.99,
+   "target_coverage": 0.20938023450586266,
+   "target_precision": 0.968,
+   "unknown_false_accept": 0.11833333333333333
+  },
+  {
+   "threshold": 0.995,
+   "target_coverage": 0.12897822445561138,
+   "target_precision": 0.974025974025974,
+   "unknown_false_accept": 0.08333333333333333
+  }
+ ],
+ "selected": {
+  "threshold": 0.995,
+  "target_coverage": 0.12897822445561138,
+  "target_precision": 0.974025974025974,
+  "unknown_false_accept": 0.08333333333333333
+ },
+ "test": {
+  "target": {
+   "n": 298,
+   "accepted": 35,
+   "coverage": 0.1174496644295302,
+   "precision_on_accepted": 1.0,
+   "top1": 0.8389261744966443
+  },
+  "unknown": {
+   "n": 298,
+   "accepted": 36,
+   "false_accept_rate": 0.12080536912751678
+  }
+ },
+ "note": "Unknown false acceptance is measured on non-target fish classes; a 3-class softmax always outputs one of three, so rejection is essential."
+}

@@ -1,0 +1,33 @@
+{
+ "definition": "Batch total interval: q90 of |log(pred_total/true_total)| on val; applied to test totals. N/K/C are batches (K=N here; zero-pred batches are counted separately).",
+ "val": {
+  "n_batches": 204,
+  "mean_batch_APE": 0.3008168161791903,
+  "P90_batch_APE": 0.566730735382584,
+  "WAPE": 0.31239574584504676,
+  "signed_bias": -0.2463190218734852,
+  "interval_K": 204,
+  "interval_C": 182,
+  "conditional_coverage": 0.8921568627450981,
+  "overall_success": 0.8921568627450981,
+  "median_interval_width_rel": 1.5866215947123277,
+  "q90Log_batch": 0.7274363403194429,
+  "empty_or_zero_pred_batches": 1,
+  "note": "Batch interval is pred_total * exp(+/-q), q calibrated on val batch totals; per-fish intervals are not summed."
+ },
+ "test": {
+  "n_batches": 99,
+  "mean_batch_APE": 0.28052803626773376,
+  "P90_batch_APE": 0.5582922990546235,
+  "WAPE": 0.28430107974959795,
+  "signed_bias": -0.21959897846747117,
+  "interval_K": 99,
+  "interval_C": 88,
+  "conditional_coverage": 0.8888888888888888,
+  "overall_success": 0.8888888888888888,
+  "median_interval_width_rel": 1.5866215947123277,
+  "q90Log_batch": 0.7274363403194429,
+  "empty_or_zero_pred_batches": 0,
+  "note": "Batch interval is pred_total * exp(+/-q), q calibrated on val batch totals; per-fish intervals are not summed."
+ }
+}

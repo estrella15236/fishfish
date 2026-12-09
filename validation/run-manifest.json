@@ -1,0 +1,136 @@
+{
+ "run_id": "r4-followup-2026-12-09",
+ "generated": "2026-12-09",
+ "git": {
+  "branch": "round4-fixes",
+  "commit": "af5766b11cade9731ee1d3751ef036eb1105973e",
+  "dirty": false,
+  "dirty_files": []
+ },
+ "models": {
+  "detector": {
+   "path": "site/models/fishial-det-fp16.onnx",
+   "bytes": 18739476,
+   "sha256": "bac50ca077f3c3ad9e63d7a18748a7cd4f09cbee85cac2732a1f05c8c0f0057c"
+  },
+  "segmentation": {
+   "path": "site/models/fishial-seg-fp16.onnx",
+   "bytes": 26184643,
+   "sha256": "7bdbdd6c9c7c77a2394f0392cf8be096a2210a8dbf716e59063bbbfa9c095050"
+  },
+  "classifier": {
+   "path": "site/models/fishial-cls-v9.2-fp16.onnx",
+   "bytes": 56677237,
+   "sha256": "3d5d0340cf1334cd1a8d3f1d5c4ee10cd368d7d354f513270bfac180bd094e49"
+  },
+  "classifier_labels": {
+   "path": "site/models/fishial-cls-v9.2-labels.json",
+   "bytes": 19627,
+   "sha256": "1d43adb66f09cbfd3fb323ac536a4151da5a6e02b6bc87a23a0c6f72be001c1e"
+  },
+  "fdwe_heads": {
+   "path": "site/fdwe-heads.js",
+   "bytes": 135244,
+   "sha256": "afa5874a267776f0a92a82c40b72784d500a5fb78c130dda3b8f0816da8abf1f"
+  },
+  "ifremer_target_head": {
+   "path": "site/validation/ifremer-heads.js",
+   "bytes": 41676,
+   "sha256": "a57a617cb1f3cb0f93aee828ad36fc56e351afdeb45d048201a0ae9a49863a23"
+  },
+  "direct_weight": {
+   "path": "site/direct-weight-data.js",
+   "bytes": 3690,
+   "sha256": "2d9b707670b8853e5dbc6ff71c8b21db85b5e63a5d79a1e0f87ac59108727834"
+  }
+ },
+ "data": {
+  "fdwe": {
+   "source": "4TU DOI 10.4121/a6d5a40e-0358-47cf-9ec1-335df0e4a3c3.v3",
+   "license": "CC BY 4.0",
+   "splits": {
+    "train": {
+     "images": 783,
+     "labels": 783,
+     "labels_sha256": "3c5f3a0dbdedae3f926df768db0c99b54db1f825fd5bb85b5cf49e095bb59454"
+    },
+    "val": {
+     "images": 204,
+     "labels": 204,
+     "labels_sha256": "5f3da189315d319377655786b4d197b82f31592d3e97d35a33955ef90a2c7bd3"
+    },
+    "test": {
+     "images": 99,
+     "labels": 99,
+     "labels_sha256": "275ff50f16504516413257649a030448f62826c8235e73d6d28532994200e6a9"
+    }
+   },
+   "input": "1280x1280 PNG; GT boxes normalized; detector input 640 letterbox; classifier crop 4% margin -> 224 RGB ImageNet norm; weight head uses 1280-px box w/h"
+  },
+  "ifremer": {
+   "source": "FishTrack23 / Ifremer Game of Trawls GP024711-F3072; CC BY 4.0",
+   "video": {
+    "path": "D:/fishfish/validation/inputs/fishtrack23/ifremer/IFREMER-Trawl-GP024711-F3072/IFREMER-Trawl-GP024711-F3072.mp4",
+    "bytes": 15281580,
+    "sha256": "a713712f08b88fa994d81bbf86da1aa6d9e50f537ffef641d7ccdb2febd55fe2"
+   },
+   "annotations": {
+    "path": "D:/fishfish/validation/inputs/fishtrack23/ifremer/IFREMER-Trawl-GP024711-F3072/annotations.viame.csv",
+    "bytes": 404412,
+    "sha256": "ac7967668ab4d987c89be17e7e11da46ea5fee2b3220fae447e155f1359beae2"
+   },
+   "clip": {
+    "path": "site/assets/demo-videos/ifremer-trawl-10s.mp4",
+    "bytes": 1689163,
+    "sha256": "3013b77067502c672e65099361864d249a429c1cb6cd9ea184dcd9990754ee9f"
+   },
+   "clip_labels": {
+    "path": "site/assets/demo-videos/ifremer-trawl-labels-60-70s.csv",
+    "bytes": 63902,
+    "sha256": "4bf933a1dab9a2a350b577a163a871673d5528b79053f6ef3f4c1b7feaf757b7"
+   },
+   "clip_spec": "60-70 s, 10 fps, 1280x720; original 1920x1080; annotation times are 5 fps; boxes scale by 1280/1920 and 720/1080; clip/original corr 0.968, uniform scale"
+  },
+  "ifremer_target_split": {
+   "protocol": "same-session track-level: train <55 s, val 55-60 s, test 60-70 s; no track crosses a split",
+   "tracks": {
+    "train": 116,
+    "val": 12,
+    "test": 30
+   },
+   "crops": {
+    "train": 2747,
+    "val": 100,
+    "test": 353
+   }
+  }
+ },
+ "metrics_denominators": {
+  "fdwe_detection": "recall = matched GT detections / all GT detections (IoU>=0.5, per image); precision = matched predictions / all predictions. n_gt=197, n_det=137, n_matched=115.",
+  "fdwe_species": "top1 = correct / matched detections with GT species (n=115); GT-box head top1 = correct / 197 GT crops.",
+  "fdwe_auto_accept": "precision = correct accepted / accepted; coverage = accepted / eligible matched targets. GT-box locked: accepted 186/197; end-to-end matched: 109/115.",
+  "fdwe_weight": "conditional MAPE = mean(|pred-true|/true) over matched targets with valid output; output rate = valid outputs / all eligible GT. GT-box n=197; end-to-end matched n=115. Batch APE uses all GT mass in each closed image batch (n=99).",
+  "fdwe_interval": "N = all GT targets; K = targets with a valid interval; C = covered. GT-box locked: N=197,K=197,C=175 (88.8%). End-to-end matched: N=115,K=115,C=95 (82.6%).",
+  "ifremer_identity": "n_gt=2007 detections, n_pred=911, matched=573 (IoU>=0.5, Hungarian per frame, nearest annotation <=0.11 s). IDF1 uses global ID assignment.",
+  "ifremer_targeted": "test=353 track-level crops (T. trachurus 298, Sardina 22, Engraulis 33); baseline top1=0/353; targeted top1=319/353 (90.4%)."
+ },
+ "commands": {
+  "regression": "node site/tools/upload-regressions.test.cjs site",
+  "fdwe_protocol": ".venv/Scripts/python.exe tools/export_fdwe_heads_protocol.py",
+  "fdwe_e2e": ".venv/Scripts/python.exe tools/eval_fdwe_e2e.py",
+  "fdwe_error_decomposition": ".venv/Scripts/python.exe tools/fdwe_error_decomposition.py",
+  "ifremer_zero49": ".venv/Scripts/python.exe tools/ifremer_zero49_diagnostic.py",
+  "ifremer_identity": ".venv/Scripts/python.exe tools/ifremer_identity_eval.py",
+  "ifremer_targeted": ".venv/Scripts/python.exe tools/train_ifremer_target_head.py",
+  "checkpoint_diagnostic": ".venv/Scripts/python.exe tools/diagnose_fdwe_checkpoint.py D:/fishfish/fdwe-detection-weight2.pt",
+  "layout_search": ".venv/Scripts/python.exe tools/fdwe_layout_search.py",
+  "perf_matrix": "node tests/perf-matrix.cjs"
+ },
+ "environment": {
+  "python": "3.12.10",
+  "torch": "2.15.0+cpu",
+  "onnxruntime": "CPUExecutionProvider",
+  "browser": "Chrome/Edge headless on Windows 11",
+  "notes": "development-machine measurements; not a production guarantee"
+ }
+}
