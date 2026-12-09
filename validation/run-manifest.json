@@ -3,9 +3,11 @@
  "generated": "2026-12-09",
  "git": {
   "branch": "round4-fixes",
-  "commit": "fa17f32fb160f702654c2b68a488c3fcf335ea57",
-  "dirty": false,
-  "dirty_files": []
+  "commit": "2264b042609bfb1c21afc31e087e32107a234aab",
+  "dirty": true,
+  "dirty_files": [
+   "?? docs/data-requests.md"
+  ]
  },
  "models": {
   "detector": {
