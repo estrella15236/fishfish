@@ -78,7 +78,7 @@ man['new_data_sources']={
                  'CQ_20150710_Bucket1_AM':{'weights_g':[0.14,0.25,0.20,0.17],'total_g':0.76,'species_seq':['Copper','Quillback','Copper','Quillback']}},
    'video_status':'missing: Dryad file_stream 403; video packages 5.12-11.97 GB each; video_file_verified=false; individual_mapping_verified=false','candidate_videos':{'BY_20150630_Bucket1_AM':{'file':'20150630_AM_Bucket1.MOV','package':'Feeding_Videos_BY_2.zip','file_id':645295},'CQ_20150710_Bucket1_AM':{'file':'20150710_AM_Bucket1.MOV','package':'Feeding_Videos_CQ_2.zip','file_id':645293}}},
  'fishvis':{'source':'Zenodo 21682300 v1.02; CC BY 4.0','requested':'images-2mp-rectified.zip + annotations-2mp-rectified.zip',
-   'status':'missing: 80-frame appendix not present; full images 9,134,813,243 B and annotations 372,823,977 B; server ignores Range so a full download is required',
+   'status':'window available; full annotations available; full images 9,134,813,243 B partially downloaded (2.3 GB) but selected members are fetched via Range','full_annotations':h_or_missing('D:/fishfish/validation-data/fishvis/annotations-2mp-rectified.zip.part'),'full_manifest':h_or_missing('D:/fishfish/claude-track/site/validation/fishvis-full-manifest.json'),'split':h_or_missing('D:/fishfish/claude-track/site/validation/fishvis-split.json'),'image_zip_members':73173,
    'api':'https://zenodo-rdm.web.cern.ch/api/records/21682300'},
  'killifish':{'source':'Dryad 10.5061/dryad.xwdbrv1pt; CC0; version 353693',
    'video_package':{'id':3967941,'bytes':14019213456,'status':'missing: Dryad 403'},

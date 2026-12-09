@@ -3,9 +3,12 @@
  "generated": "2026-12-09",
  "git": {
   "branch": "round4-fixes",
-  "commit": "2445cb3081a300978a11492dd80a4eff961703f4",
-  "dirty": false,
-  "dirty_files": []
+  "commit": "0e790f4c772e37d46e7eb246132b215685f64d54",
+  "dirty": true,
+  "dirty_files": [
+   "M tools/fishvis_extract_logits_range.py",
+   "?? annotations-download.log"
+  ]
  },
  "models": {
   "detector": {
@@ -247,7 +250,23 @@
   "fishvis": {
    "source": "Zenodo 21682300 v1.02; CC BY 4.0",
    "requested": "images-2mp-rectified.zip + annotations-2mp-rectified.zip",
-   "status": "missing: 80-frame appendix not present; full images 9,134,813,243 B and annotations 372,823,977 B; server ignores Range so a full download is required",
+   "status": "window available; full annotations available; full images 9,134,813,243 B partially downloaded (2.3 GB) but selected members are fetched via Range",
+   "full_annotations": {
+    "path": "D:/fishfish/validation-data/fishvis/annotations-2mp-rectified.zip.part",
+    "bytes": 372823977,
+    "sha256": "5d65b11c86ff1600fa41dc94339fbbcb98dd8b9a34e8f5fbfd0bed6492ed45b5"
+   },
+   "full_manifest": {
+    "path": "site/validation/fishvis-full-manifest.json",
+    "bytes": 1496072,
+    "sha256": "44a5fea9e27423765748728fbbaffb2afc1e068ce93168c9024a7637f6e8e3c0"
+   },
+   "split": {
+    "path": "site/validation/fishvis-split.json",
+    "bytes": 424144,
+    "sha256": "3043eab982e8ef75890c8bc14273a8431ddd7c35f293a99c750690b7033f775f"
+   },
+   "image_zip_members": 73173,
    "api": "https://zenodo-rdm.web.cern.ch/api/records/21682300",
    "local_window": {
     "frames": 80,
