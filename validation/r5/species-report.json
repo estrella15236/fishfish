@@ -124,10 +124,12 @@
  },
  "video_window": {
   "window": "assets/demo-videos/fishvis-multispecies-10s.mp4 (80 frames, 8 fps analysis)",
-  "matched_tracks": 15,
+  "tracks": 15,
+  "matched_tracks": 14,
   "top1_correct": 12,
-  "top1_accuracy": 0.8,
-  "auto_accepted": 0
+  "top1_accuracy": 0.857,
+  "auto_accepted": 0,
+  "detector": "fishvis-det-r5 (YOLO11n)"
  },
  "support_matrix_entry": "species-support.js fishvisDomain (autoAccept=false)",
  "report": {
@@ -667,5 +669,16 @@
    }
   ],
   "note": "Split is by original batch/run, so species composition differs strongly between splits; this is the intended independent test, not a balanced benchmark."
+ },
+ "detector": {
+  "model": "fishvis-det-r5",
+  "training": "batch_01-02, 2200 sampled frames",
+  "validation": "batch_03, 700 frames",
+  "precision": 0.953,
+  "recall": 0.944,
+  "mAP50": 0.958,
+  "mAP50_95": 0.71,
+  "onnx": "models/fishvis-det-r5.onnx",
+  "sha256": "3213bfe205867840d367e028ed9d13f079a057a20d22ab0f64393a89e2f63851"
  }
 }

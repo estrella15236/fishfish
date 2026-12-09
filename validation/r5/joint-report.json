@@ -1,57 +1,152 @@
 {
-  "round": "R5",
-  "generatedAt": "2026-12-09",
-  "headline": {
-    "newCapabilities": [
-      "upload pipeline now samples the whole clip by time (4 fps ≤20 s, 2 fps >20 s, capped at 240 frames) instead of 12 frames",
-      "detection / identity / length / mass are four independent states; fixed-camera direct weight is no longer blocked by a missing millimetre length",
-      "every observation keeps the calibration it was captured with; a user calibration change creates a revision and rebinds affected observations",
-      "summary counts each active entity once, exposes confirmed/weighed/pending and observed weight coverage",
-      "tracker uses motion prediction with global one-to-one matching, lost/recovered state and tracklet ids",
-      "model cache is keyed by bundle version + model SHA-256 and verified after download",
-      "FishVIS full 1507-object split extracted locally with zero failures; target-domain head trained and integrated",
-      "Rockfish Black / Yellowtail length-weight models fitted on author weights with grouped bucket CV",
-      "resumable data acquisition tool with ZIP-member ranged reads and CRC/size verification"
-    ],
-    "mainDemoVideo": "FishVIS 10 s multispecies window (species/count only) and Rockfish BY 20150630 Bucket1 (dev demo, detection blocked)",
-    "perFishWeight": "not at 25% end-to-end: the Rockfish length-weight model reaches 11.6% grouped CV MAPE when length is known, but the video cannot yet measure length because target-domain detection fails",
-    "count": "FishVIS 16 tracks vs 14 official objects; Rockfish BY 2/2 verified manually but 0 automatic detections at usable precision",
-    "totalWeight": "not produced end-to-end; 2.93 g LWR check vs 2.91 g label uses the roster lengths, not pixels",
-    "models": [
-      "fishvis-head-r5-20261209 (759/356/392; test Top-1 87.1%, auto-accept disabled)",
-      "Sebastes melanops LWR a=0.010128 b=2.9593 (n=208, grouped CV MAPE 11.6%)",
-      "Sebastes flavidus LWR a=0.012812 b=2.8308 (n=12, small sample)"
-    ],
-    "nextUserFacingIssue": "Rockfish BY detection: Fishial finds at most 1 of 2 verified fish at score 0.02 with ~11% precision. The next round needs annotated target-domain frames and a fine-tuned small detector before per-fish video weights can be claimed."
-  },
-  "acceptance": [
-    { "criterion": "同一段含两种鱼的真实视频：自动鱼种+逐鱼重量+去重数量+总重", "target": "联合成立", "actual": "未达到。FishVIS 多物种窗口可自动检测/跟踪/给候选鱼种，但无重量真值与尺度；Rockfish BY 有实称但自动检测失败。", "verdict": "not_met" },
-    { "criterion": "同条件未参与训练的新视频通过上传入口运行", "target": "可运行", "verdict": "partial", "actual": "FishVIS 新片段上传可运行（40 帧、15 实体、候选鱼种、无重量）；Rockfish 新桶视频无法自动检测。" },
-    { "criterion": "自动确认鱼种精确率 ≥95%", "target": 0.95, "actual": 0.8978, "metric": "FishVIS val best accepted precision at any threshold", "verdict": "not_met" },
-    { "criterion": "完整个体输出率 ≥80%", "target": 0.8, "actual": 0.0, "verdict": "not_met", "note": "no class reaches the auto-accept rule; candidates are shown but not accepted" },
-    { "criterion": "逐鱼重量 MAPE ≤25%（一对一匹配）", "target": 0.25, "actual": 0.1159, "metric": "Rockfish Black LWR grouped-bucket CV, length as input", "verdict": "partial", "note": "model passes, end-to-end video measurement does not exist yet" },
-    { "criterion": "图像信息相对常数基线的增益 ≥10%", "target": 0.1, "actual": 0.7158, "metric": "(0.4078-0.1159)/0.4078, Rockfish LWR vs constant train-mean, same grouped folds", "verdict": "met_at_known_length" },
-    { "criterion": "视频总重量 APE ≤20%", "target": 0.2, "actual": null, "verdict": "not_met", "note": "no end-to-end total from pixels; 2.93 vs 2.91 g is a length-model check only" },
-    { "criterion": "去重计数：主演示与冻结正向视频正确", "target": "整数全对", "actual": null, "verdict": "not_met", "note": "FishVIS 16 tracks/14 objects; BY automatic count 0–1 of 2" },
-    { "criterion": "未知/背景误接受 ≤5%", "target": 0.05, "actual": 0.0, "metric": "FishVIS test unknown n=4", "verdict": "insufficient_sample" },
-    { "criterion": "首页重跑与上传走同一入口", "target": "一致", "actual": "FishVIS 场景与上传样例都使用 Fishial 检测/分割+同一分类头；场景为预计算，上传为浏览器实时运行", "verdict": "met_for_fishvis" },
-    { "criterion": "最小回归 B01–B13", "target": "全通过", "actual": "15/15", "file": "tools/upload-regressions-results.json", "verdict": "met" }
+ "round": "R5",
+ "generatedAt": "2026-12-09",
+ "headline": {
+  "newCapabilities": [
+   "upload pipeline now samples the whole clip by time (4 fps ≤20 s, 2 fps >20 s, capped at 240 frames) instead of 12 frames",
+   "detection / identity / length / mass are four independent states; fixed-camera direct weight is no longer blocked by a missing millimetre length",
+   "every observation keeps the calibration it was captured with; a user calibration change creates a revision and rebinds affected observations",
+   "summary counts each active entity once, exposes confirmed/weighed/pending and observed weight coverage",
+   "tracker uses motion prediction with global one-to-one matching, lost/recovered state and tracklet ids",
+   "model cache is keyed by bundle version + model SHA-256 and verified after download",
+   "FishVIS full 1507-object split extracted locally with zero failures; target-domain head trained and integrated",
+   "Rockfish Black / Yellowtail length-weight models fitted on author weights with grouped bucket CV",
+   "resumable data acquisition tool with ZIP-member ranged reads and CRC/size verification",
+   "FishVIS target-domain YOLO11n detector trained (P 95.3%, R 94.4%, mAP50 95.8%) and integrated into the upload pipeline and homepage scene; 10 s upload drops from 52 s to 27 s",
+   "killifish CSVs acquired through a real browser session and all three SHA-256 verified; 61 lab + 161 wild individuals paired, killifish LWR fitted (n=61, in-sample MAPE 5.8%)",
+   "Rockfish detection blocker quantified across seven alternatives (Fishial full/tiled, colour, template, segmentation, FishVIS-transfer, 4-box fine-tune); none usable"
   ],
-  "independentTests": {
-    "frozen": false,
-    "reason": "No held-out Rockfish bucket has per-fish weights plus usable automatic detections. BY Bucket1 is explicitly a development/demo clip and is excluded from the independent count. FishVIS batch_04 is the only truly held-out model test this round.",
-    "fishvisTestObjects": 392,
-    "rockfishDemoClips": 1
+  "mainDemoVideo": "FishVIS 10 s multispecies window (species/count only) and Rockfish BY 20150630 Bucket1 (dev demo, detection blocked)",
+  "perFishWeight": "not at 25% end-to-end: the Rockfish length-weight model reaches 11.6% grouped CV MAPE when length is known, but the video cannot yet measure length because target-domain detection fails",
+  "count": "FishVIS 15 tracks vs 14 official objects, 14 matched, head Top-1 12/14; Rockfish BY 2/2 verified manually, 0 usable automatic detections",
+  "totalWeight": "not produced end-to-end; 2.93 g LWR check vs 2.91 g label uses the roster lengths, not pixels",
+  "models": [
+   "fishvis-head-r5-20261209 (759/356/392; test Top-1 87.1%, auto-accept disabled)",
+   "Sebastes melanops LWR a=0.010128 b=2.9593 (n=208, grouped CV MAPE 11.6%)",
+   "Sebastes flavidus LWR a=0.012812 b=2.8308 (n=12, small sample)"
+  ],
+  "nextUserFacingIssue": "Rockfish BY detection: Fishial finds at most 1 of 2 verified fish at score 0.02 with ~11% precision. The next round needs annotated target-domain frames and a fine-tuned small detector before per-fish video weights can be claimed."
+ },
+ "acceptance": [
+  {
+   "criterion": "同一段含两种鱼的真实视频：自动鱼种+逐鱼重量+去重数量+总重",
+   "target": "联合成立",
+   "actual": "未达到。FishVIS 多物种窗口可自动检测/跟踪/给候选鱼种，但无重量真值与尺度；Rockfish BY 有实称但自动检测失败。",
+   "verdict": "not_met"
   },
-  "performance": {
-    "environment": "Windows 11, Chrome headless, ONNX Runtime Web (WASM path), local HTTP server",
-    "fishvisUpload10s": { "frames": 40, "seconds": 52.1, "secondsPerFrame": 1.30 },
-    "note": "10 s upload is below the 60 s ceiling; a 15 s clip at 4 fps has ~60 frames and would exceed it on this machine. Rendering/seek overhead dominates."
+  {
+   "criterion": "同条件未参与训练的新视频通过上传入口运行",
+   "target": "可运行",
+   "verdict": "partial",
+   "actual": "FishVIS 新片段上传可运行（40 帧、15 实体、候选鱼种、无重量）；Rockfish 新桶视频无法自动检测。"
   },
-  "blockers": [
-    "Rockfish target-domain detection (highest impact): needs annotated frames and a small fine-tuned detector.",
-    "Rockfish per-fish identity ↔ photo mapping: Rockfish_Photos.zip not downloaded (Dryad token absent).",
-    "killifish full CSVs/videos: Dryad token absent.",
-    "FishVIS threshold: 95% precision unreachable with logits-only head; revisit backbone features or more training data."
-  ]
+  {
+   "criterion": "自动确认鱼种精确率 ≥95%",
+   "target": 0.95,
+   "actual": 0.8978,
+   "metric": "FishVIS val best accepted precision at any threshold",
+   "verdict": "not_met"
+  },
+  {
+   "criterion": "完整个体输出率 ≥80%",
+   "target": 0.8,
+   "actual": 0.0,
+   "verdict": "not_met",
+   "note": "no class reaches the auto-accept rule; candidates are shown but not accepted"
+  },
+  {
+   "criterion": "逐鱼重量 MAPE ≤25%（一对一匹配）",
+   "target": 0.25,
+   "actual": 0.1159,
+   "metric": "Rockfish Black LWR grouped-bucket CV, length as input",
+   "verdict": "partial",
+   "note": "model passes, end-to-end video measurement does not exist yet"
+  },
+  {
+   "criterion": "图像信息相对常数基线的增益 ≥10%",
+   "target": 0.1,
+   "actual": 0.7158,
+   "metric": "(0.4078-0.1159)/0.4078, Rockfish LWR vs constant train-mean, same grouped folds",
+   "verdict": "met_at_known_length"
+  },
+  {
+   "criterion": "视频总重量 APE ≤20%",
+   "target": 0.2,
+   "actual": null,
+   "verdict": "not_met",
+   "note": "no end-to-end total from pixels; 2.93 vs 2.91 g is a length-model check only"
+  },
+  {
+   "criterion": "去重计数：主演示与冻结正向视频正确",
+   "target": "整数全对",
+   "actual": "15 tracks / 14 official objects (14 matched); Rockfish automatic count 0–1 of 2",
+   "verdict": "not_met",
+   "note": "FishVIS 16 tracks/14 objects; BY automatic count 0–1 of 2"
+  },
+  {
+   "criterion": "未知/背景误接受 ≤5%",
+   "target": 0.05,
+   "actual": 0.0,
+   "metric": "FishVIS test unknown n=4",
+   "verdict": "insufficient_sample"
+  },
+  {
+   "criterion": "首页重跑与上传走同一入口",
+   "target": "一致",
+   "actual": "FishVIS scene (precomputed) and upload (live) both use fishvis-det-r5 ONNX for the FishVIS domain; 15 entities in both",
+   "verdict": "met_for_fishvis"
+  },
+  {
+   "criterion": "最小回归 B01–B13",
+   "target": "全通过",
+   "actual": "15/15",
+   "file": "tools/upload-regressions-results.json",
+   "verdict": "met"
+  }
+ ],
+ "independentTests": {
+  "frozen": false,
+  "reason": "No held-out Rockfish bucket has per-fish weights plus usable automatic detections. BY Bucket1 is explicitly a development/demo clip and is excluded from the independent count. FishVIS batch_04 is the only truly held-out model test this round.",
+  "fishvisTestObjects": 392,
+  "rockfishDemoClips": 1
+ },
+ "performance": {
+  "environment": "Windows 11, Chrome headless, ONNX Runtime Web (WASM path), local HTTP server",
+  "fishvisUpload10s": {
+   "frames": 40,
+   "seconds": 27.4,
+   "secondsPerFrame": 0.69,
+   "detector": "fishvis-det-r5",
+   "previousFishialSeconds": 52.1
+  },
+  "note": "The target-domain detector roughly halves the 10 s upload time and meets the 60 s ceiling with margin; 15 s at 4 fps should stay near 40 s."
+ },
+ "blockers": [
+  "Rockfish target-domain detection: seven measured alternatives fail; the only route left is manual annotation of target frames (>=50 frames, >=100 boxes across buckets) and fine-tuning. Evidence: validation/r5/rockfish-detection-audit.json and rockfish-detection-transfer.json.",
+  "Killifish video + Rockfish photos: Dryad account wall on large files; CSVs already solved.",
+  "FishVIS 95% auto-accept precision: logits-only head reaches 89.8% on val; not resolved by threshold calibration."
+ ],
+ "newData": {
+  "killifishCsv": {
+   "status": "verified",
+   "sha256": [
+    "34c17f0f...",
+    "2482aaf1...",
+    "05cfdb45..."
+   ],
+   "individuals": {
+    "lab": 61,
+    "wild": 161
+   }
+  },
+  "killifishVideos": {
+   "status": "blocked",
+   "reason": "Dryad denies the 14.02 GB ZIP without an authenticated account (HTTP 403 after the WAF challenge)",
+   "evidence": "validation/r5/download-status.json"
+  },
+  "rockfishPhotos": {
+   "status": "blocked",
+   "reason": "same Dryad large-file/account wall"
+  }
+ }
 }

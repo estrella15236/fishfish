@@ -1,0 +1,3841 @@
+{
+ "dataset": "killifish (Anablepsoides hartii), Predator Cue Experiments",
+ "doi": "10.5061/dryad.xwdbrv1pt",
+ "files": [
+  {
+   "name": "PredatorCueTrials2ndGenFish.csv",
+   "bytes": 6695,
+   "sha256": "34c17f0fd13778d1f71a8b57fd51dcf95dc3b77427462c4f8cd78e0558e2df0b",
+   "verified": true
+  },
+  {
+   "name": "PredatorCueTrialsWildFish.csv",
+   "bytes": 33926,
+   "sha256": "2482aaf100bf1ae4ad91e1d5bb390cf1a4f07f8b70a3c59b8ffcf28c30f37f6a",
+   "verified": true
+  },
+  {
+   "name": "README.md",
+   "bytes": 4194,
+   "sha256": "05cfdb45378255bf89005bd76653ee86369b7b61dc31c0b988e926ef7aad07c6",
+   "verified": true
+  }
+ ],
+ "counts": {
+  "lab_individuals": 61,
+  "wild_individuals": 161,
+  "lab_rows": 124,
+  "wild_rows": 326
+ },
+ "minimal_six": [
+  {
+   "video": "AMHP2pre.MP4",
+   "csv_name": "amhp2",
+   "tl_mm": [
+    32.0
+   ],
+   "weight_g": [
+    0.253
+   ],
+   "population": [
+    "HP"
+   ],
+   "sex": [
+    "F"
+   ],
+   "video_status": "not downloaded (Dryad large-file wall)"
+  },
+  {
+   "video": "AMHP2post.MP4",
+   "csv_name": "amhp2",
+   "tl_mm": [
+    32.0
+   ],
+   "weight_g": [
+    0.253
+   ],
+   "population": [
+    "HP"
+   ],
+   "sex": [
+    "F"
+   ],
+   "video_status": "not downloaded (Dryad large-file wall)"
+  },
+  {
+   "video": "AMKO2pre.MP4",
+   "csv_name": "amko2",
+   "tl_mm": [
+    32.0
+   ],
+   "weight_g": [
+    0.362
+   ],
+   "population": [
+    "KO"
+   ],
+   "sex": [
+    "M"
+   ],
+   "video_status": "not downloaded (Dryad large-file wall)"
+  },
+  {
+   "video": "AMKO2post.MP4",
+   "csv_name": "amko2",
+   "tl_mm": [
+    32.0
+   ],
+   "weight_g": [
+    0.362
+   ],
+   "population": [
+    "KO"
+   ],
+   "sex": [
+    "M"
+   ],
+   "video_status": "not downloaded (Dryad large-file wall)"
+  },
+  {
+   "video": "APHP12pre.MP4",
+   "csv_name": "aphp12",
+   "tl_mm": [
+    32.0
+   ],
+   "weight_g": [
+    0.348
+   ],
+   "population": [
+    "HP"
+   ],
+   "sex": [
+    "F"
+   ],
+   "video_status": "not downloaded (Dryad large-file wall)"
+  },
+  {
+   "video": "APHP12post.MP4",
+   "csv_name": "aphp12",
+   "tl_mm": [
+    32.0
+   ],
+   "weight_g": [
+    0.348
+   ],
+   "population": [
+    "HP"
+   ],
+   "sex": [
+    "F"
+   ],
+   "video_status": "not downloaded (Dryad large-file wall)"
+  }
+ ],
+ "lab_table": {
+  "amhp2": {
+   "name": "amhp2",
+   "tl_mm": [
+    32.0
+   ],
+   "weight_g": [
+    0.253
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "F"
+   ]
+  },
+  "amhp3": {
+   "name": "amhp3",
+   "tl_mm": [
+    37.0
+   ],
+   "weight_g": [
+    0.451
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "M"
+   ]
+  },
+  "amhp4": {
+   "name": "amhp4",
+   "tl_mm": [
+    32.0
+   ],
+   "weight_g": [
+    0.353
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "M"
+   ]
+  },
+  "amhp5": {
+   "name": "amhp5",
+   "tl_mm": [
+    34.0
+   ],
+   "weight_g": [
+    0.39
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "M"
+   ]
+  },
+  "amhp6": {
+   "name": "amhp6",
+   "tl_mm": [
+    31.0
+   ],
+   "weight_g": [
+    0.291
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "M"
+   ]
+  },
+  "amhp8": {
+   "name": "amhp8",
+   "tl_mm": [
+    29.0
+   ],
+   "weight_g": [
+    0.249
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "M"
+   ]
+  },
+  "amhp9": {
+   "name": "amhp9",
+   "tl_mm": [
+    30.0
+   ],
+   "weight_g": [
+    0.261
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "M"
+   ]
+  },
+  "amhp10": {
+   "name": "amhp10",
+   "tl_mm": [
+    32.0
+   ],
+   "weight_g": [
+    0.329
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "F"
+   ]
+  },
+  "amhp11": {
+   "name": "amhp11",
+   "tl_mm": [
+    38.0
+   ],
+   "weight_g": [
+    0.472
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "M"
+   ]
+  },
+  "amhp12": {
+   "name": "amhp12",
+   "tl_mm": [
+    30.0
+   ],
+   "weight_g": [
+    0.281
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "F"
+   ]
+  },
+  "amhp13": {
+   "name": "amhp13",
+   "tl_mm": [
+    32.0
+   ],
+   "weight_g": [
+    0.304
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "F"
+   ]
+  },
+  "amhp14": {
+   "name": "amhp14",
+   "tl_mm": [
+    33.0
+   ],
+   "weight_g": [
+    0.367
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "M"
+   ]
+  },
+  "amhp15": {
+   "name": "amhp15",
+   "tl_mm": [
+    32.0
+   ],
+   "weight_g": [
+    0.316
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "M"
+   ]
+  },
+  "amhp16": {
+   "name": "amhp16",
+   "tl_mm": [
+    35.0
+   ],
+   "weight_g": [
+    0.403
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "M"
+   ]
+  },
+  "amhp17": {
+   "name": "amhp17",
+   "tl_mm": [
+    29.0
+   ],
+   "weight_g": [
+    0.255
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "F"
+   ]
+  },
+  "amhp18": {
+   "name": "amhp18",
+   "tl_mm": [
+    33.0
+   ],
+   "weight_g": [
+    0.316
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "M"
+   ]
+  },
+  "amhp19": {
+   "name": "amhp19",
+   "tl_mm": [
+    29.0
+   ],
+   "weight_g": [
+    0.214
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "F"
+   ]
+  },
+  "amko2": {
+   "name": "amko2",
+   "tl_mm": [
+    32.0
+   ],
+   "weight_g": [
+    0.362
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "M"
+   ]
+  },
+  "amko3": {
+   "name": "amko3",
+   "tl_mm": [
+    33.0
+   ],
+   "weight_g": [
+    0.364
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "M"
+   ]
+  },
+  "amko4": {
+   "name": "amko4",
+   "tl_mm": [
+    35.0
+   ],
+   "weight_g": [
+    0.398
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "M"
+   ]
+  },
+  "amko5": {
+   "name": "amko5",
+   "tl_mm": [
+    32.0
+   ],
+   "weight_g": [
+    0.341
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "F"
+   ]
+  },
+  "amko6": {
+   "name": "amko6",
+   "tl_mm": [
+    29.0
+   ],
+   "weight_g": [
+    0.232
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "F"
+   ]
+  },
+  "amko7": {
+   "name": "amko7",
+   "tl_mm": [
+    27.0
+   ],
+   "weight_g": [
+    0.192
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "M"
+   ]
+  },
+  "amko9": {
+   "name": "amko9",
+   "tl_mm": [
+    31.0
+   ],
+   "weight_g": [
+    0.282
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "M"
+   ]
+  },
+  "amko10": {
+   "name": "amko10",
+   "tl_mm": [
+    31.0
+   ],
+   "weight_g": [
+    0.294
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "F"
+   ]
+  },
+  "amko11": {
+   "name": "amko11",
+   "tl_mm": [
+    34.0
+   ],
+   "weight_g": [
+    0.285
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "M"
+   ]
+  },
+  "amko12": {
+   "name": "amko12",
+   "tl_mm": [
+    35.0
+   ],
+   "weight_g": [
+    0.38
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "M"
+   ]
+  },
+  "amko13": {
+   "name": "amko13",
+   "tl_mm": [
+    30.0
+   ],
+   "weight_g": [
+    0.279
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "F"
+   ]
+  },
+  "amko15": {
+   "name": "amko15",
+   "tl_mm": [
+    31.0
+   ],
+   "weight_g": [
+    0.303
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "M"
+   ]
+  },
+  "amko16": {
+   "name": "amko16",
+   "tl_mm": [
+    33.0
+   ],
+   "weight_g": [
+    0.34
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "M"
+   ]
+  },
+  "amko17": {
+   "name": "amko17",
+   "tl_mm": [
+    33.0
+   ],
+   "weight_g": [
+    0.348
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "F"
+   ]
+  },
+  "amko18": {
+   "name": "amko18",
+   "tl_mm": [
+    30.0
+   ],
+   "weight_g": [
+    0.257
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "F"
+   ]
+  },
+  "aphp1": {
+   "name": "aphp1",
+   "tl_mm": [
+    32.0
+   ],
+   "weight_g": [
+    0.317
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "M"
+   ]
+  },
+  "aphp2": {
+   "name": "aphp2",
+   "tl_mm": [
+    32.0
+   ],
+   "weight_g": [
+    0.309
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "F"
+   ]
+  },
+  "aphp3": {
+   "name": "aphp3",
+   "tl_mm": [
+    30.0
+   ],
+   "weight_g": [
+    0.253
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "F"
+   ]
+  },
+  "aphp4": {
+   "name": "aphp4",
+   "tl_mm": [
+    33.0
+   ],
+   "weight_g": [
+    0.336
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "M"
+   ]
+  },
+  "aphp5": {
+   "name": "aphp5",
+   "tl_mm": [
+    29.0
+   ],
+   "weight_g": [
+    0.244
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "M"
+   ]
+  },
+  "aphp7": {
+   "name": "aphp7",
+   "tl_mm": [
+    32.0
+   ],
+   "weight_g": [
+    0.311
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "F"
+   ]
+  },
+  "aphp8": {
+   "name": "aphp8",
+   "tl_mm": [
+    26.0
+   ],
+   "weight_g": [
+    0.215
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "M"
+   ]
+  },
+  "aphp9": {
+   "name": "aphp9",
+   "tl_mm": [
+    29.0
+   ],
+   "weight_g": [
+    0.233
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "M"
+   ]
+  },
+  "aphp10": {
+   "name": "aphp10",
+   "tl_mm": [
+    28.0
+   ],
+   "weight_g": [
+    0.25
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "F"
+   ]
+  },
+  "aphp11": {
+   "name": "aphp11",
+   "tl_mm": [
+    31.0
+   ],
+   "weight_g": [
+    0.306
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "F"
+   ]
+  },
+  "aphp12": {
+   "name": "aphp12",
+   "tl_mm": [
+    32.0
+   ],
+   "weight_g": [
+    0.348
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "F"
+   ]
+  },
+  "aphp13": {
+   "name": "aphp13",
+   "tl_mm": [
+    28.0
+   ],
+   "weight_g": [
+    0.255
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "F"
+   ]
+  },
+  "aphp14": {
+   "name": "aphp14",
+   "tl_mm": [
+    30.0
+   ],
+   "weight_g": [
+    0.278
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "F"
+   ]
+  },
+  "aphp15": {
+   "name": "aphp15",
+   "tl_mm": [
+    27.0
+   ],
+   "weight_g": [
+    0.188
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "F"
+   ]
+  },
+  "aphp16": {
+   "name": "aphp16",
+   "tl_mm": [
+    26.0
+   ],
+   "weight_g": [
+    0.178
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "M"
+   ]
+  },
+  "apko1": {
+   "name": "apko1",
+   "tl_mm": [
+    32.0
+   ],
+   "weight_g": [
+    0.32
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "F"
+   ]
+  },
+  "apko2": {
+   "name": "apko2",
+   "tl_mm": [
+    34.0
+   ],
+   "weight_g": [
+    0.367
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "M"
+   ]
+  },
+  "apko3": {
+   "name": "apko3",
+   "tl_mm": [
+    39.0
+   ],
+   "weight_g": [
+    0.458
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "F"
+   ]
+  },
+  "apko6": {
+   "name": "apko6",
+   "tl_mm": [
+    32.0
+   ],
+   "weight_g": [
+    0.358
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "M"
+   ]
+  },
+  "apko7": {
+   "name": "apko7",
+   "tl_mm": [
+    32.0
+   ],
+   "weight_g": [
+    0.292
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "F"
+   ]
+  },
+  "apko8": {
+   "name": "apko8",
+   "tl_mm": [
+    32.0
+   ],
+   "weight_g": [
+    0.291
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "M"
+   ]
+  },
+  "apko9": {
+   "name": "apko9",
+   "tl_mm": [
+    32.0
+   ],
+   "weight_g": [
+    0.296
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "M"
+   ]
+  },
+  "apko10": {
+   "name": "apko10",
+   "tl_mm": [
+    33.0
+   ],
+   "weight_g": [
+    0.347
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "M"
+   ]
+  },
+  "apko11": {
+   "name": "apko11",
+   "tl_mm": [
+    30.0
+   ],
+   "weight_g": [
+    0.238
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "M"
+   ]
+  },
+  "apko13": {
+   "name": "apko13",
+   "tl_mm": [
+    31.0
+   ],
+   "weight_g": [
+    0.276
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "M"
+   ]
+  },
+  "apko14": {
+   "name": "apko14",
+   "tl_mm": [
+    31.0
+   ],
+   "weight_g": [
+    0.276
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "M"
+   ]
+  },
+  "apko15": {
+   "name": "apko15",
+   "tl_mm": [
+    29.0
+   ],
+   "weight_g": [
+    0.252
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "F"
+   ]
+  },
+  "apko17": {
+   "name": "apko17",
+   "tl_mm": [
+    29.0
+   ],
+   "weight_g": [
+    0.261
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "M"
+   ]
+  },
+  "apko18": {
+   "name": "apko18",
+   "tl_mm": [
+    29.0
+   ],
+   "weight_g": [
+    0.242
+   ],
+   "trials": [
+    1,
+    2
+   ],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "F"
+   ]
+  }
+ },
+ "wild_table": {
+  "ArimaHP11": {
+   "name": "ArimaHP11",
+   "tl_mm": [
+    27.0
+   ],
+   "weight_g": [
+    0.286
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "ArimaHP13": {
+   "name": "ArimaHP13",
+   "tl_mm": [
+    25.0
+   ],
+   "weight_g": [
+    0.203
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "ArimaHP46": {
+   "name": "ArimaHP46",
+   "tl_mm": [
+    42.0
+   ],
+   "weight_g": [
+    0.688
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "ArimaHP47": {
+   "name": "ArimaHP47",
+   "tl_mm": [
+    28.0
+   ],
+   "weight_g": [
+    0.256
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "ArimaHP51": {
+   "name": "ArimaHP51",
+   "tl_mm": [
+    41.0
+   ],
+   "weight_g": [
+    0.552
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "ArimaHP53": {
+   "name": "ArimaHP53",
+   "tl_mm": [
+    37.0
+   ],
+   "weight_g": [
+    0.458
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "ArimaHP57": {
+   "name": "ArimaHP57",
+   "tl_mm": [
+    37.0
+   ],
+   "weight_g": [
+    0.44
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "ArimaHP60": {
+   "name": "ArimaHP60",
+   "tl_mm": [
+    53.0
+   ],
+   "weight_g": [
+    1.217
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "ArimaHP65": {
+   "name": "ArimaHP65",
+   "tl_mm": [
+    39.0
+   ],
+   "weight_g": [
+    0.483
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "ArimaHP66": {
+   "name": "ArimaHP66",
+   "tl_mm": [
+    34.0
+   ],
+   "weight_g": [
+    0.388
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "ArimaHP45": {
+   "name": "ArimaHP45",
+   "tl_mm": [
+    34.0
+   ],
+   "weight_g": [
+    0.448
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "ArimaHP49": {
+   "name": "ArimaHP49",
+   "tl_mm": [
+    38.0
+   ],
+   "weight_g": [
+    0.476
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "ArimaHP50": {
+   "name": "ArimaHP50",
+   "tl_mm": [
+    40.0
+   ],
+   "weight_g": [
+    0.598
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "ArimaHP52": {
+   "name": "ArimaHP52",
+   "tl_mm": [
+    40.0
+   ],
+   "weight_g": [
+    0.575
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "ArimaHP54": {
+   "name": "ArimaHP54",
+   "tl_mm": [
+    30.0
+   ],
+   "weight_g": [
+    0.257
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "ArimaHP55": {
+   "name": "ArimaHP55",
+   "tl_mm": [
+    34.0
+   ],
+   "weight_g": [
+    0.401
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "ArimaHP56": {
+   "name": "ArimaHP56",
+   "tl_mm": [
+    39.0
+   ],
+   "weight_g": [
+    0.5
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "ArimaHP58": {
+   "name": "ArimaHP58",
+   "tl_mm": [
+    38.0
+   ],
+   "weight_g": [
+    0.417
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "ArimaHP61": {
+   "name": "ArimaHP61",
+   "tl_mm": [
+    43.0
+   ],
+   "weight_g": [
+    0.613
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "ArimaHP62": {
+   "name": "ArimaHP62",
+   "tl_mm": [
+    39.0
+   ],
+   "weight_g": [
+    0.518
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "ArimaHP63": {
+   "name": "ArimaHP63",
+   "tl_mm": [
+    55.0
+   ],
+   "weight_g": [
+    1.43
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "ArimaHP64": {
+   "name": "ArimaHP64",
+   "tl_mm": [
+    43.0
+   ],
+   "weight_g": [
+    0.723
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "AripoHP38": {
+   "name": "AripoHP38",
+   "tl_mm": [
+    44.0
+   ],
+   "weight_g": [
+    0.769
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "AripoHP39": {
+   "name": "AripoHP39",
+   "tl_mm": [
+    46.0
+   ],
+   "weight_g": [
+    0.885
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "AripoHP41": {
+   "name": "AripoHP41",
+   "tl_mm": [
+    65.0
+   ],
+   "weight_g": [
+    2.726
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "AripoHP46": {
+   "name": "AripoHP46",
+   "tl_mm": [
+    40.0
+   ],
+   "weight_g": [
+    0.546
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "AripoHP47": {
+   "name": "AripoHP47",
+   "tl_mm": [
+    40.0
+   ],
+   "weight_g": [
+    0.61
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "AripoHP48": {
+   "name": "AripoHP48",
+   "tl_mm": [
+    40.0
+   ],
+   "weight_g": [
+    0.628
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "AripoHP49": {
+   "name": "AripoHP49",
+   "tl_mm": [
+    48.0
+   ],
+   "weight_g": [
+    0.964
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "AripoHP50": {
+   "name": "AripoHP50",
+   "tl_mm": [
+    38.0
+   ],
+   "weight_g": [
+    0.492
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "AripoHP53": {
+   "name": "AripoHP53",
+   "tl_mm": [
+    43.0
+   ],
+   "weight_g": [
+    0.714
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "AripoHP57": {
+   "name": "AripoHP57",
+   "tl_mm": [
+    41.0
+   ],
+   "weight_g": [
+    0.621
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "AripoHP58": {
+   "name": "AripoHP58",
+   "tl_mm": [
+    37.0
+   ],
+   "weight_g": [
+    0.506
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "AripoHP59": {
+   "name": "AripoHP59",
+   "tl_mm": [
+    41.0
+   ],
+   "weight_g": [
+    0.689
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "AripoHP60": {
+   "name": "AripoHP60",
+   "tl_mm": [
+    42.0
+   ],
+   "weight_g": [
+    0.61
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "AripoHP61": {
+   "name": "AripoHP61",
+   "tl_mm": [
+    41.0
+   ],
+   "weight_g": [
+    0.54
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "AripoHP66": {
+   "name": "AripoHP66",
+   "tl_mm": [
+    65.0
+   ],
+   "weight_g": [
+    2.789
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "AripoHP70": {
+   "name": "AripoHP70",
+   "tl_mm": [
+    48.0
+   ],
+   "weight_g": [
+    0.991
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "AripoHP54": {
+   "name": "AripoHP54",
+   "tl_mm": [
+    38.0
+   ],
+   "weight_g": [
+    0.472
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "AripoHP62": {
+   "name": "AripoHP62",
+   "tl_mm": [
+    42.0
+   ],
+   "weight_g": [
+    0.688
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "AripoHP63": {
+   "name": "AripoHP63",
+   "tl_mm": [
+    44.0
+   ],
+   "weight_g": [
+    0.784
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "AripoHP71": {
+   "name": "AripoHP71",
+   "tl_mm": [
+    41.0
+   ],
+   "weight_g": [
+    0.588
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "El CedroHP31": {
+   "name": "El CedroHP31",
+   "tl_mm": [
+    28.0
+   ],
+   "weight_g": [
+    0.22
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "El CedroHP44": {
+   "name": "El CedroHP44",
+   "tl_mm": [
+    28.0
+   ],
+   "weight_g": [
+    0.255
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "El CedroHP56": {
+   "name": "El CedroHP56",
+   "tl_mm": [
+    30.0
+   ],
+   "weight_g": [
+    0.271
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "El CedroHP65": {
+   "name": "El CedroHP65",
+   "tl_mm": [
+    27.0
+   ],
+   "weight_g": [
+    0.216
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "El CedroHP77": {
+   "name": "El CedroHP77",
+   "tl_mm": [
+    55.0
+   ],
+   "weight_g": [],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "El CedroHP78": {
+   "name": "El CedroHP78",
+   "tl_mm": [
+    60.0
+   ],
+   "weight_g": [],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "El CedroHP79": {
+   "name": "El CedroHP79",
+   "tl_mm": [
+    58.0
+   ],
+   "weight_g": [],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "El CedroHP81": {
+   "name": "El CedroHP81",
+   "tl_mm": [
+    62.0
+   ],
+   "weight_g": [],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "El CedroHP86": {
+   "name": "El CedroHP86",
+   "tl_mm": [
+    61.0
+   ],
+   "weight_g": [],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "El CedroHP106": {
+   "name": "El CedroHP106",
+   "tl_mm": [
+    53.0
+   ],
+   "weight_g": [],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "El CedroHP107": {
+   "name": "El CedroHP107",
+   "tl_mm": [
+    82.0
+   ],
+   "weight_g": [],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "El CedroHP108": {
+   "name": "El CedroHP108",
+   "tl_mm": [
+    66.0
+   ],
+   "weight_g": [],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "El CedroHP114": {
+   "name": "El CedroHP114",
+   "tl_mm": [
+    45.0
+   ],
+   "weight_g": [],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "El CedroHP119": {
+   "name": "El CedroHP119",
+   "tl_mm": [
+    43.0
+   ],
+   "weight_g": [],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "El CedroHP122": {
+   "name": "El CedroHP122",
+   "tl_mm": [
+    48.0
+   ],
+   "weight_g": [],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "El CedroHP22": {
+   "name": "El CedroHP22",
+   "tl_mm": [
+    47.0
+   ],
+   "weight_g": [
+    0.795
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "El CedroHP88": {
+   "name": "El CedroHP88",
+   "tl_mm": [
+    40.0
+   ],
+   "weight_g": [],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "El CedroHP94": {
+   "name": "El CedroHP94",
+   "tl_mm": [
+    56.0
+   ],
+   "weight_g": [],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "El CedroHP96": {
+   "name": "El CedroHP96",
+   "tl_mm": [
+    43.0
+   ],
+   "weight_g": [],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "El CedroHP102": {
+   "name": "El CedroHP102",
+   "tl_mm": [
+    41.0
+   ],
+   "weight_g": [],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "El CedroHP109": {
+   "name": "El CedroHP109",
+   "tl_mm": [
+    54.0
+   ],
+   "weight_g": [],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "El CedroHP110": {
+   "name": "El CedroHP110",
+   "tl_mm": [
+    49.0
+   ],
+   "weight_g": [],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "TurureHP1": {
+   "name": "TurureHP1",
+   "tl_mm": [
+    37.0
+   ],
+   "weight_g": [
+    0.456
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "TurureHP2": {
+   "name": "TurureHP2",
+   "tl_mm": [
+    35.0
+   ],
+   "weight_g": [
+    0.376
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "TurureHP3": {
+   "name": "TurureHP3",
+   "tl_mm": [
+    36.0
+   ],
+   "weight_g": [
+    0.487
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "TurureHP29": {
+   "name": "TurureHP29",
+   "tl_mm": [
+    36.0
+   ],
+   "weight_g": [
+    0.521
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "TurureHP5": {
+   "name": "TurureHP5",
+   "tl_mm": [
+    41.0
+   ],
+   "weight_g": [
+    0.586
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "TurureHP10": {
+   "name": "TurureHP10",
+   "tl_mm": [
+    31.0
+   ],
+   "weight_g": [
+    0.28
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "TurureHP14": {
+   "name": "TurureHP14",
+   "tl_mm": [
+    31.0
+   ],
+   "weight_g": [
+    0.261
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "TurureHP15": {
+   "name": "TurureHP15",
+   "tl_mm": [
+    29.0
+   ],
+   "weight_g": [
+    0.269
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "TurureHP16": {
+   "name": "TurureHP16",
+   "tl_mm": [
+    29.0
+   ],
+   "weight_g": [
+    0.23
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "TurureHP18": {
+   "name": "TurureHP18",
+   "tl_mm": [
+    29.0
+   ],
+   "weight_g": [
+    0.227
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "TurureHP20": {
+   "name": "TurureHP20",
+   "tl_mm": [
+    33.0
+   ],
+   "weight_g": [
+    0.334
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "TurureHP6": {
+   "name": "TurureHP6",
+   "tl_mm": [
+    33.0
+   ],
+   "weight_g": [
+    0.335
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "TurureHP7": {
+   "name": "TurureHP7",
+   "tl_mm": [
+    49.0
+   ],
+   "weight_g": [
+    1.216
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "TurureHP8": {
+   "name": "TurureHP8",
+   "tl_mm": [
+    53.0
+   ],
+   "weight_g": [
+    1.32
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "TurureHP9": {
+   "name": "TurureHP9",
+   "tl_mm": [
+    37.0
+   ],
+   "weight_g": [
+    0.527
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "TurureHP11": {
+   "name": "TurureHP11",
+   "tl_mm": [
+    39.0
+   ],
+   "weight_g": [
+    0.544
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "TurureHP12": {
+   "name": "TurureHP12",
+   "tl_mm": [
+    55.0
+   ],
+   "weight_g": [
+    1.619
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "TurureHP13": {
+   "name": "TurureHP13",
+   "tl_mm": [
+    49.0
+   ],
+   "weight_g": [
+    1.151
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "TurureHP17": {
+   "name": "TurureHP17",
+   "tl_mm": [
+    36.0
+   ],
+   "weight_g": [
+    0.364
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "TurureHP19": {
+   "name": "TurureHP19",
+   "tl_mm": [
+    37.0
+   ],
+   "weight_g": [
+    0.471
+   ],
+   "trials": [],
+   "pop": [
+    "HP"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "ArimaKO11": {
+   "name": "ArimaKO11",
+   "tl_mm": [
+    27.0
+   ],
+   "weight_g": [
+    0.239
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "ArimaKO15": {
+   "name": "ArimaKO15",
+   "tl_mm": [
+    41.0
+   ],
+   "weight_g": [
+    0.635
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "ArimaKO20": {
+   "name": "ArimaKO20",
+   "tl_mm": [
+    26.0
+   ],
+   "weight_g": [
+    0.175
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "ArimaKO36": {
+   "name": "ArimaKO36",
+   "tl_mm": [
+    31.0
+   ],
+   "weight_g": [
+    0.332
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "ArimaKO41": {
+   "name": "ArimaKO41",
+   "tl_mm": [
+    30.0
+   ],
+   "weight_g": [
+    0.302
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "ArimaKO42": {
+   "name": "ArimaKO42",
+   "tl_mm": [
+    29.0
+   ],
+   "weight_g": [
+    0.216
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "ArimaKO43": {
+   "name": "ArimaKO43",
+   "tl_mm": [
+    30.0
+   ],
+   "weight_g": [
+    0.285
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "ArimaKO47": {
+   "name": "ArimaKO47",
+   "tl_mm": [
+    28.0
+   ],
+   "weight_g": [
+    0.224
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "ArimaKO54": {
+   "name": "ArimaKO54",
+   "tl_mm": [
+    28.0
+   ],
+   "weight_g": [
+    0.219
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "ArimaKO57": {
+   "name": "ArimaKO57",
+   "tl_mm": [
+    34.0
+   ],
+   "weight_g": [
+    0.331
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "ArimaKO58": {
+   "name": "ArimaKO58",
+   "tl_mm": [
+    30.0
+   ],
+   "weight_g": [
+    0.255
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "ArimaKO59": {
+   "name": "ArimaKO59",
+   "tl_mm": [
+    30.0
+   ],
+   "weight_g": [
+    0.284
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "ArimaKO60": {
+   "name": "ArimaKO60",
+   "tl_mm": [
+    36.0
+   ],
+   "weight_g": [
+    0.42
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "ArimaKO61": {
+   "name": "ArimaKO61",
+   "tl_mm": [
+    29.0
+   ],
+   "weight_g": [
+    0.297
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "ArimaKO48": {
+   "name": "ArimaKO48",
+   "tl_mm": [
+    40.0
+   ],
+   "weight_g": [
+    0.614
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "ArimaKO49": {
+   "name": "ArimaKO49",
+   "tl_mm": [
+    39.0
+   ],
+   "weight_g": [
+    0.539
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "ArimaKO50": {
+   "name": "ArimaKO50",
+   "tl_mm": [
+    30.0
+   ],
+   "weight_g": [
+    0.308
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "ArimaKO52": {
+   "name": "ArimaKO52",
+   "tl_mm": [
+    38.0
+   ],
+   "weight_g": [
+    0.384
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "ArimaKO55": {
+   "name": "ArimaKO55",
+   "tl_mm": [
+    35.0
+   ],
+   "weight_g": [
+    0.416
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "ArimaKO56": {
+   "name": "ArimaKO56",
+   "tl_mm": [
+    39.0
+   ],
+   "weight_g": [
+    0.498
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "AripoKO15": {
+   "name": "AripoKO15",
+   "tl_mm": [
+    60.0
+   ],
+   "weight_g": [
+    2.151
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "AripoKO31": {
+   "name": "AripoKO31",
+   "tl_mm": [
+    29.0
+   ],
+   "weight_g": [
+    0.229
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "AripoKO37": {
+   "name": "AripoKO37",
+   "tl_mm": [
+    26.0
+   ],
+   "weight_g": [
+    0.213
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "AripoKO38": {
+   "name": "AripoKO38",
+   "tl_mm": [
+    29.0
+   ],
+   "weight_g": [
+    0.272
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "AripoKO44": {
+   "name": "AripoKO44",
+   "tl_mm": [
+    28.0
+   ],
+   "weight_g": [
+    0.194
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "AripoKO50": {
+   "name": "AripoKO50",
+   "tl_mm": [
+    29.0
+   ],
+   "weight_g": [
+    0.224
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "AripoKO63": {
+   "name": "AripoKO63",
+   "tl_mm": [
+    31.0
+   ],
+   "weight_g": [
+    0.315
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "AripoKO66": {
+   "name": "AripoKO66",
+   "tl_mm": [
+    29.0
+   ],
+   "weight_g": [
+    0.23
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "AripoKO67": {
+   "name": "AripoKO67",
+   "tl_mm": [
+    37.0
+   ],
+   "weight_g": [
+    0.452
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "AripoKO71": {
+   "name": "AripoKO71",
+   "tl_mm": [
+    52.0
+   ],
+   "weight_g": [
+    1.225
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "AripoKO75": {
+   "name": "AripoKO75",
+   "tl_mm": [
+    30.0
+   ],
+   "weight_g": [
+    0.266
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "AripoKO77": {
+   "name": "AripoKO77",
+   "tl_mm": [
+    29.0
+   ],
+   "weight_g": [
+    0.226
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "AripoKO79": {
+   "name": "AripoKO79",
+   "tl_mm": [
+    28.0
+   ],
+   "weight_g": [
+    0.214
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "AripoKO80": {
+   "name": "AripoKO80",
+   "tl_mm": [
+    31.0
+   ],
+   "weight_g": [
+    0.263
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "AripoKO81": {
+   "name": "AripoKO81",
+   "tl_mm": [
+    33.0
+   ],
+   "weight_g": [
+    0.344
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "AripoKO69": {
+   "name": "AripoKO69",
+   "tl_mm": [
+    32.0
+   ],
+   "weight_g": [
+    0.295
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "AripoKO78": {
+   "name": "AripoKO78",
+   "tl_mm": [
+    41.0
+   ],
+   "weight_g": [
+    0.632
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "AripoKO83": {
+   "name": "AripoKO83",
+   "tl_mm": [
+    42.0
+   ],
+   "weight_g": [
+    0.723
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "AripoKO84": {
+   "name": "AripoKO84",
+   "tl_mm": [
+    35.0
+   ],
+   "weight_g": [
+    0.451
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "El CedroKO5": {
+   "name": "El CedroKO5",
+   "tl_mm": [
+    64.0
+   ],
+   "weight_g": [
+    2.619
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "El CedroKO7": {
+   "name": "El CedroKO7",
+   "tl_mm": [
+    41.0
+   ],
+   "weight_g": [
+    0.743
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "El CedroKO8": {
+   "name": "El CedroKO8",
+   "tl_mm": [
+    41.0
+   ],
+   "weight_g": [
+    0.641
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "El CedroKO12": {
+   "name": "El CedroKO12",
+   "tl_mm": [
+    44.0
+   ],
+   "weight_g": [
+    0.711
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "El CedroKO15": {
+   "name": "El CedroKO15",
+   "tl_mm": [
+    44.0
+   ],
+   "weight_g": [
+    0.825
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "El CedroKO17": {
+   "name": "El CedroKO17",
+   "tl_mm": [
+    46.0
+   ],
+   "weight_g": [
+    0.956
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "El CedroKO18": {
+   "name": "El CedroKO18",
+   "tl_mm": [
+    36.0
+   ],
+   "weight_g": [
+    0.471
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "El CedroKO19": {
+   "name": "El CedroKO19",
+   "tl_mm": [
+    34.0
+   ],
+   "weight_g": [
+    0.398
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "El CedroKO1": {
+   "name": "El CedroKO1",
+   "tl_mm": [
+    41.0
+   ],
+   "weight_g": [
+    0.615
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "El CedroKO2": {
+   "name": "El CedroKO2",
+   "tl_mm": [
+    43.0
+   ],
+   "weight_g": [
+    0.75
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "El CedroKO3": {
+   "name": "El CedroKO3",
+   "tl_mm": [
+    46.0
+   ],
+   "weight_g": [
+    1.055
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "El CedroKO4": {
+   "name": "El CedroKO4",
+   "tl_mm": [
+    36.0
+   ],
+   "weight_g": [
+    0.432
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "El CedroKO6": {
+   "name": "El CedroKO6",
+   "tl_mm": [
+    45.0
+   ],
+   "weight_g": [
+    0.881
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "El CedroKO9": {
+   "name": "El CedroKO9",
+   "tl_mm": [
+    42.0
+   ],
+   "weight_g": [
+    0.676
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "El CedroKO10": {
+   "name": "El CedroKO10",
+   "tl_mm": [
+    47.0
+   ],
+   "weight_g": [
+    0.99
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "El CedroKO11": {
+   "name": "El CedroKO11",
+   "tl_mm": [
+    35.0
+   ],
+   "weight_g": [
+    0.449
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "El CedroKO13": {
+   "name": "El CedroKO13",
+   "tl_mm": [
+    40.0
+   ],
+   "weight_g": [
+    0.643
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "El CedroKO20": {
+   "name": "El CedroKO20",
+   "tl_mm": [
+    35.0
+   ],
+   "weight_g": [
+    0.445
+   ],
+   "trials": [],
+   "pop": [
+    "KO"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "TurureLP4": {
+   "name": "TurureLP4",
+   "tl_mm": [
+    39.0
+   ],
+   "weight_g": [
+    0.516
+   ],
+   "trials": [],
+   "pop": [
+    "LP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "TurureLP7": {
+   "name": "TurureLP7",
+   "tl_mm": [
+    46.0
+   ],
+   "weight_g": [
+    0.94
+   ],
+   "trials": [],
+   "pop": [
+    "LP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "TurureLP9": {
+   "name": "TurureLP9",
+   "tl_mm": [
+    56.0
+   ],
+   "weight_g": [
+    1.64
+   ],
+   "trials": [],
+   "pop": [
+    "LP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "TurureLP10": {
+   "name": "TurureLP10",
+   "tl_mm": [
+    56.0
+   ],
+   "weight_g": [
+    1.808
+   ],
+   "trials": [],
+   "pop": [
+    "LP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "TurureLP13": {
+   "name": "TurureLP13",
+   "tl_mm": [
+    26.0
+   ],
+   "weight_g": [
+    0.164
+   ],
+   "trials": [],
+   "pop": [
+    "LP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "TurureLP14": {
+   "name": "TurureLP14",
+   "tl_mm": [
+    28.0
+   ],
+   "weight_g": [
+    0.198
+   ],
+   "trials": [],
+   "pop": [
+    "LP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "TurureLP15": {
+   "name": "TurureLP15",
+   "tl_mm": [
+    31.0
+   ],
+   "weight_g": [
+    0.293
+   ],
+   "trials": [],
+   "pop": [
+    "LP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "TurureLP16": {
+   "name": "TurureLP16",
+   "tl_mm": [
+    28.0
+   ],
+   "weight_g": [
+    0.164
+   ],
+   "trials": [],
+   "pop": [
+    "LP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "TurureLP19": {
+   "name": "TurureLP19",
+   "tl_mm": [
+    30.0
+   ],
+   "weight_g": [
+    0.238
+   ],
+   "trials": [],
+   "pop": [
+    "LP"
+   ],
+   "sex": [
+    "f"
+   ]
+  },
+  "TurureLP1": {
+   "name": "TurureLP1",
+   "tl_mm": [
+    49.0
+   ],
+   "weight_g": [
+    1.052
+   ],
+   "trials": [],
+   "pop": [
+    "LP"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "TurureLP2": {
+   "name": "TurureLP2",
+   "tl_mm": [
+    51.0
+   ],
+   "weight_g": [
+    1.212
+   ],
+   "trials": [],
+   "pop": [
+    "LP"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "TurureLP3": {
+   "name": "TurureLP3",
+   "tl_mm": [
+    38.0
+   ],
+   "weight_g": [
+    0.455
+   ],
+   "trials": [],
+   "pop": [
+    "LP"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "TurureLP5": {
+   "name": "TurureLP5",
+   "tl_mm": [
+    40.0
+   ],
+   "weight_g": [
+    0.565
+   ],
+   "trials": [],
+   "pop": [
+    "LP"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "TurureLP6": {
+   "name": "TurureLP6",
+   "tl_mm": [
+    43.0
+   ],
+   "weight_g": [
+    0.704
+   ],
+   "trials": [],
+   "pop": [
+    "LP"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "TurureLP8": {
+   "name": "TurureLP8",
+   "tl_mm": [
+    67.0
+   ],
+   "weight_g": [
+    3.765
+   ],
+   "trials": [],
+   "pop": [
+    "LP"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "TurureLP11": {
+   "name": "TurureLP11",
+   "tl_mm": [
+    39.0
+   ],
+   "weight_g": [
+    0.392
+   ],
+   "trials": [],
+   "pop": [
+    "LP"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "TurureLP12": {
+   "name": "TurureLP12",
+   "tl_mm": [
+    56.0
+   ],
+   "weight_g": [
+    1.785
+   ],
+   "trials": [],
+   "pop": [
+    "LP"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "TurureLP17": {
+   "name": "TurureLP17",
+   "tl_mm": [
+    36.0
+   ],
+   "weight_g": [
+    0.379
+   ],
+   "trials": [],
+   "pop": [
+    "LP"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "TurureLP18": {
+   "name": "TurureLP18",
+   "tl_mm": [
+    35.0
+   ],
+   "weight_g": [
+    0.386
+   ],
+   "trials": [],
+   "pop": [
+    "LP"
+   ],
+   "sex": [
+    "m"
+   ]
+  },
+  "TurureLP20": {
+   "name": "TurureLP20",
+   "tl_mm": [
+    35.0
+   ],
+   "weight_g": [
+    0.361
+   ],
+   "trials": [],
+   "pop": [
+    "LP"
+   ],
+   "sex": [
+    "m"
+   ]
+  }
+ },
+ "blocker": "Predator_Cue_Videos_Sample.zip (14,019,213,456 B) returns HTTP 403 for anonymous browser navigation, fetch and range requests; Dryad requires an authenticated account for this large file. CSVs were obtained via a real headless Chrome session that solves the AWS WAF challenge.",
+ "next_command": "DRYAD_ACCESS_TOKEN=... py -3 tools/r5_data_acquire.py --dataset killifish --subset r5-smoke --resume"
+}

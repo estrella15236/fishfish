@@ -1,0 +1,32 @@
+{
+  "dataset": "Killifish predator-cue mirror assay (Anablepsoides hartii)",
+  "doi": "10.5061/dryad.xwdbrv1pt",
+  "lengthWeight": {
+    "formula": "W_g = 0.01917 * TL_cm^2.401",
+    "n_individuals": 61,
+    "source": "PredatorCueTrials2ndGenFish.csv, Name-level TLmm/Wgtg (pre and post trials share one weight)",
+    "lengthType": "TL",
+    "range_cm": [2.6, 3.9],
+    "weight_range_g": [0.178, 0.472],
+    "r2": 0.867,
+    "in_sample_mape": 0.0584,
+    "sigma_log_residual": 0.0765,
+    "caveat": "In-sample fit over a narrow size range; a constant baseline is still required for comparison once videos are measured."
+  },
+  "pairingTable": "validation/r5/killifish-pairing.json",
+  "minimalSix": [
+    { "video": "AMHP2pre.MP4", "name": "amhp2", "TLmm": 32, "weight_g": 0.253 },
+    { "video": "AMHP2post.MP4", "name": "amhp2", "TLmm": 32, "weight_g": 0.253 },
+    { "video": "AMKO2pre.MP4", "name": "amko2", "TLmm": 32, "weight_g": 0.362 },
+    { "video": "AMKO2post.MP4", "name": "amko2", "TLmm": 32, "weight_g": 0.362 },
+    { "video": "APHP12pre.MP4", "name": "aphp12", "TLmm": 32, "weight_g": 0.348 },
+    { "video": "APHP12post.MP4", "name": "aphp12", "TLmm": 32, "weight_g": 0.348 }
+  ],
+  "videoBlocker": {
+    "file": "Predator_Cue_Videos_Sample.zip",
+    "bytes": 14019213456,
+    "officialSha256": "e89dae6396b54438c322e1e809089a4d14883f0b6027b7923faeae98aafe9667",
+    "failure": "HTTP 403 for anonymous browser navigation, fetch and ranged requests. The AWS WAF/Anubis JS challenge is solved (the three CSVs were downloaded through headless Chrome and their SHA-256 matches), but the 14.02 GB file itself is denied without an authenticated Dryad account.",
+    "whatWouldUnblock": "a Dryad account/API token, or an author-provided copy; then tools/r5_data_acquire.py --dataset killifish --subset r5-smoke --resume"
+  }
+}

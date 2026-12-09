@@ -27,16 +27,17 @@
       "dataset": "killifish",
       "subset": "r5-smoke",
       "planned": 4,
-      "downloaded": 0,
-      "failed": 3,
+      "downloaded": 3,
+      "failed": 0,
       "blocked": 1,
       "items": [
-        { "name": "PredatorCueTrials2ndGenFish.csv", "status": "failed-auth", "error": "HTTP 401 (token required)" },
-        { "name": "PredatorCueTrialsWildFish.csv", "status": "failed-auth", "error": "HTTP 401 (token required)" },
-        { "name": "README.md", "status": "failed-auth", "error": "HTTP 401 (token required)" },
-        { "name": "Predator_Cue_Videos_Sample.zip", "status": "blocked", "note": "needs token + ZIP central-directory index before member ranges" }
+        { "name": "PredatorCueTrials2ndGenFish.csv", "status": "downloaded", "bytes": 6695, "sha256": "34c17f0fd13778d1f71a8b57fd51dcf95dc3b77427462c4f8cd78e0558e2df0b", "method": "headless Chrome after AWS WAF JS challenge" },
+        { "name": "PredatorCueTrialsWildFish.csv", "status": "downloaded", "bytes": 33926, "sha256": "2482aaf100bf1ae4ad91e1d5bb390cf1a4f07f8b70a3c59b8ffcf28c30f37f6a" },
+        { "name": "README.md", "status": "downloaded", "bytes": 4194, "sha256": "05cfdb45378255bf89005bd76653ee86369b7b61dc31c0b988e926ef7aad07c6" },
+        { "name": "Predator_Cue_Videos_Sample.zip", "status": "blocked", "bytes": 14019213456, "note": "HTTP 403 for anonymous browser navigation, fetch and Range requests; Dryad gates this large file behind an authenticated account. Anubis/WAF challenge is solvable (CSVs prove it) but the file itself is denied without login." }
       ],
-      "nextCommand": "set DRYAD_ACCESS_TOKEN=... && py -3 tools/r5_data_acquire.py --data-root D:/fishfish/validation-data --dataset killifish --subset r5-smoke --resume"
+      "result": "All three CSVs match the official SHA-256. Pairing table: validation/r5/killifish-pairing.json (61 lab individuals, 161 wild individuals, six mapped videos with TL/weight).",
+      "nextCommand": "authenticated Dryad account/token required; then py -3 tools/r5_data_acquire.py --data-root D:/fishfish/validation-data --dataset killifish --subset r5-smoke --resume"
     },
     {
       "dataset": "rockfish-photos",

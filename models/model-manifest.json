@@ -20,9 +20,9 @@
       "sha256": "7bdbdd6c9c7c77a2394f0392cf8be096a2210a8dbf716e59063bbbfa9c095050",
       "byteSize": 26184643,
       "inputNames": ["images"],
-      "inputShape": [1, 3, 512, 512],
+      "inputShape": [1, 3, 416, 416],
       "dtype": "float32",
-      "preprocessing": "letterbox 512, RGB, /255"
+      "preprocessing": "letterbox 416, RGB, /255"
     },
     "classifier": {
       "modelId": "fishial-cls-v9.2-fc",
@@ -40,6 +40,23 @@
       "labelsPath": "models/fishial-cls-v9.2-labels.json",
       "labelsSha256": "1d43adb66f09cbfd3fb323ac536a4151da5a6e02b6bc87a23a0c6f72be001c1e",
       "classMapVersion": "fishial-cls-v9.2-labels-2026-12-08"
+    },
+    "fishvisDetector": {
+      "modelId": "fishvis-det-r5",
+      "path": "models/fishvis-det-r5.onnx",
+      "sha256": "3213bfe205867840d367e028ed9d13f079a057a20d22ab0f64393a89e2f63851",
+      "byteSize": 10663358,
+      "inputNames": ["images"],
+      "inputShape": [1, 3, 640, 640],
+      "dtype": "float32",
+      "preprocessing": "letterbox 640, RGB, /255",
+      "outputNames": ["output0"],
+      "outputShape": [1, 5, 8400],
+      "outputKind": "yolov8-detect",
+      "classes": ["fish"],
+      "trainedOn": "FishVIS v1.02 batch_01-02 (2200 sampled frames), val batch_03 (700 frames)",
+      "validation": { "precision": 0.953, "recall": 0.944, "mAP50": 0.958, "mAP50_95": 0.710 },
+      "classMapVersion": "fishvis-det-single-class"
     }
   }
 }

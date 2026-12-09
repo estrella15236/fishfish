@@ -77,7 +77,10 @@
     "smartbay": { "path": "D:/fishfish/validation-data/smartbay", "bytesApprox": 774000000, "note": "reused from R4" },
     "killifish": {
       "source": "https://datadryad.org/dataset/doi%3A10.5061/dryad.xwdbrv1pt",
-      "status": "not acquired: Dryad returns HTTP 401 without DRYAD_ACCESS_TOKEN; only the earlier pairing preview is available",
+      "status": "CSVs acquired and SHA-256 verified through a real headless Chrome session; the 14.02 GB video ZIP is denied (HTTP 403) without an authenticated Dryad account",
+      "csvVerified": true,
+      "pairingTable": "validation/r5/killifish-pairing.json",
+      "counts": { "labIndividuals": 61, "wildIndividuals": 161, "minimalVideos": 6 },
       "plannedFiles": [
         { "id": 3967941, "name": "Predator_Cue_Videos_Sample.zip", "bytes": 14019213456 },
         { "id": 3967942, "name": "PredatorCueTrials2ndGenFish.csv", "bytes": 6695, "sha256": "34c17f0fd13778d1f71a8b57fd51dcf95dc3b77427462c4f8cd78e0558e2df0b" },

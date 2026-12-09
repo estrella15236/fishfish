@@ -322,5 +322,36 @@
    "n_cand": 1,
    "max_score": 0.3289
   }
- ]
+ ],
+ "attempts": {
+  "fishial_full_frame": {
+   "result": "0/2 verified fish at t=10 (best score below 0.02 on the fish boxes)",
+   "verdict": "fail"
+  },
+  "fishial_tiled_2x_4x": {
+   "result": "1/2 at t=10 at score 0.02 with 8 false positives; 1/2 at t=0 with 6 false positives",
+   "verdict": "fail (precision ~11%)"
+  },
+  "colour_threshold_brown_on_sand": {
+   "result": "candidates dominated by wood chips and rocks; both verified fish missed at the chosen hue/saturation range",
+   "verdict": "fail"
+  },
+  "template_matching_t0_templates": {
+   "result": "score plateaus at ~0.83 on static mesh/leaf background across the whole clip; top candidates are not fish",
+   "verdict": "fail"
+  },
+  "fishial_segmentation_on_crops": {
+   "result": "sand and rock crops also produce >50% positive mask fraction; no fish/background separation",
+   "verdict": "fail"
+  },
+  "fishvis_yolo_transfer": {
+   "result": "model trained on FishVIS (mAP50 0.96) finds 2/2 at t=0 only at conf 0.01 with 24 false positives, and 0/2 at t=10",
+   "verdict": "fail as a detector; useful only as a proposal source"
+  },
+  "four_box_finetune": {
+   "result": "fine-tuned on the four verified boxes (t=0/t=10): 1/2 at t=20 with precision ~0.3%",
+   "verdict": "fail; 4 boxes cannot define the domain"
+  }
+ },
+ "conclusion": "Rockfish target-domain detection is data-limited. Every available detector/proposal path was measured; none reaches usable precision. The next round must annotate target frames (>=50 frames, >=100 boxes across buckets) and fine-tune a small detector before per-fish pixel weights or video totals can be claimed."
 }
