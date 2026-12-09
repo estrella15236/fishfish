@@ -275,13 +275,58 @@
 
 
   // ---------- 模型加载 ----------
-  const CACHE = "fishfish-models-v1";
+  // The cache key carries the bundle version *and* the manifest hash, so a new
+  // bundle can never be served from an old cache entry, and a corrupted entry
+  // fails verification instead of silently feeding wrong weights.
+  const CACHE = "fishfish-models-v2";
+  let manifestPromise = null;
+  function loadModelManifest() {
+    if (!manifestPromise) {
+      manifestPromise = fetch("models/model-manifest.json", { cache: "no-store" })
+        .then(r => r.ok ? r.json() : null)
+        .catch(() => null)
+        .then(m => { if (m) window.FISHFISH_MODEL_MANIFEST = m; return m; });
+    }
+    return manifestPromise;
+  }
+  function manifestEntry(path) {
+    const m = window.FISHFISH_MODEL_MANIFEST;
+    if (!m || !m.models) return null;
+    for (const k of Object.keys(m.models)) if (m.models[k] && m.models[k].path === path) return m.models[k];
+    return null;
+  }
+  function cacheKey(path) {
+    const m = window.FISHFISH_MODEL_MANIFEST;
+    const e = manifestEntry(path);
+    return path + "?bundle=" + encodeURIComponent((m && m.bundleVersion) || "unversioned") + "&sha=" + encodeURIComponent((e && e.sha256) || "none");
+  }
+  async function sha256Hex(buf) {
+    if (!(window.crypto && crypto.subtle && crypto.subtle.digest)) return null;
+    try {
+      const d = await crypto.subtle.digest("SHA-256", buf);
+      return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, "0")).join("");
+    } catch (e) { return null; }
+  }
+  async function verifyModel(path, buf) {
+    const e = manifestEntry(path);
+    if (!e) return;
+    if (e.byteSize && buf.byteLength !== e.byteSize) throw new Error(`${path} 大小不符：${buf.byteLength} ≠ ${e.byteSize}`);
+    const h = await sha256Hex(buf);
+    if (e.sha256 && h && h !== e.sha256) throw new Error(`${path} SHA-256 不符（${h.slice(0, 12)}…）`);
+  }
 
   async function fetchWithProgress(path, label) {
+    await loadModelManifest();
+    const key = cacheKey(path);
     if ("caches" in window && !window.FISHFISH_NO_CACHE) {
       try {
-        const hit = await (await caches.open(CACHE)).match(path);
-        if (hit) { status.textContent = `从缓存载入${label}…`; return await hit.arrayBuffer(); }
+        const hit = await (await caches.open(CACHE)).match(key);
+        if (hit) {
+          status.textContent = `从缓存载入${label}…`;
+          const buf = await hit.arrayBuffer();
+          try { await verifyModel(path, buf); return buf; }
+          catch (e) { console.warn("缓存校验失败，重新下载", e); }
+        }
       } catch (e) { console.warn("读取模型缓存失败", e); }
     }
     const ctrl = new AbortController();
@@ -300,8 +345,9 @@
       }
       const buf = new Uint8Array(got); let off = 0;
       for (const c of chunks) { buf.set(c, off); off += c.length; }
+      await verifyModel(path, buf.buffer);
       if ("caches" in window && !window.FISHFISH_NO_CACHE) {
-        try { await (await caches.open(CACHE)).put(path, new Response(buf.slice(0), { headers: { "content-type": "application/octet-stream" } })); }
+        try { await (await caches.open(CACHE)).put(key, new Response(buf.slice(0), { headers: { "content-type": "application/octet-stream" } })); }
         catch (e) { console.warn("模型缓存失败", e); }
       }
       return buf.buffer;
@@ -1190,7 +1236,9 @@
       classifier: !!clsSession,
       classifierError: clsError,
       modelError: modelError,
-      classifierVersion: "fishial-cls-v9.2-fc"
+      classifierVersion: "fishial-cls-v9.2-fc",
+      modelBundleVersion: (window.FISHFISH_MODEL_MANIFEST && window.FISHFISH_MODEL_MANIFEST.bundleVersion) || null,
+      executionProvider: "wasm/webgpu"
     };
   }
 

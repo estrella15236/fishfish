@@ -1,0 +1,57 @@
+{
+  "generatedAt": "2026-12-09T17:05:00+08:00",
+  "tool": "tools/r5_data_acquire.py (resume, .part + state JSON, 206/416 checks, CRC32 members, atomic rename)",
+  "runs": [
+    {
+      "dataset": "zenodo",
+      "planned": 2,
+      "downloaded": 2,
+      "failed": 0,
+      "items": [
+        { "name": "README.txt", "status": "downloaded", "bytes": 6456 },
+        { "name": "CHANGELOG.txt", "status": "downloaded", "bytes": 1933 }
+      ],
+      "note": "connectivity and range/plain download path verified"
+    },
+    {
+      "dataset": "fishvis",
+      "planned": 1,
+      "extracted": 1,
+      "failed": 0,
+      "items": [
+        { "name": "rectified/20231212-batch_01-run_01-no_occlusion/002606.jpg", "status": "extracted", "crc32": "ok", "note": "local ZIP member read by range; CRC + uncompressed size verified" }
+      ],
+      "note": "The full image ZIP is now verified complete (official MD5), so all 1507 objects were extracted locally with zero failures."
+    },
+    {
+      "dataset": "killifish",
+      "subset": "r5-smoke",
+      "planned": 4,
+      "downloaded": 0,
+      "failed": 3,
+      "blocked": 1,
+      "items": [
+        { "name": "PredatorCueTrials2ndGenFish.csv", "status": "failed-auth", "error": "HTTP 401 (token required)" },
+        { "name": "PredatorCueTrialsWildFish.csv", "status": "failed-auth", "error": "HTTP 401 (token required)" },
+        { "name": "README.md", "status": "failed-auth", "error": "HTTP 401 (token required)" },
+        { "name": "Predator_Cue_Videos_Sample.zip", "status": "blocked", "note": "needs token + ZIP central-directory index before member ranges" }
+      ],
+      "nextCommand": "set DRYAD_ACCESS_TOKEN=... && py -3 tools/r5_data_acquire.py --data-root D:/fishfish/validation-data --dataset killifish --subset r5-smoke --resume"
+    },
+    {
+      "dataset": "rockfish-photos",
+      "subset": "r5-roster",
+      "planned": 1,
+      "blocked": 1,
+      "items": [
+        { "name": "Rockfish_Photos.zip", "status": "blocked", "note": "Dryad token absent; 8.44 GB archive and 6 named roster photos not fetched" }
+      ],
+      "nextCommand": "set DRYAD_ACCESS_TOKEN=... && py -3 tools/r5_data_acquire.py --data-root D:/fishfish/validation-data --dataset rockfish-photos --subset r5-roster --resume"
+    }
+  ],
+  "accounts": {
+    "dryadTokenVariable": "DRYAD_ACCESS_TOKEN",
+    "tokenStored": false,
+    "policy": "Bearer token is read from the environment; it is stripped on cross-host redirects and never written to state files or Git."
+  }
+}

@@ -25,5 +25,20 @@ window.FISHFISH_SPECIES_SUPPORT = {
     autoAcceptThreshold: 0.8,
     evidence: "fdwe-heads.js; validation/round4-report.json",
     note: "Only valid for the FDWE fixed conveyor camera. Not a general underwater classifier."
+  },
+  fishvisDomain: {
+    model: "fishvis-head-r5-20261209",
+    classes: ["European plaice", "Whiting", "Atlantic cod", "Common dab", "Haddock", "European flounder",
+      "American plaice", "Norway lobster", "European hake", "Lemon sole", "European squid", "Atlantic herring"],
+    autoAccept: false,
+    validation: {
+      protocol: "train batch_01-02, val batch_03 selects C/threshold, test batch_04 evaluated once; run_02 excluded",
+      n_train: 759, n_val: 356, n_test: 392,
+      val_top1: 0.6732, test_top1: 0.8711, test_macro_f1: 0.6122,
+      best_val_precision_at_any_threshold: 0.8978, accepted_coverage: 0.0,
+      unknown_test_n: 4, unknown_test_false_accept: 0.0
+    },
+    evidence: "validation/r5/fishvis-r5.json; fishvis-heads.js; validation/r5/fishvis-head-weights.json",
+    note: "No threshold on the validation split reaches 95% auto-accept precision, so every FishVIS prediction stays a candidate. Domain is the rectified 2MP FishVIS imaging setup only."
   }
 };

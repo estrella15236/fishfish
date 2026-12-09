@@ -1,0 +1,33 @@
+{
+  "round": "R5",
+  "recordedAt": "2026-12-09T16:30:00+08:00",
+  "local": {
+    "workspace": "D:/fishfish/claude-track/site",
+    "branch": "round4-fixes",
+    "commit": "1d35576e4b67aeddeda940e04bbda9272e69109d"
+  },
+  "remote": {
+    "repo": "https://github.com/estrella15236/fishfish",
+    "main": "722972ab794a3c3c5b3a7d9e8e9e61c913b8a002",
+    "published": "https://estrella15236.github.io/fishfish/",
+    "pagesSource": "main /"
+  },
+  "knownIssuesAtBaseline": [
+    "analyzeVideo() samples at most 12 frames regardless of duration",
+    "recomputeEntity() treats 'no millimetre length' as a blocked entity, so fixed-camera direct weight never runs on video",
+    "historical observations are re-measured with the current S.scale instead of the calibration they were captured with",
+    "summary counts every result array element; duplicate/stale entities are not filtered",
+    "tracking is first-match near() with a 3-frame confirmation",
+    "model cache is keyed only by fixed cache name and URL",
+    "FishVIS split is only a pilot (train 319 / test 343, Top-1 68.2%), unknown acceptance 43.3%",
+    "Rockfish BY per-fish identity mapping is not verified; whole-bucket 2.91 g is the only verified label"
+  ],
+  "dataReuse": {
+    "rockfish": "D:/fishfish/validation-data/rockfish (BY_2 + CQ_2 zips, 3 candidate videos, measurement CSV)",
+    "fishvis": "D:/fishfish/validation-data/fishvis (annotations complete; image zip partial ~6.2/9.1 GB; logits npz 1146 objects)",
+    "griidc": "D:/fishfish/validation-data/griidc (GOPR0080.MP4 + tables)",
+    "fdwe": "D:/fishfish/validation-data/fdwe (5.3 GB)",
+    "smartbay": "D:/fishfish/validation-data/smartbay (774 MB)",
+    "killifish": "only partial preview; full CSVs and video package not present locally"
+  }
+}

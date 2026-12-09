@@ -1,0 +1,28 @@
+{
+  "fishvis": {
+    "protocol": "batch-isolated: train batch_01–02, val batch_03, test batch_04; run_02 excluded (same physical fish as run_01)",
+    "planned": { "train": 759, "val": 356, "test": 392 },
+    "extracted": { "train": 759, "val": 356, "test": 392 },
+    "failed": 0,
+    "physicalIndividualNote": "run_01 is one frame-set per unique object; the split is by original batch, not by random frame",
+    "source": "validation/fishvis-split.json; fishvis-logits-full.npz"
+  },
+  "rockfish": {
+    "policy": "hold out whole buckets by date×bucket; the same physical fish on another date stays in the same fold",
+    "availableVideos": {
+      "BY_20150630_Bucket1": "development/demo",
+      "CQ_20150710_Bucket1_AM": "count-only diagnostic (3/4 verified)",
+      "CQ_20150710_Bucket1_PM": "count-only diagnostic"
+    },
+    "modelSplits": {
+      "Sebastes melanops": { "groups": 68, "records": 208, "method": "leave-one-bucket-out" },
+      "Sebastes flavidus": { "groups": 9, "records": 12, "method": "leave-one-bucket-out" }
+    },
+    "independentVideoTest": "none this round (no held-out bucket with per-fish weights and working detection)"
+  },
+  "killifish": {
+    "status": "not acquired",
+    "plannedMinimalSet": ["AMHP2pre.MP4", "AMHP2post.MP4", "AMKO2pre.MP4", "AMKO2post.MP4", "APHP12pre.MP4", "APHP12post.MP4"],
+    "rule": "pre/post of the same individual never straddle splits"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "generatedAt": "2026-12-09",
+  "policy": "Large archives stay in D:/fishfish/validation-data; the site only carries models, redistributable clips, attribution and results.",
+  "datasets": {
+    "rockfish": {
+      "source": "https://datadryad.org/dataset/doi%3A10.5061/dryad.ghx3ffbnk",
+      "measurementTable": {
+        "path": "D:/fishfish/validation-data/rockfish/Fish_Measurement_Data_Final.csv",
+        "bytes": 40532,
+        "sha256": "a3d4fda882061d4ad494f5e7329864e44222c6645018028d68d6b58311ec82b2",
+        "rows": 568,
+        "sourceCommit": "https://github.com/SaraSchaal/rockfishAnalysis/30e3fe39fe7d03ce865a2c9b17b2b0bb700547d5/data/Fish_Measurement_Data_Final.csv"
+      },
+      "videos": [
+        {
+          "file": "20150630_AM_Bucket1.m4v", "group": "BY", "bucket": 1, "date": "20150630",
+          "width": 1280, "height": 720, "fps": 29.97, "durationSec": 61.06,
+          "sha256": "4ce2032d7e3d6fcfc51a496910d1ff28b243c152e9c0a14c25ab45035dc2b867",
+          "video_verified": true, "population_verified": true, "individual_mapping_verified": false, "mass_verified": true,
+          "roster": [
+            { "individual_id": 2, "length_mm": 57.5, "weight_g": 1.71, "species_recorded": "Black", "species_seq": "Yellowtail", "photo": "DSC_0341 (2)" },
+            { "individual_id": 1, "length_mm": 49.3, "weight_g": 1.2, "species_recorded": "Black", "species_seq": "Black", "photo": "DSC_0343 (2)" }
+          ],
+          "wholeBucketWeightG": 2.91,
+          "role": "development / demo (used for problem finding; not counted as an independent test)"
+        },
+        {
+          "file": "20150710_AM_Bucket1.MOV", "group": "CQ", "bucket": 1, "date": "20150710",
+          "width": 1920, "height": 1080, "fps": 29.97, "durationSec": 61.09,
+          "sha256": "ec98c289b824c0bd9bf7f72ffbd631b8d1d49ac3c3317a8811a5f738a6d43179",
+          "video_verified": true, "population_verified": false, "individual_mapping_verified": false, "mass_verified": false,
+          "note": "3 of 4 fish verified; the fourth fish and the 0.76 g total are not registered."
+        },
+        {
+          "file": "20150710_PM_Bucket1.MOV", "group": "CQ", "bucket": 1, "date": "20150710",
+          "width": 1920, "height": 1080, "fps": 29.97, "durationSec": 77.14,
+          "sha256": "4aada3af3f6f9a42b5a3209b4204266d7dd16cac842b4807e38f73c8477a315c",
+          "video_verified": true, "population_verified": false, "individual_mapping_verified": false, "mass_verified": false
+        }
+      ],
+      "archives": [
+        { "file": "Feeding_Videos_BY_2.zip", "bytes": 11965577719, "sha256": null, "note": "size verified against the Dryad listing; local" },
+        { "file": "Feeding_Videos_CQ_2.zip", "bytes": 11475896044, "sha256": null, "note": "size verified against the Dryad listing; local" }
+      ],
+      "missing": ["Rockfish_Photos.zip (8.44 GB) — Dryad requires a bearer token; not downloaded, so the individual mapping stays unverified"]
+    },
+    "fishvis": {
+      "source": "https://zenodo.org/records/21682300",
+      "annotations": {
+        "path": "D:/fishfish/validation-data/fishvis/annotations-2mp-rectified.zip.part",
+        "bytes": 372823977,
+        "sha256": "5d65b11c86ff1600fa41dc94339fbbcb98dd8b9a34e8f5fbfd0bed6492ed45b5",
+        "verified": true
+      },
+      "images": {
+        "path": "D:/fishfish/validation-data/fishvis/images-2mp-rectified.zip.part",
+        "bytes": 9134813243,
+        "md5": "bb239fec6ae15e846f7453642c5889a6",
+        "verified": true,
+        "note": "Official MD5 matches; complete, not partial."
+      },
+      "extractedLogits": {
+        "path": "D:/fishfish/validation-data/fishvis/fishvis-logits-full.npz",
+        "objects": 1507,
+        "splits": { "train": 759, "val": 356, "test": 392 },
+        "failed": 0,
+        "feature": "Fishial classifier 639 logits on the largest-polygon frame crop"
+      }
+    },
+    "griidc": {
+      "source": "https://data.griidc.org/data/R6.x804.000%3A0048",
+      "video": "D:/fishfish/validation-data/griidc/GOPR0080.MP4",
+      "bytes": 754208060,
+      "sha256": "7e2f883e0ee36b8aae4574997b87392b3f1f769f58ea36d2d7f4ab266fbb56d1"
+    },
+    "fdwe": { "path": "D:/fishfish/validation-data/fdwe", "bytesApprox": 5300000000, "note": "reused from R4" },
+    "smartbay": { "path": "D:/fishfish/validation-data/smartbay", "bytesApprox": 774000000, "note": "reused from R4" },
+    "killifish": {
+      "source": "https://datadryad.org/dataset/doi%3A10.5061/dryad.xwdbrv1pt",
+      "status": "not acquired: Dryad returns HTTP 401 without DRYAD_ACCESS_TOKEN; only the earlier pairing preview is available",
+      "plannedFiles": [
+        { "id": 3967941, "name": "Predator_Cue_Videos_Sample.zip", "bytes": 14019213456 },
+        { "id": 3967942, "name": "PredatorCueTrials2ndGenFish.csv", "bytes": 6695, "sha256": "34c17f0fd13778d1f71a8b57fd51dcf95dc3b77427462c4f8cd78e0558e2df0b" },
+        { "id": 3967943, "name": "PredatorCueTrialsWildFish.csv", "bytes": 33926, "sha256": "2482aaf100bf1ae4ad91e1d5bb390cf1a4f07f8b70a3c59b8ffcf28c30f37f6a" },
+        { "id": 3967944, "name": "README.md", "bytes": 4194, "sha256": "05cfdb45378255bf89005bd76653ee86369b7b61dc31c0b988e926ef7aad07c6" }
+      ]
+    }
+  }
+}

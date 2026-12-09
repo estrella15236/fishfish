@@ -22,7 +22,7 @@ const qualitySource = between(core, '  function qualityChecksFor(', '  function 
 const iouSource = between(core, '  function boxIoU(', '  function quantile(');
 const decisionSource = between(core, '  function speciesDecision(', '  async function analyzeVideo(');
 const exposed = frontend.replace(/\r\n/g, '\n').replace('  initSpecies();\n})();',
-  '  globalThis.__audit = { S, analyzeVideo, weightFor, speciesFor, renderSelected, renderSummary, renderGate, recomputeSummary, loadFile };\n  initSpecies();\n})();');
+  '  globalThis.__audit = { S, analyzeVideo, weightFor, speciesFor, renderSelected, renderSummary, renderGate, recomputeSummary, loadFile, planFrameTimes, computeSummaryFromResults, recomputeEntity, associate };\n  initSpecies();\n})();');
 assert(exposed.includes('globalThis.__audit'), 'instrumentation anchor must match exactly');
 
 function makeCtx() {
@@ -135,7 +135,10 @@ function harness({ classifierLoaded = true, ensureClassifierResult = true, detFa
     h.get('#uw-scale-mode').value = 'manual'; h.S.scale = { mmPerPx: 2 };
     await h.analyzeVideo();
     assert.equal(h.S.entities.length, 1);
-    assert.equal(h.S.entities[0].blocked, 6);
+    // R5: the frame count follows the time policy, so the assertion uses the
+    // actual sampled frame count instead of the old hard-coded 12-frame cap.
+    assert.equal(h.S.entities[0].blocked, h.S.sample.length);
+    assert(h.S.sample.length > 6, 'R5 scheduler processes more than the old 6-frame minimum for a 2 s clip');
     assert.equal(h.S.entities[0].mms.length, 0, 'blocked measurements must not enter track estimates');
     assert.equal(h.S.summary.weighed, 0);
     assert.equal(h.S.summary.pending, 1);
@@ -180,7 +183,7 @@ function harness({ classifierLoaded = true, ensureClassifierResult = true, detFa
     const last = h.S.frames[h.S.frames.length - 1];
     assert(Math.abs(h.video.currentTime - last.t) < 1e-6, 'video must be restored to the displayed analysis frame');
     assert(h.S.dets.every(d => Math.abs(d._t - last.t) < 1e-6), 'displayed boxes must come from the displayed frame');
-    cases.push({ id: 'B07_seek_restores_matching_frame', pass: true, observed: { videoTime: h.video.currentTime, displayTime: h.S.display.t, detTimes: h.S.dets.map(d => d._t) } });
+    cases.push({ id: 'B07_seek_restores_matching_frame', pass: true, observed: { videoTime: h.video.currentTime, displayTime: h.S.lastFrameT, detTimes: h.S.dets.map(d => d._t) } });
   }
   // Direct fixed-camera model: grams and experimental status (not silently complete)
   {
@@ -202,6 +205,79 @@ function harness({ classifierLoaded = true, ensureClassifierResult = true, detFa
     assert.equal(sp.accepted, true);
     assert.equal(sp.supported, false);
     cases.push({ id: 'species_acceptance_independent_of_lwr', pass: true, observed: sp });
+  }
+  // R5 B08: frame count follows duration, not a hard 12-frame cap
+  {
+    const h = harness();
+    const a = h.planFrameTimes(15), b = h.planFrameTimes(30), c = h.planFrameTimes(60);
+    assert(a.times.length <= 240 && b.times.length > 12 && c.times.length > b.times.length,
+      'longer videos must be sampled more densely');
+    assert(b.times.every(t => t > 0 && t < 30), 'sample times stay inside the clip');
+    cases.push({ id: 'B08_time_based_frame_scheduler', pass: true, observed: { s15: a.times.length, s30: b.times.length, s60: c.times.length, policy: a.policy } });
+  }
+  // R5 B09: a registered fixed-camera profile yields per-entity weight without mm scale
+  {
+    const h = harness();
+    const target = h.target;
+    h.get('#uw-domain').value = 'testprofile';
+    h.context.FISHFISH_CAPTURE_PROFILES = { testprofile: { id: 'test-profile', validated: true, directWeight: {
+      modelVersion: 'test-direct-r5', validated: true, speciesAgnostic: true, inputWidth: 1000, inputHeight: 600, offset: 0, b1: 0, b2: 0, sigmaRes: 0.2,
+      species: { [target]: { offset: 0, area: 0, sigmaRes: 0.2 } } } } };
+    await h.analyzeVideo();
+    const e = h.S.entities[0].result;
+    assert.equal(h.S.scale, null, 'no physical scale in this run');
+    assert(e.detectionValid, 'detection validity must not depend on scale');
+    assert(e.length.status === 'unavailable' && e.length.reason === 'no_physical_scale');
+    assert(e.mass.g != null && e.mass.status === 'valid', 'direct weight must still run without mm');
+    assert(Math.abs(e.mass.g - 1000) < 1e-6, 'direct regression converts log(kg) to grams');
+    cases.push({ id: 'B09_direct_weight_without_physical_scale', pass: true, observed: { mass: e.mass, length: e.length } });
+  }
+  // R5 B10: an entity keeps the calibration of the observation, even if a
+  // later frame has no marker; a missing frame does not erase history
+  {
+    const h = harness();
+    const d1 = fish(100, 100), d2 = fish(105, 100);
+    const cal = { id: 'cal-1', revision: 1, mmPerPx: 2, source: 'aruco' };
+    d1._blocked = false; d2._blocked = false;
+    const tr = { id: 1, entityId: 'E1', firstT: 1, lastT: 2, hits: 5, misses: 0, trackletIds: ['T1'], state: 'confirmed',
+      observations: [{ t: 1, d: d1, detValid: true, calibration: cal }, { t: 2, d: d2, detValid: true, calibration: null }], best: { box: d1, score: 1 } };
+    h.S.entities = [tr];
+    const r = h.recomputeEntity(tr);
+    assert.equal(r.length.mm, 200, 'length must be measured with the observation calibration');
+    assert.equal(r.length.calibrationRevision, 1);
+    assert.equal(r.length.status, 'valid');
+    cases.push({ id: 'B10_observation_level_calibration', pass: true, observed: { length: r.length } });
+  }
+  // R5 B11: duplicate/stale results contribute once
+  {
+    const h = harness();
+    const mk = (id, active) => ({ entityId: id, active, identityStatus: 'confirmed', mass: { g: 10, status: 'valid' } });
+    const s = h.computeSummaryFromResults([mk('E1', true), mk('E1', true), mk('E2', true), mk('E3', false)], 5);
+    assert.equal(s.entities, 2, 'duplicate ids and inactive entities are filtered');
+    assert.equal(s.subtotal, 20);
+    assert.equal(s.observedWeightCoverage, 1);
+    cases.push({ id: 'B11_summary_unique_active_entities', pass: true, observed: s });
+  }
+  // R5 B12: two simultaneously visible fish stay two entities
+  {
+    const h = harness({ detFactory: () => [fish(100, 100), fish(500, 300)] });
+    await h.analyzeVideo();
+    assert.equal(h.S.entities.length, 2);
+    assert(h.S.entities.every(e => e.hits >= 6), 'both tracks persist across the clip');
+    cases.push({ id: 'B12_two_simultaneous_fish_two_entities', pass: true, observed: { entities: h.S.entities.length } });
+  }
+  // R5 B13: model manifest binds bundle version, size and SHA-256
+  {
+    const crypto = require('node:crypto');
+    const manifest = JSON.parse(fs.readFileSync(path.join(root, 'models', 'model-manifest.json'), 'utf8'));
+    assert(manifest.bundleVersion, 'bundle version required');
+    for (const [key, m] of Object.entries(manifest.models)) {
+      const buf = fs.readFileSync(path.join(root, m.path));
+      assert.equal(buf.length, m.byteSize, `${key} byte size`);
+      const sha = crypto.createHash('sha256').update(buf).digest('hex');
+      assert.equal(sha, m.sha256, `${key} sha256`);
+    }
+    cases.push({ id: 'B13_model_manifest_versions_and_hashes', pass: true, observed: { bundleVersion: manifest.bundleVersion, models: Object.keys(manifest.models) } });
   }
   const out = { commit: 'working-tree', cases, allPassed: cases.every(c => c.pass) };
   const outPath = path.join(__dirname, 'upload-regressions-results.json');

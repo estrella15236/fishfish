@@ -1,0 +1,107 @@
+{
+ "round": "R5",
+ "generatedAt": "2026-12-09T16:45:55+0800",
+ "pipelineVersion": "r5-upload-v1",
+ "files": {
+  "models/model-manifest.json": {
+   "bytes": 1687,
+   "sha256": "fce5daf91b0808acbb372f6e43db946e09b998542c23284c6e05323364262551"
+  },
+  "models/fishial-det-fp16.onnx": {
+   "bytes": 18739476,
+   "sha256": "bac50ca077f3c3ad9e63d7a18748a7cd4f09cbee85cac2732a1f05c8c0f0057c"
+  },
+  "models/fishial-seg-fp16.onnx": {
+   "bytes": 26184643,
+   "sha256": "7bdbdd6c9c7c77a2394f0392cf8be096a2210a8dbf716e59063bbbfa9c095050"
+  },
+  "models/fishial-cls-v9.2-fp16.onnx": {
+   "bytes": 56677237,
+   "sha256": "3d5d0340cf1334cd1a8d3f1d5c4ee10cd368d7d354f513270bfac180bd094e49"
+  },
+  "fishvis-heads.js": {
+   "bytes": 110740,
+   "sha256": "124008a6b6892b910fb7d83f5887388ccaf3fdd31b3dac62300c9c6810b5bfac"
+  },
+  "capture-profiles.js": {
+   "bytes": 1398,
+   "sha256": "63d90fe63bf851f4b8d571b46ca4a9a822f4f9176d3053fad5f59bd4e75dd8ad"
+  },
+  "lwr-data.js": {
+   "bytes": 5943,
+   "sha256": "6cac7ba480f2d43c7216a580e5d9ac2496ba1eae7ab0a12148fa29362401071e"
+  },
+  "upload-workbench.js": {
+   "bytes": 61754,
+   "sha256": "f3defb75da04025e1848ff20826e505ee0c823e3c3f676d3d3047445f965e352"
+  },
+  "upload-infer.js": {
+   "bytes": 109081,
+   "sha256": "4de6ab17ecf21a8cf324e4975e5a3cc7b9a0085afa2045a7957c177bfe576151"
+  },
+  "workbench.js": {
+   "bytes": 45529,
+   "sha256": "a43ea46403a62f51c68927ebbd95d9b2dd77cb1901f29cdc5566d74ed7391a59"
+  },
+  "species-support.js": {
+   "bytes": 2352,
+   "sha256": "493965886f84cee9b29bff444e95c8798d46793c9685463e0c9f71e7fa57baa7"
+  },
+  "upload.html": {
+   "bytes": 14925,
+   "sha256": "07b14e67f1b7f2e31755cdeaf37ccaf126bf7de391e0df1764506e4d4462459a"
+  },
+  "index.html": {
+   "bytes": 22372,
+   "sha256": "1fa0fbf02fb69bc20b73bf7c1a2a760bf5b102968311b2484909dc1e0cfb389c"
+  },
+  "validation/r5/fishvis-r5.json": {
+   "bytes": 9616,
+   "sha256": "0386180ad3d5219a880444ea310015fe36e2172ff00e1e37d3ed9a6745ed43c2"
+  },
+  "validation/r5/fishvis-head-weights.json": {
+   "bytes": 209168,
+   "sha256": "b6239938e43fd3579f7c023a799595a51a5d888934556508cde1eab3689524cd"
+  },
+  "validation/r5/rockfish-lwr.json": {
+   "bytes": 958,
+   "sha256": "f8abc66dbeb43cf790b2137f0a561a1a32fb2978abe12b6117316f2798f20d1b"
+  },
+  "validation/r5/rockfish-detection-audit.json": {
+   "bytes": 5254,
+   "sha256": "19ec9e8cd110cd106fa025aa9bec0443d061662c31dc8c7fcf03ee1ff9872058"
+  },
+  "validation/r5/model-comparison.json": {
+   "bytes": 3598,
+   "sha256": "08feb980edc7380b0e32f0535878c5eb33e45d7aa78aff1d24efc0f7ed532b71"
+  },
+  "validation/r5/species-report.json": {
+   "bytes": 13056,
+   "sha256": "f98ab91f51b365803b6fc5122b9ca9019356a1feaff818c7bfe43dee8a510b58"
+  },
+  "validation/r5/joint-report.json": {
+   "bytes": 5922,
+   "sha256": "97cec8668ef8a6fc188b2aaae3035b8e53514f33416402659e025b03f4980995"
+  },
+  "validation/r5/data-manifest.json": {
+   "bytes": 5233,
+   "sha256": "3142fd17aa574897716da8f0690e07f820527c070f0e1ed55ef14223d0772767"
+  },
+  "validation/r5/splits.json": {
+   "bytes": 1412,
+   "sha256": "c80e6834177061ba2905f2cfdb5f1371918883cb26dd67944c810149660ec645"
+  },
+  "validation/r5/baseline.json": {
+   "bytes": 1776,
+   "sha256": "ca6ced724e8bf17b037ebfaea0aa5fbdb20c784f3e70f4e97b7009f50401bbe8"
+  },
+  "tools/upload-regressions-results.json": {
+   "bytes": 7466,
+   "sha256": "60d029782e697b1b3b119d81aa498d56df5080198f283185fcbd1ef498e490b5"
+  },
+  "assets/demo-videos/fishvis-scene.json": {
+   "bytes": 265918,
+   "sha256": "c83bea46901ef54c6ac5aaf34e88594891c271188fb9a99270c1aba5c6218806"
+  }
+ }
+}

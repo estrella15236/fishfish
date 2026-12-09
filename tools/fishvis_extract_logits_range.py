@@ -45,11 +45,20 @@ MEAN=[0.485,0.456,0.406]; STD=[0.229,0.224,0.225]
 def fetch(entry):
     start=entry['offset']; end=start+30+len(entry['name'].encode())+entry['compressed_size']+200
     # local header name/extra lengths unknown; fetch a safe header+payload range
-    for _ in range(3):
+    for attempt in range(4):
         try:
-            r=httpx.get(URL,headers={'Range':f'bytes={start}-{end}'},timeout=60,follow_redirects=True)
+            r=httpx.get(URL,headers={'Range':f'bytes={start}-{end}','Accept-Encoding':'identity'},timeout=60,follow_redirects=True)
+            if r.status_code==429:
+                time.sleep(float(r.headers.get('Retry-After','2')) if attempt else 1); continue
             if r.status_code!=206: raise RuntimeError('range '+str(r.status_code))
-            p=r.content; fields=struct.unpack_from('<IHHHHHIIIHH',p,0)
+            cr=r.headers.get('Content-Range','')
+            # Content-Range: bytes start-end/total ; the served range must start at the requested offset
+            if not cr.startswith('bytes '): raise RuntimeError('missing Content-Range')
+            span=cr[6:].split('/')[0]; a,b=span.split('-')
+            if int(a)!=start: raise RuntimeError(f'wrong range start {a}')
+            p=r.content
+            if len(p)!=(int(b)-int(a)+1): raise RuntimeError('short range body')
+            fields=struct.unpack_from('<IHHHHHIIIHH',p,0)
             if fields[0]!=0x04034B50: raise RuntimeError('bad local header')
             name_len,extra_len=fields[-2:]; body=30+name_len+extra_len
             comp=p[body:body+entry['compressed_size']]
@@ -57,32 +66,25 @@ def fetch(entry):
             if len(data)!=entry['size'] or (zlib.crc32(data)&0xffffffff)!=entry['crc32']: raise RuntimeError('crc/size')
             return data
         except Exception as e:
-            time.sleep(1)
-    raise RuntimeError('fetch failed '+entry['name'])
+            last=e; time.sleep(1+attempt)
+    raise RuntimeError('fetch failed '+entry['name']+' '+str(last))
 out={s:{'logits':[],'meta':[]} for s in ('train','val','test','excluded')}
 LIMIT=int(os.environ.get('LIMIT','0'))
-SHARD_INDEX=int(os.environ.get('SHARD_INDEX','0')); SHARD_COUNT=int(os.environ.get('SHARD_COUNT','1')); OUT_PATH=os.environ.get('OUT_PATH',str(FV/'fishvis-logits.npz')); WORKERS=int(os.environ.get('WORKERS','1'))
-PARTIAL=FV/f'fishvis-logits-partial-{SHARD_INDEX}.npz'
-done_keys=set()
-if PARTIAL.exists() and os.environ.get('NO_RESUME')!='1':
-    try:
-        z=np.load(PARTIAL,allow_pickle=True)
-        for s in ('train','val','test','excluded'):
-            if f'{s}_logits' in z:
-                out[s]['logits']=list(z[f'{s}_logits']); out[s]['meta']=list(z[f'{s}_meta'])
-                done_keys.update((m['run'],str(m['object_id'])) for m in out[s]['meta'])
-        print('resume from partial',len(done_keys),flush=True)
-    except Exception as e: print('partial load failed',e,flush=True)
-def save_out(path):
-    payload={}
-    for s,v in out.items():
-        if v['logits']:
-            payload[f'{s}_logits']=np.stack(v['logits']); payload[f'{s}_meta']=v['meta']
-    np.savez_compressed(path,**payload)
+SHARD=int(os.environ.get('SHARD_INDEX','0')); NSHARD=max(1,int(os.environ.get('SHARD_COUNT','1')))
+OUT_PATH=Path(os.environ.get('OUT_PATH',str(FV/'fishvis-logits.npz')))
+PARTIAL_PATH=OUT_PATH.with_name(OUT_PATH.stem+'-partial.npz')
 from concurrent.futures import ThreadPoolExecutor, as_completed
 t0=time.time(); done=0
+# Stable partition: the same object always lands in the same shard regardless
+# of which objects failed earlier, so restarts keep shard ownership.
+all_items=sorted(objects.items())
+shard_items=all_items[SHARD::NSHARD]
+print(f'shard {SHARD}/{NSHARD}: {len(shard_items)} of {len(all_items)} objects -> {OUT_PATH}',flush=True)
+def save(path, payload):
+    tmp=path.with_name(path.name+'.tmp')
+    with open(tmp,'wb') as fh: np.savez_compressed(fh,**payload)
+    os.replace(tmp,path)
 def work(item):
-  try:
     (run,oid),o=item
     sp=splitmap.get((run,oid))
     if sp not in out: return None
@@ -100,22 +102,27 @@ def work(item):
     a=cv2.resize(crop,(224,224)).astype(np.float32)/255.0; a=(a-np.array(MEAN))/np.array(STD)
     logits=cls.run(None,{cin:a.transpose(2,0,1)[None].astype(np.float32)})[0][0].astype(np.float32)
     return (sp,logits,{**o,'member':name})
-  except Exception as e:
-    return ('worker_error',str(item)[:80],str(e)[:160])
-items=[item for item in sorted(objects.items()) if (item[0][0],str(item[0][1])) not in done_keys]
-items=[it for i,it in enumerate(items) if i%SHARD_COUNT==SHARD_INDEX]
-print('todo',len(items),flush=True)
+WORKERS=max(1,int(os.environ.get('WORKERS','4')))
+failed=[]
 with ThreadPoolExecutor(max_workers=WORKERS) as ex:
-    futs=[ex.submit(work,item) for item in items]
+    futs=[ex.submit(work,item) for item in shard_items]
     for f in as_completed(futs):
         r=f.result()
         if r is None: continue
         if r[0] in ('missing','fetch_error','decode_error','empty_crop'):
             if r[0]!='missing': print(r,flush=True)
+            failed.append(r)
             continue
         sp,logits,meta=r; out[sp]['logits'].append(logits); out[sp]['meta'].append(meta); done+=1
         if done%50==0:
             print('done',done,'elapsed',round(time.time()-t0,1),flush=True)
-            save_out(PARTIAL)
-save_out(Path(OUT_PATH))
-print('saved',FV/'fishvis-logits.npz',{s:len(v['logits']) for s,v in out.items()},'elapsed',round(time.time()-t0,1))
+            # checkpoint so a killed process loses at most one batch
+            payload={f'{s}_logits':np.stack(v['logits']) for s,v in out.items() if v['logits']}
+            payload.update({f'{s}_meta':v['meta'] for s,v in out.items() if v['logits']})
+            if payload: save(PARTIAL_PATH,payload)
+payload={}
+for s,v in out.items():
+    if v['logits']:
+        payload[f'{s}_logits']=np.stack(v['logits']); payload[f'{s}_meta']=v['meta']
+save(OUT_PATH,payload)
+print('saved',OUT_PATH,{s:len(v['logits']) for s,v in out.items()},'failed',len(failed),'elapsed',round(time.time()-t0,1),flush=True)

@@ -1,0 +1,671 @@
+{
+ "dataset": "FishVIS v1.02 (2mp rectified), 20 annotated classes",
+ "protocol": "train batch_01-02, val batch_03 selects C/threshold, test batch_04 once; run_02 excluded",
+ "feature": {
+  "type": "fishial-cls-v9.2 logits",
+  "dimension": 639
+ },
+ "model": {
+  "version": "fishvis-head-r5-20261209",
+  "type": "multinomial_logistic_regression",
+  "C": 1.0,
+  "classes": [
+   "American plaice",
+   "Atlantic cod",
+   "Atlantic herring",
+   "Common dab",
+   "European flounder",
+   "European hake",
+   "European plaice",
+   "European squid",
+   "Gray gurnard",
+   "Haddock",
+   "Lemon sole",
+   "Norway lobster",
+   "Whiting"
+  ]
+ },
+ "counts": {
+  "train": 759,
+  "val": 356,
+  "test": 392,
+  "train_unknown": 4,
+  "val_unknown": 1,
+  "test_unknown": 4
+ },
+ "val": {
+  "split": "val",
+  "n_known": 355,
+  "top1": 0.6732,
+  "macro_f1": 0.4695,
+  "threshold": 1.01,
+  "accepted_known": 0,
+  "correct_known_accepted": 0,
+  "wrong_known_accepted": 0,
+  "precision_auto_accepted": 0.0,
+  "coverage_known": 0.0,
+  "precision_mixed_inputs": null,
+  "unknown": {
+   "n": 1,
+   "accepted": 0,
+   "false_accept_rate": 0.0
+  }
+ },
+ "test_once": {
+  "split": "test",
+  "n_known": 388,
+  "top1": 0.8711,
+  "macro_f1": 0.6122,
+  "threshold": 1.01,
+  "accepted_known": 0,
+  "correct_known_accepted": 0,
+  "wrong_known_accepted": 0,
+  "precision_auto_accepted": 0.0,
+  "coverage_known": 0.0,
+  "precision_mixed_inputs": null,
+  "unknown": {
+   "n": 4,
+   "accepted": 0,
+   "false_accept_rate": 0.0
+  }
+ },
+ "per_class_test_recall": {
+  "American plaice": {
+   "n_test": 6,
+   "recall": 0.8333
+  },
+  "Atlantic cod": {
+   "n_test": 57,
+   "recall": 0.9123
+  },
+  "Atlantic herring": {
+   "n_test": 10,
+   "recall": 0.5
+  },
+  "Common dab": {
+   "n_test": 11,
+   "recall": 0.8182
+  },
+  "European flounder": {
+   "n_test": 5,
+   "recall": 0.6
+  },
+  "European plaice": {
+   "n_test": 51,
+   "recall": 0.8039
+  },
+  "Gray gurnard": {
+   "n_test": 1,
+   "recall": 1.0
+  },
+  "Haddock": {
+   "n_test": 218,
+   "recall": 0.9358
+  },
+  "Lemon sole": {
+   "n_test": 3,
+   "recall": 0.3333
+  },
+  "Whiting": {
+   "n_test": 26,
+   "recall": 0.6538
+  }
+ },
+ "auto_accept": {
+  "enabled": false,
+  "reason": "no validation threshold reaches 0.95 accepted precision",
+  "best_val_precision": 0.8978,
+  "best_val_threshold": 0.97
+ },
+ "unknown_and_background": {
+  "unknown_test_n": 4,
+  "unknown_test_false_accept": 0.0,
+  "background": "no background class in FishVIS annotations; not estimated"
+ },
+ "video_window": {
+  "window": "assets/demo-videos/fishvis-multispecies-10s.mp4 (80 frames, 8 fps analysis)",
+  "matched_tracks": 15,
+  "top1_correct": 12,
+  "top1_accuracy": 0.8,
+  "auto_accepted": 0
+ },
+ "support_matrix_entry": "species-support.js fishvisDomain (autoAccept=false)",
+ "report": {
+  "dataset": "FishVIS v1.02 (2mp rectified)",
+  "generatedAt": "2026-12-09T16:41:08+0800",
+  "protocol": "train batch_01-02, val batch_03 selects C/threshold, test batch_04 once; run_02 excluded",
+  "feature": {
+   "type": "fishial-cls-v9.2 logits",
+   "dimension": 639
+  },
+  "head": {
+   "type": "multinomial_logistic_regression",
+   "C": 1.0,
+   "classes": [
+    "American plaice",
+    "Atlantic cod",
+    "Atlantic herring",
+    "Common dab",
+    "European flounder",
+    "European hake",
+    "European plaice",
+    "European squid",
+    "Gray gurnard",
+    "Haddock",
+    "Lemon sole",
+    "Norway lobster",
+    "Whiting"
+   ],
+   "min_train_support": 5
+  },
+  "counts": {
+   "train": 759,
+   "val": 356,
+   "test": 392,
+   "train_unknown": 4,
+   "val_unknown": 1,
+   "test_unknown": 4
+  },
+  "val": {
+   "split": "val",
+   "n_known": 355,
+   "top1": 0.6732,
+   "macro_f1": 0.4695,
+   "threshold": 1.01,
+   "accepted_known": 0,
+   "correct_known_accepted": 0,
+   "wrong_known_accepted": 0,
+   "precision_auto_accepted": 0.0,
+   "coverage_known": 0.0,
+   "precision_mixed_inputs": null,
+   "unknown": {
+    "n": 1,
+    "accepted": 0,
+    "false_accept_rate": 0.0
+   }
+  },
+  "test_once": {
+   "split": "test",
+   "n_known": 388,
+   "top1": 0.8711,
+   "macro_f1": 0.6122,
+   "threshold": 1.01,
+   "accepted_known": 0,
+   "correct_known_accepted": 0,
+   "wrong_known_accepted": 0,
+   "precision_auto_accepted": 0.0,
+   "coverage_known": 0.0,
+   "precision_mixed_inputs": null,
+   "unknown": {
+    "n": 4,
+    "accepted": 0,
+    "false_accept_rate": 0.0
+   }
+  },
+  "per_class_test": {
+   "American plaice": {
+    "n_test": 6,
+    "recall": 0.8333
+   },
+   "Atlantic cod": {
+    "n_test": 57,
+    "recall": 0.9123
+   },
+   "Atlantic herring": {
+    "n_test": 10,
+    "recall": 0.5
+   },
+   "Common dab": {
+    "n_test": 11,
+    "recall": 0.8182
+   },
+   "European flounder": {
+    "n_test": 5,
+    "recall": 0.6
+   },
+   "European plaice": {
+    "n_test": 51,
+    "recall": 0.8039
+   },
+   "Gray gurnard": {
+    "n_test": 1,
+    "recall": 1.0
+   },
+   "Haddock": {
+    "n_test": 218,
+    "recall": 0.9358
+   },
+   "Lemon sole": {
+    "n_test": 3,
+    "recall": 0.3333
+   },
+   "Whiting": {
+    "n_test": 26,
+    "recall": 0.6538
+   }
+  },
+  "threshold_sweep_val": [
+   {
+    "threshold": 0.3,
+    "accepted": 355,
+    "precision": 0.6732,
+    "coverage": 1.0
+   },
+   {
+    "threshold": 0.31,
+    "accepted": 355,
+    "precision": 0.6732,
+    "coverage": 1.0
+   },
+   {
+    "threshold": 0.32,
+    "accepted": 354,
+    "precision": 0.6751,
+    "coverage": 0.9972
+   },
+   {
+    "threshold": 0.33,
+    "accepted": 354,
+    "precision": 0.6751,
+    "coverage": 0.9972
+   },
+   {
+    "threshold": 0.34,
+    "accepted": 354,
+    "precision": 0.6751,
+    "coverage": 0.9972
+   },
+   {
+    "threshold": 0.35,
+    "accepted": 353,
+    "precision": 0.6771,
+    "coverage": 0.9944
+   },
+   {
+    "threshold": 0.36,
+    "accepted": 352,
+    "precision": 0.679,
+    "coverage": 0.9915
+   },
+   {
+    "threshold": 0.37,
+    "accepted": 351,
+    "precision": 0.6781,
+    "coverage": 0.9887
+   },
+   {
+    "threshold": 0.38,
+    "accepted": 350,
+    "precision": 0.6771,
+    "coverage": 0.9859
+   },
+   {
+    "threshold": 0.39,
+    "accepted": 350,
+    "precision": 0.6771,
+    "coverage": 0.9859
+   },
+   {
+    "threshold": 0.4,
+    "accepted": 348,
+    "precision": 0.681,
+    "coverage": 0.9803
+   },
+   {
+    "threshold": 0.41,
+    "accepted": 347,
+    "precision": 0.683,
+    "coverage": 0.9775
+   },
+   {
+    "threshold": 0.42,
+    "accepted": 347,
+    "precision": 0.683,
+    "coverage": 0.9775
+   },
+   {
+    "threshold": 0.43,
+    "accepted": 345,
+    "precision": 0.6841,
+    "coverage": 0.9718
+   },
+   {
+    "threshold": 0.44,
+    "accepted": 345,
+    "precision": 0.6841,
+    "coverage": 0.9718
+   },
+   {
+    "threshold": 0.45,
+    "accepted": 344,
+    "precision": 0.686,
+    "coverage": 0.969
+   },
+   {
+    "threshold": 0.46,
+    "accepted": 343,
+    "precision": 0.688,
+    "coverage": 0.9662
+   },
+   {
+    "threshold": 0.47,
+    "accepted": 343,
+    "precision": 0.688,
+    "coverage": 0.9662
+   },
+   {
+    "threshold": 0.48,
+    "accepted": 341,
+    "precision": 0.6921,
+    "coverage": 0.9606
+   },
+   {
+    "threshold": 0.49,
+    "accepted": 339,
+    "precision": 0.6962,
+    "coverage": 0.9549
+   },
+   {
+    "threshold": 0.5,
+    "accepted": 335,
+    "precision": 0.7015,
+    "coverage": 0.9437
+   },
+   {
+    "threshold": 0.51,
+    "accepted": 333,
+    "precision": 0.7057,
+    "coverage": 0.938
+   },
+   {
+    "threshold": 0.52,
+    "accepted": 330,
+    "precision": 0.7091,
+    "coverage": 0.9296
+   },
+   {
+    "threshold": 0.53,
+    "accepted": 326,
+    "precision": 0.7147,
+    "coverage": 0.9183
+   },
+   {
+    "threshold": 0.54,
+    "accepted": 325,
+    "precision": 0.7138,
+    "coverage": 0.9155
+   },
+   {
+    "threshold": 0.55,
+    "accepted": 320,
+    "precision": 0.7156,
+    "coverage": 0.9014
+   },
+   {
+    "threshold": 0.56,
+    "accepted": 318,
+    "precision": 0.717,
+    "coverage": 0.8958
+   },
+   {
+    "threshold": 0.57,
+    "accepted": 315,
+    "precision": 0.7175,
+    "coverage": 0.8873
+   },
+   {
+    "threshold": 0.58,
+    "accepted": 312,
+    "precision": 0.7212,
+    "coverage": 0.8789
+   },
+   {
+    "threshold": 0.59,
+    "accepted": 307,
+    "precision": 0.7264,
+    "coverage": 0.8648
+   },
+   {
+    "threshold": 0.6,
+    "accepted": 305,
+    "precision": 0.7279,
+    "coverage": 0.8592
+   },
+   {
+    "threshold": 0.61,
+    "accepted": 302,
+    "precision": 0.7318,
+    "coverage": 0.8507
+   },
+   {
+    "threshold": 0.62,
+    "accepted": 293,
+    "precision": 0.7372,
+    "coverage": 0.8254
+   },
+   {
+    "threshold": 0.63,
+    "accepted": 292,
+    "precision": 0.7363,
+    "coverage": 0.8225
+   },
+   {
+    "threshold": 0.64,
+    "accepted": 292,
+    "precision": 0.7363,
+    "coverage": 0.8225
+   },
+   {
+    "threshold": 0.65,
+    "accepted": 291,
+    "precision": 0.7354,
+    "coverage": 0.8197
+   },
+   {
+    "threshold": 0.66,
+    "accepted": 288,
+    "precision": 0.7396,
+    "coverage": 0.8113
+   },
+   {
+    "threshold": 0.67,
+    "accepted": 287,
+    "precision": 0.7387,
+    "coverage": 0.8085
+   },
+   {
+    "threshold": 0.68,
+    "accepted": 285,
+    "precision": 0.7404,
+    "coverage": 0.8028
+   },
+   {
+    "threshold": 0.69,
+    "accepted": 283,
+    "precision": 0.7385,
+    "coverage": 0.7972
+   },
+   {
+    "threshold": 0.7,
+    "accepted": 279,
+    "precision": 0.7419,
+    "coverage": 0.7859
+   },
+   {
+    "threshold": 0.71,
+    "accepted": 276,
+    "precision": 0.75,
+    "coverage": 0.7775
+   },
+   {
+    "threshold": 0.72,
+    "accepted": 270,
+    "precision": 0.7556,
+    "coverage": 0.7606
+   },
+   {
+    "threshold": 0.73,
+    "accepted": 269,
+    "precision": 0.7584,
+    "coverage": 0.7577
+   },
+   {
+    "threshold": 0.74,
+    "accepted": 267,
+    "precision": 0.764,
+    "coverage": 0.7521
+   },
+   {
+    "threshold": 0.75,
+    "accepted": 263,
+    "precision": 0.7643,
+    "coverage": 0.7408
+   },
+   {
+    "threshold": 0.76,
+    "accepted": 258,
+    "precision": 0.7674,
+    "coverage": 0.7268
+   },
+   {
+    "threshold": 0.77,
+    "accepted": 252,
+    "precision": 0.7778,
+    "coverage": 0.7099
+   },
+   {
+    "threshold": 0.78,
+    "accepted": 250,
+    "precision": 0.784,
+    "coverage": 0.7042
+   },
+   {
+    "threshold": 0.79,
+    "accepted": 244,
+    "precision": 0.7869,
+    "coverage": 0.6873
+   },
+   {
+    "threshold": 0.8,
+    "accepted": 238,
+    "precision": 0.7941,
+    "coverage": 0.6704
+   },
+   {
+    "threshold": 0.81,
+    "accepted": 234,
+    "precision": 0.7991,
+    "coverage": 0.6592
+   },
+   {
+    "threshold": 0.82,
+    "accepted": 230,
+    "precision": 0.8,
+    "coverage": 0.6479
+   },
+   {
+    "threshold": 0.83,
+    "accepted": 227,
+    "precision": 0.8062,
+    "coverage": 0.6394
+   },
+   {
+    "threshold": 0.84,
+    "accepted": 224,
+    "precision": 0.817,
+    "coverage": 0.631
+   },
+   {
+    "threshold": 0.85,
+    "accepted": 219,
+    "precision": 0.8219,
+    "coverage": 0.6169
+   },
+   {
+    "threshold": 0.86,
+    "accepted": 217,
+    "precision": 0.8295,
+    "coverage": 0.6113
+   },
+   {
+    "threshold": 0.87,
+    "accepted": 212,
+    "precision": 0.8302,
+    "coverage": 0.5972
+   },
+   {
+    "threshold": 0.88,
+    "accepted": 202,
+    "precision": 0.8267,
+    "coverage": 0.569
+   },
+   {
+    "threshold": 0.89,
+    "accepted": 197,
+    "precision": 0.8376,
+    "coverage": 0.5549
+   },
+   {
+    "threshold": 0.9,
+    "accepted": 194,
+    "precision": 0.8454,
+    "coverage": 0.5465
+   },
+   {
+    "threshold": 0.91,
+    "accepted": 190,
+    "precision": 0.8526,
+    "coverage": 0.5352
+   },
+   {
+    "threshold": 0.92,
+    "accepted": 184,
+    "precision": 0.8587,
+    "coverage": 0.5183
+   },
+   {
+    "threshold": 0.93,
+    "accepted": 181,
+    "precision": 0.8564,
+    "coverage": 0.5099
+   },
+   {
+    "threshold": 0.94,
+    "accepted": 174,
+    "precision": 0.8563,
+    "coverage": 0.4901
+   },
+   {
+    "threshold": 0.95,
+    "accepted": 165,
+    "precision": 0.8667,
+    "coverage": 0.4648
+   },
+   {
+    "threshold": 0.96,
+    "accepted": 148,
+    "precision": 0.8784,
+    "coverage": 0.4169
+   },
+   {
+    "threshold": 0.97,
+    "accepted": 137,
+    "precision": 0.8978,
+    "coverage": 0.3859
+   },
+   {
+    "threshold": 0.98,
+    "accepted": 116,
+    "precision": 0.8966,
+    "coverage": 0.3268
+   },
+   {
+    "threshold": 0.99,
+    "accepted": 87,
+    "precision": 0.8851,
+    "coverage": 0.2451
+   }
+  ],
+  "note": "Split is by original batch/run, so species composition differs strongly between splits; this is the intended independent test, not a balanced benchmark."
+ }
+}
