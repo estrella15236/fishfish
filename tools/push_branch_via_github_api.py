@@ -13,14 +13,36 @@ import httpx
 REPO='estrella15236/fishfish'
 SITE=Path('D:/fishfish/claude-track/site')
 TOKEN=os.environ.get('GITHUB_TOKEN') or os.environ.get('GH_TOKEN')
+CANDIDATES=[
+    Path('D:/fishfish/.github_token'),
+    Path('D:/fishfish/token/github_token.txt'),
+    Path('D:/fishfish/token/token.txt'),
+    Path('D:/fishfish/github_token/github_token.txt'),
+    Path('D:/fishfish/github_token/token.txt'),
+]
 if not TOKEN:
-    p=Path('D:/fishfish/.github_token')
-    if p.exists(): TOKEN=p.read_text().strip()
+    for p in CANDIDATES:
+        if p.exists():
+            TOKEN=p.read_text(encoding='utf-8').strip()
+            print('using token file',p,flush=True)
+            break
 if not TOKEN:
-    print('No GITHUB_TOKEN / GH_TOKEN / D:/fishfish/.github_token found. Aborting without uploading.')
+    print('No GITHUB_TOKEN / GH_TOKEN / token file found. Looked for:', ', '.join(str(x) for x in CANDIDATES), flush=True)
     sys.exit(2)
 H={'Authorization':f'Bearer {TOKEN}','Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}
 API='https://api.github.com'
+# Validate token and repository access before uploading anything.
+try:
+    me=httpx.get(API+'/user',headers=H,timeout=30)
+    if me.status_code!=200:
+        print('Token validation failed: /user HTTP',me.status_code,me.text[:200],flush=True); sys.exit(3)
+    print('authenticated as',me.json().get('login'),flush=True)
+    rr=httpx.get(API+f'/repos/{REPO}',headers=H,timeout=30)
+    if rr.status_code!=200:
+        print('Repository access failed: HTTP',rr.status_code,rr.text[:200],flush=True); sys.exit(3)
+    print('repository access ok:',REPO,flush=True)
+except Exception as e:
+    print('Token check error:',type(e).__name__,str(e)[:200],flush=True); sys.exit(3)
 def gh(method,path,**kw):
     r=httpx.request(method,API+path,headers=H,timeout=120,**kw)
     if r.status_code>=400:
