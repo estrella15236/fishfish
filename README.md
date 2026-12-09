@@ -61,6 +61,10 @@ python -m http.server 8773 --bind 127.0.0.1 --directory claude-track/site
 | 上传页 FDWE 模式示例（2 尾） | 2/2 鱼种接受；总重 351 g vs 实称 430 g（−18.4%） | 单图 `2021_04_01_wageningen_1314` |
 | Ifremer 竹荚鱼 100 裁图（原始 FC） | top1 0/100，top5 8/100，中位正确排名 38 | GT 框、离线诊断 |
 | Ifremer 目标域线性头（同会话时间/轨迹切分） | top1 90.4%，top5 100%，自动接受 precision 98.6% / coverage 78.2% | 训练 <55 s，验证 55–60 s，测试 60–70 s |
+| 同一头在 Smartbay 外部源 | T. trachurus top1 83.9%；自动接受 coverage 48.0% / precision 91.6% | 298 张外部裁图；未知种误接受 34.6% |
+| 跟踪消融（Ifremer） | 真值框→当前跟踪器 IDF1 62.0%；真实检测 IDF1 29.1%；ByteTrack 19.3% | 评估器自检 IDF1/MOTA/HOTA 均 1.0 |
+| FDWE 检测逐阶段漏失 | 分数过滤漏 24.9% 真值重量；无候选仅 1.0% | 阈值 0.25→0.15 只回收约 1% 质量覆盖 |
+| FDWE 区间 N/K/C（端到端） | N=197, K=109, C=94；输出率 55.3%，条件覆盖 86.2%，全体成功 47.7% | 逐鱼 q90=0.4294；批次区间覆盖 88.9% |
 | Ifremer 身份指标 | IDF1 30.1%，MOTA 9.1%，53 次 IDSW，2.13 个预测 ID/匹配 GT | 预计算场景 vs 标注轨迹 |
 | FDWE 批次误差分解 | 漏检 89.3 g/批（28.4%）、误检 29.4 g（10.3%）、匹配误差 +0.39 g（2.7%） | 99 个封闭批次 |
 | 端到端鱼种 top1 | 92.2% | IoU≥0.5 匹配 |
@@ -89,6 +93,12 @@ node tests/upload-regressions.test.cjs
 ```
 
 9 项断言全部通过：B01–B07 + 鱼种/LWR 解耦 + FDWE 直接模型单位/状态。探针只替换 DOM/视频/模型适配器，真实源码的编排、质量函数、鱼种决策、状态失效和汇总逻辑原样执行；不替代真实浏览器/神经网络验收。真实浏览器验收记录见 `../notes/round4-browser-acceptance.md`。
+
+## 本轮补充诊断报告
+
+- `docs/r4-followup-report.md`：按“定位证据 → 改动 → 同协议对照 → 独立测试 → 是否达标”整理。
+- `docs/evaluation-contract.md`、`validation/run-manifest.json`：基线、哈希、分母、命令。
+- `validation/ifremer-tracking-ablation.json`、`fdwe-stagewise-loss.json`、`smartbay-classification-external.json`、`interval-nkc-report.json`、`batch-total-interval.json`、`weight-route-comparison.json`。
 
 ## 许可与来源
 

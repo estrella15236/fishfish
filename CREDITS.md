@@ -78,6 +78,14 @@
 - **FDWE 权重原生输出诊断**：`validation/fdwe-checkpoint-diagnostic.json`、`fdwe-layout-search.json`。
   110 种通道布局均未出现训练好的检测器行为；该发布权重未接入。
 
+## 外部独立验证：Smartbay / DIGI4ECO
+
+- Zenodo record 20398591，DOI 10.5281/zenodo.20398591，文件 `digi4eco_smartbay_labels_v115i.zip`，
+  381,784,184 bytes，MD5 `4fe57259298db187f4a46d1719a8e68f`，**CC BY 4.0**。
+- 用途：仅作外部分类/未知种验证；该数据集没有逐鱼重量或完整轨迹真值，不能用于重量/总量验收。
+- 本项目使用其 test 划分的 T. trachurus 298 个框和 19 类非目标鱼 298 个框；训练主模型未使用该测试集。
+- 详细结果：`validation/smartbay-classification-external.json`、`smartbay-rejection-calibration.json`。
+
 ## 方法验证用数据（不上首页）
 
 - **USGS FishScale**（圆虾虎鱼，逐尾体长+体重）：doi:10.5066/P9E1DTYB，**CC0 1.0**。
