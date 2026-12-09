@@ -680,6 +680,12 @@
     recomputeSummary(); drawOverlay(); renderSelected(); renderGate(); renderSummary();
   });
 
+  const tiledEl = $("#uw-tiled");
+  if (tiledEl) tiledEl.addEventListener("change", () => {
+    if (window.FishCore && window.FishCore.setTiled) window.FishCore.setTiled(tiledEl.checked);
+    status(tiledEl.checked ? "已启用 3×3 分块检测（适合小目标，耗时约 9 倍）" : "已关闭分块检测");
+  });
+
   // events
   $("#uw-file").addEventListener("change", e => { const f = e.target.files[0]; if (f) loadFile(f); });
   $("#uw-detect").addEventListener("click", detectCurrent);

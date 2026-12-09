@@ -7,6 +7,7 @@
   }
   const IMG = 1024, NM = 32, CONF = 0.25, IOU = 0.45;
   const DET_IMG = 640, SEG_IMG = 416, DET_CONF = 0.25, DET_IOU = 0.45;
+  let tiledMode = false;
   const MEAN = [0.485, 0.456, 0.406], STD = [0.229, 0.224, 0.225];
 
   // 唯一的长重参数表在 lwr-data.js（window.FISHFISH_LWR）
@@ -1107,13 +1108,41 @@
       center: { x: cs.reduce((a, p) => a + p.x, 0) / 4, y: cs.reduce((a, p) => a + p.y, 0) / 4 } };
   }
 
+  async function detectTiled(cv, tiles = 3, overlap = 0.1) {
+    const W = cv.width, H = cv.height, all = [];
+    for (let iy = 0; iy < tiles; iy++) {
+      for (let ix = 0; ix < tiles; ix++) {
+        let x0 = Math.floor(ix * W / tiles), y0 = Math.floor(iy * H / tiles);
+        let x1 = Math.ceil((ix + 1) * W / tiles), y1 = Math.ceil((iy + 1) * H / tiles);
+        const ox = overlap * W / tiles, oy = overlap * H / tiles;
+        x0 = Math.max(0, Math.floor(x0 - ox)); y0 = Math.max(0, Math.floor(y0 - oy));
+        x1 = Math.min(W, Math.ceil(x1 + ox)); y1 = Math.min(H, Math.ceil(y1 + oy));
+        const tw = x1 - x0, th = y1 - y0;
+        if (tw < 16 || th < 16) continue;
+        const tc = document.createElement("canvas"); tc.width = tw; tc.height = th;
+        const tg = tc.getContext("2d", { willReadFrequently: true });
+        tg.drawImage(cv, x0, y0, tw, th, 0, 0, tw, th);
+        const im = tg.getImageData(0, 0, tw, th);
+        const boxes = await detectFishial(im, tw, th);
+        for (const b of boxes) all.push({ x1: b.x1 + x0, y1: b.y1 + y0, x2: b.x2 + x0, y2: b.y2 + y0, score: b.score });
+      }
+    }
+    all.sort((a, b) => b.score - a.score);
+    const keep = [];
+    for (const b of all) {
+      if (keep.every(k => iou(k, b) < DET_IOU)) keep.push(b);
+      if (keep.length >= 40) break;
+    }
+    return keep;
+  }
+
   async function detectOnCanvas(cv) {
     const w = cv.width, h = cv.height;
     const imageData = cv.getContext("2d").getImageData(0, 0, w, h);
     let dets = [];
     if (detSession && segSession) {
       try {
-        const boxes = await detectFishial(imageData, w, h);
+        const boxes = tiledMode ? await detectTiled(cv, 3, 0.1) : await detectFishial(imageData, w, h);
         for (const b of boxes) {
           const d = await segmentFishial(b, cv, w, h);
           if (d) dets.push(d);
@@ -1131,7 +1160,7 @@
     const w = cv.width, h = cv.height;
     const imageData = cv.getContext("2d").getImageData(0, 0, w, h);
     if (detSession) {
-      try { return await detectFishial(imageData, w, h); }
+      try { return tiledMode ? await detectTiled(cv, 3, 0.1) : await detectFishial(imageData, w, h); }
       catch (e) { console.warn("Fishial 检测失败，回退旧模型", e); }
     }
     await ensureLegacy();
@@ -1153,6 +1182,8 @@
   }
 
   // ---------- 比例尺（ArUco homography + 手动）----------
+  function setTiled(v) { tiledMode = !!v; }
+
   function pipelineStatus() {
     return {
       detector: !!(detSession || legacySession),
@@ -2012,7 +2043,7 @@
   }
 
   // 供演示页“用实时算法重跑”调用
-  window.FishCore = { ensureModels, ensureClassifier, classifyCrop, classifyLogits, classifyDet, speciesDecision, pipelineStatus, qualityChecksFor, resetCalibration, detectOnCanvas, detectBoxesOnCanvas, findAruco, homographyFromRect, measure, LWR, applyHomography, solveHomography, fitRuler, traceContour, fishGeometry, shapeMetrics, detLengthMm, scaleErrorFrac };
+  window.FishCore = { ensureModels, ensureClassifier, classifyCrop, classifyLogits, classifyDet, speciesDecision, pipelineStatus, setTiled, qualityChecksFor, resetCalibration, detectOnCanvas, detectBoxesOnCanvas, findAruco, homographyFromRect, measure, LWR, applyHomography, solveHomography, fitRuler, traceContour, fishGeometry, shapeMetrics, detLengthMm, scaleErrorFrac };
   window.FishUpload = {
     async loadFromUrl(url, name) {
       status.textContent = "正在载入演示视频…";

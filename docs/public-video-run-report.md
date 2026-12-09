@@ -76,6 +76,12 @@ The homepage scene `griidc` shows the model detections/tracks, the 16-fish /
 loads the same clip; without tiling it detects only ~2 entities, which is shown
 as a failure rather than a success.
 
+## 2b. Upload-entry runs (same FishCore path)
+
+- FishVIS sample button -> `逐实体分析`: **15 entities, 0 accepted species, 0 weights**, 31 s for 12 samples. This is the real upload path, not the precomputed scene.
+- GRIIDC sample button -> `检测当前帧`: **2 entities without tiling**; with the new 3×3 tiling checkbox, **3 entities** in 16 s. The offline 4×4 + ROI analysis got 12 detections; the site path lacks the GRIIDC ROI and 4×4 grid, so it is still far below the 16-fish reference. No weight is output because there is no validated scale.
+- The tiling option is off by default; it costs about 9× the detector work.
+
 ## 3. Rockfish and killifish status
 
 - Rockfish four author CSVs verified by SHA-256. Candidate table-level totals:
