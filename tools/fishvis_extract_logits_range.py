@@ -61,9 +61,28 @@ def fetch(entry):
     raise RuntimeError('fetch failed '+entry['name'])
 out={s:{'logits':[],'meta':[]} for s in ('train','val','test','excluded')}
 LIMIT=int(os.environ.get('LIMIT','0'))
+SHARD_INDEX=int(os.environ.get('SHARD_INDEX','0')); SHARD_COUNT=int(os.environ.get('SHARD_COUNT','1')); OUT_PATH=os.environ.get('OUT_PATH',str(FV/'fishvis-logits.npz')); WORKERS=int(os.environ.get('WORKERS','1'))
+PARTIAL=FV/f'fishvis-logits-partial-{SHARD_INDEX}.npz'
+done_keys=set()
+if PARTIAL.exists() and os.environ.get('NO_RESUME')!='1':
+    try:
+        z=np.load(PARTIAL,allow_pickle=True)
+        for s in ('train','val','test','excluded'):
+            if f'{s}_logits' in z:
+                out[s]['logits']=list(z[f'{s}_logits']); out[s]['meta']=list(z[f'{s}_meta'])
+                done_keys.update((m['run'],str(m['object_id'])) for m in out[s]['meta'])
+        print('resume from partial',len(done_keys),flush=True)
+    except Exception as e: print('partial load failed',e,flush=True)
+def save_out(path):
+    payload={}
+    for s,v in out.items():
+        if v['logits']:
+            payload[f'{s}_logits']=np.stack(v['logits']); payload[f'{s}_meta']=v['meta']
+    np.savez_compressed(path,**payload)
 from concurrent.futures import ThreadPoolExecutor, as_completed
 t0=time.time(); done=0
 def work(item):
+  try:
     (run,oid),o=item
     sp=splitmap.get((run,oid))
     if sp not in out: return None
@@ -81,8 +100,13 @@ def work(item):
     a=cv2.resize(crop,(224,224)).astype(np.float32)/255.0; a=(a-np.array(MEAN))/np.array(STD)
     logits=cls.run(None,{cin:a.transpose(2,0,1)[None].astype(np.float32)})[0][0].astype(np.float32)
     return (sp,logits,{**o,'member':name})
-with ThreadPoolExecutor(max_workers=8) as ex:
-    futs=[ex.submit(work,item) for item in sorted(objects.items())]
+  except Exception as e:
+    return ('worker_error',str(item)[:80],str(e)[:160])
+items=[item for item in sorted(objects.items()) if (item[0][0],str(item[0][1])) not in done_keys]
+items=[it for i,it in enumerate(items) if i%SHARD_COUNT==SHARD_INDEX]
+print('todo',len(items),flush=True)
+with ThreadPoolExecutor(max_workers=WORKERS) as ex:
+    futs=[ex.submit(work,item) for item in items]
     for f in as_completed(futs):
         r=f.result()
         if r is None: continue
@@ -90,10 +114,8 @@ with ThreadPoolExecutor(max_workers=8) as ex:
             if r[0]!='missing': print(r,flush=True)
             continue
         sp,logits,meta=r; out[sp]['logits'].append(logits); out[sp]['meta'].append(meta); done+=1
-        if done%50==0: print('done',done,'elapsed',round(time.time()-t0,1),flush=True)
-payload={}
-for s,v in out.items():
-    if v['logits']:
-        payload[f'{s}_logits']=np.stack(v['logits']); payload[f'{s}_meta']=v['meta']
-np.savez_compressed(FV/'fishvis-logits.npz',**payload)
+        if done%50==0:
+            print('done',done,'elapsed',round(time.time()-t0,1),flush=True)
+            save_out(PARTIAL)
+save_out(Path(OUT_PATH))
 print('saved',FV/'fishvis-logits.npz',{s:len(v['logits']) for s,v in out.items()},'elapsed',round(time.time()-t0,1))
