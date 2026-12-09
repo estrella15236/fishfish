@@ -3,11 +3,9 @@
  "generated": "2026-12-09",
  "git": {
   "branch": "round4-fixes",
-  "commit": "2264b042609bfb1c21afc31e087e32107a234aab",
-  "dirty": true,
-  "dirty_files": [
-   "?? docs/data-requests.md"
-  ]
+  "commit": "2445cb3081a300978a11492dd80a4eff961703f4",
+  "dirty": false,
+  "dirty_files": []
  },
  "models": {
   "detector": {
@@ -232,7 +230,19 @@
      ]
     }
    },
-   "video_status": "missing: Dryad file_stream 403; video packages 5.12-11.97 GB each; video_file_verified=false; individual_mapping_verified=false"
+   "video_status": "missing: Dryad file_stream 403; video packages 5.12-11.97 GB each; video_file_verified=false; individual_mapping_verified=false",
+   "candidate_videos": {
+    "BY_20150630_Bucket1_AM": {
+     "file": "20150630_AM_Bucket1.MOV",
+     "package": "Feeding_Videos_BY_2.zip",
+     "file_id": 645295
+    },
+    "CQ_20150710_Bucket1_AM": {
+     "file": "20150710_AM_Bucket1.MOV",
+     "package": "Feeding_Videos_CQ_2.zip",
+     "file_id": 645293
+    }
+   }
   },
   "fishvis": {
    "source": "Zenodo 21682300 v1.02; CC BY 4.0",
@@ -261,7 +271,26 @@
     "id": 3967942,
     "status": "missing: Dryad 403"
    },
-   "status": "no local files; preview only"
+   "status": "no local files; preview only",
+   "minimal_subset": {
+    "names": [
+     "amhp2",
+     "amko2",
+     "aphp12"
+    ],
+    "files": [
+     "AMHP2pre.MP4",
+     "AMHP2post.MP4",
+     "AMKO2pre.MP4",
+     "AMKO2post.MP4",
+     "APHP12pre.MP4",
+     "APHP12post.MP4"
+    ],
+    "csv_file_ids": [
+     3967942,
+     3967943
+    ]
+   }
   },
   "public_evidence": {
    "zip": {

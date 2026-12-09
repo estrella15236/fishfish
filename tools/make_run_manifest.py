@@ -76,14 +76,14 @@ man['new_data_sources']={
    'csv':{k:h_or_missing(f'D:/fishfish/validation-data/rockfish/{k}') for k in ('Fish_Measurement_Data_Final.csv','20171129_ActivityData.csv','Black_Weight.csv','Copper_Weight.csv')},
    'candidates':{'BY_20150630_Bucket1_AM':{'weights_g':[1.20,1.71],'total_g':2.91,'species_seq':['Black','Yellowtail']},
                  'CQ_20150710_Bucket1_AM':{'weights_g':[0.14,0.25,0.20,0.17],'total_g':0.76,'species_seq':['Copper','Quillback','Copper','Quillback']}},
-   'video_status':'missing: Dryad file_stream 403; video packages 5.12-11.97 GB each; video_file_verified=false; individual_mapping_verified=false'},
+   'video_status':'missing: Dryad file_stream 403; video packages 5.12-11.97 GB each; video_file_verified=false; individual_mapping_verified=false','candidate_videos':{'BY_20150630_Bucket1_AM':{'file':'20150630_AM_Bucket1.MOV','package':'Feeding_Videos_BY_2.zip','file_id':645295},'CQ_20150710_Bucket1_AM':{'file':'20150710_AM_Bucket1.MOV','package':'Feeding_Videos_CQ_2.zip','file_id':645293}}},
  'fishvis':{'source':'Zenodo 21682300 v1.02; CC BY 4.0','requested':'images-2mp-rectified.zip + annotations-2mp-rectified.zip',
    'status':'missing: 80-frame appendix not present; full images 9,134,813,243 B and annotations 372,823,977 B; server ignores Range so a full download is required',
    'api':'https://zenodo-rdm.web.cern.ch/api/records/21682300'},
  'killifish':{'source':'Dryad 10.5061/dryad.xwdbrv1pt; CC0; version 353693',
    'video_package':{'id':3967941,'bytes':14019213456,'status':'missing: Dryad 403'},
    'csv':{'id':3967942,'status':'missing: Dryad 403'},
-   'status':'no local files; preview only'}
+   'status':'no local files; preview only','minimal_subset':{'names':['amhp2','amko2','aphp12'],'files':['AMHP2pre.MP4','AMHP2post.MP4','AMKO2pre.MP4','AMKO2post.MP4','APHP12pre.MP4','APHP12post.MP4'],'csv_file_ids':[3967942,3967943]}}
 }
 
 man['new_data_sources']['public_evidence']={
