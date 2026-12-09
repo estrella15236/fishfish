@@ -3,9 +3,13 @@
  "generated": "2026-12-09",
  "git": {
   "branch": "round4-fixes",
-  "commit": "1494a7a94b8641d774b354176d326c8e788b048c",
-  "dirty": false,
-  "dirty_files": []
+  "commit": "50b42d230a7493c65d1c376e5961e85cf77c7f09",
+  "dirty": true,
+  "dirty_files": [
+   "?? docs/griidc-report.md",
+   "?? docs/rockfish-candidates.md",
+   "?? validation/griidc-analysis.json"
+  ]
  },
  "models": {
   "detector": {
@@ -132,5 +136,119 @@
   "onnxruntime": "CPUExecutionProvider",
   "browser": "Chrome/Edge headless on Windows 11",
   "notes": "development-machine measurements; not a production guarantee"
+ },
+ "new_data_sources": {
+  "griidc": {
+   "source": "GRIIDC R6.x804.000:0048; DOI 10.7266/P99AAVCN; CC0",
+   "video": {
+    "path": "D:/fishfish/validation-data/griidc/GOPR0080.MP4",
+    "bytes": 754208060,
+    "sha256": "7e2f883e0ee36b8aae4574997b87392b3f1f769f58ea36d2d7f4ab266fbb56d1"
+   },
+   "sample": {
+    "path": "D:/fishfish/validation-data/griidc/griidc-15-30s-5fps.mp4",
+    "bytes": 5707318,
+    "sha256": "f3085fe9a0a48526d1ba1bc810e90e29eaaf0dda55c00c8ffa9d7c6b1118981e"
+   },
+   "tables": {
+    "199476": {
+     "path": "D:/fishfish/validation-data/griidc/table_199476",
+     "bytes": 1363111,
+     "sha256": "4b02e405251d8635688a5e847a0ab2ec810ae9975549591114560510506807aa"
+    },
+    "199482": {
+     "path": "D:/fishfish/validation-data/griidc/table_199482",
+     "bytes": 9115,
+     "sha256": "df32e4029a4b3d06154a3fe853ef1acc05b912b65e4b03216b79ec7bc0885b92"
+    },
+    "199483": {
+     "path": "D:/fishfish/validation-data/griidc/table_199483",
+     "bytes": 929,
+     "sha256": "77f80f5c4fc94bde65b43c3c484680190aecc54772070fb6ff52be85ae18320d"
+    },
+    "199484": {
+     "path": "D:/fishfish/validation-data/griidc/table_199484",
+     "bytes": 9563,
+     "sha256": "2a8949a8b68695e97fe6ff35afe97dbbfb07053764cb8c396f01b9fd7565d3a1"
+    }
+   },
+   "reference_total_g": 5473.6,
+   "reference_count": 16,
+   "reference_kind": "same_cohort_total_from_measured_group_means",
+   "count_mode": "closed_tank_inventory"
+  },
+  "rockfish": {
+   "source": "Dryad 10.5061/dryad.ghx3ffbnk; CC0; author commit 30e3fe39fe7d03ce865a2c9b17b2b0bb700547d5",
+   "csv": {
+    "Fish_Measurement_Data_Final.csv": {
+     "path": "D:/fishfish/validation-data/rockfish/Fish_Measurement_Data_Final.csv",
+     "bytes": 39867,
+     "sha256": "a3d4fda882061d4ad494f5e7329864e44222c6645018028d68d6b58311ec82b2"
+    },
+    "20171129_ActivityData.csv": {
+     "path": "D:/fishfish/validation-data/rockfish/20171129_ActivityData.csv",
+     "bytes": 107029,
+     "sha256": "471bb22e520624b2f75a0e63f996ff9beeba91f7f12aaee925ce0100107ccc5f"
+    },
+    "Black_Weight.csv": {
+     "path": "D:/fishfish/validation-data/rockfish/Black_Weight.csv",
+     "bytes": 1701,
+     "sha256": "e1f4e647b41011ecd89bdea9b640a9f2c2505f5bff00347b7a63bd77ccd0548c"
+    },
+    "Copper_Weight.csv": {
+     "path": "D:/fishfish/validation-data/rockfish/Copper_Weight.csv",
+     "bytes": 1712,
+     "sha256": "b8af05af6bfc3f2ce2393c0645c02974cbb95d176ecf8026943b9d1e3f82c331"
+    }
+   },
+   "candidates": {
+    "BY_20150630_Bucket1_AM": {
+     "weights_g": [
+      1.2,
+      1.71
+     ],
+     "total_g": 2.91,
+     "species_seq": [
+      "Black",
+      "Yellowtail"
+     ]
+    },
+    "CQ_20150710_Bucket1_AM": {
+     "weights_g": [
+      0.14,
+      0.25,
+      0.2,
+      0.17
+     ],
+     "total_g": 0.76,
+     "species_seq": [
+      "Copper",
+      "Quillback",
+      "Copper",
+      "Quillback"
+     ]
+    }
+   },
+   "video_status": "missing: Dryad file_stream 403; video packages 5.12-11.97 GB each; video_file_verified=false; individual_mapping_verified=false"
+  },
+  "fishvis": {
+   "source": "Zenodo 21682300 v1.02; CC BY 4.0",
+   "requested": "images-2mp-rectified.zip + annotations-2mp-rectified.zip",
+   "status": "missing: 80-frame appendix not present; full images 9,134,813,243 B and annotations 372,823,977 B; server ignores Range so a full download is required",
+   "api": "https://zenodo-rdm.web.cern.ch/api/records/21682300"
+  },
+  "killifish": {
+   "source": "Dryad 10.5061/dryad.xwdbrv1pt; CC0; version 353693",
+   "video_package": {
+    "id": 3967941,
+    "bytes": 14019213456,
+    "status": "missing: Dryad 403"
+   },
+   "csv": {
+    "id": 3967942,
+    "status": "missing: Dryad 403"
+   },
+   "status": "no local files; preview only"
+  }
  }
 }
