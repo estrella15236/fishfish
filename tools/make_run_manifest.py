@@ -61,5 +61,41 @@ man={
   'perf_matrix':'node tests/perf-matrix.cjs'},
  'environment':{'python':'3.12.10','torch':'2.15.0+cpu','onnxruntime':'CPUExecutionProvider','browser':'Chrome/Edge headless on Windows 11','notes':'development-machine measurements; not a production guarantee'}
 }
+
+def h_or_missing(p):
+    p=Path(p)
+    if p.exists(): return h(p)
+    return {'path':str(p).replace('\\','/'),'status':'missing'}
+man['new_data_sources']={
+ 'griidc':{'source':'GRIIDC R6.x804.000:0048; DOI 10.7266/P99AAVCN; CC0',
+   'video':h_or_missing('D:/fishfish/validation-data/griidc/GOPR0080.MP4'),
+   'sample':h_or_missing('D:/fishfish/validation-data/griidc/griidc-15-30s-5fps.mp4'),
+   'tables':{k:h_or_missing(f'D:/fishfish/validation-data/griidc/table_{k}') for k in ('199476','199482','199483','199484')},
+   'reference_total_g':5473.6,'reference_count':16,'reference_kind':'same_cohort_total_from_measured_group_means','count_mode':'closed_tank_inventory'},
+ 'rockfish':{'source':'Dryad 10.5061/dryad.ghx3ffbnk; CC0; author commit 30e3fe39fe7d03ce865a2c9b17b2b0bb700547d5',
+   'csv':{k:h_or_missing(f'D:/fishfish/validation-data/rockfish/{k}') for k in ('Fish_Measurement_Data_Final.csv','20171129_ActivityData.csv','Black_Weight.csv','Copper_Weight.csv')},
+   'candidates':{'BY_20150630_Bucket1_AM':{'weights_g':[1.20,1.71],'total_g':2.91,'species_seq':['Black','Yellowtail']},
+                 'CQ_20150710_Bucket1_AM':{'weights_g':[0.14,0.25,0.20,0.17],'total_g':0.76,'species_seq':['Copper','Quillback','Copper','Quillback']}},
+   'video_status':'missing: Dryad file_stream 403; video packages 5.12-11.97 GB each; video_file_verified=false; individual_mapping_verified=false'},
+ 'fishvis':{'source':'Zenodo 21682300 v1.02; CC BY 4.0','requested':'images-2mp-rectified.zip + annotations-2mp-rectified.zip',
+   'status':'missing: 80-frame appendix not present; full images 9,134,813,243 B and annotations 372,823,977 B; server ignores Range so a full download is required',
+   'api':'https://zenodo-rdm.web.cern.ch/api/records/21682300'},
+ 'killifish':{'source':'Dryad 10.5061/dryad.xwdbrv1pt; CC0; version 353693',
+   'video_package':{'id':3967941,'bytes':14019213456,'status':'missing: Dryad 403'},
+   'csv':{'id':3967942,'status':'missing: Dryad 403'},
+   'status':'no local files; preview only'}
+}
+
+man['new_data_sources']['public_evidence']={
+ 'zip':h_or_missing('D:/fishfish/6pro_instructions/fishfish-public-data-evidence.zip'),
+ 'fishvis_video':h_or_missing('D:/fishfish/6pro_instructions/fishfish-fishvis-multispecies-10s.mp4'),
+ 'griidc_sample':h_or_missing('D:/fishfish/6pro_instructions/fishfish-griidc-real-video-15s.mp4'),
+ 'fishvis_annotations':h_or_missing('D:/fishfish/validation-data/public-evidence/fishfish-public-data-evidence/fishvis/window_original_annotations.json'),
+ 'fishvis_frames':len(glob.glob('D:/fishfish/validation-data/public-evidence/fishfish-public-data-evidence/fishvis/frames/*.jpg')),
+ 'note':'Two real videos and FishVIS 80 frames/labels; Rockfish/killifish videos are not in the package.'
+}
+man['new_data_sources']['griidc']['provided_sample']=h_or_missing('D:/fishfish/6pro_instructions/fishfish-griidc-real-video-15s.mp4')
+man['new_data_sources']['fishvis']['local_window']={'frames':80,'fps':8,'annotations':h_or_missing('D:/fishfish/validation-data/public-evidence/fishfish-public-data-evidence/fishvis/window_original_annotations.json'),'status':'available'}
+
 (SITE/'validation/run-manifest.json').write_text(json.dumps(man,ensure_ascii=False,indent=1),encoding='utf-8')
 print(json.dumps({'commit':commit,'branch':branch,'dirty':bool(dirty),'models':{k:(v['sha256'][:16] if v else None) for k,v in man['models'].items()}},indent=1))

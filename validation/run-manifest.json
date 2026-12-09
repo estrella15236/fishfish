@@ -3,26 +3,9 @@
  "generated": "2026-12-09",
  "git": {
   "branch": "round4-fixes",
-  "commit": "b0f2e0e0eacf8ba65051b2d273b3c0c0c06b35c0",
-  "dirty": true,
-  "dirty_files": [
-   "M demo-data.js",
-   " M scene-data.js",
-   " M upload-workbench.js",
-   " M upload.html",
-   " M workbench.js",
-   "?? assets/demo-videos/fishvis-multispecies-10s.mp4",
-   "?? assets/demo-videos/fishvis-poster.jpg",
-   "?? assets/demo-videos/fishvis-scene.json",
-   "?? assets/demo-videos/fishvis-window-annotations.json",
-   "?? assets/demo-videos/griidc-mahi-15s.mp4",
-   "?? assets/demo-videos/griidc-poster.png",
-   "?? assets/demo-videos/griidc-scene.json",
-   "?? validation/fishvis-class-eval.json",
-   "?? validation/fishvis-scene-eval.json",
-   "?? validation/killifish-pairing-preview.json",
-   "?? validation/rockfish-candidate-labels.json"
-  ]
+  "commit": "cb039ecb7acda3bf5037898bcb92d0aa8ebd707e",
+  "dirty": false,
+  "dirty_files": []
  },
  "models": {
   "detector": {
