@@ -1,6 +1,6 @@
 {
  "round": "R5",
- "generatedAt": "2026-12-09T20:49:50+0800",
+ "generatedAt": "2026-12-09T20:56:02+0800",
  "pipelineVersion": "r5-upload-v2",
  "files": {
   "models/model-manifest.json": {
@@ -103,6 +103,10 @@
    "bytes": 1837,
    "sha256": "81b318a5fe8a0f47e6c5a0f388742cdfcb53eb0b871261d6dd3b52ee853054ec"
   },
+  "validation/r5/griidc-measurement-audit.csv": {
+   "bytes": 9233,
+   "sha256": "61dbc23141d7136f0dad2f486d4a58def5c3a3f894783156db8cb3777658d88a"
+  },
   "validation/r5/model-comparison.json": {
    "bytes": 4584,
    "sha256": "4df9ae96182938929184cd9007d920f2e6709f76ce374f749813f03919ea4c1f"
@@ -112,8 +116,8 @@
    "sha256": "624e96481bb69aece4abcbb67fe08fb7c21de08999f3b77ae1ca72d90f0cd438"
   },
   "validation/r5/joint-report.json": {
-   "bytes": 7448,
-   "sha256": "221ea6c2d9ed2bf45691fd6ef6772c5be16952f49f26a82f7aa11183f2454135"
+   "bytes": 7982,
+   "sha256": "60597853c896af13c88ae69fab13355939936ede0f4b3991acc06e4f6c68a404"
   },
   "validation/r5/data-manifest.json": {
    "bytes": 5455,
