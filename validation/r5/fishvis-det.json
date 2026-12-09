@@ -1,0 +1,28 @@
+{
+ "dataset": "FishVIS v1.02 (2mp rectified)",
+ "model": "fishvis-det-r5",
+ "architecture": "YOLO11n, 1 class (fish)",
+ "protocol": "train batch_01-02 (2200 sampled frames); val batch_03 (700 frames / 8931 boxes); test not evaluated this round",
+ "preprocessing": "letterbox 640 -> train imgsz 416; export imgsz 640",
+ "epochs": 12,
+ "batch": 8,
+ "device": "CPU (AMD Ryzen 9 8945HX)",
+ "validation": {
+  "precision": 0.953,
+  "recall": 0.944,
+  "mAP50": 0.958,
+  "mAP50_95": 0.71
+ },
+ "onnx": {
+  "path": "models/fishvis-det-r5.onnx",
+  "bytes": 10663358,
+  "sha256": "3213bfe205867840d367e028ed9d13f079a057a20d22ab0f64393a89e2f63851",
+  "outputShape": [
+   1,
+   5,
+   8400
+  ]
+ },
+ "parity": "browser ONNX (upload page, 40 frames): 15 entities, 14 confirmed, 27.4 s; offline PyTorch scene: 15 tracks, 14 matched, 12 head Top-1 correct",
+ "importantLimit": "The detector is for the FishVIS rectified top-down domain. Transfer to Rockfish BY is measured and fails (validation/r5/rockfish-detection-transfer.json)."
+}

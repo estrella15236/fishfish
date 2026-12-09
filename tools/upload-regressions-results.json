@@ -283,7 +283,8 @@
         "models": [
           "detector",
           "segmenter",
-          "classifier"
+          "classifier",
+          "fishvisDetector"
         ]
       }
     }

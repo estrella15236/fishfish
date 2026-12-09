@@ -46,6 +46,40 @@ py -3 tools/fishvis_scene.py
 
 协议：train batch_01–02（759）、val batch_03（356）选 C 与阈值、test batch_04（392）只测一次；run_02 排除。
 
+## FishVIS 目标域检测器（P2/P3）
+
+```bash
+# 1) 从本地 ZIP + 标注导出 YOLO 数据集（2200 train / 700 val）
+py -3 tools/fishvis_det_dataset.py
+
+# 2) 训练（CPU，约 35 分钟；12 epochs）
+py -3 -c "from ultralytics import YOLO; YOLO('yolo11n.pt').train(data='D:/fishfish/validation-data/fishvis-det/data.yaml', epochs=12, imgsz=416, batch=8, device='cpu', workers=2, project='D:/fishfish/claude-track/runs', name='fishvis-det')"
+
+# 验证：P 95.3% / R 94.4% / mAP50 95.8% / mAP50-95 71.0%（batch_03）
+# 3) 导出 ONNX 640（10,663,358 B, sha256 3213bfe2…）
+py -3 -c "from ultralytics import YOLO; YOLO('runs/fishvis-det/weights/best.pt').export(format='onnx', imgsz=640, simplify=True, opset=12)"
+cp runs/fishvis-det/weights/best.onnx site/models/fishvis-det-r5.onnx
+
+# 4) 重跑 80 帧首页场景（Detector + FishVIS head）
+py -3 tools/fishvis_scene_yolo.py
+```
+
+上传页在 `uw-domain=fishvis` 时自动加载 `models/fishvis-det-r5.onnx`；其他域仍用 Fishial。浏览器实测 10 s / 40 帧 27.4 s，15 实体。
+
+## Killifish 数据
+
+三个 CSV 通过真实无头 Chrome 通过 AWS WAF 挑战后下载（工具本身只做校验与续传）：
+
+```bash
+# 已取得并校验（SHA-256 与官方一致）
+D:/fishfish/validation-data/killifish/PredatorCueTrials2ndGenFish.csv
+D:/fishfish/validation-data/killifish/PredatorCueTrialsWildFish.csv
+D:/fishfish/validation-data/killifish/README.md
+
+# 视频 ZIP（14.02 GB）需要 Dryad 登录账户；匿名返回 403
+py -3 tools/r5_data_acquire.py --data-root D:/fishfish/validation-data --dataset killifish --subset r5-smoke --resume
+```
+
 ## Rockfish 长重模型（P2）
 
 ```bash
@@ -57,11 +91,16 @@ PY
 
 实际生成脚本内联在报告流程中；参数已固定为 `Sebastes melanops a=0.010128 b=2.9593`、`Sebastes flavidus a=0.012812 b=2.8308`。
 
-## Rockfish 检测审计
+## Rockfish 检测审计与迁移测试
 
 ```bash
-# 使用 analysis/scripts/detect_frame.py 在 t=0/10 s 做 1×1–4×4 分块
-# 结果：validation/r5/rockfish-detection-audit.json
+# Fishial 1×1–4×4 分块（t=0/10 s 已核验框）
+# -> validation/r5/rockfish-detection-audit.json
+
+# FishVIS 目标域检测器向 Rockfish 的迁移评估（640/1280 输入 × 5 阈值）
+py -3 tools/rockfish_det_transfer_eval.py runs/fishvis-det/weights/best.pt
+# -> validation/r5/rockfish-detection-transfer.json
+# 结论：t=0 仅 conf 0.01 下 2/2 + 24 误检；t=10 0/2；不可用。
 ```
 
 ## 数据获取（P1）

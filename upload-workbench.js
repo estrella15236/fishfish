@@ -131,7 +131,15 @@
   async function ensurePipeline() {
     S.pipelineError = null; S.classifierError = null;
     try {
+      if (window.FishCore.setDetectorMode) window.FishCore.setDetectorMode(domain() === "fishvis" ? "fishvis" : "fishial");
       await window.FishCore.ensureModels();
+      if (domain() === "fishvis" && window.FishCore.ensureFishvisDetector) {
+        const fv = await window.FishCore.ensureFishvisDetector();
+        if (!fv) {
+          window.FishCore.setDetectorMode("fishial");
+          $("#uw-species-status").textContent = "FishVIS 目标域检测模型加载失败，已回退 Fishial。";
+        }
+      }
       const st = window.FishCore.pipelineStatus ? window.FishCore.pipelineStatus() : {};
       if (!st.detector) {
         S.pipelineError = "检测模型未就绪" + (st.modelError ? "：" + st.modelError : "");

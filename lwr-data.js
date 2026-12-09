@@ -23,6 +23,10 @@ window.FISHFISH_LWR = [
   { sci: "Lutjanus campechanus", zh: "红笛鲷", a: 0.01479, b: 2.96, lengthType: "TL", minCm: null, maxCm: null, src: "FishBase Bayesian · doi:10.1111/jai.12299", status: "待核" }, // TODO 核对长度类型
   { sci: "Anguilla anguilla", zh: "欧洲鳗鲡", a: 0.00095, b: 3.17, lengthType: "TL", minCm: null, maxCm: null, src: "FishBase Bayesian · doi:10.1111/jai.12299", status: "待核" }, // TODO 核对长度类型
 
+  // ---- Killifish 镜像实验（作者实称，TL；61 个体）----
+  // PredatorCueTrials2ndGenFish.csv Name 去重后的 TL/Wgtg；见 validation/r5/killifish-pairing.json
+  { sci: "Anablepsoides hartii", zh: "哈氏溪鳉", a: 0.01917, b: 2.401, lengthType: "TL", minCm: 2.6, maxCm: 3.9, sigmaRes: 0.0765, src: "Dryad 10.5061/dryad.xwdbrv1pt (n=61; in-sample MAPE 5.8%)", status: "已核" },
+
   // ---- Rockfish BY 实验（作者实称，TL；按桶分组交叉验证）----
   // 拟合：weight_g = a · TL_cm^b。8 个桶/68 桶分组 CV；见 validation/r5/rockfish-lwr.json
   { sci: "Sebastes melanops", zh: "黑岩鱼", a: 0.010128, b: 2.9593, lengthType: "TL", minCm: 3.38, maxCm: 7.84, sigmaRes: 0.1425, src: "rockfishAnalysis Fish_Measurement_Data_Final.csv (n=208; grouped-bucket CV MAPE 11.6%)", status: "已核" },

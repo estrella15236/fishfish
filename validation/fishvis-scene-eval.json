@@ -2,742 +2,700 @@
  "tracks": [
   {
    "trackId": 1,
-   "frames": 63,
+   "frames": 47,
    "firstT": 0.0,
-   "lastT": 7.75,
-   "bestT": 2.5,
+   "lastT": 5.75,
+   "bestT": 0.875,
    "box": [
-    556.1056518554688,
-    231.076171875,
-    678.0662231445312,
-    378.5941467285156
+    511.97174072265625,
+    232.38243103027344,
+    647.6337890625,
+    381.0259704589844
    ],
-   "score": 0.93701171875,
+   "score": 0.9476510286331177,
    "speciesTop5": [
     {
      "name": "Platichthys flesus",
-     "prob": 0.04220297560095787
-    },
-    {
-     "name": "Hypanus sabinus",
-     "prob": 0.036041341722011566
+     "prob": 0.21941079199314117
     },
     {
      "name": "Paralichthys californicus",
-     "prob": 0.03581511601805687
+     "prob": 0.1398347020149231
     },
     {
-     "name": "Aluterus monoceros",
-     "prob": 0.03273319453001022
+     "name": "Hippoglossus stenolepis",
+     "prob": 0.12911587953567505
+    },
+    {
+     "name": "Hypanus sabinus",
+     "prob": 0.03463670611381531
     },
     {
      "name": "Paralichthys dentatus",
-     "prob": 0.02474994957447052
+     "prob": 0.03356906399130821
     }
    ],
    "fishvisHead": {
-    "name": "European plaice",
-    "sci": "Pleuronectes platessa",
-    "prob": 0.6298232078552246,
+    "name": "European flounder",
+    "sci": "Platichthys flesus",
+    "prob": 0.7108781933784485,
     "accepted": false,
     "modelVersion": "fishvis-head-r5-20261209"
    },
    "refSpecies": "European flounder",
    "refLengthMm": 304.0,
-   "refIou": 0.9651957431417141
+   "refIou": 0.9749655665120849
   },
   {
    "trackId": 2,
    "frames": 80,
    "firstT": 0.0,
    "lastT": 9.875,
-   "bestT": 0.375,
+   "bestT": 0.125,
    "box": [
-    123.6820297241211,
-    167.7785186767578,
-    206.8429718017578,
-    333.8355407714844
+    114.85689544677734,
+    168.16262817382812,
+    198.99354553222656,
+    332.0429382324219
    ],
-   "score": 0.91796875,
+   "score": 0.9344238638877869,
    "speciesTop5": [
     {
      "name": "Trichiurus lepturus",
-     "prob": 0.22425739467144012
-    },
-    {
-     "name": "Belone belone",
-     "prob": 0.05477624386548996
-    },
-    {
-     "name": "Clupea harengus",
-     "prob": 0.044925905764102936
+     "prob": 0.45349985361099243
     },
     {
      "name": "Sphyraena barracuda",
-     "prob": 0.035437557846307755
+     "prob": 0.029297620058059692
+    },
+    {
+     "name": "Clupea harengus",
+     "prob": 0.02630598284304142
+    },
+    {
+     "name": "Belone belone",
+     "prob": 0.021336253732442856
     },
     {
      "name": "Scomberomorus cavalla",
-     "prob": 0.026331769302487373
+     "prob": 0.0198526531457901
     }
    ],
    "fishvisHead": {
     "name": "European hake",
     "sci": "Merluccius merluccius",
-    "prob": 0.9979860782623291,
+    "prob": 0.9949495792388916,
     "accepted": false,
     "modelVersion": "fishvis-head-r5-20261209"
    },
    "refSpecies": "European hake",
    "refLengthMm": 308.0,
-   "refIou": 0.9327280795670706
+   "refIou": 0.9692894604480382
   },
   {
    "trackId": 3,
    "frames": 80,
    "firstT": 0.0,
    "lastT": 9.875,
-   "bestT": 2.875,
+   "bestT": 5.5,
    "box": [
-    439.70684814453125,
-    159.9656219482422,
-    526.4431762695312,
-    331.5843811035156
+    523.4445190429688,
+    159.6539764404297,
+    611.751953125,
+    332.48394775390625
    ],
-   "score": 0.9140625,
+   "score": 0.9353598952293396,
    "speciesTop5": [
     {
+     "name": "Sciaenops ocellatus",
+     "prob": 0.12828558683395386
+    },
+    {
      "name": "Cynoscion regalis",
-     "prob": 0.12036598473787308
+     "prob": 0.04399160295724869
     },
     {
      "name": "Cynoscion nebulosus",
-     "prob": 0.0903950110077858
-    },
-    {
-     "name": "Sciaenops ocellatus",
-     "prob": 0.0812741294503212
-    },
-    {
-     "name": "Pomadasys commersonnii",
-     "prob": 0.04600430279970169
+     "prob": 0.039951492100954056
     },
     {
      "name": "Arripis trutta",
-     "prob": 0.03877722844481468
+     "prob": 0.032804958522319794
+    },
+    {
+     "name": "Merlangius merlangus",
+     "prob": 0.025144945830106735
     }
    ],
    "fishvisHead": {
     "name": "Atlantic cod",
     "sci": "Gadus morhua",
-    "prob": 0.9993522763252258,
+    "prob": 0.9999796152114868,
     "accepted": false,
     "modelVersion": "fishvis-head-r5-20261209"
    },
    "refSpecies": "Atlantic cod",
    "refLengthMm": 298.0,
-   "refIou": 0.9668404894521789
+   "refIou": 0.9818015924289052
   },
   {
    "trackId": 4,
    "frames": 80,
    "firstT": 0.0,
    "lastT": 9.875,
-   "bestT": 5.25,
+   "bestT": 5.5,
    "box": [
-    471.68670654296875,
-    128.64785766601562,
-    531.5413818359375,
-    261.9966735839844
+    479.43341064453125,
+    127.3707504272461,
+    535.6972045898438,
+    262.693359375
    ],
-   "score": 0.8671875,
+   "score": 0.9258279800415039,
    "speciesTop5": [
     {
-     "name": "Trichiurus lepturus",
-     "prob": 0.17251791059970856
-    },
-    {
      "name": "Merlangius merlangus",
-     "prob": 0.053246110677719116
+     "prob": 0.049049295485019684
     },
     {
-     "name": "Chitala ornata",
-     "prob": 0.050604864954948425
+     "name": "Trichiurus lepturus",
+     "prob": 0.0469326488673687
+    },
+    {
+     "name": "Belone belone",
+     "prob": 0.01970660500228405
     },
     {
      "name": "Sillaginodes punctatus",
-     "prob": 0.04512494057416916
+     "prob": 0.017046671360731125
     },
     {
-     "name": "Sphyraena argentea",
-     "prob": 0.02260264754295349
+     "name": "Clupea harengus",
+     "prob": 0.016468092799186707
     }
    ],
    "fishvisHead": {
     "name": "Whiting",
     "sci": "Merlangius merlangus",
-    "prob": 0.9998065829277039,
+    "prob": 0.997811496257782,
     "accepted": false,
     "modelVersion": "fishvis-head-r5-20261209"
    },
    "refSpecies": "Whiting",
    "refLengthMm": 232.0,
-   "refIou": 0.9674171272981665
+   "refIou": 0.9200810241657954
   },
   {
    "trackId": 5,
-   "frames": 77,
+   "frames": 71,
    "firstT": 0.0,
-   "lastT": 9.5,
-   "bestT": 8.25,
+   "lastT": 8.75,
+   "bestT": 5.375,
    "box": [
-    493.76806640625,
-    219.5554656982422,
-    534.3553466796875,
-    354.0960998535156
+    564.8643798828125,
+    297.5855407714844,
+    631.1513671875,
+    397.6580505371094
    ],
-   "score": 0.8369140625,
+   "score": 0.92283695936203,
    "speciesTop5": [
     {
+     "name": "Paralichthys californicus",
+     "prob": 0.04055479168891907
+    },
+    {
+     "name": "Cynoscion nebulosus",
+     "prob": 0.03559689596295357
+    },
+    {
+     "name": "Scorpaena guttata",
+     "prob": 0.02919744700193405
+    },
+    {
      "name": "Arripis trutta",
-     "prob": 0.032490115612745285
+     "prob": 0.026291662827134132
     },
     {
-     "name": "Merlangius merlangus",
-     "prob": 0.03149604797363281
-    },
-    {
-     "name": "Sphyraena barracuda",
-     "prob": 0.025851888582110405
-    },
-    {
-     "name": "Sillaginodes punctatus",
-     "prob": 0.023873697966337204
-    },
-    {
-     "name": "Scomber japonicus",
-     "prob": 0.023129738867282867
+     "name": "Pomadasys commersonnii",
+     "prob": 0.02617965266108513
     }
    ],
    "fishvisHead": {
-    "name": "Atlantic cod",
-    "sci": "Gadus morhua",
-    "prob": 0.6049802899360657,
+    "name": "European plaice",
+    "sci": "Pleuronectes platessa",
+    "prob": 0.9299153089523315,
     "accepted": false,
     "modelVersion": "fishvis-head-r5-20261209"
    },
-   "refSpecies": "Atlantic cod",
-   "refLengthMm": 226.0,
-   "refIou": 0.9331106933987852
+   "refSpecies": "European plaice",
+   "refLengthMm": 187.0,
+   "refIou": 0.9278815115408947
   },
   {
    "trackId": 6,
    "frames": 80,
    "firstT": 0.0,
    "lastT": 9.875,
-   "bestT": 3.75,
+   "bestT": 9.0,
    "box": [
-    170.5097198486328,
-    237.16757202148438,
-    227.2855987548828,
-    340.1918029785156
+    515.2523193359375,
+    219.10739135742188,
+    560.8555908203125,
+    354.94427490234375
    ],
-   "score": 0.802734375,
+   "score": 0.9037242531776428,
    "speciesTop5": [
     {
-     "name": "Aluterus schoepfii",
-     "prob": 0.08979065716266632
+     "name": "Arripis trutta",
+     "prob": 0.04944893345236778
     },
     {
-     "name": "Selene setapinnis",
-     "prob": 0.046170953661203384
+     "name": "Merlangius merlangus",
+     "prob": 0.03182385861873627
     },
     {
-     "name": "Selene vomer",
-     "prob": 0.04254290461540222
+     "name": "Scomber japonicus",
+     "prob": 0.02292376384139061
+    },
+    {
+     "name": "Pomatomus saltatrix",
+     "prob": 0.01766238361597061
+    },
+    {
+     "name": "Trichiurus lepturus",
+     "prob": 0.014681336469948292
+    }
+   ],
+   "fishvisHead": {
+    "name": "Whiting",
+    "sci": "Merlangius merlangus",
+    "prob": 0.5465919375419617,
+    "accepted": false,
+    "modelVersion": "fishvis-head-r5-20261209"
+   },
+   "refSpecies": "Atlantic cod",
+   "refLengthMm": 226.0,
+   "refIou": 0.920090897416377
+  },
+  {
+   "trackId": 7,
+   "frames": 80,
+   "firstT": 0.0,
+   "lastT": 9.875,
+   "bestT": 0.0,
+   "box": [
+    52.83784484863281,
+    238.53933715820312,
+    110.929443359375,
+    340.12091064453125
+   ],
+   "score": 0.8889854550361633,
+   "speciesTop5": [
+    {
+     "name": "Seriola dumerili",
+     "prob": 0.03480390086770058
+    },
+    {
+     "name": "Thunnus thynnus",
+     "prob": 0.03205093741416931
+    },
+    {
+     "name": "Parapercis colias",
+     "prob": 0.03075615130364895
     },
     {
      "name": "Aluterus monoceros",
-     "prob": 0.02931739017367363
+     "prob": 0.02379976026713848
     },
     {
-     "name": "Hypanus americanus",
-     "prob": 0.027067342773079872
+     "name": "Aluterus schoepfii",
+     "prob": 0.020002132281661034
     }
    ],
    "fishvisHead": {
     "name": "European plaice",
     "sci": "Pleuronectes platessa",
-    "prob": 0.9300225377082825,
+    "prob": 0.9729092121124268,
     "accepted": false,
     "modelVersion": "fishvis-head-r5-20261209"
    },
    "refSpecies": "European plaice",
    "refLengthMm": 174.0,
-   "refIou": 0.8743985396110469
-  },
-  {
-   "trackId": 7,
-   "frames": 6,
-   "firstT": 0.0,
-   "lastT": 0.625,
-   "bestT": 0.125,
-   "box": [
-    598.5137939453125,
-    190.9523468017578,
-    678.0330810546875,
-    353.56640625
-   ],
-   "score": 0.64111328125,
-   "speciesTop5": [
-    {
-     "name": "Trichiurus lepturus",
-     "prob": 0.13664302229881287
-    },
-    {
-     "name": "Strongylura marina",
-     "prob": 0.05126091465353966
-    },
-    {
-     "name": "Belone belone",
-     "prob": 0.038208890706300735
-    },
-    {
-     "name": "Sphyraena barracuda",
-     "prob": 0.02000284567475319
-    },
-    {
-     "name": "Atractosteus spatula",
-     "prob": 0.016734305769205093
-    }
-   ],
-   "fishvisHead": {
-    "name": "European squid",
-    "sci": "Loligo vulgaris",
-    "prob": 0.9491817355155945,
-    "accepted": false,
-    "modelVersion": "fishvis-head-r5-20261209"
-   },
-   "refSpecies": "European squid",
-   "refLengthMm": 181.0,
-   "refIou": 0.6404858042864022
+   "refIou": 0.96844968971871
   },
   {
    "trackId": 8,
-   "frames": 33,
-   "firstT": 0.0,
-   "lastT": 4.0,
-   "bestT": 2.0,
-   "box": [
-    461.3578186035156,
-    296.69122314453125,
-    524.390625,
-    397.7290954589844
-   ],
-   "score": 0.66455078125,
-   "speciesTop5": [
-    {
-     "name": "Arripis trutta",
-     "prob": 0.015607019886374474
-    },
-    {
-     "name": "Selene setapinnis",
-     "prob": 0.014607862569391727
-    },
-    {
-     "name": "Aluterus schoepfii",
-     "prob": 0.01283816248178482
-    },
-    {
-     "name": "Paralichthys californicus",
-     "prob": 0.010809621773660183
-    },
-    {
-     "name": "Pogonias cromis",
-     "prob": 0.010327585972845554
-    }
-   ],
-   "fishvisHead": {
-    "name": "European plaice",
-    "sci": "Pleuronectes platessa",
-    "prob": 0.778300404548645,
-    "accepted": false,
-    "modelVersion": "fishvis-head-r5-20261209"
-   },
-   "refSpecies": "European plaice",
-   "refLengthMm": 187.0,
-   "refIou": 0.9609761064382978
-  },
-  {
-   "trackId": 9,
    "frames": 80,
    "firstT": 0.0,
    "lastT": 9.875,
-   "bestT": 5.25,
+   "bestT": 2.75,
    "box": [
-    75.21562194824219,
-    164.56729125976562,
-    185.6554718017578,
-    240.1139678955078
+    27.913082122802734,
+    350.24810791015625,
+    140.81796264648438,
+    405.3724060058594
    ],
-   "score": 0.91796875,
+   "score": 0.9295908212661743,
    "speciesTop5": [
     {
-     "name": "Aluterus monoceros",
-     "prob": 0.03418019413948059
-    },
-    {
      "name": "Seriola dumerili",
-     "prob": 0.027350643649697304
-    },
-    {
-     "name": "Myliobatis californica",
-     "prob": 0.020306836813688278
+     "prob": 0.06483638286590576
     },
     {
      "name": "Hippoglossus stenolepis",
-     "prob": 0.019938897341489792
+     "prob": 0.0332120805978775
+    },
+    {
+     "name": "Scorpis lineolata",
+     "prob": 0.030429868027567863
     },
     {
      "name": "Aluterus schoepfii",
-     "prob": 0.017585495486855507
-    }
-   ],
-   "fishvisHead": {
-    "name": "European plaice",
-    "sci": "Pleuronectes platessa",
-    "prob": 0.9352198839187622,
-    "accepted": false,
-    "modelVersion": "fishvis-head-r5-20261209"
-   },
-   "refSpecies": "European plaice",
-   "refLengthMm": 201.0,
-   "refIou": 0.9723678261435517
-  },
-  {
-   "trackId": 10,
-   "frames": 78,
-   "firstT": 0.25,
-   "lastT": 9.875,
-   "bestT": 9.25,
-   "box": [
-    233.59219360351562,
-    350.4544982910156,
-    343.23748779296875,
-    404.3501892089844
-   ],
-   "score": 0.87451171875,
-   "speciesTop5": [
-    {
-     "name": "Seriola dumerili",
-     "prob": 0.1669398695230484
+     "prob": 0.029145220294594765
     },
     {
-     "name": "Hippoglossus stenolepis",
-     "prob": 0.12127863615751266
-    },
-    {
-     "name": "Seriola rivoliana",
-     "prob": 0.024341901764273643
-    },
-    {
-     "name": "Alectis ciliaris",
-     "prob": 0.02389063499867916
-    },
-    {
-     "name": "Pomatomus saltatrix",
-     "prob": 0.022314980626106262
+     "name": "Aluterus monoceros",
+     "prob": 0.022531673312187195
     }
    ],
    "fishvisHead": {
     "name": "Common dab",
     "sci": "Limanda limanda",
-    "prob": 0.6431378126144409,
+    "prob": 0.9988808035850525,
     "accepted": false,
     "modelVersion": "fishvis-head-r5-20261209"
    },
    "refSpecies": "Common dab",
    "refLengthMm": 196.0,
-   "refIou": 0.9363990168227104
+   "refIou": 0.9373225124700929
   },
   {
-   "trackId": 12,
-   "frames": 52,
-   "firstT": 2.125,
-   "lastT": 9.125,
-   "bestT": 4.75,
+   "trackId": 10,
+   "frames": 20,
+   "firstT": 0.0,
+   "lastT": 2.375,
+   "bestT": 0.25,
    "box": [
-    147.70004272460938,
-    255.57421875,
-    179.38198852539062,
-    341.91326904296875
+    590.3024291992188,
+    151.9587860107422,
+    677.51904296875,
+    362.7916564941406
    ],
-   "score": 0.52783203125,
+   "score": 0.8432740569114685,
    "speciesTop5": [
-    {
-     "name": "Clupea harengus",
-     "prob": 0.10799188911914825
-    },
-    {
-     "name": "Scomberomorus regalis",
-     "prob": 0.05749494209885597
-    },
     {
      "name": "Trichiurus lepturus",
-     "prob": 0.05629270523786545
-    },
-    {
-     "name": "Clupea pallasii",
-     "prob": 0.05507229268550873
-    },
-    {
-     "name": "Decapterus macarellus",
-     "prob": 0.0317215695977211
-    }
-   ],
-   "fishvisHead": {
-    "name": "Atlantic herring",
-    "sci": "Clupea harengus",
-    "prob": 0.9519493579864502,
-    "accepted": false,
-    "modelVersion": "fishvis-head-r5-20261209"
-   },
-   "refSpecies": "Atlantic herring",
-   "refLengthMm": 144.0,
-   "refIou": 0.9074906051486805
-  },
-  {
-   "trackId": 13,
-   "frames": 61,
-   "firstT": 2.375,
-   "lastT": 9.875,
-   "bestT": 5.0,
-   "box": [
-    51.71074295043945,
-    233.55908203125,
-    127.5884780883789,
-    312.01904296875
-   ],
-   "score": 0.79248046875,
-   "speciesTop5": [
-    {
-     "name": "Seriola dumerili",
-     "prob": 0.020635373890399933
-    },
-    {
-     "name": "Alectis ciliaris",
-     "prob": 0.018381765112280846
-    },
-    {
-     "name": "Hippoglossus stenolepis",
-     "prob": 0.01543178129941225
-    },
-    {
-     "name": "Pseudobatos productus",
-     "prob": 0.013251210562884808
-    },
-    {
-     "name": "Istiophorus albicans",
-     "prob": 0.012088748626410961
-    }
-   ],
-   "fishvisHead": {
-    "name": "European plaice",
-    "sci": "Pleuronectes platessa",
-    "prob": 0.9963437914848328,
-    "accepted": false,
-    "modelVersion": "fishvis-head-r5-20261209"
-   },
-   "refSpecies": "European plaice",
-   "refLengthMm": 183.0,
-   "refIou": 0.9267210911202526
-  },
-  {
-   "trackId": 14,
-   "frames": 8,
-   "firstT": 4.125,
-   "lastT": 5.0,
-   "bestT": 4.125,
-   "box": [
-    605.8631591796875,
-    231.27481079101562,
-    678.0993041992188,
-    388.4595642089844
-   ],
-   "score": 0.68359375,
-   "speciesTop5": [
-    {
-     "name": "Polyodon spathula",
-     "prob": 0.035834647715091705
-    },
-    {
-     "name": "Channa striata",
-     "prob": 0.013253174722194672
-    },
-    {
-     "name": "Pogonias cromis",
-     "prob": 0.009547321125864983
-    },
-    {
-     "name": "Ictalurus furcatus",
-     "prob": 0.00937552098184824
-    },
-    {
-     "name": "Scomber japonicus",
-     "prob": 0.009230908937752247
-    }
-   ],
-   "fishvisHead": {
-    "name": "Norway lobster",
-    "sci": "Nephrops norvegicus",
-    "prob": 0.6938691735267639,
-    "accepted": false,
-    "modelVersion": "fishvis-head-r5-20261209"
-   },
-   "refSpecies": "European flounder",
-   "refLengthMm": 304.0,
-   "refIou": 0.7676525535063128
-  },
-  {
-   "trackId": 15,
-   "frames": 45,
-   "firstT": 4.25,
-   "lastT": 9.875,
-   "bestT": 8.75,
-   "box": [
-    -0.06621094048023224,
-    176.1873016357422,
-    157.6482391357422,
-    269.8095703125
-   ],
-   "score": 0.9248046875,
-   "speciesTop5": [
-    {
-     "name": "Aluterus schoepfii",
-     "prob": 0.0779392197728157
-    },
-    {
-     "name": "Balistes capriscus",
-     "prob": 0.01663185842335224
-    },
-    {
-     "name": "Raja clavata",
-     "prob": 0.015796765685081482
-    },
-    {
-     "name": "Aluterus monoceros",
-     "prob": 0.012682288885116577
-    },
-    {
-     "name": "Cantherhines pullus",
-     "prob": 0.0109905656427145
-    }
-   ],
-   "fishvisHead": {
-    "name": "Common dab",
-    "sci": "Limanda limanda",
-    "prob": 0.9560357928276062,
-    "accepted": false,
-    "modelVersion": "fishvis-head-r5-20261209"
-   },
-   "refSpecies": "European plaice",
-   "refLengthMm": 290.0,
-   "refIou": 0.962518076529746
-  },
-  {
-   "trackId": 16,
-   "frames": 18,
-   "firstT": 7.75,
-   "lastT": 9.875,
-   "bestT": 9.625,
-   "box": [
-    0.09931640326976776,
-    305.29864501953125,
-    90.3448257446289,
-    377.99822998046875
-   ],
-   "score": 0.85302734375,
-   "speciesTop5": [
-    {
-     "name": "Thunnus thynnus",
-     "prob": 0.22103029489517212
-    },
-    {
-     "name": "Hippoglossus stenolepis",
-     "prob": 0.07261361926794052
-    },
-    {
-     "name": "Euthynnus alletteratus",
-     "prob": 0.06848690658807755
-    },
-    {
-     "name": "Scomberoides commersonnianus",
-     "prob": 0.043473873287439346
-    },
-    {
-     "name": "Seriola dumerili",
-     "prob": 0.040791019797325134
-    }
-   ],
-   "fishvisHead": {
-    "name": "European flounder",
-    "sci": "Platichthys flesus",
-    "prob": 0.4978070855140686,
-    "accepted": false,
-    "modelVersion": "fishvis-head-r5-20261209"
-   },
-   "refSpecies": "European flounder",
-   "refLengthMm": 230.0,
-   "refIou": 0.9444605921129511
-  },
-  {
-   "trackId": 17,
-   "frames": 3,
-   "firstT": 9.625,
-   "lastT": 9.875,
-   "bestT": 9.625,
-   "box": [
-    653.088134765625,
-    117.59062194824219,
-    677.4868774414062,
-    335.29217529296875
-   ],
-   "score": 0.427734375,
-   "speciesTop5": [
-    {
-     "name": "Belone belone",
-     "prob": 0.06904972344636917
+     "prob": 0.11624123156070709
     },
     {
      "name": "Strongylura marina",
-     "prob": 0.05415423586964607
+     "prob": 0.06590833514928818
     },
     {
-     "name": "Tylosurus crocodilus",
-     "prob": 0.02637193165719509
-    },
-    {
-     "name": "Echeneis naucrates",
-     "prob": 0.0223167072981596
+     "name": "Belone belone",
+     "prob": 0.033368416130542755
     },
     {
      "name": "Polyodon spathula",
-     "prob": 0.017426349222660065
+     "prob": 0.014642027206718922
+    },
+    {
+     "name": "Tylosurus crocodilus",
+     "prob": 0.012561123818159103
     }
    ],
    "fishvisHead": {
     "name": "European squid",
     "sci": "Loligo vulgaris",
-    "prob": 0.48215460777282715,
+    "prob": 0.9960542917251587,
+    "accepted": false,
+    "modelVersion": "fishvis-head-r5-20261209"
+   },
+   "refSpecies": "European squid",
+   "refLengthMm": 181.0,
+   "refIou": 0.8360684115371774
+  },
+  {
+   "trackId": 11,
+   "frames": 80,
+   "firstT": 0.0,
+   "lastT": 9.875,
+   "bestT": 7.0,
+   "box": [
+    133.57577514648438,
+    164.4828643798828,
+    242.647705078125,
+    239.8272247314453
+   ],
+   "score": 0.9422518610954285,
+   "speciesTop5": [
+    {
+     "name": "Platichthys flesus",
+     "prob": 0.05196436494588852
+    },
+    {
+     "name": "Aluterus monoceros",
+     "prob": 0.03984992951154709
+    },
+    {
+     "name": "Paralichthys californicus",
+     "prob": 0.02330222725868225
+    },
+    {
+     "name": "Hypanus americanus",
+     "prob": 0.02118854410946369
+    },
+    {
+     "name": "Argyrosomus japonicus",
+     "prob": 0.0169910229742527
+    }
+   ],
+   "fishvisHead": {
+    "name": "European plaice",
+    "sci": "Pleuronectes platessa",
+    "prob": 0.9321598410606384,
+    "accepted": false,
+    "modelVersion": "fishvis-head-r5-20261209"
+   },
+   "refSpecies": "European plaice",
+   "refLengthMm": 201.0,
+   "refIou": 0.9594899828952785
+  },
+  {
+   "trackId": 12,
+   "frames": 79,
+   "firstT": 0.125,
+   "lastT": 9.875,
+   "bestT": 5.125,
+   "box": [
+    211.37066650390625,
+    240.04110717773438,
+    269.4477844238281,
+    340.1225280761719
+   ],
+   "score": 0.9218172430992126,
+   "speciesTop5": [
+    {
+     "name": "Aluterus monoceros",
+     "prob": 0.08268258720636368
+    },
+    {
+     "name": "Seriola dumerili",
+     "prob": 0.0688067302107811
+    },
+    {
+     "name": "Aluterus schoepfii",
+     "prob": 0.03266161307692528
+    },
+    {
+     "name": "Thunnus thynnus",
+     "prob": 0.028752578422427177
+    },
+    {
+     "name": "Alectis ciliaris",
+     "prob": 0.027351532131433487
+    }
+   ],
+   "fishvisHead": {
+    "name": "European plaice",
+    "sci": "Pleuronectes platessa",
+    "prob": 0.9948635697364807,
+    "accepted": false,
+    "modelVersion": "fishvis-head-r5-20261209"
+   },
+   "refSpecies": "European plaice",
+   "refLengthMm": 174.0,
+   "refIou": 0.9207963801219505
+  },
+  {
+   "trackId": 13,
+   "frames": 69,
+   "firstT": 1.375,
+   "lastT": 9.875,
+   "bestT": 5.0,
+   "box": [
+    53.190826416015625,
+    234.73301696777344,
+    127.21565246582031,
+    310.8908386230469
+   ],
+   "score": 0.9279888272285461,
+   "speciesTop5": [
+    {
+     "name": "Seriola dumerili",
+     "prob": 0.02799791470170021
+    },
+    {
+     "name": "Alectis ciliaris",
+     "prob": 0.027958780527114868
+    },
+    {
+     "name": "Hippoglossus stenolepis",
+     "prob": 0.017778148874640465
+    },
+    {
+     "name": "Istiophorus albicans",
+     "prob": 0.015656596049666405
+    },
+    {
+     "name": "Caranx crysos",
+     "prob": 0.013780211098492146
+    }
+   ],
+   "fishvisHead": {
+    "name": "European plaice",
+    "sci": "Pleuronectes platessa",
+    "prob": 0.9915788173675537,
+    "accepted": false,
+    "modelVersion": "fishvis-head-r5-20261209"
+   },
+   "refSpecies": "European plaice",
+   "refLengthMm": 183.0,
+   "refIou": 0.9390961170443997
+  },
+  {
+   "trackId": 14,
+   "frames": 47,
+   "firstT": 4.125,
+   "lastT": 9.875,
+   "bestT": 9.875,
+   "box": [
+    32.958370208740234,
+    176.19198608398438,
+    193.2716064453125,
+    269.4405822753906
+   ],
+   "score": 0.9489625692367554,
+   "speciesTop5": [
+    {
+     "name": "Aluterus schoepfii",
+     "prob": 0.05015111342072487
+    },
+    {
+     "name": "Balistes capriscus",
+     "prob": 0.014652197249233723
+    },
+    {
+     "name": "Seriola dumerili",
+     "prob": 0.013881318271160126
+    },
+    {
+     "name": "Hypanus americanus",
+     "prob": 0.011723148636519909
+    },
+    {
+     "name": "Cantherhines pullus",
+     "prob": 0.010470851324498653
+    }
+   ],
+   "fishvisHead": {
+    "name": "Common dab",
+    "sci": "Limanda limanda",
+    "prob": 0.920132040977478,
+    "accepted": false,
+    "modelVersion": "fishvis-head-r5-20261209"
+   },
+   "refSpecies": "European plaice",
+   "refLengthMm": 290.0,
+   "refIou": 0.9762838002924397
+  },
+  {
+   "trackId": 15,
+   "frames": 2,
+   "firstT": 4.875,
+   "lastT": 5.0,
+   "bestT": 4.875,
+   "box": [
+    663.8948974609375,
+    312.1269836425781,
+    677.8167724609375,
+    346.0307922363281
+   ],
+   "score": 0.3619234561920166,
+   "speciesTop5": [
+    {
+     "name": "Archosargus probatocephalus",
+     "prob": 0.016243964433670044
+    },
+    {
+     "name": "Sphyraena barracuda",
+     "prob": 0.013658074662089348
+    },
+    {
+     "name": "Albula vulpes",
+     "prob": 0.012187503278255463
+    },
+    {
+     "name": "Polyodon spathula",
+     "prob": 0.011106756515800953
+    },
+    {
+     "name": "Bagre marinus",
+     "prob": 0.010292177088558674
+    }
+   ],
+   "fishvisHead": {
+    "name": "European plaice",
+    "sci": "Pleuronectes platessa",
+    "prob": 0.9738577604293823,
     "accepted": false,
     "modelVersion": "fishvis-head-r5-20261209"
    },
    "refSpecies": null,
    "refLengthMm": null,
    "refIou": null
+  },
+  {
+   "trackId": 17,
+   "frames": 22,
+   "firstT": 7.25,
+   "lastT": 9.875,
+   "bestT": 9.875,
+   "box": [
+    0.0,
+    305.9173583984375,
+    98.45531463623047,
+    377.729248046875
+   ],
+   "score": 0.9261336326599121,
+   "speciesTop5": [
+    {
+     "name": "Hippoglossus stenolepis",
+     "prob": 0.19495050609111786
+    },
+    {
+     "name": "Thunnus thynnus",
+     "prob": 0.09005866199731827
+    },
+    {
+     "name": "Alectis ciliaris",
+     "prob": 0.07758793234825134
+    },
+    {
+     "name": "Seriola dumerili",
+     "prob": 0.05710339546203613
+    },
+    {
+     "name": "Myliobatis californica",
+     "prob": 0.029519381001591682
+    }
+   ],
+   "fishvisHead": {
+    "name": "European flounder",
+    "sci": "Platichthys flesus",
+    "prob": 0.9979161620140076,
+    "accepted": false,
+    "modelVersion": "fishvis-head-r5-20261209"
+   },
+   "refSpecies": "European flounder",
+   "refLengthMm": 230.0,
+   "refIou": 0.9377663633702704
   }
  ],
  "n_frames": 80,
  "n_official_objects": 14,
- "note": "Model boxes/tracks/classifier on the 80-frame FishVIS window; official labels used only for reference matching. No weight/scale truth."
+ "matched_tracks": 14,
+ "head_top1_correct": 12,
+ "detector": "fishvis-det-r5",
+ "conf": 0.25,
+ "note": "YOLO detector trained on FishVIS batch_01-02; official labels used only for reference matching. No weight/scale truth."
 }

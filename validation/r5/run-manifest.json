@@ -1,11 +1,11 @@
 {
  "round": "R5",
- "generatedAt": "2026-12-09T16:45:55+0800",
- "pipelineVersion": "r5-upload-v1",
+ "generatedAt": "2026-12-09T20:49:50+0800",
+ "pipelineVersion": "r5-upload-v2",
  "files": {
   "models/model-manifest.json": {
-   "bytes": 1687,
-   "sha256": "fce5daf91b0808acbb372f6e43db946e09b998542c23284c6e05323364262551"
+   "bytes": 2435,
+   "sha256": "86df4afe6ff6c9d405c2a1e15472c276e59823b1cd5bec23aeb8fcbb691bdacc"
   },
   "models/fishial-det-fp16.onnx": {
    "bytes": 18739476,
@@ -19,6 +19,10 @@
    "bytes": 56677237,
    "sha256": "3d5d0340cf1334cd1a8d3f1d5c4ee10cd368d7d354f513270bfac180bd094e49"
   },
+  "models/fishvis-det-r5.onnx": {
+   "bytes": 10663358,
+   "sha256": "3213bfe205867840d367e028ed9d13f079a057a20d22ab0f64393a89e2f63851"
+  },
   "fishvis-heads.js": {
    "bytes": 110740,
    "sha256": "124008a6b6892b910fb7d83f5887388ccaf3fdd31b3dac62300c9c6810b5bfac"
@@ -28,16 +32,16 @@
    "sha256": "63d90fe63bf851f4b8d571b46ca4a9a822f4f9176d3053fad5f59bd4e75dd8ad"
   },
   "lwr-data.js": {
-   "bytes": 5943,
-   "sha256": "6cac7ba480f2d43c7216a580e5d9ac2496ba1eae7ab0a12148fa29362401071e"
+   "bytes": 6343,
+   "sha256": "07974e4994b33887e379a29f0876c2d2f1adc69b255ba822d3b82a313b92d7aa"
   },
   "upload-workbench.js": {
-   "bytes": 61754,
-   "sha256": "f3defb75da04025e1848ff20826e505ee0c823e3c3f676d3d3047445f965e352"
+   "bytes": 62236,
+   "sha256": "39ecd3845fd141267ba0c9a6722787a4daa98e5de5de3cc2d08747c28a599aec"
   },
   "upload-infer.js": {
-   "bytes": 109081,
-   "sha256": "4de6ab17ecf21a8cf324e4975e5a3cc7b9a0085afa2045a7957c177bfe576151"
+   "bytes": 111625,
+   "sha256": "e02e7d6ff91691d802699a625f394daed7d4f050a8a493b66740c1cf6b51d839"
   },
   "workbench.js": {
    "bytes": 45529,
@@ -55,6 +59,14 @@
    "bytes": 22372,
    "sha256": "1fa0fbf02fb69bc20b73bf7c1a2a760bf5b102968311b2484909dc1e0cfb389c"
   },
+  "assets/demo-videos/fishvis-scene.json": {
+   "bytes": 266761,
+   "sha256": "636070ee4df397c3fbf3de87b1470ba569d78eb5fd07c7c3d23299140fec41c9"
+  },
+  "validation/fishvis-scene-eval.json": {
+   "bytes": 15262,
+   "sha256": "067f93ed3f94a072a724d7408ce878f049ffb54038939a8ea6a0a748da5d603f"
+  },
   "validation/r5/fishvis-r5.json": {
    "bytes": 9616,
    "sha256": "0386180ad3d5219a880444ea310015fe36e2172ff00e1e37d3ed9a6745ed43c2"
@@ -63,29 +75,53 @@
    "bytes": 209168,
    "sha256": "b6239938e43fd3579f7c023a799595a51a5d888934556508cde1eab3689524cd"
   },
+  "validation/r5/fishvis-det.json": {
+   "bytes": 1043,
+   "sha256": "5152002f5f8c150ea7883d5f7beffec37c48c03ec358a5ab6d304a8c572be19f"
+  },
+  "validation/r5/fishvis-det-training.csv": {
+   "bytes": 1593,
+   "sha256": "a65115bb539d867bef2beae7bbcc8343969f36f0d68c2d94525223a9501b6ca8"
+  },
   "validation/r5/rockfish-lwr.json": {
    "bytes": 958,
    "sha256": "f8abc66dbeb43cf790b2137f0a561a1a32fb2978abe12b6117316f2798f20d1b"
   },
   "validation/r5/rockfish-detection-audit.json": {
-   "bytes": 5254,
-   "sha256": "19ec9e8cd110cd106fa025aa9bec0443d061662c31dc8c7fcf03ee1ff9872058"
+   "bytes": 6900,
+   "sha256": "f50d7a8bdb23cf625af00514d793e21bc31eb0c2add957da988aefe19bf95eca"
+  },
+  "validation/r5/rockfish-detection-transfer.json": {
+   "bytes": 4983,
+   "sha256": "e72e216ae279f0f341d335548ff2fb1ef83db11641be9f5f24a0ee99dc17e3fc"
+  },
+  "validation/r5/killifish-pairing.json": {
+   "bytes": 46443,
+   "sha256": "ce50ed01093cbb39dc8b57ac01c482f73d0571d5db22be7b3e4671c89d1d9d39"
+  },
+  "validation/r5/killifish-model.json": {
+   "bytes": 1837,
+   "sha256": "81b318a5fe8a0f47e6c5a0f388742cdfcb53eb0b871261d6dd3b52ee853054ec"
   },
   "validation/r5/model-comparison.json": {
-   "bytes": 3598,
-   "sha256": "08feb980edc7380b0e32f0535878c5eb33e45d7aa78aff1d24efc0f7ed532b71"
+   "bytes": 4584,
+   "sha256": "4df9ae96182938929184cd9007d920f2e6709f76ce374f749813f03919ea4c1f"
   },
   "validation/r5/species-report.json": {
-   "bytes": 13056,
-   "sha256": "f98ab91f51b365803b6fc5122b9ca9019356a1feaff818c7bfe43dee8a510b58"
+   "bytes": 13465,
+   "sha256": "624e96481bb69aece4abcbb67fe08fb7c21de08999f3b77ae1ca72d90f0cd438"
   },
   "validation/r5/joint-report.json": {
-   "bytes": 5922,
-   "sha256": "97cec8668ef8a6fc188b2aaae3035b8e53514f33416402659e025b03f4980995"
+   "bytes": 7448,
+   "sha256": "221ea6c2d9ed2bf45691fd6ef6772c5be16952f49f26a82f7aa11183f2454135"
   },
   "validation/r5/data-manifest.json": {
-   "bytes": 5233,
-   "sha256": "3142fd17aa574897716da8f0690e07f820527c070f0e1ed55ef14223d0772767"
+   "bytes": 5455,
+   "sha256": "c62b1c90c186f1a111a02f38cd10f1bec1bf6c60e10142a2cb8b8dba6f2a83d1"
+  },
+  "validation/r5/download-status.json": {
+   "bytes": 3129,
+   "sha256": "ead49709fbfc547ab3d3bd1c020cf414b4c53e31b49a9eff0d603dd2cb5e0752"
   },
   "validation/r5/splits.json": {
    "bytes": 1412,
@@ -96,12 +132,8 @@
    "sha256": "ca6ced724e8bf17b037ebfaea0aa5fbdb20c784f3e70f4e97b7009f50401bbe8"
   },
   "tools/upload-regressions-results.json": {
-   "bytes": 7466,
-   "sha256": "60d029782e697b1b3b119d81aa498d56df5080198f283185fcbd1ef498e490b5"
-  },
-  "assets/demo-videos/fishvis-scene.json": {
-   "bytes": 265918,
-   "sha256": "c83bea46901ef54c6ac5aaf34e88594891c271188fb9a99270c1aba5c6218806"
+   "bytes": 7495,
+   "sha256": "f8521c9388b3192b57704eae08e5edad573115319fbb7ee4eedf1b6d70fc7bc7"
   }
  }
 }

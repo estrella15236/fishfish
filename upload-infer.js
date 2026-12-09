@@ -41,6 +41,18 @@
 
   let detSession = null, segSession = null, legacySession = null;
   let clsSession = null, clsLabels = null, clsLoading = null;
+  // R5: optional target-domain detector for the FishVIS rectified domain.
+  let fvSession = null, fvLoading = null, detectorMode = "fishial";
+  function setDetectorMode(m) { detectorMode = m === "fishvis" ? "fishvis" : "fishial"; }
+  function ensureFishvisDetector() {
+    if (fvSession) return Promise.resolve(true);
+    if (!fvLoading) {
+      fvLoading = loadOnnx("models/fishvis-det-r5.onnx", "FishVIS 检测")
+        .then(s => { fvSession = s; return true; })
+        .catch(e => { console.warn("FishVIS 检测模型加载失败", e); fvLoading = null; return false; });
+    }
+    return fvLoading;
+  }
   let clsError = null, modelError = null;
   let arDetectors = [];   // 同时支持 DICT_ARUCO_ORIGINAL（demo/文献卡）与 ARUCO_MIP_36h12
   let detections = [];        // {x1,y1,x2,y2,score,mask,bw,bh,pxPerProto,maskX0,maskY0}
@@ -589,6 +601,31 @@
     for (const b of boxes) {
       if (keep.every(k => iou(k, b) < DET_IOU)) keep.push(b);
       if (keep.length >= 10) break;
+    }
+    return keep;
+  }
+
+  // R5 target-domain detector (YOLO11n, 1 class "fish"). Same [1,5,N] layout
+  // as the Fishial head, so the rest of the pipeline is unchanged.
+  async function detectYolo(imageData, w, h) {
+    const { data, scale, padX, padY } = letterboxRGB(imageData, w, h, DET_IMG);
+    const out = await fvSession.run({ [fvSession.inputNames[0]]: new ort.Tensor("float32", data, [1, 3, DET_IMG, DET_IMG]) });
+    const t = out[fvSession.outputNames[0]] || out.output0;
+    const N = t.dims[2], d = t.data, boxes = [];
+    for (let i = 0; i < N; i++) {
+      const score = d[4 * N + i];
+      if (score < DET_CONF) continue;
+      const cx = d[i], cy = d[N + i], bw = d[2 * N + i], bh = d[3 * N + i];
+      const x1 = (cx - bw / 2 - padX) / scale, y1 = (cy - bh / 2 - padY) / scale;
+      const x2 = (cx + bw / 2 - padX) / scale, y2 = (cy + bh / 2 - padY) / scale;
+      if (x2 - x1 < 8 || y2 - y1 < 8) continue;
+      boxes.push({ x1: Math.max(0, x1), y1: Math.max(0, y1), x2: Math.min(w, x2), y2: Math.min(h, y2), score });
+    }
+    boxes.sort((a, b) => b.score - a.score);
+    const keep = [];
+    for (const b of boxes) {
+      if (keep.every(k => iou(k, b) < DET_IOU)) keep.push(b);
+      if (keep.length >= 30) break;
     }
     return keep;
   }
@@ -1186,7 +1223,15 @@
     const w = cv.width, h = cv.height;
     const imageData = cv.getContext("2d").getImageData(0, 0, w, h);
     let dets = [];
-    if (detSession && segSession) {
+    if (detectorMode === "fishvis" && fvSession) {
+      try {
+        const boxes = await detectYolo(imageData, w, h);
+        for (const b of boxes) {
+          const d = await segmentFishial(b, cv, w, h);
+          if (d) dets.push(d);
+        }
+      } catch (e) { console.warn("FishVIS 检测推理失败", e); }
+    } else if (detSession && segSession) {
       try {
         const boxes = tiledMode ? await detectTiled(cv, 3, 0.1) : await detectFishial(imageData, w, h);
         for (const b of boxes) {
@@ -1205,6 +1250,10 @@
   async function detectBoxesOnCanvas(cv) {
     const w = cv.width, h = cv.height;
     const imageData = cv.getContext("2d").getImageData(0, 0, w, h);
+    if (detectorMode === "fishvis" && fvSession) {
+      try { return await detectYolo(imageData, w, h); }
+      catch (e) { console.warn("FishVIS 检测推理失败", e); }
+    }
     if (detSession) {
       try { return tiledMode ? await detectTiled(cv, 3, 0.1) : await detectFishial(imageData, w, h); }
       catch (e) { console.warn("Fishial 检测失败，回退旧模型", e); }
@@ -1232,7 +1281,9 @@
 
   function pipelineStatus() {
     return {
-      detector: !!(detSession || legacySession),
+      detector: detectorMode === "fishvis" ? !!fvSession : !!(detSession || legacySession),
+      fvDetector: !!fvSession,
+      detectorMode,
       classifier: !!clsSession,
       classifierError: clsError,
       modelError: modelError,
@@ -2091,7 +2142,7 @@
   }
 
   // 供演示页“用实时算法重跑”调用
-  window.FishCore = { ensureModels, ensureClassifier, classifyCrop, classifyLogits, classifyDet, speciesDecision, pipelineStatus, setTiled, qualityChecksFor, resetCalibration, detectOnCanvas, detectBoxesOnCanvas, findAruco, homographyFromRect, measure, LWR, applyHomography, solveHomography, fitRuler, traceContour, fishGeometry, shapeMetrics, detLengthMm, scaleErrorFrac };
+  window.FishCore = { ensureModels, ensureClassifier, classifyCrop, classifyLogits, classifyDet, speciesDecision, pipelineStatus, setTiled, setDetectorMode, ensureFishvisDetector, qualityChecksFor, resetCalibration, detectOnCanvas, detectBoxesOnCanvas, findAruco, homographyFromRect, measure, LWR, applyHomography, solveHomography, fitRuler, traceContour, fishGeometry, shapeMetrics, detLengthMm, scaleErrorFrac };
   window.FishUpload = {
     async loadFromUrl(url, name) {
       status.textContent = "正在载入演示视频…";
