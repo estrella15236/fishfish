@@ -82,7 +82,19 @@ as a failure rather than a success.
 - GRIIDC sample button -> `检测当前帧`: **2 entities without tiling**; with the new 3×3 tiling checkbox, **3 entities** in 16 s. The offline 4×4 + ROI analysis got 12 detections; the site path lacks the GRIIDC ROI and 4×4 grid, so it is still far below the 16-fish reference. No weight is output because there is no validated scale.
 - The tiling option is off by default; it costs about 9× the detector work.
 
-## 3. Rockfish and killifish status
+## 3. Rockfish candidate videos (official Dryad packages)
+
+Both official packages were downloaded and the candidate MOVs extracted:
+
+- BY `20150630_AM_Bucket1.m4v` (1280×720, 29.97 fps, 61.06 s, SHA-256 `4ce2032d...b867`): **2/2 fish verified** at t=10.01 s (and a second pair at t=0.00 s); no third fish in the sampled full-frame review. The whole-bucket candidate total **2.91 g is registered as a video label** (`population_membership_verified=true`).
+- CQ `20150710_AM_Bucket1.MOV` (1920×1080, 29.97 fps, 61.09 s, SHA-256 `ec98c289...3179`): **3/4 fish verified** at t=10.01/25.03/40.04/55.05 s; “Fish 4 on bottom” was not found. `population_membership_verified=false`; the 0.76 g candidate **must not** be registered.
+- CQ PM was extracted/hashed but not used for the AM roster.
+
+Per-fish species/weight is tentative for BY only (relative size: larger ~Yellowtail 57.5 mm/1.71 g, smaller ~Black 49.3 mm/1.20 g) and is **not** a verified individual mapping; no pixel-derived weight is claimed. The current Fishial detector produces only one high-confidence correct BY box (0.397) and no fish-scale CQ box; segmentation/classifier are out of domain. The roster verification is manual visual review, explicitly `detection_track_stable=false`.
+
+Evidence: `validation/rockfish-video-analysis.json`, `docs/rockfish-BY-t10-two-fish.jpg`, `docs/rockfish-CQ-t10-three-fish.jpg`, full analysis under `validation-data/rockfish/analysis/`.
+
+## 4. Killifish status
 
 - Rockfish four author CSVs verified by SHA-256. Candidate table-level totals:
   BY/20150630/Bucket1/AM = **2.91 g**; CQ/20150710/Bucket1/AM = **0.76 g**.
