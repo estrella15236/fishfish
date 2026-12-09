@@ -3,12 +3,9 @@
  "generated": "2026-12-09",
  "git": {
   "branch": "round4-fixes",
-  "commit": "0e790f4c772e37d46e7eb246132b215685f64d54",
-  "dirty": true,
-  "dirty_files": [
-   "M tools/fishvis_extract_logits_range.py",
-   "?? annotations-download.log"
-  ]
+  "commit": "4ec26ba8366e5c447cec9f7408d43969243a4c08",
+  "dirty": false,
+  "dirty_files": []
  },
  "models": {
   "detector": {
@@ -233,7 +230,21 @@
      ]
     }
    },
-   "video_status": "missing: Dryad file_stream 403; video packages 5.12-11.97 GB each; video_file_verified=false; individual_mapping_verified=false",
+   "video_status": "official BY_2/CQ_2 packages downloaded; BY_20150630_AM 2/2 fish verified -> 2.91 g whole-bucket label registered; CQ_20150710_AM 3/4 verified -> 0.76 g NOT registered; per-fish mapping tentative",
+   "videos": {
+    "BY_AM": {
+     "path": "validation-data/rockfish/videos/20150630_AM_Bucket1.m4v",
+     "sha256": "4ce2032d7e3d6fcfc51a496910d1ff28b243c152e9c0a14c25ab45035dc2b867"
+    },
+    "CQ_AM": {
+     "path": "validation-data/rockfish/videos/20150710_AM_Bucket1.MOV",
+     "sha256": "ec98c289b824c0bd9bf7f72ffbd631b8d1d49ac3c3317a8811a5f738a6d43179"
+    },
+    "CQ_PM": {
+     "path": "validation-data/rockfish/videos/20150710_PM_Bucket1.MOV",
+     "sha256": "4aada3af3f6f9a42b5a3209b4204266d7dd16cac842b4807e38f73c8477a315c"
+    }
+   },
    "candidate_videos": {
     "BY_20150630_Bucket1_AM": {
      "file": "20150630_AM_Bucket1.MOV",
@@ -267,6 +278,11 @@
     "sha256": "3043eab982e8ef75890c8bc14273a8431ddd7c35f293a99c750690b7033f775f"
    },
    "image_zip_members": 73173,
+   "pilot": {
+    "path": "site/validation/fishvis-pilot.json",
+    "bytes": 1921,
+    "sha256": "2dee095433b6c78d9c46f2b15e2319fa8dc04f515049df9eb52f4a63a13315c6"
+   },
    "api": "https://zenodo-rdm.web.cern.ch/api/records/21682300",
    "local_window": {
     "frames": 80,
