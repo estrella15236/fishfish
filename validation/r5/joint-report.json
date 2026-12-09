@@ -148,5 +148,18 @@
    "status": "blocked",
    "reason": "same Dryad large-file/account wall"
   }
+ },
+ "griidc": {
+  "auditCsv": "validation/r5/griidc-measurement-audit.csv",
+  "rows": 30,
+  "analysisFrames": 15,
+  "medianDetections": 12,
+  "referenceCount": 16,
+  "referenceTotalG": 5473.6,
+  "morphometricPredTotalG": 35073.6,
+  "morphometricAPE": 5.41,
+  "fixedMeanXMedianG": 4105.2,
+  "fixedMeanAPE": -0.25,
+  "note": "Per-track audit produced. Morphometric totals over-count fragmented tracks and are unusable; the fixed-mean baseline remains the only honest reference. No per-individual weights exist in GRIIDC."
  }
 }
