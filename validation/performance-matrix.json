@@ -1,0 +1,63 @@
+{
+ "generated": "2026-12-08T15:11:16.656Z",
+ "environment": "Windows 11, local HTTP server 127.0.0.1:8010, headless system Chrome/Edge",
+ "runs": [
+  {
+   "name": "chrome-default",
+   "upload": {
+    "modelsMsCold": 6508,
+    "classifierMsCold": 734.2000000001863,
+    "detectBoxesMs": 2510,
+    "classifyMs": [
+     1041.1000000005588,
+     1022
+    ],
+    "dets": 2
+   },
+   "live": {
+    "firstMs": 9332.099999999627,
+    "warmMs": 3577.600000000559,
+    "n": 1
+   },
+   "errors": []
+  },
+  {
+   "name": "chrome-wasm-disable-gpu",
+   "upload": {
+    "modelsMsCold": 6086.200000000186,
+    "classifierMsCold": 928,
+    "detectBoxesMs": 2643.899999999441,
+    "classifyMs": [
+     1036.300000000745,
+     1059.199999999255
+    ],
+    "dets": 2
+   },
+   "live": {
+    "firstMs": 8556.200000000186,
+    "warmMs": 3293.2000000001863,
+    "n": 1
+   },
+   "errors": []
+  },
+  {
+   "name": "edge-default",
+   "upload": {
+    "modelsMsCold": 6472.9000000003725,
+    "classifierMsCold": 859.7000000001863,
+    "detectBoxesMs": 2761.0999999996275,
+    "classifyMs": [
+     1015.2999999998137,
+     1029.699999999255
+    ],
+    "dets": 2
+   },
+   "live": {
+    "firstMs": 9724.799999999814,
+    "warmMs": 3705.7000000001863,
+    "n": 1
+   },
+   "errors": []
+  }
+ ]
+}

@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
   <title>FishFish · 浏览器内鱼体形态测量与校准生物量</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -78,6 +79,9 @@
     </div>
 
     <div id="sceneNote" class="hidden p-2.5 rounded-lg bg-sky-50/80 border border-sky-200 text-[11px] text-sky-900 leading-relaxed"></div>
+
+    <button id="btnFdweLive" type="button" class="hidden w-full py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold transition">用本机模型重新分析当前图</button>
+    <p id="fdweLiveStatus" class="hidden text-[10px] text-slate-500 leading-snug"></p>
 
     <hr class="border-slate-100" />
 
@@ -226,16 +230,40 @@ FishCore.measure(det, scale)         // Feret mm
 FishCore.classifyDet(det)            // Fishial v9.2 top-k
 FishCore.speciesDecision(probs)      // accept / unknown
 FishCore.qualityChecksFor(d, i, dets, W, H)</code></pre>
-      <p class="text-[11px] text-slate-500">分类自动接受只在 top1≥0.04、top1≥1.7×top2 且有长重参数时成立；实测精度不足，低置信保留未知。</p>
+      <p class="text-[11px] text-slate-500">分类自动接受需要 `species-support.js` 中独立验证的支持条目；目前没有通用鱼种达到 precision ≥95%，所以通用页只给候选。是否存在长重公式/直接估重模型单独判断。Ifremer 目标鱼种实测 0/49。</p>
     </div>
   </div>
 </div>
 
 <div id="toast" class="fixed bottom-4 right-4 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 bg-slate-900 text-white text-xs px-3.5 py-2.5 rounded-xl shadow-lg border border-slate-700 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-sky-400"></span><span id="toastMsg"></span></div>
 
+<!-- FishCore hidden sandbox: lets the homepage live demo reuse the same detector/classifier code as the upload page. -->
+<div id="fishcore-sandbox" style="display:none">
+  <input id="file-input" type="file" /><div id="dropzone"></div><div id="upload-workspace"></div><div id="upload-status"></div><div id="upload-results"></div>
+  <input id="upload-scrub" type="range" /><button id="upload-detect"></button><button id="upload-analyze"></button><button id="upload-analyze-local"></button><button id="upload-analyze-track"></button>
+  <input id="marker-mm" /><div id="scale-info"></div><input id="manual-mm" /><span id="manual-scale"></span><button id="manual-start"></button><button id="manual-apply"></button>
+  <input id="rect-h" /><input id="rect-w" /><input id="rect-preset" /><button id="rect-start"></button><div id="rect-info"></div><span id="rect-scale"></span>
+  <button id="ruler-start"></button><button id="ruler-done"></button><div id="ruler-list"></div><div id="ruler-info"></div><span id="ruler-scale"></span>
+  <button id="laser-auto"></button><button id="laser-manual"></button><input id="laser-mm" /><span id="laser-scale"></span><div id="laser-info"></div>
+  <button id="calib-add"></button><button id="calib-import"></button><button id="calib-export"></button><div id="calib-list"></div><div id="calib-info"></div>
+  <select id="species-select"><option value="Dicentrarchus labrax">Dicentrarchus labrax</option></select>
+  <span id="species-lwr"></span>
+  <select id="weight-model"><option value="lwr">lwr</option><option value="calibrated">calibrated</option><option value="custom">custom</option></select>
+  <span id="weight-model-note"></span><input id="custom-a" /><input id="custom-b" /><div id="custom-lwr"></div>
+  <video id="upload-video" class="hidden" muted playsinline></video><canvas id="upload-canvas" class="hidden"></canvas>
+</div>
+
 <script src="lwr-data.js"></script>
 <script src="demo-data.js"></script>
 <script src="scene-data.js"></script>
+<script src="direct-weight-data.js"></script>
+<script src="fdwe-heads.js"></script>
+<script src="vendor/ort/ort.min.js"></script>
+<script src="vendor/aruco/cv.js"></script>
+<script src="vendor/aruco/aruco.js"></script>
+<script src="species-support.js"></script>
+<script src="upload-infer.js"></script>
 <script src="workbench.js"></script>
+<script src="fdwe-live.js"></script>
 </body>
 </html>

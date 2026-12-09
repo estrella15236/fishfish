@@ -1,0 +1,642 @@
+{
+ "generated": "2026-12-08",
+ "baseline_commit": "08a6010ad9e41e7180f13eab89b95540c8408249",
+ "scope": "FishFish round 4: B01-B07 regressions, species/weight decoupling, Fishial reference comparison, FDWE automatic fixed-camera pipeline, homepage positive demo",
+ "overall_status": "partial_positive_core_demo",
+ "completed": [
+  {
+   "id": "B01",
+   "status": "fixed",
+   "evidence": "upload-workbench.js ensurePipeline loads/verifies both detector and classifier; classifier failure is surfaced as 分类模型不可用 and classifyDet is not called with an unloaded model.",
+   "test": "B01_pipeline_loads_and_reports_classifier_failure"
+  },
+  {
+   "id": "B02",
+   "status": "fixed",
+   "evidence": "qualityChecksFor receives the actual detection index and also excludes the same object by identity.",
+   "test": "B02_quality_check_uses_actual_index"
+  },
+  {
+   "id": "B03",
+   "status": "fixed",
+   "evidence": "massFor/weightFor return unavailable for a blocked detection; renderSelected shows BLOCKED; no total is produced.",
+   "test": "B03_blocked_measurement_has_no_weight"
+  },
+  {
+   "id": "B04",
+   "status": "fixed",
+   "evidence": "blocked measurements are not pushed into track measurements; the entity remains pending and the complete total stays null.",
+   "test": "B04_all_blocked_frames_not_aggregated"
+  },
+  {
+   "id": "B05",
+   "status": "fixed",
+   "evidence": "any scale mode/marker/manual-point revision increments calibVersion, clears the scale, re-measures stored detections and recomputes the summary/export.",
+   "test": "B05_scale_revision_invalidates_derived_values"
+  },
+  {
+   "id": "B06",
+   "status": "fixed",
+   "evidence": "manual species override is written to the canonical entity; the summary is always derived from current entity results.",
+   "test": "B06_manual_species_recomputes_total"
+  },
+  {
+   "id": "B07",
+   "status": "fixed",
+   "evidence": "classification uses stored off-screen best-frame canvases; after classification the video and overlay are restored to the last analysed frame.",
+   "test": "B07_seek_restores_matching_frame"
+  },
+  {
+   "id": "species_decoupling",
+   "status": "fixed",
+   "evidence": "speciesDecision no longer requires an LWR row. accepted/supported/weightEligible are separate.",
+   "test": "species_acceptance_independent_of_lwr"
+  },
+  {
+   "id": "cancellation_token",
+   "status": "implemented",
+   "evidence": "every file load and analysis increments S.task; async loops check the token before writing results."
+  },
+  {
+   "id": "unified_export",
+   "status": "implemented",
+   "evidence": "JSON and CSV exports both derive from the same entity results and summary."
+  },
+  {
+   "id": "official_fishial_comparison",
+   "status": "done",
+   "evidence": "Official v9.2 package + EMA + database retrieval vs parallel FC vs site ONNX on 15 bass crops and 49 Ifremer T. trachurus crops. Bass: retrieval 1/15, FC 9/15, ONNX 8/15. Ifremer: 0/49 for all three."
+  },
+  {
+   "id": "fdwe_checkpoint_diagnostic",
+   "status": "done_negative",
+   "evidence": "Released Detection-Weight2.pt loads with nc=9,no=15 but produces 0.87-0.89 confidence plaice on constant grey images, near-zero objectness/class scores at GT fish, and all 57 BN counters are 1. It is not usable as the paper model without the authors' missing training/inference code or a corrected release. We do not claim reproduction. A brute-force search over 110 objectness/weight channel assignments found no layout with objectness>=0.5 or class top1>0.5 at ground-truth fish; the standard box/objectness/class/weight-last layout has objectness mean 4.6e-5, class top1 5.9% (median rank 5), weight MAPE 224%."
+  },
+  {
+   "id": "upload_fdwe_mode",
+   "status": "done_in_domain",
+   "evidence": "Upload page has a 估重域 selector. In FDWE mode the 639 logits are also passed to the FDWE linear heads; the 2-fish example accepts 2/2 species and gives 351 g total vs 430 g true (-18.4%). General mode remains candidate-only."
+  },
+  {
+   "id": "species_support_gate",
+   "status": "done",
+   "evidence": "species-support.js gates general FC acceptance on independently validated entries. No general FC class currently meets precision>=95%, so the general page does not auto-accept unvalidated species; LWR availability remains a separate field."
+  },
+  {
+   "id": "ifremer_zero49_root_cause",
+   "status": "diagnosed",
+   "evidence": "100 T. trachurus crops: FC top1 0/100, top5 8/100, median correct rank 38; complete interior 0/84 top1, 7/84 top5, median rank 35; original-resolution crops median rank 22 but still 0 top1; expanded crops worse (median 81). Top1 confusion is other carangids (Decapterus macarellus 19, Selar crumenophthalmus 13, Seriola dumerili 11, Trachurus novaezelandiae 4, T. symmetricus 3). Official retrieval selected T. trachurus in only 1/100 crops; database has 20 T. trachurus embeddings, 0 Sardina/Engraulis embeddings; Sardina/Engraulis are absent from the 639 FC vocabulary. Clip vs original correlation 0.968 with uniform scale, so this is not box misalignment.",
+   "file": "ifremer-zero49-diagnostic.json"
+  },
+  {
+   "id": "batch_error_decomposition",
+   "status": "done",
+   "evidence": "Per batch: pred_total-true_total = matched_error + false_positive_pred - missed_true. Mean per batch: matched error +0.39 g signed (2.7% of true total), false-positive predicted mass 29.4 g (10.3%), missed true mass 89.3 g (28.4%). The dominant complete-batch error is missed fish, not the weight regressor.",
+   "file": "fdwe-error-decomposition.json"
+  },
+  {
+   "id": "ifremer_identity_metrics",
+   "status": "done",
+   "evidence": "Precomputed Ifremer scene vs GT tracks: 2007 GT detections, 911 predicted, 573 matched; recall 28.6%, precision 62.9%, IDF1 30.1%, IDP 48.2%, IDR 21.9%, MOTA 9.1%, 53 ID switches; 62 GT IDs vs 123 predicted IDs; 2.13 predicted IDs per matched GT, 23/47 matched GT IDs fragmented.",
+   "file": "ifremer-identity-report.json"
+  },
+  {
+   "id": "ifremer_targeted_training",
+   "status": "done_same_session",
+   "evidence": "Track-level temporal split (train <55 s, val 55-60 s, test 60-70 s; no track crosses a split): baseline Fishial raw top1 0/353; targeted 639-logit linear head top1 90.4%, top5 100%, accepted coverage 78.2%, accepted precision 98.6% at val-selected threshold 0.94. Per class: T. trachurus F1 96.6%, Sardina F1 45.8%, Engraulis F1 53.3%. Same-session targeted training, not cross-session generalization.",
+   "file": "ifremer-targeted-training.json"
+  },
+  {
+   "id": "clean_validation_protocol",
+   "status": "done",
+   "evidence": "FDWE heads refit under a clean protocol: fit on train only, select C/alpha/acceptance threshold/q90 on val, evaluate test once; then refit on train+val with frozen hyperparameters. Locked train-only test: species top1 91.4%, accepted precision 94.6% (coverage 94.4%), weight MAPE 23.0%, batch MAE 17.5%, interval90 coverage 88.8%. Deployment refit test: species top1 92.4%, accepted precision 93.2% (coverage 97.0%), weight MAPE 21.4%, batch MAE 15.8%, interval90 coverage 90.9%. No parameter was selected on test.",
+   "file": "fdwe-protocol-report.json"
+  },
+  {
+   "id": "cross_device_performance",
+   "status": "done",
+   "evidence": "Chrome default, Chrome --disable-gpu (WASM), and Edge in fresh contexts. Cold models 6.1-6.5 s, classifier 0.7-0.9 s, detect boxes 2.5-2.8 s, classify 639 logits 1.0 s, FDWE live first 8.6-9.7 s / warm 3.3-3.7 s. Chrome and Edge are similar; the WebGPU flag did not show a clear advantage in this build.",
+   "file": "performance-matrix.json"
+  },
+  {
+   "id": "fdwe_auto_pipeline",
+   "status": "done_in_domain",
+   "evidence": "Fishial detector boxes -> Fishial v9.2 639-d logits -> 9-class species head + log-weight head. Clean protocol (train-only fit, val-selected C/alpha/threshold/q90, test once): species top1 91.4%, accepted precision 94.6% at 94.4% coverage; weight MAPE 23.0%, MAE 29.8 g, batch MAE 17.5%. Deployment train+val refit: top1 92.4%, accepted precision 93.2% at 97.0% coverage; weight MAPE 21.4%, batch 15.8%. End-to-end with Fishial detector boxes: recall 58.4%, precision 83.9%, species top1 92.2%, weight MAPE 26.9%, batch MAE 28.4%."
+  },
+  {
+   "id": "homepage_positive_demo",
+   "status": "done",
+   "evidence": "First homepage scene is FDWE: 10 real test images, 15 automatic entities, precomputed and live. Live first image: 2/2 accepted, live MAPE 14.1% (grey gurnard 121 vs 135 g, turbot 242 vs 295 g); gallery precomputed MAPE 28.9%; upload FDWE mode on the same image gives 2/2 accepted and 351 g vs 430 g total (-18.4%). Truth is copied only after prediction for scoring."
+  },
+  {
+   "id": "public_video_integration",
+   "status": "done",
+   "evidence": "FishVIS 10 s and GRIIDC 15 s videos wired into the homepage and the upload FishCore entry. FishVIS scene: 16 model tracks / 14 official objects, 15 matched, 2/15 top-1, 0 accepted, no weight. GRIIDC scene: 4x4 tiled model, median 12/16 count coverage, fixed-mean total 4105.2 g vs 5473.6 g (-25%), morphology invalid, species unknown."
+  },
+  {
+   "id": "rockfish_by_verified",
+   "status": "whole_bucket_verified",
+   "evidence": "Official BY_2 package video 20150630_AM_Bucket1.m4v (1280x720, 29.97 fps, 61.06 s) shows 2/2 distinct fish simultaneously at t=10.01 s; no third fish. Candidate whole-bucket total 2.91 g (1.71 + 1.20) is registered with population_membership_verified=true. Per-fish species/weight is tentative only (relative size), no pixel weight. Current Fishial detector produced only one high-confidence correct fish box (0.397) and one very low (0.022); most high scores were rocks/bucket/kelp.",
+   "file": "validation/rockfish-video-analysis.json"
+  },
+  {
+   "id": "rockfish_cq_unverified",
+   "status": "not_verified",
+   "evidence": "Official CQ_2 video 20150710_AM_Bucket1.MOV (1920x1080, 29.97 fps, 61.09 s) shows only 3/4 fish at t=10.01/25.03/40.04/55.05 s; “Fish 4 on bottom” not found. population_membership_verified=false; 0.76 g must not be registered. No per-fish species/weight claim.",
+   "file": "validation/rockfish-video-analysis.json"
+  },
+  {
+   "id": "fishvis_full_manifest",
+   "status": "done",
+   "evidence": "Official v1.02 annotations extracted and verified: 8 runs, 3,228 track objects; unique run_01 1,507 objects; 20 classes. Batch-held-out split train batch_01-02 (759), val batch_03 (356), test batch_04 (392); run_02 excluded as repeated physical fish. Unseen test classes used as unknown negatives.",
+   "file": "validation/fishvis-split.json"
+  },
+  {
+   "id": "fishvis_pilot",
+   "status": "pilot",
+   "evidence": "Batch_01 (319 train) -> batch_02 (343 test), one best frame per object, 639 logits logistic regression: test top-1 68.2%, train 100% (overfit), unseen-class auto-accept 43.3% at 0.8. Per-class F1: cod 0.84, dab 0.82, plaice 0.80, whiting 0.60; herring/haddock weak. Pilot only; full batch_03 validation/batch_04 test and threshold calibration remain.",
+   "file": "validation/fishvis-pilot.json"
+  },
+  {
+   "id": "killifish_preview_pairs",
+   "status": "preview_only",
+   "evidence": "15 names / 30 pre-post videos paired from the official partial CSV/manifest; Wgtg/TLmm preserved; mirror/entity=1/split rules prepared. Full video package (14 GB, file ID 3967941) and full CSVs (3967942/3967943) are not local; no video-level claim.",
+   "file": "validation/killifish-pairing-preview.json"
+  }
+ ],
+ "not_met": [
+  "General-domain automatic species recognition is still not solved. On 100 Ifremer T. trachurus crops the FC head is 0/100 top-1 and 8/100 top-5 (median rank 38); original-resolution crops improve the median rank to 22 but not top-1. The failure is fine-grained carangid confusion plus missing Sardina/Engraulis classes, not box misalignment. The same-session targeted head improves to 90.4% top1 / 98.6% accepted precision at 78.2% coverage, but cross-session generalization is NOT tested.",
+  "FDWE end-to-end detection recall is 58.4% (precision 83.9%); missed fish dominate the batch error. Complete-batch MAE is 28.4% (P90 55.1%, signed bias -15.3%). Per-batch decomposition: matched error +0.39 g (2.7%), false-positive predicted mass 29.4 g (10.3%), missed true mass 89.3 g (28.4%).",
+  "FDWE end-to-end per-fish weight MAPE is 26.9% (matched, detector boxes), above the suggested <=25%. The locked train-only GT-box result is 23.0% MAPE and 17.5% batch MAE.",
+  "The 90% interval calibrated on val covers 88.8% of locked GT-box test residuals, but only 82.6% of end-to-end matched detector-box residuals. Deployment refit GT-box coverage is 90.9%, but that refit uses val for fitting and is optimistic. The interval is not yet calibrated for real detector-box errors.",
+  "Identity tracking is weak: IDF1 30.1%, MOTA 9.1%, 53 ID switches, 2.13 predicted IDs per matched GT, 23/47 matched GT IDs fragmented. 62 GT track IDs vs 123 predicted tracklets.",
+  "The released FDWE Detection-Weight2.pt could not be reproduced: constant-image high-confidence detections, near-zero objectness at GT fish, BN counters all 1, and no sane channel layout among 110 tried. The positive FDWE result uses a separately trained, documented linear baseline.",
+  "The Ifremer targeted head is same-session only. A cross-session/camera test set is required before any deployment claim.",
+  "15 s/60 s was met on this development machine (41.2 s), but the cross-device matrix only covers Chrome and Edge on one Windows host; Firefox/Safari/mobile and real network cold start are not tested.",
+  "Rockfish CQ 20150710 AM: only 3/4 fish verified; the 0.76 g whole-bucket label is not registered. Rockfish BY per-fish species/weight mapping remains tentative and the Fishial detector/segmenter/classifier fail on these top-down juvenile videos; a target-domain detector is required.",
+  "FishVIS full-split target-domain training is not complete: only a batch_01→02 pilot (68.2% top-1, overfit, 43.3% unknown false accept) is available; batch_03 validation/batch_04 test and threshold calibration remain. Killifish full videos/CSVs are still missing (Dryad 403)."
+ ],
+ "metrics": {
+  "regressions": {
+   "allPassed": true,
+   "cases": 9,
+   "file": "upload-regressions-results.json"
+  },
+  "classifier_reference": {
+   "bass_n": 15,
+   "bass_official_retrieval_top1": 1,
+   "bass_official_fc_top1": 9,
+   "bass_site_onnx_top1": 8,
+   "ifremer_n": 49,
+   "ifremer_official_retrieval_top1": 0,
+   "ifremer_official_fc_top1": 0,
+   "ifremer_site_onnx_top1": 0,
+   "file": "fishial-classifier-comparison.json"
+  },
+  "fdwe_gt_boxes": {
+   "protocol": "locked train-only fit; C/alpha/threshold/q90 selected on val; test evaluated once",
+   "species_top1": 0.9137055837563451,
+   "accepted_precision": 0.946236559139785,
+   "accepted_coverage": 0.9441624365482234,
+   "weight_mape": 0.2299025057688334,
+   "weight_mae_g": 29.775987230668083,
+   "batch_mae_rel": 0.17504031286859958,
+   "batch_p90_rel": 0.3508368353682619,
+   "interval90_coverage": 0.8883248730964467,
+   "deployment_refit_test": {
+    "species_top1": 0.9238578680203046,
+    "accepted_precision": 0.9319371727748691,
+    "accepted_coverage": 0.9695431472081218,
+    "weight_mape": 0.21355363757965917,
+    "weight_mae_g": 28.504114484427507,
+    "batch_mae_rel": 0.1578445862614262,
+    "batch_p90_rel": 0.3318948666000179,
+    "interval90_coverage": 0.9086294416243654
+   },
+   "file": "fdwe-protocol-report.json"
+  },
+  "fdwe_end_to_end_fishial_detector": {
+   "n_images": 99,
+   "n_gt": 197,
+   "n_det": 137,
+   "n_matched": 115,
+   "recall": 0.5838,
+   "precision": 0.8394,
+   "species_top1_matched": 0.9217391304347826,
+   "weight_mape_matched": 0.2695,
+   "weight_mae_matched_g": 40.0,
+   "batch_mae_rel": 0.2844,
+   "batch_p90_rel": 0.5515,
+   "batch_bias": -0.1535,
+   "file": "fdwe-e2e-report.json",
+   "species_accept_threshold": 0.8,
+   "species_accepted_matched": 109,
+   "species_accepted_coverage_matched": 0.9478260869565217,
+   "species_accepted_precision_matched": 0.9357798165137615,
+   "interval90_coverage_matched": 0.8260869565217391
+  },
+  "detection_sweep": {
+   "baseline_conf025": {
+    "recall": 0.5888,
+    "precision": 0.8467
+   },
+   "conf010": {
+    "recall": 0.6144,
+    "precision": 0.7764
+   },
+   "conf005": {
+    "recall": 0.6447,
+    "precision": 0.7299
+   },
+   "tile2_conf025": {
+    "recall": 0.6746,
+    "precision": 0.5707
+   },
+   "tile2_conf010": {
+    "recall": 0.6853,
+    "precision": 0.486
+   },
+   "deployed": "conf 0.25, no tiling (precision-oriented)",
+   "file": "fishial-detection-sweep.json"
+  },
+  "performance": {
+   "environment": "Windows 11, Chrome headless, ONNX Runtime Web WASM (WebGPU exposed), local HTTP server",
+   "models_load_ms": 2334,
+   "classifier_load_ms": 291,
+   "fdwe_live_image_warm_ms": [
+    1461,
+    1501
+   ],
+   "fdwe_live_image_first_ms": 4254,
+   "upload_detect_boxes_ms": 1033,
+   "upload_classify_639_ms": 344,
+   "upload_detect_seg_ms": 2173,
+   "ifremer_10s_12samples_s": 46.8,
+   "aruco_5s_10samples_s": 25.9,
+   "target_15s_60s": "met on this development machine (15 s, 12 samples: 41.2 s). Cross-device matrix in performance-matrix.json; no production guarantee.",
+   "ifremer_15s_12samples_s": 41.2,
+   "cross_device_matrix": {
+    "file": "performance-matrix.json",
+    "runs": [
+     {
+      "name": "chrome-default",
+      "upload": {
+       "modelsMsCold": 6508,
+       "classifierMsCold": 734.2000000001863,
+       "detectBoxesMs": 2510,
+       "classifyMs": [
+        1041.1000000005588,
+        1022
+       ],
+       "dets": 2
+      },
+      "live": {
+       "firstMs": 9332.099999999627,
+       "warmMs": 3577.600000000559,
+       "n": 1
+      },
+      "errors": []
+     },
+     {
+      "name": "chrome-wasm-disable-gpu",
+      "upload": {
+       "modelsMsCold": 6086.200000000186,
+       "classifierMsCold": 928,
+       "detectBoxesMs": 2643.899999999441,
+       "classifyMs": [
+        1036.300000000745,
+        1059.199999999255
+       ],
+       "dets": 2
+      },
+      "live": {
+       "firstMs": 8556.200000000186,
+       "warmMs": 3293.2000000001863,
+       "n": 1
+      },
+      "errors": []
+     },
+     {
+      "name": "edge-default",
+      "upload": {
+       "modelsMsCold": 6472.9000000003725,
+       "classifierMsCold": 859.7000000001863,
+       "detectBoxesMs": 2761.0999999996275,
+       "classifyMs": [
+        1015.2999999998137,
+        1029.699999999255
+       ],
+       "dets": 2
+      },
+      "live": {
+       "firstMs": 9724.799999999814,
+       "warmMs": 3705.7000000001863,
+       "n": 1
+      },
+      "errors": []
+     }
+    ]
+   }
+  },
+  "checkpoint": {
+   "sha256": "92f858b2753820447e0950607a152f6a1951bfc9ca52f4818d88e45a664ed1e8",
+   "constant_image_max_score": [
+    0.892,
+    0.883,
+    0.869
+   ],
+   "constant_image_class": "plaice",
+   "bn_counters_unique": [
+    1.0
+   ],
+   "file": "fdwe-checkpoint-diagnostic.json"
+  },
+  "upload_fdwe_example": {
+   "image": "2021_04_01_wageningen_1314",
+   "n": 2,
+   "accepted": 2,
+   "pred_total_g": 351,
+   "true_total_g": 430,
+   "rel_err": -0.184
+  },
+  "fdwe_error_decomposition": {
+   "matched_error_g_mean": 0.3864994786505411,
+   "matched_error_rel_mean": 0.026812004948088216,
+   "false_positive_pred_g_mean": 29.413512373937696,
+   "false_positive_rel_mean": 0.10328294220857737,
+   "missed_true_g_mean": 89.3030303030303,
+   "missed_true_rel_mean": 0.28359007885075965,
+   "signed_batch_rel_mean": -0.1534951316940941,
+   "abs_batch_rel_mean": 0.28435364815771685,
+   "abs_batch_rel_p90": 0.5514678825450957,
+   "counts": {
+    "n_gt": 197,
+    "n_det": 137,
+    "n_matched": 115,
+    "n_fp": 22,
+    "n_missed": 82
+   },
+   "identity_max_abs_residual": 9.237055564881302e-14,
+   "file": "fdwe-error-decomposition.json"
+  },
+  "ifremer_identity": {
+   "n_frames": 100,
+   "n_gt_detections": 2007,
+   "n_pred_detections": 911,
+   "matched": 573,
+   "recall": 0.28550074738415543,
+   "precision": 0.6289791437980241,
+   "idf1": 0.3008910212474297,
+   "idp": 0.4818880351262349,
+   "idr": 0.21873442949676133,
+   "mota": 0.09068261086198304,
+   "id_switches": 53,
+   "gt_ids": 62,
+   "pred_ids": 123,
+   "fragmentation": {
+    "mean_pred_ids_per_gt": 2.127659574468085,
+    "gt_with_multiple_pred_ids": 23,
+    "n_gt_with_matches": 47
+   },
+   "species_coverage": {
+    "trachurus_trachurus": {
+     "matched": 537,
+     "gt": 1869,
+     "recall": 0.28731942215088285
+    },
+    "sardina_pilchardus": {
+     "matched": 27,
+     "gt": 70,
+     "recall": 0.38571428571428573
+    },
+    "engraulis_encrasicolus": {
+     "matched": 9,
+     "gt": 68,
+     "recall": 0.1323529411764706
+    }
+   },
+   "file": "ifremer-identity-report.json"
+  },
+  "ifremer_zero49": {
+   "all": {
+    "n": 100,
+    "fc_top1": 0,
+    "fc_top5": 8,
+    "fc_median_rank": 38.0,
+    "retrieval_top1": 0,
+    "retrieval_true_selected": 1,
+    "original_top1": 0,
+    "original_median_rank": 36.0,
+    "expanded_top1": 0,
+    "expanded_median_rank": 81.0
+   },
+   "complete_interior": {
+    "n": 84,
+    "fc_top1": 0,
+    "fc_top5": 7,
+    "fc_median_rank": 35.0,
+    "retrieval_top1": 0,
+    "retrieval_true_selected": 1,
+    "original_top1": 0,
+    "original_median_rank": 22.0,
+    "expanded_top1": 0,
+    "expanded_median_rank": 64.5
+   },
+   "large": {
+    "n": 98,
+    "fc_top1": 0,
+    "fc_top5": 8,
+    "fc_median_rank": 37.5,
+    "retrieval_top1": 0,
+    "retrieval_true_selected": 1,
+    "original_top1": 0,
+    "original_median_rank": 34.0,
+    "expanded_top1": 0,
+    "expanded_median_rank": 77.5
+   },
+   "touches_edge": {
+    "n": 16,
+    "fc_top1": 0,
+    "fc_top5": 1,
+    "fc_median_rank": 214.0,
+    "retrieval_top1": 0,
+    "retrieval_true_selected": 0,
+    "original_top1": 0,
+    "original_median_rank": 232.5,
+    "expanded_top1": 0,
+    "expanded_median_rank": 230.5
+   },
+   "top1_distribution": [
+    [
+     "Decapterus macarellus",
+     19
+    ],
+    [
+     "Selar crumenophthalmus",
+     13
+    ],
+    [
+     "Seriola dumerili",
+     11
+    ],
+    [
+     "Mugil cephalus",
+     9
+    ],
+    [
+     "Caranx crysos",
+     6
+    ],
+    [
+     "Pomatomus saltatrix",
+     4
+    ],
+    [
+     "Trachurus novaezelandiae",
+     4
+    ],
+    [
+     "Ariopsis felis",
+     4
+    ],
+    [
+     "Clupea harengus",
+     3
+    ],
+    [
+     "Scomber japonicus",
+     3
+    ],
+    [
+     "Trachurus symmetricus",
+     3
+    ],
+    [
+     "Sphyraena barracuda",
+     2
+    ]
+   ],
+   "file": "ifremer-zero49-diagnostic.json"
+  },
+  "ifremer_targeted_training": {
+   "split": "same-session track-level: train <55 s, val 55-60 s, test 60-70 s; no track crosses a split",
+   "selection": {
+    "C": 0.03,
+    "cw": "None",
+    "val_top1": 0.85,
+    "val_top5": 1.0,
+    "val_th": 0.94,
+    "val_cov": 0.54,
+    "val_prec": 0.9629629629629629
+   },
+   "test": {
+    "n": 353,
+    "top1": 0.9036827195467422,
+    "top5": 1.0,
+    "accepted_n": 276,
+    "accepted_coverage": 0.7818696883852692,
+    "accepted_precision": 0.9855072463768116,
+    "per_class": {
+     "trachurus_trachurus": {
+      "n": 298,
+      "precision": 0.9396825396825397,
+      "recall": 0.9932885906040269,
+      "f1": 0.965742251223491
+     },
+     "sardina_pilchardus": {
+      "n": 22,
+      "precision": 0.4230769230769231,
+      "recall": 0.5,
+      "f1": 0.4583333333333333
+     },
+     "engraulis_encrasicolus": {
+      "n": 33,
+      "precision": 1.0,
+      "recall": 0.36363636363636365,
+      "f1": 0.5333333333333333
+     }
+    },
+    "confusion_matrix": [
+     [
+      296,
+      2,
+      0
+     ],
+     [
+      11,
+      11,
+      0
+     ],
+     [
+      8,
+      13,
+      12
+     ]
+    ],
+    "baseline_fishial_raw": {
+     "top1": 0.0,
+     "top5": 0.0
+    }
+   },
+   "note": "Targeted same-session training. Not a cross-session generalization claim. Test was evaluated once after C/class-weight/threshold selection on val.",
+   "file": "ifremer-targeted-training.json"
+  },
+  "rockfish_video": {
+   "by_verified": true,
+   "by_total_g": 2.91,
+   "cq_verified": false,
+   "cq_candidate_total_g": 0.76,
+   "detector_failed": true,
+   "per_fish_mapping": "tentative BY only",
+   "file": "validation/rockfish-video-analysis.json"
+  },
+  "fishvis": {
+   "full_objects": 3228,
+   "unique_run01": 1507,
+   "split": {
+    "train": 759,
+    "val": 356,
+    "test": 392
+   },
+   "pilot_test_top1": 0.682,
+   "pilot_train_acc": 1.0,
+   "pilot_unknown_false_accept_0_8": 0.4333,
+   "file": "validation/fishvis-pilot.json"
+  },
+  "public_videos": {
+   "fishvis_top1_matched": "2/15",
+   "fishvis_accepted": 0,
+   "griidc_median_count": 12,
+   "griidc_reference_count": 16,
+   "griidc_fixed_mean_total_g": 4105.2,
+   "griidc_reference_total_g": 5473.6,
+   "griidc_morphology_invalid": true
+  }
+ },
+ "artifacts": {
+  "homepage_live_module": "fdwe-live.js",
+  "fdwe_heads": "fdwe-heads.js",
+  "direct_weight_table": "direct-weight-data.js",
+  "precomputed_scene": "assets/fdwe/scene-fdwe.json",
+  "regression_test": "../tests/upload-regressions.test.cjs",
+  "official_reference_reimplementation": "../tools/fishial_reference.py",
+  "fdwe_checkpoint_loader": "../tools/fdwe_infer.py",
+  "fdwe_heads_training": "../tools/export_fdwe_heads.py",
+  "fdwe_e2e_eval": "../tools/eval_fdwe_e2e.py",
+  "ifremer_zero49_diagnostic": "validation/ifremer-zero49-diagnostic.json",
+  "ifremer_zero49_montage": "validation/ifremer-zero49-montage.jpg",
+  "ifremer_identity": "validation/ifremer-identity-report.json",
+  "ifremer_targeted_training": "validation/ifremer-targeted-training.json",
+  "ifremer_targeted_head": "validation/ifremer-heads.js",
+  "fdwe_error_decomposition": "validation/fdwe-error-decomposition.json",
+  "fdwe_protocol": "validation/fdwe-protocol-report.json",
+  "performance_matrix": "validation/performance-matrix.json",
+  "fdwe_layout_search": "validation/fdwe-layout-search.json"
+ },
+ "honesty_notes": [
+  "No true species/weight is read by the detector/classifier/regressor. Truth is copied only after prediction for scoring/display.",
+  "The FDWE positive demo is a fixed-camera in-domain result; it is not presented as generalization to arbitrary underwater video.",
+  "The Ifremer scene remains a detection/tracking/classifier-candidate demo with no physical scale and no weight.",
+  "The paper's FDWE metrics are not claimed as site metrics; the site's metrics are independently computed on the official test split."
+ ]
+}

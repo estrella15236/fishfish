@@ -7,6 +7,19 @@ window.FISHFISH_DEMO = {
   modelNote: "鱼种默认自动识别，低置信保留未知并可人工修正；本站自动完成鱼体检测、分割、测长与估重",
 
   scenes: [
+    // ---------- 场景一（主）：FDWE 固定机位自动鱼种 + 逐鱼估重 ----------
+    {
+      id: "fdwe",
+      type: "gallery",
+      sceneKey: "fdwe",
+      name: "自动鱼种 + 逐鱼估重 · FDWE 实称对照",
+      tag: "真实图像 · 固定传送带机位 · 自动检测/鱼种/逐鱼重量 · 预计算 + 一键本机重跑 · CC BY 4.0",
+      poster: "assets/fdwe/2021_04_01_wageningen_1314_rgb.jpg",
+      speciesZh: "9 种北海鱼",
+      note: "FDWE（Sokolova et al. 2023，CC BY 4.0）官方 test 划分的 10 张图。自动流程：Fishial 检测框 → Fishial v9.2 639 维 logits → 在 FDWE train+val 上拟合的 9 类线性鱼种头与 log 体重头。真值鱼种/实称只用于评分，不进入推理。固定机位直接估重在 test 上逐鱼 MAPE 21.4%（GT 框）／本页检测框条件约 26.9%；完整批次 MAE 15.8%／28.4%。这不是任意水下场景的泛化指标。"
+    },
+
+
     // ---------- 场景一（主）：IFREMER 拖网甲板真实多鱼种视频 ----------
     {
       id: "ifremer",
@@ -22,18 +35,32 @@ window.FISHFISH_DEMO = {
       speciesZh: "拖网鱼群（多鱼种）",
       note: "Ifremer Game of Trawls / FishTrack23（Dawkins et al.，CC BY 4.0）原片 55–70 秒段的 60–70 秒，裁剪为 10 秒、10 fps、1280×720。数据集标注含竹荚鱼（Trachurus trachurus）/沙丁鱼/鳀鱼；本场景只展示检测、跟踪与自动鱼种，不显示体重（无物理尺度）。"
     },
-    // ---------- 场景一（主）：FDWE 测试集估重对照 ----------
+    // ---------- 场景二：FishVIS 多物种真实视频 ----------
     {
-      id: "fdwe",
-      type: "gallery",
-      sceneKey: "fdwe",
-      name: "估重对照 · FDWE 测试集",
-      tag: "预计算 · 本站算法逐帧输出（非实时） · 9 鱼种 · CC BY 4.0",
-      poster: "assets/fdwe/2021_04_01_wageningen_1346_rgb.jpg",
-      speciesZh: "9 个鱼种",
-      images: []
+      id: "fishvis",
+      type: "frames",
+      sceneKey: "fishvis",
+      name: "多物种真实视频 · FishVIS v1.02",
+      tag: "真实连续帧 · 8 fps · 7 鱼种 + 1 鱿鱼 · 官方标签参考 · 无重量真值",
+      src: "assets/demo-videos/fishvis-multispecies-10s.mp4",
+      poster: "assets/demo-videos/fishvis-poster.jpg",
+      fps: 8,
+      speciesZh: "7 鱼种 + 1 鱿鱼",
+      note: "FishVIS v1.02 原始窗口 2532–2611（80 帧，8 fps，10 秒），官方标注含 14 个对象、7 鱼种和 1 欧洲鱿鱼。模型结果来自当前 Fishial 检测/跟踪/分类；官方标签只作参考层。该数据没有实称重量，也没有可用物理尺度，因此只展示物种候选、检测/身份和官方长度参考，不显示模型体重。"
     },
-
+    // ---------- 场景三：GRIIDC 封闭水池多鱼 ----------
+    {
+      id: "griidc",
+      type: "frames",
+      sceneKey: "griidc",
+      name: "封闭水池计数 · GRIIDC 鲯鳅",
+      tag: "真实 15 秒 · 封闭水池 16 尾参考 · 模型检测/跟踪/计数 · 参考总重 5473.6 g",
+      src: "assets/demo-videos/griidc-mahi-15s.mp4",
+      poster: "assets/demo-videos/griidc-poster.png",
+      fps: 1,
+      speciesZh: "鲯鳅 Coryphaena hippurus",
+      note: "GRIIDC GOPR0080 原片 15–30 秒。参考：A 组 16 尾，同批实称组均值重建 5473.6 g（8×328.5 + 8×355.7），仅用于评估。模型用 4×4 分块检测 + ROI + 当前跟踪器，在 15 个 1 fps 分析帧上运行；物种分类器在俯拍鲯鳅上失效，因此物种保留未知。计数语义为封闭水池库存；未测到全部鱼时只输出已测数量、覆盖率和小计，不冒充完整总重。"
+    },
     // ---------- 场景二：合成 ArUco 视频 ----------
     {
       id: "synthetic",

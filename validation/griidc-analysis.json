@@ -1,0 +1,1166 @@
+{
+ "video": "D:/fishfish/validation-data/griidc/griidc-15-30s-5fps.mp4",
+ "n_analysis_frames": 15,
+ "median_detections_per_frame": 12.0,
+ "unique_tracks_ge2": 30,
+ "valid_weight_tracks": 29,
+ "weight_output_rate": 0.9666666666666667,
+ "pred_total_g": 35073.6257021618,
+ "reference_total_g": 5473.6,
+ "reference_count": 16,
+ "reference_group_mean_g": 342.1,
+ "total_rel_error": 5.40778019989802,
+ "fixed_mean_x_median_count_g": 4105.200000000001,
+ "fixed_mean_x_unique_tracks_g": 10263.0,
+ "scale_mm_per_px": 4.167,
+ "lwr": {
+  "species": "Coryphaena hippurus",
+  "a": 0.018,
+  "b": 2.85,
+  "length_type": "FL",
+  "source": "Gatt et al. 2015"
+ },
+ "tracks": [
+  {
+   "trackId": 6,
+   "frames": 3,
+   "first": 0.0,
+   "last": 3.0,
+   "bestT": 3.0,
+   "box": [
+    912.2015380859375,
+    461.6015625,
+    1010.7047119140625,
+    496.44842529296875
+   ],
+   "score": 0.5419921875,
+   "FL_cm": 42.84015026550293,
+   "weight_g": 805.4671143905426,
+   "species_top5": [
+    {
+     "name": "Anguilla rostrata",
+     "prob": 0.1607426553964615
+    },
+    {
+     "name": "Anguilla anguilla",
+     "prob": 0.08802524954080582
+    },
+    {
+     "name": "Silurus glanis",
+     "prob": 0.022041156888008118
+    },
+    {
+     "name": "Strongylura marina",
+     "prob": 0.01769043691456318
+    },
+    {
+     "name": "Conger conger",
+     "prob": 0.014107483439147472
+    }
+   ]
+  },
+  {
+   "trackId": 8,
+   "frames": 2,
+   "first": 0.0,
+   "last": 2.0,
+   "bestT": 0.0,
+   "box": [
+    587.6671752929688,
+    914.2054443359375,
+    673.5703125,
+    965.8195190429688
+   ],
+   "score": 0.509765625,
+   "FL_cm": 48.265659166717526,
+   "weight_g": 1131.4659633705023,
+   "species_top5": [
+    {
+     "name": "Pomatomus saltatrix",
+     "prob": 0.1600007861852646
+    },
+    {
+     "name": "Seriola dumerili",
+     "prob": 0.02201220393180847
+    },
+    {
+     "name": "Caranx hippos",
+     "prob": 0.013598794117569923
+    },
+    {
+     "name": "Mugil cephalus",
+     "prob": 0.012747525237500668
+    },
+    {
+     "name": "Caranx crysos",
+     "prob": 0.011917730793356895
+    }
+   ]
+  },
+  {
+   "trackId": 9,
+   "frames": 2,
+   "first": 0.0,
+   "last": 1.0,
+   "bestT": 1.0,
+   "box": [
+    559.7109375,
+    827.2359619140625,
+    635.3765869140625,
+    884.7890625
+   ],
+   "score": 0.68994140625,
+   "FL_cm": 44.71645112457275,
+   "weight_g": 910.1320171376435,
+   "species_top5": [
+    {
+     "name": "Channa micropeltes",
+     "prob": 0.021403130143880844
+    },
+    {
+     "name": "Sphyraena barracuda",
+     "prob": 0.013664144091308117
+    },
+    {
+     "name": "Platycephalus fuscus",
+     "prob": 0.011920000426471233
+    },
+    {
+     "name": "Menticirrhus saxatilis",
+     "prob": 0.010248890146613121
+    },
+    {
+     "name": "Lepisosteus osseus",
+     "prob": 0.010007868520915508
+    }
+   ]
+  },
+  {
+   "trackId": 14,
+   "frames": 2,
+   "first": 1.0,
+   "last": 3.0,
+   "bestT": 3.0,
+   "box": [
+    532.6077880859375,
+    760.517578125,
+    634.9171752929688,
+    790.5574340820312
+   ],
+   "score": 0.54833984375,
+   "FL_cm": 43.47495395507812,
+   "weight_g": 839.951147263441,
+   "species_top5": [
+    {
+     "name": "Poecilia reticulata",
+     "prob": 0.025330543518066406
+    },
+    {
+     "name": "Gasterosteus aculeatus",
+     "prob": 0.02388863079249859
+    },
+    {
+     "name": "Channa striata",
+     "prob": 0.01747038960456848
+    },
+    {
+     "name": "Mugil cephalus",
+     "prob": 0.014943444170057774
+    },
+    {
+     "name": "Polyodon spathula",
+     "prob": 0.014941067434847355
+    }
+   ]
+  },
+  {
+   "trackId": 15,
+   "frames": 2,
+   "first": 1.0,
+   "last": 3.0,
+   "bestT": 1.0,
+   "box": [
+    870.5437622070312,
+    412.6781311035156,
+    956.3812255859375,
+    457.171875
+   ],
+   "score": 0.76416015625,
+   "FL_cm": 39.8488386428833,
+   "weight_g": 655.3256413545063,
+   "species_top5": [
+    {
+     "name": "Dasyatis pastinaca",
+     "prob": 0.02820243500173092
+    },
+    {
+     "name": "Polyodon spathula",
+     "prob": 0.017142420634627342
+    },
+    {
+     "name": "Pseudobatos productus",
+     "prob": 0.014341596513986588
+    },
+    {
+     "name": "Hypanus americanus",
+     "prob": 0.013182551600039005
+    },
+    {
+     "name": "Strongylura marina",
+     "prob": 0.010146659798920155
+    }
+   ]
+  },
+  {
+   "trackId": 23,
+   "frames": 7,
+   "first": 1.0,
+   "last": 8.0,
+   "bestT": 5.0,
+   "box": [
+    682.7249755859375,
+    791.4375,
+    964.125,
+    976.7625122070312
+   ],
+   "score": 0.66455078125,
+   "FL_cm": 141.10986983642576,
+   "weight_g": null,
+   "species_top5": [
+    {
+     "name": "Alopias vulpinus",
+     "prob": 0.04020506143569946
+    },
+    {
+     "name": "Polyodon spathula",
+     "prob": 0.02636616677045822
+    },
+    {
+     "name": "Galeocerdo cuvier",
+     "prob": 0.02429233491420746
+    },
+    {
+     "name": "Galeorhinus galeus",
+     "prob": 0.023291388526558876
+    },
+    {
+     "name": "Negaprion brevirostris",
+     "prob": 0.019435681402683258
+    }
+   ]
+  },
+  {
+   "trackId": 24,
+   "frames": 2,
+   "first": 2.0,
+   "last": 4.0,
+   "bestT": 2.0,
+   "box": [
+    788.8734130859375,
+    449.4937438964844,
+    868.4765625,
+    509.08123779296875
+   ],
+   "score": 0.75390625,
+   "FL_cm": 41.06728683929443,
+   "weight_g": 714.062355454709,
+   "species_top5": [
+    {
+     "name": "Dasyatis pastinaca",
+     "prob": 0.03499232232570648
+    },
+    {
+     "name": "Pseudobatos productus",
+     "prob": 0.01938587985932827
+    },
+    {
+     "name": "Channa micropeltes",
+     "prob": 0.01584332063794136
+    },
+    {
+     "name": "Myliobatis aquila",
+     "prob": 0.012161459773778915
+    },
+    {
+     "name": "Hypanus americanus",
+     "prob": 0.010626268573105335
+    }
+   ]
+  },
+  {
+   "trackId": 37,
+   "frames": 2,
+   "first": 3.0,
+   "last": 5.0,
+   "bestT": 3.0,
+   "box": [
+    1068.487548828125,
+    466.03125,
+    1117.8375244140625,
+    548.1937255859375
+   ],
+   "score": 0.5419921875,
+   "FL_cm": 40.94774055862426,
+   "weight_g": 708.1542119251163,
+   "species_top5": [
+    {
+     "name": "Strongylura marina",
+     "prob": 0.05877956748008728
+    },
+    {
+     "name": "Belone belone",
+     "prob": 0.05449362099170685
+    },
+    {
+     "name": "Tylosurus crocodilus",
+     "prob": 0.032046593725681305
+    },
+    {
+     "name": "Channa micropeltes",
+     "prob": 0.022161908447742462
+    },
+    {
+     "name": "Trichiurus lepturus",
+     "prob": 0.017726680263876915
+    }
+   ]
+  },
+  {
+   "trackId": 49,
+   "frames": 2,
+   "first": 4.0,
+   "last": 6.0,
+   "bestT": 4.0,
+   "box": [
+    1001.9765625,
+    420.8812561035156,
+    1089.0609130859375,
+    461.04376220703125
+   ],
+   "score": 0.6689453125,
+   "FL_cm": 40.82670642700195,
+   "weight_g": 702.2049571157983,
+   "species_top5": [
+    {
+     "name": "Channa micropeltes",
+     "prob": 0.028786376118659973
+    },
+    {
+     "name": "Echeneis naucrates",
+     "prob": 0.027506621554493904
+    },
+    {
+     "name": "Caranx ruber",
+     "prob": 0.015339468605816364
+    },
+    {
+     "name": "Tylosurus crocodilus",
+     "prob": 0.014817359857261181
+    },
+    {
+     "name": "Istiophorus albicans",
+     "prob": 0.0120645547285676
+    }
+   ]
+  },
+  {
+   "trackId": 53,
+   "frames": 4,
+   "first": 4.0,
+   "last": 8.0,
+   "bestT": 5.0,
+   "box": [
+    969.984375,
+    847.4156494140625,
+    1047.028076171875,
+    902.9343872070312
+   ],
+   "score": 0.5244140625,
+   "FL_cm": 39.3477603263855,
+   "weight_g": 632.1127562092258,
+   "species_top5": [
+    {
+     "name": "Tylosurus crocodilus",
+     "prob": 0.03533833473920822
+    },
+    {
+     "name": "Istiophorus albicans",
+     "prob": 0.026221131905913353
+    },
+    {
+     "name": "Channa micropeltes",
+     "prob": 0.021302413195371628
+    },
+    {
+     "name": "Strongylura marina",
+     "prob": 0.019003521651029587
+    },
+    {
+     "name": "Sphyraena barracuda",
+     "prob": 0.018694043159484863
+    }
+   ]
+  },
+  {
+   "trackId": 54,
+   "frames": 2,
+   "first": 4.0,
+   "last": 5.0,
+   "bestT": 5.0,
+   "box": [
+    1266.28125,
+    374.9765625,
+    1357.3687744140625,
+    441.32342529296875
+   ],
+   "score": 0.174072265625,
+   "FL_cm": 41.51042798538208,
+   "weight_g": 736.241945740293,
+   "species_top5": [
+    {
+     "name": "Epinephelus itajara",
+     "prob": 0.02619745582342148
+    },
+    {
+     "name": "Lobotes surinamensis",
+     "prob": 0.01756976917386055
+    },
+    {
+     "name": "Scorpaena guttata",
+     "prob": 0.009842745959758759
+    },
+    {
+     "name": "Opsanus tau",
+     "prob": 0.009118186309933662
+    },
+    {
+     "name": "Epinephelus malabaricus",
+     "prob": 0.007972778752446175
+    }
+   ]
+  },
+  {
+   "trackId": 59,
+   "frames": 2,
+   "first": 5.0,
+   "last": 7.0,
+   "bestT": 7.0,
+   "box": [
+    755.5851440429688,
+    459.796875,
+    809.8898315429688,
+    543.4031372070312
+   ],
+   "score": 0.68310546875,
+   "FL_cm": 41.32671336364746,
+   "weight_g": 726.9934181399366,
+   "species_top5": [
+    {
+     "name": "Sphyraena barracuda",
+     "prob": 0.020099908113479614
+    },
+    {
+     "name": "Polyodon spathula",
+     "prob": 0.012417531572282314
+    },
+    {
+     "name": "Istiophorus albicans",
+     "prob": 0.011803829111158848
+    },
+    {
+     "name": "Strongylura marina",
+     "prob": 0.010838783346116543
+    },
+    {
+     "name": "Tylosurus crocodilus",
+     "prob": 0.010152965784072876
+    }
+   ]
+  },
+  {
+   "trackId": 62,
+   "frames": 2,
+   "first": 5.0,
+   "last": 6.0,
+   "bestT": 6.0,
+   "box": [
+    1181.149169921875,
+    240.5109405517578,
+    1230.92578125,
+    311.4515686035156
+   ],
+   "score": 0.611328125,
+   "FL_cm": 33.80129359359741,
+   "weight_g": 409.95149143278337,
+   "species_top5": [
+    {
+     "name": "Tylosurus crocodilus",
+     "prob": 0.02572617307305336
+    },
+    {
+     "name": "Sphyraena barracuda",
+     "prob": 0.024747874587774277
+    },
+    {
+     "name": "Istiophorus albicans",
+     "prob": 0.01780906692147255
+    },
+    {
+     "name": "Sphyraena novaehollandiae",
+     "prob": 0.015128077007830143
+    },
+    {
+     "name": "Belone belone",
+     "prob": 0.01500332448631525
+    }
+   ]
+  },
+  {
+   "trackId": 70,
+   "frames": 3,
+   "first": 6.0,
+   "last": 9.0,
+   "bestT": 6.0,
+   "box": [
+    1136.852294921875,
+    833.7327880859375,
+    1175.47265625,
+    906.1171875
+   ],
+   "score": 0.75048828125,
+   "FL_cm": 33.76046670913696,
+   "weight_g": 408.5418621143606,
+   "species_top5": [
+    {
+     "name": "Channa micropeltes",
+     "prob": 0.06400807946920395
+    },
+    {
+     "name": "Echeneis naucrates",
+     "prob": 0.020411984995007515
+    },
+    {
+     "name": "Tylosurus crocodilus",
+     "prob": 0.01824411377310753
+    },
+    {
+     "name": "Strongylura marina",
+     "prob": 0.013140372931957245
+    },
+    {
+     "name": "Belone belone",
+     "prob": 0.01154377032071352
+    }
+   ]
+  },
+  {
+   "trackId": 73,
+   "frames": 2,
+   "first": 6.0,
+   "last": 8.0,
+   "bestT": 6.0,
+   "box": [
+    1056.0843505859375,
+    790.2726440429688,
+    1144.4156494140625,
+    836.4398193359375
+   ],
+   "score": 0.65869140625,
+   "FL_cm": 41.809158572387695,
+   "weight_g": 751.4430513093945,
+   "species_top5": [
+    {
+     "name": "Channa micropeltes",
+     "prob": 0.017198992893099785
+    },
+    {
+     "name": "Strongylura marina",
+     "prob": 0.015349006280303001
+    },
+    {
+     "name": "Poecilia reticulata",
+     "prob": 0.013665097765624523
+    },
+    {
+     "name": "Tylosurus crocodilus",
+     "prob": 0.011761819012463093
+    },
+    {
+     "name": "Istiophorus albicans",
+     "prob": 0.010804392397403717
+    }
+   ]
+  },
+  {
+   "trackId": 76,
+   "frames": 2,
+   "first": 6.0,
+   "last": 7.0,
+   "bestT": 6.0,
+   "box": [
+    946.8843994140625,
+    610.4249877929688,
+    1014.8718872070312,
+    678.6749877929688
+   ],
+   "score": 0.27294921875,
+   "FL_cm": 40.35282589874267,
+   "weight_g": 679.22439096109,
+   "species_top5": [
+    {
+     "name": "Dasyatis pastinaca",
+     "prob": 0.02854839153587818
+    },
+    {
+     "name": "Strongylura marina",
+     "prob": 0.025440454483032227
+    },
+    {
+     "name": "Pseudobatos productus",
+     "prob": 0.015760637819767
+    },
+    {
+     "name": "Istiophorus albicans",
+     "prob": 0.01475599966943264
+    },
+    {
+     "name": "Hypanus americanus",
+     "prob": 0.014659245498478413
+    }
+   ]
+  },
+  {
+   "trackId": 79,
+   "frames": 2,
+   "first": 7.0,
+   "last": 9.0,
+   "bestT": 9.0,
+   "box": [
+    969.0,
+    386.05078125,
+    1060.875,
+    401.89923095703125
+   ],
+   "score": 0.6435546875,
+   "FL_cm": 41.1200991897583,
+   "weight_g": 716.6825707495793,
+   "species_top5": [
+    {
+     "name": "Channa micropeltes",
+     "prob": 0.013734481297433376
+    },
+    {
+     "name": "Anguilla anguilla",
+     "prob": 0.011191890574991703
+    },
+    {
+     "name": "Anguilla rostrata",
+     "prob": 0.011151093989610672
+    },
+    {
+     "name": "Ginglymostoma cirratum",
+     "prob": 0.008906042203307152
+    },
+    {
+     "name": "Polyodon spathula",
+     "prob": 0.007544687017798424
+    }
+   ]
+  },
+  {
+   "trackId": 81,
+   "frames": 3,
+   "first": 7.0,
+   "last": 10.0,
+   "bestT": 9.0,
+   "box": [
+    984.8812255859375,
+    951.2713012695312,
+    1080.6937255859375,
+    965.5037231445312
+   ],
+   "score": 0.3876953125,
+   "FL_cm": 42.789051486968994,
+   "weight_g": 802.7320160930149,
+   "species_top5": [
+    {
+     "name": "Ginglymostoma cirratum",
+     "prob": 0.022593187168240547
+    },
+    {
+     "name": "Polyodon spathula",
+     "prob": 0.01407696958631277
+    },
+    {
+     "name": "Sphyrna tiburo",
+     "prob": 0.010119819082319736
+    },
+    {
+     "name": "Nebrius ferrugineus",
+     "prob": 0.009947489015758038
+    },
+    {
+     "name": "Pseudobatos productus",
+     "prob": 0.009094195440411568
+    }
+   ]
+  },
+  {
+   "trackId": 83,
+   "frames": 2,
+   "first": 7.0,
+   "last": 9.0,
+   "bestT": 7.0,
+   "box": [
+    1200.0328369140625,
+    294.76641845703125,
+    1290.792236328125,
+    322.0335998535156
+   ],
+   "score": 0.451416015625,
+   "FL_cm": 43.2307238571167,
+   "weight_g": 826.5728788692902,
+   "species_top5": [
+    {
+     "name": "Channa micropeltes",
+     "prob": 0.0286465585231781
+    },
+    {
+     "name": "Sphyraena barracuda",
+     "prob": 0.025087418034672737
+    },
+    {
+     "name": "Echeneis naucrates",
+     "prob": 0.014364760369062424
+    },
+    {
+     "name": "Polyodon spathula",
+     "prob": 0.010929672978818417
+    },
+    {
+     "name": "Megalops atlanticus",
+     "prob": 0.009014022536575794
+    }
+   ]
+  },
+  {
+   "trackId": 84,
+   "frames": 2,
+   "first": 7.0,
+   "last": 8.0,
+   "bestT": 8.0,
+   "box": [
+    864.0,
+    822.0187377929688,
+    1005.2249755859375,
+    1004.9812622070312
+   ],
+   "score": 0.2080078125,
+   "FL_cm": 80.16704339447021,
+   "weight_g": 4804.6385959334275,
+   "species_top5": [
+    {
+     "name": "Lepisosteus oculatus",
+     "prob": 0.027965644374489784
+    },
+    {
+     "name": "Atractosteus spatula",
+     "prob": 0.024097364395856857
+    },
+    {
+     "name": "Lepisosteus platostomus",
+     "prob": 0.016025885939598083
+    },
+    {
+     "name": "Lepisosteus osseus",
+     "prob": 0.013447636738419533
+    },
+    {
+     "name": "Lepisosteus platyrhincus",
+     "prob": 0.011090261861681938
+    }
+   ]
+  },
+  {
+   "trackId": 85,
+   "frames": 4,
+   "first": 7.0,
+   "last": 11.0,
+   "bestT": 7.0,
+   "box": [
+    582.0234375,
+    601.6640625,
+    688.6640625,
+    730.4859619140625
+   ],
+   "score": 0.2474365234375,
+   "FL_cm": 71.25236823120117,
+   "weight_g": 3433.6064851335723,
+   "species_top5": [
+    {
+     "name": "Strongylura marina",
+     "prob": 0.0403868593275547
+    },
+    {
+     "name": "Ariopsis felis",
+     "prob": 0.02151780016720295
+    },
+    {
+     "name": "Sphyraena barracuda",
+     "prob": 0.016099300235509872
+    },
+    {
+     "name": "Trichiurus lepturus",
+     "prob": 0.015038601122796535
+    },
+    {
+     "name": "Bagre marinus",
+     "prob": 0.01130557619035244
+    }
+   ]
+  },
+  {
+   "trackId": 89,
+   "frames": 3,
+   "first": 8.0,
+   "last": 11.0,
+   "bestT": 10.0,
+   "box": [
+    742.8703002929688,
+    684.0070190429688,
+    840.4547119140625,
+    714.29296875
+   ],
+   "score": 0.6806640625,
+   "FL_cm": 43.48763247985839,
+   "weight_g": 840.6494530296466,
+   "species_top5": [
+    {
+     "name": "Lepisosteus oculatus",
+     "prob": 0.05032600462436676
+    },
+    {
+     "name": "Lepisosteus platyrhincus",
+     "prob": 0.03768404200673103
+    },
+    {
+     "name": "Anguilla anguilla",
+     "prob": 0.03087026998400688
+    },
+    {
+     "name": "Atractosteus spatula",
+     "prob": 0.030629409477114677
+    },
+    {
+     "name": "Lepisosteus platostomus",
+     "prob": 0.030491363257169724
+    }
+   ]
+  },
+  {
+   "trackId": 101,
+   "frames": 2,
+   "first": 9.0,
+   "last": 10.0,
+   "bestT": 9.0,
+   "box": [
+    968.0296630859375,
+    363.9515686035156,
+    1055.770263671875,
+    401.4234313964844
+   ],
+   "score": 0.1702880859375,
+   "FL_cm": 38.5952193031311,
+   "weight_g": 598.2642022005915,
+   "species_top5": [
+    {
+     "name": "Channa micropeltes",
+     "prob": 0.027249403297901154
+    },
+    {
+     "name": "Sphyraena barracuda",
+     "prob": 0.013469844125211239
+    },
+    {
+     "name": "Istiophorus albicans",
+     "prob": 0.011930758133530617
+    },
+    {
+     "name": "Sphyraena novaehollandiae",
+     "prob": 0.00882937666028738
+    },
+    {
+     "name": "Tylosurus crocodilus",
+     "prob": 0.007949517108500004
+    }
+   ]
+  },
+  {
+   "trackId": 105,
+   "frames": 4,
+   "first": 10.0,
+   "last": 14.0,
+   "bestT": 14.0,
+   "box": [
+    822.6375122070312,
+    655.5750122070312,
+    868.8375244140625,
+    754.2750244140625
+   ],
+   "score": 0.45361328125,
+   "FL_cm": 47.0871,
+   "weight_g": 1054.4914077024716,
+   "species_top5": [
+    {
+     "name": "Polyodon spathula",
+     "prob": 0.026344716548919678
+    },
+    {
+     "name": "Strongylura marina",
+     "prob": 0.017041195183992386
+    },
+    {
+     "name": "Scomberoides commersonnianus",
+     "prob": 0.011546661145985126
+    },
+    {
+     "name": "Bagre marinus",
+     "prob": 0.010511280968785286
+    },
+    {
+     "name": "Caranx hippos",
+     "prob": 0.010133993811905384
+    }
+   ]
+  },
+  {
+   "trackId": 110,
+   "frames": 2,
+   "first": 10.0,
+   "last": 12.0,
+   "bestT": 10.0,
+   "box": [
+    1175.71875,
+    399.97967529296875,
+    1322.981201171875,
+    477.74530029296875
+   ],
+   "score": 0.288818359375,
+   "FL_cm": 69.67919474945067,
+   "weight_g": 3221.932264520528,
+   "species_top5": [
+    {
+     "name": "Sphyraena barracuda",
+     "prob": 0.018386192619800568
+    },
+    {
+     "name": "Strongylura marina",
+     "prob": 0.015214811079204082
+    },
+    {
+     "name": "Tylosurus crocodilus",
+     "prob": 0.013212164863944054
+    },
+    {
+     "name": "Lepisosteus oculatus",
+     "prob": 0.01215742900967598
+    },
+    {
+     "name": "Ariopsis felis",
+     "prob": 0.011568089947104454
+    }
+   ]
+  },
+  {
+   "trackId": 125,
+   "frames": 2,
+   "first": 12.0,
+   "last": 13.0,
+   "bestT": 12.0,
+   "box": [
+    809.9718627929688,
+    474.2671813964844,
+    943.9781494140625,
+    534.1828002929688
+   ],
+   "score": 0.7373046875,
+   "FL_cm": 58.180434040832516,
+   "weight_g": 1927.0227070246128,
+   "species_top5": [
+    {
+     "name": "Pseudobatos productus",
+     "prob": 0.17707791924476624
+    },
+    {
+     "name": "Dasyatis pastinaca",
+     "prob": 0.13343368470668793
+    },
+    {
+     "name": "Hypanus sabinus",
+     "prob": 0.08390077948570251
+    },
+    {
+     "name": "Hypanus americanus",
+     "prob": 0.062196843326091766
+    },
+    {
+     "name": "Myliobatis aquila",
+     "prob": 0.04009823128581047
+    }
+   ]
+  },
+  {
+   "trackId": 127,
+   "frames": 2,
+   "first": 12.0,
+   "last": 14.0,
+   "bestT": 12.0,
+   "box": [
+    906.3773193359375,
+    733.0452880859375,
+    950.7726440429688,
+    816.9796752929688
+   ],
+   "score": 0.40625,
+   "FL_cm": 41.908494877624506,
+   "weight_g": 756.5425980022848,
+   "species_top5": [
+    {
+     "name": "Sphyraena barracuda",
+     "prob": 0.04933026432991028
+    },
+    {
+     "name": "Ariopsis felis",
+     "prob": 0.018190231174230576
+    },
+    {
+     "name": "Megalops atlanticus",
+     "prob": 0.017961768433451653
+    },
+    {
+     "name": "Bagre marinus",
+     "prob": 0.01567860133945942
+    },
+    {
+     "name": "Elops saurus",
+     "prob": 0.013342329300940037
+    }
+   ]
+  },
+  {
+   "trackId": 129,
+   "frames": 2,
+   "first": 12.0,
+   "last": 13.0,
+   "bestT": 12.0,
+   "box": [
+    708.6468505859375,
+    499.05938720703125,
+    780.703125,
+    623.3531494140625
+   ],
+   "score": 0.30517578125,
+   "FL_cm": 62.36480501861572,
+   "weight_g": 2348.822921413782,
+   "species_top5": [
+    {
+     "name": "Strongylura marina",
+     "prob": 0.030124496668577194
+    },
+    {
+     "name": "Tylosurus crocodilus",
+     "prob": 0.008526458404958248
+    },
+    {
+     "name": "Polyodon spathula",
+     "prob": 0.007885485887527466
+    },
+    {
+     "name": "Bagre marinus",
+     "prob": 0.007818790152668953
+    },
+    {
+     "name": "Belone belone",
+     "prob": 0.006864588707685471
+    }
+   ]
+  },
+  {
+   "trackId": 132,
+   "frames": 2,
+   "first": 13.0,
+   "last": 14.0,
+   "bestT": 14.0,
+   "box": [
+    1165.9078369140625,
+    398.5687561035156,
+    1282.3922119140625,
+    480.20623779296875
+   ],
+   "score": 0.2666015625,
+   "FL_cm": 57.87227721862793,
+   "weight_g": 1898.0761609374945,
+   "species_top5": [
+    {
+     "name": "Paralabrax clathratus",
+     "prob": 0.027987012639641762
+    },
+    {
+     "name": "Sebastes melanops",
+     "prob": 0.01705450937151909
+    },
+    {
+     "name": "Tautoga onitis",
+     "prob": 0.014671046286821365
+    },
+    {
+     "name": "Channa micropeltes",
+     "prob": 0.011208890937268734
+    },
+    {
+     "name": "Sphyraena barracuda",
+     "prob": 0.01079107541590929
+    }
+   ]
+  },
+  {
+   "trackId": 137,
+   "frames": 2,
+   "first": 13.0,
+   "last": 14.0,
+   "bestT": 14.0,
+   "box": [
+    737.6531372070312,
+    968.8218994140625,
+    832.0218505859375,
+    1003.078125
+   ],
+   "score": 0.2880859375,
+   "FL_cm": 46.73730560531616,
+   "weight_g": 1032.3191166321583,
+   "species_top5": [
+    {
+     "name": "Echeneis naucrates",
+     "prob": 0.042048923671245575
+    },
+    {
+     "name": "Pseudobatos productus",
+     "prob": 0.02832089737057686
+    },
+    {
+     "name": "Aluterus schoepfii",
+     "prob": 0.02186235785484314
+    },
+    {
+     "name": "Rachycentron canadum",
+     "prob": 0.020276779308915138
+    },
+    {
+     "name": "Acroteriobatus annulatus",
+     "prob": 0.01355019398033619
+    }
+   ]
+  }
+ ],
+ "note": "1 fps analysis, 4x4 tiling, ROI filter; reference total from same-cohort group means, not individual weights, evaluation only. Count is closed tank inventory; unique tracks may fragment."
+}

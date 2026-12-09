@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
   <title>FishFish · 上传分析工作台</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -44,6 +45,11 @@
         <input id="uw-file" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm" class="hidden" />
       </label>
       <div id="uw-file-badge" class="hidden mt-2 px-2.5 py-1.5 rounded-md bg-slate-100 border border-slate-200 text-[11px] font-mono text-slate-700 truncate"></div>
+      <div class="mt-2 grid grid-cols-2 gap-2">
+        <button type="button" onclick="window.FishUploadWorkbench && window.FishUploadWorkbench.loadFromUrl('assets/demo-videos/fishvis-multispecies-10s.mp4','fishvis-multispecies-10s.mp4')" class="px-2 py-1.5 rounded-lg bg-white border border-slate-200 text-[10px] font-medium hover:bg-slate-50">FishVIS 多物种样例</button>
+        <button type="button" onclick="window.FishUploadWorkbench && window.FishUploadWorkbench.loadFromUrl('assets/demo-videos/griidc-mahi-15s.mp4','griidc-mahi-15s.mp4')" class="px-2 py-1.5 rounded-lg bg-white border border-slate-200 text-[10px] font-medium hover:bg-slate-50">GRIIDC 鲯鳅样例</button>
+      </div>
+      <p class="text-[10px] text-slate-400 mt-1">公开真实样例，走与用户上传相同的 FishCore 入口；无尺度时不输出绝对重量。</p>
     </div>
 
     <hr class="border-slate-100" />
@@ -76,6 +82,12 @@
         <option value="">未知 / 待确认（自动）</option>
       </select>
       <p class="text-[10px] text-slate-400 mt-1">人工选择只影响当前选中鱼；用于修正低置信结果。</p>
+      <label class="block mt-2 text-[11px] text-slate-500">估重域</label>
+      <select id="uw-domain" class="mt-1 w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs">
+        <option value="general">通用场景（需尺度+长重；未验证鱼种只给候选）</option>
+        <option value="fdwe">FDWE 固定传送带机位（实验性直接估重）</option>
+      </select>
+      <p id="uw-domain-info" class="text-[10px] text-slate-400 mt-1">FDWE 模式只在同域固定机位使用；其他场景请用通用模式。</p>
     </div>
   </aside>
 
@@ -83,9 +95,10 @@
     <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
       <div class="px-3.5 py-2 border-b border-slate-200 bg-slate-50/70 flex items-center justify-between gap-2 text-xs">
         <div class="flex items-center gap-2 min-w-0"><span class="font-semibold text-slate-800 truncate" id="uw-title">未加载文件</span><span class="text-slate-300">|</span><span class="font-mono text-[11px] text-slate-500" id="uw-scale-label">—</span></div>
-        <div class="flex gap-2">
+        <div class="flex gap-2 items-center">
+          <label class="flex items-center gap-1 text-[10px] text-slate-500"><input id="uw-tiled" type="checkbox" class="rounded border-slate-300" />小目标 3×3 分块</label>
           <button id="uw-detect" type="button" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-medium hover:bg-slate-800">检测当前帧</button>
-          <button id="uw-analyze" type="button" class="px-3 py-1.5 rounded-lg bg-sky-600 text-white text-xs font-medium hover:bg-sky-700">整段采样汇总</button>
+          <button id="uw-analyze" type="button" class="px-3 py-1.5 rounded-lg bg-sky-600 text-white text-xs font-medium hover:bg-sky-700">逐实体分析</button>
         </div>
       </div>
       <div id="uw-stage" class="relative canvas-stage-bg overflow-hidden flex items-center justify-center" style="min-height:340px;">
@@ -102,7 +115,7 @@
     <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-3.5">
       <div class="flex items-center justify-between mb-2"><h3 class="text-xs font-bold text-slate-800">采样时间线</h3><span id="uw-tl-badge" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-500">—</span></div>
       <div id="uw-timeline" class="grid gap-1 h-10 items-end bg-slate-50 p-1.5 rounded-lg border border-slate-200/80" style="grid-template-columns:repeat(20,minmax(0,1fr));"></div>
-      <p class="text-[10px] text-slate-400 mt-1">点击柱形跳到该时间；红柱表示无有效测量/被拦截。</p>
+      <p class="text-[10px] text-slate-400 mt-1">点击柱形跳到该采样帧；蓝柱=有有效测量，琥珀=全部被拦截，红=无检测。汇总只累加有效实体，被拦截/无尺度/未识别保留待确认。</p>
     </div>
   </section>
 
@@ -119,7 +132,10 @@
       <div class="flex items-center justify-between mb-2"><h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">质量门禁</h2><span id="uw-gate-badge" class="px-2 py-1 rounded text-[10px] font-mono bg-slate-100 border border-slate-200 text-slate-500">—</span></div>
       <div id="uw-gate" class="space-y-2 text-xs"><p class="text-slate-400 text-[11px]">选中鱼后显示。</p></div>
     </div>
-    <button id="uw-export" type="button" class="w-full py-2 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-semibold">导出当前结果 JSON</button>
+    <div class="grid grid-cols-2 gap-2">
+      <button id="uw-export" type="button" class="w-full py-2 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-semibold">导出实体 JSON</button>
+      <button id="uw-export-csv" type="button" class="w-full py-2 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-semibold">导出逐鱼 CSV</button>
+    </div>
   </aside>
 </main>
 
@@ -139,10 +155,13 @@
 </div>
 
 <script src="lwr-data.js"></script>
+<script src="direct-weight-data.js"></script>
+<script src="fdwe-heads.js"></script>
 <script src="uncertainty.js"></script>
 <script src="vendor/ort/ort.min.js"></script>
 <script src="vendor/aruco/cv.js"></script>
 <script src="vendor/aruco/aruco.js"></script>
+<script src="species-support.js"></script>
 <script src="upload-infer.js"></script>
 <script src="upload-workbench.js"></script>
 </body>

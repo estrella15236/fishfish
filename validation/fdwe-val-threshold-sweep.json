@@ -1,0 +1,137 @@
+{
+ "protocol": "FDWE val only; model/weights frozen; NMS 0.45; grid conf x cap; rule: precision>=0.80 then max mass detection coverage. Test not used.",
+ "grid": [
+  {
+   "conf": 0.25,
+   "cap": 10,
+   "nms": 0.45,
+   "tp": 248,
+   "fp": 48,
+   "fn": 176,
+   "recall": 0.5849056603773585,
+   "precision": 0.8378378378378378,
+   "mass_detection_coverage": 0.6648705989324623,
+   "true_mass_g": 59389.0
+  },
+  {
+   "conf": 0.25,
+   "cap": 20,
+   "nms": 0.45,
+   "tp": 248,
+   "fp": 48,
+   "fn": 176,
+   "recall": 0.5849056603773585,
+   "precision": 0.8378378378378378,
+   "mass_detection_coverage": 0.6648705989324623,
+   "true_mass_g": 59389.0
+  },
+  {
+   "conf": 0.2,
+   "cap": 10,
+   "nms": 0.45,
+   "tp": 252,
+   "fp": 50,
+   "fn": 172,
+   "recall": 0.5943396226415094,
+   "precision": 0.8344370860927153,
+   "mass_detection_coverage": 0.6765899408981462,
+   "true_mass_g": 59389.0
+  },
+  {
+   "conf": 0.2,
+   "cap": 20,
+   "nms": 0.45,
+   "tp": 252,
+   "fp": 50,
+   "fn": 172,
+   "recall": 0.5943396226415094,
+   "precision": 0.8344370860927153,
+   "mass_detection_coverage": 0.6765899408981462,
+   "true_mass_g": 59389.0
+  },
+  {
+   "conf": 0.15,
+   "cap": 10,
+   "nms": 0.45,
+   "tp": 255,
+   "fp": 58,
+   "fn": 169,
+   "recall": 0.6014150943396226,
+   "precision": 0.8146964856230032,
+   "mass_detection_coverage": 0.6807994746501878,
+   "true_mass_g": 59389.0
+  },
+  {
+   "conf": 0.15,
+   "cap": 20,
+   "nms": 0.45,
+   "tp": 255,
+   "fp": 58,
+   "fn": 169,
+   "recall": 0.6014150943396226,
+   "precision": 0.8146964856230032,
+   "mass_detection_coverage": 0.6807994746501878,
+   "true_mass_g": 59389.0
+  },
+  {
+   "conf": 0.1,
+   "cap": 10,
+   "nms": 0.45,
+   "tp": 260,
+   "fp": 72,
+   "fn": 164,
+   "recall": 0.6132075471698113,
+   "precision": 0.7831325301204819,
+   "mass_detection_coverage": 0.690531916684908,
+   "true_mass_g": 59389.0
+  },
+  {
+   "conf": 0.1,
+   "cap": 20,
+   "nms": 0.45,
+   "tp": 260,
+   "fp": 72,
+   "fn": 164,
+   "recall": 0.6132075471698113,
+   "precision": 0.7831325301204819,
+   "mass_detection_coverage": 0.690531916684908,
+   "true_mass_g": 59389.0
+  },
+  {
+   "conf": 0.05,
+   "cap": 10,
+   "nms": 0.45,
+   "tp": 269,
+   "fp": 99,
+   "fn": 155,
+   "recall": 0.6344339622641509,
+   "precision": 0.7309782608695652,
+   "mass_detection_coverage": 0.7022512586505919,
+   "true_mass_g": 59389.0
+  },
+  {
+   "conf": 0.05,
+   "cap": 20,
+   "nms": 0.45,
+   "tp": 269,
+   "fp": 99,
+   "fn": 155,
+   "recall": 0.6344339622641509,
+   "precision": 0.7309782608695652,
+   "mass_detection_coverage": 0.7022512586505919,
+   "true_mass_g": 59389.0
+  }
+ ],
+ "selected": {
+  "conf": 0.15,
+  "cap": 10,
+  "nms": 0.45,
+  "tp": 255,
+  "fp": 58,
+  "fn": 169,
+  "recall": 0.6014150943396226,
+  "precision": 0.8146964856230032,
+  "mass_detection_coverage": 0.6807994746501878,
+  "true_mass_g": 59389.0
+ }
+}

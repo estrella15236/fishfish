@@ -1,0 +1,3855 @@
+{
+ "report": {
+  "protocol": "automatic: Fishial detector boxes (measure-fdwe shards) -> Fishial v9.2 FC logits -> FDWE linear species/weight heads. Ground truth is used only for scoring.",
+  "species_accept_threshold": 0.7999999999999999,
+  "species_accepted_matched": 109,
+  "species_accepted_coverage_matched": 0.9478260869565217,
+  "species_accepted_precision_matched": 0.9357798165137615,
+  "interval90_coverage_matched": 0.8260869565217391,
+  "n_images": 99,
+  "n_gt": 197,
+  "n_det": 137,
+  "n_matched": 115,
+  "detection_recall": 0.583756345177665,
+  "detection_precision": 0.8394160583941606,
+  "species_top1_on_matched": 0.9217391304347826,
+  "n_species_scored": 115,
+  "weight_mape_matched": 0.2694923009614122,
+  "weight_mae_matched_g": 39.982243340616066,
+  "batch_mae_rel": 0.28435364815771685,
+  "batch_p90_rel": 0.5514678825450956,
+  "batch_bias": -0.1534951316940941,
+  "note": "n_det includes false positives; batch totals include false-positive predicted mass and miss undetected ground-truth fish. Species/weight per-fish metrics are on IoU>=0.5 matched detections."
+ },
+ "images": [
+  {
+   "img": "2021_02_25_den_helder_1000_rgb.png",
+   "n_gt": 2,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.09934348621624489,
+   "true_total": 0.193,
+   "rel_err": 0.4852669107966586,
+   "fishes": [
+    {
+     "img": "2021_02_25_den_helder_1000_rgb.png",
+     "bbox": [
+      466.75,
+      932.5,
+      875.25,
+      1211.5
+     ],
+     "score": 0.9423828125,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.99788898571881,
+     "estW": 0.09934348621624489,
+     "lo": 0.04901893097895101,
+     "hi": 0.20133299638531685,
+     "trueW": 0.102,
+     "trueSpecies": "plaice",
+     "iou": 0.9680122797519768,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_02_25_den_helder_1002_rgb.png",
+   "n_gt": 2,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.08935259661029857,
+   "true_total": 0.24,
+   "rel_err": 0.627697514123756,
+   "fishes": [
+    {
+     "img": "2021_02_25_den_helder_1002_rgb.png",
+     "bbox": [
+      523,
+      174.375,
+      730,
+      577.125
+     ],
+     "score": 0.84619140625,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.9999974284967564,
+     "estW": 0.08935259661029857,
+     "lo": 0.044089138934547016,
+     "hi": 0.18108510880322023,
+     "trueW": 0.091,
+     "trueSpecies": "plaice",
+     "iou": 0.9561154444904567,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_02_25_den_helder_1003_rgb.png",
+   "n_gt": 3,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.2779634834129927,
+   "true_total": 0.277,
+   "rel_err": 0.0034782794692876633,
+   "fishes": [
+    {
+     "img": "2021_02_25_den_helder_1003_rgb.png",
+     "bbox": [
+      442,
+      711.25,
+      816,
+      1211.75
+     ],
+     "score": 0.93310546875,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.822574771656394,
+     "estW": 0.2779634834129927,
+     "lo": 0.13715517068156013,
+     "hi": 0.5633305527392182,
+     "trueW": 0.108,
+     "trueSpecies": "plaice",
+     "iou": 0.5802188292029509,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_02_25_den_helder_1006_rgb.png",
+   "n_gt": 2,
+   "n_det": 2,
+   "n_matched": 1,
+   "pred_total": 0.2292029178061794,
+   "true_total": 0.22899999999999998,
+   "rel_err": 0.000886103957115396,
+   "fishes": [
+    {
+     "img": "2021_02_25_den_helder_1006_rgb.png",
+     "bbox": [
+      427,
+      664.5,
+      895,
+      975.5
+     ],
+     "score": 0.9541015625,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.999367075257882,
+     "estW": 0.13853615711671313,
+     "lo": 0.06835772109920993,
+     "hi": 0.2807622389987552,
+     "trueW": 0.12,
+     "trueSpecies": "plaice",
+     "iou": 0.7225403934810843,
+     "matched": true
+    },
+    {
+     "img": "2021_02_25_den_helder_1006_rgb.png",
+     "bbox": [
+      515.375,
+      495.5,
+      745.625,
+      708.5
+     ],
+     "score": 0.296630859375,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.9988367361585616,
+     "estW": 0.09066676068946629,
+     "lo": 0.04473758525695125,
+     "hi": 0.18374843985670125,
+     "trueW": null,
+     "trueSpecies": null,
+     "iou": null,
+     "matched": false
+    }
+   ]
+  },
+  {
+   "img": "2021_02_25_den_helder_1008_rgb.png",
+   "n_gt": 2,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.17258316405469667,
+   "true_total": 0.25,
+   "rel_err": 0.3096673437812133,
+   "fishes": [
+    {
+     "img": "2021_02_25_den_helder_1008_rgb.png",
+     "bbox": [
+      542.75,
+      313.75,
+      871.25,
+      870.25
+     ],
+     "score": 0.97119140625,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.9999694287696114,
+     "estW": 0.17258316405469667,
+     "lo": 0.08515749274704616,
+     "hi": 0.34976309839938885,
+     "trueW": 0.116,
+     "trueSpecies": "plaice",
+     "iou": 0.6837353354982274,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_02_25_den_helder_1010_rgb.png",
+   "n_gt": 3,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.13623328597893922,
+   "true_total": 0.416,
+   "rel_err": 0.6725161394737038,
+   "fishes": [
+    {
+     "img": "2021_02_25_den_helder_1010_rgb.png",
+     "bbox": [
+      408.625,
+      390.5,
+      619.375,
+      849.5
+     ],
+     "score": 0.9560546875,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.9991553348387506,
+     "estW": 0.13623328597893922,
+     "lo": 0.06722141830115592,
+     "hi": 0.27609515951406655,
+     "trueW": 0.106,
+     "trueSpecies": "plaice",
+     "iou": 0.9445457253450918,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_02_25_den_helder_1013_rgb.png",
+   "n_gt": 2,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.10911773363757458,
+   "true_total": 0.22899999999999998,
+   "rel_err": 0.5235033465608097,
+   "fishes": [
+    {
+     "img": "2021_02_25_den_helder_1013_rgb.png",
+     "bbox": [
+      494.6875,
+      481.75,
+      745.3125,
+      905.25
+     ],
+     "score": 0.9541015625,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.9999999284304744,
+     "estW": 0.10911773363757458,
+     "lo": 0.053841825543718184,
+     "hi": 0.22114182931135495,
+     "trueW": 0.12,
+     "trueSpecies": "plaice",
+     "iou": 0.9620070635275971,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_02_25_den_helder_1015_rgb.png",
+   "n_gt": 2,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.12501019301408783,
+   "true_total": 0.25,
+   "rel_err": 0.49995922794364867,
+   "fishes": [
+    {
+     "img": "2021_02_25_den_helder_1015_rgb.png",
+     "bbox": [
+      467.1875,
+      276.5,
+      711.8125,
+      755.5
+     ],
+     "score": 0.93701171875,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.9999947269009057,
+     "estW": 0.12501019301408783,
+     "lo": 0.06168362170906855,
+     "hi": 0.2533500453512116,
+     "trueW": 0.134,
+     "trueSpecies": "plaice",
+     "iou": 0.9500341886055869,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_02_25_den_helder_1017_rgb.png",
+   "n_gt": 3,
+   "n_det": 2,
+   "n_matched": 2,
+   "pred_total": 0.22448056432516342,
+   "true_total": 0.416,
+   "rel_err": 0.46038325883374176,
+   "fishes": [
+    {
+     "img": "2021_02_25_den_helder_1017_rgb.png",
+     "bbox": [
+      489.875,
+      306,
+      759.125,
+      784
+     ],
+     "score": 0.96044921875,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.9600455890586833,
+     "estW": 0.14232933843636977,
+     "lo": 0.07022938576874002,
+     "hi": 0.28844963341188185,
+     "trueW": 0.138,
+     "trueSpecies": "plaice",
+     "iou": 0.9618298177481471,
+     "matched": true
+    },
+    {
+     "img": "2021_02_25_den_helder_1017_rgb.png",
+     "bbox": [
+      556.375,
+      118.125,
+      810.625,
+      615.875
+     ],
+     "score": 0.88818359375,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.9999928888566517,
+     "estW": 0.08215122588879364,
+     "lo": 0.04053577567142484,
+     "hi": 0.1664905581118334,
+     "trueW": 0.172,
+     "trueSpecies": "plaice",
+     "iou": 0.9650586170992049,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_02_25_den_helder_1019_rgb.png",
+   "n_gt": 3,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.1285052294747932,
+   "true_total": 0.284,
+   "rel_err": 0.5475167976239675,
+   "fishes": [
+    {
+     "img": "2021_02_25_den_helder_1019_rgb.png",
+     "bbox": [
+      522.375,
+      343.25,
+      865.625,
+      748.75
+     ],
+     "score": 0.953125,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.9999980802241415,
+     "estW": 0.1285052294747932,
+     "lo": 0.06340817313726493,
+     "hi": 0.26043320892751337,
+     "trueW": 0.102,
+     "trueSpecies": "plaice",
+     "iou": 0.6623354836914469,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_02_25_den_helder_1020_rgb.png",
+   "n_gt": 2,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.12301338314266518,
+   "true_total": 0.24,
+   "rel_err": 0.48744423690556177,
+   "fishes": [
+    {
+     "img": "2021_02_25_den_helder_1020_rgb.png",
+     "bbox": [
+      505,
+      487.125,
+      976,
+      732.875
+     ],
+     "score": 0.94677734375,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.9997657091967761,
+     "estW": 0.12301338314266518,
+     "lo": 0.06069833833525687,
+     "hi": 0.24930324037247145,
+     "trueW": 0.149,
+     "trueSpecies": "plaice",
+     "iou": 0.9636558594225295,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_02_25_den_helder_1022_rgb.png",
+   "n_gt": 3,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.14397585750781888,
+   "true_total": 0.277,
+   "rel_err": 0.48023156134361417,
+   "fishes": [
+    {
+     "img": "2021_02_25_den_helder_1022_rgb.png",
+     "bbox": [
+      405,
+      66.5,
+      774,
+      499
+     ],
+     "score": 0.95263671875,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.9988125754367599,
+     "estW": 0.14397585750781888,
+     "lo": 0.0710418255953755,
+     "hi": 0.29178652675926076,
+     "trueW": 0.108,
+     "trueSpecies": "plaice",
+     "iou": 0.6518320582737279,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_02_25_den_helder_1044_rgb.png",
+   "n_gt": 2,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.11350905497903778,
+   "true_total": 0.20900000000000002,
+   "rel_err": 0.45689447378450826,
+   "fishes": [
+    {
+     "img": "2021_02_25_den_helder_1044_rgb.png",
+     "bbox": [
+      361.25,
+      788.75,
+      813.75,
+      1000.25
+     ],
+     "score": 0.94970703125,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.9998499186741893,
+     "estW": 0.11350905497903778,
+     "lo": 0.05600862968903495,
+     "hi": 0.23004143528897364,
+     "trueW": 0.095,
+     "trueSpecies": "plaice",
+     "iou": 0.9661544041378047,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_02_25_den_helder_1046_rgb.png",
+   "n_gt": 2,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.13310345772775256,
+   "true_total": 0.264,
+   "rel_err": 0.4958202358797252,
+   "fishes": [
+    {
+     "img": "2021_02_25_den_helder_1046_rgb.png",
+     "bbox": [
+      366,
+      656,
+      822,
+      964
+     ],
+     "score": 0.91943359375,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.9997764533335741,
+     "estW": 0.13310345772775256,
+     "lo": 0.06567707109869383,
+     "hi": 0.2697521397149508,
+     "trueW": 0.129,
+     "trueSpecies": "plaice",
+     "iou": 0.8262175988027262,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_02_25_den_helder_1048_rgb.png",
+   "n_gt": 3,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.16232940558337286,
+   "true_total": 0.356,
+   "rel_err": 0.544018523642211,
+   "fishes": [
+    {
+     "img": "2021_02_25_den_helder_1048_rgb.png",
+     "bbox": [
+      551.5,
+      563.5,
+      894.5,
+      1087.5
+     ],
+     "score": 0.8916015625,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.9999652958554808,
+     "estW": 0.16232940558337286,
+     "lo": 0.08009799365028038,
+     "hi": 0.32898247154732485,
+     "trueW": 0.136,
+     "trueSpecies": "plaice",
+     "iou": 0.6874356177776517,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_02_25_den_helder_1134_rgb.png",
+   "n_gt": 5,
+   "n_det": 1,
+   "n_matched": 0,
+   "pred_total": 0.3701097015677382,
+   "true_total": 0.585,
+   "rel_err": 0.36733384347395176,
+   "fishes": [
+    {
+     "img": "2021_02_25_den_helder_1134_rgb.png",
+     "bbox": [
+      400.875,
+      275.25,
+      832.125,
+      985.75
+     ],
+     "score": 0.93896484375,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.9476810138122305,
+     "estW": 0.3701097015677382,
+     "lo": 0.18262276276773573,
+     "hi": 0.7500773130279297,
+     "trueW": null,
+     "trueSpecies": null,
+     "iou": null,
+     "matched": false
+    }
+   ]
+  },
+  {
+   "img": "2021_02_25_den_helder_1135_rgb.png",
+   "n_gt": 3,
+   "n_det": 2,
+   "n_matched": 2,
+   "pred_total": 0.29840917714114035,
+   "true_total": 0.416,
+   "rel_err": 0.2826702472568741,
+   "fishes": [
+    {
+     "img": "2021_02_25_den_helder_1135_rgb.png",
+     "bbox": [
+      574.75,
+      413,
+      943.25,
+      793
+     ],
+     "score": 0.94580078125,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.9993476969631366,
+     "estW": 0.16407698274124713,
+     "lo": 0.08096029844091114,
+     "hi": 0.33252417276005947,
+     "trueW": 0.138,
+     "trueSpecies": "plaice",
+     "iou": 0.9738699189381803,
+     "matched": true
+    },
+    {
+     "img": "2021_02_25_den_helder_1135_rgb.png",
+     "bbox": [
+      522,
+      195.75,
+      824,
+      644.25
+     ],
+     "score": 0.861328125,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.99968434070038,
+     "estW": 0.1343321943998932,
+     "lo": 0.06628336508350385,
+     "hi": 0.27224234058662244,
+     "trueW": 0.172,
+     "trueSpecies": "plaice",
+     "iou": 0.9803269455461107,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_02_25_den_helder_1147_rgb.png",
+   "n_gt": 5,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.24002501998128425,
+   "true_total": 0.577,
+   "rel_err": 0.5840120970861625,
+   "fishes": [
+    {
+     "img": "2021_02_25_den_helder_1147_rgb.png",
+     "bbox": [
+      391,
+      465,
+      865,
+      1003
+     ],
+     "score": 0.68505859375,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.9998710533549114,
+     "estW": 0.24002501998128425,
+     "lo": 0.11843524256912923,
+     "hi": 0.4864431310079723,
+     "trueW": 0.135,
+     "trueSpecies": "plaice",
+     "iou": 0.5135562022175315,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_02_25_den_helder_1148_rgb.png",
+   "n_gt": 5,
+   "n_det": 6,
+   "n_matched": 2,
+   "pred_total": 0.4353285302238168,
+   "true_total": 0.62,
+   "rel_err": 0.2978572093164245,
+   "fishes": [
+    {
+     "img": "2021_02_25_den_helder_1148_rgb.png",
+     "bbox": [
+      397.75,
+      610.375,
+      898.25,
+      841.625
+     ],
+     "score": 0.94677734375,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.887652574426966,
+     "estW": 0.09389889960753192,
+     "lo": 0.04633241548260053,
+     "hi": 0.19029880604468932,
+     "trueW": 0.136,
+     "trueSpecies": "plaice",
+     "iou": 0.9634757870979095,
+     "matched": true
+    },
+    {
+     "img": "2021_02_25_den_helder_1148_rgb.png",
+     "bbox": [
+      581.5,
+      244.375,
+      822.5,
+      673.625
+     ],
+     "score": 0.919921875,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.9999996194964151,
+     "estW": 0.10191631590616458,
+     "lo": 0.0502884390845579,
+     "hi": 0.20654718334804428,
+     "trueW": 0.116,
+     "trueSpecies": "plaice",
+     "iou": 0.9723403404057112,
+     "matched": true
+    },
+    {
+     "img": "2021_02_25_den_helder_1148_rgb.png",
+     "bbox": [
+      484.75,
+      0.25,
+      780.25,
+      213.75
+     ],
+     "score": 0.650390625,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.9997533680302443,
+     "estW": 0.09809909247523198,
+     "lo": 0.04840491134641494,
+     "hi": 0.198811064348264,
+     "trueW": null,
+     "trueSpecies": null,
+     "iou": null,
+     "matched": false
+    },
+    {
+     "img": "2021_02_25_den_helder_1148_rgb.png",
+     "bbox": [
+      532.9375,
+      282.25,
+      648.0625,
+      564.75
+     ],
+     "score": 0.51318359375,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.8935469680655309,
+     "estW": 0.06663528678263698,
+     "lo": 0.032879765427706126,
+     "hi": 0.1350454112687401,
+     "trueW": null,
+     "trueSpecies": null,
+     "iou": null,
+     "matched": false
+    },
+    {
+     "img": "2021_02_25_den_helder_1148_rgb.png",
+     "bbox": [
+      666.25,
+      159.4375,
+      785.75,
+      364.5625
+     ],
+     "score": 0.258544921875,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.9017235195127689,
+     "estW": 0.045868808156708275,
+     "lo": 0.022632988097741606,
+     "hi": 0.0929593367270337,
+     "trueW": null,
+     "trueSpecies": null,
+     "iou": null,
+     "matched": false
+    },
+    {
+     "img": "2021_02_25_den_helder_1148_rgb.png",
+     "bbox": [
+      392,
+      239.09375,
+      623,
+      361.90625
+     ],
+     "score": 0.257080078125,
+     "species": "grey_gurnard",
+     "speciesZh": "\u7070\u9c82\u9b84",
+     "p": 0.9999930855156602,
+     "estW": 0.02891012729554307,
+     "lo": 0.01426508761136247,
+     "hi": 0.058590278799183416,
+     "trueW": null,
+     "trueSpecies": null,
+     "iou": null,
+     "matched": false
+    }
+   ]
+  },
+  {
+   "img": "2021_02_25_den_helder_1159_rgb.png",
+   "n_gt": 4,
+   "n_det": 1,
+   "n_matched": 0,
+   "pred_total": 0.31114184522044486,
+   "true_total": 0.433,
+   "rel_err": 0.2814276091906585,
+   "fishes": [
+    {
+     "img": "2021_02_25_den_helder_1159_rgb.png",
+     "bbox": [
+      330,
+      728.5,
+      860,
+      1274.5
+     ],
+     "score": 0.88720703125,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.9645074255536683,
+     "estW": 0.31114184522044486,
+     "lo": 0.15352632785933404,
+     "hi": 0.6305709854265723,
+     "trueW": null,
+     "trueSpecies": null,
+     "iou": null,
+     "matched": false
+    }
+   ]
+  },
+  {
+   "img": "2021_02_25_den_helder_1161_rgb.png",
+   "n_gt": 3,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.1682847916109214,
+   "true_total": 0.277,
+   "rel_err": 0.3924736764948686,
+   "fishes": [
+    {
+     "img": "2021_02_25_den_helder_1161_rgb.png",
+     "bbox": [
+      356.75,
+      19.75,
+      710.25,
+      484.25
+     ],
+     "score": 0.96826171875,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.9999827067189535,
+     "estW": 0.1682847916109214,
+     "lo": 0.08303655225896422,
+     "hi": 0.34105186592057696,
+     "trueW": 0.083,
+     "trueSpecies": "plaice",
+     "iou": 0.5517398116634632,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_02_25_den_helder_761_rgb.png",
+   "n_gt": 1,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.11854697282139692,
+   "true_total": 0.109,
+   "rel_err": 0.0875869066183204,
+   "fishes": [
+    {
+     "img": "2021_02_25_den_helder_761_rgb.png",
+     "bbox": [
+      541,
+      304.375,
+      797,
+      744.625
+     ],
+     "score": 0.96630859375,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.9999494581776185,
+     "estW": 0.11854697282139692,
+     "lo": 0.05849448312943743,
+     "hi": 0.24025145643255777,
+     "trueW": 0.109,
+     "trueSpecies": "plaice",
+     "iou": 0.9613517877443487,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_02_25_den_helder_762_rgb.png",
+   "n_gt": 1,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.1371475143709041,
+   "true_total": 0.12,
+   "rel_err": 0.14289595309086764,
+   "fishes": [
+    {
+     "img": "2021_02_25_den_helder_762_rgb.png",
+     "bbox": [
+      578.875,
+      339.25,
+      921.125,
+      699.75
+     ],
+     "score": 0.96533203125,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.9999295058530532,
+     "estW": 0.1371475143709041,
+     "lo": 0.06767252486235688,
+     "hi": 0.2779479668650605,
+     "trueW": 0.12,
+     "trueSpecies": "plaice",
+     "iou": 0.9748271070073101,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_02_25_den_helder_763_rgb.png",
+   "n_gt": 1,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.09559296565053092,
+   "true_total": 0.134,
+   "rel_err": 0.28661965932439615,
+   "fishes": [
+    {
+     "img": "2021_02_25_den_helder_763_rgb.png",
+     "bbox": [
+      521.5,
+      340.625,
+      794.5,
+      789.375
+     ],
+     "score": 0.96240234375,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.9999988499313085,
+     "estW": 0.09559296565053092,
+     "lo": 0.04716831635137811,
+     "hi": 0.19373205975363592,
+     "trueW": 0.134,
+     "trueSpecies": "plaice",
+     "iou": 0.9611078988323725,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_02_25_den_helder_765_rgb.png",
+   "n_gt": 1,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.13450166676888148,
+   "true_total": 0.116,
+   "rel_err": 0.15949712731794372,
+   "fishes": [
+    {
+     "img": "2021_02_25_den_helder_765_rgb.png",
+     "bbox": [
+      416.5,
+      226.5,
+      867.5,
+      507.5
+     ],
+     "score": 0.9677734375,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.9997803534809769,
+     "estW": 0.13450166676888148,
+     "lo": 0.06636698762056878,
+     "hi": 0.27258579923854315,
+     "trueW": 0.116,
+     "trueSpecies": "plaice",
+     "iou": 0.9451357756001283,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_02_25_den_helder_766_rgb.png",
+   "n_gt": 1,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.09794897563856977,
+   "true_total": 0.106,
+   "rel_err": 0.07595306001349267,
+   "fishes": [
+    {
+     "img": "2021_02_25_den_helder_766_rgb.png",
+     "bbox": [
+      415.625,
+      645,
+      846.375,
+      885
+     ],
+     "score": 0.9599609375,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.9991278640758599,
+     "estW": 0.09794897563856977,
+     "lo": 0.04833083938522863,
+     "hi": 0.19850683229758587,
+     "trueW": 0.106,
+     "trueSpecies": "plaice",
+     "iou": 0.9136323429973402,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_02_25_den_helder_768_rgb.png",
+   "n_gt": 1,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.13634193712073392,
+   "true_total": 0.172,
+   "rel_err": 0.2073143190655004,
+   "fishes": [
+    {
+     "img": "2021_02_25_den_helder_768_rgb.png",
+     "bbox": [
+      575.25,
+      357.5,
+      891.75,
+      806.5
+     ],
+     "score": 0.9677734375,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.999886982540098,
+     "estW": 0.13634193712073392,
+     "lo": 0.0672750298968757,
+     "hi": 0.2763153557319705,
+     "trueW": 0.172,
+     "trueSpecies": "plaice",
+     "iou": 0.9610441088313035,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_02_25_den_helder_770_rgb.png",
+   "n_gt": 1,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.14351855815734,
+   "true_total": 0.138,
+   "rel_err": 0.039989551864782466,
+   "fishes": [
+    {
+     "img": "2021_02_25_den_helder_770_rgb.png",
+     "bbox": [
+      417.125,
+      528.75,
+      851.875,
+      841.25
+     ],
+     "score": 0.966796875,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.9991554466668161,
+     "estW": 0.14351855815734,
+     "lo": 0.07081618095422561,
+     "hi": 0.2908597478431619,
+     "trueW": 0.138,
+     "trueSpecies": "plaice",
+     "iou": 0.9760862389235114,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_02_25_den_helder_773_rgb.png",
+   "n_gt": 1,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.08318907976224453,
+   "true_total": 0.091,
+   "rel_err": 0.08583428832698316,
+   "fishes": [
+    {
+     "img": "2021_02_25_den_helder_773_rgb.png",
+     "bbox": [
+      435.625,
+      890.9375,
+      851.375,
+      1109.0625
+     ],
+     "score": 0.96240234375,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.9999977490801466,
+     "estW": 0.08318907976224453,
+     "lo": 0.04104788259787381,
+     "hi": 0.16859390920318865,
+     "trueW": 0.091,
+     "trueSpecies": "plaice",
+     "iou": 0.9589619428402059,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_02_25_den_helder_775_rgb.png",
+   "n_gt": 1,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.07595808736467972,
+   "true_total": 0.102,
+   "rel_err": 0.2553128689737281,
+   "fishes": [
+    {
+     "img": "2021_02_25_den_helder_775_rgb.png",
+     "bbox": [
+      598.625,
+      526,
+      858.375,
+      940
+     ],
+     "score": 0.9638671875,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.9999109088013062,
+     "estW": 0.07595808736467972,
+     "lo": 0.03747990314853184,
+     "hi": 0.15393932618329953,
+     "trueW": 0.102,
+     "trueSpecies": "plaice",
+     "iou": 0.9681941599124357,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_02_25_den_helder_776_rgb.png",
+   "n_gt": 1,
+   "n_det": 2,
+   "n_matched": 1,
+   "pred_total": 0.21367829337042343,
+   "true_total": 0.091,
+   "rel_err": 1.3481131139606972,
+   "fishes": [
+    {
+     "img": "2021_02_25_den_helder_776_rgb.png",
+     "bbox": [
+      451.875,
+      847.3125,
+      886.125,
+      1062.6875
+     ],
+     "score": 0.9638671875,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.9996190343582667,
+     "estW": 0.1037280478503626,
+     "lo": 0.05118239969040667,
+     "hi": 0.21021890290274556,
+     "trueW": 0.091,
+     "trueSpecies": "plaice",
+     "iou": 0.9570700016297469,
+     "matched": true
+    },
+    {
+     "img": "2021_02_25_den_helder_776_rgb.png",
+     "bbox": [
+      590.375,
+      0.125,
+      861.625,
+      300.625
+     ],
+     "score": 0.541015625,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.6830099701686614,
+     "estW": 0.10995024552006083,
+     "lo": 0.05425261083081712,
+     "hi": 0.22282902711577354,
+     "trueW": null,
+     "trueSpecies": null,
+     "iou": null,
+     "matched": false
+    }
+   ]
+  },
+  {
+   "img": "2021_02_25_den_helder_778_rgb.png",
+   "n_gt": 1,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.15062764653122176,
+   "true_total": 0.149,
+   "rel_err": 0.010923802222964909,
+   "fishes": [
+    {
+     "img": "2021_02_25_den_helder_778_rgb.png",
+     "bbox": [
+      625,
+      458.875,
+      1034,
+      776.125
+     ],
+     "score": 0.96630859375,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.999954707347989,
+     "estW": 0.15062764653122176,
+     "lo": 0.07432400945506988,
+     "hi": 0.30526727588950087,
+     "trueW": 0.149,
+     "trueSpecies": "plaice",
+     "iou": 0.9615435426212668,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_02_25_den_helder_780_rgb.png",
+   "n_gt": 1,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.10349743898862164,
+   "true_total": 0.083,
+   "rel_err": 0.24695709624845344,
+   "fishes": [
+    {
+     "img": "2021_02_25_den_helder_780_rgb.png",
+     "bbox": [
+      562,
+      580.25,
+      854,
+      897.75
+     ],
+     "score": 0.9599609375,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.997056989299621,
+     "estW": 0.10349743898862164,
+     "lo": 0.051068610650909826,
+     "hi": 0.20975154288855952,
+     "trueW": 0.083,
+     "trueSpecies": "plaice",
+     "iou": 0.9616416729636191,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_02_25_den_helder_781_rgb.png",
+   "n_gt": 1,
+   "n_det": 2,
+   "n_matched": 1,
+   "pred_total": 0.17558884519608753,
+   "true_total": 0.108,
+   "rel_err": 0.6258226407045142,
+   "fishes": [
+    {
+     "img": "2021_02_25_den_helder_781_rgb.png",
+     "bbox": [
+      563.5,
+      923.75,
+      882.5,
+      1264.25
+     ],
+     "score": 0.962890625,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.9999292266824087,
+     "estW": 0.08574111371030209,
+     "lo": 0.042307129486829034,
+     "hi": 0.17376595078547266,
+     "trueW": 0.108,
+     "trueSpecies": "plaice",
+     "iou": 0.9504869648231303,
+     "matched": true
+    },
+    {
+     "img": "2021_02_25_den_helder_781_rgb.png",
+     "bbox": [
+      563,
+      0,
+      860,
+      263.75
+     ],
+     "score": 0.810546875,
+     "species": "common_sole",
+     "speciesZh": "\u6b27\u9cce",
+     "p": 0.4356250361396968,
+     "estW": 0.08984773148578545,
+     "lo": 0.04433345271103289,
+     "hi": 0.18208856652242744,
+     "trueW": null,
+     "trueSpecies": null,
+     "iou": null,
+     "matched": false
+    }
+   ]
+  },
+  {
+   "img": "2021_02_25_den_helder_783_rgb.png",
+   "n_gt": 1,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.09566494715292016,
+   "true_total": 0.086,
+   "rel_err": 0.11238310642930431,
+   "fishes": [
+    {
+     "img": "2021_02_25_den_helder_783_rgb.png",
+     "bbox": [
+      581.5,
+      410.25,
+      885.5,
+      728.75
+     ],
+     "score": 0.9599609375,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.9713580595905151,
+     "estW": 0.09566494715292016,
+     "lo": 0.0472038340932228,
+     "hi": 0.1938779399931193,
+     "trueW": 0.086,
+     "trueSpecies": "plaice",
+     "iou": 0.9593051057764765,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_02_25_den_helder_788_rgb.png",
+   "n_gt": 1,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.1080229410304131,
+   "true_total": 0.114,
+   "rel_err": 0.052430341838481616,
+   "fishes": [
+    {
+     "img": "2021_02_25_den_helder_788_rgb.png",
+     "bbox": [
+      482.375,
+      1042.0625,
+      938.625,
+      1267.9375
+     ],
+     "score": 0.9638671875,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.9991721797957291,
+     "estW": 0.1080229410304131,
+     "lo": 0.053301623409781604,
+     "hi": 0.21892308418356143,
+     "trueW": 0.114,
+     "trueSpecies": "plaice",
+     "iou": 0.9529537694691863,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_02_25_den_helder_790_rgb.png",
+   "n_gt": 1,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.07573752504752575,
+   "true_total": 0.095,
+   "rel_err": 0.2027628942365711,
+   "fishes": [
+    {
+     "img": "2021_02_25_den_helder_790_rgb.png",
+     "bbox": [
+      585.25,
+      432.5,
+      794.75,
+      862.5
+     ],
+     "score": 0.95849609375,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.9998322984736595,
+     "estW": 0.07573752504752575,
+     "lo": 0.037371071362846425,
+     "hi": 0.1534923268490338,
+     "trueW": 0.095,
+     "trueSpecies": "plaice",
+     "iou": 0.9376516564945141,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_02_25_den_helder_791_rgb.png",
+   "n_gt": 1,
+   "n_det": 2,
+   "n_matched": 1,
+   "pred_total": 0.25252634337095514,
+   "true_total": 0.135,
+   "rel_err": 0.8705655064515194,
+   "fishes": [
+    {
+     "img": "2021_02_25_den_helder_791_rgb.png",
+     "bbox": [
+      563.5,
+      471.5,
+      959.5,
+      801.5
+     ],
+     "score": 0.96533203125,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.9023434697787689,
+     "estW": 0.18357350361920174,
+     "lo": 0.09058044212266023,
+     "hi": 0.3720365063508412,
+     "trueW": 0.135,
+     "trueSpecies": "plaice",
+     "iou": 0.9610487546923977,
+     "matched": true
+    },
+    {
+     "img": "2021_02_25_den_helder_791_rgb.png",
+     "bbox": [
+      584.25,
+      0,
+      795.75,
+      226.5
+     ],
+     "score": 0.451416015625,
+     "species": "common_sole",
+     "speciesZh": "\u6b27\u9cce",
+     "p": 0.6713339394416973,
+     "estW": 0.06895283975175338,
+     "lo": 0.034023312663263104,
+     "hi": 0.13974224546819858,
+     "trueW": null,
+     "trueSpecies": null,
+     "iou": null,
+     "matched": false
+    }
+   ]
+  },
+  {
+   "img": "2021_02_25_den_helder_793_rgb.png",
+   "n_gt": 2,
+   "n_det": 2,
+   "n_matched": 2,
+   "pred_total": 0.2100847624258837,
+   "true_total": 0.23299999999999998,
+   "rel_err": 0.09834865911637893,
+   "fishes": [
+    {
+     "img": "2021_02_25_den_helder_793_rgb.png",
+     "bbox": [
+      591.5,
+      258.125,
+      852.5,
+      733.875
+     ],
+     "score": 0.96435546875,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.9999998782989438,
+     "estW": 0.11972970607208622,
+     "lo": 0.05907807770408171,
+     "hi": 0.24264842515547422,
+     "trueW": 0.129,
+     "trueSpecies": "plaice",
+     "iou": 0.9317828279683863,
+     "matched": true
+    },
+    {
+     "img": "2021_02_25_den_helder_793_rgb.png",
+     "bbox": [
+      449,
+      1007.375,
+      929,
+      1226.625
+     ],
+     "score": 0.9599609375,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.9998272570549794,
+     "estW": 0.09035505635379747,
+     "lo": 0.04458378138014013,
+     "hi": 0.1831167289083871,
+     "trueW": 0.104,
+     "trueSpecies": "plaice",
+     "iou": 0.9367194158313917,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_02_25_den_helder_795_rgb.png",
+   "n_gt": 1,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.07834541169136595,
+   "true_total": 0.116,
+   "rel_err": 0.32460851990201767,
+   "fishes": [
+    {
+     "img": "2021_02_25_den_helder_795_rgb.png",
+     "bbox": [
+      615.6875,
+      337.25,
+      858.3125,
+      762.75
+     ],
+     "score": 0.96142578125,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.9999892074664894,
+     "estW": 0.07834541169136595,
+     "lo": 0.03865787757696565,
+     "hi": 0.1587775614651685,
+     "trueW": 0.116,
+     "trueSpecies": "plaice",
+     "iou": 0.970630928349543,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_02_25_den_helder_797_rgb.png",
+   "n_gt": 1,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.11280774594352695,
+   "true_total": 0.136,
+   "rel_err": 0.17053127982700778,
+   "fishes": [
+    {
+     "img": "2021_02_25_den_helder_797_rgb.png",
+     "bbox": [
+      589.125,
+      166.75,
+      934.875,
+      533.25
+     ],
+     "score": 0.96435546875,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.9997529161766697,
+     "estW": 0.11280774594352695,
+     "lo": 0.055662583657070774,
+     "hi": 0.22862013777980286,
+     "trueW": 0.136,
+     "trueSpecies": "plaice",
+     "iou": 0.9510973863004606,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_02_25_den_helder_995_rgb.png",
+   "n_gt": 2,
+   "n_det": 2,
+   "n_matched": 2,
+   "pred_total": 0.21497527594087565,
+   "true_total": 0.20900000000000002,
+   "rel_err": 0.028589837037682437,
+   "fishes": [
+    {
+     "img": "2021_02_25_den_helder_995_rgb.png",
+     "bbox": [
+      554,
+      263.875,
+      760,
+      680.125
+     ],
+     "score": 0.916015625,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.9999990433717766,
+     "estW": 0.11749502234907011,
+     "lo": 0.05797542053600259,
+     "hi": 0.2381195366790926,
+     "trueW": 0.095,
+     "trueSpecies": "plaice",
+     "iou": 0.9533645253833144,
+     "matched": true
+    },
+    {
+     "img": "2021_02_25_den_helder_995_rgb.png",
+     "bbox": [
+      648.3125,
+      259.125,
+      862.6875,
+      668.875
+     ],
+     "score": 0.44873046875,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.9999985853042942,
+     "estW": 0.09748025359180554,
+     "lo": 0.04809955845747222,
+     "hi": 0.1975569037442282,
+     "trueW": 0.114,
+     "trueSpecies": "plaice",
+     "iou": 0.8381076470702903,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_02_25_den_helder_996_rgb.png",
+   "n_gt": 2,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.10790056774772598,
+   "true_total": 0.264,
+   "rel_err": 0.5912857282283106,
+   "fishes": [
+    {
+     "img": "2021_02_25_den_helder_996_rgb.png",
+     "bbox": [
+      381.75,
+      386.375,
+      781.25,
+      698.625
+     ],
+     "score": 0.94384765625,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.9190346451492838,
+     "estW": 0.10790056774772598,
+     "lo": 0.053241240915405975,
+     "hi": 0.2186750781932414,
+     "trueW": 0.129,
+     "trueSpecies": "plaice",
+     "iou": 0.9519314393396496,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_02_25_den_helder_998_rgb.png",
+   "n_gt": 3,
+   "n_det": 2,
+   "n_matched": 2,
+   "pred_total": 0.2844089115550353,
+   "true_total": 0.356,
+   "rel_err": 0.20109856304765367,
+   "fishes": [
+    {
+     "img": "2021_02_25_den_helder_998_rgb.png",
+     "bbox": [
+      488.25,
+      275.25,
+      844.75,
+      650.75
+     ],
+     "score": 0.91796875,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.999998639603343,
+     "estW": 0.09418933010774712,
+     "lo": 0.04647572223764274,
+     "hi": 0.1908874026913052,
+     "trueW": 0.136,
+     "trueSpecies": "plaice",
+     "iou": 0.9654902472054941,
+     "matched": true
+    },
+    {
+     "img": "2021_02_25_den_helder_998_rgb.png",
+     "bbox": [
+      325.5,
+      140,
+      771.5,
+      529
+     ],
+     "score": 0.412353515625,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.9990510365319026,
+     "estW": 0.19021958144728818,
+     "lo": 0.09385980791446019,
+     "hi": 0.38550568097217486,
+     "trueW": 0.116,
+     "trueSpecies": "plaice",
+     "iou": 0.629706173707799,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_04_01_wageningen_1314_rgb.png",
+   "n_gt": 2,
+   "n_det": 2,
+   "n_matched": 2,
+   "pred_total": 0.28746302113338046,
+   "true_total": 0.43,
+   "rel_err": 0.33148134620144076,
+   "fishes": [
+    {
+     "img": "2021_04_01_wageningen_1314_rgb.png",
+     "bbox": [
+      523.375,
+      741.75,
+      908.625,
+      1061.25
+     ],
+     "score": 0.89892578125,
+     "species": "turbot",
+     "speciesZh": "\u5927\u83f1\u9c86",
+     "p": 0.991683997734524,
+     "estW": 0.20110529785868106,
+     "lo": 0.0992311332197246,
+     "hi": 0.4075670559689803,
+     "trueW": 0.295,
+     "trueSpecies": "turbot",
+     "iou": 0.9592127385975492,
+     "matched": true
+    },
+    {
+     "img": "2021_04_01_wageningen_1314_rgb.png",
+     "bbox": [
+      607.875,
+      511.5625,
+      788.125,
+      756.4375
+     ],
+     "score": 0.84033203125,
+     "species": "grey_gurnard",
+     "speciesZh": "\u7070\u9c82\u9b84",
+     "p": 0.9914114490844189,
+     "estW": 0.08635772327469939,
+     "lo": 0.0426113823656978,
+     "hi": 0.17501559337330902,
+     "trueW": 0.135,
+     "trueSpecies": "grey_gurnard",
+     "iou": 0.9398615163280338,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_04_01_wageningen_1315_rgb.png",
+   "n_gt": 2,
+   "n_det": 2,
+   "n_matched": 2,
+   "pred_total": 0.334322986066214,
+   "true_total": 0.374,
+   "rel_err": 0.10608827255022989,
+   "fishes": [
+    {
+     "img": "2021_04_01_wageningen_1315_rgb.png",
+     "bbox": [
+      524.75,
+      104,
+      905.25,
+      643
+     ],
+     "score": 0.794921875,
+     "species": "turbot",
+     "speciesZh": "\u5927\u83f1\u9c86",
+     "p": 0.9972333473713615,
+     "estW": 0.2739555023891789,
+     "lo": 0.13517751766520011,
+     "hi": 0.5552078377056081,
+     "trueW": 0.295,
+     "trueSpecies": "turbot",
+     "iou": 0.5798244963260091,
+     "matched": true
+    },
+    {
+     "img": "2021_04_01_wageningen_1315_rgb.png",
+     "bbox": [
+      751.3125,
+      377.875,
+      873.6875,
+      642.125
+     ],
+     "score": 0.316162109375,
+     "species": "grey_gurnard",
+     "speciesZh": "\u7070\u9c82\u9b84",
+     "p": 0.9998357362230673,
+     "estW": 0.06036748367703517,
+     "lo": 0.029787051254636272,
+     "hi": 0.12234286147843833,
+     "trueW": 0.079,
+     "trueSpecies": "grey_gurnard",
+     "iou": 0.8258808108554818,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_04_01_wageningen_1318_rgb.png",
+   "n_gt": 2,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.40815637094888535,
+   "true_total": 0.36500000000000005,
+   "rel_err": 0.11823663273667205,
+   "fishes": [
+    {
+     "img": "2021_04_01_wageningen_1318_rgb.png",
+     "bbox": [
+      450.25,
+      348.75,
+      767.75,
+      907.25
+     ],
+     "score": 0.9677734375,
+     "species": "turbot",
+     "speciesZh": "\u5927\u83f1\u9c86",
+     "p": 0.9537439959566351,
+     "estW": 0.40815637094888535,
+     "lo": 0.20139608280518426,
+     "hi": 0.8271840287346234,
+     "trueW": 0.28,
+     "trueSpecies": "turbot",
+     "iou": 0.7195612051927407,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_04_01_wageningen_1320_rgb.png",
+   "n_gt": 3,
+   "n_det": 2,
+   "n_matched": 0,
+   "pred_total": 0.40943588593654173,
+   "true_total": 0.486,
+   "rel_err": 0.15753932934867954,
+   "fishes": [
+    {
+     "img": "2021_04_01_wageningen_1320_rgb.png",
+     "bbox": [
+      471.75,
+      485.5,
+      875.25,
+      1085.5
+     ],
+     "score": 0.818359375,
+     "species": "common_sole",
+     "speciesZh": "\u6b27\u9cce",
+     "p": 0.9136037057996436,
+     "estW": 0.32864701706274047,
+     "lo": 0.16216388270056778,
+     "hi": 0.6660475811600622,
+     "trueW": null,
+     "trueSpecies": null,
+     "iou": null,
+     "matched": false
+    },
+    {
+     "img": "2021_04_01_wageningen_1320_rgb.png",
+     "bbox": [
+      467.5625,
+      643.9375,
+      700.4375,
+      746.0625
+     ],
+     "score": 0.364990234375,
+     "species": "grey_gurnard",
+     "speciesZh": "\u7070\u9c82\u9b84",
+     "p": 0.999999962973229,
+     "estW": 0.08078886887380127,
+     "lo": 0.039863549569541974,
+     "hi": 0.16372955756291044,
+     "trueW": null,
+     "trueSpecies": null,
+     "iou": null,
+     "matched": false
+    }
+   ]
+  },
+  {
+   "img": "2021_04_01_wageningen_1328_rgb.png",
+   "n_gt": 2,
+   "n_det": 2,
+   "n_matched": 2,
+   "pred_total": 0.22365674235847172,
+   "true_total": 0.193,
+   "rel_err": 0.15884322465529382,
+   "fishes": [
+    {
+     "img": "2021_04_01_wageningen_1328_rgb.png",
+     "bbox": [
+      510.25,
+      818.125,
+      841.75,
+      1116.875
+     ],
+     "score": 0.8515625,
+     "species": "grey_gurnard",
+     "speciesZh": "\u7070\u9c82\u9b84",
+     "p": 0.9998570777493491,
+     "estW": 0.11049034175508021,
+     "lo": 0.05451910983417178,
+     "hi": 0.2239236051044721,
+     "trueW": 0.093,
+     "trueSpecies": "grey_gurnard",
+     "iou": 0.8964131119806676,
+     "matched": true
+    },
+    {
+     "img": "2021_04_01_wageningen_1328_rgb.png",
+     "bbox": [
+      459.75,
+      693.0625,
+      861.25,
+      861.9375
+     ],
+     "score": 0.262451171875,
+     "species": "common_sole",
+     "speciesZh": "\u6b27\u9cce",
+     "p": 0.9884710741969117,
+     "estW": 0.11316640060339149,
+     "lo": 0.0558395541730733,
+     "hi": 0.22934699990321278,
+     "trueW": 0.1,
+     "trueSpecies": "common_sole",
+     "iou": 0.9281038580929578,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_04_01_wageningen_1336_rgb.png",
+   "n_gt": 1,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.0931378757580538,
+   "true_total": 0.065,
+   "rel_err": 0.43289039627775067,
+   "fishes": [
+    {
+     "img": "2021_04_01_wageningen_1336_rgb.png",
+     "bbox": [
+      625.8125,
+      593.75,
+      820.1875,
+      894.25
+     ],
+     "score": 0.9453125,
+     "species": "grey_gurnard",
+     "speciesZh": "\u7070\u9c82\u9b84",
+     "p": 0.9999981566685524,
+     "estW": 0.0931378757580538,
+     "lo": 0.04595690444537257,
+     "hi": 0.1887564883973843,
+     "trueW": 0.065,
+     "trueSpecies": "grey_gurnard",
+     "iou": 0.9577847044636055,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_04_01_wageningen_1338_rgb.png",
+   "n_gt": 2,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.20144806376876193,
+   "true_total": 0.178,
+   "rel_err": 0.13173069533012324,
+   "fishes": [
+    {
+     "img": "2021_04_01_wageningen_1338_rgb.png",
+     "bbox": [
+      427.0625,
+      240,
+      680.9375,
+      877
+     ],
+     "score": 0.94580078125,
+     "species": "common_sole",
+     "speciesZh": "\u6b27\u9cce",
+     "p": 0.9962603006558115,
+     "estW": 0.20144806376876193,
+     "lo": 0.09940026376998148,
+     "hi": 0.4082617173943414,
+     "trueW": 0.105,
+     "trueSpecies": "common_sole",
+     "iou": 0.574313434060013,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_04_01_wageningen_1341_rgb.png",
+   "n_gt": 2,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.347994442933425,
+   "true_total": 0.41000000000000003,
+   "rel_err": 0.15123306601603662,
+   "fishes": [
+    {
+     "img": "2021_04_01_wageningen_1341_rgb.png",
+     "bbox": [
+      559.75,
+      565.625,
+      993.25,
+      1017.375
+     ],
+     "score": 0.5458984375,
+     "species": "turbot",
+     "speciesZh": "\u5927\u83f1\u9c86",
+     "p": 0.9808229898672388,
+     "estW": 0.347994442933425,
+     "lo": 0.17171045862111742,
+     "hi": 0.7052577535754808,
+     "trueW": 0.32,
+     "trueSpecies": "turbot",
+     "iou": 0.769836734779756,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_04_01_wageningen_1344_rgb.png",
+   "n_gt": 2,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.19654585397497484,
+   "true_total": 0.333,
+   "rel_err": 0.40977221028536087,
+   "fishes": [
+    {
+     "img": "2021_04_01_wageningen_1344_rgb.png",
+     "bbox": [
+      547.875,
+      515,
+      772.125,
+      1038
+     ],
+     "score": 0.94775390625,
+     "species": "common_sole",
+     "speciesZh": "\u6b27\u9cce",
+     "p": 0.9991737641204398,
+     "estW": 0.19654585397497484,
+     "lo": 0.09698137258064962,
+     "hi": 0.39832672694570537,
+     "trueW": 0.218,
+     "trueSpecies": "grey_gurnard",
+     "iou": 0.7491466849114167,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_04_01_wageningen_1346_rgb.png",
+   "n_gt": 1,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.2811293689555455,
+   "true_total": 0.305,
+   "rel_err": 0.07826436408017859,
+   "fishes": [
+    {
+     "img": "2021_04_01_wageningen_1346_rgb.png",
+     "bbox": [
+      528.75,
+      675.375,
+      848.25,
+      1074.625
+     ],
+     "score": 0.9677734375,
+     "species": "turbot",
+     "speciesZh": "\u5927\u83f1\u9c86",
+     "p": 0.9987631219958216,
+     "estW": 0.2811293689555455,
+     "lo": 0.1387173095877774,
+     "hi": 0.569746647510723,
+     "trueW": 0.305,
+     "trueSpecies": "brill",
+     "iou": 0.953800646861624,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_04_01_wageningen_1364_rgb.png",
+   "n_gt": 1,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.07659010343587637,
+   "true_total": 0.077,
+   "rel_err": 0.0053233320016055794,
+   "fishes": [
+    {
+     "img": "2021_04_01_wageningen_1364_rgb.png",
+     "bbox": [
+      465.375,
+      546.125,
+      721.625,
+      838.875
+     ],
+     "score": 0.92724609375,
+     "species": "common_sole",
+     "speciesZh": "\u6b27\u9cce",
+     "p": 0.999989112490739,
+     "estW": 0.07659010343587637,
+     "lo": 0.03779175804059934,
+     "hi": 0.15522019213862465,
+     "trueW": 0.077,
+     "trueSpecies": "common_sole",
+     "iou": 0.9617747299645832,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_04_01_wageningen_1365_rgb.png",
+   "n_gt": 2,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.35886230890303306,
+   "true_total": 0.388,
+   "rel_err": 0.07509714200249215,
+   "fishes": [
+    {
+     "img": "2021_04_01_wageningen_1365_rgb.png",
+     "bbox": [
+      511.5,
+      484,
+      845.5,
+      940
+     ],
+     "score": 0.95947265625,
+     "species": "turbot",
+     "speciesZh": "\u5927\u83f1\u9c86",
+     "p": 0.9998439235964675,
+     "estW": 0.35886230890303306,
+     "lo": 0.17707297600542876,
+     "hi": 0.7272829522403672,
+     "trueW": 0.3,
+     "trueSpecies": "turbot",
+     "iou": 0.9252165745811661,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_04_01_wageningen_1367_rgb.png",
+   "n_gt": 2,
+   "n_det": 2,
+   "n_matched": 2,
+   "pred_total": 0.13915322672378402,
+   "true_total": 0.159,
+   "rel_err": 0.12482247343532062,
+   "fishes": [
+    {
+     "img": "2021_04_01_wageningen_1367_rgb.png",
+     "bbox": [
+      436.25,
+      372.4375,
+      756.75,
+      611.5625
+     ],
+     "score": 0.9482421875,
+     "species": "grey_gurnard",
+     "speciesZh": "\u7070\u9c82\u9b84",
+     "p": 0.9997150740912999,
+     "estW": 0.09288553376905365,
+     "lo": 0.04583239165633108,
+     "hi": 0.18824508326460446,
+     "trueW": 0.104,
+     "trueSpecies": "grey_gurnard",
+     "iou": 0.9461468163441342,
+     "matched": true
+    },
+    {
+     "img": "2021_04_01_wageningen_1367_rgb.png",
+     "bbox": [
+      446.625,
+      614.296875,
+      810.375,
+      668.703125
+     ],
+     "score": 0.53125,
+     "species": "grey_gurnard",
+     "speciesZh": "\u7070\u9c82\u9b84",
+     "p": 0.9969696199752914,
+     "estW": 0.04626769295473037,
+     "lo": 0.02282980932002322,
+     "hi": 0.09376773066061812,
+     "trueW": 0.055,
+     "trueSpecies": "grey_gurnard",
+     "iou": 0.8256302808867887,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_04_01_wageningen_1375_rgb.png",
+   "n_gt": 2,
+   "n_det": 2,
+   "n_matched": 2,
+   "pred_total": 0.38953849064932594,
+   "true_total": 0.33,
+   "rel_err": 0.180419668634321,
+   "fishes": [
+    {
+     "img": "2021_04_01_wageningen_1375_rgb.png",
+     "bbox": [
+      434.75,
+      99.25,
+      738.25,
+      527.75
+     ],
+     "score": 0.9658203125,
+     "species": "brill",
+     "speciesZh": "\u83f1\u9c86",
+     "p": 0.9923814670229099,
+     "estW": 0.29801753580715,
+     "lo": 0.14705041643544547,
+     "hi": 0.6039727992715691,
+     "trueW": 0.25,
+     "trueSpecies": "brill",
+     "iou": 0.9646252555522993,
+     "matched": true
+    },
+    {
+     "img": "2021_04_01_wageningen_1375_rgb.png",
+     "bbox": [
+      573.75,
+      467.75,
+      706.25,
+      859.25
+     ],
+     "score": 0.56005859375,
+     "species": "common_sole",
+     "speciesZh": "\u6b27\u9cce",
+     "p": 0.9893495785173605,
+     "estW": 0.09152095484217591,
+     "lo": 0.04515906919927186,
+     "hi": 0.18547957971105966,
+     "trueW": 0.08,
+     "trueSpecies": "common_sole",
+     "iou": 0.9393710004347392,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_04_01_wageningen_1377_rgb.png",
+   "n_gt": 2,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.20452397012632673,
+   "true_total": 0.272,
+   "rel_err": 0.2480736392414459,
+   "fishes": [
+    {
+     "img": "2021_04_01_wageningen_1377_rgb.png",
+     "bbox": [
+      576.75,
+      512.5,
+      851.25,
+      980.5
+     ],
+     "score": 0.96142578125,
+     "species": "brill",
+     "speciesZh": "\u83f1\u9c86",
+     "p": 0.40807303015493684,
+     "estW": 0.20452397012632673,
+     "lo": 0.10091800436055208,
+     "hi": 0.41449545719104186,
+     "trueW": 0.21,
+     "trueSpecies": "brill",
+     "iou": 0.9345214806050328,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_04_01_wageningen_1379_rgb.png",
+   "n_gt": 2,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.1740895915697636,
+   "true_total": 0.17099999999999999,
+   "rel_err": 0.018067786957682037,
+   "fishes": [
+    {
+     "img": "2021_04_01_wageningen_1379_rgb.png",
+     "bbox": [
+      501.75,
+      483.75,
+      872.25,
+      876.25
+     ],
+     "score": 0.94970703125,
+     "species": "grey_gurnard",
+     "speciesZh": "\u7070\u9c82\u9b84",
+     "p": 0.5790500530749533,
+     "estW": 0.1740895915697636,
+     "lo": 0.08590080737388663,
+     "hi": 0.352816077281019,
+     "trueW": 0.1,
+     "trueSpecies": "common_sole",
+     "iou": 0.5328085732853217,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_04_01_wageningen_1381_rgb.png",
+   "n_gt": 2,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.0929004448608232,
+   "true_total": 0.19,
+   "rel_err": 0.5110502902061936,
+   "fishes": [
+    {
+     "img": "2021_04_01_wageningen_1381_rgb.png",
+     "bbox": [
+      685.8125,
+      464.5,
+      784.1875,
+      864.5
+     ],
+     "score": 0.8486328125,
+     "species": "grey_gurnard",
+     "speciesZh": "\u7070\u9c82\u9b84",
+     "p": 0.9994209224725531,
+     "estW": 0.0929004448608232,
+     "lo": 0.04583974921751714,
+     "hi": 0.18827530260660344,
+     "trueW": 0.09,
+     "trueSpecies": "grey_gurnard",
+     "iou": 0.9039472442486618,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_04_01_wageningen_1408_rgb.png",
+   "n_gt": 3,
+   "n_det": 2,
+   "n_matched": 2,
+   "pred_total": 0.36100829676882507,
+   "true_total": 0.509,
+   "rel_err": 0.2907499081162572,
+   "fishes": [
+    {
+     "img": "2021_04_01_wageningen_1408_rgb.png",
+     "bbox": [
+      403.25,
+      200.75,
+      852.75,
+      626.25
+     ],
+     "score": 0.9677734375,
+     "species": "turbot",
+     "speciesZh": "\u5927\u83f1\u9c86",
+     "p": 0.9998282650877506,
+     "estW": 0.2405530531089075,
+     "lo": 0.11869578928863153,
+     "hi": 0.48751326147977486,
+     "trueW": 0.295,
+     "trueSpecies": "turbot",
+     "iou": 0.7022079742611599,
+     "matched": true
+    },
+    {
+     "img": "2021_04_01_wageningen_1408_rgb.png",
+     "bbox": [
+      466,
+      742.875,
+      755,
+      1039.125
+     ],
+     "score": 0.95166015625,
+     "species": "grey_gurnard",
+     "speciesZh": "\u7070\u9c82\u9b84",
+     "p": 0.9999482010683358,
+     "estW": 0.12045524365991753,
+     "lo": 0.059436078800027964,
+     "hi": 0.24411882509926405,
+     "trueW": 0.079,
+     "trueSpecies": "grey_gurnard",
+     "iou": 0.9499316664177989,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_04_01_wageningen_1411_rgb.png",
+   "n_gt": 2,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.29322158213862054,
+   "true_total": 0.36500000000000005,
+   "rel_err": 0.1966531996202178,
+   "fishes": [
+    {
+     "img": "2021_04_01_wageningen_1411_rgb.png",
+     "bbox": [
+      460,
+      535.625,
+      861,
+      994.375
+     ],
+     "score": 0.97314453125,
+     "species": "turbot",
+     "speciesZh": "\u5927\u83f1\u9c86",
+     "p": 0.8552481651186756,
+     "estW": 0.29322158213862054,
+     "lo": 0.14468395507184728,
+     "hi": 0.5942531512162516,
+     "trueW": 0.28,
+     "trueSpecies": "turbot",
+     "iou": 0.7780908979123625,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_04_01_wageningen_1414_rgb.png",
+   "n_gt": 3,
+   "n_det": 2,
+   "n_matched": 2,
+   "pred_total": 0.36731114776533547,
+   "true_total": 0.486,
+   "rel_err": 0.2442157453388159,
+   "fishes": [
+    {
+     "img": "2021_04_01_wageningen_1414_rgb.png",
+     "bbox": [
+      560.5,
+      870,
+      883.5,
+      1256
+     ],
+     "score": 0.95751953125,
+     "species": "turbot",
+     "speciesZh": "\u5927\u83f1\u9c86",
+     "p": 0.9978574581646594,
+     "estW": 0.24871771661654002,
+     "lo": 0.12272446889502078,
+     "hi": 0.504060055145656,
+     "trueW": 0.29,
+     "trueSpecies": "turbot",
+     "iou": 0.9586446891444492,
+     "matched": true
+    },
+    {
+     "img": "2021_04_01_wageningen_1414_rgb.png",
+     "bbox": [
+      503.5,
+      446,
+      805.5,
+      786
+     ],
+     "score": 0.953125,
+     "species": "common_sole",
+     "speciesZh": "\u6b27\u9cce",
+     "p": 0.9976910537953018,
+     "estW": 0.11859343114879543,
+     "lo": 0.05851740700327037,
+     "hi": 0.2403456105096739,
+     "trueW": 0.097,
+     "trueSpecies": "grey_gurnard",
+     "iou": 0.8106236980298052,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_04_01_wageningen_1419_rgb.png",
+   "n_gt": 2,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.2890702560463917,
+   "true_total": 0.311,
+   "rel_err": 0.07051364615308137,
+   "fishes": [
+    {
+     "img": "2021_04_01_wageningen_1419_rgb.png",
+     "bbox": [
+      389.625,
+      443.5,
+      814.375,
+      751.5
+     ],
+     "score": 0.8544921875,
+     "species": "turbot",
+     "speciesZh": "\u5927\u83f1\u9c86",
+     "p": 0.9999998713120731,
+     "estW": 0.2890702560463917,
+     "lo": 0.14263557147935754,
+     "hi": 0.5858399280352,
+     "trueW": 0.24,
+     "trueSpecies": "turbot",
+     "iou": 0.957563686294639,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_04_01_wageningen_1471_rgb.png",
+   "n_gt": 3,
+   "n_det": 3,
+   "n_matched": 3,
+   "pred_total": 0.2725826637172979,
+   "true_total": 0.258,
+   "rel_err": 0.05652195239262745,
+   "fishes": [
+    {
+     "img": "2021_04_01_wageningen_1471_rgb.png",
+     "bbox": [
+      668.21875,
+      462.5,
+      762.78125,
+      861.5
+     ],
+     "score": 0.79296875,
+     "species": "grey_gurnard",
+     "speciesZh": "\u7070\u9c82\u9b84",
+     "p": 0.999999891790499,
+     "estW": 0.09767153825980865,
+     "lo": 0.04819394380970121,
+     "hi": 0.19794456796700177,
+     "trueW": 0.093,
+     "trueSpecies": "grey_gurnard",
+     "iou": 0.9411985931147733,
+     "matched": true
+    },
+    {
+     "img": "2021_04_01_wageningen_1471_rgb.png",
+     "bbox": [
+      590.875,
+      663.75,
+      705.125,
+      1006.25
+     ],
+     "score": 0.662109375,
+     "species": "grey_gurnard",
+     "speciesZh": "\u7070\u9c82\u9b84",
+     "p": 0.9999999992879152,
+     "estW": 0.07852157142117319,
+     "lo": 0.03874479985003643,
+     "hi": 0.1591345729572689,
+     "trueW": 0.065,
+     "trueSpecies": "grey_gurnard",
+     "iou": 0.7648366055220852,
+     "matched": true
+    },
+    {
+     "img": "2021_04_01_wageningen_1471_rgb.png",
+     "bbox": [
+      687.375,
+      106.75,
+      850.625,
+      499.75
+     ],
+     "score": 0.279541015625,
+     "species": "common_sole",
+     "speciesZh": "\u6b27\u9cce",
+     "p": 0.8122071365203996,
+     "estW": 0.09638955403631605,
+     "lo": 0.04756137595285453,
+     "hi": 0.19534645373863013,
+     "trueW": 0.1,
+     "trueSpecies": "common_sole",
+     "iou": 0.9424352961643492,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_04_01_wageningen_1473_rgb.png",
+   "n_gt": 2,
+   "n_det": 1,
+   "n_matched": 0,
+   "pred_total": 0.2042063050755663,
+   "true_total": 0.178,
+   "rel_err": 0.14722643300879953,
+   "fishes": [
+    {
+     "img": "2021_04_01_wageningen_1473_rgb.png",
+     "bbox": [
+      498.75,
+      650,
+      943.25,
+      1101
+     ],
+     "score": 0.9599609375,
+     "species": "common_sole",
+     "speciesZh": "\u6b27\u9cce",
+     "p": 0.9999988543821338,
+     "estW": 0.2042063050755663,
+     "lo": 0.10076125929561895,
+     "hi": 0.41385166604828616,
+     "trueW": null,
+     "trueSpecies": null,
+     "iou": null,
+     "matched": false
+    }
+   ]
+  },
+  {
+   "img": "2021_04_01_wageningen_1476_rgb.png",
+   "n_gt": 1,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.28775295651763777,
+   "true_total": 0.32,
+   "rel_err": 0.10077201088238198,
+   "fishes": [
+    {
+     "img": "2021_04_01_wageningen_1476_rgb.png",
+     "bbox": [
+      545,
+      285,
+      895,
+      763
+     ],
+     "score": 0.97021484375,
+     "species": "turbot",
+     "speciesZh": "\u5927\u83f1\u9c86",
+     "p": 0.9999890269081108,
+     "estW": 0.28775295651763777,
+     "lo": 0.14198557803602263,
+     "hi": 0.5831702425695251,
+     "trueW": 0.32,
+     "trueSpecies": "turbot",
+     "iou": 0.9742979151762204,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_04_01_wageningen_1477_rgb.png",
+   "n_gt": 2,
+   "n_det": 2,
+   "n_matched": 2,
+   "pred_total": 0.28424968693906094,
+   "true_total": 0.308,
+   "rel_err": 0.07711140604200992,
+   "fishes": [
+    {
+     "img": "2021_04_01_wageningen_1477_rgb.png",
+     "bbox": [
+      397.25,
+      614.0625,
+      890.75,
+      841.9375
+     ],
+     "score": 0.9541015625,
+     "species": "grey_gurnard",
+     "speciesZh": "\u7070\u9c82\u9b84",
+     "p": 0.9999988852484051,
+     "estW": 0.20213445785579123,
+     "lo": 0.0997389503377471,
+     "hi": 0.40965278774536534,
+     "trueW": 0.218,
+     "trueSpecies": "grey_gurnard",
+     "iou": 0.9468612386299978,
+     "matched": true
+    },
+    {
+     "img": "2021_04_01_wageningen_1477_rgb.png",
+     "bbox": [
+      556.625,
+      396,
+      669.375,
+      704
+     ],
+     "score": 0.86083984375,
+     "species": "grey_gurnard",
+     "speciesZh": "\u7070\u9c82\u9b84",
+     "p": 0.9998794611976692,
+     "estW": 0.08211522908326971,
+     "lo": 0.04051801381312243,
+     "hi": 0.16641760572217537,
+     "trueW": 0.09,
+     "trueSpecies": "grey_gurnard",
+     "iou": 0.63670314213728,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_04_01_wageningen_1479_rgb.png",
+   "n_gt": 1,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.12378745964623404,
+   "true_total": 0.115,
+   "rel_err": 0.07641269257594814,
+   "fishes": [
+    {
+     "img": "2021_04_01_wageningen_1479_rgb.png",
+     "bbox": [
+      513,
+      29.5,
+      879,
+      301
+     ],
+     "score": 0.69482421875,
+     "species": "common_sole",
+     "speciesZh": "\u6b27\u9cce",
+     "p": 0.999896293774844,
+     "estW": 0.12378745964623404,
+     "lo": 0.06108028992711338,
+     "hi": 0.2508720109867395,
+     "trueW": 0.115,
+     "trueSpecies": "common_sole",
+     "iou": 0.9526891022712539,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_04_30_harlingen_101_rgb.png",
+   "n_gt": 2,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.31070650963792334,
+   "true_total": 0.543,
+   "rel_err": 0.42779648317141195,
+   "fishes": [
+    {
+     "img": "2021_04_30_harlingen_101_rgb.png",
+     "bbox": [
+      452.5,
+      640.25,
+      940.5,
+      1229.75
+     ],
+     "score": 0.353515625,
+     "species": "starry_ray",
+     "speciesZh": "\u661f\u9cd0",
+     "p": 0.999670307617752,
+     "estW": 0.31070650963792334,
+     "lo": 0.1533115207724773,
+     "hi": 0.6296887190536022,
+     "trueW": 0.486,
+     "trueSpecies": "starry_ray",
+     "iou": 0.5183464576464777,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_04_30_harlingen_102_rgb.png",
+   "n_gt": 2,
+   "n_det": 2,
+   "n_matched": 2,
+   "pred_total": 0.3282142046066274,
+   "true_total": 0.585,
+   "rel_err": 0.43895007759550864,
+   "fishes": [
+    {
+     "img": "2021_04_30_harlingen_102_rgb.png",
+     "bbox": [
+      560.5,
+      798.875,
+      951.5,
+      991.125
+     ],
+     "score": 0.6103515625,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.976881753612064,
+     "estW": 0.08750401728271853,
+     "lo": 0.0431769967708372,
+     "hi": 0.17733871304791624,
+     "trueW": 0.099,
+     "trueSpecies": "dab",
+     "iou": 0.9346546663285149,
+     "matched": true
+    },
+    {
+     "img": "2021_04_30_harlingen_102_rgb.png",
+     "bbox": [
+      459.75,
+      204.5,
+      914.25,
+      590
+     ],
+     "score": 0.330078125,
+     "species": "starry_ray",
+     "speciesZh": "\u661f\u9cd0",
+     "p": 0.9980470853869728,
+     "estW": 0.24071018732390886,
+     "lo": 0.11877332382595203,
+     "hi": 0.48783171519572377,
+     "trueW": 0.486,
+     "trueSpecies": "starry_ray",
+     "iou": 0.7625203770413317,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_04_30_harlingen_103_rgb.png",
+   "n_gt": 2,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.09087283333178248,
+   "true_total": 0.21000000000000002,
+   "rel_err": 0.5672722222296073,
+   "fishes": [
+    {
+     "img": "2021_04_30_harlingen_103_rgb.png",
+     "bbox": [
+      560.75,
+      160.5,
+      951.25,
+      352
+     ],
+     "score": 0.8466796875,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.9639749372800334,
+     "estW": 0.09087283333178248,
+     "lo": 0.044839267420675184,
+     "hi": 0.18416607390731476,
+     "trueW": 0.099,
+     "trueSpecies": "dab",
+     "iou": 0.9383327803702616,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_04_30_harlingen_105_rgb.png",
+   "n_gt": 3,
+   "n_det": 3,
+   "n_matched": 3,
+   "pred_total": 0.3129960390468822,
+   "true_total": 0.434,
+   "rel_err": 0.27881096993805937,
+   "fishes": [
+    {
+     "img": "2021_04_30_harlingen_105_rgb.png",
+     "bbox": [
+      341.5,
+      0,
+      832.5,
+      381.75
+     ],
+     "score": 0.90283203125,
+     "species": "starry_ray",
+     "speciesZh": "\u661f\u9cd0",
+     "p": 0.9993576737799541,
+     "estW": 0.18841257486519877,
+     "lo": 0.09296817893807073,
+     "hi": 0.3818435380021956,
+     "trueW": 0.366,
+     "trueSpecies": "starry_ray",
+     "iou": 0.9173489771705854,
+     "matched": true
+    },
+    {
+     "img": "2021_04_30_harlingen_105_rgb.png",
+     "bbox": [
+      468.3125,
+      780.125,
+      708.6875,
+      984.875
+     ],
+     "score": 0.85888671875,
+     "species": "dab",
+     "speciesZh": "\u9ec4\u76d6\u9cbd",
+     "p": 0.6574937725121829,
+     "estW": 0.07363901217050271,
+     "lo": 0.03633560480338507,
+     "hi": 0.14923940698909907,
+     "trueW": 0.039,
+     "trueSpecies": "dab",
+     "iou": 0.9454659873725141,
+     "matched": true
+    },
+    {
+     "img": "2021_04_30_harlingen_105_rgb.png",
+     "bbox": [
+      529.5625,
+      490.25,
+      681.4375,
+      759.75
+     ],
+     "score": 0.798828125,
+     "species": "dab",
+     "speciesZh": "\u9ec4\u76d6\u9cbd",
+     "p": 0.739796426565982,
+     "estW": 0.05094445201118072,
+     "lo": 0.0251374566366707,
+     "hi": 0.10324581473104956,
+     "trueW": 0.029,
+     "trueSpecies": "dab",
+     "iou": 0.7192519546085562,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_04_30_harlingen_106_rgb.png",
+   "n_gt": 2,
+   "n_det": 2,
+   "n_matched": 2,
+   "pred_total": 0.4201121375215848,
+   "true_total": 0.305,
+   "rel_err": 0.37741684433306505,
+   "fishes": [
+    {
+     "img": "2021_04_30_harlingen_106_rgb.png",
+     "bbox": [
+      335.25,
+      643.25,
+      872.75,
+      1278.75
+     ],
+     "score": 0.74462890625,
+     "species": "starry_ray",
+     "speciesZh": "\u661f\u9cd0",
+     "p": 0.9999817159661771,
+     "estW": 0.3587006270222833,
+     "lo": 0.17699319751913958,
+     "hi": 0.7269552820653775,
+     "trueW": 0.266,
+     "trueSpecies": "starry_ray",
+     "iou": 0.6886582070218596,
+     "matched": true
+    },
+    {
+     "img": "2021_04_30_harlingen_106_rgb.png",
+     "bbox": [
+      468.25,
+      141.9375,
+      710.75,
+      347.0625
+     ],
+     "score": 0.66064453125,
+     "species": "dab",
+     "speciesZh": "\u9ec4\u76d6\u9cbd",
+     "p": 0.6976527188945097,
+     "estW": 0.06141151049930156,
+     "lo": 0.0303022040914257,
+     "hi": 0.12445872288454993,
+     "trueW": 0.039,
+     "trueSpecies": "dab",
+     "iou": 0.9561409532302068,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_04_30_harlingen_108_rgb.png",
+   "n_gt": 2,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.08852440473922071,
+   "true_total": 0.22499999999999998,
+   "rel_err": 0.606558201159019,
+   "fishes": [
+    {
+     "img": "2021_04_30_harlingen_108_rgb.png",
+     "bbox": [
+      368.5,
+      138.75,
+      650,
+      445.25
+     ],
+     "score": 0.93408203125,
+     "species": "dab",
+     "speciesZh": "\u9ec4\u76d6\u9cbd",
+     "p": 0.9174086890838312,
+     "estW": 0.08852440473922071,
+     "lo": 0.04368048526522315,
+     "hi": 0.17940666608556574,
+     "trueW": 0.103,
+     "trueSpecies": "dab",
+     "iou": 0.948753957583189,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_04_30_harlingen_109_rgb.png",
+   "n_gt": 1,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.2602274422763004,
+   "true_total": 0.149,
+   "rel_err": 0.7464929011832242,
+   "fishes": [
+    {
+     "img": "2021_04_30_harlingen_109_rgb.png",
+     "bbox": [
+      383.75,
+      630.25,
+      867.25,
+      1001.75
+     ],
+     "score": 0.94677734375,
+     "species": "dab",
+     "speciesZh": "\u9ec4\u76d6\u9cbd",
+     "p": 0.9773882827970549,
+     "estW": 0.2602274422763004,
+     "lo": 0.128403698295873,
+     "hi": 0.5273860691895802,
+     "trueW": 0.149,
+     "trueSpecies": "plaice",
+     "iou": 0.5958556407225429,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_04_30_harlingen_110_rgb.png",
+   "n_gt": 2,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.08331605585817271,
+   "true_total": 0.174,
+   "rel_err": 0.5211720927691224,
+   "fishes": [
+    {
+     "img": "2021_04_30_harlingen_110_rgb.png",
+     "bbox": [
+      369.5,
+      562,
+      848.5,
+      786
+     ],
+     "score": 0.55078125,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.9995082589485399,
+     "estW": 0.08331605585817271,
+     "lo": 0.041110536252575755,
+     "hi": 0.16885124341639396,
+     "trueW": 0.128,
+     "trueSpecies": "plaice",
+     "iou": 0.8774760793201063,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_04_30_harlingen_112_rgb.png",
+   "n_gt": 1,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.07263074692726554,
+   "true_total": 0.058,
+   "rel_err": 0.25225425736664714,
+   "fishes": [
+    {
+     "img": "2021_04_30_harlingen_112_rgb.png",
+     "bbox": [
+      519.75,
+      229.3125,
+      829.25,
+      396.1875
+     ],
+     "score": 0.93994140625,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.9613624871546581,
+     "estW": 0.07263074692726554,
+     "lo": 0.035838097757385744,
+     "hi": 0.14719602125437423,
+     "trueW": 0.058,
+     "trueSpecies": "plaice",
+     "iou": 0.8838228711890358,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_09_30_den_helder_118_rgb.png",
+   "n_gt": 1,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.5870876940170028,
+   "true_total": 0.55,
+   "rel_err": 0.06743217094000498,
+   "fishes": [
+    {
+     "img": "2021_09_30_den_helder_118_rgb.png",
+     "bbox": [
+      408,
+      283,
+      850,
+      1073
+     ],
+     "score": 0.97509765625,
+     "species": "lesser_spotted_dogfish",
+     "speciesZh": "\u5c0f\u6591\u732b\u9ca8",
+     "p": 0.9995130283942019,
+     "estW": 0.5870876940170028,
+     "lo": 0.2896859396394431,
+     "hi": 1.189812529027805,
+     "trueW": 0.55,
+     "trueSpecies": "lesser_spotted_dogfish",
+     "iou": 0.9710998676853252,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_09_30_den_helder_120_rgb.png",
+   "n_gt": 1,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.474424742498141,
+   "true_total": 0.458,
+   "rel_err": 0.035861883183713895,
+   "fishes": [
+    {
+     "img": "2021_09_30_den_helder_120_rgb.png",
+     "bbox": [
+      394.5,
+      46.75,
+      942.5,
+      854.75
+     ],
+     "score": 0.96875,
+     "species": "lesser_spotted_dogfish",
+     "speciesZh": "\u5c0f\u6591\u732b\u9ca8",
+     "p": 0.9994860799623901,
+     "estW": 0.474424742498141,
+     "lo": 0.23409480171252672,
+     "hi": 0.9614858367116964,
+     "trueW": 0.458,
+     "trueSpecies": "lesser_spotted_dogfish",
+     "iou": 0.9811895890081047,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_09_30_den_helder_226_rgb.png",
+   "n_gt": 3,
+   "n_det": 1,
+   "n_matched": 0,
+   "pred_total": 0.36389156719032684,
+   "true_total": 0.437,
+   "rel_err": 0.16729618491916057,
+   "fishes": [
+    {
+     "img": "2021_09_30_den_helder_226_rgb.png",
+     "bbox": [
+      399.75,
+      631.75,
+      956.25,
+      1224.25
+     ],
+     "score": 0.93115234375,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.7974927451256596,
+     "estW": 0.36389156719032684,
+     "lo": 0.17955455657250832,
+     "hi": 0.7374754236256825,
+     "trueW": null,
+     "trueSpecies": null,
+     "iou": null,
+     "matched": false
+    }
+   ]
+  },
+  {
+   "img": "2021_09_30_den_helder_228_rgb.png",
+   "n_gt": 2,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.2692545590938046,
+   "true_total": 0.325,
+   "rel_err": 0.1715244335575244,
+   "fishes": [
+    {
+     "img": "2021_09_30_den_helder_228_rgb.png",
+     "bbox": [
+      461.625,
+      364,
+      748.375,
+      1070
+     ],
+     "score": 0.96337890625,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.9892052432726534,
+     "estW": 0.2692545590938046,
+     "lo": 0.13285793715007385,
+     "hi": 0.5456807410076426,
+     "trueW": 0.139,
+     "trueSpecies": "plaice",
+     "iou": 0.5037990167230171,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_09_30_den_helder_230_rgb.png",
+   "n_gt": 2,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.2230499245152861,
+   "true_total": 0.359,
+   "rel_err": 0.3786910180632699,
+   "fishes": [
+    {
+     "img": "2021_09_30_den_helder_230_rgb.png",
+     "bbox": [
+      486,
+      34.875,
+      823,
+      534.125
+     ],
+     "score": 0.90185546875,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.9994116091832762,
+     "estW": 0.2230499245152861,
+     "lo": 0.11005924264501141,
+     "hi": 0.4520408066657715,
+     "trueW": 0.181,
+     "trueSpecies": "plaice",
+     "iou": 0.6724672662687847,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_09_30_den_helder_359_rgb.png",
+   "n_gt": 2,
+   "n_det": 1,
+   "n_matched": 0,
+   "pred_total": 0.19079490495090343,
+   "true_total": 0.223,
+   "rel_err": 0.14441746658787702,
+   "fishes": [
+    {
+     "img": "2021_09_30_den_helder_359_rgb.png",
+     "bbox": [
+      464.25,
+      458.875,
+      897.75,
+      857.125
+     ],
+     "score": 0.95849609375,
+     "species": "common_sole",
+     "speciesZh": "\u6b27\u9cce",
+     "p": 0.9999509947597279,
+     "estW": 0.19079490495090343,
+     "lo": 0.09414368906448241,
+     "hi": 0.38667165177998025,
+     "trueW": null,
+     "trueSpecies": null,
+     "iou": null,
+     "matched": false
+    }
+   ]
+  },
+  {
+   "img": "2021_09_30_den_helder_360_rgb.png",
+   "n_gt": 2,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.1741033450923219,
+   "true_total": 0.21600000000000003,
+   "rel_err": 0.1939659949429543,
+   "fishes": [
+    {
+     "img": "2021_09_30_den_helder_360_rgb.png",
+     "bbox": [
+      413,
+      803.25,
+      801,
+      1146.75
+     ],
+     "score": 0.9599609375,
+     "species": "common_sole",
+     "speciesZh": "\u6b27\u9cce",
+     "p": 0.9984945977355565,
+     "estW": 0.1741033450923219,
+     "lo": 0.08590759375715824,
+     "hi": 0.3528439506526207,
+     "trueW": 0.1,
+     "trueSpecies": "common_sole",
+     "iou": 0.5988413514792106,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_09_30_den_helder_362_rgb.png",
+   "n_gt": 2,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.14816342194032925,
+   "true_total": 0.186,
+   "rel_err": 0.20342246268640188,
+   "fishes": [
+    {
+     "img": "2021_09_30_den_helder_362_rgb.png",
+     "bbox": [
+      564,
+      591.625,
+      872,
+      991.375
+     ],
+     "score": 0.95166015625,
+     "species": "common_sole",
+     "speciesZh": "\u6b27\u9cce",
+     "p": 0.9999336693207884,
+     "estW": 0.14816342194032925,
+     "lo": 0.07310809022635811,
+     "hi": 0.3002731918327885,
+     "trueW": 0.113,
+     "trueSpecies": "common_sole",
+     "iou": 0.5853661580655369,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_09_30_den_helder_462_rgb.png",
+   "n_gt": 4,
+   "n_det": 5,
+   "n_matched": 2,
+   "pred_total": 0.31107328523905264,
+   "true_total": 0.489,
+   "rel_err": 0.36385831239457533,
+   "fishes": [
+    {
+     "img": "2021_09_30_den_helder_462_rgb.png",
+     "bbox": [
+      656.6875,
+      633.0625,
+      857.3125,
+      832.9375
+     ],
+     "score": 0.8798828125,
+     "species": "whiting",
+     "speciesZh": "\u7259\u9cd5",
+     "p": 0.9997857644316414,
+     "estW": 0.0639755974973208,
+     "lo": 0.03156739830160612,
+     "hi": 0.1296551916009803,
+     "trueW": null,
+     "trueSpecies": null,
+     "iou": null,
+     "matched": false
+    },
+    {
+     "img": "2021_09_30_den_helder_462_rgb.png",
+     "bbox": [
+      593.8125,
+      625,
+      729.1875,
+      1155
+     ],
+     "score": 0.84765625,
+     "species": "whiting",
+     "speciesZh": "\u7259\u9cd5",
+     "p": 0.9999097136029883,
+     "estW": 0.10889638871617002,
+     "lo": 0.05373260759860547,
+     "hi": 0.22069324392384349,
+     "trueW": 0.18,
+     "trueSpecies": "whiting",
+     "iou": 0.9120493079633964,
+     "matched": true
+    },
+    {
+     "img": "2021_09_30_den_helder_462_rgb.png",
+     "bbox": [
+      567,
+      93.5,
+      805,
+      254.5
+     ],
+     "score": 0.8408203125,
+     "species": "whiting",
+     "speciesZh": "\u7259\u9cd5",
+     "p": 0.9148265402209965,
+     "estW": 0.05138683619784417,
+     "lo": 0.025355741707370073,
+     "hi": 0.1041423660525983,
+     "trueW": null,
+     "trueSpecies": null,
+     "iou": null,
+     "matched": false
+    },
+    {
+     "img": "2021_09_30_den_helder_462_rgb.png",
+     "bbox": [
+      525.125,
+      89.75,
+      659.875,
+      467.75
+     ],
+     "score": 0.79052734375,
+     "species": "whiting",
+     "speciesZh": "\u7259\u9cd5",
+     "p": 0.9991736779104086,
+     "estW": 0.06304858370219299,
+     "lo": 0.031109983055064513,
+     "hi": 0.12777647290313487,
+     "trueW": 0.088,
+     "trueSpecies": "whiting",
+     "iou": 0.9496859857485901,
+     "matched": true
+    },
+    {
+     "img": "2021_09_30_den_helder_462_rgb.png",
+     "bbox": [
+      377.4375,
+      199.03125,
+      544.0625,
+      306.21875
+     ],
+     "score": 0.5087890625,
+     "species": "grey_gurnard",
+     "speciesZh": "\u7070\u9c82\u9b84",
+     "p": 0.7069150302028957,
+     "estW": 0.02376587912552465,
+     "lo": 0.011726767731628944,
+     "hi": 0.0481647648810889,
+     "trueW": null,
+     "trueSpecies": null,
+     "iou": null,
+     "matched": false
+    }
+   ]
+  },
+  {
+   "img": "2021_09_30_den_helder_464_rgb.png",
+   "n_gt": 4,
+   "n_det": 4,
+   "n_matched": 2,
+   "pred_total": 0.35541470813945075,
+   "true_total": 0.41700000000000004,
+   "rel_err": 0.1476865512243388,
+   "fishes": [
+    {
+     "img": "2021_09_30_den_helder_464_rgb.png",
+     "bbox": [
+      448,
+      697,
+      678,
+      1146
+     ],
+     "score": 0.927734375,
+     "species": "grey_gurnard",
+     "speciesZh": "\u7070\u9c82\u9b84",
+     "p": 0.5799797227952348,
+     "estW": 0.17874486323946395,
+     "lo": 0.08819785219641865,
+     "hi": 0.3622506142591987,
+     "trueW": 0.125,
+     "trueSpecies": "whiting",
+     "iou": 0.5445803995406479,
+     "matched": true
+    },
+    {
+     "img": "2021_09_30_den_helder_464_rgb.png",
+     "bbox": [
+      626.65625,
+      100.75,
+      722.34375,
+      530.75
+     ],
+     "score": 0.78271484375,
+     "species": "whiting",
+     "speciesZh": "\u7259\u9cd5",
+     "p": 0.9999814246880483,
+     "estW": 0.07702886696421535,
+     "lo": 0.038008256574432873,
+     "hi": 0.1561094057069183,
+     "trueW": 0.099,
+     "trueSpecies": "whiting",
+     "iou": 0.9102093624518899,
+     "matched": true
+    },
+    {
+     "img": "2021_09_30_den_helder_464_rgb.png",
+     "bbox": [
+      618.5,
+      861.9375,
+      886.5,
+      959.0625
+     ],
+     "score": 0.435791015625,
+     "species": "whiting",
+     "speciesZh": "\u7259\u9cd5",
+     "p": 0.9984762294857377,
+     "estW": 0.0493310159472093,
+     "lo": 0.02434134091664645,
+     "hi": 0.0999759685679261,
+     "trueW": null,
+     "trueSpecies": null,
+     "iou": null,
+     "matched": false
+    },
+    {
+     "img": "2021_09_30_den_helder_464_rgb.png",
+     "bbox": [
+      652.5,
+      93.4375,
+      836.5,
+      244.0625
+     ],
+     "score": 0.41455078125,
+     "species": "whiting",
+     "speciesZh": "\u7259\u9cd5",
+     "p": 0.9957718974624553,
+     "estW": 0.05030996198856215,
+     "lo": 0.024824381025876537,
+     "hi": 0.10195993497893054,
+     "trueW": null,
+     "trueSpecies": null,
+     "iou": null,
+     "matched": false
+    }
+   ]
+  },
+  {
+   "img": "2021_09_30_den_helder_51_rgb.png",
+   "n_gt": 1,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.3289372452990444,
+   "true_total": 0.55,
+   "rel_err": 0.4019322812744648,
+   "fishes": [
+    {
+     "img": "2021_09_30_den_helder_51_rgb.png",
+     "bbox": [
+      447.25,
+      98.5,
+      812.75,
+      1058.5
+     ],
+     "score": 0.9638671875,
+     "species": "lesser_spotted_dogfish",
+     "speciesZh": "\u5c0f\u6591\u732b\u9ca8",
+     "p": 0.9932056482532738,
+     "estW": 0.3289372452990444,
+     "lo": 0.16230708965278362,
+     "hi": 0.6666357678915356,
+     "trueW": 0.55,
+     "trueSpecies": "lesser_spotted_dogfish",
+     "iou": 0.9834075281354846,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_09_30_den_helder_580_rgb.png",
+   "n_gt": 2,
+   "n_det": 1,
+   "n_matched": 0,
+   "pred_total": 0.15714375394743055,
+   "true_total": 0.16599999999999998,
+   "rel_err": 0.05335087983475563,
+   "fishes": [
+    {
+     "img": "2021_09_30_den_helder_580_rgb.png",
+     "bbox": [
+      538.125,
+      521.25,
+      788.875,
+      1109.75
+     ],
+     "score": 0.90673828125,
+     "species": "dab",
+     "speciesZh": "\u9ec4\u76d6\u9cbd",
+     "p": 0.733136941321837,
+     "estW": 0.15714375394743055,
+     "lo": 0.07753924411062939,
+     "hi": 0.31847304791181763,
+     "trueW": null,
+     "trueSpecies": null,
+     "iou": null,
+     "matched": false
+    }
+   ]
+  },
+  {
+   "img": "2021_09_30_den_helder_583_rgb.png",
+   "n_gt": 2,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.10609423499393314,
+   "true_total": 0.144,
+   "rel_err": 0.2632344792087976,
+   "fishes": [
+    {
+     "img": "2021_09_30_den_helder_583_rgb.png",
+     "bbox": [
+      479.25,
+      69.375,
+      678.75,
+      453.625
+     ],
+     "score": 0.95068359375,
+     "species": "dab",
+     "speciesZh": "\u9ec4\u76d6\u9cbd",
+     "p": 0.9168087857758952,
+     "estW": 0.10609423499393314,
+     "lo": 0.05234994442526216,
+     "hi": 0.21501430082734113,
+     "trueW": 0.088,
+     "trueSpecies": "dab",
+     "iou": 0.9136296252651986,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_09_30_den_helder_586_rgb.png",
+   "n_gt": 3,
+   "n_det": 2,
+   "n_matched": 2,
+   "pred_total": 0.17208546012099596,
+   "true_total": 0.263,
+   "rel_err": 0.34568266113689755,
+   "fishes": [
+    {
+     "img": "2021_09_30_den_helder_586_rgb.png",
+     "bbox": [
+      537.1875,
+      560.125,
+      738.8125,
+      919.875
+     ],
+     "score": 0.955078125,
+     "species": "dab",
+     "speciesZh": "\u9ec4\u76d6\u9cbd",
+     "p": 0.9999990329779856,
+     "estW": 0.0641522253950482,
+     "lo": 0.03165455158218266,
+     "hi": 0.13001315189862162,
+     "trueW": 0.094,
+     "trueSpecies": "dab",
+     "iou": 0.9527479730558076,
+     "matched": true
+    },
+    {
+     "img": "2021_09_30_den_helder_586_rgb.png",
+     "bbox": [
+      475.25,
+      54,
+      794.75,
+      269
+     ],
+     "score": 0.9111328125,
+     "species": "plaice",
+     "speciesZh": "\u6b27\u9cbd",
+     "p": 0.97920806657287,
+     "estW": 0.10793323472594778,
+     "lo": 0.05325735974122672,
+     "hi": 0.21874128223800315,
+     "trueW": 0.088,
+     "trueSpecies": "dab",
+     "iou": 0.9544429228091659,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_09_30_den_helder_61_rgb.png",
+   "n_gt": 1,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.31169689037460807,
+   "true_total": 0.464,
+   "rel_err": 0.3282394603995516,
+   "fishes": [
+    {
+     "img": "2021_09_30_den_helder_61_rgb.png",
+     "bbox": [
+      552,
+      256.5,
+      908,
+      1095.5
+     ],
+     "score": 0.95556640625,
+     "species": "lesser_spotted_dogfish",
+     "speciesZh": "\u5c0f\u6591\u732b\u9ca8",
+     "p": 0.9999220089787171,
+     "estW": 0.31169689037460807,
+     "lo": 0.15380020308898829,
+     "hi": 0.6316958594195543,
+     "trueW": 0.464,
+     "trueSpecies": "lesser_spotted_dogfish",
+     "iou": 0.9734601729715443,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_09_30_den_helder_629_rgb.png",
+   "n_gt": 2,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.16144034472962362,
+   "true_total": 0.198,
+   "rel_err": 0.18464472358775952,
+   "fishes": [
+    {
+     "img": "2021_09_30_den_helder_629_rgb.png",
+     "bbox": [
+      504.5,
+      230.25,
+      845.5,
+      773.25
+     ],
+     "score": 0.962890625,
+     "species": "starry_ray",
+     "speciesZh": "\u661f\u9cd0",
+     "p": 0.999991043662763,
+     "estW": 0.16144034472962362,
+     "lo": 0.07965930547568625,
+     "hi": 0.327180669612726,
+     "trueW": 0.11,
+     "trueSpecies": "starry_ray",
+     "iou": 0.8220664585785703,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_09_30_den_helder_699_rgb.png",
+   "n_gt": 2,
+   "n_det": 2,
+   "n_matched": 1,
+   "pred_total": 0.14872619719879515,
+   "true_total": 0.172,
+   "rel_err": 0.13531280698374906,
+   "fishes": [
+    {
+     "img": "2021_09_30_den_helder_699_rgb.png",
+     "bbox": [
+      463.25,
+      1068.125,
+      807.75,
+      1219.875
+     ],
+     "score": 0.89892578125,
+     "species": "grey_gurnard",
+     "speciesZh": "\u7070\u9c82\u9b84",
+     "p": 0.9999526763713575,
+     "estW": 0.08121261898156272,
+     "lo": 0.04007264005021493,
+     "hi": 0.16458834440605088,
+     "trueW": 0.074,
+     "trueSpecies": "grey_gurnard",
+     "iou": 0.9200473542017986,
+     "matched": true
+    },
+    {
+     "img": "2021_09_30_den_helder_699_rgb.png",
+     "bbox": [
+      524.96875,
+      887.75,
+      636.03125,
+      1104.25
+     ],
+     "score": 0.68505859375,
+     "species": "grey_gurnard",
+     "speciesZh": "\u7070\u9c82\u9b84",
+     "p": 0.9987267808207665,
+     "estW": 0.06751357821723245,
+     "lo": 0.033313139661403986,
+     "hi": 0.13682538752044673,
+     "trueW": null,
+     "trueSpecies": null,
+     "iou": null,
+     "matched": false
+    }
+   ]
+  },
+  {
+   "img": "2021_09_30_den_helder_701_rgb.png",
+   "n_gt": 2,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.14796639880974166,
+   "true_total": 0.2,
+   "rel_err": 0.26016800595129175,
+   "fishes": [
+    {
+     "img": "2021_09_30_den_helder_701_rgb.png",
+     "bbox": [
+      419.625,
+      547,
+      706.375,
+      975
+     ],
+     "score": 0.943359375,
+     "species": "grey_gurnard",
+     "speciesZh": "\u7070\u9c82\u9b84",
+     "p": 0.9965173874160912,
+     "estW": 0.14796639880974166,
+     "lo": 0.07301087335178108,
+     "hi": 0.299873897840306,
+     "trueW": 0.12,
+     "trueSpecies": "grey_gurnard",
+     "iou": 0.6865596547389975,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_09_30_den_helder_702_rgb.png",
+   "n_gt": 1,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.049341703469415805,
+   "true_total": 0.08,
+   "rel_err": 0.38322870663230246,
+   "fishes": [
+    {
+     "img": "2021_09_30_den_helder_702_rgb.png",
+     "bbox": [
+      529.5,
+      0,
+      597.5,
+      334.125
+     ],
+     "score": 0.5439453125,
+     "species": "grey_gurnard",
+     "speciesZh": "\u7070\u9c82\u9b84",
+     "p": 0.9933249964739895,
+     "estW": 0.049341703469415805,
+     "lo": 0.02434661444723542,
+     "hi": 0.09999762827559013,
+     "trueW": 0.08,
+     "trueSpecies": "grey_gurnard",
+     "iou": 0.8642640695124091,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "img": "2021_09_30_den_helder_73_rgb.png",
+   "n_gt": 1,
+   "n_det": 1,
+   "n_matched": 1,
+   "pred_total": 0.3761360222572842,
+   "true_total": 0.458,
+   "rel_err": 0.17874230948191225,
+   "fishes": [
+    {
+     "img": "2021_09_30_den_helder_73_rgb.png",
+     "bbox": [
+      549.25,
+      16,
+      823.75,
+      906
+     ],
+     "score": 0.9619140625,
+     "species": "lesser_spotted_dogfish",
+     "speciesZh": "\u5c0f\u6591\u732b\u9ca8",
+     "p": 0.9999999823869242,
+     "estW": 0.3761360222572842,
+     "lo": 0.1855963225771314,
+     "hi": 0.7622904660771803,
+     "trueW": 0.458,
+     "trueSpecies": "lesser_spotted_dogfish",
+     "iou": 0.9613311706274562,
+     "matched": true
+    }
+   ]
+  }
+ ]
+}

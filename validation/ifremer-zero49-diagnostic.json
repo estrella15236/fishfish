@@ -1,0 +1,4719 @@
+{
+ "summary": {
+  "all": {
+   "n": 100,
+   "fc_top1": 0,
+   "fc_top5": 8,
+   "fc_median_rank": 38.0,
+   "retrieval_top1": 0,
+   "retrieval_true_selected": 1,
+   "original_top1": 0,
+   "original_median_rank": 36.0,
+   "expanded_top1": 0,
+   "expanded_median_rank": 81.0
+  },
+  "complete_interior": {
+   "n": 84,
+   "fc_top1": 0,
+   "fc_top5": 7,
+   "fc_median_rank": 35.0,
+   "retrieval_top1": 0,
+   "retrieval_true_selected": 1,
+   "original_top1": 0,
+   "original_median_rank": 22.0,
+   "expanded_top1": 0,
+   "expanded_median_rank": 64.5
+  },
+  "large": {
+   "n": 98,
+   "fc_top1": 0,
+   "fc_top5": 8,
+   "fc_median_rank": 37.5,
+   "retrieval_top1": 0,
+   "retrieval_true_selected": 1,
+   "original_top1": 0,
+   "original_median_rank": 34.0,
+   "expanded_top1": 0,
+   "expanded_median_rank": 77.5
+  },
+  "touches_edge": {
+   "n": 16,
+   "fc_top1": 0,
+   "fc_top5": 1,
+   "fc_median_rank": 214.0,
+   "retrieval_top1": 0,
+   "retrieval_true_selected": 0,
+   "original_top1": 0,
+   "original_median_rank": 232.5,
+   "expanded_top1": 0,
+   "expanded_median_rank": 230.5
+  },
+  "top1_distribution": [
+   [
+    "Decapterus macarellus",
+    19
+   ],
+   [
+    "Selar crumenophthalmus",
+    13
+   ],
+   [
+    "Seriola dumerili",
+    11
+   ],
+   [
+    "Mugil cephalus",
+    9
+   ],
+   [
+    "Caranx crysos",
+    6
+   ],
+   [
+    "Pomatomus saltatrix",
+    4
+   ],
+   [
+    "Trachurus novaezelandiae",
+    4
+   ],
+   [
+    "Ariopsis felis",
+    4
+   ],
+   [
+    "Clupea harengus",
+    3
+   ],
+   [
+    "Scomber japonicus",
+    3
+   ],
+   [
+    "Trachurus symmetricus",
+    3
+   ],
+   [
+    "Sphyraena barracuda",
+    2
+   ]
+  ],
+  "note": "Offline diagnostic only. Crops are built from GT boxes; the FC/retrieval outputs are evaluated against the GT species. No truth is used by site inference."
+ },
+ "rows": [
+  {
+   "i": 0,
+   "t": 9.8,
+   "track": "12721",
+   "box_orig": [
+    1.0,
+    531.0,
+    70.0,
+    591.0
+   ],
+   "w_orig": 69.0,
+   "h_orig": 60.0,
+   "area_orig": 4140.0,
+   "edge_margin_orig": 1.0,
+   "touches_edge": true,
+   "w_clip": 46,
+   "h_clip": 40,
+   "clip_sharpness": 259.7407582112476,
+   "fc_top1": "Seriola rivoliana",
+   "fc_top1_prob": 0.09571673249259595,
+   "fc_true_prob": 0.0006930851358419973,
+   "fc_true_rank": 279,
+   "fc_top5": [
+    "Seriola rivoliana",
+    "Seriola dumerili",
+    "Lichia amia",
+    "Rachycentron canadum",
+    "Seriola lalandi"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [
+    "Seriola rivoliana"
+   ],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.7048689723014832,
+    0.6984367370605469,
+    0.6634169816970825,
+    0.605704665184021,
+    0.6009595394134521
+   ],
+   "orig_true_rank": 577,
+   "expanded_true_rank": 428,
+   "expanded_top1": "Rachycentron canadum"
+  },
+  {
+   "i": 1,
+   "t": 1.6,
+   "track": "12864",
+   "box_orig": [
+    1395.0,
+    589.0,
+    1682.0,
+    678.0
+   ],
+   "w_orig": 287.0,
+   "h_orig": 89.0,
+   "area_orig": 25543.0,
+   "edge_margin_orig": 238.0,
+   "touches_edge": false,
+   "w_clip": 191,
+   "h_clip": 60,
+   "clip_sharpness": 115.18162465088372,
+   "fc_top1": "Decapterus macarellus",
+   "fc_top1_prob": 0.13196476417637398,
+   "fc_true_prob": 0.028246411732584752,
+   "fc_true_rank": 6,
+   "fc_top5": [
+    "Decapterus macarellus",
+    "Trachurus symmetricus",
+    "Trachurus novaezelandiae",
+    "Selar crumenophthalmus",
+    "Clupea harengus"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [
+    [
+     "Trachurus symmetricus",
+     0.8023560047149658
+    ]
+   ],
+   "retrieval_selected_classes": [
+    "Trachurus symmetricus",
+    "Decapterus macarellus",
+    "Trachurus novaezelandiae",
+    "Selar crumenophthalmus",
+    "Trachurus mediterraneus"
+   ],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.770753026008606,
+    0.7510435581207275,
+    0.7492647767066956,
+    0.7086864709854126,
+    0.7041914463043213
+   ],
+   "orig_true_rank": 15,
+   "expanded_true_rank": 66,
+   "expanded_top1": "Decapterus macarellus"
+  },
+  {
+   "i": 2,
+   "t": 0.6,
+   "track": "12874",
+   "box_orig": [
+    817.0,
+    319.0,
+    1021.0,
+    379.0
+   ],
+   "w_orig": 204.0,
+   "h_orig": 60.0,
+   "area_orig": 12240.0,
+   "edge_margin_orig": 319.0,
+   "touches_edge": false,
+   "w_clip": 136,
+   "h_clip": 40,
+   "clip_sharpness": 387.73713019031146,
+   "fc_top1": "Decapterus macarellus",
+   "fc_top1_prob": 0.32053652739634864,
+   "fc_true_prob": 0.007129158317135739,
+   "fc_true_rank": 14,
+   "fc_top5": [
+    "Decapterus macarellus",
+    "Selar crumenophthalmus",
+    "Caranx ruber",
+    "Seriola dumerili",
+    "Caranx bartholomaei"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [
+    "Decapterus macarellus",
+    "Caranx ruber",
+    "Selar crumenophthalmus"
+   ],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.7588516473770142,
+    0.7211178541183472,
+    0.7038216590881348,
+    0.6895631551742554,
+    0.6582592725753784
+   ],
+   "orig_true_rank": 17,
+   "expanded_true_rank": 60,
+   "expanded_top1": "Decapterus macarellus"
+  },
+  {
+   "i": 3,
+   "t": 2.6,
+   "track": "12874",
+   "box_orig": [
+    1132.0,
+    364.0,
+    1360.0,
+    425.0
+   ],
+   "w_orig": 228.0,
+   "h_orig": 61.0,
+   "area_orig": 13908.0,
+   "edge_margin_orig": 364.0,
+   "touches_edge": false,
+   "w_clip": 152,
+   "h_clip": 41,
+   "clip_sharpness": 142.59707832756027,
+   "fc_top1": "Caranx crysos",
+   "fc_top1_prob": 0.19137675918349575,
+   "fc_true_prob": 0.004692976717983654,
+   "fc_true_rank": 28,
+   "fc_top5": [
+    "Caranx crysos",
+    "Caranx ruber",
+    "Caranx bartholomaei",
+    "Seriola dumerili",
+    "Trachurus novaezelandiae"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [
+    "Caranx bartholomaei",
+    "Caranx ruber"
+   ],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.7286470532417297,
+    0.7158010005950928,
+    0.6990914344787598,
+    0.6655410528182983,
+    0.6600258350372314
+   ],
+   "orig_true_rank": 6,
+   "expanded_true_rank": 41,
+   "expanded_top1": "Trachurus novaezelandiae"
+  },
+  {
+   "i": 4,
+   "t": 4.4,
+   "track": "12874",
+   "box_orig": [
+    1191.0,
+    565.0,
+    1349.0,
+    614.0
+   ],
+   "w_orig": 158.0,
+   "h_orig": 49.0,
+   "area_orig": 7742.0,
+   "edge_margin_orig": 466.0,
+   "touches_edge": false,
+   "w_clip": 105,
+   "h_clip": 33,
+   "clip_sharpness": 244.81295544602904,
+   "fc_top1": "Sphyraena barracuda",
+   "fc_top1_prob": 0.022583226537316127,
+   "fc_true_prob": 0.0028038617631678518,
+   "fc_true_rank": 83,
+   "fc_top5": [
+    "Sphyraena barracuda",
+    "Scomber japonicus",
+    "Mugil cephalus",
+    "Arripis trutta",
+    "Sphyraena viridensis"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.6356632709503174,
+    0.6187739968299866,
+    0.5739811062812805,
+    0.5465262532234192,
+    0.5396072864532471
+   ],
+   "orig_true_rank": 5,
+   "expanded_true_rank": 51,
+   "expanded_top1": "Scomber japonicus"
+  },
+  {
+   "i": 5,
+   "t": 6.2,
+   "track": "12874",
+   "box_orig": [
+    1330.0,
+    640.0,
+    1594.0,
+    706.0
+   ],
+   "w_orig": 264.0,
+   "h_orig": 66.0,
+   "area_orig": 17424.0,
+   "edge_margin_orig": 326.0,
+   "touches_edge": false,
+   "w_clip": 176,
+   "h_clip": 44,
+   "clip_sharpness": 242.84048792707017,
+   "fc_top1": "Selar crumenophthalmus",
+   "fc_top1_prob": 0.2758173928157968,
+   "fc_true_prob": 0.017431313788832708,
+   "fc_true_rank": 8,
+   "fc_top5": [
+    "Selar crumenophthalmus",
+    "Decapterus macarellus",
+    "Trachurus novaezelandiae",
+    "Trachurus symmetricus",
+    "Scomber japonicus"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [
+    [
+     "Selar crumenophthalmus",
+     0.8071880340576172
+    ]
+   ],
+   "retrieval_selected_classes": [
+    "Selar crumenophthalmus",
+    "Trachurus novaezelandiae",
+    "Decapterus macarellus"
+   ],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.7823258638381958,
+    0.7116879224777222,
+    0.7051866054534912,
+    0.6765071749687195,
+    0.6660951375961304
+   ],
+   "orig_true_rank": 52,
+   "expanded_true_rank": 36,
+   "expanded_top1": "Decapterus macarellus"
+  },
+  {
+   "i": 6,
+   "t": 8.0,
+   "track": "12874",
+   "box_orig": [
+    1339.0,
+    693.0,
+    1572.0,
+    759.0
+   ],
+   "w_orig": 233.0,
+   "h_orig": 66.0,
+   "area_orig": 15378.0,
+   "edge_margin_orig": 321.0,
+   "touches_edge": false,
+   "w_clip": 156,
+   "h_clip": 44,
+   "clip_sharpness": 390.7261739359368,
+   "fc_top1": "Decapterus macarellus",
+   "fc_top1_prob": 0.1356598354002548,
+   "fc_true_prob": 0.009988810590473159,
+   "fc_true_rank": 20,
+   "fc_top5": [
+    "Decapterus macarellus",
+    "Boops boops",
+    "Trachurus symmetricus",
+    "Clupea harengus",
+    "Atherinops affinis"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.6994057893753052,
+    0.6756276488304138,
+    0.6590118408203125,
+    0.6393762826919556,
+    0.6353503465652466
+   ],
+   "orig_true_rank": 9,
+   "expanded_true_rank": 75,
+   "expanded_top1": "Sphyraena novaehollandiae"
+  },
+  {
+   "i": 7,
+   "t": 9.8,
+   "track": "12874",
+   "box_orig": [
+    1620.0,
+    675.0,
+    1881.0,
+    730.0
+   ],
+   "w_orig": 261.0,
+   "h_orig": 55.0,
+   "area_orig": 14355.0,
+   "edge_margin_orig": 39.0,
+   "touches_edge": false,
+   "w_clip": 174,
+   "h_clip": 36,
+   "clip_sharpness": 159.01439187458917,
+   "fc_top1": "Sphyraena barracuda",
+   "fc_top1_prob": 0.04192708483300548,
+   "fc_true_prob": 0.0023961453084681396,
+   "fc_true_rank": 78,
+   "fc_top5": [
+    "Sphyraena barracuda",
+    "Pomatomus saltatrix",
+    "Sarda sarda",
+    "Megalops atlanticus",
+    "Sphyraena qenie"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.6690258979797363,
+    0.668105959892273,
+    0.6483519077301025,
+    0.609420895576477,
+    0.6049527525901794
+   ],
+   "orig_true_rank": 139,
+   "expanded_true_rank": 232,
+   "expanded_top1": "Pomatomus saltatrix"
+  },
+  {
+   "i": 8,
+   "t": 0.6,
+   "track": "12880",
+   "box_orig": [
+    572.0,
+    635.0,
+    719.0,
+    683.0
+   ],
+   "w_orig": 147.0,
+   "h_orig": 48.0,
+   "area_orig": 7056.0,
+   "edge_margin_orig": 397.0,
+   "touches_edge": false,
+   "w_clip": 98,
+   "h_clip": 32,
+   "clip_sharpness": 174.7300144308361,
+   "fc_top1": "Pomatomus saltatrix",
+   "fc_top1_prob": 0.039137376292836513,
+   "fc_true_prob": 0.0020309926652808826,
+   "fc_true_rank": 115,
+   "fc_top5": [
+    "Pomatomus saltatrix",
+    "Seriola dumerili",
+    "Caranx crysos",
+    "Caranx ruber",
+    "Sarda sarda"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.651911199092865,
+    0.6443369388580322,
+    0.6230497360229492,
+    0.6148985028266907,
+    0.5980335474014282
+   ],
+   "orig_true_rank": 57,
+   "expanded_true_rank": 105,
+   "expanded_top1": "Mugil cephalus"
+  },
+  {
+   "i": 9,
+   "t": 2.4,
+   "track": "12880",
+   "box_orig": [
+    785.0,
+    801.0,
+    954.0,
+    845.0
+   ],
+   "w_orig": 169.0,
+   "h_orig": 44.0,
+   "area_orig": 7436.0,
+   "edge_margin_orig": 235.0,
+   "touches_edge": false,
+   "w_clip": 113,
+   "h_clip": 29,
+   "clip_sharpness": 218.89982436468972,
+   "fc_top1": "Seriola dumerili",
+   "fc_top1_prob": 0.30574358871091506,
+   "fc_true_prob": 0.0006181800304997026,
+   "fc_true_rank": 127,
+   "fc_top5": [
+    "Seriola dumerili",
+    "Caranx crysos",
+    "Pomatomus saltatrix",
+    "Seriola rivoliana",
+    "Seriola hippos"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [
+    [
+     "Caranx crysos",
+     0.8157052397727966
+    ]
+   ],
+   "retrieval_selected_classes": [
+    "Caranx crysos",
+    "Seriola dumerili"
+   ],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.7840830087661743,
+    0.732129693031311,
+    0.6425207853317261,
+    0.6352572441101074,
+    0.6273174285888672
+   ],
+   "orig_true_rank": 305,
+   "expanded_true_rank": 37,
+   "expanded_top1": "Caranx crysos"
+  },
+  {
+   "i": 10,
+   "t": 4.4,
+   "track": "12880",
+   "box_orig": [
+    683.0,
+    802.0,
+    851.0,
+    856.0
+   ],
+   "w_orig": 168.0,
+   "h_orig": 54.0,
+   "area_orig": 9072.0,
+   "edge_margin_orig": 224.0,
+   "touches_edge": false,
+   "w_clip": 112,
+   "h_clip": 36,
+   "clip_sharpness": 193.55408296130952,
+   "fc_top1": "Caranx crysos",
+   "fc_top1_prob": 0.05872759497364591,
+   "fc_true_prob": 0.005457195772191865,
+   "fc_true_rank": 34,
+   "fc_top5": [
+    "Caranx crysos",
+    "Caranx ruber",
+    "Selar crumenophthalmus",
+    "Sparus aurata",
+    "Mugil cephalus"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.6990240216255188,
+    0.6828904747962952,
+    0.6567906141281128,
+    0.6006653308868408,
+    0.5985309481620789
+   ],
+   "orig_true_rank": 130,
+   "expanded_true_rank": 107,
+   "expanded_top1": "Sphyraena novaehollandiae"
+  },
+  {
+   "i": 11,
+   "t": 6.2,
+   "track": "12880",
+   "box_orig": [
+    1003.0,
+    971.0,
+    1182.0,
+    1022.0
+   ],
+   "w_orig": 179.0,
+   "h_orig": 51.0,
+   "area_orig": 9129.0,
+   "edge_margin_orig": 58.0,
+   "touches_edge": false,
+   "w_clip": 120,
+   "h_clip": 34,
+   "clip_sharpness": 243.52435547625913,
+   "fc_top1": "Seriola dumerili",
+   "fc_top1_prob": 0.04276129738245973,
+   "fc_true_prob": 0.005385716755297094,
+   "fc_true_rank": 27,
+   "fc_top5": [
+    "Seriola dumerili",
+    "Caranx crysos",
+    "Mugil cephalus",
+    "Selar crumenophthalmus",
+    "Caranx ruber"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.6382453441619873,
+    0.6347203254699707,
+    0.616226077079773,
+    0.5965185165405273,
+    0.5893924236297607
+   ],
+   "orig_true_rank": 19,
+   "expanded_true_rank": 106,
+   "expanded_top1": "Sillaginodes punctatus"
+  },
+  {
+   "i": 12,
+   "t": 8.0,
+   "track": "12880",
+   "box_orig": [
+    1687.0,
+    822.0,
+    1888.0,
+    895.0
+   ],
+   "w_orig": 201.0,
+   "h_orig": 73.0,
+   "area_orig": 14673.0,
+   "edge_margin_orig": 32.0,
+   "touches_edge": false,
+   "w_clip": 134,
+   "h_clip": 48,
+   "clip_sharpness": 99.04887175499212,
+   "fc_top1": "Mugil curema",
+   "fc_top1_prob": 0.04523711560014185,
+   "fc_true_prob": 0.0029991839456383635,
+   "fc_true_rank": 61,
+   "fc_top5": [
+    "Mugil curema",
+    "Mugil cephalus",
+    "Clupea harengus",
+    "Scomber japonicus",
+    "Anchoa mitchilli"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.6590290069580078,
+    0.6580625772476196,
+    0.6285368800163269,
+    0.5916714072227478,
+    0.586159884929657
+   ],
+   "orig_true_rank": 66,
+   "expanded_true_rank": 164,
+   "expanded_top1": "Channa striata"
+  },
+  {
+   "i": 13,
+   "t": 1.2,
+   "track": "12881",
+   "box_orig": [
+    973.0,
+    476.0,
+    1198.0,
+    539.0
+   ],
+   "w_orig": 225.0,
+   "h_orig": 63.0,
+   "area_orig": 14175.0,
+   "edge_margin_orig": 476.0,
+   "touches_edge": false,
+   "w_clip": 150,
+   "h_clip": 42,
+   "clip_sharpness": 384.05162952884854,
+   "fc_top1": "Decapterus macarellus",
+   "fc_top1_prob": 0.12312570122183085,
+   "fc_true_prob": 0.023979320426001774,
+   "fc_true_rank": 9,
+   "fc_top5": [
+    "Decapterus macarellus",
+    "Trachurus novaezelandiae",
+    "Selar crumenophthalmus",
+    "Trachurus symmetricus",
+    "Caranx crysos"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [
+    "Trachurus symmetricus"
+   ],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.7334105968475342,
+    0.6854308247566223,
+    0.6819338798522949,
+    0.6684991121292114,
+    0.6290368437767029
+   ],
+   "orig_true_rank": 13,
+   "expanded_true_rank": 35,
+   "expanded_top1": "Thyrsites atun"
+  },
+  {
+   "i": 14,
+   "t": 3.2,
+   "track": "12881",
+   "box_orig": [
+    1302.0,
+    586.0,
+    1519.0,
+    638.0
+   ],
+   "w_orig": 217.0,
+   "h_orig": 52.0,
+   "area_orig": 11284.0,
+   "edge_margin_orig": 401.0,
+   "touches_edge": false,
+   "w_clip": 144,
+   "h_clip": 35,
+   "clip_sharpness": 431.8364351458177,
+   "fc_top1": "Trachurus novaezelandiae",
+   "fc_top1_prob": 0.25317142115763397,
+   "fc_true_prob": 0.023633569219792528,
+   "fc_true_rank": 5,
+   "fc_top5": [
+    "Trachurus novaezelandiae",
+    "Selar crumenophthalmus",
+    "Caranx crysos",
+    "Scomber japonicus",
+    "Trachurus trachurus"
+   ],
+   "fc_true_in_top5": true,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [
+    "Selar crumenophthalmus",
+    "Trachurus novaezelandiae"
+   ],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.747387707233429,
+    0.7100363373756409,
+    0.6649564504623413,
+    0.6618459820747375,
+    0.5909690856933594
+   ],
+   "orig_true_rank": 4,
+   "expanded_true_rank": 10,
+   "expanded_top1": "Trachurus novaezelandiae"
+  },
+  {
+   "i": 15,
+   "t": 5.0,
+   "track": "12881",
+   "box_orig": [
+    1304.0,
+    494.0,
+    1507.0,
+    555.0
+   ],
+   "w_orig": 203.0,
+   "h_orig": 61.0,
+   "area_orig": 12383.0,
+   "edge_margin_orig": 413.0,
+   "touches_edge": false,
+   "w_clip": 135,
+   "h_clip": 41,
+   "clip_sharpness": 495.9785653748136,
+   "fc_top1": "Selar crumenophthalmus",
+   "fc_top1_prob": 0.4707243097811244,
+   "fc_true_prob": 0.020431736519007537,
+   "fc_true_rank": 6,
+   "fc_top5": [
+    "Selar crumenophthalmus",
+    "Scomber japonicus",
+    "Caranx crysos",
+    "Trachurus symmetricus",
+    "Trachurus novaezelandiae"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [
+    [
+     "Selar crumenophthalmus",
+     0.8091426293055216
+    ],
+    [
+     "Scomber japonicus",
+     0.8040953874588013
+    ]
+   ],
+   "retrieval_selected_classes": [
+    "Selar crumenophthalmus",
+    "Scomber japonicus",
+    "Trachurus novaezelandiae"
+   ],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.8086283206939697,
+    0.7260130643844604,
+    0.7102261781692505,
+    0.6970564126968384,
+    0.6650853157043457
+   ],
+   "orig_true_rank": 9,
+   "expanded_true_rank": 13,
+   "expanded_top1": "Scomber japonicus"
+  },
+  {
+   "i": 16,
+   "t": 6.8,
+   "track": "12881",
+   "box_orig": [
+    1715.0,
+    573.0,
+    1921.0,
+    634.0
+   ],
+   "w_orig": 206.0,
+   "h_orig": 61.0,
+   "area_orig": 12566.0,
+   "edge_margin_orig": -1.0,
+   "touches_edge": true,
+   "w_clip": 137,
+   "h_clip": 40,
+   "clip_sharpness": 291.9595873181842,
+   "fc_top1": "Selar crumenophthalmus",
+   "fc_top1_prob": 0.10580192669099145,
+   "fc_true_prob": 0.059255026804735225,
+   "fc_true_rank": 4,
+   "fc_top5": [
+    "Selar crumenophthalmus",
+    "Caranx crysos",
+    "Trachurus novaezelandiae",
+    "Trachurus trachurus",
+    "Pomatomus saltatrix"
+   ],
+   "fc_true_in_top5": true,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [
+    "Selar crumenophthalmus",
+    "Caranx crysos"
+   ],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.7372802495956421,
+    0.7182316780090332,
+    0.6882176995277405,
+    0.6522836685180664,
+    0.5636714696884155
+   ],
+   "orig_true_rank": 4,
+   "expanded_true_rank": 4,
+   "expanded_top1": "Trachurus symmetricus"
+  },
+  {
+   "i": 17,
+   "t": 0.0,
+   "track": "12882",
+   "box_orig": [
+    1283.0,
+    718.0,
+    1448.0,
+    769.0
+   ],
+   "w_orig": 165.0,
+   "h_orig": 51.0,
+   "area_orig": 8415.0,
+   "edge_margin_orig": 311.0,
+   "touches_edge": false,
+   "w_clip": 110,
+   "h_clip": 34,
+   "clip_sharpness": 248.657000414653,
+   "fc_top1": "Trachurus novaezelandiae",
+   "fc_top1_prob": 0.0665168876729004,
+   "fc_true_prob": 0.009437056757725106,
+   "fc_true_rank": 21,
+   "fc_top5": [
+    "Trachurus novaezelandiae",
+    "Scomber japonicus",
+    "Caranx crysos",
+    "Scomber scombrus",
+    "Elops saurus"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [
+    [
+     "Scomber japonicus",
+     0.8063846826553345
+    ]
+   ],
+   "retrieval_selected_classes": [
+    "Scomber japonicus",
+    "Scomber scombrus"
+   ],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.7553253173828125,
+    0.7199382185935974,
+    0.6601794362068176,
+    0.6311092376708984,
+    0.5879083275794983
+   ],
+   "orig_true_rank": 10,
+   "expanded_true_rank": 36,
+   "expanded_top1": "Trachurus novaezelandiae"
+  },
+  {
+   "i": 18,
+   "t": 1.8,
+   "track": "12882",
+   "box_orig": [
+    1646.0,
+    983.0,
+    1835.0,
+    1034.0
+   ],
+   "w_orig": 189.0,
+   "h_orig": 51.0,
+   "area_orig": 9639.0,
+   "edge_margin_orig": 46.0,
+   "touches_edge": false,
+   "w_clip": 126,
+   "h_clip": 34,
+   "clip_sharpness": 74.2433130114791,
+   "fc_top1": "Mugil cephalus",
+   "fc_top1_prob": 0.03394092021174651,
+   "fc_true_prob": 0.003203426039489781,
+   "fc_true_rank": 61,
+   "fc_top5": [
+    "Mugil cephalus",
+    "Caranx crysos",
+    "Caranx ruber",
+    "Seriola dumerili",
+    "Mugil curema"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.6384000778198242,
+    0.6355787515640259,
+    0.5914283394813538,
+    0.5485033988952637,
+    0.5476956367492676
+   ],
+   "orig_true_rank": 14,
+   "expanded_true_rank": 135,
+   "expanded_top1": "Mugil cephalus"
+  },
+  {
+   "i": 19,
+   "t": 1.2,
+   "track": "12894",
+   "box_orig": [
+    892.0,
+    756.0,
+    1102.0,
+    822.0
+   ],
+   "w_orig": 210.0,
+   "h_orig": 66.0,
+   "area_orig": 13860.0,
+   "edge_margin_orig": 258.0,
+   "touches_edge": false,
+   "w_clip": 140,
+   "h_clip": 44,
+   "clip_sharpness": 207.437801378816,
+   "fc_top1": "Caranx crysos",
+   "fc_top1_prob": 0.0383204251793249,
+   "fc_true_prob": 0.01287500591270604,
+   "fc_true_rank": 10,
+   "fc_top5": [
+    "Caranx crysos",
+    "Pomatomus saltatrix",
+    "Seriola dumerili",
+    "Selar crumenophthalmus",
+    "Scomber japonicus"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.6386381983757019,
+    0.6216634511947632,
+    0.6116819381713867,
+    0.6013445854187012,
+    0.589054524898529
+   ],
+   "orig_true_rank": 7,
+   "expanded_true_rank": 47,
+   "expanded_top1": "Sphyraena viridensis"
+  },
+  {
+   "i": 20,
+   "t": 3.0,
+   "track": "12894",
+   "box_orig": [
+    1427.0,
+    815.0,
+    1618.0,
+    882.0
+   ],
+   "w_orig": 191.0,
+   "h_orig": 67.0,
+   "area_orig": 12797.0,
+   "edge_margin_orig": 198.0,
+   "touches_edge": false,
+   "w_clip": 127,
+   "h_clip": 45,
+   "clip_sharpness": 163.0157411425934,
+   "fc_top1": "Mugil cephalus",
+   "fc_top1_prob": 0.04243492282222757,
+   "fc_true_prob": 0.003926878871928132,
+   "fc_true_rank": 50,
+   "fc_top5": [
+    "Mugil cephalus",
+    "Pomatomus saltatrix",
+    "Aldrichetta forsteri",
+    "Trachurus novaezelandiae",
+    "Sphyraena viridensis"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.6719462871551514,
+    0.6263403296470642,
+    0.6219334602355957,
+    0.6154000759124756,
+    0.6030391454696655
+   ],
+   "orig_true_rank": 65,
+   "expanded_true_rank": 102,
+   "expanded_top1": "Sphyraena barracuda"
+  },
+  {
+   "i": 21,
+   "t": 4.8,
+   "track": "12894",
+   "box_orig": [
+    1525.0,
+    907.0,
+    1732.0,
+    965.0
+   ],
+   "w_orig": 207.0,
+   "h_orig": 58.0,
+   "area_orig": 12006.0,
+   "edge_margin_orig": 115.0,
+   "touches_edge": false,
+   "w_clip": 138,
+   "h_clip": 39,
+   "clip_sharpness": 217.99264919013115,
+   "fc_top1": "Clupea harengus",
+   "fc_top1_prob": 0.05359934597553925,
+   "fc_true_prob": 0.005316497350704333,
+   "fc_true_rank": 29,
+   "fc_top5": [
+    "Clupea harengus",
+    "Mugil cephalus",
+    "Lagocephalus lagocephalus",
+    "Trachurus novaezelandiae",
+    "Scomber japonicus"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.6747705936431885,
+    0.6330820322036743,
+    0.6199561953544617,
+    0.6088606119155884,
+    0.6083921194076538
+   ],
+   "orig_true_rank": 16,
+   "expanded_true_rank": 58,
+   "expanded_top1": "Clupea harengus"
+  },
+  {
+   "i": 22,
+   "t": 6.6,
+   "track": "12894",
+   "box_orig": [
+    1766.0,
+    1056.0,
+    1922.0,
+    1077.0
+   ],
+   "w_orig": 156.0,
+   "h_orig": 21.0,
+   "area_orig": 3276.0,
+   "edge_margin_orig": -2.0,
+   "touches_edge": true,
+   "w_clip": 103,
+   "h_clip": 14,
+   "clip_sharpness": 85.90238553711616,
+   "fc_top1": "Carassius auratus",
+   "fc_top1_prob": 0.5240837892438567,
+   "fc_true_prob": 0.00014212025777273542,
+   "fc_true_rank": 486,
+   "fc_top5": [
+    "Carassius auratus",
+    "Cyprinus rubrofuscus",
+    "Scardinius erythrophthalmus",
+    "Carassius carassius",
+    "Labrus bergylta"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [
+    "Cyprinus rubrofuscus",
+    "Carassius auratus"
+   ],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.7357666492462158,
+    0.7254971861839294,
+    0.5781368613243103,
+    0.5646597743034363,
+    0.5480300188064575
+   ],
+   "orig_true_rank": 568,
+   "expanded_true_rank": 518,
+   "expanded_top1": "Carassius auratus"
+  },
+  {
+   "i": 23,
+   "t": 0.8,
+   "track": "12898",
+   "box_orig": [
+    504.0,
+    75.0,
+    728.0,
+    154.0
+   ],
+   "w_orig": 224.0,
+   "h_orig": 79.0,
+   "area_orig": 17696.0,
+   "edge_margin_orig": 75.0,
+   "touches_edge": false,
+   "w_clip": 149,
+   "h_clip": 52,
+   "clip_sharpness": 178.76969412593758,
+   "fc_top1": "Selar crumenophthalmus",
+   "fc_top1_prob": 0.4794979874456568,
+   "fc_true_prob": 0.00576185801721242,
+   "fc_true_rank": 9,
+   "fc_top5": [
+    "Selar crumenophthalmus",
+    "Decapterus macarellus",
+    "Boops boops",
+    "Trachurus symmetricus",
+    "Trachurus mediterraneus"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [
+    [
+     "Selar crumenophthalmus",
+     0.8109501898288727
+    ]
+   ],
+   "retrieval_selected_classes": [
+    "Decapterus macarellus",
+    "Selar crumenophthalmus"
+   ],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.7843888401985168,
+    0.7722883820533752,
+    0.6759639382362366,
+    0.6665685176849365,
+    0.6604021787643433
+   ],
+   "orig_true_rank": 5,
+   "expanded_true_rank": 21,
+   "expanded_top1": "Decapterus macarellus"
+  },
+  {
+   "i": 24,
+   "t": 2.8,
+   "track": "12898",
+   "box_orig": [
+    359.0,
+    349.0,
+    573.0,
+    420.0
+   ],
+   "w_orig": 214.0,
+   "h_orig": 71.0,
+   "area_orig": 15194.0,
+   "edge_margin_orig": 349.0,
+   "touches_edge": false,
+   "w_clip": 143,
+   "h_clip": 48,
+   "clip_sharpness": 714.2890218755604,
+   "fc_top1": "Selar crumenophthalmus",
+   "fc_top1_prob": 0.41206831806345046,
+   "fc_true_prob": 0.004827688129590723,
+   "fc_true_rank": 19,
+   "fc_top5": [
+    "Selar crumenophthalmus",
+    "Scomber japonicus",
+    "Clupea harengus",
+    "Megalops cyprinoides",
+    "Notropis atherinoides"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [
+    [
+     "Selar crumenophthalmus",
+     0.8170451720555624
+    ]
+   ],
+   "retrieval_selected_classes": [
+    "Selar crumenophthalmus",
+    "Scomber japonicus"
+   ],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.8066752552986145,
+    0.7011893391609192,
+    0.61036217212677,
+    0.6000038981437683,
+    0.5973923206329346
+   ],
+   "orig_true_rank": 7,
+   "expanded_true_rank": 61,
+   "expanded_top1": "Scomber japonicus"
+  },
+  {
+   "i": 25,
+   "t": 4.6,
+   "track": "12898",
+   "box_orig": [
+    449.0,
+    415.0,
+    697.0,
+    498.0
+   ],
+   "w_orig": 248.0,
+   "h_orig": 83.0,
+   "area_orig": 20584.0,
+   "edge_margin_orig": 415.0,
+   "touches_edge": false,
+   "w_clip": 165,
+   "h_clip": 56,
+   "clip_sharpness": 539.2117168789003,
+   "fc_top1": "Decapterus macarellus",
+   "fc_top1_prob": 0.7338279416319973,
+   "fc_true_prob": 0.006935214689013109,
+   "fc_true_rank": 8,
+   "fc_top5": [
+    "Decapterus macarellus",
+    "Selar crumenophthalmus",
+    "Trachurus symmetricus",
+    "Trachurus mediterraneus",
+    "Boops boops"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [
+    [
+     "Decapterus macarellus",
+     0.8238969206809997
+    ]
+   ],
+   "retrieval_selected_classes": [
+    "Decapterus macarellus",
+    "Selar crumenophthalmus",
+    "Trachurus symmetricus"
+   ],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.8499445915222168,
+    0.7414705157279968,
+    0.7233999967575073,
+    0.6454598903656006,
+    0.6301515102386475
+   ],
+   "orig_true_rank": 7,
+   "expanded_true_rank": 31,
+   "expanded_top1": "Decapterus macarellus"
+  },
+  {
+   "i": 26,
+   "t": 6.4,
+   "track": "12898",
+   "box_orig": [
+    1057.0,
+    638.0,
+    1404.0,
+    729.0
+   ],
+   "w_orig": 347.0,
+   "h_orig": 91.0,
+   "area_orig": 31577.0,
+   "edge_margin_orig": 351.0,
+   "touches_edge": false,
+   "w_clip": 232,
+   "h_clip": 61,
+   "clip_sharpness": 197.8095135676261,
+   "fc_top1": "Decapterus macarellus",
+   "fc_top1_prob": 0.770924672483749,
+   "fc_true_prob": 0.003455717413951417,
+   "fc_true_rank": 12,
+   "fc_top5": [
+    "Decapterus macarellus",
+    "Trachurus symmetricus",
+    "Selar crumenophthalmus",
+    "Oligoplites saurus",
+    "Trachurus novaezelandiae"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [
+    [
+     "Decapterus macarellus",
+     0.8279784142971038
+    ]
+   ],
+   "retrieval_selected_classes": [
+    "Decapterus macarellus"
+   ],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.8499717712402344,
+    0.6860881447792053,
+    0.684263288974762,
+    0.6494264602661133,
+    0.6399796009063721
+   ],
+   "orig_true_rank": 22,
+   "expanded_true_rank": 35,
+   "expanded_top1": "Decapterus macarellus"
+  },
+  {
+   "i": 27,
+   "t": 0.4,
+   "track": "12903",
+   "box_orig": [
+    988.0,
+    588.0,
+    1184.0,
+    646.0
+   ],
+   "w_orig": 196.0,
+   "h_orig": 58.0,
+   "area_orig": 11368.0,
+   "edge_margin_orig": 434.0,
+   "touches_edge": false,
+   "w_clip": 131,
+   "h_clip": 38,
+   "clip_sharpness": 235.3953693559819,
+   "fc_top1": "Trachurus novaezelandiae",
+   "fc_top1_prob": 0.08770042796067994,
+   "fc_true_prob": 0.019214147739250727,
+   "fc_true_rank": 10,
+   "fc_top5": [
+    "Trachurus novaezelandiae",
+    "Caranx crysos",
+    "Pomatomus saltatrix",
+    "Seriola dumerili",
+    "Selar crumenophthalmus"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.6936759948730469,
+    0.6627697944641113,
+    0.6535434722900391,
+    0.6361695528030396,
+    0.63046795129776
+   ],
+   "orig_true_rank": 7,
+   "expanded_true_rank": 63,
+   "expanded_top1": "Sphyraena viridensis"
+  },
+  {
+   "i": 28,
+   "t": 2.2,
+   "track": "12903",
+   "box_orig": [
+    1284.0,
+    536.0,
+    1479.0,
+    599.0
+   ],
+   "w_orig": 195.0,
+   "h_orig": 63.0,
+   "area_orig": 12285.0,
+   "edge_margin_orig": 441.0,
+   "touches_edge": false,
+   "w_clip": 130,
+   "h_clip": 42,
+   "clip_sharpness": 290.5266975271371,
+   "fc_top1": "Tylosurus crocodilus",
+   "fc_top1_prob": 0.04612972815914014,
+   "fc_true_prob": 0.004664840001888453,
+   "fc_true_rank": 38,
+   "fc_top5": [
+    "Tylosurus crocodilus",
+    "Atherinops affinis",
+    "Elops saurus",
+    "Sphyraena novaehollandiae",
+    "Belone belone"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.6382424831390381,
+    0.6340850591659546,
+    0.6330065727233887,
+    0.6218448877334595,
+    0.6123530268669128
+   ],
+   "orig_true_rank": 8,
+   "expanded_true_rank": 149,
+   "expanded_top1": "Sphyraena novaehollandiae"
+  },
+  {
+   "i": 29,
+   "t": 0.4,
+   "track": "12908",
+   "box_orig": [
+    506.0,
+    688.0,
+    695.0,
+    741.0
+   ],
+   "w_orig": 189.0,
+   "h_orig": 53.0,
+   "area_orig": 10017.0,
+   "edge_margin_orig": 339.0,
+   "touches_edge": false,
+   "w_clip": 126,
+   "h_clip": 36,
+   "clip_sharpness": 205.67216058519884,
+   "fc_top1": "Selar crumenophthalmus",
+   "fc_top1_prob": 0.1669015858964777,
+   "fc_true_prob": 0.01765769356903948,
+   "fc_true_rank": 10,
+   "fc_top5": [
+    "Selar crumenophthalmus",
+    "Caranx crysos",
+    "Trachurus symmetricus",
+    "Trachurus novaezelandiae",
+    "Decapterus macarellus"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [
+    "Selar crumenophthalmus"
+   ],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.7348840832710266,
+    0.6973910927772522,
+    0.6672117710113525,
+    0.6532055735588074,
+    0.6441686153411865
+   ],
+   "orig_true_rank": 12,
+   "expanded_true_rank": 10,
+   "expanded_top1": "Selar crumenophthalmus"
+  },
+  {
+   "i": 30,
+   "t": 2.2,
+   "track": "12908",
+   "box_orig": [
+    570.0,
+    878.0,
+    772.0,
+    952.0
+   ],
+   "w_orig": 202.0,
+   "h_orig": 74.0,
+   "area_orig": 14948.0,
+   "edge_margin_orig": 128.0,
+   "touches_edge": false,
+   "w_clip": 134,
+   "h_clip": 49,
+   "clip_sharpness": 32.3517358457515,
+   "fc_top1": "Pachymetopon blochii",
+   "fc_top1_prob": 0.0295112131885488,
+   "fc_true_prob": 0.0008069007195146169,
+   "fc_true_rank": 367,
+   "fc_top5": [
+    "Pachymetopon blochii",
+    "Seriola dumerili",
+    "Acanthurus chirurgus",
+    "Dicentrarchus punctatus",
+    "Diplodus capensis"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.6589870452880859,
+    0.6100015044212341,
+    0.5876063704490662,
+    0.5816404819488525,
+    0.5624714493751526
+   ],
+   "orig_true_rank": 64,
+   "expanded_true_rank": 92,
+   "expanded_top1": "Sphyraena barracuda"
+  },
+  {
+   "i": 31,
+   "t": 0.4,
+   "track": "12909",
+   "box_orig": [
+    423.0,
+    657.0,
+    564.0,
+    701.0
+   ],
+   "w_orig": 141.0,
+   "h_orig": 44.0,
+   "area_orig": 6204.0,
+   "edge_margin_orig": 379.0,
+   "touches_edge": false,
+   "w_clip": 94,
+   "h_clip": 29,
+   "clip_sharpness": 424.1250533570104,
+   "fc_top1": "Pomatomus saltatrix",
+   "fc_top1_prob": 0.036133437585107786,
+   "fc_true_prob": 0.0014043164299289011,
+   "fc_true_rank": 203,
+   "fc_top5": [
+    "Pomatomus saltatrix",
+    "Pogonias cromis",
+    "Bagre marinus",
+    "Arripis trutta",
+    "Seriola dumerili"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.619275689125061,
+    0.619242787361145,
+    0.6179575324058533,
+    0.5894508361816406,
+    0.5613539814949036
+   ],
+   "orig_true_rank": 127,
+   "expanded_true_rank": 199,
+   "expanded_top1": "Sphyraena barracuda"
+  },
+  {
+   "i": 32,
+   "t": 2.2,
+   "track": "12909",
+   "box_orig": [
+    689.0,
+    748.0,
+    883.0,
+    792.0
+   ],
+   "w_orig": 194.0,
+   "h_orig": 44.0,
+   "area_orig": 8536.0,
+   "edge_margin_orig": 288.0,
+   "touches_edge": false,
+   "w_clip": 129,
+   "h_clip": 30,
+   "clip_sharpness": 185.1147941162724,
+   "fc_top1": "Selar crumenophthalmus",
+   "fc_top1_prob": 0.025821266171090186,
+   "fc_true_prob": 0.0026637007145641563,
+   "fc_true_rank": 76,
+   "fc_top5": [
+    "Selar crumenophthalmus",
+    "Caranx crysos",
+    "Atherinops affinis",
+    "Pomatomus saltatrix",
+    "Elops saurus"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.6112144589424133,
+    0.5846271514892578,
+    0.5814170837402344,
+    0.5484875440597534,
+    0.5471912622451782
+   ],
+   "orig_true_rank": 5,
+   "expanded_true_rank": 25,
+   "expanded_top1": "Sphyraena barracuda"
+  },
+  {
+   "i": 33,
+   "t": 4.0,
+   "track": "12909",
+   "box_orig": [
+    1271.0,
+    755.0,
+    1461.0,
+    811.0
+   ],
+   "w_orig": 190.0,
+   "h_orig": 56.0,
+   "area_orig": 10640.0,
+   "edge_margin_orig": 269.0,
+   "touches_edge": false,
+   "w_clip": 127,
+   "h_clip": 37,
+   "clip_sharpness": 274.8357701857843,
+   "fc_top1": "Selar crumenophthalmus",
+   "fc_top1_prob": 0.2985982717401703,
+   "fc_true_prob": 0.01611608518303687,
+   "fc_true_rank": 7,
+   "fc_top5": [
+    "Selar crumenophthalmus",
+    "Decapterus macarellus",
+    "Trachurus symmetricus",
+    "Scomber japonicus",
+    "Trachurus novaezelandiae"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [
+    "Decapterus macarellus",
+    "Selar crumenophthalmus",
+    "Trachurus symmetricus",
+    "Scomber japonicus"
+   ],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.7514855861663818,
+    0.7505691051483154,
+    0.7210668325424194,
+    0.7206006050109863,
+    0.6996462941169739
+   ],
+   "orig_true_rank": 76,
+   "expanded_true_rank": 40,
+   "expanded_top1": "Decapterus macarellus"
+  },
+  {
+   "i": 34,
+   "t": 6.2,
+   "track": "12909",
+   "box_orig": [
+    1623.0,
+    611.0,
+    1778.0,
+    678.0
+   ],
+   "w_orig": 155.0,
+   "h_orig": 67.0,
+   "area_orig": 10385.0,
+   "edge_margin_orig": 142.0,
+   "touches_edge": false,
+   "w_clip": 103,
+   "h_clip": 45,
+   "clip_sharpness": 215.35467575282573,
+   "fc_top1": "Scomber japonicus",
+   "fc_top1_prob": 0.06503001144306238,
+   "fc_true_prob": 0.004726986317354927,
+   "fc_true_rank": 36,
+   "fc_top5": [
+    "Scomber japonicus",
+    "Mugil cephalus",
+    "Clupea harengus",
+    "Selar crumenophthalmus",
+    "Scomber scombrus"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [
+    "Scomber japonicus"
+   ],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.7295327186584473,
+    0.6500283479690552,
+    0.6135745048522949,
+    0.6054400205612183,
+    0.6041994094848633
+   ],
+   "orig_true_rank": 11,
+   "expanded_true_rank": 52,
+   "expanded_top1": "Scomber japonicus"
+  },
+  {
+   "i": 35,
+   "t": 0.0,
+   "track": "12911",
+   "box_orig": [
+    1802.0,
+    415.0,
+    1931.0,
+    466.0
+   ],
+   "w_orig": 129.0,
+   "h_orig": 51.0,
+   "area_orig": 6579.0,
+   "edge_margin_orig": -11.0,
+   "touches_edge": true,
+   "w_clip": 79,
+   "h_clip": 34,
+   "clip_sharpness": 341.39684550597144,
+   "fc_top1": "Scomber japonicus",
+   "fc_top1_prob": 0.030397680287582923,
+   "fc_true_prob": 0.008768653175303233,
+   "fc_true_rank": 17,
+   "fc_top5": [
+    "Scomber japonicus",
+    "Mugil cephalus",
+    "Clupea harengus",
+    "Selar crumenophthalmus",
+    "Pomatomus saltatrix"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.6844190359115601,
+    0.6542418599128723,
+    0.6264722943305969,
+    0.6235042810440063,
+    0.6152381896972656
+   ],
+   "orig_true_rank": 33,
+   "expanded_true_rank": 31,
+   "expanded_top1": "Clupea harengus"
+  },
+  {
+   "i": 36,
+   "t": 1.8,
+   "track": "12911",
+   "box_orig": [
+    1727.0,
+    578.0,
+    1891.0,
+    644.0
+   ],
+   "w_orig": 164.0,
+   "h_orig": 66.0,
+   "area_orig": 10824.0,
+   "edge_margin_orig": 29.0,
+   "touches_edge": false,
+   "w_clip": 109,
+   "h_clip": 44,
+   "clip_sharpness": 63.17929627205323,
+   "fc_top1": "Mugil cephalus",
+   "fc_top1_prob": 0.024088585084805592,
+   "fc_true_prob": 0.0026459568933350237,
+   "fc_true_rank": 86,
+   "fc_top5": [
+    "Mugil cephalus",
+    "Albula vulpes",
+    "Mugil curema",
+    "Boops boops",
+    "Pagellus acarne"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.6348432898521423,
+    0.6001113653182983,
+    0.5962836742401123,
+    0.592682957649231,
+    0.5691148042678833
+   ],
+   "orig_true_rank": 94,
+   "expanded_true_rank": 155,
+   "expanded_top1": "Mugil cephalus"
+  },
+  {
+   "i": 37,
+   "t": 0.8,
+   "track": "12912",
+   "box_orig": [
+    346.0,
+    519.0,
+    601.0,
+    605.0
+   ],
+   "w_orig": 255.0,
+   "h_orig": 86.0,
+   "area_orig": 21930.0,
+   "edge_margin_orig": 346.0,
+   "touches_edge": false,
+   "w_clip": 170,
+   "h_clip": 57,
+   "clip_sharpness": 470.06022916819757,
+   "fc_top1": "Selar crumenophthalmus",
+   "fc_top1_prob": 0.14922595800615698,
+   "fc_true_prob": 0.010879965123080239,
+   "fc_true_rank": 15,
+   "fc_top5": [
+    "Selar crumenophthalmus",
+    "Scomber japonicus",
+    "Decapterus macarellus",
+    "Oligoplites saurus",
+    "Scomberoides lysan"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [
+    "Scomber japonicus"
+   ],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.7494141459465027,
+    0.6951789259910583,
+    0.6814743280410767,
+    0.6565173864364624,
+    0.6352450847625732
+   ],
+   "orig_true_rank": 7,
+   "expanded_true_rank": 27,
+   "expanded_top1": "Decapterus macarellus"
+  },
+  {
+   "i": 38,
+   "t": 2.6,
+   "track": "12912",
+   "box_orig": [
+    -2.0,
+    700.0,
+    101.0,
+    795.0
+   ],
+   "w_orig": 103.0,
+   "h_orig": 95.0,
+   "area_orig": 9785.0,
+   "edge_margin_orig": -2.0,
+   "touches_edge": true,
+   "w_clip": 67,
+   "h_clip": 64,
+   "clip_sharpness": 31.415475459108375,
+   "fc_top1": "Carcharhinus obscurus",
+   "fc_top1_prob": 0.014085812631805198,
+   "fc_true_prob": 0.0012452623045801504,
+   "fc_true_rank": 275,
+   "fc_top5": [
+    "Carcharhinus obscurus",
+    "Polyodon spathula",
+    "Pomatomus saltatrix",
+    "Bagre marinus",
+    "Sphyraena barracuda"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.6026318073272705,
+    0.5766165256500244,
+    0.5761199593544006,
+    0.5632671117782593,
+    0.5535924434661865
+   ],
+   "orig_true_rank": 246,
+   "expanded_true_rank": 410,
+   "expanded_top1": "Ariopsis felis"
+  },
+  {
+   "i": 39,
+   "t": 1.6,
+   "track": "12913",
+   "box_orig": [
+    1787.0,
+    841.0,
+    1921.0,
+    884.0
+   ],
+   "w_orig": 134.0,
+   "h_orig": 43.0,
+   "area_orig": 5762.0,
+   "edge_margin_orig": -1.0,
+   "touches_edge": true,
+   "w_clip": 89,
+   "h_clip": 29,
+   "clip_sharpness": 49.263021685157575,
+   "fc_top1": "Seriola dumerili",
+   "fc_top1_prob": 0.02492062217430481,
+   "fc_true_prob": 0.0008087530710473902,
+   "fc_true_rank": 407,
+   "fc_top5": [
+    "Seriola dumerili",
+    "Pachymetopon blochii",
+    "Carassius auratus",
+    "Lutjanus mahogoni",
+    "Caranx bartholomaei"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.6533163785934448,
+    0.6143945455551147,
+    0.6068595051765442,
+    0.6061705350875854,
+    0.6034912467002869
+   ],
+   "orig_true_rank": 511,
+   "expanded_true_rank": 540,
+   "expanded_top1": "Seriola dumerili"
+  },
+  {
+   "i": 40,
+   "t": 1.4,
+   "track": "12916",
+   "box_orig": [
+    1518.0,
+    686.0,
+    1725.0,
+    754.0
+   ],
+   "w_orig": 207.0,
+   "h_orig": 68.0,
+   "area_orig": 14076.0,
+   "edge_margin_orig": 195.0,
+   "touches_edge": false,
+   "w_clip": 138,
+   "h_clip": 45,
+   "clip_sharpness": 271.5957430874829,
+   "fc_top1": "Trachurus symmetricus",
+   "fc_top1_prob": 0.05677130759808917,
+   "fc_true_prob": 0.015521856890910742,
+   "fc_true_rank": 14,
+   "fc_top5": [
+    "Trachurus symmetricus",
+    "Trachurus novaezelandiae",
+    "Elops saurus",
+    "Trachurus mediterraneus",
+    "Scomber japonicus"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [
+    "Trachurus symmetricus",
+    "Trachurus mediterraneus"
+   ],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.7161051630973816,
+    0.71604984998703,
+    0.682700514793396,
+    0.674251914024353,
+    0.6464841365814209
+   ],
+   "orig_true_rank": 4,
+   "expanded_true_rank": 42,
+   "expanded_top1": "Trachurus symmetricus"
+  },
+  {
+   "i": 41,
+   "t": 0.2,
+   "track": "12917",
+   "box_orig": [
+    -3.0,
+    79.0,
+    140.0,
+    173.0
+   ],
+   "w_orig": 143.0,
+   "h_orig": 94.0,
+   "area_orig": 13442.0,
+   "edge_margin_orig": -3.0,
+   "touches_edge": true,
+   "w_clip": 93,
+   "h_clip": 63,
+   "clip_sharpness": 49.46466372334487,
+   "fc_top1": "Seriola dumerili",
+   "fc_top1_prob": 0.04785147098446018,
+   "fc_true_prob": 0.002204175334861949,
+   "fc_true_rank": 89,
+   "fc_top5": [
+    "Seriola dumerili",
+    "Scomberoides lysan",
+    "Lichia amia",
+    "Seriola rivoliana",
+    "Caranx crysos"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.6682407259941101,
+    0.6513787508010864,
+    0.6407625675201416,
+    0.6198676228523254,
+    0.6046254634857178
+   ],
+   "orig_true_rank": 303,
+   "expanded_true_rank": 197,
+   "expanded_top1": "Bagre marinus"
+  },
+  {
+   "i": 42,
+   "t": 2.0,
+   "track": "12917",
+   "box_orig": [
+    285.0,
+    273.0,
+    588.0,
+    426.0
+   ],
+   "w_orig": 303.0,
+   "h_orig": 153.0,
+   "area_orig": 46359.0,
+   "edge_margin_orig": 273.0,
+   "touches_edge": false,
+   "w_clip": 202,
+   "h_clip": 102,
+   "clip_sharpness": 327.08205780837085,
+   "fc_top1": "Decapterus macarellus",
+   "fc_top1_prob": 0.41347387171009925,
+   "fc_true_prob": 0.004110210400575694,
+   "fc_true_rank": 19,
+   "fc_top5": [
+    "Decapterus macarellus",
+    "Selar crumenophthalmus",
+    "Scomber japonicus",
+    "Oligoplites saurus",
+    "Trachurus symmetricus"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [
+    [
+     "Decapterus macarellus",
+     0.8228265941143036
+    ]
+   ],
+   "retrieval_selected_classes": [
+    "Decapterus macarellus",
+    "Selar crumenophthalmus",
+    "Scomber japonicus"
+   ],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.8446632027626038,
+    0.7609280347824097,
+    0.7164604067802429,
+    0.6341912746429443,
+    0.6237832307815552
+   ],
+   "orig_true_rank": 7,
+   "expanded_true_rank": 28,
+   "expanded_top1": "Decapterus macarellus"
+  },
+  {
+   "i": 43,
+   "t": 3.8,
+   "track": "12917",
+   "box_orig": [
+    584.0,
+    838.0,
+    911.0,
+    940.0
+   ],
+   "w_orig": 327.0,
+   "h_orig": 102.0,
+   "area_orig": 33354.0,
+   "edge_margin_orig": 140.0,
+   "touches_edge": false,
+   "w_clip": 218,
+   "h_clip": 68,
+   "clip_sharpness": 224.25873104654607,
+   "fc_top1": "Decapterus macarellus",
+   "fc_top1_prob": 0.4545137379050516,
+   "fc_true_prob": 0.007137932168159542,
+   "fc_true_rank": 18,
+   "fc_top5": [
+    "Decapterus macarellus",
+    "Selar crumenophthalmus",
+    "Trachurus symmetricus",
+    "Clupea harengus",
+    "Scomber japonicus"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [
+    [
+     "Decapterus macarellus",
+     0.8127673864364624
+    ]
+   ],
+   "retrieval_selected_classes": [
+    "Decapterus macarellus"
+   ],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.8198032975196838,
+    0.6848980188369751,
+    0.6831080913543701,
+    0.6514261960983276,
+    0.6318556070327759
+   ],
+   "orig_true_rank": 30,
+   "expanded_true_rank": 63,
+   "expanded_top1": "Decapterus macarellus"
+  },
+  {
+   "i": 44,
+   "t": 1.4,
+   "track": "12918",
+   "box_orig": [
+    1213.0,
+    117.0,
+    1636.0,
+    255.0
+   ],
+   "w_orig": 423.0,
+   "h_orig": 138.0,
+   "area_orig": 58374.0,
+   "edge_margin_orig": 117.0,
+   "touches_edge": false,
+   "w_clip": 282,
+   "h_clip": 92,
+   "clip_sharpness": 28.880537530953315,
+   "fc_top1": "Trachurus symmetricus",
+   "fc_top1_prob": 0.16514912046340652,
+   "fc_true_prob": 0.1190665696666947,
+   "fc_true_rank": 2,
+   "fc_top5": [
+    "Trachurus symmetricus",
+    "Trachurus trachurus",
+    "Selar crumenophthalmus",
+    "Trachurus novaezelandiae",
+    "Trachurus mediterraneus"
+   ],
+   "fc_true_in_top5": true,
+   "retrieval_top5": [
+    [
+     "Trachurus symmetricus",
+     0.8277939319610595
+    ]
+   ],
+   "retrieval_selected_classes": [
+    "Trachurus symmetricus",
+    "Trachurus trachurus",
+    "Trachurus novaezelandiae",
+    "Trachurus mediterraneus",
+    "Selar crumenophthalmus"
+   ],
+   "retrieval_true_selected": true,
+   "retrieval_top_similarity": [
+    0.8218749761581421,
+    0.7971682548522949,
+    0.7705864906311035,
+    0.7583903074264526,
+    0.7336980104446411
+   ],
+   "orig_true_rank": 7,
+   "expanded_true_rank": 15,
+   "expanded_top1": "Decapterus macarellus"
+  },
+  {
+   "i": 45,
+   "t": 2.2,
+   "track": "12919",
+   "box_orig": [
+    1208.0,
+    613.0,
+    1512.0,
+    700.0
+   ],
+   "w_orig": 304.0,
+   "h_orig": 87.0,
+   "area_orig": 26448.0,
+   "edge_margin_orig": 380.0,
+   "touches_edge": false,
+   "w_clip": 203,
+   "h_clip": 58,
+   "clip_sharpness": 216.62051794268527,
+   "fc_top1": "Decapterus macarellus",
+   "fc_top1_prob": 0.3585460289534402,
+   "fc_true_prob": 0.006088843785067533,
+   "fc_true_rank": 17,
+   "fc_top5": [
+    "Decapterus macarellus",
+    "Trachurus symmetricus",
+    "Selar crumenophthalmus",
+    "Sarda sarda",
+    "Scomber japonicus"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [
+    "Decapterus macarellus",
+    "Trachurus symmetricus"
+   ],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.7767114639282227,
+    0.7158553600311279,
+    0.6784166097640991,
+    0.6535922288894653,
+    0.6339970827102661
+   ],
+   "orig_true_rank": 4,
+   "expanded_true_rank": 39,
+   "expanded_top1": "Decapterus macarellus"
+  },
+  {
+   "i": 46,
+   "t": 1.4,
+   "track": "12920",
+   "box_orig": [
+    1658.0,
+    930.0,
+    1874.0,
+    993.0
+   ],
+   "w_orig": 216.0,
+   "h_orig": 63.0,
+   "area_orig": 13608.0,
+   "edge_margin_orig": 46.0,
+   "touches_edge": false,
+   "w_clip": 144,
+   "h_clip": 42,
+   "clip_sharpness": 38.03796805341221,
+   "fc_top1": "Mugil cephalus",
+   "fc_top1_prob": 0.02758594110695728,
+   "fc_true_prob": 0.002216908752537852,
+   "fc_true_rank": 111,
+   "fc_top5": [
+    "Mugil cephalus",
+    "Clupea pallasii",
+    "Menidia menidia",
+    "Clupea harengus",
+    "Atherinops affinis"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.647300660610199,
+    0.6444131135940552,
+    0.6301882863044739,
+    0.6132614612579346,
+    0.6092580556869507
+   ],
+   "orig_true_rank": 50,
+   "expanded_true_rank": 186,
+   "expanded_top1": "Sphyraena barracuda"
+  },
+  {
+   "i": 47,
+   "t": 2.8,
+   "track": "12921",
+   "box_orig": [
+    537.0,
+    955.0,
+    717.0,
+    1005.0
+   ],
+   "w_orig": 180.0,
+   "h_orig": 50.0,
+   "area_orig": 9000.0,
+   "edge_margin_orig": 75.0,
+   "touches_edge": false,
+   "w_clip": 120,
+   "h_clip": 34,
+   "clip_sharpness": 171.0337484981738,
+   "fc_top1": "Seriola dumerili",
+   "fc_top1_prob": 0.062631897114803,
+   "fc_true_prob": 0.004176681514178105,
+   "fc_true_rank": 47,
+   "fc_top5": [
+    "Seriola dumerili",
+    "Caranx crysos",
+    "Selar crumenophthalmus",
+    "Pomatomus saltatrix",
+    "Mugil cephalus"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.6867356300354004,
+    0.6704146862030029,
+    0.5917706489562988,
+    0.588291347026825,
+    0.5803706645965576
+   ],
+   "orig_true_rank": 37,
+   "expanded_true_rank": 224,
+   "expanded_top1": "Sphyraena barracuda"
+  },
+  {
+   "i": 48,
+   "t": 4.6,
+   "track": "12921",
+   "box_orig": [
+    532.0,
+    1028.0,
+    736.0,
+    1071.0
+   ],
+   "w_orig": 204.0,
+   "h_orig": 43.0,
+   "area_orig": 8772.0,
+   "edge_margin_orig": 9.0,
+   "touches_edge": false,
+   "w_clip": 136,
+   "h_clip": 29,
+   "clip_sharpness": 232.34072546842407,
+   "fc_top1": "Sphyraena viridensis",
+   "fc_top1_prob": 0.030546377789684394,
+   "fc_true_prob": 0.003629328565801086,
+   "fc_true_rank": 53,
+   "fc_top5": [
+    "Sphyraena viridensis",
+    "Seriola dumerili",
+    "Dicentrarchus punctatus",
+    "Mugil cephalus",
+    "Sillaginodes punctatus"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.6192208528518677,
+    0.591666579246521,
+    0.5777901411056519,
+    0.5719712376594543,
+    0.5678948760032654
+   ],
+   "orig_true_rank": 22,
+   "expanded_true_rank": 181,
+   "expanded_top1": "Sphyraena barracuda"
+  },
+  {
+   "i": 49,
+   "t": 1.8,
+   "track": "12925",
+   "box_orig": [
+    220.0,
+    874.0,
+    418.0,
+    967.0
+   ],
+   "w_orig": 198.0,
+   "h_orig": 93.0,
+   "area_orig": 18414.0,
+   "edge_margin_orig": 113.0,
+   "touches_edge": false,
+   "w_clip": 132,
+   "h_clip": 62,
+   "clip_sharpness": 222.32877893254746,
+   "fc_top1": "Istiophorus albicans",
+   "fc_top1_prob": 0.012571967840338944,
+   "fc_true_prob": 0.0011322176909090594,
+   "fc_true_rank": 327,
+   "fc_top5": [
+    "Istiophorus albicans",
+    "Bagre marinus",
+    "Polyodon spathula",
+    "Tylosurus crocodilus",
+    "Ariopsis felis"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.6538323163986206,
+    0.5508392453193665,
+    0.5501521825790405,
+    0.5486536026000977,
+    0.5416954755783081
+   ],
+   "orig_true_rank": 77,
+   "expanded_true_rank": 240,
+   "expanded_top1": "Ariopsis felis"
+  },
+  {
+   "i": 50,
+   "t": 2.8,
+   "track": "12926",
+   "box_orig": [
+    534.0,
+    522.0,
+    700.0,
+    567.0
+   ],
+   "w_orig": 166.0,
+   "h_orig": 45.0,
+   "area_orig": 7470.0,
+   "edge_margin_orig": 513.0,
+   "touches_edge": false,
+   "w_clip": 110,
+   "h_clip": 30,
+   "clip_sharpness": 209.620282369146,
+   "fc_top1": "Ginglymostoma cirratum",
+   "fc_top1_prob": 0.018697868553903946,
+   "fc_true_prob": 0.0009810599727265493,
+   "fc_true_rank": 389,
+   "fc_top5": [
+    "Ginglymostoma cirratum",
+    "Nebrius ferrugineus",
+    "Negaprion brevirostris",
+    "Polyodon spathula",
+    "Carcharhinus leucas"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.6028329133987427,
+    0.5881901979446411,
+    0.5755418539047241,
+    0.5659127235412598,
+    0.5574146509170532
+   ],
+   "orig_true_rank": 130,
+   "expanded_true_rank": 191,
+   "expanded_top1": "Pomatomus saltatrix"
+  },
+  {
+   "i": 51,
+   "t": 4.6,
+   "track": "12926",
+   "box_orig": [
+    853.0,
+    576.0,
+    1018.0,
+    625.0
+   ],
+   "w_orig": 165.0,
+   "h_orig": 49.0,
+   "area_orig": 8085.0,
+   "edge_margin_orig": 455.0,
+   "touches_edge": false,
+   "w_clip": 110,
+   "h_clip": 32,
+   "clip_sharpness": 335.1095589327221,
+   "fc_top1": "Decapterus macarellus",
+   "fc_top1_prob": 0.14165284112138024,
+   "fc_true_prob": 0.013016512500325485,
+   "fc_true_rank": 14,
+   "fc_top5": [
+    "Decapterus macarellus",
+    "Trachurus symmetricus",
+    "Trachurus novaezelandiae",
+    "Scomber japonicus",
+    "Scomber scombrus"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [
+    "Trachurus symmetricus",
+    "Scomber japonicus"
+   ],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.7341700196266174,
+    0.7125101089477539,
+    0.6931220889091492,
+    0.6896030902862549,
+    0.6817294359207153
+   ],
+   "orig_true_rank": 6,
+   "expanded_true_rank": 59,
+   "expanded_top1": "Sphyraena viridensis"
+  },
+  {
+   "i": 52,
+   "t": 6.4,
+   "track": "12926",
+   "box_orig": [
+    1020.0,
+    856.0,
+    1198.0,
+    918.0
+   ],
+   "w_orig": 178.0,
+   "h_orig": 62.0,
+   "area_orig": 11036.0,
+   "edge_margin_orig": 162.0,
+   "touches_edge": false,
+   "w_clip": 118,
+   "h_clip": 42,
+   "clip_sharpness": 161.43572640202305,
+   "fc_top1": "Mugil cephalus",
+   "fc_top1_prob": 0.06847924285059231,
+   "fc_true_prob": 0.004204263757452724,
+   "fc_true_rank": 46,
+   "fc_top5": [
+    "Mugil cephalus",
+    "Scomber japonicus",
+    "Aldrichetta forsteri",
+    "Clupea pallasii",
+    "Trachurus novaezelandiae"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.6902493238449097,
+    0.6505205631256104,
+    0.6498990654945374,
+    0.6446341872215271,
+    0.6080552339553833
+   ],
+   "orig_true_rank": 122,
+   "expanded_true_rank": 122,
+   "expanded_top1": "Mugil cephalus"
+  },
+  {
+   "i": 53,
+   "t": 8.2,
+   "track": "12926",
+   "box_orig": [
+    1342.0,
+    790.0,
+    1542.0,
+    849.0
+   ],
+   "w_orig": 200.0,
+   "h_orig": 59.0,
+   "area_orig": 11800.0,
+   "edge_margin_orig": 231.0,
+   "touches_edge": false,
+   "w_clip": 134,
+   "h_clip": 40,
+   "clip_sharpness": 238.35293185425485,
+   "fc_top1": "Mugil cephalus",
+   "fc_top1_prob": 0.08086078411651172,
+   "fc_true_prob": 0.013376734711988901,
+   "fc_true_rank": 10,
+   "fc_top5": [
+    "Mugil cephalus",
+    "Trachurus novaezelandiae",
+    "Selar crumenophthalmus",
+    "Aldrichetta forsteri",
+    "Mugil curema"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.6301372051239014,
+    0.6263309717178345,
+    0.6156413555145264,
+    0.609405517578125,
+    0.6029523611068726
+   ],
+   "orig_true_rank": 11,
+   "expanded_true_rank": 27,
+   "expanded_top1": "Mugil cephalus"
+  },
+  {
+   "i": 54,
+   "t": 2.0,
+   "track": "12927",
+   "box_orig": [
+    92.0,
+    613.0,
+    264.0,
+    689.0
+   ],
+   "w_orig": 172.0,
+   "h_orig": 76.0,
+   "area_orig": 13072.0,
+   "edge_margin_orig": 92.0,
+   "touches_edge": false,
+   "w_clip": 115,
+   "h_clip": 51,
+   "clip_sharpness": 155.31557735900617,
+   "fc_top1": "Parapercis colias",
+   "fc_top1_prob": 0.018767450109637835,
+   "fc_true_prob": 0.0013927074903436719,
+   "fc_true_rank": 188,
+   "fc_top5": [
+    "Parapercis colias",
+    "Seriola dumerili",
+    "Hypophthalmichthys nobilis",
+    "Polyodon spathula",
+    "Thunnus thynnus"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.5822082757949829,
+    0.5672522187232971,
+    0.5654422044754028,
+    0.5564861297607422,
+    0.5558253526687622
+   ],
+   "orig_true_rank": 86,
+   "expanded_true_rank": 218,
+   "expanded_top1": "Clarias gariepinus"
+  },
+  {
+   "i": 55,
+   "t": 4.0,
+   "track": "12927",
+   "box_orig": [
+    390.0,
+    941.0,
+    587.0,
+    995.0
+   ],
+   "w_orig": 197.0,
+   "h_orig": 54.0,
+   "area_orig": 10638.0,
+   "edge_margin_orig": 85.0,
+   "touches_edge": false,
+   "w_clip": 131,
+   "h_clip": 36,
+   "clip_sharpness": 221.62983394014998,
+   "fc_top1": "Pomatomus saltatrix",
+   "fc_top1_prob": 0.02487629593129677,
+   "fc_true_prob": 0.0024034575193071827,
+   "fc_true_rank": 113,
+   "fc_top5": [
+    "Pomatomus saltatrix",
+    "Sphyraena barracuda",
+    "Dicentrarchus labrax",
+    "Caranx crysos",
+    "Hypophthalmichthys molitrix"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.6705285310745239,
+    0.589802622795105,
+    0.5749784708023071,
+    0.53101646900177,
+    0.530536413192749
+   ],
+   "orig_true_rank": 105,
+   "expanded_true_rank": 135,
+   "expanded_top1": "Clarias batrachus"
+  },
+  {
+   "i": 56,
+   "t": 6.2,
+   "track": "12927",
+   "box_orig": [
+    687.0,
+    1007.0,
+    852.0,
+    1053.0
+   ],
+   "w_orig": 165.0,
+   "h_orig": 46.0,
+   "area_orig": 7590.0,
+   "edge_margin_orig": 27.0,
+   "touches_edge": false,
+   "w_clip": 110,
+   "h_clip": 31,
+   "clip_sharpness": 184.4340967999931,
+   "fc_top1": "Caranx crysos",
+   "fc_top1_prob": 0.05473868077452987,
+   "fc_true_prob": 0.0034907484147521386,
+   "fc_true_rank": 48,
+   "fc_top5": [
+    "Caranx crysos",
+    "Seriola dumerili",
+    "Albula vulpes",
+    "Mugil cephalus",
+    "Sphyraena barracuda"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.6220417022705078,
+    0.5972741842269897,
+    0.5736915469169617,
+    0.5632250905036926,
+    0.5365746021270752
+   ],
+   "orig_true_rank": 69,
+   "expanded_true_rank": 117,
+   "expanded_top1": "Belone belone"
+  },
+  {
+   "i": 57,
+   "t": 3.6,
+   "track": "12928",
+   "box_orig": [
+    581.0,
+    674.0,
+    734.0,
+    748.0
+   ],
+   "w_orig": 153.0,
+   "h_orig": 74.0,
+   "area_orig": 11322.0,
+   "edge_margin_orig": 332.0,
+   "touches_edge": false,
+   "w_clip": 102,
+   "h_clip": 49,
+   "clip_sharpness": 103.92916142047056,
+   "fc_top1": "Seriola dumerili",
+   "fc_top1_prob": 0.05237401374096731,
+   "fc_true_prob": 0.0007119872403617373,
+   "fc_true_rank": 398,
+   "fc_top5": [
+    "Seriola dumerili",
+    "Caranx crysos",
+    "Seriola rivoliana",
+    "Euthynnus alletteratus",
+    "Caranx ruber"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.6910496354103088,
+    0.6853680610656738,
+    0.6765381693840027,
+    0.6714587807655334,
+    0.646625280380249
+   ],
+   "orig_true_rank": 41,
+   "expanded_true_rank": 49,
+   "expanded_top1": "Sarda sarda"
+  },
+  {
+   "i": 58,
+   "t": 5.4,
+   "track": "12928",
+   "box_orig": [
+    907.0,
+    754.0,
+    1115.0,
+    818.0
+   ],
+   "w_orig": 208.0,
+   "h_orig": 64.0,
+   "area_orig": 13312.0,
+   "edge_margin_orig": 262.0,
+   "touches_edge": false,
+   "w_clip": 139,
+   "h_clip": 43,
+   "clip_sharpness": 218.61220222105658,
+   "fc_top1": "Decapterus macarellus",
+   "fc_top1_prob": 0.13810959087789498,
+   "fc_true_prob": 0.0041917924932309844,
+   "fc_true_rank": 39,
+   "fc_top5": [
+    "Decapterus macarellus",
+    "Mugil cephalus",
+    "Clupea harengus",
+    "Scomber japonicus",
+    "Atherinops affinis"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.6998541951179504,
+    0.6707829236984253,
+    0.6585065126419067,
+    0.6540219783782959,
+    0.6443555355072021
+   ],
+   "orig_true_rank": 15,
+   "expanded_true_rank": 113,
+   "expanded_top1": "Sphyraena novaehollandiae"
+  },
+  {
+   "i": 59,
+   "t": 7.2,
+   "track": "12928",
+   "box_orig": [
+    1360.0,
+    840.0,
+    1555.0,
+    885.0
+   ],
+   "w_orig": 195.0,
+   "h_orig": 45.0,
+   "area_orig": 8775.0,
+   "edge_margin_orig": 195.0,
+   "touches_edge": false,
+   "w_clip": 130,
+   "h_clip": 30,
+   "clip_sharpness": 343.5694523997371,
+   "fc_top1": "Trachurus novaezelandiae",
+   "fc_top1_prob": 0.104118393246357,
+   "fc_true_prob": 0.005400882001595931,
+   "fc_true_rank": 34,
+   "fc_top5": [
+    "Trachurus novaezelandiae",
+    "Scomber japonicus",
+    "Mugil cephalus",
+    "Trachurus symmetricus",
+    "Elops saurus"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.6874017119407654,
+    0.6741119623184204,
+    0.6670747995376587,
+    0.654198408126831,
+    0.6385148167610168
+   ],
+   "orig_true_rank": 8,
+   "expanded_true_rank": 80,
+   "expanded_top1": "Elops saurus"
+  },
+  {
+   "i": 60,
+   "t": 9.2,
+   "track": "12928",
+   "box_orig": [
+    1897.0,
+    914.0,
+    1924.0,
+    944.0
+   ],
+   "w_orig": 27.0,
+   "h_orig": 30.0,
+   "area_orig": 810.0,
+   "edge_margin_orig": -4.0,
+   "touches_edge": true,
+   "w_clip": 16,
+   "h_clip": 20,
+   "clip_sharpness": 88.322021484375,
+   "fc_top1": "Cyprinus rubrofuscus",
+   "fc_top1_prob": 0.03016231968277664,
+   "fc_true_prob": 0.0010584244367591003,
+   "fc_true_rank": 371,
+   "fc_top5": [
+    "Cyprinus rubrofuscus",
+    "Carassius auratus",
+    "Scardinius erythrophthalmus",
+    "Carassius carassius",
+    "Ariopsis felis"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.5948927402496338,
+    0.5797751545906067,
+    0.5779526233673096,
+    0.5679747462272644,
+    0.5417519211769104
+   ],
+   "orig_true_rank": 303,
+   "expanded_true_rank": 294,
+   "expanded_top1": "Cyprinus rubrofuscus"
+  },
+  {
+   "i": 61,
+   "t": 5.0,
+   "track": "12929",
+   "box_orig": [
+    1706.0,
+    712.0,
+    1918.0,
+    818.0
+   ],
+   "w_orig": 212.0,
+   "h_orig": 106.0,
+   "area_orig": 22472.0,
+   "edge_margin_orig": 2.0,
+   "touches_edge": true,
+   "w_clip": 141,
+   "h_clip": 71,
+   "clip_sharpness": 105.8670820203859,
+   "fc_top1": "Mugil curema",
+   "fc_top1_prob": 0.08596427061709601,
+   "fc_true_prob": 0.008503783803962937,
+   "fc_true_rank": 17,
+   "fc_top5": [
+    "Mugil curema",
+    "Pomatomus saltatrix",
+    "Mugil cephalus",
+    "Selar crumenophthalmus",
+    "Clupea harengus"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.6788033246994019,
+    0.6242847442626953,
+    0.6219477653503418,
+    0.6036254167556763,
+    0.5873258709907532
+   ],
+   "orig_true_rank": 8,
+   "expanded_true_rank": 29,
+   "expanded_top1": "Clupea harengus"
+  },
+  {
+   "i": 62,
+   "t": 5.6,
+   "track": "12930",
+   "box_orig": [
+    598.0,
+    723.0,
+    779.0,
+    786.0
+   ],
+   "w_orig": 181.0,
+   "h_orig": 63.0,
+   "area_orig": 11403.0,
+   "edge_margin_orig": 294.0,
+   "touches_edge": false,
+   "w_clip": 121,
+   "h_clip": 42,
+   "clip_sharpness": 57.637470125905246,
+   "fc_top1": "Sarda sarda",
+   "fc_top1_prob": 0.05917891539442524,
+   "fc_true_prob": 0.0006309443796837267,
+   "fc_true_rank": 334,
+   "fc_top5": [
+    "Sarda sarda",
+    "Seriola dumerili",
+    "Caranx crysos",
+    "Seriola lalandi",
+    "Caranx sexfasciatus"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.694044828414917,
+    0.6292005181312561,
+    0.6200469732284546,
+    0.6098666787147522,
+    0.5845508575439453
+   ],
+   "orig_true_rank": 151,
+   "expanded_true_rank": 246,
+   "expanded_top1": "Belone belone"
+  },
+  {
+   "i": 63,
+   "t": 7.4,
+   "track": "12930",
+   "box_orig": [
+    1125.0,
+    672.0,
+    1291.0,
+    729.0
+   ],
+   "w_orig": 166.0,
+   "h_orig": 57.0,
+   "area_orig": 9462.0,
+   "edge_margin_orig": 351.0,
+   "touches_edge": false,
+   "w_clip": 110,
+   "h_clip": 38,
+   "clip_sharpness": 267.19511435177765,
+   "fc_top1": "Decapterus macarellus",
+   "fc_top1_prob": 0.30191302120757235,
+   "fc_true_prob": 0.006817354086838565,
+   "fc_true_rank": 22,
+   "fc_top5": [
+    "Decapterus macarellus",
+    "Selar crumenophthalmus",
+    "Trachurus symmetricus",
+    "Scomber japonicus",
+    "Trachurus novaezelandiae"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [
+    "Decapterus macarellus"
+   ],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.7518179416656494,
+    0.6938199996948242,
+    0.6935698390007019,
+    0.6628377437591553,
+    0.6402761936187744
+   ],
+   "orig_true_rank": 16,
+   "expanded_true_rank": 157,
+   "expanded_top1": "Decapterus macarellus"
+  },
+  {
+   "i": 64,
+   "t": 9.2,
+   "track": "12930",
+   "box_orig": [
+    1373.0,
+    748.0,
+    1516.0,
+    783.0
+   ],
+   "w_orig": 143.0,
+   "h_orig": 35.0,
+   "area_orig": 5005.0,
+   "edge_margin_orig": 297.0,
+   "touches_edge": false,
+   "w_clip": 95,
+   "h_clip": 24,
+   "clip_sharpness": 268.1652306478917,
+   "fc_top1": "Selar crumenophthalmus",
+   "fc_top1_prob": 0.14134099784228052,
+   "fc_true_prob": 0.03775616444749337,
+   "fc_true_rank": 4,
+   "fc_top5": [
+    "Selar crumenophthalmus",
+    "Caranx crysos",
+    "Trachurus novaezelandiae",
+    "Trachurus trachurus",
+    "Seriola dumerili"
+   ],
+   "fc_true_in_top5": true,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [
+    "Selar crumenophthalmus",
+    "Trachurus novaezelandiae",
+    "Caranx crysos"
+   ],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.7561697959899902,
+    0.7164461016654968,
+    0.7117232084274292,
+    0.6648001670837402,
+    0.6513161659240723
+   ],
+   "orig_true_rank": 16,
+   "expanded_true_rank": 15,
+   "expanded_top1": "Mugil cephalus"
+  },
+  {
+   "i": 65,
+   "t": 4.6,
+   "track": "12933",
+   "box_orig": [
+    2.0,
+    496.0,
+    170.0,
+    562.0
+   ],
+   "w_orig": 168.0,
+   "h_orig": 66.0,
+   "area_orig": 11088.0,
+   "edge_margin_orig": 2.0,
+   "touches_edge": true,
+   "w_clip": 112,
+   "h_clip": 44,
+   "clip_sharpness": 96.38662087139221,
+   "fc_top1": "Ariopsis felis",
+   "fc_top1_prob": 0.01734067522608709,
+   "fc_true_prob": 0.0006386189551340952,
+   "fc_true_rank": 451,
+   "fc_top5": [
+    "Ariopsis felis",
+    "Lichia amia",
+    "Bagre marinus",
+    "Sphyraena barracuda",
+    "Seriola rivoliana"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.6068072319030762,
+    0.5899876356124878,
+    0.5886794328689575,
+    0.5876388549804688,
+    0.5772168040275574
+   ],
+   "orig_true_rank": 176,
+   "expanded_true_rank": 223,
+   "expanded_top1": "Caranx melampygus"
+  },
+  {
+   "i": 66,
+   "t": 6.6,
+   "track": "12933",
+   "box_orig": [
+    539.0,
+    729.0,
+    781.0,
+    777.0
+   ],
+   "w_orig": 242.0,
+   "h_orig": 48.0,
+   "area_orig": 11616.0,
+   "edge_margin_orig": 303.0,
+   "touches_edge": false,
+   "w_clip": 161,
+   "h_clip": 32,
+   "clip_sharpness": 212.99762198121215,
+   "fc_top1": "Selar crumenophthalmus",
+   "fc_top1_prob": 0.15402155116993077,
+   "fc_true_prob": 0.02621579989019879,
+   "fc_true_rank": 5,
+   "fc_top5": [
+    "Selar crumenophthalmus",
+    "Caranx crysos",
+    "Trachurus novaezelandiae",
+    "Scomber japonicus",
+    "Trachurus trachurus"
+   ],
+   "fc_true_in_top5": true,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [
+    "Selar crumenophthalmus",
+    "Caranx crysos"
+   ],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.7803764343261719,
+    0.7044841051101685,
+    0.698359489440918,
+    0.6304726004600525,
+    0.62803053855896
+   ],
+   "orig_true_rank": 3,
+   "expanded_true_rank": 10,
+   "expanded_top1": "Selar crumenophthalmus"
+  },
+  {
+   "i": 67,
+   "t": 8.4,
+   "track": "12933",
+   "box_orig": [
+    1028.0,
+    974.0,
+    1275.0,
+    1044.0
+   ],
+   "w_orig": 247.0,
+   "h_orig": 70.0,
+   "area_orig": 17290.0,
+   "edge_margin_orig": 36.0,
+   "touches_edge": false,
+   "w_clip": 165,
+   "h_clip": 47,
+   "clip_sharpness": 161.73110875826873,
+   "fc_top1": "Mugil cephalus",
+   "fc_top1_prob": 0.037559134919476114,
+   "fc_true_prob": 0.00398952806610393,
+   "fc_true_rank": 41,
+   "fc_top5": [
+    "Mugil cephalus",
+    "Pollachius virens",
+    "Selar crumenophthalmus",
+    "Mugil curema",
+    "Seriola dumerili"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.6316570043563843,
+    0.6250150799751282,
+    0.6093553900718689,
+    0.5882900953292847,
+    0.5734820365905762
+   ],
+   "orig_true_rank": 64,
+   "expanded_true_rank": 167,
+   "expanded_top1": "Sillaginodes punctatus"
+  },
+  {
+   "i": 68,
+   "t": 5.8,
+   "track": "12934",
+   "box_orig": [
+    1678.0,
+    863.0,
+    1827.0,
+    909.0
+   ],
+   "w_orig": 149.0,
+   "h_orig": 46.0,
+   "area_orig": 6854.0,
+   "edge_margin_orig": 93.0,
+   "touches_edge": false,
+   "w_clip": 100,
+   "h_clip": 31,
+   "clip_sharpness": 67.93384755463059,
+   "fc_top1": "Seriola dumerili",
+   "fc_top1_prob": 0.09983708583444596,
+   "fc_true_prob": 0.0021781449984136655,
+   "fc_true_rank": 74,
+   "fc_top5": [
+    "Seriola dumerili",
+    "Caranx crysos",
+    "Selar crumenophthalmus",
+    "Caranx ruber",
+    "Pomatomus saltatrix"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.6578955054283142,
+    0.6407638788223267,
+    0.6312161684036255,
+    0.6215027570724487,
+    0.5761834979057312
+   ],
+   "orig_true_rank": 387,
+   "expanded_true_rank": 227,
+   "expanded_top1": "Mugil cephalus"
+  },
+  {
+   "i": 69,
+   "t": 7.6,
+   "track": "12934",
+   "box_orig": [
+    1733.0,
+    854.0,
+    1888.0,
+    910.0
+   ],
+   "w_orig": 155.0,
+   "h_orig": 56.0,
+   "area_orig": 8680.0,
+   "edge_margin_orig": 32.0,
+   "touches_edge": false,
+   "w_clip": 103,
+   "h_clip": 37,
+   "clip_sharpness": 39.44103305206703,
+   "fc_top1": "Thunnus thynnus",
+   "fc_top1_prob": 0.016489788987713427,
+   "fc_true_prob": 0.0013757258187746962,
+   "fc_true_rank": 217,
+   "fc_top5": [
+    "Thunnus thynnus",
+    "Thunnus albacares",
+    "Seriola dumerili",
+    "Thunnus atlanticus",
+    "Seriola lalandi"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.6263144016265869,
+    0.6245204210281372,
+    0.6224743127822876,
+    0.6139500141143799,
+    0.6088884472846985
+   ],
+   "orig_true_rank": 222,
+   "expanded_true_rank": 299,
+   "expanded_top1": "Seriola lalandi"
+  },
+  {
+   "i": 70,
+   "t": 6.0,
+   "track": "12935",
+   "box_orig": [
+    507.0,
+    530.0,
+    697.0,
+    597.0
+   ],
+   "w_orig": 190.0,
+   "h_orig": 67.0,
+   "area_orig": 12730.0,
+   "edge_margin_orig": 483.0,
+   "touches_edge": false,
+   "w_clip": 126,
+   "h_clip": 45,
+   "clip_sharpness": 206.82401152138956,
+   "fc_top1": "Caranx crysos",
+   "fc_top1_prob": 0.16050817820817073,
+   "fc_true_prob": 0.0010950651178967153,
+   "fc_true_rank": 72,
+   "fc_top5": [
+    "Caranx crysos",
+    "Oligoplites saurus",
+    "Scomberoides lysan",
+    "Trachinotus ovatus",
+    "Seriola dumerili"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [
+    "Caranx crysos"
+   ],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.7170618772506714,
+    0.6778441071510315,
+    0.6527014970779419,
+    0.6270779967308044,
+    0.6252690553665161
+   ],
+   "orig_true_rank": 124,
+   "expanded_true_rank": 61,
+   "expanded_top1": "Oligoplites saurus"
+  },
+  {
+   "i": 71,
+   "t": 8.0,
+   "track": "12935",
+   "box_orig": [
+    1169.0,
+    621.0,
+    1316.0,
+    663.0
+   ],
+   "w_orig": 147.0,
+   "h_orig": 42.0,
+   "area_orig": 6174.0,
+   "edge_margin_orig": 417.0,
+   "touches_edge": false,
+   "w_clip": 98,
+   "h_clip": 28,
+   "clip_sharpness": 178.62904858944827,
+   "fc_top1": "Seriola dumerili",
+   "fc_top1_prob": 0.552145959598544,
+   "fc_true_prob": 0.0003819755825503846,
+   "fc_true_rank": 201,
+   "fc_top5": [
+    "Seriola dumerili",
+    "Seriola rivoliana",
+    "Caranx crysos",
+    "Seriola lalandi",
+    "Caranx bartholomaei"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [
+    [
+     "Seriola dumerili",
+     0.8416822850704193
+    ]
+   ],
+   "retrieval_selected_classes": [
+    "Seriola dumerili",
+    "Seriola rivoliana",
+    "Caranx bartholomaei",
+    "Seriola lalandi"
+   ],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.8620039224624634,
+    0.7618817090988159,
+    0.7172083854675293,
+    0.713951587677002,
+    0.6810698509216309
+   ],
+   "orig_true_rank": 72,
+   "expanded_true_rank": 125,
+   "expanded_top1": "Seriola dumerili"
+  },
+  {
+   "i": 72,
+   "t": 9.8,
+   "track": "12935",
+   "box_orig": [
+    1549.0,
+    534.0,
+    1700.0,
+    577.0
+   ],
+   "w_orig": 151.0,
+   "h_orig": 43.0,
+   "area_orig": 6493.0,
+   "edge_margin_orig": 220.0,
+   "touches_edge": false,
+   "w_clip": 101,
+   "h_clip": 28,
+   "clip_sharpness": 361.88859535579746,
+   "fc_top1": "Decapterus macarellus",
+   "fc_top1_prob": 0.07261914903398792,
+   "fc_true_prob": 0.010066322406481643,
+   "fc_true_rank": 19,
+   "fc_top5": [
+    "Decapterus macarellus",
+    "Caranx crysos",
+    "Selar crumenophthalmus",
+    "Trachurus symmetricus",
+    "Trachurus novaezelandiae"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [
+    "Decapterus macarellus"
+   ],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.7279032468795776,
+    0.6940224170684814,
+    0.6874186992645264,
+    0.6838256120681763,
+    0.6794093251228333
+   ],
+   "orig_true_rank": 7,
+   "expanded_true_rank": 22,
+   "expanded_top1": "Lagocephalus lagocephalus"
+  },
+  {
+   "i": 73,
+   "t": 5.8,
+   "track": "12937",
+   "box_orig": [
+    712.0,
+    1040.0,
+    897.0,
+    1084.0
+   ],
+   "w_orig": 185.0,
+   "h_orig": 44.0,
+   "area_orig": 8140.0,
+   "edge_margin_orig": -4.0,
+   "touches_edge": true,
+   "w_clip": 124,
+   "h_clip": 27,
+   "clip_sharpness": 215.6866121502664,
+   "fc_top1": "Seriola dumerili",
+   "fc_top1_prob": 0.13255794451987757,
+   "fc_true_prob": 0.001175739972494443,
+   "fc_true_rank": 142,
+   "fc_top5": [
+    "Seriola dumerili",
+    "Pomatomus saltatrix",
+    "Caranx crysos",
+    "Caranx bartholomaei",
+    "Caranx ruber"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [
+    "Seriola dumerili"
+   ],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.7056366205215454,
+    0.6959840655326843,
+    0.6931748390197754,
+    0.6367533802986145,
+    0.6257336139678955
+   ],
+   "orig_true_rank": 59,
+   "expanded_true_rank": 165,
+   "expanded_top1": "Seriola dumerili"
+  },
+  {
+   "i": 74,
+   "t": 7.6,
+   "track": "12937",
+   "box_orig": [
+    1162.0,
+    1040.0,
+    1328.0,
+    1093.0
+   ],
+   "w_orig": 166.0,
+   "h_orig": 53.0,
+   "area_orig": 8798.0,
+   "edge_margin_orig": -13.0,
+   "touches_edge": true,
+   "w_clip": 111,
+   "h_clip": 27,
+   "clip_sharpness": 288.98336196278586,
+   "fc_top1": "Mugil cephalus",
+   "fc_top1_prob": 0.01555530136467202,
+   "fc_true_prob": 0.0018496293671839664,
+   "fc_true_rank": 153,
+   "fc_top5": [
+    "Mugil cephalus",
+    "Merlangius merlangus",
+    "Albula vulpes",
+    "Pomatomus saltatrix",
+    "Menticirrhus littoralis"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.6389119029045105,
+    0.611298680305481,
+    0.6028915643692017,
+    0.5726081132888794,
+    0.5631633400917053
+   ],
+   "orig_true_rank": 47,
+   "expanded_true_rank": 238,
+   "expanded_top1": "Mugil cephalus"
+  },
+  {
+   "i": 75,
+   "t": 9.4,
+   "track": "12937",
+   "box_orig": [
+    1802.0,
+    937.0,
+    1921.0,
+    1008.0
+   ],
+   "w_orig": 119.0,
+   "h_orig": 71.0,
+   "area_orig": 8449.0,
+   "edge_margin_orig": -1.0,
+   "touches_edge": true,
+   "w_clip": 79,
+   "h_clip": 48,
+   "clip_sharpness": 20.945200811390624,
+   "fc_top1": "Ginglymostoma cirratum",
+   "fc_top1_prob": 0.03322071435469921,
+   "fc_true_prob": 0.0005374374955784253,
+   "fc_true_rank": 527,
+   "fc_top5": [
+    "Ginglymostoma cirratum",
+    "Oncorhynchus nerka",
+    "Polyodon spathula",
+    "Nebrius ferrugineus",
+    "Sphyraena barracuda"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.6193615794181824,
+    0.5849855542182922,
+    0.5739496946334839,
+    0.5730653405189514,
+    0.571736752986908
+   ],
+   "orig_true_rank": 460,
+   "expanded_true_rank": 517,
+   "expanded_top1": "Sphyraena barracuda"
+  },
+  {
+   "i": 76,
+   "t": 5.6,
+   "track": "12940",
+   "box_orig": [
+    256.0,
+    796.0,
+    428.0,
+    852.0
+   ],
+   "w_orig": 172.0,
+   "h_orig": 56.0,
+   "area_orig": 9632.0,
+   "edge_margin_orig": 228.0,
+   "touches_edge": false,
+   "w_clip": 115,
+   "h_clip": 38,
+   "clip_sharpness": 424.87385099152226,
+   "fc_top1": "Ariopsis felis",
+   "fc_top1_prob": 0.0409755037866878,
+   "fc_true_prob": 0.0007550439758257386,
+   "fc_true_rank": 361,
+   "fc_top5": [
+    "Ariopsis felis",
+    "Bagre marinus",
+    "Polyodon spathula",
+    "Prionace glauca",
+    "Negaprion brevirostris"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.6507883667945862,
+    0.6114554405212402,
+    0.6076247692108154,
+    0.5932306051254272,
+    0.5887964367866516
+   ],
+   "orig_true_rank": 230,
+   "expanded_true_rank": 285,
+   "expanded_top1": "Clarias gariepinus"
+  },
+  {
+   "i": 77,
+   "t": 7.4,
+   "track": "12940",
+   "box_orig": [
+    927.0,
+    676.0,
+    1102.0,
+    735.0
+   ],
+   "w_orig": 175.0,
+   "h_orig": 59.0,
+   "area_orig": 10325.0,
+   "edge_margin_orig": 345.0,
+   "touches_edge": false,
+   "w_clip": 116,
+   "h_clip": 40,
+   "clip_sharpness": 72.37547841111771,
+   "fc_top1": "Caranx crysos",
+   "fc_top1_prob": 0.05365544732333593,
+   "fc_true_prob": 0.0017902382585988578,
+   "fc_true_rank": 85,
+   "fc_top5": [
+    "Caranx crysos",
+    "Scomber japonicus",
+    "Seriola dumerili",
+    "Sarda sarda",
+    "Euthynnus alletteratus"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.6800771951675415,
+    0.6733294725418091,
+    0.6553927659988403,
+    0.6526731252670288,
+    0.6518851518630981
+   ],
+   "orig_true_rank": 38,
+   "expanded_true_rank": 82,
+   "expanded_top1": "Scomber japonicus"
+  },
+  {
+   "i": 78,
+   "t": 9.2,
+   "track": "12940",
+   "box_orig": [
+    1283.0,
+    703.0,
+    1458.0,
+    748.0
+   ],
+   "w_orig": 175.0,
+   "h_orig": 45.0,
+   "area_orig": 7875.0,
+   "edge_margin_orig": 332.0,
+   "touches_edge": false,
+   "w_clip": 117,
+   "h_clip": 30,
+   "clip_sharpness": 455.340595368544,
+   "fc_top1": "Trachurus symmetricus",
+   "fc_top1_prob": 0.19956463317038403,
+   "fc_true_prob": 0.041286886300020975,
+   "fc_true_rank": 5,
+   "fc_top5": [
+    "Trachurus symmetricus",
+    "Trachurus novaezelandiae",
+    "Selar crumenophthalmus",
+    "Scomber japonicus",
+    "Trachurus trachurus"
+   ],
+   "fc_true_in_top5": true,
+   "retrieval_top5": [
+    [
+     "Trachurus symmetricus",
+     0.8178233206272125
+    ]
+   ],
+   "retrieval_selected_classes": [
+    "Trachurus symmetricus",
+    "Trachurus novaezelandiae"
+   ],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.7950934171676636,
+    0.7198339700698853,
+    0.6822547316551208,
+    0.6798712611198425,
+    0.6705030202865601
+   ],
+   "orig_true_rank": 4,
+   "expanded_true_rank": 22,
+   "expanded_top1": "Clupea harengus"
+  },
+  {
+   "i": 79,
+   "t": 6.8,
+   "track": "12941",
+   "box_orig": [
+    427.0,
+    22.0,
+    598.0,
+    101.0
+   ],
+   "w_orig": 171.0,
+   "h_orig": 79.0,
+   "area_orig": 13509.0,
+   "edge_margin_orig": 22.0,
+   "touches_edge": false,
+   "w_clip": 114,
+   "h_clip": 53,
+   "clip_sharpness": 125.03563755027837,
+   "fc_top1": "Trachinotus ovatus",
+   "fc_top1_prob": 0.14326062433600742,
+   "fc_true_prob": 0.0014118005078282345,
+   "fc_true_rank": 108,
+   "fc_top5": [
+    "Trachinotus ovatus",
+    "Caranx ruber",
+    "Caranx latus",
+    "Caranx crysos",
+    "Scomberoides lysan"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [
+    "Caranx ruber"
+   ],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.7193549275398254,
+    0.6864407062530518,
+    0.6854732036590576,
+    0.6307269334793091,
+    0.6103928089141846
+   ],
+   "orig_true_rank": 62,
+   "expanded_true_rank": 48,
+   "expanded_top1": "Caranx ruber"
+  },
+  {
+   "i": 80,
+   "t": 8.6,
+   "track": "12941",
+   "box_orig": [
+    419.0,
+    447.0,
+    554.0,
+    516.0
+   ],
+   "w_orig": 135.0,
+   "h_orig": 69.0,
+   "area_orig": 9315.0,
+   "edge_margin_orig": 419.0,
+   "touches_edge": false,
+   "w_clip": 90,
+   "h_clip": 46,
+   "clip_sharpness": 513.8263867884898,
+   "fc_top1": "Elops saurus",
+   "fc_top1_prob": 0.05973646570831768,
+   "fc_true_prob": 0.0022697256849978677,
+   "fc_true_rank": 103,
+   "fc_top5": [
+    "Elops saurus",
+    "Pomatomus saltatrix",
+    "Bagre marinus",
+    "Mugil cephalus",
+    "Ariopsis felis"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.6793694496154785,
+    0.6658285856246948,
+    0.6155158877372742,
+    0.58770352602005,
+    0.5777870416641235
+   ],
+   "orig_true_rank": 110,
+   "expanded_true_rank": 350,
+   "expanded_top1": "Ariopsis felis"
+  },
+  {
+   "i": 81,
+   "t": 5.8,
+   "track": "12942",
+   "box_orig": [
+    284.0,
+    787.0,
+    485.0,
+    864.0
+   ],
+   "w_orig": 201.0,
+   "h_orig": 77.0,
+   "area_orig": 15477.0,
+   "edge_margin_orig": 216.0,
+   "touches_edge": false,
+   "w_clip": 134,
+   "h_clip": 52,
+   "clip_sharpness": 479.3538052748269,
+   "fc_top1": "Ariopsis felis",
+   "fc_top1_prob": 0.01688147583137233,
+   "fc_true_prob": 0.0011133008581785077,
+   "fc_true_rank": 311,
+   "fc_top5": [
+    "Ariopsis felis",
+    "Sphyraena barracuda",
+    "Bagre marinus",
+    "Polyodon spathula",
+    "Oncorhynchus nerka"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.6803455352783203,
+    0.6174582242965698,
+    0.5947499871253967,
+    0.5895941257476807,
+    0.5656284689903259
+   ],
+   "orig_true_rank": 275,
+   "expanded_true_rank": 281,
+   "expanded_top1": "Ariopsis felis"
+  },
+  {
+   "i": 82,
+   "t": 7.6,
+   "track": "12942",
+   "box_orig": [
+    500.0,
+    1028.0,
+    740.0,
+    1090.0
+   ],
+   "w_orig": 240.0,
+   "h_orig": 62.0,
+   "area_orig": 14880.0,
+   "edge_margin_orig": -10.0,
+   "touches_edge": true,
+   "w_clip": 160,
+   "h_clip": 35,
+   "clip_sharpness": 151.99548520408166,
+   "fc_top1": "Pseudobatos productus",
+   "fc_top1_prob": 0.025958700464536525,
+   "fc_true_prob": 0.0011004675157985856,
+   "fc_true_rank": 285,
+   "fc_top5": [
+    "Pseudobatos productus",
+    "Hypanus americanus",
+    "Ginglymostoma cirratum",
+    "Prionace glauca",
+    "Nebrius ferrugineus"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.5721061825752258,
+    0.5496045351028442,
+    0.5434427261352539,
+    0.5408515930175781,
+    0.5338677167892456
+   ],
+   "orig_true_rank": 219,
+   "expanded_true_rank": 331,
+   "expanded_top1": "Sphyraena barracuda"
+  },
+  {
+   "i": 83,
+   "t": 5.8,
+   "track": "12945",
+   "box_orig": [
+    -2.0,
+    261.0,
+    110.0,
+    331.0
+   ],
+   "w_orig": 112.0,
+   "h_orig": 70.0,
+   "area_orig": 7840.0,
+   "edge_margin_orig": -2.0,
+   "touches_edge": true,
+   "w_clip": 73,
+   "h_clip": 46,
+   "clip_sharpness": 80.61068640009138,
+   "fc_top1": "Pomatomus saltatrix",
+   "fc_top1_prob": 0.11489662393829751,
+   "fc_true_prob": 0.0029422683700510398,
+   "fc_true_rank": 63,
+   "fc_top5": [
+    "Pomatomus saltatrix",
+    "Polyodon spathula",
+    "Arripis trutta",
+    "Seriola dumerili",
+    "Caranx crysos"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [
+    "Pomatomus saltatrix"
+   ],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.7417116165161133,
+    0.5865333080291748,
+    0.5708236694335938,
+    0.5650662183761597,
+    0.548211932182312
+   ],
+   "orig_true_rank": 416,
+   "expanded_true_rank": 100,
+   "expanded_top1": "Polyodon spathula"
+  },
+  {
+   "i": 84,
+   "t": 7.6,
+   "track": "12945",
+   "box_orig": [
+    384.0,
+    600.0,
+    623.0,
+    666.0
+   ],
+   "w_orig": 239.0,
+   "h_orig": 66.0,
+   "area_orig": 15774.0,
+   "edge_margin_orig": 384.0,
+   "touches_edge": false,
+   "w_clip": 159,
+   "h_clip": 44,
+   "clip_sharpness": 449.21949878408014,
+   "fc_top1": "Selar crumenophthalmus",
+   "fc_top1_prob": 0.09381508737132596,
+   "fc_true_prob": 0.010006507696191227,
+   "fc_true_rank": 16,
+   "fc_top5": [
+    "Selar crumenophthalmus",
+    "Oligoplites saurus",
+    "Scomberoides lysan",
+    "Scomber japonicus",
+    "Pomatomus saltatrix"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [
+    "Scomber japonicus",
+    "Selar crumenophthalmus"
+   ],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.755577802658081,
+    0.707293689250946,
+    0.6770752668380737,
+    0.6436011791229248,
+    0.6057132482528687
+   ],
+   "orig_true_rank": 6,
+   "expanded_true_rank": 110,
+   "expanded_top1": "Sphyraena novaehollandiae"
+  },
+  {
+   "i": 85,
+   "t": 9.4,
+   "track": "12945",
+   "box_orig": [
+    800.0,
+    610.0,
+    1074.0,
+    732.0
+   ],
+   "w_orig": 274.0,
+   "h_orig": 122.0,
+   "area_orig": 33428.0,
+   "edge_margin_orig": 348.0,
+   "touches_edge": false,
+   "w_clip": 183,
+   "h_clip": 82,
+   "clip_sharpness": 168.4960281869748,
+   "fc_top1": "Decapterus macarellus",
+   "fc_top1_prob": 0.3924393535448028,
+   "fc_true_prob": 0.002217011603484808,
+   "fc_true_rank": 36,
+   "fc_top5": [
+    "Decapterus macarellus",
+    "Clupea harengus",
+    "Oligoplites saurus",
+    "Scomber japonicus",
+    "Trachurus symmetricus"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [
+    "Decapterus macarellus"
+   ],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.7601646184921265,
+    0.6593129634857178,
+    0.6448507905006409,
+    0.6448032855987549,
+    0.6187835931777954
+   ],
+   "orig_true_rank": 31,
+   "expanded_true_rank": 61,
+   "expanded_top1": "Decapterus macarellus"
+  },
+  {
+   "i": 86,
+   "t": 8.0,
+   "track": "12946",
+   "box_orig": [
+    550.0,
+    624.0,
+    947.0,
+    730.0
+   ],
+   "w_orig": 397.0,
+   "h_orig": 106.0,
+   "area_orig": 42082.0,
+   "edge_margin_orig": 350.0,
+   "touches_edge": false,
+   "w_clip": 265,
+   "h_clip": 70,
+   "clip_sharpness": 147.11015613080403,
+   "fc_top1": "Decapterus macarellus",
+   "fc_top1_prob": 0.40978706862297815,
+   "fc_true_prob": 0.03623176789638485,
+   "fc_true_rank": 4,
+   "fc_top5": [
+    "Decapterus macarellus",
+    "Selar crumenophthalmus",
+    "Trachurus symmetricus",
+    "Trachurus trachurus",
+    "Trachurus novaezelandiae"
+   ],
+   "fc_true_in_top5": true,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [
+    "Decapterus macarellus",
+    "Selar crumenophthalmus"
+   ],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.7842313051223755,
+    0.767896831035614,
+    0.6963680982589722,
+    0.6805142164230347,
+    0.6577982902526855
+   ],
+   "orig_true_rank": 3,
+   "expanded_true_rank": 26,
+   "expanded_top1": "Decapterus macarellus"
+  },
+  {
+   "i": 87,
+   "t": 9.8,
+   "track": "12946",
+   "box_orig": [
+    838.0,
+    939.0,
+    1191.0,
+    1038.0
+   ],
+   "w_orig": 353.0,
+   "h_orig": 99.0,
+   "area_orig": 34947.0,
+   "edge_margin_orig": 42.0,
+   "touches_edge": false,
+   "w_clip": 236,
+   "h_clip": 66,
+   "clip_sharpness": 158.67379586718823,
+   "fc_top1": "Decapterus macarellus",
+   "fc_top1_prob": 0.3090016176380727,
+   "fc_true_prob": 0.009254510528709518,
+   "fc_true_rank": 17,
+   "fc_top5": [
+    "Decapterus macarellus",
+    "Scomber australasicus",
+    "Selar crumenophthalmus",
+    "Trachurus novaezelandiae",
+    "Clupea harengus"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [
+    "Decapterus macarellus"
+   ],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.7313531637191772,
+    0.6734505891799927,
+    0.6389404535293579,
+    0.6290441751480103,
+    0.6209957599639893
+   ],
+   "orig_true_rank": 32,
+   "expanded_true_rank": 47,
+   "expanded_top1": "Clupea harengus"
+  },
+  {
+   "i": 88,
+   "t": 7.6,
+   "track": "12948",
+   "box_orig": [
+    1655.0,
+    753.0,
+    1868.0,
+    812.0
+   ],
+   "w_orig": 213.0,
+   "h_orig": 59.0,
+   "area_orig": 12567.0,
+   "edge_margin_orig": 52.0,
+   "touches_edge": false,
+   "w_clip": 142,
+   "h_clip": 39,
+   "clip_sharpness": 119.56715501591746,
+   "fc_top1": "Clupea harengus",
+   "fc_top1_prob": 0.1087579560879938,
+   "fc_true_prob": 0.006287922937623743,
+   "fc_true_rank": 30,
+   "fc_top5": [
+    "Clupea harengus",
+    "Clupea pallasii",
+    "Mugil cephalus",
+    "Gasterosteus aculeatus",
+    "Trachurus novaezelandiae"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.6589562892913818,
+    0.6452401876449585,
+    0.6311794519424438,
+    0.6265393495559692,
+    0.6225822567939758
+   ],
+   "orig_true_rank": 46,
+   "expanded_true_rank": 71,
+   "expanded_top1": "Sphyraena viridensis"
+  },
+  {
+   "i": 89,
+   "t": 9.4,
+   "track": "12948",
+   "box_orig": [
+    1602.0,
+    700.0,
+    1776.0,
+    746.0
+   ],
+   "w_orig": 174.0,
+   "h_orig": 46.0,
+   "area_orig": 8004.0,
+   "edge_margin_orig": 144.0,
+   "touches_edge": false,
+   "w_clip": 116,
+   "h_clip": 31,
+   "clip_sharpness": 133.32221834358035,
+   "fc_top1": "Merlangius merlangus",
+   "fc_top1_prob": 0.038789607450604675,
+   "fc_true_prob": 0.002801870154815437,
+   "fc_true_rank": 81,
+   "fc_top5": [
+    "Merlangius merlangus",
+    "Dicentrarchus labrax",
+    "Mugil cephalus",
+    "Dicentrarchus punctatus",
+    "Sillago ciliata"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.6349591016769409,
+    0.6273510456085205,
+    0.6236816644668579,
+    0.609528124332428,
+    0.6036250591278076
+   ],
+   "orig_true_rank": 410,
+   "expanded_true_rank": 170,
+   "expanded_top1": "Rhizoprionodon terraenovae"
+  },
+  {
+   "i": 90,
+   "t": 8.6,
+   "track": "12949",
+   "box_orig": [
+    1527.0,
+    887.0,
+    1725.0,
+    946.0
+   ],
+   "w_orig": 198.0,
+   "h_orig": 59.0,
+   "area_orig": 11682.0,
+   "edge_margin_orig": 134.0,
+   "touches_edge": false,
+   "w_clip": 132,
+   "h_clip": 39,
+   "clip_sharpness": 117.13949473215209,
+   "fc_top1": "Seriola dumerili",
+   "fc_top1_prob": 0.02638689387189922,
+   "fc_true_prob": 0.004485855494236584,
+   "fc_true_rank": 37,
+   "fc_top5": [
+    "Seriola dumerili",
+    "Caranx crysos",
+    "Sphyraena barracuda",
+    "Sphyraena viridensis",
+    "Aprion virescens"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.6483117938041687,
+    0.6015023589134216,
+    0.5911751985549927,
+    0.5893989205360413,
+    0.5795153379440308
+   ],
+   "orig_true_rank": 54,
+   "expanded_true_rank": 100,
+   "expanded_top1": "Sphyraena barracuda"
+  },
+  {
+   "i": 91,
+   "t": 7.6,
+   "track": "12950",
+   "box_orig": [
+    219.0,
+    242.0,
+    488.0,
+    364.0
+   ],
+   "w_orig": 269.0,
+   "h_orig": 122.0,
+   "area_orig": 32818.0,
+   "edge_margin_orig": 219.0,
+   "touches_edge": false,
+   "w_clip": 179,
+   "h_clip": 81,
+   "clip_sharpness": 362.44110077280055,
+   "fc_top1": "Selar crumenophthalmus",
+   "fc_top1_prob": 0.039087844724937294,
+   "fc_true_prob": 0.0027306589403907843,
+   "fc_true_rank": 84,
+   "fc_top5": [
+    "Selar crumenophthalmus",
+    "Scomberoides lysan",
+    "Scomberomorus regalis",
+    "Belone belone",
+    "Scomber japonicus"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.6378918290138245,
+    0.6229748129844666,
+    0.6072905659675598,
+    0.6011941432952881,
+    0.5889416933059692
+   ],
+   "orig_true_rank": 35,
+   "expanded_true_rank": 137,
+   "expanded_top1": "Squalus acanthias"
+  },
+  {
+   "i": 92,
+   "t": 9.6,
+   "track": "12950",
+   "box_orig": [
+    377.0,
+    317.0,
+    679.0,
+    469.0
+   ],
+   "w_orig": 302.0,
+   "h_orig": 152.0,
+   "area_orig": 45904.0,
+   "edge_margin_orig": 317.0,
+   "touches_edge": false,
+   "w_clip": 201,
+   "h_clip": 101,
+   "clip_sharpness": 377.06518637280226,
+   "fc_top1": "Decapterus macarellus",
+   "fc_top1_prob": 0.33931607458552865,
+   "fc_true_prob": 0.027981445539260134,
+   "fc_true_rank": 6,
+   "fc_top5": [
+    "Decapterus macarellus",
+    "Trachurus symmetricus",
+    "Scomber japonicus",
+    "Selar crumenophthalmus",
+    "Trachurus novaezelandiae"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [
+    [
+     "Decapterus macarellus",
+     0.8159466981887817
+    ]
+   ],
+   "retrieval_selected_classes": [
+    "Decapterus macarellus",
+    "Trachurus symmetricus",
+    "Selar crumenophthalmus",
+    "Trachurus novaezelandiae"
+   ],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.803576648235321,
+    0.7574421763420105,
+    0.7227802276611328,
+    0.7217816114425659,
+    0.6968445777893066
+   ],
+   "orig_true_rank": 13,
+   "expanded_true_rank": 36,
+   "expanded_top1": "Decapterus macarellus"
+  },
+  {
+   "i": 93,
+   "t": 8.8,
+   "track": "12951",
+   "box_orig": [
+    899.0,
+    222.0,
+    1181.0,
+    331.0
+   ],
+   "w_orig": 282.0,
+   "h_orig": 109.0,
+   "area_orig": 30738.0,
+   "edge_margin_orig": 222.0,
+   "touches_edge": false,
+   "w_clip": 188,
+   "h_clip": 72,
+   "clip_sharpness": 233.72966755821267,
+   "fc_top1": "Decapterus macarellus",
+   "fc_top1_prob": 0.3655968194730805,
+   "fc_true_prob": 0.015265653084627054,
+   "fc_true_rank": 10,
+   "fc_top5": [
+    "Decapterus macarellus",
+    "Selar crumenophthalmus",
+    "Trachurus symmetricus",
+    "Boops boops",
+    "Trachurus novaezelandiae"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [
+    "Decapterus macarellus",
+    "Selar crumenophthalmus",
+    "Trachurus symmetricus"
+   ],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.80000901222229,
+    0.7101345658302307,
+    0.7088701725006104,
+    0.6605728268623352,
+    0.6567816138267517
+   ],
+   "orig_true_rank": 6,
+   "expanded_true_rank": 11,
+   "expanded_top1": "Decapterus macarellus"
+  },
+  {
+   "i": 94,
+   "t": 8.2,
+   "track": "12952",
+   "box_orig": [
+    1786.0,
+    173.0,
+    1919.0,
+    235.0
+   ],
+   "w_orig": 133.0,
+   "h_orig": 62.0,
+   "area_orig": 8246.0,
+   "edge_margin_orig": 1.0,
+   "touches_edge": true,
+   "w_clip": 89,
+   "h_clip": 41,
+   "clip_sharpness": 140.76986490853574,
+   "fc_top1": "Mugil cephalus",
+   "fc_top1_prob": 0.026848566504495387,
+   "fc_true_prob": 0.005537368887210357,
+   "fc_true_rank": 27,
+   "fc_top5": [
+    "Mugil cephalus",
+    "Elops saurus",
+    "Pomatomus saltatrix",
+    "Selar crumenophthalmus",
+    "Scomber japonicus"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.6510614156723022,
+    0.6349862217903137,
+    0.6344465017318726,
+    0.6203177571296692,
+    0.6170324087142944
+   ],
+   "orig_true_rank": 43,
+   "expanded_true_rank": 45,
+   "expanded_top1": "Elops saurus"
+  },
+  {
+   "i": 95,
+   "t": 8.8,
+   "track": "12953",
+   "box_orig": [
+    238.0,
+    961.0,
+    493.0,
+    1029.0
+   ],
+   "w_orig": 255.0,
+   "h_orig": 68.0,
+   "area_orig": 17340.0,
+   "edge_margin_orig": 51.0,
+   "touches_edge": false,
+   "w_clip": 170,
+   "h_clip": 46,
+   "clip_sharpness": 191.41376291036818,
+   "fc_top1": "Scomber japonicus",
+   "fc_top1_prob": 0.09678940649187485,
+   "fc_true_prob": 0.004076089307049663,
+   "fc_true_rank": 43,
+   "fc_top5": [
+    "Scomber japonicus",
+    "Selar crumenophthalmus",
+    "Scomberoides lysan",
+    "Caranx crysos",
+    "Scomber scombrus"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [
+    "Scomber japonicus",
+    "Scomber scombrus"
+   ],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.766653299331665,
+    0.7235053777694702,
+    0.6554783582687378,
+    0.6278749704360962,
+    0.60596764087677
+   ],
+   "orig_true_rank": 47,
+   "expanded_true_rank": 172,
+   "expanded_top1": "Belone belone"
+  },
+  {
+   "i": 96,
+   "t": 8.6,
+   "track": "12954",
+   "box_orig": [
+    310.0,
+    124.0,
+    662.0,
+    250.0
+   ],
+   "w_orig": 352.0,
+   "h_orig": 126.0,
+   "area_orig": 44352.0,
+   "edge_margin_orig": 124.0,
+   "touches_edge": false,
+   "w_clip": 235,
+   "h_clip": 84,
+   "clip_sharpness": 214.0516324041311,
+   "fc_top1": "Decapterus macarellus",
+   "fc_top1_prob": 0.1614274451835662,
+   "fc_true_prob": 0.028403271584174314,
+   "fc_true_rank": 5,
+   "fc_top5": [
+    "Decapterus macarellus",
+    "Selar crumenophthalmus",
+    "Trachurus symmetricus",
+    "Caranx latus",
+    "Trachurus trachurus"
+   ],
+   "fc_true_in_top5": true,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [
+    "Decapterus macarellus"
+   ],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.7751250863075256,
+    0.6874791383743286,
+    0.6793640851974487,
+    0.6244741678237915,
+    0.6175992488861084
+   ],
+   "orig_true_rank": 10,
+   "expanded_true_rank": 28,
+   "expanded_top1": "Decapterus macarellus"
+  },
+  {
+   "i": 97,
+   "t": 8.6,
+   "track": "12956",
+   "box_orig": [
+    4.0,
+    133.0,
+    233.0,
+    267.0
+   ],
+   "w_orig": 229.0,
+   "h_orig": 134.0,
+   "area_orig": 30686.0,
+   "edge_margin_orig": 4.0,
+   "touches_edge": false,
+   "w_clip": 153,
+   "h_clip": 90,
+   "clip_sharpness": 79.73032402331275,
+   "fc_top1": "Seriola dumerili",
+   "fc_top1_prob": 0.03689881093752351,
+   "fc_true_prob": 0.0036019645828250977,
+   "fc_true_rank": 38,
+   "fc_top5": [
+    "Seriola dumerili",
+    "Selar crumenophthalmus",
+    "Caranx ruber",
+    "Caranx bartholomaei",
+    "Seriola rivoliana"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.6851005554199219,
+    0.6546053886413574,
+    0.6383533477783203,
+    0.6342678666114807,
+    0.6264722347259521
+   ],
+   "orig_true_rank": 84,
+   "expanded_true_rank": 34,
+   "expanded_top1": "Decapterus macarellus"
+  },
+  {
+   "i": 98,
+   "t": 9.0,
+   "track": "12957",
+   "box_orig": [
+    269.0,
+    491.0,
+    478.0,
+    577.0
+   ],
+   "w_orig": 209.0,
+   "h_orig": 86.0,
+   "area_orig": 17974.0,
+   "edge_margin_orig": 269.0,
+   "touches_edge": false,
+   "w_clip": 139,
+   "h_clip": 57,
+   "clip_sharpness": 624.88923202497,
+   "fc_top1": "Ariopsis felis",
+   "fc_top1_prob": 0.01669025021870405,
+   "fc_true_prob": 0.0011139016805435937,
+   "fc_true_rank": 337,
+   "fc_top5": [
+    "Ariopsis felis",
+    "Ictalurus punctatus",
+    "Bagre marinus",
+    "Ameiurus catus",
+    "Ictalurus furcatus"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.6267220377922058,
+    0.5806359052658081,
+    0.5658419728279114,
+    0.5656715631484985,
+    0.5385303497314453
+   ],
+   "orig_true_rank": 3,
+   "expanded_true_rank": 257,
+   "expanded_top1": "Sphyraena barracuda"
+  },
+  {
+   "i": 99,
+   "t": 9.8,
+   "track": "12959",
+   "box_orig": [
+    1132.0,
+    972.0,
+    1515.0,
+    1069.0
+   ],
+   "w_orig": 383.0,
+   "h_orig": 97.0,
+   "area_orig": 37151.0,
+   "edge_margin_orig": 11.0,
+   "touches_edge": false,
+   "w_clip": 256,
+   "h_clip": 64,
+   "clip_sharpness": 109.6884298324585,
+   "fc_top1": "Clupea harengus",
+   "fc_top1_prob": 0.047546870320647396,
+   "fc_true_prob": 0.00539747762461656,
+   "fc_true_rank": 27,
+   "fc_top5": [
+    "Clupea harengus",
+    "Decapterus macarellus",
+    "Trachurus novaezelandiae",
+    "Mugil cephalus",
+    "Clupea pallasii"
+   ],
+   "fc_true_in_top5": false,
+   "retrieval_top5": [],
+   "retrieval_selected_classes": [],
+   "retrieval_true_selected": false,
+   "retrieval_top_similarity": [
+    0.6274837851524353,
+    0.5725136995315552,
+    0.5714273452758789,
+    0.5592895746231079,
+    0.5519988536834717
+   ],
+   "orig_true_rank": 49,
+   "expanded_true_rank": 89,
+   "expanded_top1": "Sphyraena viridensis"
+  }
+ ]
+}

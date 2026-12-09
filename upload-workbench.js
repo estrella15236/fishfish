@@ -1,47 +1,153 @@
-/* FishFish upload workbench — light UI on top of the same FishCore. */
+/* FishFish upload workbench — entity-centric state on top of the same FishCore.
+ *
+ * The important invariants of this controller:
+ *   - species acceptance never depends on whether a length-weight formula exists;
+ *   - a blocked / unmeasured entity never contributes a length or a mass to any total;
+ *   - any calibration revision invalidates every derived length, mass and total;
+ *   - the summary is always derived from the current entity results, never cached;
+ *   - a new file / new run cancels the previous asynchronous task via a token.
+ */
 (function () {
   "use strict";
   const $ = s => document.querySelector(s);
   const video = $("#upload-video"), canvas = $("#upload-canvas"), ctx = canvas.getContext("2d");
-  const S = { file: null, kind: null, img: null, dets: [], selected: -1, scale: null, manual: [], entities: [], sample: [], busy: false, playing: false, summary: null };
+  const S = {
+    file: null, kind: null, img: null, dets: [], selected: -1,
+    scale: null, scaleSource: null, calibVersion: 0, manual: [],
+    entities: [], sample: [], busy: false, playing: false, summary: null,
+    task: 0, display: null, lastFrameT: 0, frames: [],
+    classifierError: null, pipelineError: null, analyzed: false, speciesStatus: ""
+  };
   const fmt = (v, n = 1) => v == null || !isFinite(v) ? "—" : Number(v).toFixed(n);
   const pct = v => v == null || !isFinite(v) ? "—" : (v * 100).toFixed(1) + "%";
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const kv = (k, v) => `<div class="flex items-start justify-between gap-3 border-b border-slate-100 last:border-0 pb-1.5"><span class="text-slate-500">${esc(k)}</span><span class="font-mono text-slate-900 text-right">${esc(v)}</span></div>`;
   const status = msg => { $("#uw-status").textContent = msg; };
+  const median = a => { if (!a || !a.length) return null; const b = [...a].sort((x, y) => x - y), m = Math.floor(b.length / 2); return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
+  const domain = () => { const el = $("#uw-domain"); return el && el.value ? el.value : "general"; };
+  function softmaxArr(a) {
+    let m = -Infinity; for (const v of a) if (v > m) m = v;
+    let s = 0; const e = new Float64Array(a.length);
+    for (let i = 0; i < a.length; i++) { e[i] = Math.exp(a[i] - m); s += e[i]; }
+    for (let i = 0; i < a.length; i++) e[i] /= s;
+    return e;
+  }
+  function fdweFromLogits(logits, bbox) {
+    const heads = window.FISHFISH_FDWE_HEADS;
+    if (!heads || !logits || !logits.length) return null;
+    const C = heads.speciesHead.coef, b = heads.speciesHead.bias, z = new Float64Array(C.length);
+    for (let k = 0; k < C.length; k++) { let s = b[k]; const row = C[k]; for (let j = 0; j < row.length; j++) s += row[j] * logits[j]; z[k] = s; }
+    const p = softmaxArr(z); let best = 0; for (let k = 1; k < p.length; k++) if (p[k] > p[best]) best = k;
+    const accepted = p[best] >= ((heads.acceptThreshold != null) ? heads.acceptThreshold : 0.8);
+    let mass = null;
+    if (bbox) {
+      const coef = heads.weightHead.coef, geo = [Math.log(bbox.w * 1280 / canvas.width), Math.log(bbox.h * 1280 / canvas.height), Math.log(bbox.w * bbox.h * Math.pow(1280 / canvas.width, 2))];
+      let zw = heads.weightHead.bias;
+      for (let j = 0; j < logits.length; j++) zw += coef[j] * logits[j];
+      for (let j = 0; j < 3; j++) zw += coef[logits.length + j] * geo[j];
+      const W = Math.exp(zw) * 1000.0;
+      const sig = (heads.interval && heads.interval.q90Log != null) ? heads.interval.q90Log : (heads.weightHead.sigmaLog || 0.22);
+      mass = { g: W, lo: W * Math.exp(-1.645 * sig), hi: W * Math.exp(1.645 * sig), status: accepted ? "valid" : "unavailable", method: "direct_regression", modelVersion: heads.modelVersion, domain: heads.domain, reasons: accepted ? [] : ["species_below_threshold"] };
+    }
+    return { species: heads.speciesNames[best], zh: heads.speciesZh[best], prob: p[best], accepted, mass, modelVersion: heads.modelVersion, domain: heads.domain };
+  }
 
   function initSpecies() {
     const sel = $("#uw-species");
     for (const x of (window.FISHFISH_LWR || [])) {
       const o = document.createElement("option"); o.value = x.sci; o.textContent = `${x.zh}（${x.sci}）`; sel.appendChild(o);
     }
-    sel.addEventListener("change", () => { if (S.selected >= 0) { S.dets[S.selected]._override = sel.value || null; drawOverlay(); renderSelected(); renderSummary(); renderGate(); } });
+    const direct = window.FISHFISH_DIRECT_WEIGHT;
+    if (direct && direct.species) {
+      for (const [sci, info] of Object.entries(direct.species)) {
+        if ((window.FISHFISH_LWR || []).some(x => x.sci === sci)) continue;
+        const o = document.createElement("option"); o.value = sci; o.textContent = `${info.zh || sci}（${sci}）· 直接估重`; sel.appendChild(o);
+      }
+    }
+    sel.addEventListener("change", () => {
+      const sci = sel.value || null;
+      const d = current();
+      if (d) {
+        if (d._tr) d._tr.override = sci;
+        else d._override = sci;
+        if (d._tr) recomputeEntity(d._tr);
+        else { /* image entity */ }
+        recomputeSummary();
+        drawOverlay(); renderSelected(); renderGate(); renderSummary();
+      }
+    });
   }
 
-  async function loadFile(file) {
-    S.file = file; S.dets = []; S.selected = -1; S.scale = null; S.manual = []; S.entities = []; S.sample = []; S.summary = null;
+  function cancelTask() { S.task++; S.busy = false; }
+
+  async function ensurePipeline() {
+    S.pipelineError = null; S.classifierError = null;
+    try {
+      await window.FishCore.ensureModels();
+      const st = window.FishCore.pipelineStatus ? window.FishCore.pipelineStatus() : {};
+      if (!st.detector) {
+        S.pipelineError = "检测模型未就绪" + (st.modelError ? "：" + st.modelError : "");
+      }
+      const ok = await window.FishCore.ensureClassifier();
+      if (!ok) {
+        const st2 = window.FishCore.pipelineStatus ? window.FishCore.pipelineStatus() : {};
+        S.classifierError = (st2 && st2.classifierError) || "分类模型加载失败";
+      }
+    } catch (e) {
+      S.pipelineError = e && e.message ? e.message : String(e);
+    }
+    return !S.pipelineError;
+  }
+
+  function snapshotCanvas() {
+    const c = document.createElement("canvas"); c.width = canvas.width; c.height = canvas.height;
+    c.getContext("2d").drawImage(canvas, 0, 0, canvas.width, canvas.height);
+    return c;
+  }
+
+  function seekVideo(t) {
+    return new Promise(resolve => {
+      if (S.kind !== "video" || !video.duration) { resolve(); return; }
+      const target = Math.min(Math.max(0, t), Math.max(0, video.duration - 0.02));
+      if (Math.abs(video.currentTime - target) < 1e-3 && video.readyState >= 2) { resolve(); return; }
+      let done = false;
+      const finish = () => { if (done) return; done = true; video.removeEventListener("seeked", finish); resolve(); };
+      video.addEventListener("seeked", finish);
+      video.currentTime = target;
+      setTimeout(finish, 800);
+    });
+  }
+
+  function loadFile(file) {
+    cancelTask();
+    S.file = file; S.dets = []; S.selected = -1; S.scale = null; S.scaleSource = null;
+    S.manual = []; S.entities = []; S.sample = []; S.summary = null; S.frames = [];
+    S.display = null; S.analyzed = false; S.classifierError = null; S.pipelineError = null;
+    S.calibVersion++;
     $("#uw-file-badge").classList.remove("hidden"); $("#uw-file-badge").textContent = file.name;
     $("#uw-empty").classList.add("hidden");
     $("#uw-species").value = "";
     const isVideo = file.type.startsWith("video/");
     S.kind = isVideo ? "video" : "image";
     $("#uw-play").classList.toggle("opacity-40", !isVideo);
-    if (isVideo) {
-      video.src = URL.createObjectURL(file); video.load();
-      await new Promise(res => { video.onloadedmetadata = res; video.onerror = res; setTimeout(res, 4000); });
-      canvas.width = video.videoWidth || 1280; canvas.height = video.videoHeight || 720;
-      $("#uw-title").textContent = file.name; $("#uw-scale-label").textContent = `${canvas.width}×${canvas.height} · ${fmt(video.duration, 1)} s`;
-      video.currentTime = 0.01; await new Promise(r => { video.onseeked = r; setTimeout(r, 500); });
-      drawFrame();
-      status("已载入视频 · 检测当前帧");
-    } else {
-      S.img = new Image(); S.img.src = URL.createObjectURL(file);
-      await new Promise(res => { S.img.onload = res; S.img.onerror = res; });
-      canvas.width = S.img.naturalWidth; canvas.height = S.img.naturalHeight;
-      $("#uw-title").textContent = file.name; $("#uw-scale-label").textContent = `${canvas.width}×${canvas.height}`;
-      drawFrame(); status("已载入图片 · 检测当前帧");
-    }
-    renderSummary(); renderSelected(); renderGate(); renderTimeline();
+    const loaded = (async () => {
+      if (isVideo) {
+        video.src = URL.createObjectURL(file); video.load();
+        await new Promise(res => { video.onloadedmetadata = res; video.onerror = res; setTimeout(res, 4000); });
+        canvas.width = video.videoWidth || 1280; canvas.height = video.videoHeight || 720;
+        $("#uw-title").textContent = file.name; $("#uw-scale-label").textContent = `${canvas.width}×${canvas.height} · ${fmt(video.duration, 1)} s`;
+        await seekVideo(0.01); drawFrame();
+        status("已载入视频 · 整段分析会按时间采样并输出逐实体结果");
+      } else {
+        S.img = new Image(); S.img.src = URL.createObjectURL(file);
+        await new Promise(res => { S.img.onload = res; S.img.onerror = res; });
+        canvas.width = S.img.naturalWidth; canvas.height = S.img.naturalHeight;
+        $("#uw-title").textContent = file.name; $("#uw-scale-label").textContent = `${canvas.width}×${canvas.height}`;
+        drawFrame(); status("已载入图片 · 检测当前帧");
+      }
+      renderSummary(); renderSelected(); renderGate(); renderTimeline(); drawOverlay();
+    })();
+    return loaded;
   }
 
   function drawFrame() {
@@ -51,7 +157,8 @@
   }
 
   function drawOverlay() {
-    drawFrame();
+    if (S.display && S.display.canvas) ctx.drawImage(S.display.canvas, 0, 0, canvas.width, canvas.height);
+    else drawFrame();
     const W = canvas.width, H = canvas.height, fs = Math.max(12, W / 80);
     if (S.scale && S.scale.mmPerPx) {
       ctx.save(); ctx.strokeStyle = "rgba(2,132,199,.4)"; ctx.setLineDash([8, 6]); ctx.strokeRect(W * 0.03, H * 0.03, W * 0.94, H * 0.94); ctx.restore();
@@ -59,19 +166,20 @@
     S.dets.forEach((d, i) => {
       const sel = i === S.selected;
       const x = d.x1, y = d.y1, w = d.x2 - d.x1, h = d.y2 - d.y1;
-      if (d.mask && !d._blocked) {
-        // polygon optional: draw bbox for clarity
-      }
-      ctx.strokeStyle = sel ? "rgba(2,132,199,.98)" : "rgba(16,185,129,.8)"; ctx.lineWidth = sel ? Math.max(2, W / 500) : Math.max(1, W / 900);
+      ctx.strokeStyle = d._blocked ? "rgba(244,63,94,.9)" : sel ? "rgba(2,132,199,.98)" : "rgba(16,185,129,.8)";
+      ctx.lineWidth = sel ? Math.max(2, W / 500) : Math.max(1, W / 900);
       ctx.strokeRect(x, y, w, h);
       let label = `#${i + 1}`;
-      if (d._m && d._m.lenMm != null) label = `${fmt(d._m.lenMm / 10, 1)} cm`;
-      if (d._sp) label = `${d._sp.accepted ? d._sp.name : "候选 " + d._sp.name}`;
+      const res = resultFor(d);
+      if (res.species && res.species.scientificName) label = res.species.scientificName;
+      if (res.mass && res.mass.g != null) label += ` · ${fmt(res.mass.g, 0)} g`;
+      else if (d._m && d._m.lenMm != null) label += ` · ${fmt(d._m.lenMm / 10, 1)} cm`;
+      if (d._blocked) label += " · BLOCKED";
       ctx.font = `600 ${fs}px 'JetBrains Mono', monospace`;
       const tw = ctx.measureText(label).width + 10;
-      ctx.fillStyle = sel ? "rgba(2,132,199,.95)" : "rgba(255,255,255,.92)";
+      ctx.fillStyle = sel ? "rgba(2,132,199,.95)" : d._blocked ? "rgba(244,63,94,.9)" : "rgba(255,255,255,.92)";
       ctx.fillRect(x, Math.max(0, y - fs - 6), tw, fs + 6);
-      ctx.fillStyle = sel ? "#fff" : "#0f172a"; ctx.fillText(label, x + 5, Math.max(fs, y - 6));
+      ctx.fillStyle = sel || d._blocked ? "#fff" : "#0f172a"; ctx.fillText(label, x + 5, Math.max(fs, y - 6));
     });
     S.manual.forEach(p => {
       const x = p[0] * W, y = p[1] * H;
@@ -83,92 +191,202 @@
     }
   }
 
-  async function getScale() {
+  function setDisplayFrame(idx) {
+    const fr = S.frames[idx];
+    if (!fr) return;
+    S.display = { canvas: fr.canvas, dets: fr.dets, t: fr.t };
+    S.dets = fr.dets; S.lastFrameT = fr.t;
+    S.selected = fr.dets.length ? 0 : -1;
+    video.currentTime = fr.t;
+  }
+
+  async function getScale(sourceCanvas) {
     const mode = $("#uw-scale-mode").value;
-    if (mode === "none") { S.scale = null; $("#uw-scale-info").textContent = "无尺度：只输出像素体长；重量待确认。"; $("#uw-scale-label").textContent = "无物理尺度"; return null; }
+    if (mode === "none") {
+      S.scale = null; S.scaleSource = null;
+      $("#uw-scale-info").textContent = "无尺度：只输出像素体长；重量待确认。";
+      $("#uw-scale-label").textContent = "无物理尺度";
+      return null;
+    }
     if (mode === "manual") {
-      if (S.scale && S.scale.mmPerPx) { $("#uw-scale-info").textContent = `手动两点：${fmt(S.scale.mmPerPx, 4)} mm/px`; return S.scale; }
+      if (S.scale && S.scale.source === "manual") { $("#uw-scale-info").textContent = `手动两点：${fmt(S.scale.mmPerPx, 4)} mm/px`; return S.scale; }
       $("#uw-scale-info").textContent = "请先在画面上点两个点，并填写它们之间的实际长度。";
       return null;
     }
     const raw = $("#uw-marker").value.trim(), mm = Number(raw);
-    if (!raw || !isFinite(mm) || mm <= 0) { S.scale = null; $("#uw-scale-info").textContent = "请填写 ArUco 标定卡的实际边长（mm）；不确认尺寸不会输出绝对长度。"; return null; }
-    const im = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    if (!raw || !isFinite(mm) || mm <= 0) {
+      S.scale = null; S.scaleSource = null;
+      $("#uw-scale-info").textContent = "请填写 ArUco 标定卡的实际边长（mm）；不确认尺寸不会输出绝对长度。";
+      return null;
+    }
+    const cv = sourceCanvas || canvas;
+    const c2 = cv.getContext("2d", { willReadFrequently: true });
+    const im = c2.getImageData(0, 0, cv.width, cv.height);
     const a = window.FishCore.findAruco(im, mm);
-    if (!a) { S.scale = null; $("#uw-scale-info").textContent = "未检测到 ArUco；请换清晰画面或改用手动两点。"; return null; }
-    S.scale = { H: a.H, mmPerPx: a.mmPerPx };
+    if (!a) { S.scale = null; S.scaleSource = null; $("#uw-scale-info").textContent = "未检测到 ArUco；请换清晰画面或改用手动两点。"; return null; }
+    S.scale = { H: a.H, mmPerPx: a.mmPerPx, source: "aruco", version: S.calibVersion };
+    S.scaleSource = "aruco";
     $("#uw-scale-info").textContent = `ArUco 四角单应：${fmt(a.mmPerPx, 4)} mm/px`;
     $("#uw-scale-label").textContent = `ArUco ${mm} mm · ${fmt(a.mmPerPx, 4)} mm/px`;
     return S.scale;
   }
 
-  async function detectCurrent() {
-    if (S.busy || !S.file) return;
-    S.busy = true; status("加载模型 / 检测…");
-    try {
-      await window.FishCore.ensureModels();
-      drawFrame();
-      const dets = await window.FishCore.detectOnCanvas(canvas);
-      const scale = await getScale();
-      for (let i = 0; i < dets.length; i++) {
-        const d = dets[i];
-        const q = window.FishCore.qualityChecksFor(d, i, dets, canvas.width, canvas.height);
-        d._q = q; d._blocked = q.some(x => x.level === "block");
-        d._m = window.FishCore.measure(d, scale);
-      }
-      S.dets = dets; S.selected = dets.length ? 0 : -1;
-      if (dets.length) await classifyAll();
-      status(`当前帧：${dets.length} 条检测`);
-      drawOverlay(); renderSelected(); renderGate(); renderSummary(); renderTimeline();
-    } catch (e) { console.error(e); status("检测失败：" + e.message); }
-    finally { S.busy = false; }
+  function qualityFor(d, idx, dets) {
+    return window.FishCore.qualityChecksFor(d, idx, dets, canvas.width, canvas.height);
   }
 
-  async function classifyAll() {
-    if (!S.dets.length) return;
-    $("#uw-species-status").textContent = "加载分类器 / 自动分类…";
-    try { await window.FishCore.ensureClassifier(); } catch (e) {}
-    for (const d of S.dets) {
-      try {
-        const probs = await window.FishCore.classifyDet(d);
-        d._probs = probs;
-        d._sp = window.FishCore.speciesDecision(probs);
-      } catch (e) { d._sp = null; }
+  function measureDetection(d, idx, dets, scale) {
+    d._q = qualityFor(d, idx, dets);
+    d._blocked = d._q.some(x => x.level === "block");
+    d._m = d.mask ? window.FishCore.measure(d, scale || null) : { lenPx: null, lenMm: null, method: "bbox-only", flags: [] };
+    d._detIndex = idx;
+    return d;
+  }
+
+  function lengthDefinition(d) {
+    if (d._lenDef) return d._lenDef;
+    try {
+      const g = window.FishCore.fishGeometry(d);
+      return (g && g.useMid && g.mid && g.mid.curved) ? "unvalidated" : "TL";
+    } catch (e) { return "unvalidated"; }
+  }
+
+  function speciesFor(d) {
+    if (d._tr && d._tr.override) return { name: d._tr.override, accepted: true, manual: true, top: null, scoreMeaning: "human_override", modelVersion: "human" };
+    if (d._override) return { name: d._override, accepted: true, manual: true, top: null, scoreMeaning: "human_override", modelVersion: "human" };
+    if (domain() === "fdwe") {
+      const fd = (d._tr && d._tr.fdwe) || d._fdwe;
+      if (fd) return { name: fd.species, prob: fd.prob, accepted: !!fd.accepted, manual: false, fdwe: true, top: null, scoreMeaning: "fdwe_linear_head", modelVersion: fd.modelVersion, zh: fd.zh };
     }
-    const acc = S.dets.filter(d => d._sp && d._sp.accepted).length;
-    $("#uw-species-status").textContent = `自动分类完成：${acc}/${S.dets.length} 高置信接受；其余保留未知/候选。`;
+    return d._sp || (d._tr && d._tr.sp) || null;
+  }
+
+  function bboxDimsFor(d) {
+    const w = Math.abs((d.x2 || 0) - (d.x1 || 0)), h = Math.abs((d.y2 || 0) - (d.y1 || 0));
+    return (w > 0 && h > 0) ? { w, h, area: w * h } : null;
+  }
+
+  function directMass(sp, bbox) {
+    const table = window.FISHFISH_DIRECT_WEIGHT; if (!table || !sp || !sp.name || !bbox) return null;
+    const s = table.species && table.species[sp.name]; if (!s) return null;
+    const lw = Math.log(bbox.w), lh = Math.log(bbox.h), la = lw + lh;
+    const z = (table.offset || 0) + (table.b1 || 0) * lw + (table.b2 || 0) * lh
+      + (s.offset || 0) + (s.area || 0) * la;
+    const W = Math.exp(z) * 1000.0; // coefficients predict log(kg); UI mass is grams
+    const sig = Math.sqrt(Math.pow(s.sigmaRes || table.sigmaRes || 0.25, 2) + Math.pow(0.03, 2));
+    return {
+      W, lo: W * Math.exp(-1.645 * sig), hi: W * Math.exp(1.645 * sig),
+      method: "direct_regression", modelVersion: table.modelVersion || "fdwe-direct-v1",
+      domain: table.domain, source: s
+    };
+  }
+
+  function massFor(d) {
+    const sp = speciesFor(d);
+    const blocked = !!d._blocked;
+    const reasons = [];
+    if (sp && sp.name && !(sp.accepted || sp.manual)) {
+      return { g: null, status: "unavailable", method: "none", reasons: ["species_not_accepted"], species: sp };
+    }
+    if (!sp || !sp.name) return { g: null, status: "unavailable", method: "none", reasons: ["species_unknown"], species: sp || null };
+    if (blocked) return { g: null, status: "blocked", method: "none", reasons: ["geometry_blocked"], species: sp };
+    const fd = (d._tr && d._tr.fdwe) || d._fdwe;
+    if (sp.fdwe && fd && domain() === "fdwe") {
+      if (!fd.accepted) return { g: null, status: "unavailable", method: "none", reasons: ["species_below_threshold"], species: sp };
+      const m = fd.mass || {};
+      return { g: m.g, lo: m.lo, hi: m.hi, status: "valid", method: "direct_regression", modelVersion: m.modelVersion, domain: m.domain, reasons: [] };
+    }
+    const lenMm = d._m && d._m.lenMm != null ? d._m.lenMm : null;
+    const lw = (window.FISHFISH_LWR || []).find(x => x.sci === sp.name) || null;
+    const lenDef = lengthDefinition(d);
+    if (blocked) reasons.push("geometry_blocked");
+    if (lenMm == null) reasons.push("no_physical_scale");
+    if (lw && lenMm != null && !blocked) {
+      const L = lenMm / 10;
+      if (lw.lengthType && lenDef !== "unvalidated" && lw.lengthType !== lenDef) reasons.push("length_type_mismatch");
+      if (lw.minCm != null && L < lw.minCm) reasons.push("length_below_formula_range");
+      if (lw.maxCm != null && L > lw.maxCm) reasons.push("length_above_formula_range");
+      if (!reasons.length) {
+        const W = lw.a * Math.pow(L, lw.b);
+        const sigmaLen = 0.05 + 0.02;
+        const sig = Math.sqrt(Math.pow((lw.b || 3) * sigmaLen, 2) + Math.pow(lw.sigmaRes || 0.15, 2));
+        return { g: W, lo: W * Math.exp(-1.645 * sig), hi: W * Math.exp(1.645 * sig), status: "valid", method: "length_weight", modelVersion: "LWR:" + (lw.src || "unknown"), lw, lengthDefinition: lenDef, reasons: [] };
+      }
+    }
+    if (lenMm == null && !blocked) {
+      const bbox = bboxDimsFor(d);
+      const dm = directMass(sp, bbox);
+      if (dm) return { g: dm.W, lo: dm.lo, hi: dm.hi, status: "experimental", method: "direct_regression", modelVersion: dm.modelVersion, domain: dm.domain, reasons: [] };
+      reasons.push("no_weight_model");
+    } else if (lw && lenMm != null && reasons.length) {
+      // invalid length for the available formula: do not silently produce a number
+    } else if (!lw && lenMm != null && !blocked) {
+      const bbox = bboxDimsFor(d);
+      const dm = directMass(sp, bbox);
+      if (dm) return { g: dm.W, lo: dm.lo, hi: dm.hi, status: "experimental", method: "direct_regression", modelVersion: dm.modelVersion, domain: dm.domain, reasons: [] };
+      reasons.push("no_weight_model");
+    }
+    return { g: null, lo: null, hi: null, status: blocked ? "blocked" : "unavailable", method: "none", reasons: [...new Set(reasons)], species: sp, lengthDefinition: lenDef };
+  }
+
+  // Compatibility wrapper used by the old regression probe and the UI.
+  function weightFor(d) {
+    const m = massFor(d);
+    if (m.g == null) return null;
+    return { W: m.g, lo: m.lo, hi: m.hi, lw: m.lw || null, method: m.method, status: m.status };
+  }
+
+  function resultFor(d) {
+    if (d._tr && d._tr.result && !d._pseudo) return d._tr.result;
+    const sp = speciesFor(d);
+    const m = d._m || {};
+    const mass = massFor(d);
+    return {
+      species: sp ? {
+        scientificName: sp.name || null,
+        source: sp.manual ? "human_override" : (sp.accepted ? "model" : "unknown"),
+        decision: sp.accepted || sp.manual ? "accepted" : "review",
+        score: sp.prob != null ? sp.prob : null,
+        scoreMeaning: sp.scoreMeaning || "raw_softmax",
+        modelVersion: sp.modelVersion || "unknown"
+      } : { scientificName: null, source: "unknown", decision: "unknown", score: null, scoreMeaning: "raw_softmax", modelVersion: "unknown" },
+      length: {
+        mm: d._blocked ? null : (m.lenMm != null ? m.lenMm : null),
+        definition: lengthDefinition(d),
+        source: S.scale ? (S.scale.source || "marker") : "none",
+        status: d._blocked ? "blocked" : (m.lenMm != null ? "valid" : "unavailable"),
+        calibrationVersion: S.scale ? String(S.calibVersion) : null
+      },
+      mass
+    };
   }
 
   function current() { return S.selected >= 0 ? S.dets[S.selected] : null; }
 
-  function speciesFor(d) {
-    if (d._override) return { name: d._override, accepted: true, manual: true, top: null };
-    return d._sp || null;
-  }
-
-  function weightFor(d) {
-    const sp = speciesFor(d); if (!sp || !sp.name || !(sp.accepted || sp.manual) || d._m == null || d._m.lenMm == null) return null;
-    const lw = (window.FISHFISH_LWR || []).find(x => x.sci === sp.name); if (!lw) return null;
-    const L = d._m.lenMm / 10; const W = lw.a * Math.pow(L, lw.b);
-    const sig = Math.sqrt(Math.pow(0.05, 2) + Math.pow(lw.sigmaRes || 0.15, 2));
-    return { W, lo: W * Math.exp(-1.645 * sig), hi: W * Math.exp(1.645 * sig), lw };
-  }
-
   function renderSelected() {
     const d = current(), body = $("#uw-entity"), badge = $("#uw-entity-badge");
-    if (!d) { badge.textContent = "未选中"; badge.className = "px-2 py-1 rounded text-[10px] font-mono bg-slate-100 border border-slate-200 text-slate-500"; body.innerHTML = `<p class="text-slate-400 text-[11px]">检测后点击画面中的鱼。</p>`; return; }
-    const sp = speciesFor(d), w = weightFor(d);
-    const statusText = d._blocked ? "BLOCKED" : w ? "PASS" : "PENDING";
+    if (!d) {
+      badge.textContent = "未选中"; badge.className = "px-2 py-1 rounded text-[10px] font-mono bg-slate-100 border border-slate-200 text-slate-500";
+      body.innerHTML = `<p class="text-slate-400 text-[11px]">检测后点击画面中的鱼。</p>`; return;
+    }
+    const res = (d._tr && d._tr.result) ? d._tr.result : resultFor(d);
+    const statusText = d._blocked ? "BLOCKED" : (res.mass.status === "valid" || res.mass.status === "experimental") ? "PASS" : "PENDING";
     badge.textContent = statusText;
     badge.className = `px-2 py-1 rounded text-[10px] font-mono font-bold border ${statusText === "PASS" ? "bg-emerald-50 text-emerald-700 border-emerald-200" : statusText === "BLOCKED" ? "bg-rose-50 text-rose-700 border-rose-200" : "bg-amber-50 text-amber-700 border-amber-200"}`;
-    let html = `<div><div class="text-[10px] uppercase text-slate-400 font-semibold">检测 #${S.selected + 1}</div><div class="font-semibold text-slate-900 text-sm">${sp ? esc(sp.name) : "鱼种未识别"}</div>${sp && sp.top ? `<div class="text-[10px] text-slate-500">top-1 ${pct(sp.prob)} · top-2 ${pct(sp.top[1] && sp.top[1].prob)}</div>` : ""}</div>`;
+    const sp = speciesFor(d);
+    let html = `<div><div class="text-[10px] uppercase text-slate-400 font-semibold">检测 #${S.selected + 1}${d._tr ? " · 轨迹 #" + d._tr.id : ""}</div><div class="font-semibold text-slate-900 text-sm">${sp && sp.name ? esc(sp.name) : "鱼种未识别"}</div>${sp && sp.prob != null ? `<div class="text-[10px] text-slate-500">top-1 ${pct(sp.prob)} · top-2 ${pct(sp.top && sp.top[1] && sp.top[1].prob)}</div>` : ""}</div>`;
     html += kv("像素体长", d._m && d._m.lenPx != null ? fmt(d._m.lenPx, 1) + " px" : "—");
-    html += kv("绝对体长", d._m && d._m.lenMm != null ? fmt(d._m.lenMm / 10, 2) + " cm" : "待确认（缺尺度）");
-    html += kv("估重", w ? `${fmt(w.W, 1)} g` : "待确认");
-    html += w ? kv("90% 区间", `${fmt(w.lo, 0)} – ${fmt(w.hi, 0)} g`) : "";
-    html += sp && sp.accepted ? kv("鱼种来源", sp.manual ? "人工修正" : "自动接受") : kv("鱼种状态", sp ? "候选，未接受" : "未知");
+    html += kv("绝对体长", res.length.mm != null ? fmt(res.length.mm / 10, 2) + " cm（" + res.length.definition + "）" : (d._blocked ? "被质量门禁拦截" : "待确认（缺尺度）"));
+    html += kv("估重", res.mass.g != null ? `${fmt(res.mass.g, 1)} g` : "待确认");
+    if (res.mass.g != null) html += kv("90% 区间", `${fmt(res.mass.lo, 0)} – ${fmt(res.mass.hi, 0)} g`);
+    const spText = sp ? (sp.manual ? "人工修正" : sp.fdwe ? (sp.accepted ? "FDWE 线性头自动接受" : "FDWE 候选，低于 0.8") : sp.accepted ? "自动接受（支持矩阵）" : "候选，未接受") : "未知";
+    html += kv("鱼种状态", spText);
+    html += kv("估重方法", res.mass.g != null ? (res.mass.method === "length_weight" ? "长重公式" : "直接回归（固定机位）") : "—");
+    if (res.mass.g != null && res.mass.modelVersion) html += kv("模型版本", res.mass.modelVersion);
+    if (res.mass.reasons && res.mass.reasons.length) html += kv("待确认原因", res.mass.reasons.join(", "));
+    if (d._q && d._q.length) html += `<div class="pt-1 text-[10px] text-slate-500 leading-snug">${d._q.map(x => esc(x.text)).join("；")}</div>`;
     body.innerHTML = html;
-    const sel = $("#uw-species"); if (sp && sp.name && [...sel.options].some(o => o.value === sp.name)) sel.value = sp.name; else if (!d._override) sel.value = "";
+    const sel = $("#uw-species"); if (sp && sp.name && [...sel.options].some(o => o.value === sp.name)) sel.value = sp.name; else if (!(d._override || (d._tr && d._tr.override))) sel.value = "";
   }
 
   function renderGate() {
@@ -177,25 +395,88 @@
     const rows = (d._q || []).map(x => `<div class="flex items-start gap-2"><span class="mt-1 w-2 h-2 rounded-full ${x.level === "block" ? "bg-rose-500" : x.level === "warn" ? "bg-amber-500" : "bg-emerald-500"} shrink-0"></span><span class="text-[11px] ${x.level === "block" ? "text-rose-700" : x.level === "warn" ? "text-amber-700" : "text-slate-600"}">${esc(x.text)}</span></div>`).join("");
     const extras = [];
     if (!S.scale) extras.push(`<div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-amber-500"></span><span class="text-[11px] text-amber-700">无物理尺度：绝对体长/重量待确认</span></div>`);
-    if (!speciesFor(d)) extras.push(`<div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-amber-500"></span><span class="text-[11px] text-amber-700">鱼种未接受：不套用长重公式</span></div>`);
+    const res = (d._tr && d._tr.result) ? d._tr.result : resultFor(d);
+    if (res.mass.reasons && (res.mass.reasons.includes("species_not_accepted") || res.mass.reasons.includes("species_below_threshold"))) extras.push(`<div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-amber-500"></span><span class="text-[11px] text-amber-700">鱼种候选未接受：不套用重量模型</span></div>`);
+    if (res.mass.reasons && res.mass.reasons.includes("no_weight_model")) extras.push(`<div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-amber-500"></span><span class="text-[11px] text-amber-700">该鱼种暂无适用重量模型</span></div>`);
+    if (res.mass.reasons && res.mass.reasons.includes("geometry_blocked")) extras.push(`<div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-rose-500"></span><span class="text-[11px] text-rose-700">几何门禁拦截：该测量不进入任何汇总</span></div>`);
     body.innerHTML = (rows + extras.join("")) || `<p class="text-[11px] text-emerald-700">未发现门禁问题。</p>`;
-    const st = d._blocked ? "BLOCKED" : (rows.includes("bg-amber-500") || extras.length) ? "WARN" : "PASS";
+    const st = d._blocked ? "BLOCKED" : (extras.length) ? "WARN" : "PASS";
     badge.textContent = st;
     badge.className = `px-2 py-1 rounded text-[10px] font-mono font-bold border ${st === "PASS" ? "bg-emerald-50 text-emerald-700 border-emerald-200" : st === "WARN" ? "bg-amber-50 text-amber-700 border-amber-200" : "bg-rose-50 text-rose-700 border-rose-200"}`;
+  }
+
+  function computeSummaryFromResults(results, frames) {
+    const weighed = results.filter(r => r.mass && (r.mass.status === "valid" || r.mass.status === "experimental") && r.mass.g != null).length;
+    const subtotal = weighed ? results.reduce((a, r) => a + (r.mass.g || 0), 0) : null;
+    const allValid = results.length > 0 && results.every(r => r.mass && r.mass.status === "valid" && r.mass.g != null);
+    const reasons = {};
+    for (const r of results) for (const x of (r.mass && r.mass.reasons) || []) reasons[x] = (reasons[x] || 0) + 1;
+    return {
+      frames, entities: results.length, weighed, pending: results.length - weighed,
+      subtotal, complete: allValid ? subtotal : null,
+      status: results.length && allValid ? "complete" : results.length ? "partial" : "empty",
+      pendingReasons: reasons
+    };
+  }
+
+  function recomputeEntity(tr) {
+    const mms = [], bws = [], bhs = [];
+    for (const m of tr.measurements) {
+      if (m.d._blocked) continue;
+      const measured = window.FishCore.measure(m.d, S.scale || null);
+      m.lenMm = measured.lenMm; m.lenPx = measured.lenPx;
+      if (measured.lenMm != null) { mms.push(measured.lenMm); const bb = bboxDimsFor(m.d); if (bb) { bws.push(bb.w); bhs.push(bb.h); } }
+    }
+    tr.mms = mms;
+    const lenMm = median(mms);
+    const bb = (bws.length && bhs.length) ? { w: median(bws), h: median(bhs), area: median(bws) * median(bhs) } : (tr.best ? bboxDimsFor(tr.best.box) : null);
+    const bestDet = tr.best ? tr.best.box : null;
+    const pseudo = {
+      _m: { lenMm, lenPx: bestDet ? (bestDet.x2 - bestDet.x1) : null },
+      _blocked: mms.length === 0,
+      _sp: tr.sp,
+      _fdwe: tr.fdwe,
+      _tr: tr,
+      _pseudo: true,
+      _lenDef: bestDet ? lengthDefinition(bestDet) : "unvalidated",
+      x1: 0, y1: 0, x2: bb ? bb.w : 0, y2: bb ? bb.h : 0
+    };
+    // bboxDimsFor expects absolute coordinates; build a clean pseudo box.
+    if (bb) { pseudo.x1 = 0; pseudo.y1 = 0; pseudo.x2 = bb.w; pseudo.y2 = bb.h; }
+    const res = resultFor(pseudo);
+    tr.result = {
+      entityId: "E" + tr.id, trackletIds: [tr.id], frames: tr.frames,
+      identityStatus: tr.frames >= 3 ? "confirmed" : "tentative",
+      species: res.species,
+      length: { ...res.length, mm: lenMm, status: mms.length ? res.length.status : "blocked" },
+      mass: res.mass,
+      measurements: mms,
+      blockedFrames: tr.blocked
+    };
+    return tr.result;
+  }
+
+  function recomputeSummary() {
+    if (S.kind === "video" && S.entities.length) {
+      const results = S.entities.map(tr => recomputeEntity(tr));
+      S.summary = computeSummaryFromResults(results, S.sample.length);
+      return S.summary;
+    }
+    if (S.dets.length) {
+      const results = S.dets.map(d => resultFor(d));
+      S.summary = computeSummaryFromResults(results, 1);
+      return S.summary;
+    }
+    S.summary = null; return null;
   }
 
   function renderSummary() {
     const body = $("#uw-summary"), badge = $("#uw-summary-badge");
     if (S.summary) {
       const s = S.summary;
-      badge.textContent = s.complete ? "COMPLETE" : "PARTIAL"; badge.className = `px-2 py-1 rounded text-[10px] font-mono font-bold border ${s.complete ? "bg-emerald-50 text-emerald-700 border-emerald-200" : "bg-amber-50 text-amber-700 border-amber-200"}`;
-      body.innerHTML = kv("采样帧 / 实体", `${s.frames} / ${s.entities}`) + kv("已估重 / 待确认", `${s.weighed} / ${s.pending}`) + kv("已估算部分重量", s.subtotal == null ? "待确认" : fmt(s.subtotal, 0) + " g") + kv("完整批次总重量", s.complete == null ? "待确认" : fmt(s.complete, 0) + " g") + `<p class="text-[10px] text-slate-400 leading-snug">每个实体只算一次；无尺度/未识别/遮挡保留待确认，不按 0。没有实称真值时这不是准确率。</p>`;
-      return;
-    }
-    if (S.dets.length) {
-      const ws = S.dets.map(weightFor).filter(Boolean); const sum = ws.length ? ws.reduce((a, b) => a + b.W, 0) : null;
-      badge.textContent = ws.length === S.dets.length ? "COMPLETE" : "PARTIAL"; badge.className = `px-2 py-1 rounded text-[10px] font-mono font-bold border ${ws.length === S.dets.length ? "bg-emerald-50 text-emerald-700 border-emerald-200" : "bg-amber-50 text-amber-700 border-amber-200"}`;
-      body.innerHTML = kv("当前帧实体", S.dets.length) + kv("已估重 / 待确认", `${ws.length} / ${S.dets.length - ws.length}`) + kv("本帧可估部分重量", sum == null ? "待确认" : fmt(sum, 0) + " g") + kv("完整批次", ws.length === S.dets.length ? fmt(sum, 0) + " g" : "待确认");
+      badge.textContent = s.status === "complete" ? "COMPLETE" : s.status === "partial" ? "PARTIAL" : "—";
+      badge.className = `px-2 py-1 rounded text-[10px] font-mono font-bold border ${s.status === "complete" ? "bg-emerald-50 text-emerald-700 border-emerald-200" : s.status === "partial" ? "bg-amber-50 text-amber-700 border-amber-200" : "bg-slate-100 text-slate-500 border-slate-200"}`;
+      body.innerHTML = kv("采样帧 / 实体", `${s.frames} / ${s.entities}`) + kv("已估重 / 待确认", `${s.weighed} / ${s.pending}`) + kv("已估算部分重量", s.subtotal == null ? "待确认" : fmt(s.subtotal, 0) + " g") + kv("完整批次总重量", s.complete == null ? "待确认" : fmt(s.complete, 0) + " g") + (Object.keys(s.pendingReasons || {}).length ? kv("待确认原因", Object.entries(s.pendingReasons).map(([k, v]) => k + "×" + v).join(", ")) : "") + `<p class="text-[10px] text-slate-400 leading-snug">每个实体只算一次；被拦截、无尺度、未识别或无可适用模型的实体保留待确认，不按 0。没有实称真值时这不是准确率。</p>`;
       return;
     }
     badge.textContent = "—"; badge.className = "px-2 py-1 rounded text-[10px] font-mono bg-slate-100 border border-slate-200 text-slate-500";
@@ -204,66 +485,143 @@
 
   function renderTimeline() {
     const cont = $("#uw-timeline"); cont.innerHTML = "";
-    const hasLen = S.sample.some(x => x.lenMm != null) || S.dets.some(d => d._m && d._m.lenMm != null);
-    const vals = S.sample.length ? (hasLen ? S.sample.map(x => x.lenMm) : S.sample.map(x => x.n)) : S.dets.map(d => d._m && d._m.lenMm);
-    const n = Math.max(1, vals.length); const max = Math.max(...vals.filter(v => v != null), 1);
+    const items = S.sample.length ? S.sample : S.dets.map(d => ({ t: video.currentTime || 0, n: 1, valid: d._blocked ? 0 : 1 }));
+    const n = Math.max(1, items.length);
     cont.style.gridTemplateColumns = `repeat(${Math.min(20, n)}, minmax(0,1fr))`;
-    for (let i = 0; i < n; i++) {
-      const v = vals[i];
-      const b = document.createElement("div"); b.className = "w-full rounded-sm"; b.style.height = (v == null ? 22 : 25 + v / max * 75) + "%"; b.style.background = (v == null || (hasLen === false && v === 0)) ? "#fb7185" : "#38bdf8"; cont.appendChild(b);
-    }
+    items.forEach((it, i) => {
+      const v = it.valid != null ? it.valid : it.n;
+      const b = document.createElement("button"); b.type = "button";
+      b.className = "w-full rounded-sm"; b.style.height = (it.n === 0 ? 22 : 25 + Math.min(1, v / Math.max(1, it.n)) * 75) + "%";
+      b.style.background = it.n === 0 ? "#fb7185" : (v === 0 ? "#f59e0b" : "#38bdf8");
+      b.title = `t=${fmt(it.t, 2)} s · ${it.n} 检测 · ${v} 有效`;
+      b.addEventListener("click", () => {
+        if (S.frames[i]) { setDisplayFrame(i); drawOverlay(); renderSelected(); renderGate(); }
+        else { video.currentTime = it.t || 0; drawFrame(); }
+      });
+      cont.appendChild(b);
+    });
     $("#uw-tl-badge").textContent = S.sample.length ? `${S.sample.length} 采样帧` : S.dets.length ? "当前帧" : "—";
+  }
+
+  async function detectCurrent() {
+    if (S.busy || !S.file) return;
+    const tok = ++S.task; S.busy = true; status("加载模型 / 检测…");
+    try {
+      const ok = await ensurePipeline();
+      if (tok !== S.task) return;
+      if (!ok) { status("检测模型失败：" + S.pipelineError); return; }
+      drawFrame();
+      const snap = snapshotCanvas();
+      const dets = await window.FishCore.detectOnCanvas(canvas);
+      if (tok !== S.task) return;
+      const scale = await getScale(snap);
+      for (let i = 0; i < dets.length; i++) measureDetection(dets[i], i, dets, scale);
+      S.dets = dets; S.selected = dets.length ? 0 : -1;
+      S.display = { canvas: snap, dets, t: video.currentTime || 0 };
+      if (dets.length) await classifyAll(snap, dets, tok);
+      if (tok !== S.task) return;
+      S.analyzed = false;
+      recomputeSummary();
+      status(`当前帧：${dets.length} 条检测` + (S.classifierError ? "；分类模型不可用：" + S.classifierError : ""));
+      drawOverlay(); renderSelected(); renderGate(); renderSummary(); renderTimeline();
+    } catch (e) { console.error(e); status("检测失败：" + e.message); }
+    finally { if (tok === S.task) S.busy = false; }
+  }
+
+  async function classifyAll(snap, dets, tok) {
+    if (!dets.length || S.classifierError) return;
+    $("#uw-species-status").textContent = "自动分类…";
+    for (const d of dets) {
+      if (tok !== S.task) return;
+      try {
+        const probs = await window.FishCore.classifyCrop(snap, d);
+        d._probs = probs; d._sp = window.FishCore.speciesDecision(probs);
+        d._fdwe = probs && probs.logits ? fdweFromLogits(probs.logits, bboxDimsFor(d)) : null;
+      } catch (e) { d._sp = null; S.classifierError = e.message || String(e); }
+    }
+    if (S.classifierError) $("#uw-species-status").textContent = `分类失败：${S.classifierError}`;
+    else if (domain() === "fdwe") {
+      const fa = dets.filter(d => d._fdwe && d._fdwe.accepted).length;
+      $("#uw-species-status").textContent = `FDWE 线性头：${fa}/${dets.length} 自动接受（阈值 0.8）；其余保留候选。`;
+    } else {
+      const acc = dets.filter(d => d._sp && d._sp.accepted).length;
+      $("#uw-species-status").textContent = `自动分类完成：${acc}/${dets.length} 自动接受；候选保留并标未接受。`;
+    }
+    S.speciesStatus = $("#uw-species-status").textContent;
   }
 
   async function analyzeVideo() {
     if (S.busy || !S.file) return;
     if (S.kind !== "video") { await detectCurrent(); return; }
-    S.busy = true; S.summary = null;
+    const tok = ++S.task;
+    S.busy = true; S.summary = null; S.entities = []; S.frames = []; S.sample = []; S.analyzed = false;
     try {
-      await window.FishCore.ensureModels();
-      const dur = video.duration || 1; const N = Math.min(12, Math.max(6, Math.round(dur * 2)));
-      const tracks = []; let nextId = 1; S.sample = [];
+      const ok = await ensurePipeline();
+      if (tok !== S.task) return;
+      if (!ok) { status("检测模型失败：" + S.pipelineError); return; }
+      const dur = video.duration || 1;
+      const N = Math.min(12, Math.max(6, Math.round(dur * 2)));
+      const tracks = []; let nextId = 1;
       for (let k = 0; k < N; k++) {
+        if (tok !== S.task) return;
         const t = (k + 0.5) / N * dur;
-        video.currentTime = t; await new Promise(r => { video.onseeked = r; setTimeout(r, 800); });
-        drawFrame(); status(`整段采样 ${k + 1}/${N}…`);
-        const dets = await window.FishCore.detectOnCanvas(canvas);
-        const scale = await getScale();
-        S.dets = dets; S.selected = dets.length ? 0 : -1;
-        S.sample.push({ t, n: dets.length, lenMm: null });
+        await seekVideo(t);
+        if (tok !== S.task) return;
+        drawFrame();
+        const snap = snapshotCanvas();
+        status(`整段采样 ${k + 1}/${N}…`);
+        const masksNeeded = $("#uw-scale-mode").value !== "none";
+        const dets = masksNeeded ? await window.FishCore.detectOnCanvas(canvas) : await window.FishCore.detectBoxesOnCanvas(canvas);
+        if (tok !== S.task) return;
+        const scale = await getScale(snap);
+        if (tok !== S.task) return;
+        for (let i = 0; i < dets.length; i++) { measureDetection(dets[i], i, dets, scale); dets[i]._t = t; dets[i]._frameDets = dets; }
         const used = new Set();
+        let validCount = 0;
         for (const d of dets) {
-          const m = window.FishCore.measure(d, scale);
-          const q = window.FishCore.qualityChecksFor(d, 0, dets, canvas.width, canvas.height);
-          const blocked = q.some(x => x.level === "block");
-          let tr = tracks.find(x => t - x.last <= dur / N * 2 && !used.has(x.id) && near(x.box, d));
-          if (!tr) { tr = { id: nextId++, box: d, last: t, mms: [], blocked: 0, bestScore: 0 }; tracks.push(tr); }
-          used.add(tr.id); tr.last = t; tr.box = d;
-          if (m.lenMm != null) tr.mms.push(m.lenMm);
-          if (blocked) tr.blocked++;
-          if (!tr.bestScore || d.score > tr.bestScore) { tr.bestScore = d.score; tr.bestT = t; tr.bestBox = d; }
+          let tr = tracks.find(x => t - x.lastT <= dur / N * 2.2 && !used.has(x.id) && near(x.box, d));
+          if (!tr) { tr = { id: nextId++, box: d, lastT: t, firstT: t, measurements: [], blocked: 0, best: null, sp: null, override: null, frames: 0, result: null }; tracks.push(tr); }
+          used.add(tr.id); tr.lastT = t; tr.box = d; tr.frames++;
+          d._tr = tr;
+          if (d._blocked) tr.blocked++;
+          if (!d._blocked && d._m && d._m.lenMm != null) { tr.measurements.push({ t, d, lenMm: d._m.lenMm, lenPx: d._m.lenPx }); validCount++; }
+          if (!tr.best || d.score > tr.best.score) tr.best = { t, box: d, score: d.score, frameIndex: k, detIndex: dets.indexOf(d) };
         }
+        S.frames.push({ t, canvas: snap, dets });
+        S.sample.push({ t, n: dets.length, valid: validCount });
       }
-      // classify tracks at their best frame
+      // Classification uses the stored best-frame canvas; the video is never left at a classification seek.
       for (const tr of tracks) {
-        if (!tr.bestT && tr.bestT !== 0) continue;
-        video.currentTime = tr.bestT; await new Promise(r => { video.onseeked = r; setTimeout(r, 500); }); drawFrame();
-        try { const pr = await window.FishCore.classifyDet(tr.bestBox); tr.sp = window.FishCore.speciesDecision(pr); } catch (e) { tr.sp = null; }
+        if (tok !== S.task) return;
+        if (!tr.best || S.classifierError) continue;
+        const fr = S.frames[tr.best.frameIndex];
+        try {
+          const probs = await window.FishCore.classifyCrop(fr.canvas, tr.best.box);
+          tr.sp = window.FishCore.speciesDecision(probs);
+          tr.fdwe = probs && probs.logits ? fdweFromLogits(probs.logits, bboxDimsFor(tr.best.box)) : null;
+          tr.best.box._fdwe = tr.fdwe;
+        } catch (e) { tr.sp = null; S.classifierError = e.message || String(e); }
       }
-      const ents = tracks.filter(tr => tr.bestBox);
-      let subtotal = 0, weighed = 0;
-      for (const tr of ents) {
-        const len = median(tr.mms); const sp = tr.sp && tr.sp.accepted ? tr.sp : null;
-        const lw = sp ? (window.FISHFISH_LWR || []).find(x => x.sci === sp.name) : null;
-        if (len != null && lw) { subtotal += lw.a * Math.pow(len / 10, lw.b); weighed++; }
+      S.entities = tracks.filter(tr => tr.best);
+      for (const tr of S.entities) recomputeEntity(tr);
+      S.summary = computeSummaryFromResults(S.entities.map(tr => tr.result), S.sample.length);
+      // Restore the displayed frame to the last analysed frame; no stale overlay from a classification seek.
+      const last = S.frames.length - 1;
+      if (last >= 0) { setDisplayFrame(last); await seekVideo(S.frames[last].t); }
+      S.analyzed = true;
+      if (S.classifierError) $("#uw-species-status").textContent = `分类失败：${S.classifierError}`;
+      else if (domain() === "fdwe") {
+        const fa = S.entities.filter(tr => tr.fdwe && tr.fdwe.accepted).length;
+        $("#uw-species-status").textContent = `FDWE 线性头：${fa}/${S.entities.length} 自动接受（阈值 0.8）；其余保留候选。`;
+      } else {
+        const acc = S.entities.filter(tr => tr.sp && tr.sp.accepted).length;
+        $("#uw-species-status").textContent = `自动分类完成：${acc}/${S.entities.length} 自动接受；其余保留候选/未接受。`;
       }
-      S.entities = ents;
-      S.summary = { frames: N, entities: ents.length, weighed, pending: ents.length - weighed, subtotal: weighed ? subtotal : null, complete: ents.length && weighed === ents.length ? subtotal : null };
-      S.sample[S.sample.length - 1].lenMm = ents.length ? median(ents[0].mms) : null;
-      status(`整段完成：${ents.length} 个实体，${weighed} 个可估重`);
-      drawOverlay(); renderSummary(); renderTimeline();
+      const weighed = S.summary.weighed;
+      status(`整段完成：${S.entities.length} 个实体，${weighed} 个可估重` + (S.classifierError ? "；分类模型不可用：" + S.classifierError : ""));
+      drawOverlay(); renderSelected(); renderGate(); renderSummary(); renderTimeline();
     } catch (e) { console.error(e); status("整段分析失败：" + e.message); }
-    finally { S.busy = false; }
+    finally { if (tok === S.task) S.busy = false; }
   }
 
   function near(a, b) {
@@ -274,28 +632,77 @@
     const ca = [(a.x1 + a.x2) / 2, (a.y1 + a.y2) / 2], cb = [(b.x1 + b.x2) / 2, (b.y1 + b.y2) / 2];
     return Math.hypot(ca[0] - cb[0], ca[1] - cb[1]) < 0.5 * Math.hypot(a.x2 - a.x1, a.y2 - a.y1);
   }
-  function median(a) { if (!a.length) return null; const b = [...a].sort((x, y) => x - y), m = Math.floor(b.length / 2); return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; }
+
+  function remeasureDets() {
+    for (const d of S.dets) {
+      const idx = d._detIndex != null ? d._detIndex : S.dets.indexOf(d);
+      const dets = d._frameDets || S.dets;
+      d._q = qualityFor(d, idx, dets);
+      d._blocked = d._q.some(x => x.level === "block");
+      d._m = window.FishCore.measure(d, S.scale || null);
+    }
+  }
+
+  async function onScaleModeChange() {
+    const m = $("#uw-scale-mode").value;
+    $("#uw-aruco-box").classList.toggle("hidden", m !== "aruco");
+    $("#uw-manual-box").classList.toggle("hidden", m !== "manual");
+    S.scale = null; S.scaleSource = m === "none" ? null : m; S.manual = [];
+    S.calibVersion++;
+    $("#uw-scale-info").textContent = m === "none" ? "无尺度：只输出像素体长；重量待确认。" : m === "aruco" ? "填写标定卡实际边长后检测。" : "点两个点并填写实际长度。";
+    if (S.analyzed || S.dets.length) {
+      if (m === "aruco") { const snap = S.display && S.display.canvas ? S.display.canvas : snapshotCanvas(); await getScale(snap); }
+      remeasureDets();
+      recomputeSummary(); drawOverlay(); renderSelected(); renderGate(); renderSummary();
+    }
+  }
+
+  async function onScaleParamChange() {
+    S.calibVersion++;
+    S.scale = null; S.scaleSource = null;
+    const m = $("#uw-scale-mode").value;
+    if (m === "aruco") { const snap = S.display && S.display.canvas ? S.display.canvas : snapshotCanvas(); await getScale(snap); }
+    if (m === "manual" && S.manual.length === 2) {
+      const mm = Number($("#uw-mm").value);
+      const dx = (S.manual[0][0] - S.manual[1][0]) * canvas.width, dy = (S.manual[0][1] - S.manual[1][1]) * canvas.height;
+      const px = Math.hypot(dx, dy);
+      S.scale = px > 8 && mm > 0 ? { mmPerPx: mm / px, source: "manual", version: S.calibVersion } : null;
+      if (S.scale) S.scaleSource = "manual";
+    }
+    remeasureDets();
+    recomputeSummary(); drawOverlay(); renderSelected(); renderGate(); renderSummary();
+  }
+
+  const domEl = $("#uw-domain");
+  if (domEl) domEl.addEventListener("change", () => {
+    const info = $("#uw-domain-info");
+    if (info) info.textContent = domEl.value === "fdwe" ? "FDWE 固定机位模式：使用 FDWE train+val 线性头直接估重；仅限同域传送带俯拍，其他场景请切回通用。" : "通用场景：鱼种需通过支持矩阵；绝对重量需要物理尺度与适用长重公式。";
+    recomputeSummary(); drawOverlay(); renderSelected(); renderGate(); renderSummary();
+  });
+
+  const tiledEl = $("#uw-tiled");
+  if (tiledEl) tiledEl.addEventListener("change", () => {
+    if (window.FishCore && window.FishCore.setTiled) window.FishCore.setTiled(tiledEl.checked);
+    status(tiledEl.checked ? "已启用 3×3 分块检测（适合小目标，耗时约 9 倍）" : "已关闭分块检测");
+  });
 
   // events
   $("#uw-file").addEventListener("change", e => { const f = e.target.files[0]; if (f) loadFile(f); });
   $("#uw-detect").addEventListener("click", detectCurrent);
   $("#uw-analyze").addEventListener("click", analyzeVideo);
-  $("#uw-play").addEventListener("click", () => { if (S.kind !== "video") return; if (video.paused) { video.play(); } else { video.pause(); } });
-  video.addEventListener("play", () => { S.playing = true; $("#uw-play").textContent = "❚❚"; S.dets = []; drawLoop(); });
+  $("#uw-play").addEventListener("click", () => { if (S.kind !== "video") return; if (video.paused) video.play(); else video.pause(); });
+  video.addEventListener("play", () => { S.playing = true; $("#uw-play").textContent = "❚❚"; S.display = null; S.dets = []; drawLoop(); });
   video.addEventListener("pause", () => { S.playing = false; $("#uw-play").textContent = "▶"; drawFrame(); });
   video.addEventListener("timeupdate", () => { $("#uw-time").textContent = fmt(video.currentTime, 2) + " s"; $("#uw-scrub").value = String(Math.round(video.currentTime / (video.duration || 1) * 1000)); if (!S.playing) drawFrame(); });
-  $("#uw-scrub").addEventListener("input", () => { if (S.kind !== "video") return; video.pause(); video.currentTime = Number($("#uw-scrub").value) / 1000 * (video.duration || 1); drawFrame(); });
+  $("#uw-scrub").addEventListener("input", () => { if (S.kind !== "video") return; video.pause(); S.display = null; video.currentTime = Number($("#uw-scrub").value) / 1000 * (video.duration || 1); drawFrame(); });
   function drawLoop() { if (!S.playing) return; drawFrame(); requestAnimationFrame(drawLoop); }
 
-  $("#uw-scale-mode").addEventListener("change", () => {
-    const m = $("#uw-scale-mode").value;
-    $("#uw-aruco-box").classList.toggle("hidden", m !== "aruco");
-    $("#uw-manual-box").classList.toggle("hidden", m !== "manual");
-    S.scale = null; S.manual = [];
-    $("#uw-scale-info").textContent = m === "none" ? "无尺度：只输出像素体长；重量待确认。" : m === "aruco" ? "填写标定卡实际边长后检测。" : "点两个点并填写实际长度。";
-    drawOverlay();
-  });
-  $("#uw-manual-start").addEventListener("click", () => { S.manual = []; S.scale = null; $("#uw-manual-info").textContent = "点击起点…"; });
+  $("#uw-scale-mode").addEventListener("change", onScaleModeChange);
+  $("#uw-marker").addEventListener("input", onScaleParamChange);
+  $("#uw-marker").addEventListener("change", onScaleParamChange);
+  $("#uw-mm").addEventListener("input", onScaleParamChange);
+  $("#uw-mm").addEventListener("change", onScaleParamChange);
+  $("#uw-manual-start").addEventListener("click", () => { S.manual = []; S.scale = null; S.calibVersion++; $("#uw-manual-info").textContent = "点击起点…"; drawOverlay(); });
   canvas.addEventListener("click", e => {
     if ($("#uw-scale-mode").value === "manual" && S.manual.length < 2) {
       const r = canvas.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
@@ -303,23 +710,63 @@
       if (S.manual.length === 1) $("#uw-manual-info").textContent = "再点击终点…";
       if (S.manual.length === 2) {
         const mm = Number($("#uw-mm").value); const dx = (S.manual[0][0] - S.manual[1][0]) * canvas.width, dy = (S.manual[0][1] - S.manual[1][1]) * canvas.height;
-        const px = Math.hypot(dx, dy); S.scale = px > 8 && mm > 0 ? { mmPerPx: mm / px } : null;
-        $("#uw-manual-info").textContent = S.scale ? `两点 ${fmt(px, 1)} px / ${fmt(mm, 1)} mm → ${fmt(S.scale.mmPerPx, 4)} mm/px；重新检测以应用。` : "两点太近或长度无效。";
+        const px = Math.hypot(dx, dy); S.calibVersion++;
+        S.scale = px > 8 && mm > 0 ? { mmPerPx: mm / px, source: "manual", version: S.calibVersion } : null;
+        S.scaleSource = S.scale ? "manual" : null;
+        $("#uw-manual-info").textContent = S.scale ? `两点 ${fmt(px, 1)} px / ${fmt(mm, 1)} mm → ${fmt(S.scale.mmPerPx, 4)} mm/px；已使旧测量失效并重算。` : "两点太近或长度无效。";
+        recomputeSummary(); renderSelected(); renderGate(); renderSummary();
       }
       drawOverlay(); return;
     }
-    // select detection
     const r = canvas.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width * canvas.width, y = (e.clientY - r.top) / r.height * canvas.height;
     let best = -1, bd = 1e9;
     S.dets.forEach((d, i) => { if (x >= d.x1 && x <= d.x2 && y >= d.y1 && y <= d.y2) { const c = Math.hypot(x - (d.x1 + d.x2) / 2, y - (d.y1 + d.y2) / 2); if (c < bd) { bd = c; best = i; } } });
     if (best >= 0) { S.selected = best; drawOverlay(); renderSelected(); renderGate(); }
   });
 
+  function exportPayload() {
+    return {
+      schemaVersion: "2",
+      exported: new Date().toISOString(),
+      file: S.file && S.file.name, kind: S.kind,
+      calibration: S.scale ? { source: S.scale.source || S.scaleSource, mmPerPx: S.scale.mmPerPx || null, version: S.calibVersion } : { source: "none", version: S.calibVersion },
+      speciesStatus: { classifierError: S.classifierError, pipelineError: S.pipelineError, status: S.speciesStatus },
+      entities: (S.kind === "video" && S.entities.length ? S.entities.map(tr => tr.result) : S.dets.map(d => resultFor(d))),
+      summary: S.summary,
+      samples: S.sample,
+      selected: current() ? resultFor(current()) : null
+    };
+  }
+
+  function toCSV() {
+    const ents = (S.kind === "video" && S.entities.length ? S.entities.map(tr => tr.result) : S.dets.map(d => resultFor(d)));
+    const rows = [["entity_id", "scientific_name", "species_decision", "species_score", "length_mm", "length_definition", "mass_g", "mass_status", "mass_method", "mass_lo90", "mass_hi90", "reasons"]];
+    for (const e of ents) rows.push([e.entityId || "", e.species.scientificName || "", e.species.decision, e.species.score == null ? "" : e.species.score, e.length.mm == null ? "" : e.length.mm, e.length.definition, e.mass.g == null ? "" : e.mass.g, e.mass.status, e.mass.method, e.mass.lo == null ? "" : e.mass.lo, e.mass.hi == null ? "" : e.mass.hi, (e.mass.reasons || []).join("|")]);
+    const s = S.summary || {};
+    rows.push([]); rows.push(["summary_entities", s.entities, "weighed", s.weighed, "pending", s.pending, "subtotal_g", s.subtotal, "complete_total_g", s.complete]);
+    return rows.map(r => r.map(v => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`).join(",")).join("\n");
+  }
+
   $("#uw-export").addEventListener("click", () => {
-    const d = current();
-    const out = { exported: new Date().toISOString(), file: S.file && S.file.name, kind: S.kind, scale: S.scale, selected: d ? { bbox: [d.x1, d.y1, d.x2, d.y2], lenPx: d._m && d._m.lenPx, lenMm: d._m && d._m.lenMm, species: speciesFor(d), weight: weightFor(d), checks: d._q } : null, summary: S.summary };
+    const out = exportPayload();
     const blob = new Blob([JSON.stringify(out, null, 2)], { type: "application/json" }); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "fishfish-upload.json"; a.click(); URL.revokeObjectURL(a.href);
   });
+  const csvBtn = $("#uw-export-csv");
+  if (csvBtn) csvBtn.addEventListener("click", () => {
+    const blob = new Blob([toCSV()], { type: "text/csv;charset=utf-8" }); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "fishfish-entities.csv"; a.click(); URL.revokeObjectURL(a.href);
+  });
+
+  window.FishUploadWorkbench = {
+    async loadFromUrl(url, name) {
+      status("正在载入公开样例…");
+      const resp = await fetch(url);
+      if (!resp.ok) throw new Error(url + " HTTP " + resp.status);
+      const blob = await resp.blob();
+      const f = new File([blob], name || url.split("/").pop(), { type: blob.type && blob.type.startsWith("video/") ? blob.type : "video/mp4" });
+      await loadFile(f);
+      status("公开样例已载入 · 可选择尺度后逐实体分析");
+    }
+  };
 
   initSpecies();
 })();

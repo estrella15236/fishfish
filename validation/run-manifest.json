@@ -1,0 +1,355 @@
+{
+ "run_id": "r4-followup-2026-12-09",
+ "generated": "2026-12-09",
+ "git": {
+  "branch": "round4-fixes",
+  "commit": "4ec26ba8366e5c447cec9f7408d43969243a4c08",
+  "dirty": false,
+  "dirty_files": []
+ },
+ "models": {
+  "detector": {
+   "path": "site/models/fishial-det-fp16.onnx",
+   "bytes": 18739476,
+   "sha256": "bac50ca077f3c3ad9e63d7a18748a7cd4f09cbee85cac2732a1f05c8c0f0057c"
+  },
+  "segmentation": {
+   "path": "site/models/fishial-seg-fp16.onnx",
+   "bytes": 26184643,
+   "sha256": "7bdbdd6c9c7c77a2394f0392cf8be096a2210a8dbf716e59063bbbfa9c095050"
+  },
+  "classifier": {
+   "path": "site/models/fishial-cls-v9.2-fp16.onnx",
+   "bytes": 56677237,
+   "sha256": "3d5d0340cf1334cd1a8d3f1d5c4ee10cd368d7d354f513270bfac180bd094e49"
+  },
+  "classifier_labels": {
+   "path": "site/models/fishial-cls-v9.2-labels.json",
+   "bytes": 19627,
+   "sha256": "1d43adb66f09cbfd3fb323ac536a4151da5a6e02b6bc87a23a0c6f72be001c1e"
+  },
+  "fdwe_heads": {
+   "path": "site/fdwe-heads.js",
+   "bytes": 135244,
+   "sha256": "afa5874a267776f0a92a82c40b72784d500a5fb78c130dda3b8f0816da8abf1f"
+  },
+  "ifremer_target_head": {
+   "path": "site/validation/ifremer-heads.js",
+   "bytes": 41676,
+   "sha256": "a57a617cb1f3cb0f93aee828ad36fc56e351afdeb45d048201a0ae9a49863a23"
+  },
+  "direct_weight": {
+   "path": "site/direct-weight-data.js",
+   "bytes": 3690,
+   "sha256": "2d9b707670b8853e5dbc6ff71c8b21db85b5e63a5d79a1e0f87ac59108727834"
+  }
+ },
+ "data": {
+  "fdwe": {
+   "source": "4TU DOI 10.4121/a6d5a40e-0358-47cf-9ec1-335df0e4a3c3.v3",
+   "license": "CC BY 4.0",
+   "splits": {
+    "train": {
+     "images": 783,
+     "labels": 783,
+     "labels_sha256": "3c5f3a0dbdedae3f926df768db0c99b54db1f825fd5bb85b5cf49e095bb59454"
+    },
+    "val": {
+     "images": 204,
+     "labels": 204,
+     "labels_sha256": "5f3da189315d319377655786b4d197b82f31592d3e97d35a33955ef90a2c7bd3"
+    },
+    "test": {
+     "images": 99,
+     "labels": 99,
+     "labels_sha256": "275ff50f16504516413257649a030448f62826c8235e73d6d28532994200e6a9"
+    }
+   },
+   "input": "1280x1280 PNG; GT boxes normalized; detector input 640 letterbox; classifier crop 4% margin -> 224 RGB ImageNet norm; weight head uses 1280-px box w/h"
+  },
+  "ifremer": {
+   "source": "FishTrack23 / Ifremer Game of Trawls GP024711-F3072; CC BY 4.0",
+   "video": {
+    "path": "D:/fishfish/validation/inputs/fishtrack23/ifremer/IFREMER-Trawl-GP024711-F3072/IFREMER-Trawl-GP024711-F3072.mp4",
+    "bytes": 15281580,
+    "sha256": "a713712f08b88fa994d81bbf86da1aa6d9e50f537ffef641d7ccdb2febd55fe2"
+   },
+   "annotations": {
+    "path": "D:/fishfish/validation/inputs/fishtrack23/ifremer/IFREMER-Trawl-GP024711-F3072/annotations.viame.csv",
+    "bytes": 404412,
+    "sha256": "ac7967668ab4d987c89be17e7e11da46ea5fee2b3220fae447e155f1359beae2"
+   },
+   "clip": {
+    "path": "site/assets/demo-videos/ifremer-trawl-10s.mp4",
+    "bytes": 1689163,
+    "sha256": "3013b77067502c672e65099361864d249a429c1cb6cd9ea184dcd9990754ee9f"
+   },
+   "clip_labels": {
+    "path": "site/assets/demo-videos/ifremer-trawl-labels-60-70s.csv",
+    "bytes": 63902,
+    "sha256": "4bf933a1dab9a2a350b577a163a871673d5528b79053f6ef3f4c1b7feaf757b7"
+   },
+   "clip_spec": "60-70 s, 10 fps, 1280x720; original 1920x1080; annotation times are 5 fps; boxes scale by 1280/1920 and 720/1080; clip/original corr 0.968, uniform scale"
+  },
+  "ifremer_target_split": {
+   "protocol": "same-session track-level: train <55 s, val 55-60 s, test 60-70 s; no track crosses a split",
+   "tracks": {
+    "train": 116,
+    "val": 12,
+    "test": 30
+   },
+   "crops": {
+    "train": 2747,
+    "val": 100,
+    "test": 353
+   }
+  }
+ },
+ "metrics_denominators": {
+  "fdwe_detection": "recall = matched GT detections / all GT detections (IoU>=0.5, per image); precision = matched predictions / all predictions. n_gt=197, n_det=137, n_matched=115.",
+  "fdwe_species": "top1 = correct / matched detections with GT species (n=115); GT-box head top1 = correct / 197 GT crops.",
+  "fdwe_auto_accept": "precision = correct accepted / accepted; coverage = accepted / eligible matched targets. GT-box locked: accepted 186/197; end-to-end matched: 109/115.",
+  "fdwe_weight": "conditional MAPE = mean(|pred-true|/true) over matched targets with valid output; output rate = valid outputs / all eligible GT. GT-box n=197; end-to-end matched n=115. Batch APE uses all GT mass in each closed image batch (n=99).",
+  "fdwe_interval": "N = all GT targets; K = targets with a valid interval; C = covered. GT-box locked: N=197,K=197,C=175 (88.8%). End-to-end matched: N=115,K=115,C=95 (82.6%).",
+  "ifremer_identity": "n_gt=2007 detections, n_pred=911, matched=573 (IoU>=0.5, Hungarian per frame, nearest annotation <=0.11 s). IDF1 uses global ID assignment.",
+  "ifremer_targeted": "test=353 track-level crops (T. trachurus 298, Sardina 22, Engraulis 33); baseline top1=0/353; targeted top1=319/353 (90.4%)."
+ },
+ "commands": {
+  "regression": "node site/tools/upload-regressions.test.cjs site",
+  "fdwe_protocol": ".venv/Scripts/python.exe tools/export_fdwe_heads_protocol.py",
+  "fdwe_e2e": ".venv/Scripts/python.exe tools/eval_fdwe_e2e.py",
+  "fdwe_error_decomposition": ".venv/Scripts/python.exe tools/fdwe_error_decomposition.py",
+  "ifremer_zero49": ".venv/Scripts/python.exe tools/ifremer_zero49_diagnostic.py",
+  "ifremer_identity": ".venv/Scripts/python.exe tools/ifremer_identity_eval.py",
+  "ifremer_targeted": ".venv/Scripts/python.exe tools/train_ifremer_target_head.py",
+  "checkpoint_diagnostic": ".venv/Scripts/python.exe tools/diagnose_fdwe_checkpoint.py D:/fishfish/fdwe-detection-weight2.pt",
+  "layout_search": ".venv/Scripts/python.exe tools/fdwe_layout_search.py",
+  "perf_matrix": "node tests/perf-matrix.cjs"
+ },
+ "environment": {
+  "python": "3.12.10",
+  "torch": "2.15.0+cpu",
+  "onnxruntime": "CPUExecutionProvider",
+  "browser": "Chrome/Edge headless on Windows 11",
+  "notes": "development-machine measurements; not a production guarantee"
+ },
+ "new_data_sources": {
+  "griidc": {
+   "source": "GRIIDC R6.x804.000:0048; DOI 10.7266/P99AAVCN; CC0",
+   "video": {
+    "path": "D:/fishfish/validation-data/griidc/GOPR0080.MP4",
+    "bytes": 754208060,
+    "sha256": "7e2f883e0ee36b8aae4574997b87392b3f1f769f58ea36d2d7f4ab266fbb56d1"
+   },
+   "sample": {
+    "path": "D:/fishfish/validation-data/griidc/griidc-15-30s-5fps.mp4",
+    "bytes": 5707318,
+    "sha256": "f3085fe9a0a48526d1ba1bc810e90e29eaaf0dda55c00c8ffa9d7c6b1118981e"
+   },
+   "tables": {
+    "199476": {
+     "path": "D:/fishfish/validation-data/griidc/table_199476",
+     "bytes": 1363111,
+     "sha256": "4b02e405251d8635688a5e847a0ab2ec810ae9975549591114560510506807aa"
+    },
+    "199482": {
+     "path": "D:/fishfish/validation-data/griidc/table_199482",
+     "bytes": 9115,
+     "sha256": "df32e4029a4b3d06154a3fe853ef1acc05b912b65e4b03216b79ec7bc0885b92"
+    },
+    "199483": {
+     "path": "D:/fishfish/validation-data/griidc/table_199483",
+     "bytes": 929,
+     "sha256": "77f80f5c4fc94bde65b43c3c484680190aecc54772070fb6ff52be85ae18320d"
+    },
+    "199484": {
+     "path": "D:/fishfish/validation-data/griidc/table_199484",
+     "bytes": 9563,
+     "sha256": "2a8949a8b68695e97fe6ff35afe97dbbfb07053764cb8c396f01b9fd7565d3a1"
+    }
+   },
+   "reference_total_g": 5473.6,
+   "reference_count": 16,
+   "reference_kind": "same_cohort_total_from_measured_group_means",
+   "count_mode": "closed_tank_inventory",
+   "provided_sample": {
+    "path": "D:/fishfish/6pro_instructions/fishfish-griidc-real-video-15s.mp4",
+    "bytes": 7247819,
+    "sha256": "cfba31877b15337b6f8ab5865df038a0746cd772976fb6dfecd1e93e1caae7da"
+   }
+  },
+  "rockfish": {
+   "source": "Dryad 10.5061/dryad.ghx3ffbnk; CC0; author commit 30e3fe39fe7d03ce865a2c9b17b2b0bb700547d5",
+   "csv": {
+    "Fish_Measurement_Data_Final.csv": {
+     "path": "D:/fishfish/validation-data/rockfish/Fish_Measurement_Data_Final.csv",
+     "bytes": 39867,
+     "sha256": "a3d4fda882061d4ad494f5e7329864e44222c6645018028d68d6b58311ec82b2"
+    },
+    "20171129_ActivityData.csv": {
+     "path": "D:/fishfish/validation-data/rockfish/20171129_ActivityData.csv",
+     "bytes": 107029,
+     "sha256": "471bb22e520624b2f75a0e63f996ff9beeba91f7f12aaee925ce0100107ccc5f"
+    },
+    "Black_Weight.csv": {
+     "path": "D:/fishfish/validation-data/rockfish/Black_Weight.csv",
+     "bytes": 1701,
+     "sha256": "e1f4e647b41011ecd89bdea9b640a9f2c2505f5bff00347b7a63bd77ccd0548c"
+    },
+    "Copper_Weight.csv": {
+     "path": "D:/fishfish/validation-data/rockfish/Copper_Weight.csv",
+     "bytes": 1712,
+     "sha256": "b8af05af6bfc3f2ce2393c0645c02974cbb95d176ecf8026943b9d1e3f82c331"
+    }
+   },
+   "candidates": {
+    "BY_20150630_Bucket1_AM": {
+     "weights_g": [
+      1.2,
+      1.71
+     ],
+     "total_g": 2.91,
+     "species_seq": [
+      "Black",
+      "Yellowtail"
+     ]
+    },
+    "CQ_20150710_Bucket1_AM": {
+     "weights_g": [
+      0.14,
+      0.25,
+      0.2,
+      0.17
+     ],
+     "total_g": 0.76,
+     "species_seq": [
+      "Copper",
+      "Quillback",
+      "Copper",
+      "Quillback"
+     ]
+    }
+   },
+   "video_status": "official BY_2/CQ_2 packages downloaded; BY_20150630_AM 2/2 fish verified -> 2.91 g whole-bucket label registered; CQ_20150710_AM 3/4 verified -> 0.76 g NOT registered; per-fish mapping tentative",
+   "videos": {
+    "BY_AM": {
+     "path": "validation-data/rockfish/videos/20150630_AM_Bucket1.m4v",
+     "sha256": "4ce2032d7e3d6fcfc51a496910d1ff28b243c152e9c0a14c25ab45035dc2b867"
+    },
+    "CQ_AM": {
+     "path": "validation-data/rockfish/videos/20150710_AM_Bucket1.MOV",
+     "sha256": "ec98c289b824c0bd9bf7f72ffbd631b8d1d49ac3c3317a8811a5f738a6d43179"
+    },
+    "CQ_PM": {
+     "path": "validation-data/rockfish/videos/20150710_PM_Bucket1.MOV",
+     "sha256": "4aada3af3f6f9a42b5a3209b4204266d7dd16cac842b4807e38f73c8477a315c"
+    }
+   },
+   "candidate_videos": {
+    "BY_20150630_Bucket1_AM": {
+     "file": "20150630_AM_Bucket1.MOV",
+     "package": "Feeding_Videos_BY_2.zip",
+     "file_id": 645295
+    },
+    "CQ_20150710_Bucket1_AM": {
+     "file": "20150710_AM_Bucket1.MOV",
+     "package": "Feeding_Videos_CQ_2.zip",
+     "file_id": 645293
+    }
+   }
+  },
+  "fishvis": {
+   "source": "Zenodo 21682300 v1.02; CC BY 4.0",
+   "requested": "images-2mp-rectified.zip + annotations-2mp-rectified.zip",
+   "status": "window available; full annotations available; full images 9,134,813,243 B partially downloaded (2.3 GB) but selected members are fetched via Range",
+   "full_annotations": {
+    "path": "D:/fishfish/validation-data/fishvis/annotations-2mp-rectified.zip.part",
+    "bytes": 372823977,
+    "sha256": "5d65b11c86ff1600fa41dc94339fbbcb98dd8b9a34e8f5fbfd0bed6492ed45b5"
+   },
+   "full_manifest": {
+    "path": "site/validation/fishvis-full-manifest.json",
+    "bytes": 1496072,
+    "sha256": "44a5fea9e27423765748728fbbaffb2afc1e068ce93168c9024a7637f6e8e3c0"
+   },
+   "split": {
+    "path": "site/validation/fishvis-split.json",
+    "bytes": 424144,
+    "sha256": "3043eab982e8ef75890c8bc14273a8431ddd7c35f293a99c750690b7033f775f"
+   },
+   "image_zip_members": 73173,
+   "pilot": {
+    "path": "site/validation/fishvis-pilot.json",
+    "bytes": 1921,
+    "sha256": "2dee095433b6c78d9c46f2b15e2319fa8dc04f515049df9eb52f4a63a13315c6"
+   },
+   "api": "https://zenodo-rdm.web.cern.ch/api/records/21682300",
+   "local_window": {
+    "frames": 80,
+    "fps": 8,
+    "annotations": {
+     "path": "D:/fishfish/validation-data/public-evidence/fishfish-public-data-evidence/fishvis/window_original_annotations.json",
+     "bytes": 1124860,
+     "sha256": "2929c7d4df61481f2679ada96196e075102c38d60327921a5a755a8dc06fb701"
+    },
+    "status": "available"
+   }
+  },
+  "killifish": {
+   "source": "Dryad 10.5061/dryad.xwdbrv1pt; CC0; version 353693",
+   "video_package": {
+    "id": 3967941,
+    "bytes": 14019213456,
+    "status": "missing: Dryad 403"
+   },
+   "csv": {
+    "id": 3967942,
+    "status": "missing: Dryad 403"
+   },
+   "status": "no local files; preview only",
+   "minimal_subset": {
+    "names": [
+     "amhp2",
+     "amko2",
+     "aphp12"
+    ],
+    "files": [
+     "AMHP2pre.MP4",
+     "AMHP2post.MP4",
+     "AMKO2pre.MP4",
+     "AMKO2post.MP4",
+     "APHP12pre.MP4",
+     "APHP12post.MP4"
+    ],
+    "csv_file_ids": [
+     3967942,
+     3967943
+    ]
+   }
+  },
+  "public_evidence": {
+   "zip": {
+    "path": "D:/fishfish/6pro_instructions/fishfish-public-data-evidence.zip",
+    "bytes": 22499438,
+    "sha256": "b5d0e2ae9206d385282336b0b019a6f99cbcb5fbe7e07789fe51d015765e6150"
+   },
+   "fishvis_video": {
+    "path": "D:/fishfish/6pro_instructions/fishfish-fishvis-multispecies-10s.mp4",
+    "bytes": 3180755,
+    "sha256": "975c9382f5ce0d84134ee3391d2a75581bae75b39a8a59db1ff6633e8fbe6656"
+   },
+   "griidc_sample": {
+    "path": "D:/fishfish/6pro_instructions/fishfish-griidc-real-video-15s.mp4",
+    "bytes": 7247819,
+    "sha256": "cfba31877b15337b6f8ab5865df038a0746cd772976fb6dfecd1e93e1caae7da"
+   },
+   "fishvis_annotations": {
+    "path": "D:/fishfish/validation-data/public-evidence/fishfish-public-data-evidence/fishvis/window_original_annotations.json",
+    "bytes": 1124860,
+    "sha256": "2929c7d4df61481f2679ada96196e075102c38d60327921a5a755a8dc06fb701"
+   },
+   "fishvis_frames": 80,
+   "note": "Two real videos and FishVIS 80 frames/labels; Rockfish/killifish videos are not in the package."
+  }
+ }
+}

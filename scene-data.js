@@ -9,7 +9,9 @@ window.FISHFISH_SCENE_READY = (async function () {
     ifremer: "assets/demo-videos/ifremer-scene.json",
     fdwe: "assets/fdwe/scene-fdwe.json",
     synthetic: "assets/synthetic/scene-synthetic.json",
-    brackish: "assets/brackish/scene-brackish.json"
+    brackish: "assets/brackish/scene-brackish.json",
+    fishvis: "assets/demo-videos/fishvis-scene.json",
+    griidc: "assets/demo-videos/griidc-scene.json"
   };
   const out = {};
   for (const [k, u] of Object.entries(urls)) {

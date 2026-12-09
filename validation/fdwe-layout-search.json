@@ -1,0 +1,449 @@
+{
+ "n_annotations": 34,
+ "n_images": 20,
+ "layouts": [
+  {
+   "obj_channel": 14,
+   "weight_channel": 4,
+   "class_channels": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "obj_mean": 0.26879944942269457,
+   "obj_p90": 0.30360756513899245,
+   "class_true_median_rank": 5.0,
+   "class_true_top1": 0.058823529411764705,
+   "weight_mape": 0.9995891798764418,
+   "score": 0.055287039681274394
+  },
+  {
+   "obj_channel": 11,
+   "weight_channel": 4,
+   "class_channels": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12,
+    13,
+    14
+   ],
+   "obj_mean": 0.12285162949039391,
+   "obj_p90": 0.15312109209506475,
+   "class_true_median_rank": 5.0,
+   "class_true_top1": 0.029411764705882353,
+   "weight_mape": 0.9995891798764418,
+   "score": -0.29543212959509163
+  },
+  {
+   "obj_channel": 13,
+   "weight_channel": 4,
+   "class_channels": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    14
+   ],
+   "obj_mean": 0.08875816496391335,
+   "obj_p90": 0.13528867052345986,
+   "class_true_median_rank": 5.0,
+   "class_true_top1": 0.029411764705882353,
+   "weight_mape": 0.9995891798764418,
+   "score": -0.3636190586480528
+  },
+  {
+   "obj_channel": 6,
+   "weight_channel": 4,
+   "class_channels": [
+    5,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "obj_mean": 0.0688945751543715,
+   "obj_p90": 0.11955917804585738,
+   "class_true_median_rank": 5.0,
+   "class_true_top1": 0.029411764705882353,
+   "weight_mape": 0.9995891798764418,
+   "score": -0.40334623826713645
+  },
+  {
+   "obj_channel": 14,
+   "weight_channel": 9,
+   "class_channels": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11,
+    12,
+    13
+   ],
+   "obj_mean": 0.26879944942269457,
+   "obj_p90": 0.30360756513899245,
+   "class_true_median_rank": 9.0,
+   "class_true_top1": 0.0,
+   "weight_mape": 0.46928499686252684,
+   "score": -0.40932960084086356
+  },
+  {
+   "obj_channel": 14,
+   "weight_channel": 13,
+   "class_channels": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "obj_mean": 0.26879944942269457,
+   "obj_p90": 0.30360756513899245,
+   "class_true_median_rank": 9.0,
+   "class_true_top1": 0.0,
+   "weight_mape": 0.4924601071835652,
+   "score": -0.41164711187296743
+  },
+  {
+   "obj_channel": 14,
+   "weight_channel": 11,
+   "class_channels": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12,
+    13
+   ],
+   "obj_mean": 0.26879944942269457,
+   "obj_p90": 0.30360756513899245,
+   "class_true_median_rank": 9.0,
+   "class_true_top1": 0.0,
+   "weight_mape": 0.49649083437584074,
+   "score": -0.41205018459219495
+  },
+  {
+   "obj_channel": 14,
+   "weight_channel": 6,
+   "class_channels": [
+    4,
+    5,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "obj_mean": 0.26879944942269457,
+   "obj_p90": 0.30360756513899245,
+   "class_true_median_rank": 9.0,
+   "class_true_top1": 0.0,
+   "weight_mape": 0.5125478177028198,
+   "score": -0.41365588292489286
+  },
+  {
+   "obj_channel": 14,
+   "weight_channel": 8,
+   "class_channels": [
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "obj_mean": 0.26879944942269457,
+   "obj_p90": 0.30360756513899245,
+   "class_true_median_rank": 9.0,
+   "class_true_top1": 0.0,
+   "weight_mape": 0.5312696757125618,
+   "score": -0.41552806872586706
+  },
+  {
+   "obj_channel": 14,
+   "weight_channel": 10,
+   "class_channels": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12,
+    13
+   ],
+   "obj_mean": 0.26879944942269457,
+   "obj_p90": 0.30360756513899245,
+   "class_true_median_rank": 9.0,
+   "class_true_top1": 0.0,
+   "weight_mape": 0.5490541540812137,
+   "score": -0.41730651656273227
+  },
+  {
+   "obj_channel": 14,
+   "weight_channel": 5,
+   "class_channels": [
+    4,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "obj_mean": 0.26879944942269457,
+   "obj_p90": 0.30360756513899245,
+   "class_true_median_rank": 9.0,
+   "class_true_top1": 0.0,
+   "weight_mape": 0.6001877601818403,
+   "score": -0.4224198771727949
+  },
+  {
+   "obj_channel": 14,
+   "weight_channel": 7,
+   "class_channels": [
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "obj_mean": 0.26879944942269457,
+   "obj_p90": 0.30360756513899245,
+   "class_true_median_rank": 9.0,
+   "class_true_top1": 0.0,
+   "weight_mape": 0.6025028086839084,
+   "score": -0.42265138202300173
+  },
+  {
+   "obj_channel": 9,
+   "weight_channel": 4,
+   "class_channels": [
+    5,
+    6,
+    7,
+    8,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "obj_mean": 0.059036889097649786,
+   "obj_p90": 0.08559148384504855,
+   "class_true_median_rank": 5.0,
+   "class_true_top1": 0.029411764705882353,
+   "weight_mape": 0.9995891798764418,
+   "score": -0.4230616103805799
+  },
+  {
+   "obj_channel": 14,
+   "weight_channel": 12,
+   "class_channels": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    13
+   ],
+   "obj_mean": 0.26879944942269457,
+   "obj_p90": 0.30360756513899245,
+   "class_true_median_rank": 9.0,
+   "class_true_top1": 0.0,
+   "weight_mape": 0.6349377836570703,
+   "score": -0.4258948795203179
+  },
+  {
+   "obj_channel": 5,
+   "weight_channel": 4,
+   "class_channels": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "obj_mean": 0.08318772686044307,
+   "obj_p90": 0.10787833687916573,
+   "class_true_median_rank": 5.0,
+   "class_true_top1": 0.0,
+   "weight_mape": 0.9995891798764418,
+   "score": -0.43358346426675803
+  },
+  {
+   "obj_channel": 10,
+   "weight_channel": 4,
+   "class_channels": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12,
+    13,
+    14
+   ],
+   "obj_mean": 0.08167506263525477,
+   "obj_p90": 0.14273233393011547,
+   "class_true_median_rank": 6.0,
+   "class_true_top1": 0.029411764705882353,
+   "weight_mape": 0.9995891798764418,
+   "score": -0.4777852633053699
+  },
+  {
+   "obj_channel": 4,
+   "weight_channel": 9,
+   "class_channels": [
+    5,
+    6,
+    7,
+    8,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "obj_mean": 4.575198042999669e-05,
+   "obj_p90": 0.00011910101347208106,
+   "class_true_median_rank": 5.0,
+   "class_true_top1": 0.029411764705882353,
+   "weight_mape": 0.46928499686252684,
+   "score": -0.48801346631362796
+  },
+  {
+   "obj_channel": 4,
+   "weight_channel": 13,
+   "class_channels": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    14
+   ],
+   "obj_mean": 4.575198042999669e-05,
+   "obj_p90": 0.00011910101347208106,
+   "class_true_median_rank": 5.0,
+   "class_true_top1": 0.029411764705882353,
+   "weight_mape": 0.4924601071835652,
+   "score": -0.49033097734573183
+  },
+  {
+   "obj_channel": 4,
+   "weight_channel": 11,
+   "class_channels": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12,
+    13,
+    14
+   ],
+   "obj_mean": 4.575198042999669e-05,
+   "obj_p90": 0.00011910101347208106,
+   "class_true_median_rank": 5.0,
+   "class_true_top1": 0.029411764705882353,
+   "weight_mape": 0.49649083437584074,
+   "score": -0.49073405006495935
+  },
+  {
+   "obj_channel": 4,
+   "weight_channel": 6,
+   "class_channels": [
+    5,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "obj_mean": 4.575198042999669e-05,
+   "obj_p90": 0.00011910101347208106,
+   "class_true_median_rank": 5.0,
+   "class_true_top1": 0.029411764705882353,
+   "weight_mape": 0.5125478177028198,
+   "score": -0.49233974839765726
+  }
+ ],
+ "all_count": 110,
+ "standard_layout": {
+  "obj_channel": 4,
+  "weight_channel": 14,
+  "class_channels": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13
+  ],
+  "obj_mean": 4.575198042999669e-05,
+  "obj_p90": 0.00011910101347208106,
+  "class_true_median_rank": 5.0,
+  "class_true_top1": 0.058823529411764705,
+  "weight_mape": 2.2411946869342043,
+  "score": -0.606380905909031
+ },
+ "conclusion": "No layout is judged solely by the composite score; inspect whether any has obj>=0.5 and class_top1>0.5. The standard+weight-last layout is reported for reference."
+}

@@ -8,7 +8,10 @@
   原始权重：https://github.com/Wye-Foundation/Fishial-Fish-Identification
   本项目将其 TorchScript 权重导出为 ONNX（fp16）用于浏览器推理。
 - **Fishial ConvNeXt-Tiny v9.2 鱼种分类**（`models/fishial-cls-v9.2-fp16.onnx` + labels）：
-  来自 Fishial v9.2 公开权重（Wye Foundation，MIT License），639 类；本项目做 EMA 参数合并并导出 ONNX fp16，仅用于浏览器 top-k 候选；低置信不自动接受。
+  来自 Fishial v9.2 公开权重（Wye Foundation，MIT License），639 类；本项目做 EMA 参数合并并导出 ONNX fp16。
+  官方 v9.2 包的默认主路径是 embedding 与 `database.pt` 的近邻检索，并行 FC/ArcFace 是补充；本站 ONNX 是 `fc_parallel` logits。
+  官方包/权重/数据库/标签的来源与 SHA-256 见 `validation/fishial-v92-provenance.json`；三条路径的独立对比见
+  `validation/fishial-classifier-comparison.json`（海鲈 15 裁图：检索 1/15、官方 FC 9/15、本站 ONNX 8/15；Ifremer 49 裁图：三者均 0/49）。
 - **FishSizing 分割模型**（`fish-seg.onnx`）：来自 FishSizing 项目公开权重，用于水下小目标 fallback。
 - **长重参数 W = a·L^b**：FishBase 贝叶斯估计（Froese, Thorson & Reyes Jr. 2014,
   doi:10.1111/jai.12299，FishBase Ref 93245）；逐种参数与适用体长见 `lwr-data.js` / `upload-infer.js`。
@@ -24,14 +27,23 @@
   数据集标注含 *Trachurus trachurus*、*Sardina pilchardus*、*Engraulis encrasicolus*；标注 CSV 与模型预测分开保存，未喂给模型。
   该片段没有物理尺度、体长或体重真值，因此只展示检测、跟踪与自动鱼种，不显示体重。
 
-## 首页场景二：FDWE 估重对照
+## 首页场景一（默认）：FDWE 自动鱼种 + 逐鱼估重
 
 - **`assets/fdwe/*.jpg`、`assets/fdwe/scene-fdwe.json`**：FDWE（Fish Detection and Weight Estimation），
   Wageningen University & Research，**CC BY 4.0**。
   DOI: https://doi.org/10.4121/a6d5a40e-0358-47cf-9ec1-335df0e4a3c3
   作者：Sokolova et al. (2023), ICES Journal of Marine Science 80(7):1911, doi:10.1093/icesjms/fsad118。
-  修改说明：测试集随机抽样 10 张，缩放为 900 px 宽、JPEG 重编码；轮廓、估重与区间由本站 FishCore 离线计算。
-  随机种子 20261207，抽样过程见方法页。
+  修改说明：官方 test 划分的 10 张图，缩放为 900 px 宽、JPEG 重编码。自动流程使用 Fishial 检测框与 Fishial v9.2 639 维 logits，
+  再由本项目在 FDWE train+val 上拟合的 9 类线性鱼种头与 log 体重头给出逐鱼结果；真值鱼种/实称只用于评分。
+  拟合与评估脚本：`tools/export_fdwe_heads.py`、`tools/eval_fdwe_e2e.py`；指标见 `validation/round4-report.json`。
+- **`fdwe-heads.js`**：上述线性头的系数、域说明、残差与独立 test 指标；不是 FDWE 作者发布的 `Detection-Weight2.pt`。
+- **`direct-weight-data.js`**：仅在 FDWE 固定机位域使用的“物种×框宽高”几何对照基线；不用于任意场景。
+- **官方 FDWE `Detection-Weight2.pt` 诊断**：`validation/fdwe-checkpoint-diagnostic.json`。发布的权重在本项目独立加载/推理下
+  不能复现论文行为（常量图高置信度输出、GT 锚点低分、BN 计数器全为 1），因此没有把它当作已恢复的模型。
+
+## 首页场景二：Ifremer / FishTrack23 真实视频
+
+见上节“首页真实主视频”。该片段没有物理尺度、体长或体重真值，只展示检测、跟踪与鱼种候选。
 
 ## 首页场景三：合成参照物视频
 
@@ -52,6 +64,36 @@
   修改说明：截取 `2019-02-22_22-22-16to2019-02-22_22-22-27_1.avi`，缩放为 960×540，转码为 MP4/WebM；
   检测与轨迹由本站 FishCore 逐帧计算。该数据集无体长、体重真值，本场景不显示体重。
   本改编作品按 **CC BY-SA 4.0** 共享。
+
+## 离线诊断与目标域训练（不进入用户推理）
+
+- **Ifremer 竹荚鱼 0/49 根因诊断**：`validation/ifremer-zero49-diagnostic.json`、`ifremer-zero49-montage.jpg`。
+  只用 GT 框构建评估裁图；预测不读取真值。结论：FC top1 0/100、top5 8/100，错误集中于鲹科/鲭科近缘种；
+  原图分辨率只改善中位排名，不改善 top1；Sardina/Engraulis 不在 639 类词表且检索库无 embedding。
+- **Ifremer 同会话目标域线性头**：`validation/ifremer-targeted-training.json`、`ifremer-heads.js`。
+  按轨迹切分（训练 <55 s、验证 55–60 s、测试 60–70 s，无轨迹跨切分），只用 Fishial logits 训练；
+  基准 top1 0/353，目标头 top1 90.4%、自动接受 precision 98.6% / coverage 78.2%。**同会话，不是跨会话泛化，未接入站点。**
+- **身份指标**：`validation/ifremer-identity-report.json`。预计算场景 vs 标注轨迹，IDF1 30.1%、MOTA 9.1%、53 IDSW。
+- **FDWE 批次误差分解**：`validation/fdwe-error-decomposition.json`。漏检 89.3 g/批、误检 29.4 g、匹配误差 +0.39 g。
+- **FDWE 权重原生输出诊断**：`validation/fdwe-checkpoint-diagnostic.json`、`fdwe-layout-search.json`。
+  110 种通道布局均未出现训练好的检测器行为；该发布权重未接入。
+
+## 公开真实视频证据包（2026-12-09）
+
+- `fishfish-public-data-evidence.zip`：两段真实视频、FishVIS 80 帧与窗口标注、GRIIDC 表格/TXT、Rockfish 四张 CSV、killifish 预览配对与下载脚本。包内 `SHA256SUMS.json` 可核验。
+- FishVIS：Zenodo 21682300 v1.02，CC BY 4.0；10 s 窗口 2532–2611，80 帧，7 鱼种 + 1 鱿鱼。视频 SHA-256 `975c9382...6656`。
+- GRIIDC：R6.x804.000:0048，DOI 10.7266/P99AAVCN，CC0；原片 `GOPR0080.MP4` SHA-256 `7e2f883e...56d1`；15 s 样例 SHA-256 `cfba3187...e7da`；参考总重 5473.6 g 来自同批实称组均值。
+- Rockfish：Dryad 10.5061/dryad.ghx3ffbnk，CC0；四张作者 CSV 已核验；视频文件尚未取得（file_stream 403）。
+- killifish：Dryad 10.5061/dryad.xwdbrv1pt，CC0；预览 15 个体/30 段；完整视频 14 GB 尚未取得（403）。
+- 用途：真实视频展示、参考标签/长度评估、计数/总量基线；不得把官方标签或参考总重写入推理。
+
+## 外部独立验证：Smartbay / DIGI4ECO
+
+- Zenodo record 20398591，DOI 10.5281/zenodo.20398591，文件 `digi4eco_smartbay_labels_v115i.zip`，
+  381,784,184 bytes，MD5 `4fe57259298db187f4a46d1719a8e68f`，**CC BY 4.0**。
+- 用途：仅作外部分类/未知种验证；该数据集没有逐鱼重量或完整轨迹真值，不能用于重量/总量验收。
+- 本项目使用其 test 划分的 T. trachurus 298 个框和 19 类非目标鱼 298 个框；训练主模型未使用该测试集。
+- 详细结果：`validation/smartbay-classification-external.json`、`smartbay-rejection-calibration.json`。
 
 ## 方法验证用数据（不上首页）
 
