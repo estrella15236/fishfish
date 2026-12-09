@@ -1,0 +1,67 @@
+{
+  "generatedAt": "2026-12-09",
+  "protocol": "Grouped (bucket/date) cross-validation for rockfish length-weight; fixed FishVIS train/val/test splits for the target-domain head; FDWE metrics carried over from R4 unchanged.",
+  "rockfish_by": {
+    "task": "per-fish weight from measured total length (TL) for Sebastes melanops / S. flavidus",
+    "truth": "Fish_Measurement_Data_Final.csv; 208 Black records across 68 date×bucket groups; 12 Yellowtail records across 9 groups",
+    "baselines": {
+      "constant_train_mean_black": { "grouped_cv_mape": 0.4078, "n": 208, "mean_weight_g": 1.389, "sd_g": 0.687 },
+      "length_weight_black": {
+        "formula": "W_g = 0.010128 * TL_cm^2.9593",
+        "n": 208, "buckets": 68, "r2": 0.8926, "sigma_log_residual": 0.1425,
+        "in_sample_mape": 0.1127, "grouped_bucket_cv_mape": 0.1159,
+        "relative_improvement_vs_constant": 0.7158
+      },
+      "length_weight_yellowtail": {
+        "formula": "W_g = 0.012812 * TL_cm^2.8308",
+        "n": 12, "buckets": 9, "r2": 0.9555, "sigma_log_residual": 0.0973,
+        "in_sample_mape": 0.0838, "grouped_cv_mape": 0.1077,
+        "note": "tiny sample; reported but not used for auto output decisions"
+      }
+    },
+    "demo_video_check": {
+      "video": "20150630_AM_Bucket1.m4v (BY, dev/demo only)",
+      "roster": [{ "individual_id": 2, "length_mm": 57.5, "weight_g": 1.71, "pred_g": 1.793 },
+                 { "individual_id": 1, "length_mm": 49.3, "weight_g": 1.2, "pred_g": 1.137 }],
+      "predicted_total_g": 2.93,
+      "true_total_g": 2.91,
+      "ape": 0.0069,
+      "caveat": "This check feeds the roster's measured lengths into the LWR. It validates the weight model, not the video measurement; pixel length and scale are still needed for an end-to-end prediction."
+    },
+    "direct_fixed_camera": {
+      "status": "not delivered",
+      "reason": "A fixed-camera direct weight model needs a target-domain detector to produce stable boxes. Fishial is out of domain on this material; the R5 detection audit found 1/2 verified fish at t=10 only at score 0.02 with 8 false positives (precision ~11%)."
+    }
+  },
+  "fishvis_head": {
+    "training": "759 objects batch_01–02; validation 356 batch_03; test 392 batch_04, evaluated once",
+    "selected_C": 1.0,
+    "val_top1": 0.6732,
+    "test_top1": 0.8711,
+    "test_macro_f1": 0.6122,
+    "auto_accept_precision_target": 0.95,
+    "best_val_precision_any_threshold": 0.8978,
+    "auto_accept": false,
+    "unknown_test_n": 4,
+    "unknown_test_false_accept_rate": 0.0,
+    "video_window_check": { "window": "FishVIS 10 s, 80 frames", "tracks_vs_reference": "15 matched tracks", "top1_correct": 12, "top1_accuracy": 0.8, "auto_accepted": 0 },
+    "comparison": "The previous general Fishial v9.2 top-1 on the same tracks was 0/15 with scientific-name mapping; the target-domain head is a real improvement but still short of the auto-accept rule."
+  },
+  "fdwe_reference": {
+    "source": "validation/round4-report.json (unchanged this round)",
+    "gt_box_weight_mape": 0.2299,
+    "gt_box_species_top1": 0.9137,
+    "end_to_end_weight_mape_matched": 0.2695,
+    "end_to_end_detection_recall": 0.5838,
+    "end_to_end_batch_mae_rel": 0.2844
+  },
+  "griidc_reference": {
+    "source": "validation/griidc-analysis.json (unchanged this round)",
+    "reference_count": 16,
+    "reference_total_g": 5473.6,
+    "median_detected_4x4": 12,
+    "fixed_mean_total_g": 4105.2,
+    "fixed_mean_ape": -0.25,
+    "note": "morphometric weight is not usable in this scene; the fixed-mean baseline remains the only honest reference."
+  }
+}

@@ -276,11 +276,11 @@
     } else if (state.scene.id === "fishvis") {
       const tracks = d.tracks || [];
       const matched = tracks.filter(t => t.refSpecies).length;
-      const map = {"European flounder":"Platichthys flesus","European plaice":"Pleuronectes platessa","Atlantic cod":"Gadus morhua","Whiting":"Merlangius merlangus","European hake":"Merluccius merluccius","Common dab":"Limanda limanda","Atlantic herring":"Clupea harengus","European squid":"Loligo vulgaris"};
-      const correct = tracks.filter(t => t.refSpecies && t.speciesTop5 && t.speciesTop5[0] && t.speciesTop5[0].name === map[t.refSpecies]).length;
+      const correct = tracks.filter(t => t.refSpecies && t.fishvisHead && t.fishvisHead.name === t.refSpecies).length;
+      const accepted = tracks.filter(t => t.fishvisHead && t.fishvisHead.accepted).length;
       const refSpecies = [...new Set((d.frames || []).flatMap(fr => (fr.reference || []).map(r => r.species)))];
       status = "MODEL vs REF"; cls = "bg-violet-50 text-violet-700 border-violet-200";
-      html = kv("帧 / 模型轨迹 / 官方对象", `${d.frames.length} / ${tracks.length} / 14`) + kv("官方鱼种 / 鱿鱼", `${refSpecies.filter(x => x !== "European squid").length} / ${refSpecies.includes("European squid") ? 1 : 0}`) + kv("参考匹配 / 模型 Top-1 正确", `${matched} / ${correct}`) + kv("模型自动接受鱼种", "0（支持矩阵未覆盖）") + kv("重量", "无重量真值 / 无物理尺度，不输出模型体重") + `<p class="text-[11px] text-slate-500 leading-relaxed pt-1">官方标签只作参考层；模型物种候选显示在框上。该窗口用于多物种展示，不是随机准确率测试集。</p>`;
+      html = kv("帧 / 模型轨迹 / 官方对象", `${d.frames.length} / ${tracks.length} / 14`) + kv("官方鱼种 / 鱿鱼", `${refSpecies.filter(x => x !== "European squid").length} / ${refSpecies.includes("European squid") ? 1 : 0}`) + kv("参考匹配 / R5 头 Top-1 正确", `${matched} / ${correct}`) + kv("自动接受 / 覆盖", `${accepted} / ${matched ? pct(accepted / matched) : "—"}（阈值下精度未达 95%）`) + kv("重量", "无重量真值 / 无物理尺度，不输出模型体重") + `<p class="text-[11px] text-slate-500 leading-relaxed pt-1">R5 目标域头（batch_01–02 训练，batch_04 一次测试 Top-1 87.1%）替代原通用分类；自动接受门槛未达 95%，只显示候选。该窗口是展示，不是随机准确率测试集。</p>`;
     } else if (state.scene.id === "synthetic") {
       const t = (d.tracks || [])[0];
       status = "PASS"; cls = "bg-emerald-50 text-emerald-700 border-emerald-200";
@@ -334,9 +334,10 @@
       return;
     }
     if (state.scene.id === "fishvis") {
-      const sp = f.species, top = sp ? `${sp.name} ${pct(sp.prob)}` : "未分类";
-      badge.textContent = "REFERENCE ONLY"; badge.className = "px-2.5 py-1 rounded-md text-xs font-mono font-bold bg-violet-50 text-violet-700 border border-violet-200";
-      body.innerHTML = `<div><div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">轨迹 #${f.trackId}</div><div class="font-semibold text-slate-900 text-sm">模型候选：${esc(top)}</div><div class="text-[11px] text-slate-500">未自动接受；不支持类/低置信保留候选</div></div>
+      const hv = f.fishvisHead;
+      const sp = f.species, top = hv ? `${hv.name} ${pct(hv.prob)}` : (sp ? `${sp.name} ${pct(sp.prob)}` : "未分类");
+      badge.textContent = hv && hv.accepted ? "AUTO" : "CANDIDATE"; badge.className = "px-2.5 py-1 rounded-md text-xs font-mono font-bold bg-violet-50 text-violet-700 border border-violet-200";
+      body.innerHTML = `<div><div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">轨迹 #${f.trackId}</div><div class="font-semibold text-slate-900 text-sm">R5 头候选：${esc(top)}</div><div class="text-[11px] text-slate-500">${hv && hv.accepted ? "达到接受阈值" : "未达自动接受阈值；保留候选"}</div></div>
         ${kv("官方参考鱼种", f.refSpecies || "未匹配")}
         ${kv("官方参考长度", f.refLengthMm != null ? fmt(f.refLengthMm, 1) + " mm" : "—")}
         ${kv("模型-参考框 IoU", f.refIou != null ? fmt(f.refIou, 3) : "—")}

@@ -1,0 +1,292 @@
+{
+  "commit": "working-tree",
+  "cases": [
+    {
+      "id": "B01_pipeline_loads_and_reports_classifier_failure",
+      "pass": true,
+      "observed": {
+        "ensureClassifier": 1,
+        "classifyDet": 0,
+        "status": "整段完成：2 个实体，0 个可估重；处理 8/8 帧（4.0 fps）；分类模型不可用：stub-classifier-load-error"
+      }
+    },
+    {
+      "id": "B02_quality_check_uses_actual_index",
+      "pass": true,
+      "observed": {
+        "qualityIndices": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "entities": 2
+      }
+    },
+    {
+      "id": "B03_blocked_measurement_has_no_weight",
+      "pass": true,
+      "observed": {
+        "weight": null,
+        "badge": "BLOCKED",
+        "summary": {
+          "frames": 1,
+          "entities": 1,
+          "observedEntityCount": 1,
+          "confirmedEntityCount": 1,
+          "weighedEntityCount": 0,
+          "pendingEntityCount": 1,
+          "weighed": 0,
+          "pending": 1,
+          "observedWeightCoverage": 0,
+          "subtotal": null,
+          "estimatedSubtotalG": null,
+          "complete": null,
+          "estimatedTotalG": null,
+          "status": "partial",
+          "countSemantics": "closed_container_entities",
+          "pendingReasons": {
+            "geometry_blocked": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "B04_all_blocked_frames_not_aggregated",
+      "pass": true,
+      "observed": {
+        "blocked": 8,
+        "mms": [],
+        "summary": {
+          "frames": 8,
+          "entities": 1,
+          "observedEntityCount": 1,
+          "confirmedEntityCount": 1,
+          "weighedEntityCount": 0,
+          "pendingEntityCount": 1,
+          "weighed": 0,
+          "pending": 1,
+          "observedWeightCoverage": 0,
+          "subtotal": null,
+          "estimatedSubtotalG": null,
+          "complete": null,
+          "estimatedTotalG": null,
+          "status": "partial",
+          "countSemantics": "closed_container_entities",
+          "pendingReasons": {
+            "species_not_accepted": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "B05_scale_revision_invalidates_derived_values",
+      "pass": true,
+      "observed": {
+        "before": 85.0702724251596,
+        "scaleAfter": null,
+        "lengthAfter": null,
+        "summary": {
+          "frames": 1,
+          "entities": 1,
+          "observedEntityCount": 1,
+          "confirmedEntityCount": 1,
+          "weighedEntityCount": 0,
+          "pendingEntityCount": 1,
+          "weighed": 0,
+          "pending": 1,
+          "observedWeightCoverage": 0,
+          "subtotal": null,
+          "estimatedSubtotalG": null,
+          "complete": null,
+          "estimatedTotalG": null,
+          "status": "partial",
+          "countSemantics": "closed_container_entities",
+          "pendingReasons": {
+            "no_physical_scale": 1,
+            "no_weight_model": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "B06_manual_species_recomputes_total",
+      "pass": true,
+      "observed": {
+        "oldWeight": 85.0702724251596,
+        "changedWeight": 107.13820115317857,
+        "summary": {
+          "frames": 1,
+          "entities": 1,
+          "observedEntityCount": 1,
+          "confirmedEntityCount": 1,
+          "weighedEntityCount": 1,
+          "pendingEntityCount": 0,
+          "weighed": 1,
+          "pending": 0,
+          "observedWeightCoverage": 1,
+          "subtotal": 107.13820115317857,
+          "estimatedSubtotalG": 107.13820115317857,
+          "complete": 107.13820115317857,
+          "estimatedTotalG": 107.13820115317857,
+          "status": "complete",
+          "countSemantics": "closed_container_entities",
+          "pendingReasons": {}
+        },
+        "replacement": "Sparus aurata"
+      }
+    },
+    {
+      "id": "B07_seek_restores_matching_frame",
+      "pass": true,
+      "observed": {
+        "videoTime": 1.875,
+        "displayTime": 0,
+        "detTimes": [
+          1.875
+        ]
+      }
+    },
+    {
+      "id": "direct_weight_grams_and_experimental",
+      "pass": true,
+      "observed": {
+        "W": 1000,
+        "lo": 716.9991230641783,
+        "hi": 1394.7018452775574,
+        "lw": null,
+        "method": "fixed_camera_regression",
+        "status": "experimental"
+      }
+    },
+    {
+      "id": "species_acceptance_independent_of_lwr",
+      "pass": true,
+      "observed": {
+        "name": "Trachurus trachurus",
+        "prob": 0.9,
+        "margin": 0.89,
+        "accepted": true,
+        "supported": false,
+        "weightEligible": false,
+        "support": {
+          "autoAccept": true,
+          "minProb": 0.05,
+          "minMargin": 1.7
+        },
+        "supportStatus": "validated_auto",
+        "scoreMeaning": "raw_softmax",
+        "modelVersion": "fishial-cls-v9.2-fc",
+        "top": [
+          {
+            "name": "Trachurus trachurus",
+            "prob": 0.9
+          },
+          {
+            "name": "Other",
+            "prob": 0.01
+          }
+        ]
+      }
+    },
+    {
+      "id": "B08_time_based_frame_scheduler",
+      "pass": true,
+      "observed": {
+        "s15": 60,
+        "s30": 60,
+        "s60": 120,
+        "policy": "dur<=20s:4fps;long:2fps;cap=240"
+      }
+    },
+    {
+      "id": "B09_direct_weight_without_physical_scale",
+      "pass": true,
+      "observed": {
+        "mass": {
+          "g": 1000,
+          "lo": 716.9991230641783,
+          "hi": 1394.7018452775574,
+          "status": "valid",
+          "method": "fixed_camera_regression",
+          "modelVersion": "test-direct-r5",
+          "domain": "test-profile",
+          "captureProfileId": "test-profile",
+          "reasons": []
+        },
+        "length": {
+          "mm": null,
+          "definition": "TL",
+          "source": "none",
+          "status": "unavailable",
+          "reason": "no_physical_scale",
+          "calibrationId": null,
+          "calibrationRevision": null,
+          "valueMm": null
+        }
+      }
+    },
+    {
+      "id": "B10_observation_level_calibration",
+      "pass": true,
+      "observed": {
+        "length": {
+          "mm": 200,
+          "definition": "TL",
+          "source": "none",
+          "status": "valid",
+          "reason": null,
+          "calibrationId": "cal-1",
+          "calibrationRevision": 1,
+          "valueMm": 200
+        }
+      }
+    },
+    {
+      "id": "B11_summary_unique_active_entities",
+      "pass": true,
+      "observed": {
+        "frames": 5,
+        "entities": 2,
+        "observedEntityCount": 2,
+        "confirmedEntityCount": 2,
+        "weighedEntityCount": 2,
+        "pendingEntityCount": 0,
+        "weighed": 2,
+        "pending": 0,
+        "observedWeightCoverage": 1,
+        "subtotal": 20,
+        "estimatedSubtotalG": 20,
+        "complete": 20,
+        "estimatedTotalG": 20,
+        "status": "complete",
+        "countSemantics": "closed_container_entities",
+        "pendingReasons": {}
+      }
+    },
+    {
+      "id": "B12_two_simultaneous_fish_two_entities",
+      "pass": true,
+      "observed": {
+        "entities": 2
+      }
+    },
+    {
+      "id": "B13_model_manifest_versions_and_hashes",
+      "pass": true,
+      "observed": {
+        "bundleVersion": "r5-2026-12-09",
+        "models": [
+          "detector",
+          "segmenter",
+          "classifier"
+        ]
+      }
+    }
+  ],
+  "allPassed": true
+}

@@ -35,6 +35,13 @@
      "prob": 0.02474994957447052
     }
    ],
+   "fishvisHead": {
+    "name": "European plaice",
+    "sci": "Pleuronectes platessa",
+    "prob": 0.6298232078552246,
+    "accepted": false,
+    "modelVersion": "fishvis-head-r5-20261209"
+   },
    "refSpecies": "European flounder",
    "refLengthMm": 304.0,
    "refIou": 0.9651957431417141
@@ -74,6 +81,13 @@
      "prob": 0.026331769302487373
     }
    ],
+   "fishvisHead": {
+    "name": "European hake",
+    "sci": "Merluccius merluccius",
+    "prob": 0.9979860782623291,
+    "accepted": false,
+    "modelVersion": "fishvis-head-r5-20261209"
+   },
    "refSpecies": "European hake",
    "refLengthMm": 308.0,
    "refIou": 0.9327280795670706
@@ -113,6 +127,13 @@
      "prob": 0.03877722844481468
     }
    ],
+   "fishvisHead": {
+    "name": "Atlantic cod",
+    "sci": "Gadus morhua",
+    "prob": 0.9993522763252258,
+    "accepted": false,
+    "modelVersion": "fishvis-head-r5-20261209"
+   },
    "refSpecies": "Atlantic cod",
    "refLengthMm": 298.0,
    "refIou": 0.9668404894521789
@@ -152,6 +173,13 @@
      "prob": 0.02260264754295349
     }
    ],
+   "fishvisHead": {
+    "name": "Whiting",
+    "sci": "Merlangius merlangus",
+    "prob": 0.9998065829277039,
+    "accepted": false,
+    "modelVersion": "fishvis-head-r5-20261209"
+   },
    "refSpecies": "Whiting",
    "refLengthMm": 232.0,
    "refIou": 0.9674171272981665
@@ -191,6 +219,13 @@
      "prob": 0.023129738867282867
     }
    ],
+   "fishvisHead": {
+    "name": "Atlantic cod",
+    "sci": "Gadus morhua",
+    "prob": 0.6049802899360657,
+    "accepted": false,
+    "modelVersion": "fishvis-head-r5-20261209"
+   },
    "refSpecies": "Atlantic cod",
    "refLengthMm": 226.0,
    "refIou": 0.9331106933987852
@@ -230,6 +265,13 @@
      "prob": 0.027067342773079872
     }
    ],
+   "fishvisHead": {
+    "name": "European plaice",
+    "sci": "Pleuronectes platessa",
+    "prob": 0.9300225377082825,
+    "accepted": false,
+    "modelVersion": "fishvis-head-r5-20261209"
+   },
    "refSpecies": "European plaice",
    "refLengthMm": 174.0,
    "refIou": 0.8743985396110469
@@ -269,6 +311,13 @@
      "prob": 0.016734305769205093
     }
    ],
+   "fishvisHead": {
+    "name": "European squid",
+    "sci": "Loligo vulgaris",
+    "prob": 0.9491817355155945,
+    "accepted": false,
+    "modelVersion": "fishvis-head-r5-20261209"
+   },
    "refSpecies": "European squid",
    "refLengthMm": 181.0,
    "refIou": 0.6404858042864022
@@ -308,6 +357,13 @@
      "prob": 0.010327585972845554
     }
    ],
+   "fishvisHead": {
+    "name": "European plaice",
+    "sci": "Pleuronectes platessa",
+    "prob": 0.778300404548645,
+    "accepted": false,
+    "modelVersion": "fishvis-head-r5-20261209"
+   },
    "refSpecies": "European plaice",
    "refLengthMm": 187.0,
    "refIou": 0.9609761064382978
@@ -347,6 +403,13 @@
      "prob": 0.017585495486855507
     }
    ],
+   "fishvisHead": {
+    "name": "European plaice",
+    "sci": "Pleuronectes platessa",
+    "prob": 0.9352198839187622,
+    "accepted": false,
+    "modelVersion": "fishvis-head-r5-20261209"
+   },
    "refSpecies": "European plaice",
    "refLengthMm": 201.0,
    "refIou": 0.9723678261435517
@@ -386,6 +449,13 @@
      "prob": 0.022314980626106262
     }
    ],
+   "fishvisHead": {
+    "name": "Common dab",
+    "sci": "Limanda limanda",
+    "prob": 0.6431378126144409,
+    "accepted": false,
+    "modelVersion": "fishvis-head-r5-20261209"
+   },
    "refSpecies": "Common dab",
    "refLengthMm": 196.0,
    "refIou": 0.9363990168227104
@@ -425,6 +495,13 @@
      "prob": 0.0317215695977211
     }
    ],
+   "fishvisHead": {
+    "name": "Atlantic herring",
+    "sci": "Clupea harengus",
+    "prob": 0.9519493579864502,
+    "accepted": false,
+    "modelVersion": "fishvis-head-r5-20261209"
+   },
    "refSpecies": "Atlantic herring",
    "refLengthMm": 144.0,
    "refIou": 0.9074906051486805
@@ -464,6 +541,13 @@
      "prob": 0.012088748626410961
     }
    ],
+   "fishvisHead": {
+    "name": "European plaice",
+    "sci": "Pleuronectes platessa",
+    "prob": 0.9963437914848328,
+    "accepted": false,
+    "modelVersion": "fishvis-head-r5-20261209"
+   },
    "refSpecies": "European plaice",
    "refLengthMm": 183.0,
    "refIou": 0.9267210911202526
@@ -503,6 +587,13 @@
      "prob": 0.009230908937752247
     }
    ],
+   "fishvisHead": {
+    "name": "Norway lobster",
+    "sci": "Nephrops norvegicus",
+    "prob": 0.6938691735267639,
+    "accepted": false,
+    "modelVersion": "fishvis-head-r5-20261209"
+   },
    "refSpecies": "European flounder",
    "refLengthMm": 304.0,
    "refIou": 0.7676525535063128
@@ -542,6 +633,13 @@
      "prob": 0.0109905656427145
     }
    ],
+   "fishvisHead": {
+    "name": "Common dab",
+    "sci": "Limanda limanda",
+    "prob": 0.9560357928276062,
+    "accepted": false,
+    "modelVersion": "fishvis-head-r5-20261209"
+   },
    "refSpecies": "European plaice",
    "refLengthMm": 290.0,
    "refIou": 0.962518076529746
@@ -581,6 +679,13 @@
      "prob": 0.040791019797325134
     }
    ],
+   "fishvisHead": {
+    "name": "European flounder",
+    "sci": "Platichthys flesus",
+    "prob": 0.4978070855140686,
+    "accepted": false,
+    "modelVersion": "fishvis-head-r5-20261209"
+   },
    "refSpecies": "European flounder",
    "refLengthMm": 230.0,
    "refIou": 0.9444605921129511
@@ -620,6 +725,13 @@
      "prob": 0.017426349222660065
     }
    ],
+   "fishvisHead": {
+    "name": "European squid",
+    "sci": "Loligo vulgaris",
+    "prob": 0.48215460777282715,
+    "accepted": false,
+    "modelVersion": "fishvis-head-r5-20261209"
+   },
    "refSpecies": null,
    "refLengthMm": null,
    "refIou": null

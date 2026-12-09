@@ -15,8 +15,9 @@
     file: null, kind: null, img: null, dets: [], selected: -1,
     scale: null, scaleSource: null, calibVersion: 0, manual: [],
     entities: [], sample: [], busy: false, playing: false, summary: null,
-    task: 0, display: null, lastFrameT: 0, frames: [],
-    classifierError: null, pipelineError: null, analyzed: false, speciesStatus: ""
+    task: 0, display: null, lastFrameT: 0, frames: [], timeline: [],
+    classifierError: null, pipelineError: null, analyzed: false, speciesStatus: "",
+    run: null, openObs: 0
   };
   const fmt = (v, n = 1) => v == null || !isFinite(v) ? "—" : Number(v).toFixed(n);
   const pct = v => v == null || !isFinite(v) ? "—" : (v * 100).toFixed(1) + "%";
@@ -25,6 +26,39 @@
   const status = msg => { $("#uw-status").textContent = msg; };
   const median = a => { if (!a || !a.length) return null; const b = [...a].sort((x, y) => x - y), m = Math.floor(b.length / 2); return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
   const domain = () => { const el = $("#uw-domain"); return el && el.value ? el.value : "general"; };
+
+  // R5 scheduling policy. The old controller stopped at 12 frames; now the
+  // number of processed frames follows wall-clock time and a declared policy.
+  const RUN = {
+    policyVersion: "r5-time-v1",
+    shortSec: 20, shortFps: 4, longFps: 2,
+    minFrames: 6, maxFrames: 240,
+    confirmHits: 3, lostToleranceSec: 3.0, matchIoU: 0.05
+  };
+  function planFrameTimes(dur) {
+    const d = Math.max(0.04, Number(dur) || 0.04);
+    const fps = d <= RUN.shortSec ? RUN.shortFps : RUN.longFps;
+    let n = Math.max(RUN.minFrames, Math.round(d * fps));
+    n = Math.min(n, RUN.maxFrames, Math.max(1, Math.floor(d * 30)));
+    const times = [];
+    for (let k = 0; k < n; k++) times.push((k + 0.5) * d / n);
+    return { times, step: d / n, fps: n / d, policy: `dur<=${RUN.shortSec}s:${RUN.shortFps}fps;long:${RUN.longFps}fps;cap=${RUN.maxFrames}` };
+  }
+  function boxIoU(a, b) {
+    const ix = Math.max(0, Math.min(a.x2, b.x2) - Math.max(a.x1, b.x1));
+    const iy = Math.max(0, Math.min(a.y2, b.y2) - Math.max(a.y1, b.y1));
+    const inter = ix * iy;
+    const ua = (a.x2 - a.x1) * (a.y2 - a.y1) + (b.x2 - b.x1) * (b.y2 - b.y1) - inter;
+    return ua > 0 ? inter / ua : 0;
+  }
+  function makeCalibration(scale) {
+    if (!scale || scale.mmPerPx == null || !(scale.mmPerPx > 0)) return null;
+    return { id: "cal-" + S.calibVersion, revision: S.calibVersion, mmPerPx: scale.mmPerPx, source: scale.source || S.scaleSource || "none", H: scale.H || null };
+  }
+  function captureProfile() {
+    const p = window.FISHFISH_CAPTURE_PROFILES;
+    return p && p[domain()] ? p[domain()] : null;
+  }
   function softmaxArr(a) {
     let m = -Infinity; for (const v of a) if (v > m) m = v;
     let s = 0; const e = new Float64Array(a.length);
@@ -50,6 +84,20 @@
       mass = { g: W, lo: W * Math.exp(-1.645 * sig), hi: W * Math.exp(1.645 * sig), status: accepted ? "valid" : "unavailable", method: "direct_regression", modelVersion: heads.modelVersion, domain: heads.domain, reasons: accepted ? [] : ["species_below_threshold"] };
     }
     return { species: heads.speciesNames[best], zh: heads.speciesZh[best], prob: p[best], accepted, mass, modelVersion: heads.modelVersion, domain: heads.domain };
+  }
+  function fishvisFromLogits(logits) {
+    const h = window.FISHFISH_FISHVIS_HEAD;
+    if (!h || !logits || logits.length !== h.featureDimension) return null;
+    const z = new Array(h.classes.length);
+    for (let k = 0; k < z.length; k++) {
+      let s = h.bias[k]; const row = h.coef[k];
+      for (let j = 0; j < logits.length; j++) s += row[j] * (logits[j] - h.mean[j]) / h.scale[j];
+      z[k] = s;
+    }
+    const p = softmaxArr(z); let best = 0;
+    for (let k = 1; k < p.length; k++) if (p[k] > p[best]) best = k;
+    const accepted = p[best] >= (h.acceptThreshold != null ? h.acceptThreshold : 1.01);
+    return { name: (h.sci && h.sci[best]) || h.classes[best], commonName: h.classes[best], prob: p[best], accepted, modelVersion: h.modelVersion };
   }
 
   function initSpecies() {
@@ -194,14 +242,16 @@
   function setDisplayFrame(idx) {
     const fr = S.frames[idx];
     if (!fr) return;
-    S.display = { canvas: fr.canvas, dets: fr.dets, t: fr.t };
-    S.dets = fr.dets; S.lastFrameT = fr.t;
-    S.selected = fr.dets.length ? 0 : -1;
+    S.display = null;
+    S.dets = []; S.selected = -1;   // never show the last frame's boxes on another time
+    S.lastFrameT = fr.t;
     video.currentTime = fr.t;
+    drawFrame();
   }
 
-  async function getScale(sourceCanvas) {
+  async function getScale(sourceCanvas, opts) {
     const mode = $("#uw-scale-mode").value;
+    const keep = !!(opts && opts.keepOnMiss);
     if (mode === "none") {
       S.scale = null; S.scaleSource = null;
       $("#uw-scale-info").textContent = "无尺度：只输出像素体长；重量待确认。";
@@ -215,6 +265,7 @@
     }
     const raw = $("#uw-marker").value.trim(), mm = Number(raw);
     if (!raw || !isFinite(mm) || mm <= 0) {
+      if (keep && S.scale) return S.scale;
       S.scale = null; S.scaleSource = null;
       $("#uw-scale-info").textContent = "请填写 ArUco 标定卡的实际边长（mm）；不确认尺寸不会输出绝对长度。";
       return null;
@@ -223,7 +274,14 @@
     const c2 = cv.getContext("2d", { willReadFrequently: true });
     const im = c2.getImageData(0, 0, cv.width, cv.height);
     const a = window.FishCore.findAruco(im, mm);
-    if (!a) { S.scale = null; S.scaleSource = null; $("#uw-scale-info").textContent = "未检测到 ArUco；请换清晰画面或改用手动两点。"; return null; }
+    if (!a) {
+      // A fixed camera keeps its previously validated calibration when the
+      // marker is momentarily occluded; only an explicit user change clears it.
+      if (keep && S.scale && S.scale.source === "aruco") return S.scale;
+      if (keep && S.scale) return S.scale;
+      S.scale = null; S.scaleSource = null;
+      $("#uw-scale-info").textContent = "未检测到 ArUco；请换清晰画面或改用手动两点。"; return null;
+    }
     S.scale = { H: a.H, mmPerPx: a.mmPerPx, source: "aruco", version: S.calibVersion };
     S.scaleSource = "aruco";
     $("#uw-scale-info").textContent = `ArUco 四角单应：${fmt(a.mmPerPx, 4)} mm/px`;
@@ -238,6 +296,7 @@
   function measureDetection(d, idx, dets, scale) {
     d._q = qualityFor(d, idx, dets);
     d._blocked = d._q.some(x => x.level === "block");
+    d._cal = makeCalibration(scale);
     d._m = d.mask ? window.FishCore.measure(d, scale || null) : { lenPx: null, lenMm: null, method: "bbox-only", flags: [] };
     d._detIndex = idx;
     return d;
@@ -258,6 +317,10 @@
       const fd = (d._tr && d._tr.fdwe) || d._fdwe;
       if (fd) return { name: fd.species, prob: fd.prob, accepted: !!fd.accepted, manual: false, fdwe: true, top: null, scoreMeaning: "fdwe_linear_head", modelVersion: fd.modelVersion, zh: fd.zh };
     }
+    if (domain() === "fishvis") {
+      const fv = (d._tr && d._tr.fishvis) || d._fishvis;
+      if (fv) return { name: fv.name, zh: fv.commonName, prob: fv.prob, accepted: !!fv.accepted, manual: false, fishvis: true, top: null, scoreMeaning: "fishvis_head", modelVersion: fv.modelVersion };
+    }
     return d._sp || (d._tr && d._tr.sp) || null;
   }
 
@@ -267,17 +330,27 @@
   }
 
   function directMass(sp, bbox) {
-    const table = window.FISHFISH_DIRECT_WEIGHT; if (!table || !sp || !sp.name || !bbox) return null;
+    const prof = captureProfile();
+    const table = (prof && prof.directWeight) || window.FISHFISH_DIRECT_WEIGHT;
+    if (!table || !sp || !sp.name || !bbox) return null;
     const s = table.species && table.species[sp.name]; if (!s) return null;
-    const lw = Math.log(bbox.w), lh = Math.log(bbox.h), la = lw + lh;
+    // Geometry is normalised to the fixed-camera reference frame so a model
+    // trained on one resolution stays valid for another.
+    const refW = table.inputWidth || 1280, refH = table.inputHeight || 720;
+    const sx = refW / (canvas.width || refW), sy = refH / (canvas.height || refH);
+    const lw = Math.log(bbox.w * sx), lh = Math.log(bbox.h * sy), la = lw + lh;
     const z = (table.offset || 0) + (table.b1 || 0) * lw + (table.b2 || 0) * lh
       + (s.offset || 0) + (s.area || 0) * la;
     const W = Math.exp(z) * 1000.0; // coefficients predict log(kg); UI mass is grams
     const sig = Math.sqrt(Math.pow(s.sigmaRes || table.sigmaRes || 0.25, 2) + Math.pow(0.03, 2));
     return {
       W, lo: W * Math.exp(-1.645 * sig), hi: W * Math.exp(1.645 * sig),
-      method: "direct_regression", modelVersion: table.modelVersion || "fdwe-direct-v1",
-      domain: table.domain, source: s
+      method: "fixed_camera_regression",
+      modelVersion: table.modelVersion || "direct-v1",
+      domain: table.domain || (prof && prof.id) || null,
+      accepted: !!(table.validated || (prof && prof.validated)),
+      captureProfileId: prof ? prof.id : null,
+      source: s
     };
   }
 
@@ -285,19 +358,23 @@
     const sp = speciesFor(d);
     const blocked = !!d._blocked;
     const reasons = [];
-    if (sp && sp.name && !(sp.accepted || sp.manual)) {
+    const prof = captureProfile();
+    const agnostic = !!(prof && prof.directWeight && prof.directWeight.speciesAgnostic);
+    if (sp && sp.name && !(sp.accepted || sp.manual) && !agnostic) {
       return { g: null, status: "unavailable", method: "none", reasons: ["species_not_accepted"], species: sp };
     }
-    if (!sp || !sp.name) return { g: null, status: "unavailable", method: "none", reasons: ["species_unknown"], species: sp || null };
-    if (blocked) return { g: null, status: "blocked", method: "none", reasons: ["geometry_blocked"], species: sp };
+    if (!sp || !sp.name) {
+      if (!agnostic) return { g: null, status: "unavailable", method: "none", reasons: ["species_unknown"], species: sp || null };
+    }
+    if (blocked) return { g: null, status: "blocked", method: "none", reasons: ["geometry_blocked"], species: sp || null };
     const fd = (d._tr && d._tr.fdwe) || d._fdwe;
-    if (sp.fdwe && fd && domain() === "fdwe") {
+    if (sp && sp.fdwe && fd && domain() === "fdwe") {
       if (!fd.accepted) return { g: null, status: "unavailable", method: "none", reasons: ["species_below_threshold"], species: sp };
       const m = fd.mass || {};
       return { g: m.g, lo: m.lo, hi: m.hi, status: "valid", method: "direct_regression", modelVersion: m.modelVersion, domain: m.domain, reasons: [] };
     }
     const lenMm = d._m && d._m.lenMm != null ? d._m.lenMm : null;
-    const lw = (window.FISHFISH_LWR || []).find(x => x.sci === sp.name) || null;
+    const lw = sp && sp.name ? ((window.FISHFISH_LWR || []).find(x => x.sci === sp.name) || null) : null;
     const lenDef = lengthDefinition(d);
     if (blocked) reasons.push("geometry_blocked");
     if (lenMm == null) reasons.push("no_physical_scale");
@@ -316,17 +393,17 @@
     if (lenMm == null && !blocked) {
       const bbox = bboxDimsFor(d);
       const dm = directMass(sp, bbox);
-      if (dm) return { g: dm.W, lo: dm.lo, hi: dm.hi, status: "experimental", method: "direct_regression", modelVersion: dm.modelVersion, domain: dm.domain, reasons: [] };
+      if (dm) return { g: dm.W, lo: dm.lo, hi: dm.hi, status: dm.accepted ? "valid" : "experimental", method: dm.method, modelVersion: dm.modelVersion, domain: dm.domain, captureProfileId: dm.captureProfileId, reasons: dm.accepted ? [] : ["profile_not_validated"] };
       reasons.push("no_weight_model");
     } else if (lw && lenMm != null && reasons.length) {
       // invalid length for the available formula: do not silently produce a number
     } else if (!lw && lenMm != null && !blocked) {
       const bbox = bboxDimsFor(d);
       const dm = directMass(sp, bbox);
-      if (dm) return { g: dm.W, lo: dm.lo, hi: dm.hi, status: "experimental", method: "direct_regression", modelVersion: dm.modelVersion, domain: dm.domain, reasons: [] };
+      if (dm) return { g: dm.W, lo: dm.lo, hi: dm.hi, status: dm.accepted ? "valid" : "experimental", method: dm.method, modelVersion: dm.modelVersion, domain: dm.domain, captureProfileId: dm.captureProfileId, reasons: dm.accepted ? [] : ["profile_not_validated"] };
       reasons.push("no_weight_model");
     }
-    return { g: null, lo: null, hi: null, status: blocked ? "blocked" : "unavailable", method: "none", reasons: [...new Set(reasons)], species: sp, lengthDefinition: lenDef };
+    return { g: null, lo: null, hi: null, status: blocked ? "blocked" : "unavailable", method: "none", reasons: [...new Set(reasons)], species: sp || null, lengthDefinition: lenDef };
   }
 
   // Compatibility wrapper used by the old regression probe and the UI.
@@ -350,13 +427,19 @@
         scoreMeaning: sp.scoreMeaning || "raw_softmax",
         modelVersion: sp.modelVersion || "unknown"
       } : { scientificName: null, source: "unknown", decision: "unknown", score: null, scoreMeaning: "raw_softmax", modelVersion: "unknown" },
-      length: {
-        mm: d._blocked ? null : (m.lenMm != null ? m.lenMm : null),
-        definition: lengthDefinition(d),
-        source: S.scale ? (S.scale.source || "marker") : "none",
-        status: d._blocked ? "blocked" : (m.lenMm != null ? "valid" : "unavailable"),
-        calibrationVersion: S.scale ? String(S.calibVersion) : null
-      },
+      length: (() => {
+        const cal = d._cal || makeCalibration(S.scale);
+        return {
+          mm: d._blocked ? null : (m.lenMm != null ? m.lenMm : null),
+          definition: lengthDefinition(d),
+          source: cal ? cal.source : "none",
+          status: d._blocked ? "blocked" : (m.lenMm != null ? "valid" : "unavailable"),
+          reason: d._blocked ? "geometry_blocked" : (m.lenMm != null ? null : "no_physical_scale"),
+          calibrationId: cal ? cal.id : null,
+          calibrationRevision: cal ? cal.revision : null
+        };
+      })(),
+      detectionValid: !d._blocked,
       mass
     };
   }
@@ -381,7 +464,11 @@
     if (res.mass.g != null) html += kv("90% 区间", `${fmt(res.mass.lo, 0)} – ${fmt(res.mass.hi, 0)} g`);
     const spText = sp ? (sp.manual ? "人工修正" : sp.fdwe ? (sp.accepted ? "FDWE 线性头自动接受" : "FDWE 候选，低于 0.8") : sp.accepted ? "自动接受（支持矩阵）" : "候选，未接受") : "未知";
     html += kv("鱼种状态", spText);
-    html += kv("估重方法", res.mass.g != null ? (res.mass.method === "length_weight" ? "长重公式" : "直接回归（固定机位）") : "—");
+    html += kv("检测", res.detectionValid === false ? "几何无效" : "有效");
+    if (res.identityStatus) html += kv("身份", res.identityStatus);
+    if (res.length) html += kv("长度状态", res.length.status + (res.length.reason ? "（" + res.length.reason + "）" : ""));
+    html += kv("估重状态", res.mass.status + (res.mass.reasons && res.mass.reasons.length ? "（" + res.mass.reasons.join(", ") + "）" : ""));
+    html += kv("估重方法", res.mass.g != null ? (res.mass.method === "length_weight" ? "长重公式" : "固定机位直接回归") : "—");
     if (res.mass.g != null && res.mass.modelVersion) html += kv("模型版本", res.mass.modelVersion);
     if (res.mass.reasons && res.mass.reasons.length) html += kv("待确认原因", res.mass.reasons.join(", "));
     if (d._q && d._q.length) html += `<div class="pt-1 text-[10px] text-slate-500 leading-snug">${d._q.map(x => esc(x.text)).join("；")}</div>`;
@@ -406,52 +493,108 @@
   }
 
   function computeSummaryFromResults(results, frames) {
-    const weighed = results.filter(r => r.mass && (r.mass.status === "valid" || r.mass.status === "experimental") && r.mass.g != null).length;
-    const subtotal = weighed ? results.reduce((a, r) => a + (r.mass.g || 0), 0) : null;
-    const allValid = results.length > 0 && results.every(r => r.mass && r.mass.status === "valid" && r.mass.g != null);
+    // One entity contributes at most one stable weight. Entities that already
+    // ended or were superseded are not part of the current summary.
+    const seen = new Set(), ents = [];
+    for (const r of results) {
+      const key = r.entityId || ("anon-" + ents.length);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      if (r.active === false || r.identityStatus === "ended") continue;
+      ents.push(r);
+    }
+    const weighedResults = ents.filter(r => r.mass && (r.mass.status === "valid" || r.mass.status === "experimental") && r.mass.g != null);
+    const weighed = weighedResults.length;
+    const subtotal = weighed ? weighedResults.reduce((a, r) => a + r.mass.g, 0) : null;
+    const allValid = ents.length > 0 && ents.every(r => r.mass && r.mass.status === "valid" && r.mass.g != null);
+    const confirmed = ents.filter(r => !r.identityStatus || r.identityStatus === "confirmed" || r.identityStatus === "recovered").length;
     const reasons = {};
-    for (const r of results) for (const x of (r.mass && r.mass.reasons) || []) reasons[x] = (reasons[x] || 0) + 1;
+    for (const r of ents) for (const x of (r.mass && r.mass.reasons) || []) reasons[x] = (reasons[x] || 0) + 1;
     return {
-      frames, entities: results.length, weighed, pending: results.length - weighed,
-      subtotal, complete: allValid ? subtotal : null,
-      status: results.length && allValid ? "complete" : results.length ? "partial" : "empty",
+      frames, entities: ents.length,
+      observedEntityCount: ents.length,
+      confirmedEntityCount: confirmed,
+      weighedEntityCount: weighed,
+      pendingEntityCount: ents.length - weighed,
+      weighed, pending: ents.length - weighed,
+      observedWeightCoverage: ents.length ? weighed / ents.length : null,
+      subtotal, estimatedSubtotalG: subtotal,
+      complete: allValid ? subtotal : null,
+      estimatedTotalG: allValid ? subtotal : null,
+      status: ents.length && allValid ? "complete" : ents.length ? "partial" : "empty",
+      countSemantics: "closed_container_entities",
       pendingReasons: reasons
     };
   }
 
   function recomputeEntity(tr) {
-    const mms = [], bws = [], bhs = [];
-    for (const m of tr.measurements) {
-      if (m.d._blocked) continue;
-      const measured = window.FishCore.measure(m.d, S.scale || null);
-      m.lenMm = measured.lenMm; m.lenPx = measured.lenPx;
-      if (measured.lenMm != null) { mms.push(measured.lenMm); const bb = bboxDimsFor(m.d); if (bb) { bws.push(bb.w); bhs.push(bb.h); } }
+    const lens = [], bws = [], bhs = [];
+    let validObs = 0;
+    const obs = tr.observations || [];
+    for (const o of obs) {
+      // Each observation is measured with the calibration it was captured
+      // under, never with a later frame's S.scale.
+      const measured = o.detValid ? window.FishCore.measure(o.d, o.calibration || null) : null;
+      o.lenMm = measured ? measured.lenMm : null;
+      o.lenPx = measured ? measured.lenPx : null;
+      o.lengthStatus = o.lenMm != null ? "valid" : (o.detValid ? "unavailable" : "blocked");
+      o.lengthReason = o.lenMm != null ? null : (o.detValid ? "no_physical_scale" : "geometry_blocked");
+      if (o.detValid) {
+        validObs++;
+        const bb = bboxDimsFor(o.d); if (bb) { bws.push(bb.w); bhs.push(bb.h); }
+      }
+      if (o.lenMm != null) lens.push(o.lenMm);
     }
-    tr.mms = mms;
-    const lenMm = median(mms);
-    const bb = (bws.length && bhs.length) ? { w: median(bws), h: median(bhs), area: median(bws) * median(bhs) } : (tr.best ? bboxDimsFor(tr.best.box) : null);
+    const lenMm = median(lens);
+    tr.mms = lens;
+    tr.blocked = obs.length - validObs;
+    const detectionValid = validObs > 0;
+    const bb = (bws.length && bhs.length)
+      ? { w: median(bws), h: median(bhs), area: median(bws) * median(bhs) }
+      : (tr.best ? bboxDimsFor(tr.best.box) : null);
     const bestDet = tr.best ? tr.best.box : null;
     const pseudo = {
       _m: { lenMm, lenPx: bestDet ? (bestDet.x2 - bestDet.x1) : null },
-      _blocked: mms.length === 0,
+      _blocked: !detectionValid,           // geometry only; missing scale is separate
       _sp: tr.sp,
       _fdwe: tr.fdwe,
+      _fishvis: tr.fishvis,
       _tr: tr,
       _pseudo: true,
       _lenDef: bestDet ? lengthDefinition(bestDet) : "unvalidated",
+      _cal: tr.calibration || null,
       x1: 0, y1: 0, x2: bb ? bb.w : 0, y2: bb ? bb.h : 0
     };
-    // bboxDimsFor expects absolute coordinates; build a clean pseudo box.
     if (bb) { pseudo.x1 = 0; pseudo.y1 = 0; pseudo.x2 = bb.w; pseudo.y2 = bb.h; }
     const res = resultFor(pseudo);
+    // A confirmed fish that leaves the frame is still one observed individual;
+    // only never-confirmed tracks end as discarded.
+    const identityStatus = tr.hits >= RUN.confirmHits ? "confirmed" : (tr.state === "ended" ? "ended" : "tentative");
+    let lastCalObs = null;
+    for (const o of obs) if (o.calibration) lastCalObs = o;
     tr.result = {
-      entityId: "E" + tr.id, trackletIds: [tr.id], frames: tr.frames,
-      identityStatus: tr.frames >= 3 ? "confirmed" : "tentative",
+      runId: S.run ? S.run.runId : null,
+      entityId: "E" + tr.id,
+      trackletIds: tr.trackletIds.slice(),
+      frames: obs.length,
+      firstSeenSec: tr.firstT,
+      lastSeenSec: tr.lastT,
+      detectionValid,
+      identityStatus,
+      identityEvidence: { hits: tr.hits, tracklets: tr.trackletIds.length, missedFrames: tr.misses },
       species: res.species,
-      length: { ...res.length, mm: lenMm, status: mms.length ? res.length.status : "blocked" },
+      length: {
+        ...res.length, mm: lenMm,
+        valueMm: lenMm,
+        status: lenMm != null ? "valid" : (detectionValid ? "unavailable" : "blocked"),
+        calibrationId: lastCalObs ? lastCalObs.calibration.id : null,
+        calibrationRevision: lastCalObs ? lastCalObs.calibration.revision : null
+      },
       mass: res.mass,
-      measurements: mms,
-      blockedFrames: tr.blocked
+      measurements: lens,
+      observations: obs.length,
+      blockedFrames: tr.blocked,
+      active: tr.state !== "ended"
     };
     return tr.result;
   }
@@ -476,7 +619,7 @@
       const s = S.summary;
       badge.textContent = s.status === "complete" ? "COMPLETE" : s.status === "partial" ? "PARTIAL" : "—";
       badge.className = `px-2 py-1 rounded text-[10px] font-mono font-bold border ${s.status === "complete" ? "bg-emerald-50 text-emerald-700 border-emerald-200" : s.status === "partial" ? "bg-amber-50 text-amber-700 border-amber-200" : "bg-slate-100 text-slate-500 border-slate-200"}`;
-      body.innerHTML = kv("采样帧 / 实体", `${s.frames} / ${s.entities}`) + kv("已估重 / 待确认", `${s.weighed} / ${s.pending}`) + kv("已估算部分重量", s.subtotal == null ? "待确认" : fmt(s.subtotal, 0) + " g") + kv("完整批次总重量", s.complete == null ? "待确认" : fmt(s.complete, 0) + " g") + (Object.keys(s.pendingReasons || {}).length ? kv("待确认原因", Object.entries(s.pendingReasons).map(([k, v]) => k + "×" + v).join(", ")) : "") + `<p class="text-[10px] text-slate-400 leading-snug">每个实体只算一次；被拦截、无尺度、未识别或无可适用模型的实体保留待确认，不按 0。没有实称真值时这不是准确率。</p>`;
+      body.innerHTML = kv("采样帧 / 实体", `${s.frames} / ${s.entities}`) + kv("已确认 / 已估重 / 待确认", `${s.confirmedEntityCount != null ? s.confirmedEntityCount : "—"} / ${s.weighed} / ${s.pending}`) + kv("已发现个体估重比例", s.observedWeightCoverage == null ? "—" : pct(s.observedWeightCoverage)) + kv("已估算部分重量", s.subtotal == null ? "待确认" : fmt(s.subtotal, 0) + " g") + kv("完整批次总重量", s.complete == null ? "待确认" : fmt(s.complete, 0) + " g") + (Object.keys(s.pendingReasons || {}).length ? kv("待确认原因", Object.entries(s.pendingReasons).map(([k, v]) => k + "×" + v).join(", ")) : "") + `<p class="text-[10px] text-slate-400 leading-snug">每个实体只算一次；被拦截、无尺度、未识别或无可适用模型的实体保留待确认，不按 0。没有实称真值时这不是准确率。</p>`;
       return;
     }
     badge.textContent = "—"; badge.className = "px-2 py-1 rounded text-[10px] font-mono bg-slate-100 border border-slate-200 text-slate-500";
@@ -537,6 +680,7 @@
         const probs = await window.FishCore.classifyCrop(snap, d);
         d._probs = probs; d._sp = window.FishCore.speciesDecision(probs);
         d._fdwe = probs && probs.logits ? fdweFromLogits(probs.logits, bboxDimsFor(d)) : null;
+        d._fishvis = probs && probs.logits ? fishvisFromLogits(probs.logits) : null;
       } catch (e) { d._sp = null; S.classifierError = e.message || String(e); }
     }
     if (S.classifierError) $("#uw-species-status").textContent = `分类失败：${S.classifierError}`;
@@ -550,87 +694,168 @@
     S.speciesStatus = $("#uw-species-status").textContent;
   }
 
+  // Motion-predicted, globally one-to-one association. Replaces the old
+  // first-match near() lookup so two fish crossing are not merged and a
+  // fish that is briefly lost keeps its identity when it reappears.
+  function predictBox(tr, t) {
+    const dt = Math.max(0, t - tr.lastT);
+    return { x1: tr.box.x1 + tr.vel[0] * dt, y1: tr.box.y1 + tr.vel[1] * dt, x2: tr.box.x2 + tr.vel[0] * dt, y2: tr.box.y2 + tr.vel[1] * dt };
+  }
+  function associate(tracks, dets, t) {
+    const pairs = [];
+    for (let ti = 0; ti < tracks.length; ti++) {
+      const tr = tracks[ti];
+      if (tr.state === "ended") continue;
+      if (t - tr.lastT > RUN.lostToleranceSec) continue;
+      const pred = predictBox(tr, t);
+      const pc = [(pred.x1 + pred.x2) / 2, (pred.y1 + pred.y2) / 2];
+      const pdiag = Math.hypot(pred.x2 - pred.x1, pred.y2 - pred.y1);
+      const speed = Math.hypot(tr.vel[0], tr.vel[1]);
+      for (let di = 0; di < dets.length; di++) {
+        const d = dets[di];
+        const dc = [(d.x1 + d.x2) / 2, (d.y1 + d.y2) / 2];
+        const dist = Math.hypot(pc[0] - dc[0], pc[1] - dc[1]);
+        const iouVal = boxIoU(pred, d);
+        const gate = Math.max(0.8 * pdiag, 60) + speed * Math.max(0, t - tr.lastT);
+        if (dist <= gate && (iouVal >= RUN.matchIoU || dist <= 0.65 * Math.max(pdiag, 1))) {
+          pairs.push({ ti, di, cost: iouVal - 0.002 * dist + 0.05 * (d.score || 0) });
+        }
+      }
+    }
+    pairs.sort((a, b) => b.cost - a.cost);
+    const usedT = new Set(), usedD = new Set(), out = [];
+    for (const p of pairs) {
+      if (usedT.has(p.ti) || usedD.has(p.di)) continue;
+      usedT.add(p.ti); usedD.add(p.di); out.push(p);
+    }
+    return out;
+  }
+  function assignTracklet(tr) { tr.trackletIds.push("T" + (S.openObs = (S.openObs || 0) + 1)); }
+
   async function analyzeVideo() {
     if (S.busy || !S.file) return;
     if (S.kind !== "video") { await detectCurrent(); return; }
     const tok = ++S.task;
-    S.busy = true; S.summary = null; S.entities = []; S.frames = []; S.sample = []; S.analyzed = false;
+    S.busy = true; S.summary = null; S.entities = []; S.frames = []; S.sample = []; S.timeline = []; S.analyzed = false; S.run = null;
     try {
       const ok = await ensurePipeline();
       if (tok !== S.task) return;
       if (!ok) { status("检测模型失败：" + S.pipelineError); return; }
+      const startedAt = new Date().toISOString(), t0 = (window.performance && performance.now) ? performance.now() : Date.now();
       const dur = video.duration || 1;
-      const N = Math.min(12, Math.max(6, Math.round(dur * 2)));
+      const plan = planFrameTimes(dur);
+      const runId = "run-" + Date.now().toString(36);
+      const prof = captureProfile();
       const tracks = []; let nextId = 1;
-      for (let k = 0; k < N; k++) {
+      let lastDets = [], lastFrameCanvas = null, lastT = 0, processed = 0;
+      for (let k = 0; k < plan.times.length; k++) {
         if (tok !== S.task) return;
-        const t = (k + 0.5) / N * dur;
+        const t = plan.times[k];
         await seekVideo(t);
         if (tok !== S.task) return;
         drawFrame();
         const snap = snapshotCanvas();
-        status(`整段采样 ${k + 1}/${N}…`);
+        const elapsed = (((window.performance && performance.now) ? performance.now() : Date.now()) - t0) / 1000;
+        const eta = k > 0 ? elapsed / k * (plan.times.length - k) : null;
+        status(`整段分析 ${k + 1}/${plan.times.length}（t=${fmt(t, 1)} s，${fmt(plan.fps, 1)} fps 采样）` + (eta != null ? ` · 预计剩余 ${Math.ceil(eta)} s` : "…"));
         const masksNeeded = $("#uw-scale-mode").value !== "none";
         const dets = masksNeeded ? await window.FishCore.detectOnCanvas(canvas) : await window.FishCore.detectBoxesOnCanvas(canvas);
         if (tok !== S.task) return;
-        const scale = await getScale(snap);
+        const scale = await getScale(snap, { keepOnMiss: true });
         if (tok !== S.task) return;
-        for (let i = 0; i < dets.length; i++) { measureDetection(dets[i], i, dets, scale); dets[i]._t = t; dets[i]._frameDets = dets; }
-        const used = new Set();
-        let validCount = 0;
-        for (const d of dets) {
-          let tr = tracks.find(x => t - x.lastT <= dur / N * 2.2 && !used.has(x.id) && near(x.box, d));
-          if (!tr) { tr = { id: nextId++, box: d, lastT: t, firstT: t, measurements: [], blocked: 0, best: null, sp: null, override: null, frames: 0, result: null }; tracks.push(tr); }
-          used.add(tr.id); tr.lastT = t; tr.box = d; tr.frames++;
-          d._tr = tr;
-          if (d._blocked) tr.blocked++;
-          if (!d._blocked && d._m && d._m.lenMm != null) { tr.measurements.push({ t, d, lenMm: d._m.lenMm, lenPx: d._m.lenPx }); validCount++; }
-          if (!tr.best || d.score > tr.best.score) tr.best = { t, box: d, score: d.score, frameIndex: k, detIndex: dets.indexOf(d) };
+        const cal = makeCalibration(scale);
+        for (let i = 0; i < dets.length; i++) {
+          measureDetection(dets[i], i, dets, scale);
+          dets[i]._t = t; dets[i]._frameDets = dets; dets[i]._cal = cal;
         }
-        S.frames.push({ t, canvas: snap, dets });
+        const pairs = associate(tracks, dets, t);
+        const matchedT = new Set(pairs.map(p => p.ti));
+        for (const p of pairs) {
+          const tr = tracks[p.ti], d = dets[p.di], dt = Math.max(1e-3, t - tr.lastT);
+          const oc = [(tr.box.x1 + tr.box.x2) / 2, (tr.box.y1 + tr.box.y2) / 2], nc = [(d.x1 + d.x2) / 2, (d.y1 + d.y2) / 2];
+          const rvx = (nc[0] - oc[0]) / dt, rvy = (nc[1] - oc[1]) / dt;
+          tr.vel = tr.hits ? [0.6 * tr.vel[0] + 0.4 * rvx, 0.6 * tr.vel[1] + 0.4 * rvy] : [rvx, rvy];
+          tr.box = d; tr.lastT = t; tr.hits++; tr.misses = 0;
+          if (tr.state === "lost") { tr.state = "tentative_recovered"; assignTracklet(tr); }
+          d._tr = tr;
+          tr.observations.push({ t, d, detValid: !d._blocked, calibration: cal, lenMm: d._m ? d._m.lenMm : null, lenPx: d._m ? d._m.lenPx : null });
+          if (!tr.best || (d.score || 0) > (tr.best.score || 0)) tr.best = { t, box: d, score: d.score, canvas: snap, frameIndex: k };
+        }
+        for (let di = 0; di < dets.length; di++) {
+          if (pairs.some(p => p.di === di)) continue;
+          const d = dets[di];
+          const tr = { id: nextId, entityId: "E" + nextId, box: d, lastT: t, firstT: t, vel: [0, 0], hits: 1, misses: 0, trackletIds: [], observations: [], blocked: 0, best: null, sp: null, override: null, fdwe: null, state: "tentative", result: null, calibration: cal };
+          nextId++;
+          d._tr = tr;
+          tr.observations.push({ t, d, detValid: !d._blocked, calibration: cal, lenMm: d._m ? d._m.lenMm : null, lenPx: d._m ? d._m.lenPx : null });
+          tr.best = { t, box: d, score: d.score, canvas: snap, frameIndex: k };
+          tracks.push(tr);
+        }
+        for (let ti = 0; ti < tracks.length; ti++) {
+          if (matchedT.has(ti)) continue;
+          const tr = tracks[ti];
+          if (tr.lastT === t) continue;
+          tr.misses++;
+          tr.state = "lost";
+          if (t - tr.lastT > RUN.lostToleranceSec * 2) tr.state = "ended";
+        }
+        for (const tr of tracks) if (tr.hits >= RUN.confirmHits) { tr.state = tr.state === "lost" ? "lost" : "confirmed"; }
+        const validCount = dets.filter(d => !d._blocked).length;
+        S.frames.push({ t, n: dets.length, valid: validCount });
         S.sample.push({ t, n: dets.length, valid: validCount });
+        S.timeline.push({ t, n: dets.length, valid: validCount });
+        lastDets = dets; lastFrameCanvas = snap; lastT = t; processed++;
       }
-      // Classification uses the stored best-frame canvas; the video is never left at a classification seek.
+      // Classification uses each entity's best-frame canvas; the video is never left on a classification seek.
       for (const tr of tracks) {
         if (tok !== S.task) return;
         if (!tr.best || S.classifierError) continue;
-        const fr = S.frames[tr.best.frameIndex];
         try {
-          const probs = await window.FishCore.classifyCrop(fr.canvas, tr.best.box);
+          const probs = await window.FishCore.classifyCrop(tr.best.canvas, tr.best.box);
           tr.sp = window.FishCore.speciesDecision(probs);
           tr.fdwe = probs && probs.logits ? fdweFromLogits(probs.logits, bboxDimsFor(tr.best.box)) : null;
-          tr.best.box._fdwe = tr.fdwe;
+          tr.fishvis = probs && probs.logits ? fishvisFromLogits(probs.logits) : null;
+          tr.best.box._fdwe = tr.fdwe; tr.best.box._fishvis = tr.fishvis;
+          if (tr.override) tr.sp = { name: tr.override, accepted: true, manual: true, top: null, scoreMeaning: "human_override", modelVersion: "human" };
         } catch (e) { tr.sp = null; S.classifierError = e.message || String(e); }
       }
-      S.entities = tracks.filter(tr => tr.best);
-      for (const tr of S.entities) recomputeEntity(tr);
+      S.entities = tracks.filter(tr => tr.best && (tr.state !== "ended" || tr.hits >= RUN.confirmHits));
+      for (const tr of S.entities) {
+        tr.calibration = (tr.observations.find(o => o.calibration) || {}).calibration || null;
+        recomputeEntity(tr);
+      }
       S.summary = computeSummaryFromResults(S.entities.map(tr => tr.result), S.sample.length);
+      S.run = {
+        runId, sourceKey: `${S.file.name}|${S.file.size}|${S.file.lastModified || 0}`,
+        pipelineVersion: "r5-upload-v1", policyVersion: RUN.policyVersion,
+        captureProfileId: prof ? prof.id : null, modelDomain: domain(),
+        originalFps: null, trackingFps: plan.fps, samplingPolicy: plan.policy,
+        framesPlanned: plan.times.length, framesProcessed: processed,
+        startedAt, finishedAt: new Date().toISOString(),
+        modelBundleVersion: (window.FISHFISH_MODEL_MANIFEST && window.FISHFISH_MODEL_MANIFEST.bundleVersion) || null,
+        executionProvider: (window.FishCore.pipelineStatus && window.FishCore.pipelineStatus().executionProvider) || null
+      };
       // Restore the displayed frame to the last analysed frame; no stale overlay from a classification seek.
-      const last = S.frames.length - 1;
-      if (last >= 0) { setDisplayFrame(last); await seekVideo(S.frames[last].t); }
+      if (S.frames.length) { S.display = null; S.dets = lastDets; S.selected = lastDets.length ? 0 : -1; await seekVideo(lastT); drawOverlay(); }
       S.analyzed = true;
       if (S.classifierError) $("#uw-species-status").textContent = `分类失败：${S.classifierError}`;
       else if (domain() === "fdwe") {
         const fa = S.entities.filter(tr => tr.fdwe && tr.fdwe.accepted).length;
         $("#uw-species-status").textContent = `FDWE 线性头：${fa}/${S.entities.length} 自动接受（阈值 0.8）；其余保留候选。`;
+      } else if (domain() === "fishvis") {
+        const fa = S.entities.filter(tr => tr.fishvis && tr.fishvis.accepted).length;
+        const h = window.FISHFISH_FISHVIS_HEAD;
+        const gate = h && h.acceptThreshold != null && h.acceptThreshold <= 1 ? `阈值 ${fmt(h.acceptThreshold, 2)}` : "验证集精度未达 95%，本轮不自动接受";
+        $("#uw-species-status").textContent = `FishVIS 目标域头：${fa}/${S.entities.length} 自动接受（${gate}）；其余为候选。`;
       } else {
         const acc = S.entities.filter(tr => tr.sp && tr.sp.accepted).length;
         $("#uw-species-status").textContent = `自动分类完成：${acc}/${S.entities.length} 自动接受；其余保留候选/未接受。`;
       }
       const weighed = S.summary.weighed;
-      status(`整段完成：${S.entities.length} 个实体，${weighed} 个可估重` + (S.classifierError ? "；分类模型不可用：" + S.classifierError : ""));
+      status(`整段完成：${S.entities.length} 个实体，${weighed} 个可估重；处理 ${processed}/${plan.times.length} 帧（${fmt(plan.fps, 1)} fps）` + (S.classifierError ? "；分类模型不可用：" + S.classifierError : ""));
       drawOverlay(); renderSelected(); renderGate(); renderSummary(); renderTimeline();
     } catch (e) { console.error(e); status("整段分析失败：" + e.message); }
     finally { if (tok === S.task) S.busy = false; }
-  }
-
-  function near(a, b) {
-    const ix = Math.max(0, Math.min(a.x2, b.x2) - Math.max(a.x1, b.x1));
-    const iy = Math.max(0, Math.min(a.y2, b.y2) - Math.max(a.y1, b.y1));
-    const inter = ix * iy, u = (a.x2 - a.x1) * (a.y2 - a.y1) + (b.x2 - b.x1) * (b.y2 - b.y1) - inter;
-    if (u > 0 && inter / u >= 0.2) return true;
-    const ca = [(a.x1 + a.x2) / 2, (a.y1 + a.y2) / 2], cb = [(b.x1 + b.x2) / 2, (b.y1 + b.y2) / 2];
-    return Math.hypot(ca[0] - cb[0], ca[1] - cb[1]) < 0.5 * Math.hypot(a.x2 - a.x1, a.y2 - a.y1);
   }
 
   function remeasureDets() {
@@ -640,6 +865,19 @@
       d._q = qualityFor(d, idx, dets);
       d._blocked = d._q.some(x => x.level === "block");
       d._m = window.FishCore.measure(d, S.scale || null);
+      d._cal = makeCalibration(S.scale);
+    }
+  }
+
+  // A user calibration change creates a new calibration version and rebinds
+  // every observation captured under this fixed camera, then recomputes the
+  // affected lengths, masses and the total in one place.
+  function rebindObservations() {
+    const cal = makeCalibration(S.scale);
+    for (const tr of S.entities) {
+      for (const o of tr.observations) o.calibration = cal;
+      tr.calibration = cal;
+      recomputeEntity(tr);
     }
   }
 
@@ -653,6 +891,7 @@
     if (S.analyzed || S.dets.length) {
       if (m === "aruco") { const snap = S.display && S.display.canvas ? S.display.canvas : snapshotCanvas(); await getScale(snap); }
       remeasureDets();
+      rebindObservations();
       recomputeSummary(); drawOverlay(); renderSelected(); renderGate(); renderSummary();
     }
   }
@@ -670,13 +909,17 @@
       if (S.scale) S.scaleSource = "manual";
     }
     remeasureDets();
+    rebindObservations();
     recomputeSummary(); drawOverlay(); renderSelected(); renderGate(); renderSummary();
   }
 
   const domEl = $("#uw-domain");
   if (domEl) domEl.addEventListener("change", () => {
     const info = $("#uw-domain-info");
-    if (info) info.textContent = domEl.value === "fdwe" ? "FDWE 固定机位模式：使用 FDWE train+val 线性头直接估重；仅限同域传送带俯拍，其他场景请切回通用。" : "通用场景：鱼种需通过支持矩阵；绝对重量需要物理尺度与适用长重公式。";
+    if (info) info.textContent = domEl.value === "fdwe" ? "FDWE 固定机位模式：使用 FDWE train+val 线性头直接估重；仅限同域传送带俯拍，其他场景请切回通用。"
+      : domEl.value === "fishvis" ? "FishVIS 目标域：在 Fishial 639 维 logits 上使用 R5 鱼种头；自动确认精度未达 95%，输出仅作候选。"
+      : domEl.value === "rockfish" ? "Rockfish BY：已核验物种长重（Sebastes melanops/flavidus），需真实尺度或标定卡；俯拍检测器尚未达标。"
+      : "通用场景：鱼种需通过支持矩阵；绝对重量需要物理尺度与适用长重公式。";
     recomputeSummary(); drawOverlay(); renderSelected(); renderGate(); renderSummary();
   });
 
@@ -714,6 +957,7 @@
         S.scale = px > 8 && mm > 0 ? { mmPerPx: mm / px, source: "manual", version: S.calibVersion } : null;
         S.scaleSource = S.scale ? "manual" : null;
         $("#uw-manual-info").textContent = S.scale ? `两点 ${fmt(px, 1)} px / ${fmt(mm, 1)} mm → ${fmt(S.scale.mmPerPx, 4)} mm/px；已使旧测量失效并重算。` : "两点太近或长度无效。";
+        rebindObservations();
         recomputeSummary(); renderSelected(); renderGate(); renderSummary();
       }
       drawOverlay(); return;
@@ -731,6 +975,7 @@
       file: S.file && S.file.name, kind: S.kind,
       calibration: S.scale ? { source: S.scale.source || S.scaleSource, mmPerPx: S.scale.mmPerPx || null, version: S.calibVersion } : { source: "none", version: S.calibVersion },
       speciesStatus: { classifierError: S.classifierError, pipelineError: S.pipelineError, status: S.speciesStatus },
+      run: S.run,
       entities: (S.kind === "video" && S.entities.length ? S.entities.map(tr => tr.result) : S.dets.map(d => resultFor(d))),
       summary: S.summary,
       samples: S.sample,
@@ -740,10 +985,11 @@
 
   function toCSV() {
     const ents = (S.kind === "video" && S.entities.length ? S.entities.map(tr => tr.result) : S.dets.map(d => resultFor(d)));
-    const rows = [["entity_id", "scientific_name", "species_decision", "species_score", "length_mm", "length_definition", "mass_g", "mass_status", "mass_method", "mass_lo90", "mass_hi90", "reasons"]];
-    for (const e of ents) rows.push([e.entityId || "", e.species.scientificName || "", e.species.decision, e.species.score == null ? "" : e.species.score, e.length.mm == null ? "" : e.length.mm, e.length.definition, e.mass.g == null ? "" : e.mass.g, e.mass.status, e.mass.method, e.mass.lo == null ? "" : e.mass.lo, e.mass.hi == null ? "" : e.mass.hi, (e.mass.reasons || []).join("|")]);
+    const rows = [["entity_id", "scientific_name", "species_decision", "species_score", "detection_valid", "identity_status", "length_mm", "length_definition", "length_status", "calibration_revision", "mass_g", "mass_status", "mass_method", "mass_lo90", "mass_hi90", "reasons"]];
+    for (const e of ents) rows.push([e.entityId || "", e.species.scientificName || "", e.species.decision, e.species.score == null ? "" : e.species.score, e.detectionValid === false ? "false" : "true", e.identityStatus || "", e.length.mm == null ? "" : e.length.mm, e.length.definition, e.length.status, e.length.calibrationRevision == null ? "" : e.length.calibrationRevision, e.mass.g == null ? "" : e.mass.g, e.mass.status, e.mass.method, e.mass.lo == null ? "" : e.mass.lo, e.mass.hi == null ? "" : e.mass.hi, (e.mass.reasons || []).join("|")]);
     const s = S.summary || {};
-    rows.push([]); rows.push(["summary_entities", s.entities, "weighed", s.weighed, "pending", s.pending, "subtotal_g", s.subtotal, "complete_total_g", s.complete]);
+    rows.push([]); rows.push(["summary_entities", s.entities, "weighed", s.weighed, "pending", s.pending, "subtotal_g", s.subtotal, "complete_total_g", s.complete, "weight_coverage", s.observedWeightCoverage]);
+    if (S.run) rows.push(["run_id", S.run.runId, "pipeline", S.run.pipelineVersion, "frames", S.run.framesProcessed + "/" + S.run.framesPlanned, "fps", S.run.trackingFps]);
     return rows.map(r => r.map(v => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`).join(",")).join("\n");
   }
 

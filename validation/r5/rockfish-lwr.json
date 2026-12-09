@@ -1,0 +1,34 @@
+{
+ "source": "https://raw.githubusercontent.com/SaraSchaal/rockfishAnalysis/30e3fe39fe7d03ce865a2c9b17b2b0bb700547d5/data/Fish_Measurement_Data_Final.csv",
+ "localPath": "D:/fishfish/validation-data/rockfish/Fish_Measurement_Data_Final.csv",
+ "lengthDefinition": "TL",
+ "note": "Length_mm measured by the authors; model used only when a physical scale is available.",
+ "Sebastes melanops": {
+  "n": 208,
+  "dates": 11,
+  "buckets": 68,
+  "a": 0.010128,
+  "b": 2.9593,
+  "r2": 0.8926,
+  "sigma_log_residual": 0.1425,
+  "mape_in_sample": 0.1127,
+  "grouped_bucket_cv_n": 208,
+  "grouped_bucket_cv_mape": 0.1159,
+  "min_cm": 3.38,
+  "max_cm": 7.84
+ },
+ "Sebastes flavidus": {
+  "n": 12,
+  "dates": 5,
+  "buckets": 9,
+  "a": 0.012812,
+  "b": 2.8308,
+  "r2": 0.9555,
+  "sigma_log_residual": 0.0973,
+  "mape_in_sample": 0.0838,
+  "grouped_bucket_cv_n": 8,
+  "grouped_bucket_cv_mape": 0.1077,
+  "min_cm": 3.83,
+  "max_cm": 6.13
+ }
+}
