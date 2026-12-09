@@ -127,6 +127,41 @@
    "id": "homepage_positive_demo",
    "status": "done",
    "evidence": "First homepage scene is FDWE: 10 real test images, 15 automatic entities, precomputed and live. Live first image: 2/2 accepted, live MAPE 14.1% (grey gurnard 121 vs 135 g, turbot 242 vs 295 g); gallery precomputed MAPE 28.9%; upload FDWE mode on the same image gives 2/2 accepted and 351 g vs 430 g total (-18.4%). Truth is copied only after prediction for scoring."
+  },
+  {
+   "id": "public_video_integration",
+   "status": "done",
+   "evidence": "FishVIS 10 s and GRIIDC 15 s videos wired into the homepage and the upload FishCore entry. FishVIS scene: 16 model tracks / 14 official objects, 15 matched, 2/15 top-1, 0 accepted, no weight. GRIIDC scene: 4x4 tiled model, median 12/16 count coverage, fixed-mean total 4105.2 g vs 5473.6 g (-25%), morphology invalid, species unknown."
+  },
+  {
+   "id": "rockfish_by_verified",
+   "status": "whole_bucket_verified",
+   "evidence": "Official BY_2 package video 20150630_AM_Bucket1.m4v (1280x720, 29.97 fps, 61.06 s) shows 2/2 distinct fish simultaneously at t=10.01 s; no third fish. Candidate whole-bucket total 2.91 g (1.71 + 1.20) is registered with population_membership_verified=true. Per-fish species/weight is tentative only (relative size), no pixel weight. Current Fishial detector produced only one high-confidence correct fish box (0.397) and one very low (0.022); most high scores were rocks/bucket/kelp.",
+   "file": "validation/rockfish-video-analysis.json"
+  },
+  {
+   "id": "rockfish_cq_unverified",
+   "status": "not_verified",
+   "evidence": "Official CQ_2 video 20150710_AM_Bucket1.MOV (1920x1080, 29.97 fps, 61.09 s) shows only 3/4 fish at t=10.01/25.03/40.04/55.05 s; “Fish 4 on bottom” not found. population_membership_verified=false; 0.76 g must not be registered. No per-fish species/weight claim.",
+   "file": "validation/rockfish-video-analysis.json"
+  },
+  {
+   "id": "fishvis_full_manifest",
+   "status": "done",
+   "evidence": "Official v1.02 annotations extracted and verified: 8 runs, 3,228 track objects; unique run_01 1,507 objects; 20 classes. Batch-held-out split train batch_01-02 (759), val batch_03 (356), test batch_04 (392); run_02 excluded as repeated physical fish. Unseen test classes used as unknown negatives.",
+   "file": "validation/fishvis-split.json"
+  },
+  {
+   "id": "fishvis_pilot",
+   "status": "pilot",
+   "evidence": "Batch_01 (319 train) -> batch_02 (343 test), one best frame per object, 639 logits logistic regression: test top-1 68.2%, train 100% (overfit), unseen-class auto-accept 43.3% at 0.8. Per-class F1: cod 0.84, dab 0.82, plaice 0.80, whiting 0.60; herring/haddock weak. Pilot only; full batch_03 validation/batch_04 test and threshold calibration remain.",
+   "file": "validation/fishvis-pilot.json"
+  },
+  {
+   "id": "killifish_preview_pairs",
+   "status": "preview_only",
+   "evidence": "15 names / 30 pre-post videos paired from the official partial CSV/manifest; Wgtg/TLmm preserved; mirror/entity=1/split rules prepared. Full video package (14 GB, file ID 3967941) and full CSVs (3967942/3967943) are not local; no video-level claim.",
+   "file": "validation/killifish-pairing-preview.json"
   }
  ],
  "not_met": [
@@ -137,7 +172,9 @@
   "Identity tracking is weak: IDF1 30.1%, MOTA 9.1%, 53 ID switches, 2.13 predicted IDs per matched GT, 23/47 matched GT IDs fragmented. 62 GT track IDs vs 123 predicted tracklets.",
   "The released FDWE Detection-Weight2.pt could not be reproduced: constant-image high-confidence detections, near-zero objectness at GT fish, BN counters all 1, and no sane channel layout among 110 tried. The positive FDWE result uses a separately trained, documented linear baseline.",
   "The Ifremer targeted head is same-session only. A cross-session/camera test set is required before any deployment claim.",
-  "15 s/60 s was met on this development machine (41.2 s), but the cross-device matrix only covers Chrome and Edge on one Windows host; Firefox/Safari/mobile and real network cold start are not tested."
+  "15 s/60 s was met on this development machine (41.2 s), but the cross-device matrix only covers Chrome and Edge on one Windows host; Firefox/Safari/mobile and real network cold start are not tested.",
+  "Rockfish CQ 20150710 AM: only 3/4 fish verified; the 0.76 g whole-bucket label is not registered. Rockfish BY per-fish species/weight mapping remains tentative and the Fishial detector/segmenter/classifier fail on these top-down juvenile videos; a target-domain detector is required.",
+  "FishVIS full-split target-domain training is not complete: only a batch_01→02 pilot (68.2% top-1, overfit, 43.3% unknown false accept) is available; batch_03 validation/batch_04 test and threshold calibration remain. Killifish full videos/CSVs are still missing (Dryad 403)."
  ],
  "metrics": {
   "regressions": {
@@ -543,6 +580,37 @@
    },
    "note": "Targeted same-session training. Not a cross-session generalization claim. Test was evaluated once after C/class-weight/threshold selection on val.",
    "file": "ifremer-targeted-training.json"
+  },
+  "rockfish_video": {
+   "by_verified": true,
+   "by_total_g": 2.91,
+   "cq_verified": false,
+   "cq_candidate_total_g": 0.76,
+   "detector_failed": true,
+   "per_fish_mapping": "tentative BY only",
+   "file": "validation/rockfish-video-analysis.json"
+  },
+  "fishvis": {
+   "full_objects": 3228,
+   "unique_run01": 1507,
+   "split": {
+    "train": 759,
+    "val": 356,
+    "test": 392
+   },
+   "pilot_test_top1": 0.682,
+   "pilot_train_acc": 1.0,
+   "pilot_unknown_false_accept_0_8": 0.4333,
+   "file": "validation/fishvis-pilot.json"
+  },
+  "public_videos": {
+   "fishvis_top1_matched": "2/15",
+   "fishvis_accepted": 0,
+   "griidc_median_count": 12,
+   "griidc_reference_count": 16,
+   "griidc_fixed_mean_total_g": 4105.2,
+   "griidc_reference_total_g": 5473.6,
+   "griidc_morphology_invalid": true
   }
  },
  "artifacts": {
