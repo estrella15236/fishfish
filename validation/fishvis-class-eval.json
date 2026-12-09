@@ -1,0 +1,453 @@
+{
+ "note": "Official FishVIS window objects; GT polygons used only to crop/evaluate; classifier predictions from Fishial v9.2 FC. Window is a demonstration sample, not a random test set.",
+ "rows": [
+  {
+   "object_id": "97",
+   "frame": "2532",
+   "species": "European squid",
+   "fao": "SQR",
+   "label": "cephalopod",
+   "length_mm": 181.0,
+   "full": false,
+   "poly_area": 4978.813827721402,
+   "top5": [
+    {
+     "name": "Trichiurus lepturus",
+     "prob": 0.03635958582162857
+    },
+    {
+     "name": "Polyodon spathula",
+     "prob": 0.02231866493821144
+    },
+    {
+     "name": "Ictalurus furcatus",
+     "prob": 0.022210409864783287
+    },
+    {
+     "name": "Ameiurus catus",
+     "prob": 0.013108781538903713
+    },
+    {
+     "name": "Belone belone",
+     "prob": 0.01194166112691164
+    }
+   ]
+  },
+  {
+   "object_id": "98",
+   "frame": "2540",
+   "species": "European flounder",
+   "fao": "FLE",
+   "label": "fish",
+   "length_mm": 304.0,
+   "full": true,
+   "poly_area": 9666.83050598111,
+   "top5": [
+    {
+     "name": "Platichthys flesus",
+     "prob": 0.18204163014888763
+    },
+    {
+     "name": "Paralichthys californicus",
+     "prob": 0.17488816380500793
+    },
+    {
+     "name": "Hippoglossus stenolepis",
+     "prob": 0.10075514018535614
+    },
+    {
+     "name": "Paralichthys dentatus",
+     "prob": 0.02697785757482052
+    },
+    {
+     "name": "Hypanus sabinus",
+     "prob": 0.026563890278339386
+    }
+   ]
+  },
+  {
+   "object_id": "99",
+   "frame": "2539",
+   "species": "European plaice",
+   "fao": "PLE",
+   "label": "fish",
+   "length_mm": 187.0,
+   "full": true,
+   "poly_area": 3913.4199787415564,
+   "top5": [
+    {
+     "name": "Arripis trutta",
+     "prob": 0.040967367589473724
+    },
+    {
+     "name": "Pomadasys commersonnii",
+     "prob": 0.0242418572306633
+    },
+    {
+     "name": "Lithognathus lithognathus",
+     "prob": 0.019001970067620277
+    },
+    {
+     "name": "Pomadasys kaakan",
+     "prob": 0.018766114488244057
+    },
+    {
+     "name": "Parapercis colias",
+     "prob": 0.014254895970225334
+    }
+   ]
+  },
+  {
+   "object_id": "100",
+   "frame": "2590",
+   "species": "Atlantic cod",
+   "fao": "COD",
+   "label": "fish",
+   "length_mm": 298.0,
+   "full": true,
+   "poly_area": 5559.48750358494,
+   "top5": [
+    {
+     "name": "Sciaenops ocellatus",
+     "prob": 0.07791563868522644
+    },
+    {
+     "name": "Cynoscion regalis",
+     "prob": 0.06574779003858566
+    },
+    {
+     "name": "Merlangius merlangus",
+     "prob": 0.04428824409842491
+    },
+    {
+     "name": "Menticirrhus americanus",
+     "prob": 0.021930115297436714
+    },
+    {
+     "name": "Gadus morhua",
+     "prob": 0.02036568708717823
+    }
+   ]
+  },
+  {
+   "object_id": "101",
+   "frame": "2606",
+   "species": "Whiting",
+   "fao": "WHG",
+   "label": "fish",
+   "length_mm": 232.0,
+   "full": true,
+   "poly_area": 3218.6327851382084,
+   "top5": [
+    {
+     "name": "Trichiurus lepturus",
+     "prob": 0.08991242945194244
+    },
+    {
+     "name": "Scomberomorus cavalla",
+     "prob": 0.024980654940009117
+    },
+    {
+     "name": "Sphyraena barracuda",
+     "prob": 0.02097582258284092
+    },
+    {
+     "name": "Merlangius merlangus",
+     "prob": 0.018342869356274605
+    },
+    {
+     "name": "Chitala ornata",
+     "prob": 0.017904188483953476
+    }
+   ]
+  },
+  {
+   "object_id": "102",
+   "frame": "2555",
+   "species": "Atlantic cod",
+   "fao": "COD",
+   "label": "fish",
+   "length_mm": 226.0,
+   "full": true,
+   "poly_area": 3276.8019867707044,
+   "top5": [
+    {
+     "name": "Arripis trutta",
+     "prob": 0.048541873693466187
+    },
+    {
+     "name": "Merlangius merlangus",
+     "prob": 0.044607847929000854
+    },
+    {
+     "name": "Pomatomus saltatrix",
+     "prob": 0.03355400636792183
+    },
+    {
+     "name": "Trichiurus lepturus",
+     "prob": 0.026334719732403755
+    },
+    {
+     "name": "Sphyraena barracuda",
+     "prob": 0.024172434583306313
+    }
+   ]
+  },
+  {
+   "object_id": "103",
+   "frame": "2605",
+   "species": "European hake",
+   "fao": "HKE",
+   "label": "fish",
+   "length_mm": 308.0,
+   "full": true,
+   "poly_area": 4442.845732934773,
+   "top5": [
+    {
+     "name": "Sphyraena barracuda",
+     "prob": 0.05748588964343071
+    },
+    {
+     "name": "Scomberomorus cavalla",
+     "prob": 0.02998085878789425
+    },
+    {
+     "name": "Thyrsites atun",
+     "prob": 0.014548770152032375
+    },
+    {
+     "name": "Polyodon spathula",
+     "prob": 0.012284009717404842
+    },
+    {
+     "name": "Megalops atlanticus",
+     "prob": 0.011148431338369846
+    }
+   ]
+  },
+  {
+   "object_id": "104",
+   "frame": "2603",
+   "species": "European plaice",
+   "fao": "PLE",
+   "label": "fish",
+   "length_mm": 174.0,
+   "full": true,
+   "poly_area": 3539.5266379821114,
+   "top5": [
+    {
+     "name": "Alectis ciliaris",
+     "prob": 0.03744726628065109
+    },
+    {
+     "name": "Selene vomer",
+     "prob": 0.027392184361815453
+    },
+    {
+     "name": "Seriola dumerili",
+     "prob": 0.021494947373867035
+    },
+    {
+     "name": "Selene setapinnis",
+     "prob": 0.020537670701742172
+    },
+    {
+     "name": "Seriola rivoliana",
+     "prob": 0.015502436086535454
+    }
+   ]
+  },
+  {
+   "object_id": "105",
+   "frame": "2594",
+   "species": "Common dab",
+   "fao": "DAB",
+   "label": "fish",
+   "length_mm": 196.0,
+   "full": true,
+   "poly_area": 3551.5298037235625,
+   "top5": [
+    {
+     "name": "Seriola dumerili",
+     "prob": 0.06059766933321953
+    },
+    {
+     "name": "Hippoglossus stenolepis",
+     "prob": 0.03929472342133522
+    },
+    {
+     "name": "Alectis ciliaris",
+     "prob": 0.027657294645905495
+    },
+    {
+     "name": "Caranx crysos",
+     "prob": 0.024588845670223236
+    },
+    {
+     "name": "Seriola rivoliana",
+     "prob": 0.024534665048122406
+    }
+   ]
+  },
+  {
+   "object_id": "106",
+   "frame": "2546",
+   "species": "Atlantic herring",
+   "fao": "HER",
+   "label": "fish",
+   "length_mm": 144.0,
+   "full": true,
+   "poly_area": 1424.1902196396259,
+   "top5": [
+    {
+     "name": "Clupea harengus",
+     "prob": 0.07696821540594101
+    },
+    {
+     "name": "Thunnus alalunga",
+     "prob": 0.036496732383966446
+    },
+    {
+     "name": "Scomber japonicus",
+     "prob": 0.02582615055143833
+    },
+    {
+     "name": "Selar crumenophthalmus",
+     "prob": 0.0256008580327034
+    },
+    {
+     "name": "Decapterus macarellus",
+     "prob": 0.023366300389170647
+    }
+   ]
+  },
+  {
+   "object_id": "107",
+   "frame": "2591",
+   "species": "European plaice",
+   "fao": "PLE",
+   "label": "fish",
+   "length_mm": 201.0,
+   "full": true,
+   "poly_area": 4825.665156887844,
+   "top5": [
+    {
+     "name": "Aluterus monoceros",
+     "prob": 0.05215899273753166
+    },
+    {
+     "name": "Hippoglossus stenolepis",
+     "prob": 0.04175398126244545
+    },
+    {
+     "name": "Paralichthys californicus",
+     "prob": 0.03550661727786064
+    },
+    {
+     "name": "Platichthys flesus",
+     "prob": 0.02680734358727932
+    },
+    {
+     "name": "Hypanus sabinus",
+     "prob": 0.026327768340706825
+    }
+   ]
+  },
+  {
+   "object_id": "108",
+   "frame": "2599",
+   "species": "European plaice",
+   "fao": "PLE",
+   "label": "fish",
+   "length_mm": 183.0,
+   "full": true,
+   "poly_area": 3095.6653598785633,
+   "top5": [
+    {
+     "name": "Selene setapinnis",
+     "prob": 0.04080558195710182
+    },
+    {
+     "name": "Paralichthys californicus",
+     "prob": 0.036580730229616165
+    },
+    {
+     "name": "Platichthys flesus",
+     "prob": 0.026155071333050728
+    },
+    {
+     "name": "Alectis ciliaris",
+     "prob": 0.024348298087716103
+    },
+    {
+     "name": "Selene vomer",
+     "prob": 0.022366220131516457
+    }
+   ]
+  },
+  {
+   "object_id": "109",
+   "frame": "2611",
+   "species": "European plaice",
+   "fao": "PLE",
+   "label": "fish",
+   "length_mm": 290.0,
+   "full": true,
+   "poly_area": 7864.960601065017,
+   "top5": [
+    {
+     "name": "Aluterus schoepfii",
+     "prob": 0.017041616141796112
+    },
+    {
+     "name": "Hypanus americanus",
+     "prob": 0.011407761834561825
+    },
+    {
+     "name": "Oreochromis aureus",
+     "prob": 0.010381304658949375
+    },
+    {
+     "name": "Alectis ciliaris",
+     "prob": 0.010098119266331196
+    },
+    {
+     "name": "Seriola dumerili",
+     "prob": 0.010051046498119831
+    }
+   ]
+  },
+  {
+   "object_id": "110",
+   "frame": "2611",
+   "species": "European flounder",
+   "fao": "FLE",
+   "label": "fish",
+   "length_mm": 230.0,
+   "full": false,
+   "poly_area": 4657.57694594824,
+   "top5": [
+    {
+     "name": "Hippoglossus stenolepis",
+     "prob": 0.09747997671365738
+    },
+    {
+     "name": "Alectis ciliaris",
+     "prob": 0.07111889868974686
+    },
+    {
+     "name": "Thunnus thynnus",
+     "prob": 0.05396558344364166
+    },
+    {
+     "name": "Seriola dumerili",
+     "prob": 0.053705330938100815
+    },
+    {
+     "name": "Oligoplites saurus",
+     "prob": 0.05168665573000908
+    }
+   ]
+  }
+ ]
+}

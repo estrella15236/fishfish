@@ -1,0 +1,683 @@
+{
+ "source": "Dryad 10.5061/dryad.xwdbrv1pt; CC0; version 353693",
+ "video_package": {
+  "file_id": 3967941,
+  "bytes": 14019213456,
+  "status": "missing: Dryad 403"
+ },
+ "csv": {
+  "file_id": 3967942,
+  "status": "preview_subset_only"
+ },
+ "field_rules": {
+  "join": "video basename strip pre/post, lower-case == CSV Name.lower()",
+  "split": "all pre/post videos of the same Name stay in one split",
+  "mirror": "exclude mirror region; entity_count=1",
+  "weight": "Wgtg / Weightg; null stays missing"
+ },
+ "pairs": [
+  {
+   "key": "amhp13",
+   "name": "amhp13",
+   "river": "Arima",
+   "pop": "HP",
+   "id": 13,
+   "sex": "F",
+   "length_mm": 32.0,
+   "weight_g": 0.304,
+   "trial": 1,
+   "video_files": [
+    "AMHP13pre.MP4",
+    "AMHP13post.MP4"
+   ],
+   "video_sizes": [
+    "347.91 MB",
+    "333.55 MB"
+   ],
+   "entity_count": 1,
+   "mirror_region": "exclude reflection; one physical fish",
+   "status": "preview_subset"
+  },
+  {
+   "key": "amhp13",
+   "name": "amhp13",
+   "river": "Arima",
+   "pop": "HP",
+   "id": 13,
+   "sex": "F",
+   "length_mm": 32.0,
+   "weight_g": 0.304,
+   "trial": 2,
+   "video_files": [
+    "AMHP13pre.MP4",
+    "AMHP13post.MP4"
+   ],
+   "video_sizes": [
+    "347.91 MB",
+    "333.55 MB"
+   ],
+   "entity_count": 1,
+   "mirror_region": "exclude reflection; one physical fish",
+   "status": "preview_subset"
+  },
+  {
+   "key": "amhp15",
+   "name": "amhp15",
+   "river": "Arima",
+   "pop": "HP",
+   "id": 15,
+   "sex": "M",
+   "length_mm": 32.0,
+   "weight_g": 0.316,
+   "trial": 1,
+   "video_files": [
+    "AMHP15pre.MP4",
+    "AMHP15post.MP4"
+   ],
+   "video_sizes": [
+    "347.34 MB",
+    "348.81 MB"
+   ],
+   "entity_count": 1,
+   "mirror_region": "exclude reflection; one physical fish",
+   "status": "preview_subset"
+  },
+  {
+   "key": "amhp15",
+   "name": "amhp15",
+   "river": "Arima",
+   "pop": "HP",
+   "id": 15,
+   "sex": "M",
+   "length_mm": 32.0,
+   "weight_g": 0.316,
+   "trial": 2,
+   "video_files": [
+    "AMHP15pre.MP4",
+    "AMHP15post.MP4"
+   ],
+   "video_sizes": [
+    "347.34 MB",
+    "348.81 MB"
+   ],
+   "entity_count": 1,
+   "mirror_region": "exclude reflection; one physical fish",
+   "status": "preview_subset"
+  },
+  {
+   "key": "amhp16",
+   "name": "amhp16",
+   "river": "Arima",
+   "pop": "HP",
+   "id": 16,
+   "sex": "M",
+   "length_mm": 35.0,
+   "weight_g": 0.403,
+   "trial": 1,
+   "video_files": [
+    "AMHP16pre.MP4",
+    "AMHP16post.MP4"
+   ],
+   "video_sizes": [
+    "353.98 MB",
+    "353.68 MB"
+   ],
+   "entity_count": 1,
+   "mirror_region": "exclude reflection; one physical fish",
+   "status": "preview_subset"
+  },
+  {
+   "key": "amhp16",
+   "name": "amhp16",
+   "river": "Arima",
+   "pop": "HP",
+   "id": 16,
+   "sex": "M",
+   "length_mm": 35.0,
+   "weight_g": 0.403,
+   "trial": 2,
+   "video_files": [
+    "AMHP16pre.MP4",
+    "AMHP16post.MP4"
+   ],
+   "video_sizes": [
+    "353.98 MB",
+    "353.68 MB"
+   ],
+   "entity_count": 1,
+   "mirror_region": "exclude reflection; one physical fish",
+   "status": "preview_subset"
+  },
+  {
+   "key": "amhp2",
+   "name": "amhp2",
+   "river": "Arima",
+   "pop": "HP",
+   "id": 2,
+   "sex": "F",
+   "length_mm": 32.0,
+   "weight_g": 0.253,
+   "trial": 1,
+   "video_files": [
+    "AMHP2pre.MP4",
+    "AMHP2post.MP4"
+   ],
+   "video_sizes": [
+    "352.79 MB",
+    "340.03 MB"
+   ],
+   "entity_count": 1,
+   "mirror_region": "exclude reflection; one physical fish",
+   "status": "preview_subset"
+  },
+  {
+   "key": "amhp2",
+   "name": "amhp2",
+   "river": "Arima",
+   "pop": "HP",
+   "id": 2,
+   "sex": "F",
+   "length_mm": 32.0,
+   "weight_g": 0.253,
+   "trial": 2,
+   "video_files": [
+    "AMHP2pre.MP4",
+    "AMHP2post.MP4"
+   ],
+   "video_sizes": [
+    "352.79 MB",
+    "340.03 MB"
+   ],
+   "entity_count": 1,
+   "mirror_region": "exclude reflection; one physical fish",
+   "status": "preview_subset"
+  },
+  {
+   "key": "amhp6",
+   "name": "amhp6",
+   "river": "Arima",
+   "pop": "HP",
+   "id": 6,
+   "sex": "M",
+   "length_mm": 31.0,
+   "weight_g": 0.291,
+   "trial": 1,
+   "video_files": [
+    "AMHP6pre.MP4",
+    "AMHP6post.MP4"
+   ],
+   "video_sizes": [
+    "344.31 MB",
+    "356.12 MB"
+   ],
+   "entity_count": 1,
+   "mirror_region": "exclude reflection; one physical fish",
+   "status": "preview_subset"
+  },
+  {
+   "key": "amhp6",
+   "name": "amhp6",
+   "river": "Arima",
+   "pop": "HP",
+   "id": 6,
+   "sex": "M",
+   "length_mm": 31.0,
+   "weight_g": 0.291,
+   "trial": 2,
+   "video_files": [
+    "AMHP6pre.MP4",
+    "AMHP6post.MP4"
+   ],
+   "video_sizes": [
+    "344.31 MB",
+    "356.12 MB"
+   ],
+   "entity_count": 1,
+   "mirror_region": "exclude reflection; one physical fish",
+   "status": "preview_subset"
+  },
+  {
+   "key": "amko10",
+   "name": "amko10",
+   "river": "Arima",
+   "pop": "KO",
+   "id": 10,
+   "sex": "F",
+   "length_mm": 31.0,
+   "weight_g": 0.294,
+   "trial": 1,
+   "video_files": [
+    "AMKO10pre.MP4",
+    "AMKO10post.MP4"
+   ],
+   "video_sizes": [
+    "363.85 MB",
+    "355.55 MB"
+   ],
+   "entity_count": 1,
+   "mirror_region": "exclude reflection; one physical fish",
+   "status": "preview_subset"
+  },
+  {
+   "key": "amko10",
+   "name": "amko10",
+   "river": "Arima",
+   "pop": "KO",
+   "id": 10,
+   "sex": "F",
+   "length_mm": 31.0,
+   "weight_g": 0.294,
+   "trial": 2,
+   "video_files": [
+    "AMKO10pre.MP4",
+    "AMKO10post.MP4"
+   ],
+   "video_sizes": [
+    "363.85 MB",
+    "355.55 MB"
+   ],
+   "entity_count": 1,
+   "mirror_region": "exclude reflection; one physical fish",
+   "status": "preview_subset"
+  },
+  {
+   "key": "amko12",
+   "name": "amko12",
+   "river": "Arima",
+   "pop": "KO",
+   "id": 12,
+   "sex": "M",
+   "length_mm": 35.0,
+   "weight_g": 0.38,
+   "trial": 1,
+   "video_files": [
+    "AMKO12pre.MP4",
+    "AMKO12post.MP4"
+   ],
+   "video_sizes": [
+    "358.43 MB",
+    "356.11 MB"
+   ],
+   "entity_count": 1,
+   "mirror_region": "exclude reflection; one physical fish",
+   "status": "preview_subset"
+  },
+  {
+   "key": "amko12",
+   "name": "amko12",
+   "river": "Arima",
+   "pop": "KO",
+   "id": 12,
+   "sex": "M",
+   "length_mm": 35.0,
+   "weight_g": 0.38,
+   "trial": 2,
+   "video_files": [
+    "AMKO12pre.MP4",
+    "AMKO12post.MP4"
+   ],
+   "video_sizes": [
+    "358.43 MB",
+    "356.11 MB"
+   ],
+   "entity_count": 1,
+   "mirror_region": "exclude reflection; one physical fish",
+   "status": "preview_subset"
+  },
+  {
+   "key": "amko2",
+   "name": "amko2",
+   "river": "Arima",
+   "pop": "KO",
+   "id": 2,
+   "sex": "M",
+   "length_mm": 32.0,
+   "weight_g": 0.362,
+   "trial": 1,
+   "video_files": [
+    "AMKO2pre.MP4",
+    "AMKO2post.MP4"
+   ],
+   "video_sizes": [
+    "345.10 MB",
+    "353.71 MB"
+   ],
+   "entity_count": 1,
+   "mirror_region": "exclude reflection; one physical fish",
+   "status": "preview_subset"
+  },
+  {
+   "key": "amko2",
+   "name": "amko2",
+   "river": "Arima",
+   "pop": "KO",
+   "id": 2,
+   "sex": "M",
+   "length_mm": 32.0,
+   "weight_g": 0.362,
+   "trial": 2,
+   "video_files": [
+    "AMKO2pre.MP4",
+    "AMKO2post.MP4"
+   ],
+   "video_sizes": [
+    "345.10 MB",
+    "353.71 MB"
+   ],
+   "entity_count": 1,
+   "mirror_region": "exclude reflection; one physical fish",
+   "status": "preview_subset"
+  },
+  {
+   "key": "amko3",
+   "name": "amko3",
+   "river": "Arima",
+   "pop": "KO",
+   "id": 3,
+   "sex": "M",
+   "length_mm": 33.0,
+   "weight_g": 0.364,
+   "trial": 1,
+   "video_files": [
+    "AMKO3pre.MP4",
+    "AMKO3post.MP4"
+   ],
+   "video_sizes": [
+    "357.69 MB",
+    "348.33 MB"
+   ],
+   "entity_count": 1,
+   "mirror_region": "exclude reflection; one physical fish",
+   "status": "preview_subset"
+  },
+  {
+   "key": "amko3",
+   "name": "amko3",
+   "river": "Arima",
+   "pop": "KO",
+   "id": 3,
+   "sex": "M",
+   "length_mm": 33.0,
+   "weight_g": 0.364,
+   "trial": 2,
+   "video_files": [
+    "AMKO3pre.MP4",
+    "AMKO3post.MP4"
+   ],
+   "video_sizes": [
+    "357.69 MB",
+    "348.33 MB"
+   ],
+   "entity_count": 1,
+   "mirror_region": "exclude reflection; one physical fish",
+   "status": "preview_subset"
+  },
+  {
+   "key": "amko5",
+   "name": "amko5",
+   "river": "Arima",
+   "pop": "KO",
+   "id": 5,
+   "sex": "F",
+   "length_mm": 32.0,
+   "weight_g": 0.341,
+   "trial": 1,
+   "video_files": [
+    "AMKO5pre.MP4",
+    "AMKO5post.MP4"
+   ],
+   "video_sizes": [
+    "355.54 MB",
+    "351.25 MB"
+   ],
+   "entity_count": 1,
+   "mirror_region": "exclude reflection; one physical fish",
+   "status": "preview_subset"
+  },
+  {
+   "key": "amko5",
+   "name": "amko5",
+   "river": "Arima",
+   "pop": "KO",
+   "id": 5,
+   "sex": "F",
+   "length_mm": 32.0,
+   "weight_g": 0.341,
+   "trial": 2,
+   "video_files": [
+    "AMKO5pre.MP4",
+    "AMKO5post.MP4"
+   ],
+   "video_sizes": [
+    "355.54 MB",
+    "351.25 MB"
+   ],
+   "entity_count": 1,
+   "mirror_region": "exclude reflection; one physical fish",
+   "status": "preview_subset"
+  },
+  {
+   "key": "aphp1",
+   "name": "aphp1",
+   "river": "Aripo",
+   "pop": "HP",
+   "id": 1,
+   "sex": "M",
+   "length_mm": 32.0,
+   "weight_g": 0.317,
+   "trial": 1,
+   "video_files": [
+    "APHP1pre.MP4",
+    "APHP1post.MP4"
+   ],
+   "video_sizes": [
+    "352.55 MB",
+    "349.99 MB"
+   ],
+   "entity_count": 1,
+   "mirror_region": "exclude reflection; one physical fish",
+   "status": "preview_subset"
+  },
+  {
+   "key": "aphp1",
+   "name": "aphp1",
+   "river": "Aripo",
+   "pop": "HP",
+   "id": 1,
+   "sex": "M",
+   "length_mm": 32.0,
+   "weight_g": 0.317,
+   "trial": 2,
+   "video_files": [
+    "APHP1pre.MP4",
+    "APHP1post.MP4"
+   ],
+   "video_sizes": [
+    "352.55 MB",
+    "349.99 MB"
+   ],
+   "entity_count": 1,
+   "mirror_region": "exclude reflection; one physical fish",
+   "status": "preview_subset"
+  },
+  {
+   "key": "aphp10",
+   "name": "aphp10",
+   "river": "Aripo",
+   "pop": "HP",
+   "id": 10,
+   "sex": "F",
+   "length_mm": 28.0,
+   "weight_g": 0.25,
+   "trial": 1,
+   "video_files": [
+    "APHP10pre.MP4",
+    "APHP10post.MP4"
+   ],
+   "video_sizes": [
+    "348.54 MB",
+    "347.53 MB"
+   ],
+   "entity_count": 1,
+   "mirror_region": "exclude reflection; one physical fish",
+   "status": "preview_subset"
+  },
+  {
+   "key": "aphp10",
+   "name": "aphp10",
+   "river": "Aripo",
+   "pop": "HP",
+   "id": 10,
+   "sex": "F",
+   "length_mm": 28.0,
+   "weight_g": 0.25,
+   "trial": 2,
+   "video_files": [
+    "APHP10pre.MP4",
+    "APHP10post.MP4"
+   ],
+   "video_sizes": [
+    "348.54 MB",
+    "347.53 MB"
+   ],
+   "entity_count": 1,
+   "mirror_region": "exclude reflection; one physical fish",
+   "status": "preview_subset"
+  },
+  {
+   "key": "aphp11",
+   "name": "aphp11",
+   "river": "Aripo",
+   "pop": "HP",
+   "id": 11,
+   "sex": "F",
+   "length_mm": 31.0,
+   "weight_g": 0.306,
+   "trial": 1,
+   "video_files": [
+    "APHP11pre.MP4",
+    "APHP11post.MP4"
+   ],
+   "video_sizes": [
+    "350.52 MB",
+    "347.12 MB"
+   ],
+   "entity_count": 1,
+   "mirror_region": "exclude reflection; one physical fish",
+   "status": "preview_subset"
+  },
+  {
+   "key": "aphp11",
+   "name": "aphp11",
+   "river": "Aripo",
+   "pop": "HP",
+   "id": 11,
+   "sex": "F",
+   "length_mm": 31.0,
+   "weight_g": 0.306,
+   "trial": 2,
+   "video_files": [
+    "APHP11pre.MP4",
+    "APHP11post.MP4"
+   ],
+   "video_sizes": [
+    "350.52 MB",
+    "347.12 MB"
+   ],
+   "entity_count": 1,
+   "mirror_region": "exclude reflection; one physical fish",
+   "status": "preview_subset"
+  },
+  {
+   "key": "aphp12",
+   "name": "aphp12",
+   "river": "Aripo",
+   "pop": "HP",
+   "id": 12,
+   "sex": "F",
+   "length_mm": 32.0,
+   "weight_g": 0.348,
+   "trial": 1,
+   "video_files": [
+    "APHP12pre.MP4",
+    "APHP12post.MP4"
+   ],
+   "video_sizes": [
+    "346.02 MB",
+    "356.04 MB"
+   ],
+   "entity_count": 1,
+   "mirror_region": "exclude reflection; one physical fish",
+   "status": "preview_subset"
+  },
+  {
+   "key": "aphp12",
+   "name": "aphp12",
+   "river": "Aripo",
+   "pop": "HP",
+   "id": 12,
+   "sex": "F",
+   "length_mm": 32.0,
+   "weight_g": 0.348,
+   "trial": 2,
+   "video_files": [
+    "APHP12pre.MP4",
+    "APHP12post.MP4"
+   ],
+   "video_sizes": [
+    "346.02 MB",
+    "356.04 MB"
+   ],
+   "entity_count": 1,
+   "mirror_region": "exclude reflection; one physical fish",
+   "status": "preview_subset"
+  },
+  {
+   "key": "aphp9",
+   "name": "aphp9",
+   "river": "Aripo",
+   "pop": "HP",
+   "id": 9,
+   "sex": "M",
+   "length_mm": 29.0,
+   "weight_g": 0.233,
+   "trial": 1,
+   "video_files": [
+    "APHP9pre.MP4",
+    "APHP9post.MP4"
+   ],
+   "video_sizes": [
+    "344.23 MB",
+    "348.34 MB"
+   ],
+   "entity_count": 1,
+   "mirror_region": "exclude reflection; one physical fish",
+   "status": "preview_subset"
+  },
+  {
+   "key": "aphp9",
+   "name": "aphp9",
+   "river": "Aripo",
+   "pop": "HP",
+   "id": 9,
+   "sex": "M",
+   "length_mm": 29.0,
+   "weight_g": 0.233,
+   "trial": 2,
+   "video_files": [
+    "APHP9pre.MP4",
+    "APHP9post.MP4"
+   ],
+   "video_sizes": [
+    "344.23 MB",
+    "348.34 MB"
+   ],
+   "entity_count": 1,
+   "mirror_region": "exclude reflection; one physical fish",
+   "status": "preview_subset"
+  }
+ ],
+ "n_unique_names": 15,
+ "n_rows": 30,
+ "csv_names_without_video_preview": 56
+}

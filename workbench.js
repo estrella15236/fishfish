@@ -22,6 +22,8 @@
     if (s.id === "ifremer") return { text: "REAL · 无尺度", cls: "bg-emerald-50 text-emerald-700 border-emerald-200" };
     if (s.id === "fdwe") return { text: "AUTO · WEIGHT GT", cls: "bg-sky-50 text-sky-700 border-sky-200" };
     if (s.id === "synthetic") return { text: "ARUCO · GT", cls: "bg-violet-50 text-violet-700 border-violet-200" };
+    if (s.id === "fishvis") return { text: "MULTI · REF LEN", cls: "bg-violet-50 text-violet-700 border-violet-200" };
+    if (s.id === "griidc") return { text: "TANK · COUNT", cls: "bg-amber-50 text-amber-700 border-amber-200" };
     return { text: "UNDERWATER", cls: "bg-amber-50 text-amber-700 border-amber-200" };
   }
 
@@ -60,7 +62,7 @@
     state.scene = meta; state.data = data; state.idx = 0; state.selected = null; state.eval = null;
     document.querySelectorAll(".preset-btn").forEach(b => b.classList.toggle("sel", b.dataset.id === id));
     $("#canvasTitle").textContent = meta.name;
-    $("#canvasScale").textContent = meta.id === "ifremer" ? "无物理尺度 · 不显示绝对体重" : meta.id === "synthetic" ? "50 mm ArUco · DLT 单应" : meta.id === "fdwe" ? "固定机位 · 自动鱼种 + 直接估重（FDWE 域）" : "无尺度 · 检测/跟踪";
+    $("#canvasScale").textContent = meta.id === "ifremer" ? "无物理尺度 · 不显示绝对体重" : meta.id === "synthetic" ? "50 mm ArUco · DLT 单应" : meta.id === "fishvis" ? "8 fps · 官方标签参考 · 无重量真值" : meta.id === "griidc" ? "封闭水池库存 · 参考 16 尾 / 5473.6 g" : meta.id === "fdwe" ? "固定机位 · 自动鱼种 + 直接估重（FDWE 域）" : "无尺度 · 检测/跟踪";
     if (meta.note) { $("#sceneNote").classList.remove("hidden"); $("#sceneNote").textContent = meta.note; }
     else { $("#sceneNote").classList.add("hidden"); $("#sceneNote").textContent = ""; }
     const liveBtn = $("#btnFdweLive"), liveStatus = $("#fdweLiveStatus");
@@ -263,6 +265,22 @@
       const mape = errs.length ? errs.reduce((a, b) => a + b, 0) / errs.length : null;
       status = "AUTO · WEIGHT GT"; cls = "bg-sky-50 text-sky-700 border-sky-200";
       html = kv("图像 / 自动实体", `${d.images.length} / ${nf}`) + kv("逐鱼 MAPE（本页有实称）", pct(mape)) + kv("条件", "固定机位 + 自动鱼种 + 直接回归") + kv("本页总重 / 实称总重", `${fmt(totP, 0)} / ${fmt(totT, 0)} g`) + `<p class="text-[11px] text-slate-500 leading-relaxed pt-1">真值鱼种/实称只用于评分，不进入推理；固定机位模型不适用于任意水域。</p>`;
+    } else if (state.scene.id === "griidc") {
+      const tracks = d.tracks || [];
+      const counts = d.frames.map(fr => fr.fishes.length);
+      const med = counts.length ? [...counts].sort((a,b)=>a-b)[Math.floor(counts.length/2)] : 0;
+      const refC = d.reference.count, refT = d.reference.total_g, mean = refT / refC;
+      const fixedMed = mean * med, fixedTracks = mean * tracks.length;
+      status = "COUNT BASELINE"; cls = "bg-amber-50 text-amber-700 border-amber-200";
+      html = kv("分析帧 / 中位检出 / 唯一轨迹", `${d.frames.length} / ${med} / ${tracks.length}`) + kv("参考库存 / 参考总重", `${refC} 尾 / ${fmt(refT,1)} g`) + kv("固定均值×中位检出", `${fmt(fixedMed,1)} g（${pct((fixedMed-refT)/refT)}）`) + kv("固定均值×唯一轨迹", `${fmt(fixedTracks,1)} g（${pct((fixedTracks-refT)/refT)}）`) + kv("已测数量 / 覆盖率", `${med} / ${refC}（${pct(med/refC)}）`) + kv("物种自动接受 / 重量输出", "0 / 0（无尺度，物种分类器失效）") + `<p class="text-[11px] text-slate-500 leading-relaxed pt-1">计数语义为封闭水池库存；中位检出是已测数量，唯一轨迹因断轨而偏多。5473.6 g 只作评估参考，推理不读取。未测到全部鱼时不输出完整总量。</p>`;
+    } else if (state.scene.id === "fishvis") {
+      const tracks = d.tracks || [];
+      const matched = tracks.filter(t => t.refSpecies).length;
+      const map = {"European flounder":"Platichthys flesus","European plaice":"Pleuronectes platessa","Atlantic cod":"Gadus morhua","Whiting":"Merlangius merlangus","European hake":"Merluccius merluccius","Common dab":"Limanda limanda","Atlantic herring":"Clupea harengus","European squid":"Loligo vulgaris"};
+      const correct = tracks.filter(t => t.refSpecies && t.speciesTop5 && t.speciesTop5[0] && t.speciesTop5[0].name === map[t.refSpecies]).length;
+      const refSpecies = [...new Set((d.frames || []).flatMap(fr => (fr.reference || []).map(r => r.species)))];
+      status = "MODEL vs REF"; cls = "bg-violet-50 text-violet-700 border-violet-200";
+      html = kv("帧 / 模型轨迹 / 官方对象", `${d.frames.length} / ${tracks.length} / 14`) + kv("官方鱼种 / 鱿鱼", `${refSpecies.filter(x => x !== "European squid").length} / ${refSpecies.includes("European squid") ? 1 : 0}`) + kv("参考匹配 / 模型 Top-1 正确", `${matched} / ${correct}`) + kv("模型自动接受鱼种", "0（支持矩阵未覆盖）") + kv("重量", "无重量真值 / 无物理尺度，不输出模型体重") + `<p class="text-[11px] text-slate-500 leading-relaxed pt-1">官方标签只作参考层；模型物种候选显示在框上。该窗口用于多物种展示，不是随机准确率测试集。</p>`;
     } else if (state.scene.id === "synthetic") {
       const t = (d.tracks || [])[0];
       status = "PASS"; cls = "bg-emerald-50 text-emerald-700 border-emerald-200";
@@ -302,6 +320,29 @@
         ${kv("体长", "待确认（无物理尺度）")}
         ${kv("重量", "待确认")}
         <p class="text-[11px] text-slate-500 leading-relaxed">该视频只验证检测、跟踪与鱼种候选；没有标定卡/已知尺度，不输出绝对体长或体重。</p>`;
+      return;
+    }
+    if (state.scene.id === "griidc") {
+      const sp = f.species, top = sp ? `${sp.name} ${pct(sp.prob)}` : "未分类";
+      badge.textContent = "COUNT ONLY"; badge.className = "px-2.5 py-1 rounded-md text-xs font-mono font-bold bg-amber-50 text-amber-700 border border-amber-200";
+      body.innerHTML = `<div><div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">轨迹 #${f.trackId}</div><div class="font-semibold text-slate-900 text-sm">物种候选：${esc(top)}</div><div class="text-[11px] text-slate-500">俯拍鲯鳅分类器失效，保留候选/未知</div></div>
+        ${kv("检测分数", fmt(f.score, 2))}
+        ${kv("出现帧数", tr ? tr.frames : "—")}
+        ${kv("参考群体总重", "5473.6 g / 16 尾（仅评估）")}
+        ${kv("逐鱼模型重量", "无可靠尺度/分割，不输出")}
+        <p class="text-[11px] text-slate-500 leading-relaxed">封闭水池库存计数；断轨/重复轨迹不自动计重。</p>`;
+      return;
+    }
+    if (state.scene.id === "fishvis") {
+      const sp = f.species, top = sp ? `${sp.name} ${pct(sp.prob)}` : "未分类";
+      badge.textContent = "REFERENCE ONLY"; badge.className = "px-2.5 py-1 rounded-md text-xs font-mono font-bold bg-violet-50 text-violet-700 border border-violet-200";
+      body.innerHTML = `<div><div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">轨迹 #${f.trackId}</div><div class="font-semibold text-slate-900 text-sm">模型候选：${esc(top)}</div><div class="text-[11px] text-slate-500">未自动接受；不支持类/低置信保留候选</div></div>
+        ${kv("官方参考鱼种", f.refSpecies || "未匹配")}
+        ${kv("官方参考长度", f.refLengthMm != null ? fmt(f.refLengthMm, 1) + " mm" : "—")}
+        ${kv("模型-参考框 IoU", f.refIou != null ? fmt(f.refIou, 3) : "—")}
+        ${kv("出现帧数", tr ? tr.frames : "—")}
+        ${kv("重量", "无重量真值 / 无物理尺度")}
+        <p class="text-[11px] text-slate-500 leading-relaxed">官方标签仅用于参考/评估，不进入推理。</p>`;
       return;
     }
     if (state.scene.id === "synthetic") {
@@ -395,7 +436,7 @@
       $("#tlLabelA").textContent = "逐帧检测中位"; $("#tlValueA").textContent = med == null ? "—" : fmt(med, 0) + " 尾";
       $("#tlLabelB").textContent = "总检测"; $("#tlValueB").textContent = counts.reduce((a, b) => a + b, 0);
     }
-    $("#timelineBadge").textContent = state.scene.id === "synthetic" ? "75 帧 · 单实体" : state.scene.id === "ifremer" ? "100 帧 · 多实体" : "90 帧 · 多目标";
+    $("#timelineBadge").textContent = state.scene.id === "synthetic" ? "75 帧 · 单实体" : state.scene.id === "ifremer" ? "100 帧 · 多实体" : state.scene.id === "fishvis" ? "80 帧 · 多物种" : state.scene.id === "griidc" ? "15 帧 · 封闭水池" : "90 帧 · 多目标";
     $("#tlStart").textContent = "0.0 s"; $("#tlEnd").textContent = fmt(d.duration || n / (d.fps || 15), 1) + " s";
   }
 

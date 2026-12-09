@@ -3,12 +3,25 @@
  "generated": "2026-12-09",
  "git": {
   "branch": "round4-fixes",
-  "commit": "50b42d230a7493c65d1c376e5961e85cf77c7f09",
+  "commit": "b0f2e0e0eacf8ba65051b2d273b3c0c0c06b35c0",
   "dirty": true,
   "dirty_files": [
-   "?? docs/griidc-report.md",
-   "?? docs/rockfish-candidates.md",
-   "?? validation/griidc-analysis.json"
+   "M demo-data.js",
+   " M scene-data.js",
+   " M upload-workbench.js",
+   " M upload.html",
+   " M workbench.js",
+   "?? assets/demo-videos/fishvis-multispecies-10s.mp4",
+   "?? assets/demo-videos/fishvis-poster.jpg",
+   "?? assets/demo-videos/fishvis-scene.json",
+   "?? assets/demo-videos/fishvis-window-annotations.json",
+   "?? assets/demo-videos/griidc-mahi-15s.mp4",
+   "?? assets/demo-videos/griidc-poster.png",
+   "?? assets/demo-videos/griidc-scene.json",
+   "?? validation/fishvis-class-eval.json",
+   "?? validation/fishvis-scene-eval.json",
+   "?? validation/killifish-pairing-preview.json",
+   "?? validation/rockfish-candidate-labels.json"
   ]
  },
  "models": {
@@ -175,7 +188,12 @@
    "reference_total_g": 5473.6,
    "reference_count": 16,
    "reference_kind": "same_cohort_total_from_measured_group_means",
-   "count_mode": "closed_tank_inventory"
+   "count_mode": "closed_tank_inventory",
+   "provided_sample": {
+    "path": "D:/fishfish/6pro_instructions/fishfish-griidc-real-video-15s.mp4",
+    "bytes": 7247819,
+    "sha256": "cfba31877b15337b6f8ab5865df038a0746cd772976fb6dfecd1e93e1caae7da"
+   }
   },
   "rockfish": {
    "source": "Dryad 10.5061/dryad.ghx3ffbnk; CC0; author commit 30e3fe39fe7d03ce865a2c9b17b2b0bb700547d5",
@@ -235,7 +253,17 @@
    "source": "Zenodo 21682300 v1.02; CC BY 4.0",
    "requested": "images-2mp-rectified.zip + annotations-2mp-rectified.zip",
    "status": "missing: 80-frame appendix not present; full images 9,134,813,243 B and annotations 372,823,977 B; server ignores Range so a full download is required",
-   "api": "https://zenodo-rdm.web.cern.ch/api/records/21682300"
+   "api": "https://zenodo-rdm.web.cern.ch/api/records/21682300",
+   "local_window": {
+    "frames": 80,
+    "fps": 8,
+    "annotations": {
+     "path": "D:/fishfish/validation-data/public-evidence/fishfish-public-data-evidence/fishvis/window_original_annotations.json",
+     "bytes": 1124860,
+     "sha256": "2929c7d4df61481f2679ada96196e075102c38d60327921a5a755a8dc06fb701"
+    },
+    "status": "available"
+   }
   },
   "killifish": {
    "source": "Dryad 10.5061/dryad.xwdbrv1pt; CC0; version 353693",
@@ -249,6 +277,30 @@
     "status": "missing: Dryad 403"
    },
    "status": "no local files; preview only"
+  },
+  "public_evidence": {
+   "zip": {
+    "path": "D:/fishfish/6pro_instructions/fishfish-public-data-evidence.zip",
+    "bytes": 22499438,
+    "sha256": "b5d0e2ae9206d385282336b0b019a6f99cbcb5fbe7e07789fe51d015765e6150"
+   },
+   "fishvis_video": {
+    "path": "D:/fishfish/6pro_instructions/fishfish-fishvis-multispecies-10s.mp4",
+    "bytes": 3180755,
+    "sha256": "975c9382f5ce0d84134ee3391d2a75581bae75b39a8a59db1ff6633e8fbe6656"
+   },
+   "griidc_sample": {
+    "path": "D:/fishfish/6pro_instructions/fishfish-griidc-real-video-15s.mp4",
+    "bytes": 7247819,
+    "sha256": "cfba31877b15337b6f8ab5865df038a0746cd772976fb6dfecd1e93e1caae7da"
+   },
+   "fishvis_annotations": {
+    "path": "D:/fishfish/validation-data/public-evidence/fishfish-public-data-evidence/fishvis/window_original_annotations.json",
+    "bytes": 1124860,
+    "sha256": "2929c7d4df61481f2679ada96196e075102c38d60327921a5a755a8dc06fb701"
+   },
+   "fishvis_frames": 80,
+   "note": "Two real videos and FishVIS 80 frames/labels; Rockfish/killifish videos are not in the package."
   }
  }
 }

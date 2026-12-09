@@ -15,8 +15,10 @@ python -m http.server 8773 --bind 127.0.0.1 --directory claude-track/site
 
 1. **FDWE 自动鱼种 + 逐鱼估重（默认，正向核心示例）**：FDWE 官方 test 划分的 10 张真实固定机位图像，15 个自动实体。流程：Fishial 检测框 → Fishial v9.2 639 维 logits → 在 FDWE train+val 上拟合的 9 类线性鱼种头与 log 体重头。逐鱼显示自动鱼种、估重、90% 区间和实称对照；真值只用于评分。页面上的“用本机模型重新分析当前图”会真正在浏览器里重跑检测/分类/估重，不是读取缓存。
 2. **Ifremer Game of Trawls / FishTrack23 真实视频**：10 秒、10 fps、1280×720，CC BY 4.0。展示检测、跟踪、自动鱼种候选；无物理尺度，不显示体重。
-3. **合成 ArUco 视频**：真实鱼图 + 数字标定卡，验证参照物→体长链路；合成结果是误差下限。
-4. **Brackish 水下困难场景**：帧级检出、跟踪与拒绝行为；不代表实例召回或分类准确率。
+3. **FishVIS 多物种真实视频**：80 张原始连续帧（8 fps、10 s），官方 14 个对象 / 7 鱼种 + 1 鱿鱼；展示模型检测/跟踪/物种候选，官方标签只作参考层。通用分类器在该窗口 Top-1 仅 2/15，未自动接受任何物种；无重量真值/尺度，不输出模型体重。
+4. **GRIIDC 封闭水池鲯鳅**：真实 15 s、16 尾参考、同批实称组均值重建 5473.6 g；4×4 分块模型中位检出 12/16（75% 覆盖），固定均值×中位检出 4105.2 g（−25.0%）；形态估重因反光/尺度问题无效，物种分类器失效。仅作计数/总量基线与失败分析。
+5. **合成 ArUco 视频**：真实鱼图 + 数字标定卡，验证参照物→体长链路；合成结果是误差下限。
+6. **Brackish 水下困难场景**：帧级检出、跟踪与拒绝行为；不代表实例召回或分类准确率。
 
 首页的 FDWE 场景同时提供预计算结果和实时重跑；Ifremer/Brackish/合成场景是预计算 JSON 回放（`assets/**/scene-*.json`，`generatedBy` 字段可查）。上传页的“检测当前帧”和“逐实体分析”会真正重新执行当前 FishCore。
 
@@ -96,6 +98,7 @@ node tests/upload-regressions.test.cjs
 
 ## 本轮补充诊断报告
 
+- `docs/public-video-run-report.md`：FishVIS/GRIIDC 真实视频的实际模型运行与失败原因。
 - `docs/r4-followup-report.md`：按“定位证据 → 改动 → 同协议对照 → 独立测试 → 是否达标”整理。
 - `docs/evaluation-contract.md`、`validation/run-manifest.json`：基线、哈希、分母、命令。
 - `validation/ifremer-tracking-ablation.json`、`fdwe-stagewise-loss.json`、`smartbay-classification-external.json`、`interval-nkc-report.json`、`batch-total-interval.json`、`weight-route-comparison.json`。

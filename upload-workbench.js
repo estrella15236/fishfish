@@ -750,5 +750,17 @@
     const blob = new Blob([toCSV()], { type: "text/csv;charset=utf-8" }); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "fishfish-entities.csv"; a.click(); URL.revokeObjectURL(a.href);
   });
 
+  window.FishUploadWorkbench = {
+    async loadFromUrl(url, name) {
+      status("正在载入公开样例…");
+      const resp = await fetch(url);
+      if (!resp.ok) throw new Error(url + " HTTP " + resp.status);
+      const blob = await resp.blob();
+      const f = new File([blob], name || url.split("/").pop(), { type: blob.type && blob.type.startsWith("video/") ? blob.type : "video/mp4" });
+      await loadFile(f);
+      status("公开样例已载入 · 可选择尺度后逐实体分析");
+    }
+  };
+
   initSpecies();
 })();

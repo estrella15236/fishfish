@@ -1,0 +1,86 @@
+{
+ "source": "Dryad 10.5061/dryad.ghx3ffbnk; CC0",
+ "author_commit": "30e3fe39fe7d03ce865a2c9b17b2b0bb700547d5",
+ "field_rules": {
+  "species": "Species_Seq from main measurement table; activity Species is experimental group",
+  "weight": "Date + Weight_g from main table; units g",
+  "join": "experiment group + date + bucket; video Fish_ID separated from measurement Individual_IDs"
+ },
+ "candidates": [
+  {
+   "experiment_group": "Black",
+   "date": "20150630",
+   "bucket": 1,
+   "am_pm": "AM",
+   "activity_fish": 2,
+   "measurement_rows": [
+    {
+     "fish_id_on_photo": "4",
+     "species_seq": "Yellowtail",
+     "experimental_group": "Black",
+     "individual_ids": 2.0,
+     "length_mm": 57.5,
+     "weight_g": 1.71
+    },
+    {
+     "fish_id_on_photo": "5",
+     "species_seq": "Black",
+     "experimental_group": "Black",
+     "individual_ids": 1.0,
+     "length_mm": 49.3,
+     "weight_g": 1.2
+    }
+   ],
+   "candidate_total_g": 2.91,
+   "video_file_verified": false,
+   "population_membership_verified": false,
+   "individual_mapping_verified": false
+  },
+  {
+   "experiment_group": "Copper",
+   "date": "20150710",
+   "bucket": 1,
+   "am_pm": "AM",
+   "activity_fish": 4,
+   "measurement_rows": [
+    {
+     "fish_id_on_photo": "4",
+     "species_seq": "Copper",
+     "experimental_group": "Copper",
+     "individual_ids": 3.0,
+     "length_mm": 24.1,
+     "weight_g": 0.14
+    },
+    {
+     "fish_id_on_photo": "5",
+     "species_seq": "Quillback",
+     "experimental_group": "Copper",
+     "individual_ids": 2.0,
+     "length_mm": 28.8,
+     "weight_g": 0.25
+    },
+    {
+     "fish_id_on_photo": "6",
+     "species_seq": "Copper",
+     "experimental_group": "Copper",
+     "individual_ids": 4.0,
+     "length_mm": 27.9,
+     "weight_g": 0.2
+    },
+    {
+     "fish_id_on_photo": "7",
+     "species_seq": "Quillback",
+     "experimental_group": "Copper",
+     "individual_ids": 1.0,
+     "length_mm": 26.1,
+     "weight_g": 0.17
+    }
+   ],
+   "candidate_total_g": 0.76,
+   "video_file_verified": false,
+   "population_membership_verified": false,
+   "individual_mapping_verified": false
+  }
+ ],
+ "video_status": "missing: Dryad file_stream 403; Rockfish video packages 5.12-11.97 GB each"
+}
