@@ -1,3 +1,18 @@
+# FishFish · Stage 2 / R1
+
+**当前首页是真实视频现场分析工作台**：https://estrella15236.github.io/fishfish/  
+默认载入 FishVIS v1.02 固定传送带 10 s 原片；自动机位、逐尾跟踪、鱼种、固定机位测长、FishBase LWR 估重、去重汇总。  
+旧六场景与预计算对照移到 `experiments.html`。
+
+本机 10 s demo（2026-12-10）：18 实体 / 16 稳定 / 9 自动确认 / 8 有效重量 / 927 g 小计 / 44.4% 覆盖；完整总重 null。  
+FishVIS 无逐鱼实称，上述是 LWR 估计；C 项仍缺“同视频逐鱼实称”。
+
+Stage2 文档：`docs/stage2_r1/report.md`、`reproduce.md`、`supported-inputs.md`、`demo.md`。  
+Stage2 结果：`validation/stage2_r1/`。  
+回归：`node tools/upload-regressions.test.cjs .`、`node tools/stage2-r1.e2e.cjs --target local`。
+
+---
+
 # FishFish · 浏览器内鱼体测长与估重
 
 纯静态站点（GitHub Pages），无服务端。视频不离开设备：检测、分类、参照物单应、测长、估重都在浏览器里用 ONNX Runtime Web / JavaScript 完成。
