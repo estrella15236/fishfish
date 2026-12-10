@@ -12,7 +12,17 @@
   "subtotalG": 927.1526702340142,
   "completeTotalG": null,
   "observedWeightCoverage": 0.4444444444444444,
-  "weightGroundTruth": "none in FishVIS; FDWE is the only per-fish weight-GT line"
+  "weightGroundTruth": "none in FishVIS; FDWE is the only per-fish weight-GT line",
+  "officialObjectsInWindow": 16,
+  "officialSpecies": {
+   "American plaice": 4,
+   "Haddock": 3,
+   "Common dab": 3,
+   "Atlantic cod": 2,
+   "European plaice": 2,
+   "Lemon sole": 1,
+   "Whiting": 1
+  }
  },
  "A_public_live_inference": {
   "local": "partial-pass: T01/T03/T05/T05b/T13/T15 pass; T02/T04/T06-T12/T14 partial or not automated",
@@ -85,7 +95,9 @@
    "completeIndividualOutputRate": 0.8,
    "actual": 0.4444444444444444,
    "pass": false
-  }
+  },
+  "officialObjects": 16,
+  "duplicateOrMiss": "not independently verified: no per-frame identity GT; 18 entities/16 confirmed + 2 tentative"
  },
  "C_video_weight_validation": {
   "status": "not_met_missing_data",
