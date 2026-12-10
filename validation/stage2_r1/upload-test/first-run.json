@@ -1,0 +1,760 @@
+{
+ "pre": {
+  "title": "upload-test.mp4",
+  "domain": "fishvis",
+  "scale": "none",
+  "tiled": false,
+  "summary": "尚未分析。"
+ },
+ "elapsed": 46.152,
+ "info": {
+  "status": "整段完成：13 个实体，0 个可估重；处理 40/40 帧（4.0 fps）",
+  "summary": {
+   "frames": 40,
+   "entities": 13,
+   "observedEntityCount": 13,
+   "confirmedEntityCount": 12,
+   "weighedEntityCount": 0,
+   "pendingEntityCount": 13,
+   "weighed": 0,
+   "pending": 13,
+   "observedWeightCoverage": 0,
+   "subtotal": null,
+   "estimatedSubtotalG": null,
+   "complete": null,
+   "estimatedTotalG": null,
+   "status": "partial",
+   "countSemantics": "visible_entities",
+   "pendingReasons": {
+    "species_unknown": 5,
+    "species_not_accepted": 8
+   }
+  },
+  "speciesStatus": "FishVIS 目标域头：0/13 自动接受（按类阈值（val precision≥95%））；其余为候选。",
+  "run": {
+   "runId": "run-mxhaze4p",
+   "sourceKey": "upload-test.mp4|3113806|1796891769864",
+   "pipelineVersion": "r5-upload-v1",
+   "policyVersion": "r5-time-v1",
+   "captureProfileId": "fishvis-v102-rectified",
+   "modelDomain": "fishvis",
+   "originalFps": null,
+   "trackingFps": 4,
+   "samplingPolicy": "range:0.0-10.0;dur<=20s:4fps;long:2fps;cap=240",
+   "rangeSec": [
+    0,
+    10
+   ],
+   "framesPlanned": 40,
+   "framesProcessed": 40,
+   "startedAt": "2026-12-10T08:36:39.625Z",
+   "finishedAt": "2026-12-10T08:37:09.314Z",
+   "modelBundleVersion": "stage2-r1-2026-12-10",
+   "executionProvider": "wasm/webgpu"
+  },
+  "entities": [
+   {
+    "runId": null,
+    "entityId": "E1",
+    "trackletIds": [],
+    "frames": 27,
+    "firstSeenSec": 0.125,
+    "lastSeenSec": 6.625,
+    "detectionValid": false,
+    "identityStatus": "confirmed",
+    "identityEvidence": {
+     "hits": 27,
+     "tracklets": 0,
+     "missedFrames": 13
+    },
+    "species": {
+     "scientificName": null,
+     "source": "unknown",
+     "decision": "unknown",
+     "score": null,
+     "scoreMeaning": "raw_softmax",
+     "modelVersion": "unknown"
+    },
+    "length": {
+     "mm": null,
+     "definition": "TL",
+     "source": "none",
+     "status": "blocked",
+     "reason": "geometry_blocked",
+     "calibrationId": null,
+     "calibrationRevision": null,
+     "valueMm": null
+    },
+    "mass": {
+     "g": null,
+     "status": "unavailable",
+     "method": "none",
+     "reasons": [
+      "species_unknown"
+     ],
+     "species": null
+    },
+    "measurements": [],
+    "observations": 27,
+    "blockedFrames": 27,
+    "active": true
+   },
+   {
+    "runId": null,
+    "entityId": "E2",
+    "trackletIds": [
+     "T3"
+    ],
+    "frames": 34,
+    "firstSeenSec": 0.125,
+    "lastSeenSec": 9.875,
+    "detectionValid": true,
+    "identityStatus": "confirmed",
+    "identityEvidence": {
+     "hits": 34,
+     "tracklets": 1,
+     "missedFrames": 0
+    },
+    "species": {
+     "scientificName": "Gadus morhua",
+     "source": "unknown",
+     "decision": "review",
+     "score": 0.999988717208524,
+     "scoreMeaning": "fishvis_head",
+     "modelVersion": "fishvis-head-stage2-2026-12-10"
+    },
+    "length": {
+     "mm": 295.68056754776086,
+     "definition": "TL",
+     "source": "none",
+     "status": "valid",
+     "reason": null,
+     "calibrationId": null,
+     "calibrationRevision": null,
+     "valueMm": 295.68056754776086
+    },
+    "mass": {
+     "g": null,
+     "status": "unavailable",
+     "method": "none",
+     "reasons": [
+      "species_not_accepted"
+     ],
+     "species": {
+      "name": "Gadus morhua",
+      "zh": "Atlantic cod",
+      "prob": 0.999988717208524,
+      "accepted": false,
+      "manual": false,
+      "fishvis": true,
+      "top": null,
+      "scoreMeaning": "fishvis_head",
+      "modelVersion": "fishvis-head-stage2-2026-12-10"
+     }
+    },
+    "measurements": [
+     295.68056754776086
+    ],
+    "observations": 34,
+    "blockedFrames": 25,
+    "active": true
+   },
+   {
+    "runId": null,
+    "entityId": "E3",
+    "trackletIds": [],
+    "frames": 40,
+    "firstSeenSec": 0.125,
+    "lastSeenSec": 9.875,
+    "detectionValid": true,
+    "identityStatus": "confirmed",
+    "identityEvidence": {
+     "hits": 40,
+     "tracklets": 0,
+     "missedFrames": 0
+    },
+    "species": {
+     "scientificName": "Melanogrammus aeglefinus",
+     "source": "unknown",
+     "decision": "review",
+     "score": 0.6201496999556839,
+     "scoreMeaning": "fishvis_head",
+     "modelVersion": "fishvis-head-stage2-2026-12-10"
+    },
+    "length": {
+     "mm": 338.6125208728511,
+     "definition": "TL",
+     "source": "none",
+     "status": "valid",
+     "reason": null,
+     "calibrationId": null,
+     "calibrationRevision": null,
+     "valueMm": 338.6125208728511
+    },
+    "mass": {
+     "g": null,
+     "status": "unavailable",
+     "method": "none",
+     "reasons": [
+      "species_not_accepted"
+     ],
+     "species": {
+      "name": "Melanogrammus aeglefinus",
+      "zh": "Haddock",
+      "prob": 0.6201496999556839,
+      "accepted": false,
+      "manual": false,
+      "fishvis": true,
+      "top": null,
+      "scoreMeaning": "fishvis_head",
+      "modelVersion": "fishvis-head-stage2-2026-12-10"
+     }
+    },
+    "measurements": [
+     338.6125208728511
+    ],
+    "observations": 40,
+    "blockedFrames": 0,
+    "active": true
+   },
+   {
+    "runId": null,
+    "entityId": "E4",
+    "trackletIds": [],
+    "frames": 40,
+    "firstSeenSec": 0.125,
+    "lastSeenSec": 9.875,
+    "detectionValid": true,
+    "identityStatus": "confirmed",
+    "identityEvidence": {
+     "hits": 40,
+     "tracklets": 0,
+     "missedFrames": 0
+    },
+    "species": {
+     "scientificName": "Gadus morhua",
+     "source": "unknown",
+     "decision": "review",
+     "score": 0.6232040407181121,
+     "scoreMeaning": "fishvis_head",
+     "modelVersion": "fishvis-head-stage2-2026-12-10"
+    },
+    "length": {
+     "mm": 341.8455195252823,
+     "definition": "TL",
+     "source": "none",
+     "status": "valid",
+     "reason": null,
+     "calibrationId": null,
+     "calibrationRevision": null,
+     "valueMm": 341.8455195252823
+    },
+    "mass": {
+     "g": null,
+     "status": "unavailable",
+     "method": "none",
+     "reasons": [
+      "species_not_accepted"
+     ],
+     "species": {
+      "name": "Gadus morhua",
+      "zh": "Atlantic cod",
+      "prob": 0.6232040407181121,
+      "accepted": false,
+      "manual": false,
+      "fishvis": true,
+      "top": null,
+      "scoreMeaning": "fishvis_head",
+      "modelVersion": "fishvis-head-stage2-2026-12-10"
+     }
+    },
+    "measurements": [
+     341.8455195252823
+    ],
+    "observations": 40,
+    "blockedFrames": 5,
+    "active": true
+   },
+   {
+    "runId": null,
+    "entityId": "E5",
+    "trackletIds": [],
+    "frames": 40,
+    "firstSeenSec": 0.125,
+    "lastSeenSec": 9.875,
+    "detectionValid": true,
+    "identityStatus": "confirmed",
+    "identityEvidence": {
+     "hits": 40,
+     "tracklets": 0,
+     "missedFrames": 0
+    },
+    "species": {
+     "scientificName": "Gadus morhua",
+     "source": "unknown",
+     "decision": "review",
+     "score": 0.9939536563510204,
+     "scoreMeaning": "fishvis_head",
+     "modelVersion": "fishvis-head-stage2-2026-12-10"
+    },
+    "length": {
+     "mm": 279.37445672881023,
+     "definition": "TL",
+     "source": "none",
+     "status": "valid",
+     "reason": null,
+     "calibrationId": null,
+     "calibrationRevision": null,
+     "valueMm": 279.37445672881023
+    },
+    "mass": {
+     "g": null,
+     "status": "unavailable",
+     "method": "none",
+     "reasons": [
+      "species_not_accepted"
+     ],
+     "species": {
+      "name": "Gadus morhua",
+      "zh": "Atlantic cod",
+      "prob": 0.9939536563510204,
+      "accepted": false,
+      "manual": false,
+      "fishvis": true,
+      "top": null,
+      "scoreMeaning": "fishvis_head",
+      "modelVersion": "fishvis-head-stage2-2026-12-10"
+     }
+    },
+    "measurements": [
+     279.37445672881023
+    ],
+    "observations": 40,
+    "blockedFrames": 0,
+    "active": true
+   },
+   {
+    "runId": null,
+    "entityId": "E6",
+    "trackletIds": [],
+    "frames": 40,
+    "firstSeenSec": 0.125,
+    "lastSeenSec": 9.875,
+    "detectionValid": true,
+    "identityStatus": "confirmed",
+    "identityEvidence": {
+     "hits": 40,
+     "tracklets": 0,
+     "missedFrames": 0
+    },
+    "species": {
+     "scientificName": "Gadus morhua",
+     "source": "unknown",
+     "decision": "review",
+     "score": 0.9934645476887043,
+     "scoreMeaning": "fishvis_head",
+     "modelVersion": "fishvis-head-stage2-2026-12-10"
+    },
+    "length": {
+     "mm": 328.32690088053675,
+     "definition": "TL",
+     "source": "none",
+     "status": "valid",
+     "reason": null,
+     "calibrationId": null,
+     "calibrationRevision": null,
+     "valueMm": 328.32690088053675
+    },
+    "mass": {
+     "g": null,
+     "status": "unavailable",
+     "method": "none",
+     "reasons": [
+      "species_not_accepted"
+     ],
+     "species": {
+      "name": "Gadus morhua",
+      "zh": "Atlantic cod",
+      "prob": 0.9934645476887043,
+      "accepted": false,
+      "manual": false,
+      "fishvis": true,
+      "top": null,
+      "scoreMeaning": "fishvis_head",
+      "modelVersion": "fishvis-head-stage2-2026-12-10"
+     }
+    },
+    "measurements": [
+     328.32690088053675
+    ],
+    "observations": 40,
+    "blockedFrames": 0,
+    "active": true
+   },
+   {
+    "runId": null,
+    "entityId": "E7",
+    "trackletIds": [],
+    "frames": 18,
+    "firstSeenSec": 0.125,
+    "lastSeenSec": 4.375,
+    "detectionValid": false,
+    "identityStatus": "confirmed",
+    "identityEvidence": {
+     "hits": 18,
+     "tracklets": 0,
+     "missedFrames": 22
+    },
+    "species": {
+     "scientificName": null,
+     "source": "unknown",
+     "decision": "unknown",
+     "score": null,
+     "scoreMeaning": "raw_softmax",
+     "modelVersion": "unknown"
+    },
+    "length": {
+     "mm": null,
+     "definition": "TL",
+     "source": "none",
+     "status": "blocked",
+     "reason": "geometry_blocked",
+     "calibrationId": null,
+     "calibrationRevision": null,
+     "valueMm": null
+    },
+    "mass": {
+     "g": null,
+     "status": "unavailable",
+     "method": "none",
+     "reasons": [
+      "species_unknown"
+     ],
+     "species": null
+    },
+    "measurements": [],
+    "observations": 18,
+    "blockedFrames": 18,
+    "active": true
+   },
+   {
+    "runId": null,
+    "entityId": "E8",
+    "trackletIds": [],
+    "frames": 40,
+    "firstSeenSec": 0.125,
+    "lastSeenSec": 9.875,
+    "detectionValid": true,
+    "identityStatus": "confirmed",
+    "identityEvidence": {
+     "hits": 40,
+     "tracklets": 0,
+     "missedFrames": 0
+    },
+    "species": {
+     "scientificName": "Hippoglossoides platessoides",
+     "source": "unknown",
+     "decision": "review",
+     "score": 0.8921559188093554,
+     "scoreMeaning": "fishvis_head",
+     "modelVersion": "fishvis-head-stage2-2026-12-10"
+    },
+    "length": {
+     "mm": 244.3359967292663,
+     "definition": "TL",
+     "source": "none",
+     "status": "valid",
+     "reason": null,
+     "calibrationId": null,
+     "calibrationRevision": null,
+     "valueMm": 244.3359967292663
+    },
+    "mass": {
+     "g": null,
+     "status": "unavailable",
+     "method": "none",
+     "reasons": [
+      "species_not_accepted"
+     ],
+     "species": {
+      "name": "Hippoglossoides platessoides",
+      "zh": "American plaice",
+      "prob": 0.8921559188093554,
+      "accepted": false,
+      "manual": false,
+      "fishvis": true,
+      "top": null,
+      "scoreMeaning": "fishvis_head",
+      "modelVersion": "fishvis-head-stage2-2026-12-10"
+     }
+    },
+    "measurements": [
+     244.3359967292663
+    ],
+    "observations": 40,
+    "blockedFrames": 25,
+    "active": true
+   },
+   {
+    "runId": null,
+    "entityId": "E9",
+    "trackletIds": [],
+    "frames": 40,
+    "firstSeenSec": 0.125,
+    "lastSeenSec": 9.875,
+    "detectionValid": true,
+    "identityStatus": "confirmed",
+    "identityEvidence": {
+     "hits": 40,
+     "tracklets": 0,
+     "missedFrames": 0
+    },
+    "species": {
+     "scientificName": "Melanogrammus aeglefinus",
+     "source": "unknown",
+     "decision": "review",
+     "score": 0.4866731501780209,
+     "scoreMeaning": "fishvis_head",
+     "modelVersion": "fishvis-head-stage2-2026-12-10"
+    },
+    "length": {
+     "mm": 332.1677263718796,
+     "definition": "TL",
+     "source": "none",
+     "status": "valid",
+     "reason": null,
+     "calibrationId": null,
+     "calibrationRevision": null,
+     "valueMm": 332.1677263718796
+    },
+    "mass": {
+     "g": null,
+     "status": "unavailable",
+     "method": "none",
+     "reasons": [
+      "species_not_accepted"
+     ],
+     "species": {
+      "name": "Melanogrammus aeglefinus",
+      "zh": "Haddock",
+      "prob": 0.4866731501780209,
+      "accepted": false,
+      "manual": false,
+      "fishvis": true,
+      "top": null,
+      "scoreMeaning": "fishvis_head",
+      "modelVersion": "fishvis-head-stage2-2026-12-10"
+     }
+    },
+    "measurements": [
+     332.1677263718796
+    ],
+    "observations": 40,
+    "blockedFrames": 5,
+    "active": true
+   },
+   {
+    "runId": null,
+    "entityId": "E11",
+    "trackletIds": [],
+    "frames": 40,
+    "firstSeenSec": 0.125,
+    "lastSeenSec": 9.875,
+    "detectionValid": true,
+    "identityStatus": "confirmed",
+    "identityEvidence": {
+     "hits": 40,
+     "tracklets": 0,
+     "missedFrames": 0
+    },
+    "species": {
+     "scientificName": "Gadus morhua",
+     "source": "unknown",
+     "decision": "review",
+     "score": 0.999924072118433,
+     "scoreMeaning": "fishvis_head",
+     "modelVersion": "fishvis-head-stage2-2026-12-10"
+    },
+    "length": {
+     "mm": 418.71496540194016,
+     "definition": "TL",
+     "source": "none",
+     "status": "valid",
+     "reason": null,
+     "calibrationId": null,
+     "calibrationRevision": null,
+     "valueMm": 418.71496540194016
+    },
+    "mass": {
+     "g": null,
+     "status": "unavailable",
+     "method": "none",
+     "reasons": [
+      "species_not_accepted"
+     ],
+     "species": {
+      "name": "Gadus morhua",
+      "zh": "Atlantic cod",
+      "prob": 0.999924072118433,
+      "accepted": false,
+      "manual": false,
+      "fishvis": true,
+      "top": null,
+      "scoreMeaning": "fishvis_head",
+      "modelVersion": "fishvis-head-stage2-2026-12-10"
+     }
+    },
+    "measurements": [
+     418.71496540194016
+    ],
+    "observations": 40,
+    "blockedFrames": 9,
+    "active": true
+   },
+   {
+    "runId": null,
+    "entityId": "E12",
+    "trackletIds": [
+     "T2"
+    ],
+    "frames": 35,
+    "firstSeenSec": 0.625,
+    "lastSeenSec": 9.875,
+    "detectionValid": false,
+    "identityStatus": "confirmed",
+    "identityEvidence": {
+     "hits": 35,
+     "tracklets": 1,
+     "missedFrames": 0
+    },
+    "species": {
+     "scientificName": null,
+     "source": "unknown",
+     "decision": "unknown",
+     "score": null,
+     "scoreMeaning": "raw_softmax",
+     "modelVersion": "unknown"
+    },
+    "length": {
+     "mm": null,
+     "definition": "TL",
+     "source": "none",
+     "status": "blocked",
+     "reason": "geometry_blocked",
+     "calibrationId": null,
+     "calibrationRevision": null,
+     "valueMm": null
+    },
+    "mass": {
+     "g": null,
+     "status": "unavailable",
+     "method": "none",
+     "reasons": [
+      "species_unknown"
+     ],
+     "species": null
+    },
+    "measurements": [],
+    "observations": 35,
+    "blockedFrames": 35,
+    "active": true
+   },
+   {
+    "runId": null,
+    "entityId": "E13",
+    "trackletIds": [
+     "T1"
+    ],
+    "frames": 35,
+    "firstSeenSec": 1.125,
+    "lastSeenSec": 9.875,
+    "detectionValid": false,
+    "identityStatus": "confirmed",
+    "identityEvidence": {
+     "hits": 35,
+     "tracklets": 1,
+     "missedFrames": 0
+    },
+    "species": {
+     "scientificName": null,
+     "source": "unknown",
+     "decision": "unknown",
+     "score": null,
+     "scoreMeaning": "raw_softmax",
+     "modelVersion": "unknown"
+    },
+    "length": {
+     "mm": null,
+     "definition": "TL",
+     "source": "none",
+     "status": "blocked",
+     "reason": "geometry_blocked",
+     "calibrationId": null,
+     "calibrationRevision": null,
+     "valueMm": null
+    },
+    "mass": {
+     "g": null,
+     "status": "unavailable",
+     "method": "none",
+     "reasons": [
+      "species_unknown"
+     ],
+     "species": null
+    },
+    "measurements": [],
+    "observations": 35,
+    "blockedFrames": 35,
+    "active": true
+   },
+   {
+    "runId": null,
+    "entityId": "E14",
+    "trackletIds": [],
+    "frames": 2,
+    "firstSeenSec": 9.625,
+    "lastSeenSec": 9.875,
+    "detectionValid": false,
+    "identityStatus": "tentative",
+    "identityEvidence": {
+     "hits": 2,
+     "tracklets": 0,
+     "missedFrames": 0
+    },
+    "species": {
+     "scientificName": null,
+     "source": "unknown",
+     "decision": "unknown",
+     "score": null,
+     "scoreMeaning": "raw_softmax",
+     "modelVersion": "unknown"
+    },
+    "length": {
+     "mm": null,
+     "definition": "TL",
+     "source": "none",
+     "status": "blocked",
+     "reason": "geometry_blocked",
+     "calibrationId": null,
+     "calibrationRevision": null,
+     "valueMm": null
+    },
+    "mass": {
+     "g": null,
+     "status": "unavailable",
+     "method": "none",
+     "reasons": [
+      "species_unknown"
+     ],
+     "species": null
+    },
+    "measurements": [],
+    "observations": 2,
+    "blockedFrames": 2,
+    "active": true
+   }
+  ],
+  "table": "实体\t鱼种\t体长\t估重\t帧\nE1\tunknown\t—\t—\t27\nE2\tGadus morhua\t29.57 cm\t—\t34\nE3\tMelanogrammus aeglefinus\t33.86 cm\t—\t40\nE4\tGadus morhua\t34.18 cm\t—\t40\nE5\tGadus morhua\t27.94 cm\t—\t40\nE6\tGadus morhua\t32.83 cm\t—\t40\nE7\tunknown\t—\t—\t18\nE8\tHippoglossoides platessoides\t24.43 cm\t—\t40\nE9\tMelanogrammus aeglefinus\t33.22 cm\t—\t40\nE11\tGadus morhua\t41.87 cm\t—\t40\nE12\tunknown\t—\t—\t35\nE13\tunknown\t—\t—\t35\nE14\tunknown\t—\t—\t2"
+ },
+ "errs": []
+}

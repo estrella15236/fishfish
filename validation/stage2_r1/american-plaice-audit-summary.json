@@ -1,0 +1,44 @@
+{
+ "official_american_plaice_objects_in_window": 4,
+ "official_objects": [
+  "26",
+  "27",
+  "28",
+  "33"
+ ],
+ "accepted_amerplaice_entities": 7,
+ "accepted_with_weight": 6,
+ "correct_species_entities": [
+  "E6",
+  "E7",
+  "E8",
+  "E14"
+ ],
+ "misclassified_entities": [
+  {
+   "entity": "E1",
+   "official_object": "29",
+   "official_species": "Common dab",
+   "weight_g": "92.56566590646666"
+  },
+  {
+   "entity": "E12",
+   "official_object": "31",
+   "official_species": "Common dab",
+   "weight_g": "98.927474156638"
+  },
+  {
+   "entity": "E13",
+   "official_object": "32",
+   "official_species": "Common dab",
+   "weight_g": "86.57566163143578"
+  }
+ ],
+ "duplicate_entities": [],
+ "verdict": "Species misclassification, not duplicate identity: 3 Common dab tracks (official 29/31/32) were accepted and weighted as American plaice; the 4 official American plaice objects 26/27/28/33 were each tracked once. E8 is a correct American plaice but its length is below the LWR range, so no weight.",
+ "evidence": [
+  "american-plaice-identity.csv",
+  "american-plaice-identity.json",
+  "american-plaice-contact-sheet.jpg"
+ ]
+}
