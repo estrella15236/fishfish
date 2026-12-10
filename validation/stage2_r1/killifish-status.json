@@ -1,7 +1,8 @@
 {
- "status": "blocked",
- "requiredFile": "Predator_Cue_Videos_Sample.zip",
- "bytes": 14019213456,
- "url": "https://datadryad.org/dataset/doi%3A10.5061/dryad.xwdbrv1pt",
- "command": "python site/tools/stage2_r1.py prepare --dataset killifish --pilot"
+ "status": "ready",
+ "zipSha256": "e89dae6396b54438c322e1e809089a4d14883f0b6027b7923faeae98aafe9667",
+ "videos": 40,
+ "individuals": 20,
+ "formal17": 17,
+ "pilot3": 3
 }

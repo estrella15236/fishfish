@@ -1,0 +1,93 @@
+{
+ "dataset": "Killifish predator-cue mirror assay",
+ "n_individuals_total": 20,
+ "n_formal": 17,
+ "n_pilot": 3,
+ "protocol": "pre/post aggregated per individual; pilot 3 excluded from formal CV; 5-fold grouped by individual; test TL/weight scoring only",
+ "formal17_lwr": {
+  "n": 17,
+  "output": 17,
+  "coverage": 1.0,
+  "mae_g": 0.043006824158647365,
+  "mape": 0.1351015939122136,
+  "bias_g": -0.009851748441087695,
+  "sum_pred_g": 5.219520276501509,
+  "sum_true_g": 5.3870000000000005,
+  "total_ape": 0.0310896089657493
+ },
+ "formal17_constant": {
+  "n": 17,
+  "output": 17,
+  "coverage": 1.0,
+  "mae_g": 0.038771538190321884,
+  "mape": 0.1262461214955754,
+  "bias_g": -0.0033126521555069074,
+  "sum_pred_g": 5.330684913356383,
+  "sum_true_g": 5.3870000000000005,
+  "total_ape": 0.010453886512644752
+ },
+ "all20_lwr": {
+  "n": 20,
+  "output": 20,
+  "coverage": 1.0,
+  "mae_g": 0.04030422950033055,
+  "mape": 0.1274934130784464,
+  "bias_g": -0.008503983960655935,
+  "sum_pred_g": 6.179920320786882,
+  "sum_true_g": 6.35,
+  "total_ape": 0.026784201450884736
+ },
+ "all20_constant": {
+  "n": 20,
+  "output": 20,
+  "coverage": 1.0,
+  "mae_g": 0.04049832523897722,
+  "mape": 0.13181368425921797,
+  "bias_g": -0.0034846423631143585,
+  "sum_pred_g": 6.280307152737714,
+  "sum_true_g": 6.35,
+  "total_ape": 0.01097525153736787
+ },
+ "pilot": {
+  "n": 3,
+  "mape": 0.15861805228709971,
+  "mae_g": 0.05144840405560114,
+  "rows": [
+   {
+    "individual": "amhp2",
+    "tl_mm_true": 32.0,
+    "tl_mm_pred": 30.879122333487857,
+    "weight_g_pred": 0.28728149562583477,
+    "weight_g_true": 0.253,
+    "error_g": 0.03428149562583477,
+    "ape": 0.13549998271080935,
+    "status": "ok",
+    "reason": ""
+   },
+   {
+    "individual": "amko2",
+    "tl_mm_true": 32.0,
+    "tl_mm_pred": 32.302092041244116,
+    "weight_g_pred": 0.3200994324965323,
+    "weight_g_true": 0.362,
+    "error_g": -0.04190056750346771,
+    "ape": 0.11574742404272849,
+    "status": "ok",
+    "reason": ""
+   },
+   {
+    "individual": "aphp12",
+    "tl_mm_true": 32.0,
+    "tl_mm_pred": 30.083867847531735,
+    "weight_g_pred": 0.26983685096249904,
+    "weight_g_true": 0.348,
+    "error_g": -0.07816314903750093,
+    "ape": 0.22460675010776132,
+    "status": "ok",
+    "reason": ""
+   }
+  ]
+ },
+ "measurement": "1 fps background subtraction; p90 Feret scaled to 1280x720; no manual labels at inference",
+ "limitation": "p90 Feret vs TL r≈0.37; LWR does NOT beat the constant train-mean baseline (17-individual formal: 13.51% vs 12.62% MAPE). The 17/17 outputs are real, but the image-length signal is weak. Report as a pipeline result, not evidence that image length is superior."
+}

@@ -238,15 +238,29 @@
    "TurureLP13"
   ]
  },
- "videosPresent": 0,
- "videos": [],
- "status": "blocked_missing_video",
+ "videosPresent": 40,
+ "videos": [
+  "AMHP13post.MP4",
+  "AMHP13pre.MP4",
+  "AMHP15post.MP4",
+  "AMHP15pre.MP4",
+  "AMHP16post.MP4",
+  "AMHP16pre.MP4",
+  "AMHP2post.MP4",
+  "AMHP2pre.MP4",
+  "AMHP6post.MP4",
+  "AMHP6pre.MP4",
+  "AMKO10post.MP4",
+  "AMKO10pre.MP4"
+ ],
+ "status": "ready_videos_present",
  "required": {
   "file": "Predator_Cue_Videos_Sample.zip",
   "bytes": 14019213456,
   "sha256": "e89dae6396b54438c322e1e809089a4d14883f0b6027b7923faeae98aafe9667",
   "target": "D:\\fishfish\\validation-data\\killifish\\incoming",
-  "command": "python site/tools/stage2_r1.py prepare --dataset killifish --pilot"
+  "command": "python site/tools/stage2_r1.py prepare --dataset killifish --pilot",
+  "note": "ZIP verified and 40 videos extracted"
  },
  "protocol": "pre/post of the same Name are always in the same fold; every fold refits the camera-specific length mapping and LWR; the test fold is never used for fitting. First pass is 6 videos / 3 individuals if only the pilot subset is available."
 }
