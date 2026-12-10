@@ -32,6 +32,8 @@
 
 逐鱼结果（节选；完整表见页面“逐鱼表”与导出 JSON）：
 
+### 1.4 逐鱼结果（8 条有效克重）
+
 | 实体 | 鱼种 | 体长 | 估重 | 有效帧 |
 |---|---|---|---:|---:|
 | E1 | *Hippoglossoides platessoides* | 22.82 cm | 92.6 g | 40 |
@@ -57,7 +59,44 @@
 - 12 条检测，4 条有效重量，小计 293 g；
 - **完整总重 null**（单帧不输出整段总重）。
 
-### 1.4 重要边界
+
+### 1.5 American plaice 错认/重复专项核对
+
+首页 Demo 的逐鱼表中，**7 个实体被接受为 American plaice**，其中 **6 个有重量**，而官方窗口只有 **4 尾 American plaice**。逐条用官方多边形按帧 IoU≥0.3 匹配后：
+
+| 实体 | 最佳时间 | 官方对象 | 官方鱼种 | 模型鱼种 | 重量 | 判定 |
+|---|---|---|---:|---|---:|---|
+| E1 | 0.625 s | 29 | Common dab | American plaice | 92.6 g | **错分** |
+| E6 | 7.625 s | 28 | American plaice | American plaice | 80.0 g | 正确 |
+| E7 | 1.875 s | 26 | American plaice | American plaice | 78.2 g | 正确 |
+| E8 | 7.625 s | 27 | American plaice | American plaice | —（长度低于 LWR 下限） | 正确 |
+| E12 | 6.875 s | 31 | Common dab | American plaice | 98.9 g | **错分** |
+| E13 | 8.875 s | 32 | Common dab | American plaice | 86.6 g | **错分** |
+| E14 | 7.125 s | 33 | American plaice | American plaice | 76.6 g | 正确 |
+
+**结论**：
+
+- **不是重复计重**：4 个官方 American plaice 对象 26/27/28/33 各自只被一个模型实体匹配；7 个被接受的 American plaice 实体分别对应 7 个不同的官方对象（29/28/26/27/31/32/33），没有两个实体匹配同一对象。
+- **是鱼种错分**：3 尾 Common dab（官方 29/31/32）被 639-logits 头以高置信度接受为 American plaice；6 个有重量的 American plaice 中，3 个正确、3 个是 dab 错分。
+- E8 是正确的 American plaice，但 16.55 cm 低于 LWR 下限 16.6 cm，因此没有重量；这不是身份重复。
+- 另有 E5（Haddock，官方 23）只是 American plaice 候选、未接受、无重量。
+
+**直接放宽阈值会掩盖问题**：本次不是“阈值太严导致漏掉 2 尾”，而是 3 尾 dab 被高置信度错分。正确修复方向是鱼种头/特征/训练数据，不是降低接受阈值。
+
+证据：`american-plaice-identity.csv`、`american-plaice-identity.json`、`american-plaice-contact-sheet.jpg`、`full-identity-audit.csv`。
+
+### 1.6 公开首页上传 `upload-test.mp4` 首次运行
+
+- 输入：`20231213-batch_04-run_01-no_occlusion` 第 840–919 帧，678×542，8 fps，10 s，无标注。
+- 方式：**全新无缓存浏览器会话**打开公开首页 → “上传视频”选择文件 → 保持默认设置（无尺度、FishVIS 自动机位、未开分块）→ 整段分析一次。
+- 结果：**13 实体 / 12 confirmed / 0 有效重量 / 小计 null / 46.15 s**。
+- 未估重原因：`species_not_accepted` 8、`species_unknown` 5。
+- 官方窗口：**13 个对象**（Haddock 8、Atlantic cod 5）。
+- 身份核对：8 个官方对象被 1:1 匹配；**5 个官方对象漏检**（Haddock 21/22/31/32、Atlantic cod 35）；5 个模型实体未匹配（unknown、无有效观测）；**没有两个实体匹配同一官方对象，重复计重 0**。
+- 匹配上的 8 个实体中，6 个鱼种正确，2 个错分：E6（预测 cod，官方 Haddock）、E8（预测 American plaice，官方 Haddock）。
+- 证据：`upload-test/first-run.png`、`upload-test/first-run.csv`、`upload-test/first-run.json`、`upload-test/identity-audit.csv`、`upload-test/official-summary.json`。
+
+### 1.7 重要边界
 
 - FishVIS **没有逐鱼实称重量**。上述 927 g / 813 g 是“预测体长 × FishBase LWR”的估计值，**不是实称验证**。
 - 页面明确写“此片段无逐鱼实称”。
