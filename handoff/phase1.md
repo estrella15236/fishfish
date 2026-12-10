@@ -1,7 +1,7 @@
 # FishFish 阶段一交接
 
-生成：2026-12-10T16:29:51.231346+00:00
-版本：`phase1/core@f4cd712c51131ba1150fd54582124482380c88f1`（dirty=True，digest=f2b5ebf046b6ec01…）
+生成：2026-12-10T16:30:04.090803+00:00
+版本：`phase1/core@f70712e8d6e54991ab1031ec8bf0b80221c0e368`（dirty=True，digest=949bbba7139441d6…）
 Bundle：`phase1-core-2026-12-10`
 
 ## 启动与验证
