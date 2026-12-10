@@ -381,6 +381,13 @@ def main():
         "selectedConfig": "configs/selected-pipeline.json",
         "dataManifest": "validation/phase1/data-manifest.json",
         "reports": ["reports/phase1-baseline.json", "reports/phase1-selected.json", "reports/phase1-comparison.md", "reports/phase1-checks.json"],
+        "stage2": {
+            "workflow": "python tools/run_demo_workflow.py --phase coverage --resume",
+            "report": "reports/phase2-coverage.json",
+            "status": "started; no executable candidate adds a correct object without a wrong-species weight",
+            "blockedBranches": ["two-frame-object-31", "long-30s-extension", "local-visible-length"],
+            "nextData": ["audited extended-window object mapping", "reviewed frames for object 31", "independent truncated-individual length truth"],
+        },
         "checks": {"summary": checks.get("summary"), "openGaps": checks.get("openGaps")},
         "dataCollectionTasks": [
             {"priority": 1, "need": "Per-fish weights for a multi-species clip with full-body frames", "fields": ["videoId", "individualId", "species", "weightG", "captureProfile", "scaleOrProfile", "split"]},
@@ -446,6 +453,14 @@ python tools/phase1_metrics.py && python tools/phase1_checks.py
 - 30 s 扩展片段有 12 个有效重量，但包含额外个体且缺少已审计映射，作为下一轮候选。
 - n=7 无法证明 95% 精度；需更多独立个体。
 - 本片段无逐鱼实称；Killifish 17 尾（独立）MAE {metrics.get('metrics', {}).get('weightAccuracy', {}).get('maeG')} g，MAPE {pct(metrics.get('metrics', {}).get('weightAccuracy', {}).get('mape'))}。
+
+## 阶段二已开始
+
+- 入口：`python tools/run_demo_workflow.py --phase coverage --resume`
+- 报告：`reports/phase2-coverage.json` / `reports/phase2-coverage.md`
+- 结论：保持 7/13；0.6 与 val 选出的 0.348 会把 Haddock E6 接受为 cod，产生错种重量。
+- 阻断：31 号两帧规则待人工核验；30 s 扩展窗口缺已审计逐对象映射；局部可见测长缺独立截断真值。
+- Killifish 基线已重算：fold 均值 MAPE 12.76%，全局中位 12.27%，发布 JSON 12.62%；LWR 13.51% 未优于同协议基线。
 
 ## 阶段二继续使用的产物
 

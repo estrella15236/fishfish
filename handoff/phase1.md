@@ -1,7 +1,7 @@
 # FishFish 阶段一交接
 
-生成：2026-12-10T16:30:16.326398+00:00
-版本：`phase1/core@9686ce12e0715800034a523ca84d65a9842b3336`（dirty=True，digest=af112cc688fc13b3…）
+生成：2026-12-10T16:31:27.585167+00:00
+版本：`phase1/core@78fe9d26dbd00ad8c9e00c2933ce501877ecb860`（dirty=True，digest=ec0c5addea1fd479…）
 Bundle：`phase1-core-2026-12-10`
 
 ## 启动与验证
@@ -44,6 +44,14 @@ python tools/phase1_metrics.py && python tools/phase1_checks.py
 - 30 s 扩展片段有 12 个有效重量，但包含额外个体且缺少已审计映射，作为下一轮候选。
 - n=7 无法证明 95% 精度；需更多独立个体。
 - 本片段无逐鱼实称；Killifish 17 尾（独立）MAE 0.043006824158647365 g，MAPE 13.5%。
+
+## 阶段二已开始
+
+- 入口：`python tools/run_demo_workflow.py --phase coverage --resume`
+- 报告：`reports/phase2-coverage.json` / `reports/phase2-coverage.md`
+- 结论：保持 7/13；0.6 与 val 选出的 0.348 会把 Haddock E6 接受为 cod，产生错种重量。
+- 阻断：31 号两帧规则待人工核验；30 s 扩展窗口缺已审计逐对象映射；局部可见测长缺独立截断真值。
+- Killifish 基线已重算：fold 均值 MAPE 12.76%，全局中位 12.27%，发布 JSON 12.62%；LWR 13.51% 未优于同协议基线。
 
 ## 阶段二继续使用的产物
 

@@ -102,7 +102,8 @@ def resolve_upload_test():
 
 
 class Runner:
-    def __init__(self, resume=False, force=None, only=None):
+    def __init__(self, resume=False, force=None, only=None, phase="core"):
+        self.phase = phase
         self.resume = resume
         self.force = set(force or [])
         self.only = set(only or [])
@@ -384,6 +385,14 @@ class Runner:
         return self.run_py("checks", "phase1_checks.py", 120,
                            arts + [SITE / "tools/phase1_checks.py"], [SITE / "reports/phase1-checks.json"])
 
+    def job_phase2_coverage(self):
+        return self.run_py("phase2_coverage", "phase2_coverage.py", 120,
+                           [V / "upload-check.json", V / "metrics.json", V / "ground-truth.json",
+                            SITE / "reports/phase1-baseline.json",
+                            SITE / "validation/stage2_r1/killifish-eval.csv",
+                            SITE / "tools/phase2_coverage.py"],
+                           [SITE / "reports/phase2-coverage.json", SITE / "reports/phase2-coverage.md"])
+
     def job_report(self):
         arts = [SITE / "reports/phase1-baseline.json", SITE / "reports/phase1-checks.json", V / "upload-check.json",
                 V / "browser-check.json", V / "metrics.json", V / "parity.json", V / "resolution-check.json",
@@ -414,6 +423,8 @@ class Runner:
                         "calibration", "cod_twoway", "data_manifest", "browser_sample", "browser_upload", "metrics"], self.job_checks),
             ("report", ["checks"], self.job_report),
         ]
+        if self.phase == "coverage":
+            jobs.append(("phase2_coverage", ["report"], self.job_phase2_coverage))
         done, failed = set(), []
         try:
             for name, deps, fn in jobs:
@@ -435,7 +446,7 @@ class Runner:
         finally:
             self.stop_server()
         summary = {
-            "phase": "core",
+            "phase": self.phase,
             "finishedAt": now(),
             "codeVersion": self.cv,
             "done": sorted(done),
@@ -450,12 +461,12 @@ class Runner:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--phase", default="core", choices=["core"])
+    ap.add_argument("--phase", default="core", choices=["core", "coverage"])
     ap.add_argument("--resume", action="store_true")
     ap.add_argument("--force", action="append", default=[])
     ap.add_argument("--only", action="append", default=[])
     args = ap.parse_args()
-    return Runner(resume=args.resume, force=args.force, only=args.only).execute()
+    return Runner(resume=args.resume, force=args.force, only=args.only, phase=args.phase).execute()
 
 
 if __name__ == "__main__":

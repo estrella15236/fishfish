@@ -1,0 +1,597 @@
+{
+  "schemaVersion": "phase2-coverage-v1",
+  "metric": "official FishVIS individuals with one-to-one match + correct species + valid grams / 13",
+  "baselineHistorical": {
+    "correct": 7,
+    "subtotalG": 2234.073809448179,
+    "note": "historical fixed-run baseline before the cod rechecker; reproduced from the recorded artifact, not re-run"
+  },
+  "selected": {
+    "id": "phase1-selected",
+    "objects": 13,
+    "correctWeightObjects": 7,
+    "wrongSpeciesWeightObjects": 0,
+    "duplicates": 0,
+    "weights": 7,
+    "coverage": 0.5384615384615384,
+    "subtotalG": 2232.3984600024787,
+    "runtimeSec": 86.9,
+    "status": "selected",
+    "missing": {
+      "geometry_blocked": 5,
+      "species_not_accepted": 1
+    }
+  },
+  "candidates": [
+    {
+      "id": "cod-threshold-0.99",
+      "codThreshold": 0.99,
+      "objects": 13,
+      "correctWeightObjects": 6,
+      "wrongSpeciesWeightObjects": 0,
+      "duplicates": 0,
+      "accepted": [
+        "E2",
+        "E3",
+        "E4",
+        "E8",
+        "E9",
+        "E11"
+      ],
+      "wrong": [],
+      "status": "candidate"
+    },
+    {
+      "id": "cod-threshold-0.9",
+      "codThreshold": 0.9,
+      "objects": 13,
+      "correctWeightObjects": 7,
+      "wrongSpeciesWeightObjects": 0,
+      "duplicates": 0,
+      "accepted": [
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E8",
+        "E9",
+        "E11"
+      ],
+      "wrong": [],
+      "status": "candidate"
+    },
+    {
+      "id": "cod-threshold-0.75",
+      "codThreshold": 0.75,
+      "objects": 13,
+      "correctWeightObjects": 7,
+      "wrongSpeciesWeightObjects": 0,
+      "duplicates": 0,
+      "accepted": [
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E8",
+        "E9",
+        "E11"
+      ],
+      "wrong": [],
+      "status": "candidate"
+    },
+    {
+      "id": "cod-threshold-0.6",
+      "codThreshold": 0.6,
+      "objects": 13,
+      "correctWeightObjects": 7,
+      "wrongSpeciesWeightObjects": 1,
+      "duplicates": 0,
+      "accepted": [
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E8",
+        "E9",
+        "E11"
+      ],
+      "wrong": [
+        {
+          "entity": "E6",
+          "object": "26",
+          "pred": "Gadus morhua",
+          "truth": "Melanogrammus aeglefinus",
+          "codProbability": 0.738781850834023,
+          "reason": "rejected_cod_rechecker"
+        }
+      ],
+      "status": "rejected_wrong_species_weight"
+    },
+    {
+      "id": "cod-threshold-0.348476",
+      "codThreshold": 0.348476,
+      "objects": 13,
+      "correctWeightObjects": 7,
+      "wrongSpeciesWeightObjects": 1,
+      "duplicates": 0,
+      "accepted": [
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E8",
+        "E9",
+        "E11"
+      ],
+      "wrong": [
+        {
+          "entity": "E6",
+          "object": "26",
+          "pred": "Gadus morhua",
+          "truth": "Melanogrammus aeglefinus",
+          "codProbability": 0.738781850834023,
+          "reason": "rejected_cod_rechecker"
+        }
+      ],
+      "status": "rejected_wrong_species_weight"
+    }
+  ],
+  "bestExecutable": {
+    "id": "cod-threshold-0.9",
+    "codThreshold": 0.9,
+    "objects": 13,
+    "correctWeightObjects": 7,
+    "wrongSpeciesWeightObjects": 0,
+    "duplicates": 0,
+    "accepted": [
+      "E2",
+      "E3",
+      "E4",
+      "E5",
+      "E8",
+      "E9",
+      "E11"
+    ],
+    "wrong": [],
+    "status": "candidate"
+  },
+  "blocked": [
+    {
+      "id": "two-frame-object-31",
+      "objects": 13,
+      "correctWeightObjects": null,
+      "status": "blocked",
+      "reason": "object 31 has 2 full-inside frames in the audit; both frames must be checked for clarity, visible head/tail and consistent scale before a 2-frame rule can be scored.",
+      "evidence": "validation/stage2_r1/upload-test/unmatched-trace.csv"
+    },
+    {
+      "id": "long-30s-extension",
+      "objects": 13,
+      "correctWeightObjects": null,
+      "status": "blocked",
+      "reason": "30 s candidate produced 12 valid weights on 19 observed entities, but the extended window contains additional individuals and has no audited per-object mapping; scoring against 13 would change the denominator.",
+      "evidence": "runs/phase1/logs/browser_upload.log; validation/phase1/upload-check.json (10 s selected)"
+    },
+    {
+      "id": "local-visible-length",
+      "objects": 13,
+      "correctWeightObjects": null,
+      "status": "blocked",
+      "reason": "no independent truncated-individual length truth; synthetic truncation cannot establish the validity range.",
+      "evidence": "validation/stage2_r1/coverage-optimization.json"
+    }
+  ],
+  "decision": "keep phase1-selected 7/13: no executable candidate adds a correct object without a wrong-species weight; 0.6 and 0.348 accept the Haddock E6 as cod. The next gains require the 31 two-frame check or an audited extended-window mapping.",
+  "killifish": {
+    "globalMean": {
+      "mape": 0.12893414093698846,
+      "n": 17,
+      "predictions": [
+        {
+          "individual": "amhp13",
+          "pred": 0.3176875,
+          "true": 0.304
+        },
+        {
+          "individual": "amhp15",
+          "pred": 0.3169375,
+          "true": 0.316
+        },
+        {
+          "individual": "amhp16",
+          "pred": 0.3115,
+          "true": 0.403
+        },
+        {
+          "individual": "amhp6",
+          "pred": 0.3185,
+          "true": 0.291
+        },
+        {
+          "individual": "amko10",
+          "pred": 0.3183125,
+          "true": 0.294
+        },
+        {
+          "individual": "amko12",
+          "pred": 0.3129375,
+          "true": 0.38
+        },
+        {
+          "individual": "amko3",
+          "pred": 0.3139375,
+          "true": 0.364
+        },
+        {
+          "individual": "amko5",
+          "pred": 0.315375,
+          "true": 0.341
+        },
+        {
+          "individual": "aphp1",
+          "pred": 0.316875,
+          "true": 0.317
+        },
+        {
+          "individual": "aphp10",
+          "pred": 0.3210625,
+          "true": 0.25
+        },
+        {
+          "individual": "aphp11",
+          "pred": 0.3175625,
+          "true": 0.306
+        },
+        {
+          "individual": "aphp9",
+          "pred": 0.322125,
+          "true": 0.233
+        },
+        {
+          "individual": "apko1",
+          "pred": 0.3166875,
+          "true": 0.32
+        },
+        {
+          "individual": "apko15",
+          "pred": 0.3209375,
+          "true": 0.252
+        },
+        {
+          "individual": "apko2",
+          "pred": 0.31375,
+          "true": 0.367
+        },
+        {
+          "individual": "apko6",
+          "pred": 0.3143125,
+          "true": 0.358
+        },
+        {
+          "individual": "apko8",
+          "pred": 0.3185,
+          "true": 0.291
+        }
+      ]
+    },
+    "globalMedian": {
+      "mape": 0.12274552091752504,
+      "n": 17,
+      "predictions": [
+        {
+          "individual": "amhp13",
+          "pred": 0.317,
+          "true": 0.304
+        },
+        {
+          "individual": "amhp15",
+          "pred": 0.317,
+          "true": 0.316
+        },
+        {
+          "individual": "amhp16",
+          "pred": 0.316,
+          "true": 0.403
+        },
+        {
+          "individual": "amhp6",
+          "pred": 0.317,
+          "true": 0.291
+        },
+        {
+          "individual": "amko10",
+          "pred": 0.317,
+          "true": 0.294
+        },
+        {
+          "individual": "amko12",
+          "pred": 0.316,
+          "true": 0.38
+        },
+        {
+          "individual": "amko3",
+          "pred": 0.316,
+          "true": 0.364
+        },
+        {
+          "individual": "amko5",
+          "pred": 0.316,
+          "true": 0.341
+        },
+        {
+          "individual": "aphp1",
+          "pred": 0.316,
+          "true": 0.317
+        },
+        {
+          "individual": "aphp10",
+          "pred": 0.317,
+          "true": 0.25
+        },
+        {
+          "individual": "aphp11",
+          "pred": 0.317,
+          "true": 0.306
+        },
+        {
+          "individual": "aphp9",
+          "pred": 0.317,
+          "true": 0.233
+        },
+        {
+          "individual": "apko1",
+          "pred": 0.316,
+          "true": 0.32
+        },
+        {
+          "individual": "apko15",
+          "pred": 0.317,
+          "true": 0.252
+        },
+        {
+          "individual": "apko2",
+          "pred": 0.316,
+          "true": 0.367
+        },
+        {
+          "individual": "apko6",
+          "pred": 0.316,
+          "true": 0.358
+        },
+        {
+          "individual": "apko8",
+          "pred": 0.317,
+          "true": 0.291
+        }
+      ]
+    },
+    "foldMean": {
+      "mape": 0.12756059986201268,
+      "n": 17,
+      "predictions": [
+        {
+          "individual": "amhp13",
+          "fold": 0,
+          "pred": 0.3099230769230769,
+          "true": 0.304
+        },
+        {
+          "individual": "amhp15",
+          "fold": 0,
+          "pred": 0.3099230769230769,
+          "true": 0.316
+        },
+        {
+          "individual": "amko12",
+          "fold": 0,
+          "pred": 0.3099230769230769,
+          "true": 0.38
+        },
+        {
+          "individual": "apko6",
+          "fold": 0,
+          "pred": 0.3099230769230769,
+          "true": 0.358
+        },
+        {
+          "individual": "aphp1",
+          "fold": 1,
+          "pred": 0.32446153846153847,
+          "true": 0.317
+        },
+        {
+          "individual": "aphp9",
+          "fold": 1,
+          "pred": 0.32446153846153847,
+          "true": 0.233
+        },
+        {
+          "individual": "apko15",
+          "fold": 1,
+          "pred": 0.32446153846153847,
+          "true": 0.252
+        },
+        {
+          "individual": "apko2",
+          "fold": 1,
+          "pred": 0.32446153846153847,
+          "true": 0.367
+        },
+        {
+          "individual": "amhp16",
+          "fold": 2,
+          "pred": 0.31735714285714284,
+          "true": 0.403
+        },
+        {
+          "individual": "aphp10",
+          "fold": 2,
+          "pred": 0.31735714285714284,
+          "true": 0.25
+        },
+        {
+          "individual": "apko8",
+          "fold": 2,
+          "pred": 0.31735714285714284,
+          "true": 0.291
+        },
+        {
+          "individual": "amko10",
+          "fold": 3,
+          "pred": 0.31757142857142856,
+          "true": 0.294
+        },
+        {
+          "individual": "amko5",
+          "fold": 3,
+          "pred": 0.31757142857142856,
+          "true": 0.341
+        },
+        {
+          "individual": "aphp11",
+          "fold": 3,
+          "pred": 0.31757142857142856,
+          "true": 0.306
+        },
+        {
+          "individual": "amhp6",
+          "fold": 4,
+          "pred": 0.3151428571428571,
+          "true": 0.291
+        },
+        {
+          "individual": "amko3",
+          "fold": 4,
+          "pred": 0.3151428571428571,
+          "true": 0.364
+        },
+        {
+          "individual": "apko1",
+          "fold": 4,
+          "pred": 0.3151428571428571,
+          "true": 0.32
+        }
+      ]
+    },
+    "foldMedian": {
+      "mape": 0.1244769965659359,
+      "n": 17,
+      "predictions": [
+        {
+          "individual": "amhp13",
+          "fold": 0,
+          "pred": 0.306,
+          "true": 0.304
+        },
+        {
+          "individual": "amhp15",
+          "fold": 0,
+          "pred": 0.306,
+          "true": 0.316
+        },
+        {
+          "individual": "amko12",
+          "fold": 0,
+          "pred": 0.306,
+          "true": 0.38
+        },
+        {
+          "individual": "apko6",
+          "fold": 0,
+          "pred": 0.306,
+          "true": 0.358
+        },
+        {
+          "individual": "aphp1",
+          "fold": 1,
+          "pred": 0.316,
+          "true": 0.317
+        },
+        {
+          "individual": "aphp9",
+          "fold": 1,
+          "pred": 0.316,
+          "true": 0.233
+        },
+        {
+          "individual": "apko15",
+          "fold": 1,
+          "pred": 0.316,
+          "true": 0.252
+        },
+        {
+          "individual": "apko2",
+          "fold": 1,
+          "pred": 0.316,
+          "true": 0.367
+        },
+        {
+          "individual": "amhp16",
+          "fold": 2,
+          "pred": 0.317,
+          "true": 0.403
+        },
+        {
+          "individual": "aphp10",
+          "fold": 2,
+          "pred": 0.317,
+          "true": 0.25
+        },
+        {
+          "individual": "apko8",
+          "fold": 2,
+          "pred": 0.317,
+          "true": 0.291
+        },
+        {
+          "individual": "amko10",
+          "fold": 3,
+          "pred": 0.317,
+          "true": 0.294
+        },
+        {
+          "individual": "amko5",
+          "fold": 3,
+          "pred": 0.317,
+          "true": 0.341
+        },
+        {
+          "individual": "aphp11",
+          "fold": 3,
+          "pred": 0.317,
+          "true": 0.306
+        },
+        {
+          "individual": "amhp6",
+          "fold": 4,
+          "pred": 0.316,
+          "true": 0.291
+        },
+        {
+          "individual": "amko3",
+          "fold": 4,
+          "pred": 0.316,
+          "true": 0.364
+        },
+        {
+          "individual": "apko1",
+          "fold": 4,
+          "pred": 0.316,
+          "true": 0.32
+        }
+      ]
+    },
+    "published": {
+      "mape_all17": 0.1262,
+      "mape_fold_recomputed": 0.1276,
+      "note": "Published JSON and fold recomputation differ; this manifest recomputes both."
+    }
+  },
+  "nextData": [
+    "Audited official mapping for the 30 s extended window (objectId, species, frame range).",
+    "Reviewed frames for object 31 (full visibility, head/tail, scale) to score a 2-frame rule.",
+    "Independent truncated-individual length truth for the partial-visible branch."
+  ]
+}

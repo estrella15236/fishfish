@@ -1,18 +1,29 @@
 {
   "schemaVersion": "phase1-selected-v1",
-  "generatedAt": "2026-12-10T16:30:16.326398+00:00",
+  "generatedAt": "2026-12-10T16:31:27.585167+00:00",
   "codeVersion": {
     "branch": "phase1/core",
-    "commit": "9686ce12e0715800034a523ca84d65a9842b3336",
+    "commit": "78fe9d26dbd00ad8c9e00c2933ce501877ecb860",
     "workingTreeDirty": true,
     "dirtyFiles": [
+      "configs/selected-pipeline.json",
+      "handoff/phase1.json",
+      "handoff/phase1.md",
       "reports/phase1-checks.json",
-      "runs/phase1/logs/report.log",
+      "reports/phase1-comparison.md",
+      "reports/phase1-selected.json",
+      "runs/phase1/last-run.json",
       "runs/phase1/state.json",
+      "tools/phase1_report.py",
       "tools/push_branch_via_github_api.py",
-      "validation/phase1/data-check.json"
+      "tools/run_demo_workflow.py",
+      "validation/phase1/data-check.json",
+      "reports/phase2-coverage.json",
+      "reports/phase2-coverage.md",
+      "runs/phase1/logs/phase2_coverage.log",
+      "tools/phase2_coverage.py"
     ],
-    "workingTreeDigest": "af112cc688fc13b319ab65e79d03a0dc245c38ab0afc713833370a6f194c9dd0"
+    "workingTreeDigest": "ec0c5addea1fd4798872085b1b33974c52a732cf5caaa732ed2f885e062dee81"
   },
   "bundleVersion": "phase1-core-2026-12-10",
   "captureProfile": {
@@ -1203,7 +1214,7 @@
       "detail": "capture manifest, ground truth and weight dataset checked",
       "evidence": {
         "ok": true,
-        "checkedAt": "2026-12-10T16:30:15.722021+00:00",
+        "checkedAt": "2026-12-10T16:31:19.681110+00:00",
         "manifestEntries": [
           {
             "videoId": "fishvis-b02-840-10s",
