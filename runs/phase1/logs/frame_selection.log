@@ -1,0 +1,108 @@
+{
+ "chosen": {
+  "n": 356,
+  "framesPerIndividual": 1.0,
+  "accepted": 94,
+  "precision": 0.925531914893617,
+  "coverage": 0.2640449438202247,
+  "top1": 0.6882022471910112,
+  "correctAccepted": 87,
+  "falseAccepted": 7,
+  "strategy": "first5",
+  "aggregation": "logit_mean"
+ },
+ "test": {
+  "n": 392,
+  "framesPerIndividual": 1.0,
+  "accepted": 270,
+  "precision": 0.9481481481481482,
+  "coverage": 0.6887755102040817,
+  "top1": 0.8571428571428571,
+  "correctAccepted": 256,
+  "falseAccepted": 14
+ },
+ "baselineTest": {
+  "n": 392,
+  "framesPerIndividual": 1.0,
+  "accepted": 270,
+  "precision": 0.9481481481481482,
+  "coverage": 0.6887755102040817,
+  "top1": 0.8571428571428571,
+  "correctAccepted": 256,
+  "falseAccepted": 14
+ },
+ "valTop": [
+  {
+   "n": 356,
+   "framesPerIndividual": 1.0,
+   "accepted": 94,
+   "precision": 0.925531914893617,
+   "coverage": 0.2640449438202247,
+   "top1": 0.6882022471910112,
+   "correctAccepted": 87,
+   "falseAccepted": 7,
+   "strategy": "first5",
+   "aggregation": "logit_mean"
+  },
+  {
+   "n": 356,
+   "framesPerIndividual": 1.0,
+   "accepted": 94,
+   "precision": 0.925531914893617,
+   "coverage": 0.2640449438202247,
+   "top1": 0.6882022471910112,
+   "correctAccepted": 87,
+   "falseAccepted": 7,
+   "strategy": "first5",
+   "aggregation": "prob_mean"
+  },
+  {
+   "n": 356,
+   "framesPerIndividual": 1.0,
+   "accepted": 94,
+   "precision": 0.925531914893617,
+   "coverage": 0.2640449438202247,
+   "top1": 0.6882022471910112,
+   "correctAccepted": 87,
+   "falseAccepted": 7,
+   "strategy": "first5",
+   "aggregation": "quality_prob"
+  },
+  {
+   "n": 356,
+   "framesPerIndividual": 1.0,
+   "accepted": 94,
+   "precision": 0.925531914893617,
+   "coverage": 0.2640449438202247,
+   "top1": 0.6882022471910112,
+   "correctAccepted": 87,
+   "falseAccepted": 7,
+   "strategy": "quality3",
+   "aggregation": "logit_mean"
+  },
+  {
+   "n": 356,
+   "framesPerIndividual": 1.0,
+   "accepted": 94,
+   "precision": 0.925531914893617,
+   "coverage": 0.2640449438202247,
+   "top1": 0.6882022471910112,
+   "correctAccepted": 87,
+   "falseAccepted": 7,
+   "strategy": "quality3",
+   "aggregation": "prob_mean"
+  },
+  {
+   "n": 356,
+   "framesPerIndividual": 1.0,
+   "accepted": 94,
+   "precision": 0.925531914893617,
+   "coverage": 0.2640449438202247,
+   "top1": 0.6882022471910112,
+   "correctAccepted": 87,
+   "falseAccepted": 7,
+   "strategy": "quality3",
+   "aggregation": "quality_prob"
+  }
+ ]
+}

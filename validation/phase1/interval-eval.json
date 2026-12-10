@@ -1,0 +1,181 @@
+{
+  "weightInterval": {
+    "dataset": "Killifish formal 17 (independent true weights)",
+    "split": "5-fold grouped by individual; pilot excluded",
+    "method": "gaussian_log",
+    "nominalCoverage": 0.9,
+    "calibrationSplit": "train LWR residual sigma + scale/model terms",
+    "modelVersion": "LWR killifish W=0.01917*TL^2.401",
+    "calibrationVersion": "stage2-r1",
+    "n": 17,
+    "coverage": 1.0,
+    "meanRelativeWidth": 0.7581544236436253,
+    "sigmaLog": 0.2252721130100217,
+    "z": 1.6448536269514722,
+    "details": [
+      {
+        "individual": "amhp13",
+        "pred": 0.29179711496417166,
+        "true": 0.304,
+        "lo": 0.2014455450299057,
+        "hi": 0.4226728185464399,
+        "covered": true
+      },
+      {
+        "individual": "amhp15",
+        "pred": 0.3392733848929296,
+        "true": 0.316,
+        "lo": 0.234221342257921,
+        "hi": 0.49144295983904185,
+        "covered": true
+      },
+      {
+        "individual": "amhp16",
+        "pred": 0.32407477312671334,
+        "true": 0.403,
+        "lo": 0.22372880318220292,
+        "hi": 0.46942752601952487,
+        "covered": true
+      },
+      {
+        "individual": "amhp6",
+        "pred": 0.31315941757466936,
+        "true": 0.291,
+        "lo": 0.21619326004070652,
+        "hi": 0.45361645778060333,
+        "covered": true
+      },
+      {
+        "individual": "amko10",
+        "pred": 0.3091224802870886,
+        "true": 0.294,
+        "lo": 0.2134063132532165,
+        "hi": 0.44776888913056206,
+        "covered": true
+      },
+      {
+        "individual": "amko12",
+        "pred": 0.29735828643027096,
+        "true": 0.38,
+        "lo": 0.2052847646778816,
+        "hi": 0.43072826494207966,
+        "covered": true
+      },
+      {
+        "individual": "amko3",
+        "pred": 0.2858625946356679,
+        "true": 0.364,
+        "lo": 0.19734857963594254,
+        "hi": 0.4140765703132186,
+        "covered": true
+      },
+      {
+        "individual": "amko5",
+        "pred": 0.2870973859081224,
+        "true": 0.341,
+        "lo": 0.198201032206998,
+        "hi": 0.41586518534976197,
+        "covered": true
+      },
+      {
+        "individual": "aphp1",
+        "pred": 0.3596351284079454,
+        "true": 0.317,
+        "lo": 0.24827830961568653,
+        "hi": 0.5209372731158135,
+        "covered": true
+      },
+      {
+        "individual": "aphp10",
+        "pred": 0.3003491960069993,
+        "true": 0.25,
+        "lo": 0.2073495740228718,
+        "hi": 0.43506064561338453,
+        "covered": true
+      },
+      {
+        "individual": "aphp11",
+        "pred": 0.2983017248117081,
+        "true": 0.306,
+        "lo": 0.20593607837909508,
+        "hi": 0.4320948506256149,
+        "covered": true
+      },
+      {
+        "individual": "aphp9",
+        "pred": 0.2921124603917704,
+        "true": 0.233,
+        "lo": 0.20166324742748806,
+        "hi": 0.42312960147493206,
+        "covered": true
+      },
+      {
+        "individual": "apko1",
+        "pred": 0.2834607125718046,
+        "true": 0.32,
+        "lo": 0.19569041231132078,
+        "hi": 0.41059740547680856,
+        "covered": true
+      },
+      {
+        "individual": "apko15",
+        "pred": 0.3045881857154322,
+        "true": 0.252,
+        "lo": 0.2102760100580474,
+        "hi": 0.44120089044778843,
+        "covered": true
+      },
+      {
+        "individual": "apko2",
+        "pred": 0.33002391692740846,
+        "true": 0.367,
+        "lo": 0.22783586406092157,
+        "hi": 0.4780449565876326,
+        "covered": true
+      },
+      {
+        "individual": "apko6",
+        "pred": 0.29572562352638465,
+        "true": 0.358,
+        "lo": 0.204157636780939,
+        "hi": 0.42836332644223685,
+        "covered": true
+      },
+      {
+        "individual": "apko8",
+        "pred": 0.3075778903224223,
+        "true": 0.291,
+        "lo": 0.21233998753811087,
+        "hi": 0.44553152570102905,
+        "covered": true
+      }
+    ]
+  },
+  "lengthDetectedBox": {
+    "val": {
+      "n": 354,
+      "maeMm": 13.254684983518572,
+      "mape": 0.0853458870293699
+    },
+    "test": {
+      "n": 390,
+      "maeMm": 9.66656091540344,
+      "mape": 0.03173438687123484
+    },
+    "protocol": "fishvis-det-r5 predicted boxes -> mask -> Feret -> L0"
+  },
+  "lengthTruthBox": {
+    "val": {
+      "n": 356,
+      "maeMm": 13.539825460959584,
+      "mape": 0.08664127522010164
+    },
+    "test": {
+      "n": 392,
+      "maeMm": 9.266106409931492,
+      "mape": 0.03198521225142419
+    },
+    "protocol": "official GT boxes -> mask -> Feret -> L0 (diagnostic only)"
+  },
+  "note": "Weight intervals can only be scored where independent per-fish weights exist. FishVIS upload-test has none, so no weight coverage is claimed there."
+}

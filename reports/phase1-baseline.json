@@ -1,0 +1,256 @@
+{
+  "schemaVersion": "phase1-baseline-v1",
+  "phase": 1,
+  "label": "Stage 2 R1 selected combination before phase 1 changes",
+  "codeCommit": "e84ce18",
+  "gitBranch": "stage2/r1",
+  "bundleVersionAtBaseline": "stage2-r1.2-2026-12-10",
+  "capturedAt": "2026-12-10T19:56:00Z",
+  "artifact": {
+    "path": "validation/stage2_r1/upload-test/optimize-cod-public.csv",
+    "sha256": "cc953878eba16cc8e0ee5cbb12bc8ffee7bef3e8c0afe282dc40e1b2de89e6a9",
+    "rawRunPath": "validation/stage2_r1/upload-test/optimize-cod-public.json",
+    "rawRunSha256": "e8e0673b6c823dff7d30452e5053e411f9ce1cfe0ff048f7526a396d356839cc"
+  },
+  "videoId": "fishvis-upload-test-840-919",
+  "split": "dev_demo",
+  "statisticalUnit": "individual",
+  "modelConfig": {
+    "detector": "fishvis-det-r5",
+    "classifier": "fishial-cls-v9.2-fc",
+    "fishvisHead": "fishvis-head-stage2-2026-12-10",
+    "codRechecker": "cod-haddock-rechecker-v1-2026-12-10",
+    "lengthModel": "fishvis-length-l0-2026-12-10",
+    "captureProfile": "aspect-ratio/duration auto-switch to fishvis (no reference resolution)",
+    "interval": "ad hoc 1.645*sigma on fdwe/direct; LWR sqrt composition"
+  },
+  "entities": [
+    {
+      "entityId": "E1",
+      "scientificName": null,
+      "speciesDecision": "unknown",
+      "speciesScore": null,
+      "identityStatus": "confirmed",
+      "detectionValid": false,
+      "lengthMm": null,
+      "massG": null,
+      "massStatus": "blocked",
+      "massMethod": "none",
+      "reasons": [
+        "geometry_blocked"
+      ],
+      "officialObject": null
+    },
+    {
+      "entityId": "E2",
+      "scientificName": "Gadus morhua",
+      "speciesDecision": "accepted",
+      "speciesScore": "0.9998146535800314",
+      "identityStatus": "confirmed",
+      "detectionValid": true,
+      "lengthMm": 295.68056754776086,
+      "massG": 229.12942648058686,
+      "massStatus": "valid",
+      "massMethod": "length_weight",
+      "reasons": [],
+      "officialObject": "23"
+    },
+    {
+      "entityId": "E3",
+      "scientificName": "Melanogrammus aeglefinus",
+      "speciesDecision": "accepted",
+      "speciesScore": "0.9821672753807458",
+      "identityStatus": "confirmed",
+      "detectionValid": true,
+      "lengthMm": 338.6125208728511,
+      "massG": 340.16273871528216,
+      "massStatus": "valid",
+      "massMethod": "length_weight",
+      "reasons": [],
+      "officialObject": "25"
+    },
+    {
+      "entityId": "E4",
+      "scientificName": "Gadus morhua",
+      "speciesDecision": "accepted",
+      "speciesScore": "0.9998404429525662",
+      "identityStatus": "confirmed",
+      "detectionValid": true,
+      "lengthMm": 341.8455195252823,
+      "massG": 358.214171821697,
+      "massStatus": "valid",
+      "massMethod": "length_weight",
+      "reasons": [],
+      "officialObject": "29"
+    },
+    {
+      "entityId": "E5",
+      "scientificName": "Gadus morhua",
+      "speciesDecision": "accepted",
+      "speciesScore": "0.914877667225555",
+      "identityStatus": "confirmed",
+      "detectionValid": true,
+      "lengthMm": 279.37445672881023,
+      "massG": 192.3985166775995,
+      "massStatus": "valid",
+      "massMethod": "length_weight",
+      "reasons": [],
+      "officialObject": "27"
+    },
+    {
+      "entityId": "E6",
+      "scientificName": "Gadus morhua",
+      "speciesDecision": "review",
+      "speciesScore": "0.7097117704701389",
+      "identityStatus": "confirmed",
+      "detectionValid": true,
+      "lengthMm": 328.32690088053675,
+      "massG": null,
+      "massStatus": "unavailable",
+      "massMethod": "none",
+      "reasons": [
+        "species_not_accepted"
+      ],
+      "officialObject": "26"
+    },
+    {
+      "entityId": "E7",
+      "scientificName": null,
+      "speciesDecision": "unknown",
+      "speciesScore": null,
+      "identityStatus": "confirmed",
+      "detectionValid": false,
+      "lengthMm": null,
+      "massG": null,
+      "massStatus": "blocked",
+      "massMethod": "none",
+      "reasons": [
+        "geometry_blocked"
+      ],
+      "officialObject": null
+    },
+    {
+      "entityId": "E8",
+      "scientificName": "Melanogrammus aeglefinus",
+      "speciesDecision": "accepted",
+      "speciesScore": "0.9745106821755238",
+      "identityStatus": "confirmed",
+      "detectionValid": true,
+      "lengthMm": 244.3359967292663,
+      "massG": 124.50959423194473,
+      "massStatus": "valid",
+      "massMethod": "length_weight",
+      "reasons": [],
+      "officialObject": "30"
+    },
+    {
+      "entityId": "E9",
+      "scientificName": "Melanogrammus aeglefinus",
+      "speciesDecision": "accepted",
+      "speciesScore": "0.9879350258311175",
+      "identityStatus": "confirmed",
+      "detectionValid": true,
+      "lengthMm": 332.1677263718796,
+      "massG": 320.61390644492104,
+      "massStatus": "valid",
+      "massMethod": "length_weight",
+      "reasons": [],
+      "officialObject": "28"
+    },
+    {
+      "entityId": "E11",
+      "scientificName": "Gadus morhua",
+      "speciesDecision": "accepted",
+      "speciesScore": "0.9995102118516692",
+      "identityStatus": "confirmed",
+      "detectionValid": true,
+      "lengthMm": 418.71496540194016,
+      "massG": 669.0454550761478,
+      "massStatus": "valid",
+      "massMethod": "length_weight",
+      "reasons": [],
+      "officialObject": "24"
+    },
+    {
+      "entityId": "E12",
+      "scientificName": null,
+      "speciesDecision": "unknown",
+      "speciesScore": null,
+      "identityStatus": "confirmed",
+      "detectionValid": false,
+      "lengthMm": null,
+      "massG": null,
+      "massStatus": "blocked",
+      "massMethod": "none",
+      "reasons": [
+        "geometry_blocked"
+      ],
+      "officialObject": null
+    },
+    {
+      "entityId": "E13",
+      "scientificName": null,
+      "speciesDecision": "unknown",
+      "speciesScore": null,
+      "identityStatus": "confirmed",
+      "detectionValid": false,
+      "lengthMm": null,
+      "massG": null,
+      "massStatus": "blocked",
+      "massMethod": "none",
+      "reasons": [
+        "geometry_blocked"
+      ],
+      "officialObject": null
+    },
+    {
+      "entityId": "E14",
+      "scientificName": null,
+      "speciesDecision": "unknown",
+      "speciesScore": null,
+      "identityStatus": "tentative",
+      "detectionValid": false,
+      "lengthMm": null,
+      "massG": null,
+      "massStatus": "blocked",
+      "massMethod": "none",
+      "reasons": [
+        "geometry_blocked"
+      ],
+      "officialObject": null
+    }
+  ],
+  "counts": {
+    "observedEntities": 13,
+    "confirmedIdentities": 12,
+    "accepted": 7,
+    "acceptedCorrect": 7,
+    "validWeights": 7,
+    "validWeightsCorrectSpecies": 7,
+    "duplicates": 0,
+    "tentative": 1
+  },
+  "metrics": {
+    "acceptedPrecision": 1.0,
+    "acceptedCoverage": 0.5384615384615384,
+    "correctAcceptanceCoverage": 0.5384615384615384,
+    "observedWeightCoverage": 0.5384615384615384,
+    "groundTruthWeightCoverage": 0.5384615384615384,
+    "subtotalG": 2234.073809448179,
+    "completeTotalG": null,
+    "runtimeSec": 182.262
+  },
+  "knownGaps": {
+    "geometryBlocked": [
+      "E1",
+      "E7",
+      "E12",
+      "E13",
+      "E14"
+    ],
+    "speciesNotAccepted": [
+      "E6"
+    ],
+    "notes": "5 official objects never have a full frame in the clip; 1 Haddock is top1-cod and the cod candidate is correctly rejected."
+  }
+}

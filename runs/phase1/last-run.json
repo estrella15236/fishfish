@@ -1,0 +1,42 @@
+{
+  "phase": "core",
+  "finishedAt": "2026-12-10T16:29:06.829128+00:00",
+  "codeVersion": {
+    "commit": "e84ce1839b7ac231f81c69b15aa1bca46430015d",
+    "branch": "stage2/r1",
+    "dirty": true,
+    "digest": "ff2630b71552b65f341a5995e3e4a2543003a15110aa7bf436fed7fde1ecafd4"
+  },
+  "done": [
+    "baseline",
+    "browser_sample",
+    "browser_upload",
+    "calibration",
+    "checks",
+    "cod_twoway",
+    "data",
+    "data_manifest",
+    "env",
+    "frame_selection",
+    "interval",
+    "metrics",
+    "model_config",
+    "parity",
+    "report",
+    "resolution",
+    "units"
+  ],
+  "failed": [],
+  "cached": [
+    "baseline",
+    "calibration",
+    "cod_twoway",
+    "data_manifest",
+    "frame_selection",
+    "gen_species_support",
+    "interval",
+    "parity",
+    "resolution"
+  ],
+  "state": "D:\\fishfish\\claude-track\\site\\runs\\phase1\\state.json"
+}

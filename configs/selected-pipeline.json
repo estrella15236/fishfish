@@ -1,0 +1,132 @@
+{
+  "schemaVersion": "fishfish-selected-pipeline-v1",
+  "phase": 1,
+  "frozenAt": "2026-12-10T16:29:51.231346+00:00",
+  "codeVersion": {
+    "branch": "phase1/core",
+    "commit": "f4cd712c51131ba1150fd54582124482380c88f1",
+    "workingTreeDirty": true,
+    "dirtyFiles": [
+      "configs/selected-pipeline.json",
+      "handoff/phase1.json",
+      "handoff/phase1.md",
+      "reports/phase1-comparison.md",
+      "reports/phase1-selected.json",
+      "tools/phase1_report.py",
+      "tools/push_branch_via_github_api.py"
+    ],
+    "workingTreeDigest": "f2b5ebf046b6ec016979d3f081ae6c4042809addea326418248c9e58583b50c1"
+  },
+  "bundleVersion": "phase1-core-2026-12-10",
+  "capture": {
+    "binding": "content_hash_manifest",
+    "manifest": "assets/demo-videos/capture-manifest.json",
+    "profile": "fishvis-v102-rectified",
+    "referenceWidth": 678,
+    "referenceHeight": 542,
+    "lengthScale": "feret_px * (referenceWidth / frameWidth) * mm_per_feret_px",
+    "mmPerFeretPx": 1.573971825003355,
+    "invalidation": "profileId + rectificationId + reference resolution + calibration revision + length model version"
+  },
+  "detection": {
+    "native": "fishvis-det-r5",
+    "input": 640,
+    "confidence": 0.25,
+    "nmsIoU": 0.45,
+    "fallback": "fishial-det-fp16",
+    "segmentation": "fishial-seg-fp16 (416)"
+  },
+  "tracking": {
+    "sampling": "<=20 s: 4 fps; >20 s: 2 fps; cap 240 frames",
+    "association": "motion prediction + global one-to-one",
+    "confirmHits": 3,
+    "lostToleranceSec": 3.0,
+    "matchIoU": 0.05,
+    "merge": {
+      "fragmentConfirmHits": 3,
+      "sameFrameIoU": 0.55,
+      "maxTimeGapSec": 0.75
+    }
+  },
+  "species": {
+    "decisionOrder": [
+      "human_override",
+      "fishvis_head(+cod_rechecker)",
+      "fdwe_head",
+      "general_classifier"
+    ],
+    "head": "fishvis-head-stage2-2026-12-10",
+    "headFormula": "z = bias + coef @ raw_logits; softmax; no re-standardization",
+    "classThresholds": "per class from fishvis-heads.js (val precision >= 0.95)",
+    "codRechecker": {
+      "model": "cod-haddock-rechecker-v1-2026-12-10",
+      "threshold": 0.9,
+      "formula": "sigmoid(bias + coef @ ((logits-mean)/scale))"
+    },
+    "aggregation": {
+      "frames": 5,
+      "minSpacingSec": 0.5,
+      "method": "logit_mean"
+    },
+    "statusText": "derived from the same decisions as detail and export"
+  },
+  "measurement": {
+    "frames": 3,
+    "minSpacingSec": 0.5,
+    "selection": "highest detection score with time spread",
+    "aggregation": "median of valid feret lengths",
+    "qualityGate": "mask boundary/edge/overlap blocks length; detection/tracking/classification remain separate",
+    "validation": "3 vs 5 vs 1 frame comparison blocked by one-frame-per-individual cached logits; current 3-frame choice is a deployment policy pending independent per-frame data"
+  },
+  "weights": {
+    "routeFixedView": "length_weight (LWR) from fixed-view length",
+    "routeDirect": "fixed-camera direct regression (FDWE only, profile validated)",
+    "intervals": {
+      "method": "gaussian_log for LWR/direct",
+      "splitConformal": "FDWE where interval.method=split_conformal",
+      "nominalCoverage": 0.9,
+      "metadata": [
+        "method",
+        "nominalCoverage",
+        "calibrationSplit",
+        "modelVersion",
+        "calibrationVersion"
+      ]
+    }
+  },
+  "ledger": {
+    "observed": "unique non-superseded entities, including confirmed departed fish",
+    "tentative": "visible but excluded from formal subtotal and complete total",
+    "validSubtotal": "valid weights on confirmed identities only",
+    "experimental": "reported separately, excluded from complete total",
+    "completeRequires": [
+      "analysisComplete",
+      "no tentative",
+      "no pending",
+      "valid weight for every confirmed identity",
+      "frames>1"
+    ],
+    "nullVsZero": "null = not established; 0 is a real weight"
+  },
+  "targets": {
+    "acceptedPrecision": 0.95,
+    "correctAcceptanceCoverage": 0.8,
+    "observedWeightCoverage": 0.8,
+    "hotRuntimeSec": 60,
+    "cacheUpdateMs": 500
+  },
+  "achieved": {
+    "acceptedPrecision": 1.0,
+    "acceptedPrecisionCiLower": 0.6518363448688391,
+    "correctAcceptanceCoverage": 0.5384615384615384,
+    "groundTruthWeightCoverage": 0.5384615384615384,
+    "runtimeSec": 86.9
+  },
+  "knownLimits": [
+    "5 of 13 official objects never have a full fish body inside this 10 s clip; they remain geometry-blocked, not measured.",
+    "The extended 30 s clip yields 12 valid weights but contains additional individuals and has no audited per-object mapping; it is a candidate, not the selected pipeline.",
+    "Accepted precision point estimate is 7/7, but n=7 gives a one-sided 95% exact lower bound of about 0.65; the 95% target is not proven.",
+    "Weight accuracy for this clip cannot be computed (no per-fish weights). Killifish 17 independent weights are reported separately.",
+    "The direct camera regression and partial-visible branch were not selected without independent validation."
+  ]
+}
