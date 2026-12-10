@@ -1,17 +1,21 @@
 {
   "schemaVersion": "phase1-handoff-v1",
   "phase": 1,
-  "generatedAt": "2026-12-10T16:30:04.090803+00:00",
+  "generatedAt": "2026-12-10T16:30:16.326398+00:00",
   "currentVersion": {
     "branch": "phase1/core",
-    "commit": "f70712e8d6e54991ab1031ec8bf0b80221c0e368",
+    "commit": "9686ce12e0715800034a523ca84d65a9842b3336",
     "workingTreeDirty": true,
     "dirtyFiles": [
-      "tools/push_branch_via_github_api.py"
+      "reports/phase1-checks.json",
+      "runs/phase1/logs/report.log",
+      "runs/phase1/state.json",
+      "tools/push_branch_via_github_api.py",
+      "validation/phase1/data-check.json"
     ],
-    "workingTreeDigest": "949bbba7139441d65fb009bb2e149310a42a61a85b8585d15cca3198835c29df"
+    "workingTreeDigest": "af112cc688fc13b319ab65e79d03a0dc245c38ab0afc713833370a6f194c9dd0"
   },
-  "baseCommit": "f70712e8d6e54991ab1031ec8bf0b80221c0e368",
+  "baseCommit": "9686ce12e0715800034a523ca84d65a9842b3336",
   "commitNote": "Handoff was generated on baseCommit; the delivery commit is the commit that contains handoff/phase1.json.",
   "bundleVersion": "phase1-core-2026-12-10",
   "captureProfileVersion": "phase1-2026-12-10",
@@ -85,15 +89,19 @@
   "parameterRegistry": {
     "schemaVersion": "fishfish-selected-pipeline-v1",
     "phase": 1,
-    "frozenAt": "2026-12-10T16:30:04.090803+00:00",
+    "frozenAt": "2026-12-10T16:30:16.326398+00:00",
     "codeVersion": {
       "branch": "phase1/core",
-      "commit": "f70712e8d6e54991ab1031ec8bf0b80221c0e368",
+      "commit": "9686ce12e0715800034a523ca84d65a9842b3336",
       "workingTreeDirty": true,
       "dirtyFiles": [
-        "tools/push_branch_via_github_api.py"
+        "reports/phase1-checks.json",
+        "runs/phase1/logs/report.log",
+        "runs/phase1/state.json",
+        "tools/push_branch_via_github_api.py",
+        "validation/phase1/data-check.json"
       ],
-      "workingTreeDigest": "949bbba7139441d65fb009bb2e149310a42a61a85b8585d15cca3198835c29df"
+      "workingTreeDigest": "af112cc688fc13b319ab65e79d03a0dc245c38ab0afc713833370a6f194c9dd0"
     },
     "bundleVersion": "phase1-core-2026-12-10",
     "capture": {
