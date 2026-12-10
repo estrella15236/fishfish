@@ -1,0 +1,203 @@
+{
+ "inputHash": "e2c1864365169db73060ab55bbe5a6690a92175ba17cd916737736a312acd561",
+ "objects": 13,
+ "baselineCorrect": 3,
+ "best": {
+  "id": "cod-haddock-rechecker",
+  "status": "success",
+  "objects": 13,
+  "correct_weight_objects": 7,
+  "wrong_species_weight_objects": 0,
+  "duplicates": 0,
+  "missing": {
+   "geometry_blocked": 5,
+   "species_not_accepted": 1
+  },
+  "length_error": "predicted-length L0; no per-fish cod length GT",
+  "runtime_s": 182.262,
+  "weights_g": 2234.073809448179,
+  "selected": true,
+  "added_objects": [
+   "23 Atlantic cod (E2)",
+   "29 Atlantic cod (E4)",
+   "27 Atlantic cod (E5)",
+   "24 Atlantic cod (E11)"
+  ],
+  "evidence": "upload-test/optimize-cod-public.json; optimize-cod-identity.csv"
+ },
+ "branches": [
+  {
+   "id": "baseline",
+   "status": "baseline",
+   "objects": 13,
+   "correct_weight_objects": 3,
+   "wrong_species_weight_objects": 0,
+   "duplicates": 0,
+   "missing": {
+    "geometry_blocked": 5,
+    "species_not_accepted": 5
+   },
+   "length_error": "n/a",
+   "runtime_s": 46.243,
+   "weights_g": 785.286239392148,
+   "selected": false,
+   "evidence": "upload-test/fixed-public.json"
+  },
+  {
+   "id": "cod-haddock-rechecker",
+   "status": "success",
+   "objects": 13,
+   "correct_weight_objects": 7,
+   "wrong_species_weight_objects": 0,
+   "duplicates": 0,
+   "missing": {
+    "geometry_blocked": 5,
+    "species_not_accepted": 1
+   },
+   "length_error": "predicted-length L0; no per-fish cod length GT",
+   "runtime_s": 182.262,
+   "weights_g": 2234.073809448179,
+   "selected": true,
+   "added_objects": [
+    "23 Atlantic cod (E2)",
+    "29 Atlantic cod (E4)",
+    "27 Atlantic cod (E5)",
+    "24 Atlantic cod (E11)"
+   ],
+   "evidence": "upload-test/optimize-cod-public.json; optimize-cod-identity.csv"
+  },
+  {
+   "id": "edge-8fps-recovery",
+   "status": "failed_no_full_frames",
+   "objects": 13,
+   "correct_weight_objects": 0,
+   "wrong_species_weight_objects": 0,
+   "duplicates": 0,
+   "missing": {
+    "geometry_blocked": 5
+   },
+   "length_error": "n/a",
+   "runtime_s": null,
+   "weights_g": null,
+   "selected": false,
+   "detail": {
+    "21": {
+     "visible": 45,
+     "full_inside": 0,
+     "hits": 37
+    },
+    "22": {
+     "visible": 58,
+     "full_inside": 0,
+     "hits": 54
+    },
+    "31": {
+     "visible": 74,
+     "full_inside": 2,
+     "hits": 74
+    },
+    "32": {
+     "visible": 46,
+     "full_inside": 0,
+     "hits": 13
+    },
+    "35": {
+     "visible": 78,
+     "full_inside": 0,
+     "hits": 73
+    }
+   },
+   "reason": "21/22/32/35 have 0 fully-inside frames; 31 has only 2, below the 3-observation rule",
+   "evidence": "upload-test/unmatched-trace.csv; edge-densified.json"
+  },
+  {
+   "id": "long-30s",
+   "status": "failed_quality",
+   "objects": 13,
+   "correct_weight_objects": 9,
+   "wrong_species_weight_objects": 1,
+   "duplicates": 0,
+   "missing": {
+    "wrong_species": 1,
+    "missed_objects": 2
+   },
+   "length_error": "n/a",
+   "runtime_s": 62.0,
+   "weights_g": null,
+   "selected": false,
+   "detail": {
+    "original_objects": 13,
+    "matched": 11,
+    "correct_weight_objects": [
+     "21",
+     "22",
+     "23",
+     "24",
+     "26",
+     "28",
+     "29",
+     "30",
+     "32"
+    ],
+    "wrong_species_weight": [
+     {
+      "object": "27",
+      "pred": "Haddock",
+      "true": "Atlantic cod",
+      "g": 184.50009585967942
+     }
+    ],
+    "wrong_species_no_weight": [
+     {
+      "object": "25",
+      "pred": "Atlantic cod",
+      "true": "Haddock"
+     }
+    ],
+    "missed": [
+     "31",
+     "35"
+    ],
+    "weights": 12,
+    "entities": 19,
+    "coverage_all": 0.631578947368421,
+    "status": "not_selected_zero_wrong_weight_fail"
+   },
+   "reason": "9/13 correct but one wrong-species weight (object 27 Haddock vs true cod), objects 31/35 missed; zero-wrong-weight requirement fails",
+   "evidence": "upload-test/long-30s-mapping.json"
+  },
+  {
+   "id": "killifish-baseline",
+   "status": "baseline_preserved",
+   "objects": 17,
+   "correct_weight_objects": 17,
+   "wrong_species_weight_objects": 0,
+   "duplicates": 0,
+   "missing": {},
+   "length_error": "LWR 13.51% MAPE; constant 12.62%",
+   "runtime_s": null,
+   "weights_g": 5.219520276501509,
+   "selected": false,
+   "reason": "Killifish 17/17 maintained; LWR does not beat constant train-mean; no de-mirroring model claims image gain",
+   "evidence": "killifish-eval.json"
+  },
+  {
+   "id": "local-visible-length",
+   "status": "not_executable",
+   "objects": 13,
+   "correct_weight_objects": 0,
+   "wrong_species_weight_objects": 0,
+   "duplicates": 0,
+   "missing": {
+    "unvalidated_visible_range": 5
+   },
+   "length_error": "n/a",
+   "runtime_s": null,
+   "weights_g": null,
+   "selected": false,
+   "reason": "no independent truncated individual with real TL for validation; synthetic-only would not meet independent acceptance",
+   "evidence": "workflow section 3"
+  }
+ ],
+ "policy": "select highest correct-weight objects with zero wrong-species weight and zero duplicate identity; do not lower edge gate; do not tune on the old clip"
+}
