@@ -1,5 +1,5 @@
 {
-  "bundleVersion": "stage2-r1.1-2026-12-10",
+  "bundleVersion": "stage2-r1.2-2026-12-10",
   "classMapVersion": "fishial-cls-v9.2-labels-2026-12-08",
   "decisionThresholdVersion": "stage2-fishvis-per-class-2026-12-10",
   "captureProfileVersion": "stage2-r1-2026-12-10",
@@ -124,6 +124,14 @@
       "mmPerFeretPx": 1.573971825003355,
       "trainedOn": "FishVIS v1.02 run_01 batch_01-02; deployment ratio calibrated on val batch_03",
       "validation": "site/validation/stage2_r1/length-eval.json"
+    },
+    "codRechecker": {
+      "modelId": "cod-haddock-rechecker-v1-2026-12-10",
+      "path": "fishvis-cod-rechecker.js",
+      "sha256": "48ce9136b6dde394d52450487462001cc9c5784ef39e00f01dd8b68dac2a3c02",
+      "byteSize": 38982,
+      "threshold": 0.9,
+      "policy": "binary rechecker only when multiclass top1 is cod/haddock"
     }
   }
 }
