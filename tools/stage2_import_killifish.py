@@ -34,6 +34,8 @@ def main():
     args = ap.parse_args()
     INCOMING.mkdir(parents=True, exist_ok=True)
     z = INCOMING / ZIP_NAME
+    if not z.exists() and (RAW / ZIP_NAME).exists():
+        z = RAW / ZIP_NAME
     status = {"zip": str(z), "exists": z.exists(), "expectedBytes": ZIP_BYTES}
     if not z.exists():
         status.update({"status": "blocked", "reason": "missing 14.02 GB Dryad ZIP",

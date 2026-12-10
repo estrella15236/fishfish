@@ -62,7 +62,7 @@ def main():
         if args.dataset == "fishvis":
             return run([PY, SITE / "tools/stage2_prepare_fishvis.py"])
         if args.dataset == "killifish":
-            if not (ROOT / "validation-data/killifish/incoming/Predator_Cue_Videos_Sample.zip").exists():
+            if not (ROOT / "validation-data/killifish/incoming/Predator_Cue_Videos_Sample.zip").exists() and not (ROOT / "validation-data/killifish/Predator_Cue_Videos_Sample.zip").exists():
                 print("KILLIFISH BLOCKED: missing Predator_Cue_Videos_Sample.zip (14,019,213,456 B)")
                 print("Place it at D:/fishfish/validation-data/killifish/incoming/ and rerun.")
                 (PUB / "killifish-status.json").write_text(json.dumps({
