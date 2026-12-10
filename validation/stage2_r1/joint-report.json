@@ -316,7 +316,13 @@
    "pendingReasons": {
     "species_unknown": 5,
     "species_not_accepted": 5
-   }
+   },
+   "elapsedSecondsPublic": 46.243,
+   "evidence": [
+    "upload-test/fixed-run.png",
+    "upload-test/fixed-run.csv",
+    "upload-test/fixed-public.json"
+   ]
   },
   "official": {
    "objects": 13,

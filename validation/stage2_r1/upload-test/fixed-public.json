@@ -1,0 +1,168 @@
+{
+ "elapsed": 46.243,
+ "info": {
+  "status": "整段完成：13 个实体，3 个可估重；处理 40/40 帧（4.0 fps）",
+  "summary": {
+   "frames": 40,
+   "entities": 13,
+   "observedEntityCount": 13,
+   "confirmedEntityCount": 12,
+   "weighedEntityCount": 3,
+   "pendingEntityCount": 10,
+   "weighed": 3,
+   "pending": 10,
+   "observedWeightCoverage": 0.23076923076923078,
+   "subtotal": 785.286239392148,
+   "estimatedSubtotalG": 785.286239392148,
+   "complete": null,
+   "estimatedTotalG": null,
+   "status": "partial",
+   "countSemantics": "visible_entities",
+   "pendingReasons": {
+    "geometry_blocked": 5,
+    "species_not_accepted": 5
+   }
+  },
+  "species": "FishVIS 目标域头：3/13 自动接受（按类阈值（val precision≥95%））；其余为候选。",
+  "entities": [
+   {
+    "id": "E1",
+    "sp": null,
+    "dec": "unknown",
+    "g": null,
+    "reasons": [
+     "geometry_blocked"
+    ],
+    "frames": 27,
+    "det": false
+   },
+   {
+    "id": "E2",
+    "sp": "Gadus morhua",
+    "dec": "review",
+    "g": null,
+    "reasons": [
+     "species_not_accepted"
+    ],
+    "frames": 34,
+    "det": true
+   },
+   {
+    "id": "E3",
+    "sp": "Melanogrammus aeglefinus",
+    "dec": "accepted",
+    "g": 340.16273871528216,
+    "reasons": [],
+    "frames": 40,
+    "det": true
+   },
+   {
+    "id": "E4",
+    "sp": "Gadus morhua",
+    "dec": "review",
+    "g": null,
+    "reasons": [
+     "species_not_accepted"
+    ],
+    "frames": 40,
+    "det": true
+   },
+   {
+    "id": "E5",
+    "sp": "Gadus morhua",
+    "dec": "review",
+    "g": null,
+    "reasons": [
+     "species_not_accepted"
+    ],
+    "frames": 40,
+    "det": true
+   },
+   {
+    "id": "E6",
+    "sp": "Gadus morhua",
+    "dec": "review",
+    "g": null,
+    "reasons": [
+     "species_not_accepted"
+    ],
+    "frames": 40,
+    "det": true
+   },
+   {
+    "id": "E7",
+    "sp": null,
+    "dec": "unknown",
+    "g": null,
+    "reasons": [
+     "geometry_blocked"
+    ],
+    "frames": 18,
+    "det": false
+   },
+   {
+    "id": "E8",
+    "sp": "Melanogrammus aeglefinus",
+    "dec": "accepted",
+    "g": 124.50959423194473,
+    "reasons": [],
+    "frames": 40,
+    "det": true
+   },
+   {
+    "id": "E9",
+    "sp": "Melanogrammus aeglefinus",
+    "dec": "accepted",
+    "g": 320.61390644492104,
+    "reasons": [],
+    "frames": 40,
+    "det": true
+   },
+   {
+    "id": "E11",
+    "sp": "Gadus morhua",
+    "dec": "review",
+    "g": null,
+    "reasons": [
+     "species_not_accepted"
+    ],
+    "frames": 40,
+    "det": true
+   },
+   {
+    "id": "E12",
+    "sp": null,
+    "dec": "unknown",
+    "g": null,
+    "reasons": [
+     "geometry_blocked"
+    ],
+    "frames": 35,
+    "det": false
+   },
+   {
+    "id": "E13",
+    "sp": null,
+    "dec": "unknown",
+    "g": null,
+    "reasons": [
+     "geometry_blocked"
+    ],
+    "frames": 35,
+    "det": false
+   },
+   {
+    "id": "E14",
+    "sp": null,
+    "dec": "unknown",
+    "g": null,
+    "reasons": [
+     "geometry_blocked"
+    ],
+    "frames": 2,
+    "det": false
+   }
+  ]
+ },
+ "errs": []
+}
