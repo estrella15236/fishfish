@@ -2142,7 +2142,7 @@
   }
 
   // 供演示页“用实时算法重跑”调用
-  window.FishCore = { ensureModels, ensureClassifier, classifyCrop, classifyLogits, classifyDet, speciesDecision, pipelineStatus, setTiled, setDetectorMode, ensureFishvisDetector, qualityChecksFor, resetCalibration, detectOnCanvas, detectBoxesOnCanvas, findAruco, homographyFromRect, measure, LWR, applyHomography, solveHomography, fitRuler, traceContour, fishGeometry, shapeMetrics, detLengthMm, scaleErrorFrac };
+  window.FishCore = { ensureModels, ensureClassifier, classifyCrop, classifyLogits, classifyDet, speciesDecision, pipelineStatus, setTiled, setDetectorMode, ensureFishvisDetector, qualityChecksFor, resetCalibration, detectOnCanvas, detectBoxesOnCanvas, segmentFishial, findAruco, homographyFromRect, measure, LWR, applyHomography, solveHomography, fitRuler, traceContour, fishGeometry, shapeMetrics, detLengthMm, scaleErrorFrac };
   window.FishUpload = {
     async loadFromUrl(url, name) {
       status.textContent = "正在载入演示视频…";

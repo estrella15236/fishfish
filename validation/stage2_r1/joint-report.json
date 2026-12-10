@@ -1,0 +1,235 @@
+{
+ "round": "Stage 2 / R1",
+ "generatedAt": "2026-12-10",
+ "branch": "stage2/r1",
+ "referenceR5": "c70da9e5b02460e5fd06f9f4bcbad36de44efde4",
+ "headline": {
+  "homepageRealVideo": "FishVIS v1.02 batch_02/run_01 frames 840-919, 10 s, 678x542, 8 fps",
+  "entities": 18,
+  "stable": 16,
+  "acceptedSpecies": 9,
+  "weighed": 8,
+  "subtotalG": 927.1526702340142,
+  "completeTotalG": null,
+  "observedWeightCoverage": 0.4444444444444444,
+  "weightGroundTruth": "none in FishVIS; FDWE is the only per-fish weight-GT line"
+ },
+ "A_public_live_inference": {
+  "local": "partial-pass: T01/T03/T05/T05b/T13/T15 pass; T02/T04/T06-T12/T14 partial or not automated",
+  "online": "pending Pages publish and second device T16",
+  "browserTests": [
+   [
+    "T01_initial_no_prediction",
+    true
+   ],
+   [
+    "T03a_sample_analysis",
+    true
+   ],
+   [
+    "T03b_renamed_auto_profile",
+    true
+   ],
+   [
+    "T05_range_analysis",
+    true
+   ],
+   [
+    "T05b_single_frame_no_total",
+    true
+   ],
+   [
+    "T13_lwr_units",
+    true
+   ],
+   [
+    "T15_experiments_page",
+    true
+   ]
+  ],
+  "performance": {
+   "target": "local",
+   "coldSeconds": 47.409,
+   "warmSeconds": 45.928,
+   "coldSummary": "采样帧 / 实体\n40 / 18\n已确认 / 已估重 / 待确认\n16 / 8 / 10\n已发现个体估重比例\n44.4%\n已估算部分重量\n927 g\n完整批次总重量\n待确认\n待确认原因\nspecies_unknown×6, species_not_accepted×3, length_below_formula_range×1\n\n每个实体只算一次；被拦截、无尺度、未识别或无可适用模型的实体保留待确认，不按 0。没有实称真值时这不是准确率。",
+   "warmSummary": "采样帧 / 实体\n40 / 18\n已确认 / 已估重 / 待确认\n16 / 8 / 10\n已发现个体估重比例\n44.4%\n已估算部分重量\n927 g\n完整批次总重量\n待确认\n待确认原因\nspecies_unknown×6, species_not_accepted×3, length_below_formula_range×1\n\n每个实体只算一次；被拦截、无尺度、未识别或无可适用模型的实体保留待确认，不按 0。没有实称真值时这不是准确率。",
+   "device": "RTX 5060 Laptop / Chrome headless / WASM"
+  }
+ },
+ "B_automatic_multispecies_video": {
+  "status": "partial",
+  "videoEntities": 18,
+  "stableEntities": 16,
+  "acceptedSpecies": 9,
+  "weighedEntities": 8,
+  "subtotalG": 927.1526702340142,
+  "coverage": 0.4444444444444444,
+  "missingReasons": {
+   "species_unknown": 6,
+   "species_not_accepted": 3,
+   "length_below_formula_range": 1
+  },
+  "rangeTest": {
+   "rangeSec": [
+    2.3,
+    6.7
+   ],
+   "frames": 18,
+   "entities": 15,
+   "weighed": 8,
+   "subtotalG": 813.0512592161851
+  },
+  "targets": {
+   "completeIndividualOutputRate": 0.8,
+   "actual": 0.4444444444444444,
+   "pass": false
+  }
+ },
+ "C_video_weight_validation": {
+  "status": "not_met_missing_data",
+  "fishvisWeightGT": "none",
+  "killifish": "blocked: 14,019,213,456 B Predator_Cue_Videos_Sample.zip not present (HTTP 403 anonymous)",
+  "rockfish": "has per-fish labels but target-domain detection 0-1/2",
+  "griidc": "group mean only, not per-fish",
+  "targets": {
+   "perFishMAPE": 0.15,
+   "batchTotalAPE": 0.1,
+   "completeOutputRate": 0.8,
+   "duplicateCounts": 0
+  }
+ },
+ "length": {
+  "selected": "L0 fixed_ratio",
+  "mmPerFeretPx": 1.573971825003355,
+  "officialMask": {
+   "val": {
+    "n": 356,
+    "mae_mm": 7.483363215718487,
+    "mape": 0.05524543930500662,
+    "bias_mm": 0.8451638685745261,
+    "bias_pct": 0.026068250667166136,
+    "p90_ape": 0.06352469630296914,
+    "coverage": 1.0
+   },
+   "test": {
+    "n": 392,
+    "mae_mm": 6.458556754205823,
+    "mape": 0.021371651992844656,
+    "bias_mm": 1.661689082359855,
+    "bias_pct": 0.0057061825776366535,
+    "p90_ape": 0.04141003720265735,
+    "coverage": 1.0
+   }
+  },
+  "predictedMaskE2E": {
+   "val": {
+    "n": 354,
+    "coverage": 0.9943820224719101,
+    "mape": 0.08534588702936992,
+    "mae_mm": 13.254684983518572,
+    "bias_mm": 4.698654953923211,
+    "p90_ape": 0.14311416183648099
+   },
+   "test": {
+    "n": 390,
+    "coverage": 0.9948979591836735,
+    "mape": 0.03173438687123484,
+    "mae_mm": 9.66656091540344,
+    "bias_mm": -0.8983168469877286,
+    "p90_ape": 0.07615888977082906
+   }
+  },
+  "targets": {
+   "mape": 0.05,
+   "coverage": 0.8
+  },
+  "pass": true
+ },
+ "species": {
+  "selected": "fishvis-head-stage2-2026-12-10 (10 classes, per-class thresholds)",
+  "val": {
+   "n": 354,
+   "accepted": 86,
+   "coverage": 0.24293785310734464,
+   "precision": 0.9767441860465116,
+   "top1": 0.692090395480226,
+   "macro_f1": 0.6245172084718984
+  },
+  "test": {
+   "n": 384,
+   "accepted": 213,
+   "coverage": 0.5546875,
+   "precision": 0.9671361502347418,
+   "top1": 0.875,
+   "macro_f1": 0.595438410724479
+  },
+  "unknown": {
+   "n": 8,
+   "accepted": 2,
+   "false_accept_rate": 0.25,
+   "classes": {
+    "Gray gurnard": 1,
+    "Monkfish": 1,
+    "Saithe": 2,
+    "Lemon sole": 3,
+    "Shorthorn sculpin": 1
+   }
+  },
+  "targets": {
+   "precision": 0.95,
+   "coverage": 0.8,
+   "unknownFAR": 0.05
+  },
+  "pass": false
+ },
+ "weight": {
+  "dataset": "FishVIS v1.02 run_01",
+  "weight_gt": "none",
+  "protocol": "species head + L0 length + FishBase LWR",
+  "val": {
+   "n": 356,
+   "accepted": 135,
+   "species_coverage": 0.3792134831460674,
+   "weighed": 87,
+   "weight_coverage": 0.2443820224719101,
+   "weight_g_sum": 9305.941879081185,
+   "weight_g_median": 75.77107949716367,
+   "length_mape": 0.05906284378171013
+  },
+  "test": {
+   "n": 392,
+   "accepted": 173,
+   "species_coverage": 0.4413265306122449,
+   "weighed": 157,
+   "weight_coverage": 0.4005102040816326,
+   "weight_g_sum": 34444.88522397533,
+   "weight_g_median": 236.30297489687575,
+   "length_mape": 0.022589801949457297
+  },
+  "note": "No per-fish weight GT; weight MAPE is N/A. FDWE is the only weight-GT line."
+ },
+ "modelParity": {
+  "n": 20,
+  "maxAbsProbDiff": 3.0259019850875646e-06,
+  "argmaxMismatches": 0,
+  "pass": true,
+  "threshold": 1e-05
+ },
+ "modelSelection": "L0 length (smallest, best val); 639-logits per-class head (test precision 96.7%, coverage 55.5%); FDWE W-line unchanged from R5",
+ "r5Comparison": {
+  "fishvisEntities": "R5 15/14; Stage2 18/16",
+  "fishvisWeights": "R5 0; Stage2 8 (no weight GT)",
+  "speciesAccept": "R5 0; Stage2 9 of 18 in demo, test coverage 55.5%",
+  "length": "R5 unavailable (no scale); Stage2 test MAPE 3.17% e2e",
+  "runtime": "R5 27.4 s (detector only); Stage2 45.9-47.4 s (with segmentation/classification)"
+ },
+ "blockers": [
+  "Killifish video ZIP missing (14.02 GB, Dryad account wall)",
+  "Rockfish target-domain detection lacks annotations",
+  "Unknown-species false acceptance 25% (2/8)",
+  "Species accepted coverage 55.5% < 80%",
+  "No same-video per-fish weight ground truth",
+  "Pages publish / second-device T16 pending",
+  "Browser runtime 46-47 s > 20 s target"
+ ]
+}

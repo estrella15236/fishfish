@@ -1,0 +1,26 @@
+{
+ "dataset": "FishVIS v1.02 run_01",
+ "weight_gt": "none",
+ "protocol": "species head + L0 length + FishBase LWR",
+ "val": {
+  "n": 356,
+  "accepted": 135,
+  "species_coverage": 0.3792134831460674,
+  "weighed": 87,
+  "weight_coverage": 0.2443820224719101,
+  "weight_g_sum": 9305.941879081185,
+  "weight_g_median": 75.77107949716367,
+  "length_mape": 0.05906284378171013
+ },
+ "test": {
+  "n": 392,
+  "accepted": 173,
+  "species_coverage": 0.4413265306122449,
+  "weighed": 157,
+  "weight_coverage": 0.4005102040816326,
+  "weight_g_sum": 34444.88522397533,
+  "weight_g_median": 236.30297489687575,
+  "length_mape": 0.022589801949457297
+ },
+ "note": "No per-fish weight GT; weight MAPE is N/A. FDWE is the only weight-GT line."
+}

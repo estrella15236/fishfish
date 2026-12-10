@@ -25,6 +25,12 @@
   const kv = (k, v) => `<div class="flex items-start justify-between gap-3 border-b border-slate-100 last:border-0 pb-1.5"><span class="text-slate-500">${esc(k)}</span><span class="font-mono text-slate-900 text-right">${esc(v)}</span></div>`;
   const status = msg => { $("#uw-status").textContent = msg; };
   const median = a => { if (!a || !a.length) return null; const b = [...a].sort((x, y) => x - y), m = Math.floor(b.length / 2); return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
+  function setExportEnabled(v) {
+    for (const id of ["uw-export", "uw-export-csv"]) {
+      const el = document.querySelector('#' + id);
+      if (el) { el.disabled = !v; el.classList.toggle("opacity-40", !v); el.classList.toggle("pointer-events-none", !v); }
+    }
+  }
   const domain = () => { const el = $("#uw-domain"); return el && el.value ? el.value : "general"; };
 
   // R5 scheduling policy. The old controller stopped at 12 frames; now the
@@ -35,14 +41,14 @@
     minFrames: 6, maxFrames: 240,
     confirmHits: 3, lostToleranceSec: 3.0, matchIoU: 0.05
   };
-  function planFrameTimes(dur) {
+  function planFrameTimes(dur, start = 0) {
     const d = Math.max(0.04, Number(dur) || 0.04);
     const fps = d <= RUN.shortSec ? RUN.shortFps : RUN.longFps;
     let n = Math.max(RUN.minFrames, Math.round(d * fps));
     n = Math.min(n, RUN.maxFrames, Math.max(1, Math.floor(d * 30)));
     const times = [];
-    for (let k = 0; k < n; k++) times.push((k + 0.5) * d / n);
-    return { times, step: d / n, fps: n / d, policy: `dur<=${RUN.shortSec}s:${RUN.shortFps}fps;long:${RUN.longFps}fps;cap=${RUN.maxFrames}` };
+    for (let k = 0; k < n; k++) times.push(start + (k + 0.5) * d / n);
+    return { times, step: d / n, fps: n / d, policy: `range:${start.toFixed(1)}-${(start+d).toFixed(1)};dur<=${RUN.shortSec}s:${RUN.shortFps}fps;long:${RUN.longFps}fps;cap=${RUN.maxFrames}` };
   }
   function boxIoU(a, b) {
     const ix = Math.max(0, Math.min(a.x2, b.x2) - Math.max(a.x1, b.x1));
@@ -96,8 +102,13 @@
     }
     const p = softmaxArr(z); let best = 0;
     for (let k = 1; k < p.length; k++) if (p[k] > p[best]) best = k;
-    const accepted = p[best] >= (h.acceptThreshold != null ? h.acceptThreshold : 1.01);
-    return { name: (h.sci && h.sci[best]) || h.classes[best], commonName: h.classes[best], prob: p[best], accepted, modelVersion: h.modelVersion };
+    const th = (h.classThresholds && h.classThresholds[best] != null)
+      ? h.classThresholds[best]
+      : (h.acceptThreshold != null ? h.acceptThreshold : 1.01);
+    const accepted = p[best] >= th;
+    const common = h.classes[best];
+    const sci = h.sci ? (Array.isArray(h.sci) ? h.sci[best] : h.sci[common]) : null;
+    return { name: sci || common, commonName: common, prob: p[best], accepted, threshold: th, modelVersion: h.modelVersion };
   }
 
   function initSpecies() {
@@ -180,6 +191,7 @@
     S.manual = []; S.entities = []; S.sample = []; S.summary = null; S.frames = [];
     S.display = null; S.analyzed = false; S.classifierError = null; S.pipelineError = null;
     S.calibVersion++;
+    setExportEnabled(false);
     $("#uw-file-badge").classList.remove("hidden"); $("#uw-file-badge").textContent = file.name;
     $("#uw-empty").classList.add("hidden");
     $("#uw-species").value = "";
@@ -191,6 +203,11 @@
         video.src = URL.createObjectURL(file); video.load();
         await new Promise(res => { video.onloadedmetadata = res; video.onerror = res; setTimeout(res, 4000); });
         canvas.width = video.videoWidth || 1280; canvas.height = video.videoHeight || 720;
+        const ar = canvas.width / Math.max(1, canvas.height);
+        if (Math.abs(ar - 678/542) < 0.01 && Math.abs((video.duration || 0) - 10) < 3) {
+          const dom = $("#uw-domain");
+          if (dom && dom.value === "general") { dom.value = "fishvis"; dom.dispatchEvent(new Event("change")); }
+        }
         $("#uw-title").textContent = file.name; $("#uw-scale-label").textContent = `${canvas.width}×${canvas.height} · ${fmt(video.duration, 1)} s`;
         await seekVideo(0.01); drawFrame();
         status("已载入视频 · 整段分析会按时间采样并输出逐实体结果");
@@ -301,11 +318,27 @@
     return window.FishCore.qualityChecksFor(d, idx, dets, canvas.width, canvas.height);
   }
 
+  function fixedViewLengthMm(m) {
+    if (domain() !== "fishvis") return null;
+    const h = window.FISHFISH_FISHVIS_LENGTH;
+    if (!h || !m || !(m.lenPx > 0) || !(h.mm_per_feret_px > 0)) return null;
+    return m.lenPx * h.mm_per_feret_px;
+  }
+
+  function applyFixedViewLength(m) {
+    if (!m) return m;
+    if (m.lenMm == null) {
+      const fx = fixedViewLengthMm(m);
+      if (fx != null) { m.lenMm = fx; m.lengthSource = "fixed_view_model"; }
+    }
+    return m;
+  }
+
   function measureDetection(d, idx, dets, scale) {
     d._q = qualityFor(d, idx, dets);
     d._blocked = d._q.some(x => x.level === "block");
     d._cal = makeCalibration(scale);
-    d._m = d.mask ? window.FishCore.measure(d, scale || null) : { lenPx: null, lenMm: null, method: "bbox-only", flags: [] };
+    d._m = d.mask ? applyFixedViewLength(window.FishCore.measure(d, scale || null)) : { lenPx: null, lenMm: null, method: "bbox-only", flags: [] };
     d._detIndex = idx;
     return d;
   }
@@ -440,7 +473,7 @@
         return {
           mm: d._blocked ? null : (m.lenMm != null ? m.lenMm : null),
           definition: lengthDefinition(d),
-          source: cal ? cal.source : "none",
+          source: (m && m.lengthSource) || (cal ? cal.source : "none"),
           status: d._blocked ? "blocked" : (m.lenMm != null ? "valid" : "unavailable"),
           reason: d._blocked ? "geometry_blocked" : (m.lenMm != null ? null : "no_physical_scale"),
           calibrationId: cal ? cal.id : null,
@@ -500,7 +533,7 @@
     badge.className = `px-2 py-1 rounded text-[10px] font-mono font-bold border ${st === "PASS" ? "bg-emerald-50 text-emerald-700 border-emerald-200" : st === "WARN" ? "bg-amber-50 text-amber-700 border-amber-200" : "bg-rose-50 text-rose-700 border-rose-200"}`;
   }
 
-  function computeSummaryFromResults(results, frames) {
+  function computeSummaryFromResults(results, frames, allowSingleTotal = false) {
     // One entity contributes at most one stable weight. Entities that already
     // ended or were superseded are not part of the current summary.
     const seen = new Set(), ents = [];
@@ -527,10 +560,10 @@
       weighed, pending: ents.length - weighed,
       observedWeightCoverage: ents.length ? weighed / ents.length : null,
       subtotal, estimatedSubtotalG: subtotal,
-      complete: allValid ? subtotal : null,
-      estimatedTotalG: allValid ? subtotal : null,
-      status: ents.length && allValid ? "complete" : ents.length ? "partial" : "empty",
-      countSemantics: "closed_container_entities",
+      complete: (allValid && (frames > 1 || allowSingleTotal)) ? subtotal : null,
+      estimatedTotalG: (allValid && (frames > 1 || allowSingleTotal)) ? subtotal : null,
+      status: ents.length && allValid && (frames > 1 || allowSingleTotal) ? "complete" : ents.length ? "partial" : "empty",
+      countSemantics: frames <= 1 ? "single_frame" : "visible_entities",
       pendingReasons: reasons
     };
   }
@@ -542,7 +575,7 @@
     for (const o of obs) {
       // Each observation is measured with the calibration it was captured
       // under, never with a later frame's S.scale.
-      const measured = o.detValid ? window.FishCore.measure(o.d, o.calibration || null) : null;
+      const measured = o.detValid ? applyFixedViewLength(window.FishCore.measure(o.d, o.calibration || null)) : null;
       o.lenMm = measured ? measured.lenMm : null;
       o.lenPx = measured ? measured.lenPx : null;
       o.lengthStatus = o.lenMm != null ? "valid" : (o.detValid ? "unavailable" : "blocked");
@@ -615,10 +648,43 @@
     }
     if (S.dets.length) {
       const results = S.dets.map(d => resultFor(d));
-      S.summary = computeSummaryFromResults(results, 1);
+      S.summary = computeSummaryFromResults(results, 1, S.kind === "image");
       return S.summary;
     }
     S.summary = null; return null;
+  }
+
+  function renderEntityTable() {
+    const box = $("#uw-entity-table"); if (!box || typeof box.querySelectorAll !== "function") return;
+    const rows = [];
+    if (S.kind === "video" && S.entities.length) {
+      S.entities.forEach((tr, i) => {
+        const r = tr.result || {};
+        rows.push({ i, entityId: r.entityId || ("E" + tr.id), species: r.species && r.species.scientificName ? r.species.scientificName : "unknown",
+          accepted: r.species && r.species.decision === "accepted", len: r.length && r.length.mm != null ? (r.length.mm / 10).toFixed(2) + " cm" : "—",
+          mass: r.mass && r.mass.g != null ? r.mass.g.toFixed(1) + " g" : "—", frames: tr.hits, status: r.mass ? r.mass.status : "unavailable", t: tr.best ? tr.best.t : null });
+      });
+    } else {
+      S.dets.forEach((d, i) => {
+        const r = resultFor(d);
+        rows.push({ i, entityId: "D" + (i + 1), species: r.species.scientificName || "unknown", accepted: r.species.decision === "accepted",
+          len: r.length.mm != null ? (r.length.mm / 10).toFixed(2) + " cm" : "—", mass: r.mass.g != null ? r.mass.g.toFixed(1) + " g" : "—",
+          frames: 1, status: r.mass.status, t: null });
+      });
+    }
+    if (!rows.length) { box.innerHTML = ""; return; }
+    box.innerHTML = `<table class="w-full text-[10px] border-collapse"><thead><tr class="text-slate-400 text-left border-b border-slate-200"><th class="py-1">实体</th><th>鱼种</th><th>体长</th><th>估重</th><th>帧</th></tr></thead><tbody>` +
+      rows.map(r => `<tr class="border-b border-slate-100 cursor-pointer hover:bg-sky-50" data-i="${r.i}" data-t="${r.t == null ? "" : r.t}"><td class="py-1 font-mono">${esc(r.entityId)}</td><td class="truncate max-w-[90px]" title="${esc(r.species)}">${esc(r.species)}${r.accepted ? " ✓" : ""}</td><td>${esc(r.len)}</td><td>${esc(r.mass)}</td><td>${r.frames}</td></tr>`).join("") + `</tbody></table>`;
+    box.querySelectorAll("tr[data-i]").forEach(row => row.addEventListener("click", () => {
+      const i = Number(row.dataset.i), t = row.dataset.t;
+      if (S.kind === "video" && S.entities[i]) {
+        const tr = S.entities[i];
+        if (tr.best && tr.best.box) {
+          if (t !== "") { S.display = null; video.currentTime = Number(t); drawFrame(); }
+          S.dets = [tr.best.box]; S.selected = 0; drawOverlay(); renderSelected(); renderGate();
+        }
+      } else if (S.dets[i]) { S.selected = i; drawOverlay(); renderSelected(); renderGate(); }
+    }));
   }
 
   function renderSummary() {
@@ -628,10 +694,12 @@
       badge.textContent = s.status === "complete" ? "COMPLETE" : s.status === "partial" ? "PARTIAL" : "—";
       badge.className = `px-2 py-1 rounded text-[10px] font-mono font-bold border ${s.status === "complete" ? "bg-emerald-50 text-emerald-700 border-emerald-200" : s.status === "partial" ? "bg-amber-50 text-amber-700 border-amber-200" : "bg-slate-100 text-slate-500 border-slate-200"}`;
       body.innerHTML = kv("采样帧 / 实体", `${s.frames} / ${s.entities}`) + kv("已确认 / 已估重 / 待确认", `${s.confirmedEntityCount != null ? s.confirmedEntityCount : "—"} / ${s.weighed} / ${s.pending}`) + kv("已发现个体估重比例", s.observedWeightCoverage == null ? "—" : pct(s.observedWeightCoverage)) + kv("已估算部分重量", s.subtotal == null ? "待确认" : fmt(s.subtotal, 0) + " g") + kv("完整批次总重量", s.complete == null ? "待确认" : fmt(s.complete, 0) + " g") + (Object.keys(s.pendingReasons || {}).length ? kv("待确认原因", Object.entries(s.pendingReasons).map(([k, v]) => k + "×" + v).join(", ")) : "") + `<p class="text-[10px] text-slate-400 leading-snug">每个实体只算一次；被拦截、无尺度、未识别或无可适用模型的实体保留待确认，不按 0。没有实称真值时这不是准确率。</p>`;
+      renderEntityTable();
       return;
     }
     badge.textContent = "—"; badge.className = "px-2 py-1 rounded text-[10px] font-mono bg-slate-100 border border-slate-200 text-slate-500";
     body.innerHTML = `<p class="text-slate-400 text-[11px]">尚未分析。</p>`;
+    renderEntityTable();
   }
 
   function renderTimeline() {
@@ -668,6 +736,7 @@
       const scale = await getScale(snap);
       for (let i = 0; i < dets.length; i++) measureDetection(dets[i], i, dets, scale);
       S.dets = dets; S.selected = dets.length ? 0 : -1;
+      S.entities = []; S.sample = []; S.run = null;
       S.display = { canvas: snap, dets, t: video.currentTime || 0 };
       if (dets.length) await classifyAll(snap, dets, tok);
       if (tok !== S.task) return;
@@ -675,6 +744,7 @@
       recomputeSummary();
       status(`当前帧：${dets.length} 条检测` + (S.classifierError ? "；分类模型不可用：" + S.classifierError : ""));
       drawOverlay(); renderSelected(); renderGate(); renderSummary(); renderTimeline();
+      setExportEnabled(dets.length > 0);
     } catch (e) { console.error(e); status("检测失败：" + e.message); }
     finally { if (tok === S.task) S.busy = false; }
   }
@@ -740,7 +810,7 @@
   }
   function assignTracklet(tr) { tr.trackletIds.push("T" + (S.openObs = (S.openObs || 0) + 1)); }
 
-  async function analyzeVideo() {
+  async function analyzeVideo(rangeStart = null, rangeEnd = null) {
     if (S.busy || !S.file) return;
     if (S.kind !== "video") { await detectCurrent(); return; }
     const tok = ++S.task;
@@ -750,11 +820,17 @@
       if (tok !== S.task) return;
       if (!ok) { status("检测模型失败：" + S.pipelineError); return; }
       const startedAt = new Date().toISOString(), t0 = (window.performance && performance.now) ? performance.now() : Date.now();
-      const dur = video.duration || 1;
-      const plan = planFrameTimes(dur);
+      const fullDur = video.duration || 1;
+      const hasStart = rangeStart !== null && rangeStart !== undefined && rangeStart !== "";
+      const hasEnd = rangeEnd !== null && rangeEnd !== undefined && rangeEnd !== "";
+      const a = Math.max(0, Math.min(hasStart && Number.isFinite(Number(rangeStart)) ? Number(rangeStart) : 0, fullDur));
+      const b = Math.max(a + 0.04, Math.min(hasEnd && Number.isFinite(Number(rangeEnd)) ? Number(rangeEnd) : fullDur, fullDur));
+      const dur = b - a;
+      const plan = planFrameTimes(dur, a);
       const runId = "run-" + Date.now().toString(36);
       const prof = captureProfile();
       const tracks = []; let nextId = 1;
+      const fixedView = domain() === "fishvis" && !!(window.FISHFISH_FISHVIS_LENGTH && window.FISHFISH_FISHVIS_LENGTH.mm_per_feret_px);
       let lastDets = [], lastFrameCanvas = null, lastT = 0, processed = 0;
       for (let k = 0; k < plan.times.length; k++) {
         if (tok !== S.task) return;
@@ -766,7 +842,7 @@
         const elapsed = (((window.performance && performance.now) ? performance.now() : Date.now()) - t0) / 1000;
         const eta = k > 0 ? elapsed / k * (plan.times.length - k) : null;
         status(`整段分析 ${k + 1}/${plan.times.length}（t=${fmt(t, 1)} s，${fmt(plan.fps, 1)} fps 采样）` + (eta != null ? ` · 预计剩余 ${Math.ceil(eta)} s` : "…"));
-        const masksNeeded = $("#uw-scale-mode").value !== "none";
+        const masksNeeded = !fixedView && $("#uw-scale-mode").value !== "none";
         const dets = masksNeeded ? await window.FishCore.detectOnCanvas(canvas) : await window.FishCore.detectBoxesOnCanvas(canvas);
         if (tok !== S.task) return;
         const scale = await getScale(snap, { keepOnMiss: true });
@@ -786,8 +862,8 @@
           tr.box = d; tr.lastT = t; tr.hits++; tr.misses = 0;
           if (tr.state === "lost") { tr.state = "tentative_recovered"; assignTracklet(tr); }
           d._tr = tr;
-          tr.observations.push({ t, d, detValid: !d._blocked, calibration: cal, lenMm: d._m ? d._m.lenMm : null, lenPx: d._m ? d._m.lenPx : null });
-          if (!tr.best || (d.score || 0) > (tr.best.score || 0)) tr.best = { t, box: d, score: d.score, canvas: snap, frameIndex: k };
+          tr.observations.push({ t, d, canvas: snap, detValid: !d._blocked, calibration: cal, lenMm: d._m ? d._m.lenMm : null, lenPx: d._m ? d._m.lenPx : null });
+          if (!d._blocked && (!tr.best || (d.score || 0) > (tr.best.score || 0))) tr.best = { t, box: d, score: d.score, canvas: snap, frameIndex: k };
         }
         for (let di = 0; di < dets.length; di++) {
           if (pairs.some(p => p.di === di)) continue;
@@ -795,8 +871,8 @@
           const tr = { id: nextId, entityId: "E" + nextId, box: d, lastT: t, firstT: t, vel: [0, 0], hits: 1, misses: 0, trackletIds: [], observations: [], blocked: 0, best: null, sp: null, override: null, fdwe: null, state: "tentative", result: null, calibration: cal };
           nextId++;
           d._tr = tr;
-          tr.observations.push({ t, d, detValid: !d._blocked, calibration: cal, lenMm: d._m ? d._m.lenMm : null, lenPx: d._m ? d._m.lenPx : null });
-          tr.best = { t, box: d, score: d.score, canvas: snap, frameIndex: k };
+          tr.observations.push({ t, d, canvas: snap, detValid: !d._blocked, calibration: cal, lenMm: d._m ? d._m.lenMm : null, lenPx: d._m ? d._m.lenPx : null });
+          if (!d._blocked) tr.best = { t, box: d, score: d.score, canvas: snap, frameIndex: k };
           tracks.push(tr);
         }
         for (let ti = 0; ti < tracks.length; ti++) {
@@ -814,15 +890,64 @@
         S.timeline.push({ t, n: dets.length, valid: validCount });
         lastDets = dets; lastFrameCanvas = snap; lastT = t; processed++;
       }
+      for (const tr of tracks) {
+        if (!tr.best) {
+          const cand = tr.observations.slice().sort((a, b) => (b.d.score || 0) - (a.d.score || 0))[0];
+          if (cand) tr.best = { t: cand.t, box: cand.d, score: cand.d.score, canvas: null, frameIndex: null };
+        }
+      }
+      // FishVIS fixed-view: one mask per entity at its best frame, after the
+      // detection/tracking pass.  This avoids segmenting every detection on
+      // every frame and matches the browser latency budget.
+      if (fixedView) {
+        for (const tr of tracks) {
+          if (tok !== S.task) return;
+          if (!tr.best || !tr.best.box) continue;
+          const d = tr.best.box;
+          if (!d.mask && tr.best.canvas) {
+            try {
+              const seg = await window.FishCore.segmentFishial(d, tr.best.canvas, canvas.width, canvas.height);
+              if (seg) Object.assign(d, seg);
+            } catch (e) { console.warn("fixed-view segmentation failed", e); }
+          }
+          if (d.mask) {
+            d._m = applyFixedViewLength(window.FishCore.measure(d, null));
+            if (d._m) d._mm = d._m.lenMm;
+          }
+        }
+      }
+
+      window.__stage2State = S; window.__stage2Debug = { fixedView, tracks: tracks.map(tr => ({ id: tr.id, hits: tr.hits, best: !!tr.best, mask: !!(tr.best && tr.best.box && tr.best.box.mask), lenPx: tr.best && tr.best.box && tr.best.box._m ? tr.best.box._m.lenPx : null, lenMm: tr.best && tr.best.box && tr.best.box._m ? tr.best.box._m.lenMm : null })) };
       // Classification uses each entity's best-frame canvas; the video is never left on a classification seek.
       for (const tr of tracks) {
         if (tok !== S.task) return;
-        if (!tr.best || S.classifierError) continue;
+        if (!tr.best || !tr.best.canvas || S.classifierError) continue;
         try {
-          const probs = await window.FishCore.classifyCrop(tr.best.canvas, tr.best.box);
+          // Multi-frame species aggregation: up to 5 valid observations spaced
+          // >=0.5 s, average logits for FishVIS/FDWE and top-k for general.
+          const cands = tr.observations.filter(o => o.canvas && o.detValid).sort((a, b) => a.t - b.t);
+          const picks = []; let last = -1e9;
+          for (const o of cands) { if (o.t - last >= 0.5) { picks.push(o); last = o.t; } if (picks.length >= 5) break; }
+          if (!picks.length && tr.best && tr.best.canvas) picks.push({ canvas: tr.best.canvas, d: tr.best.box, t: tr.best.t });
+          let logitSum = null, logitN = 0, topAgg = new Map(), topN = 0;
+          for (const o of picks) {
+            const probs = await window.FishCore.classifyCrop(o.canvas, o.d);
+            if (!probs) continue;
+            if (probs.logits) {
+              if (!logitSum) logitSum = new Float64Array(probs.logits.length);
+              for (let j = 0; j < probs.logits.length; j++) logitSum[j] += probs.logits[j];
+              logitN++;
+            }
+            for (const x of probs) topAgg.set(x.name, (topAgg.get(x.name) || 0) + x.prob);
+            topN++;
+          }
+          let probs = null;
+          if (topN) probs = [...topAgg.entries()].map(([name, prob]) => ({ name, prob: prob / topN })).sort((a, b) => b.prob - a.prob).slice(0, 5);
+          if (logitN) probs = probs || [];
+          if (logitN && probs) probs.logits = Array.from(logitSum, v => v / logitN);
           tr.sp = window.FishCore.speciesDecision(probs);
-          tr.fdwe = probs && probs.logits ? fdweFromLogits(probs.logits, bboxDimsFor(tr.best.box)) : null;
-          tr.fishvis = probs && probs.logits ? fishvisFromLogits(probs.logits) : null;
+          tr.fdwe = logitN ? fdweFromLogits(probs.logits, bboxDimsFor(tr.best.box)) : null;
+          tr.fishvis = logitN ? fishvisFromLogits(probs.logits) : null;
           tr.best.box._fdwe = tr.fdwe; tr.best.box._fishvis = tr.fishvis;
           if (tr.override) tr.sp = { name: tr.override, accepted: true, manual: true, top: null, scoreMeaning: "human_override", modelVersion: "human" };
         } catch (e) { tr.sp = null; S.classifierError = e.message || String(e); }
@@ -838,6 +963,7 @@
         pipelineVersion: "r5-upload-v1", policyVersion: RUN.policyVersion,
         captureProfileId: prof ? prof.id : null, modelDomain: domain(),
         originalFps: null, trackingFps: plan.fps, samplingPolicy: plan.policy,
+        rangeSec: [a, b],
         framesPlanned: plan.times.length, framesProcessed: processed,
         startedAt, finishedAt: new Date().toISOString(),
         modelBundleVersion: (window.FISHFISH_MODEL_MANIFEST && window.FISHFISH_MODEL_MANIFEST.bundleVersion) || null,
@@ -853,7 +979,7 @@
       } else if (domain() === "fishvis") {
         const fa = S.entities.filter(tr => tr.fishvis && tr.fishvis.accepted).length;
         const h = window.FISHFISH_FISHVIS_HEAD;
-        const gate = h && h.acceptThreshold != null && h.acceptThreshold <= 1 ? `阈值 ${fmt(h.acceptThreshold, 2)}` : "验证集精度未达 95%，本轮不自动接受";
+        const gate = h && h.classThresholds ? "按类阈值（val precision≥95%）" : (h && h.acceptThreshold != null && h.acceptThreshold <= 1 ? `阈值 ${fmt(h.acceptThreshold, 2)}` : "验证集精度未达 95%，本轮不自动接受");
         $("#uw-species-status").textContent = `FishVIS 目标域头：${fa}/${S.entities.length} 自动接受（${gate}）；其余为候选。`;
       } else {
         const acc = S.entities.filter(tr => tr.sp && tr.sp.accepted).length;
@@ -862,6 +988,7 @@
       const weighed = S.summary.weighed;
       status(`整段完成：${S.entities.length} 个实体，${weighed} 个可估重；处理 ${processed}/${plan.times.length} 帧（${fmt(plan.fps, 1)} fps）` + (S.classifierError ? "；分类模型不可用：" + S.classifierError : ""));
       drawOverlay(); renderSelected(); renderGate(); renderSummary(); renderTimeline();
+      setExportEnabled(S.entities.length > 0);
     } catch (e) { console.error(e); status("整段分析失败：" + e.message); }
     finally { if (tok === S.task) S.busy = false; }
   }
@@ -940,7 +1067,13 @@
   // events
   $("#uw-file").addEventListener("change", e => { const f = e.target.files[0]; if (f) loadFile(f); });
   $("#uw-detect").addEventListener("click", detectCurrent);
-  $("#uw-analyze").addEventListener("click", analyzeVideo);
+  $("#uw-analyze").addEventListener("click", () => analyzeVideo(0, video.duration || null));
+  const rangeBtn = $("#uw-analyze-range");
+  if (rangeBtn) rangeBtn.addEventListener("click", () => {
+    const a = Number($("#uw-range-start").value || 0);
+    const bEl = $("#uw-range-end"); const b = bEl && bEl.value !== "" ? Number(bEl.value) : (video.duration || null);
+    analyzeVideo(a, b);
+  });
   $("#uw-play").addEventListener("click", () => { if (S.kind !== "video") return; if (video.paused) video.play(); else video.pause(); });
   video.addEventListener("play", () => { S.playing = true; $("#uw-play").textContent = "❚❚"; S.display = null; S.dets = []; drawLoop(); });
   video.addEventListener("pause", () => { S.playing = false; $("#uw-play").textContent = "▶"; drawFrame(); });
@@ -977,15 +1110,71 @@
   });
 
   function exportPayload() {
+    const rawEnts = (S.kind === "video" && S.entities.length ? S.entities.map(tr => tr.result) : S.dets.map(d => resultFor(d)));
+    const entities = rawEnts.map(e => ({
+      ...e,
+      trackIds: e.trackletIds || [],
+      countSemantics: S.summary ? S.summary.countSemantics : "visible_entities",
+      crossingTime: null,
+      bestFrameTime: e.lastSeenSec != null ? e.lastSeenSec : null,
+      validFrameTimes: e.measurements ? e.measurements.map((_, i) => i) : [],
+      rejectedFrames: [],
+      speciesTopK: e.species && e.species.scientificName ? [{ name: e.species.scientificName, prob: e.species.score }] : [],
+      scientificName: e.species ? e.species.scientificName : null,
+      measurement: {
+        lengthPx: null,
+        lengthMm: e.length ? e.length.mm : null,
+        lengthType: e.length ? e.length.definition : null,
+        lengthSource: e.length ? e.length.source : "none",
+        modelId: e.mass ? e.mass.modelVersion : null,
+        scaleQuality: e.length ? e.length.status : "unavailable",
+        weightG: e.mass ? e.mass.g : null,
+        weightMethod: e.mass ? e.mass.method : "none",
+        coefficientSource: e.mass && e.mass.lw ? e.mass.lw.src : null,
+        weightStatus: e.mass ? e.mass.status : "unavailable",
+        includedInSubtotal: !!(e.mass && e.mass.g != null && (e.mass.status === "valid" || e.mass.status === "experimental")),
+        reasons: e.mass && e.mass.reasons ? e.mass.reasons.slice() : []
+      }
+    }));
+    const s = S.summary || {};
     return {
-      schemaVersion: "2",
+      schemaVersion: "3",
       exported: new Date().toISOString(),
       file: S.file && S.file.name, kind: S.kind,
       calibration: S.scale ? { source: S.scale.source || S.scaleSource, mmPerPx: S.scale.mmPerPx || null, version: S.calibVersion } : { source: "none", version: S.calibVersion },
       speciesStatus: { classifierError: S.classifierError, pipelineError: S.pipelineError, status: S.speciesStatus },
-      run: S.run,
-      entities: (S.kind === "video" && S.entities.length ? S.entities.map(tr => tr.result) : S.dets.map(d => resultFor(d))),
-      summary: S.summary,
+      run: {
+        ...(S.run || {}),
+        sourceType: S.kind,
+        inputSha256: null,
+        rangeSec: S.run && S.run.rangeSec ? S.run.rangeSec : null,
+        profile: window.FISHFISH_CAPTURE_PROFILES && window.FISHFISH_CAPTURE_PROFILES[domain()] ? window.FISHFISH_CAPTURE_PROFILES[domain()].id : domain(),
+        profileEvidence: null,
+        modelVersions: {
+          detector: window.FishCore && window.FishCore.pipelineStatus ? window.FishCore.pipelineStatus().detectorMode : null,
+          classifier: "fishial-cls-v9.2-fc",
+          fishvisHead: window.FISHFISH_FISHVIS_HEAD ? window.FISHFISH_FISHVIS_HEAD.modelVersion : null,
+          length: window.FISHFISH_FISHVIS_LENGTH ? window.FISHFISH_FISHVIS_LENGTH.modelVersion : null
+        },
+        modelHashes: null,
+        executionProvider: window.FishCore && window.FishCore.pipelineStatus ? window.FishCore.pipelineStatus().executionProvider : "unknown",
+        cacheStatus: null,
+        predictionSource: "on_device"
+      },
+      entities,
+      summary: {
+        ...s,
+        tracksFound: s.entities != null ? s.entities : null,
+        stableEntities: s.confirmedEntityCount != null ? s.confirmedEntityCount : null,
+        acceptedSpecies: entities.filter(e => e.species && e.species.decision === "accepted").length,
+        eligibleEntities: s.entities != null ? s.entities : null,
+        weighedEntities: s.weighed != null ? s.weighed : null,
+        subtotalG: s.subtotal != null ? s.subtotal : null,
+        completeTotalG: s.complete != null ? s.complete : null,
+        unresolvedIds: s.pending != null ? s.pending : null,
+        status: s.status || "empty"
+      },
+      summaryLegacy: s,
       samples: S.sample,
       selected: current() ? resultFor(current()) : null
     };
@@ -1002,11 +1191,13 @@
   }
 
   $("#uw-export").addEventListener("click", () => {
+    if (!S.analyzed && !S.dets.length) return;
     const out = exportPayload();
     const blob = new Blob([JSON.stringify(out, null, 2)], { type: "application/json" }); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "fishfish-upload.json"; a.click(); URL.revokeObjectURL(a.href);
   });
   const csvBtn = $("#uw-export-csv");
   if (csvBtn) csvBtn.addEventListener("click", () => {
+    if (!S.analyzed && !S.dets.length) return;
     const blob = new Blob([toCSV()], { type: "text/csv;charset=utf-8" }); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "fishfish-entities.csv"; a.click(); URL.revokeObjectURL(a.href);
   });
 
@@ -1018,7 +1209,10 @@
       const blob = await resp.blob();
       const f = new File([blob], name || url.split("/").pop(), { type: blob.type && blob.type.startsWith("video/") ? blob.type : "video/mp4" });
       await loadFile(f);
-      status("公开样例已载入 · 可选择尺度后逐实体分析");
+      if (/fishvis/i.test(url) || /fishvis/i.test(name || "")) {
+        const dom = $("#uw-domain"); if (dom) { dom.value = "fishvis"; dom.dispatchEvent(new Event("change")); }
+      }
+      status("公开样例已载入 · 点击“分析整段”自动分析");
     }
   };
 

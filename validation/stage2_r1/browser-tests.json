@@ -1,0 +1,85 @@
+{
+ "target": "local",
+ "base": "http://127.0.0.1:8010/",
+ "results": [
+  {
+   "id": "T01_initial_no_prediction",
+   "pass": true,
+   "detail": {
+    "bars": 0,
+    "summary": "尚未分析。",
+    "exportDisabled": true,
+    "domain": "fishvis"
+   }
+  },
+  {
+   "id": "T03a_sample_analysis",
+   "pass": true,
+   "detail": "整段完成：18 个实体，7 个可估重；处理 40/40 帧（4.0 fps）"
+  },
+  {
+   "id": "T03b_renamed_auto_profile",
+   "pass": true,
+   "detail": {
+    "domain": "fishvis",
+    "title": "renamed-check.mp4",
+    "run": "run-mxh8lcql",
+    "run2": "run-mxh8md9u"
+   }
+  },
+  {
+   "id": "T05_range_analysis",
+   "pass": true,
+   "detail": {
+    "status": "整段完成：15 个实体，8 个可估重；处理 18/18 帧（4.1 fps）",
+    "range": [
+     2.3,
+     6.7
+    ],
+    "frames": 18
+   }
+  },
+  {
+   "id": "T05b_single_frame_no_total",
+   "pass": true,
+   "detail": {
+    "frames": 1,
+    "entities": 13,
+    "observedEntityCount": 13,
+    "confirmedEntityCount": 13,
+    "weighedEntityCount": 6,
+    "pendingEntityCount": 7,
+    "weighed": 6,
+    "pending": 7,
+    "observedWeightCoverage": 0.46153846153846156,
+    "subtotal": 467.0489817151284,
+    "estimatedSubtotalG": 467.0489817151284,
+    "complete": null,
+    "estimatedTotalG": null,
+    "status": "partial",
+    "countSemantics": "single_frame",
+    "pendingReasons": {
+     "species_not_accepted": 3,
+     "geometry_blocked": 2,
+     "species_unknown": 2
+    }
+   }
+  },
+  {
+   "id": "T13_lwr_units",
+   "pass": true,
+   "detail": 9.117205026330746
+  },
+  {
+   "id": "T15_experiments_page",
+   "pass": true,
+   "detail": {
+    "title": "FishFish · 浏览器内鱼体形态测量与校准生物量",
+    "cards": 6,
+    "hasUpload": true
+   }
+  }
+ ],
+ "errors": [],
+ "screenshot": "D:\\fishfish\\runs\\stage2_r1\\browser-evidence\\stage2-home.png"
+}

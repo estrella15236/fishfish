@@ -1,0 +1,4 @@
+dataset,source,license,video,individuals,species,length_mm,weight_gt,boxes,masks,track_ids,status,notes
+FishVIS v1.02,https://zenodo.org/records/21682300,CC BY 4.0,8 runs; 10 s window 678x542 8 fps,1507,20,1507,0,polygons,polygons,batch+object_id,used,run_02 repeats physical fish; run_01 only for split
+Killifish,https://datadryad.org/dataset/doi%3A10.5061/dryad.xwdbrv1pt,CC0,14.02 GB ZIP,61,1,61,61,0,0,filename pre/post,"blocked (HTTP 403, no authenticated Dryad account)",CSV verified; videos missing
+Rockfish,https://datadryad.org/dataset/doi%3A10.5061/dryad.ghx3ffbnk,CC0,3 clips,568,4,568,568,0,0,manual only,development only; no independent bucket video with working detection,BY 2.91 g; CQ 0.76 g unverified
