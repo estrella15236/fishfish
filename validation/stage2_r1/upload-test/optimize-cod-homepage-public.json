@@ -1,0 +1,51 @@
+{
+ "elapsed": 152.781,
+ "info": {
+  "status": "整段完成：18 个实体，4 个可估重；处理 40/40 帧（4.0 fps）",
+  "summary": {
+   "frames": 40,
+   "entities": 18,
+   "observedEntityCount": 18,
+   "confirmedEntityCount": 16,
+   "weighedEntityCount": 4,
+   "pendingEntityCount": 14,
+   "weighed": 4,
+   "pending": 14,
+   "observedWeightCoverage": 0.2222222222222222,
+   "subtotal": 733.4684097422862,
+   "estimatedSubtotalG": 733.4684097422862,
+   "complete": null,
+   "estimatedTotalG": null,
+   "status": "partial",
+   "countSemantics": "visible_entities",
+   "pendingReasons": {
+    "species_not_accepted": 8,
+    "geometry_blocked": 5,
+    "species_unknown": 1
+   }
+  },
+  "species": "FishVIS 目标域头：4/18 自动接受（按类阈值（val precision≥95%））；其余为候选。",
+  "ents": [
+   {
+    "id": "E3",
+    "sp": "Melanogrammus aeglefinus",
+    "g": 218.46760590626454
+   },
+   {
+    "id": "E6",
+    "sp": "Hippoglossoides platessoides",
+    "g": 80.04556540176108
+   },
+   {
+    "id": "E10",
+    "sp": "Gadus morhua",
+    "g": 358.40130782986273
+   },
+   {
+    "id": "E14",
+    "sp": "Hippoglossoides platessoides",
+    "g": 76.55393060439786
+   }
+  ]
+ }
+}

@@ -1,0 +1,14 @@
+entity,species_pred,decision,weight_g,official_object,official_species,match_obs
+E1,,unknown,,,,0
+E2,Gadus morhua,accepted,229.12942648058686,23,Atlantic cod,9
+E3,Melanogrammus aeglefinus,accepted,340.16273871528216,25,Haddock,40
+E4,Gadus morhua,accepted,358.214171821697,29,Atlantic cod,35
+E5,Gadus morhua,accepted,192.3985166775995,27,Atlantic cod,40
+E6,Gadus morhua,review,,26,Haddock,40
+E7,,unknown,,,,0
+E8,Melanogrammus aeglefinus,accepted,124.50959423194473,30,Haddock,15
+E9,Melanogrammus aeglefinus,accepted,320.61390644492104,28,Haddock,35
+E11,Gadus morhua,accepted,669.0454550761478,24,Atlantic cod,31
+E12,,unknown,,,,0
+E13,,unknown,,,,0
+E14,,unknown,,,,0

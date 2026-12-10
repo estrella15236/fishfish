@@ -53,6 +53,7 @@ def main():
     t = sub.add_parser("train"); t.add_argument("--task", choices=["length", "species", "weight"], required=True); t.add_argument("--seed", type=int, default=42)
     e = sub.add_parser("export"); e.add_argument("--selected", action="store_true")
     ev = sub.add_parser("evaluate"); ev.add_argument("--frozen", action="store_true")
+    oc = sub.add_parser("optimize-coverage")
     args = ap.parse_args()
     RUN.mkdir(parents=True, exist_ok=True); PUB.mkdir(parents=True, exist_ok=True)
 
@@ -83,6 +84,8 @@ def main():
     if args.cmd == "export":
         print("selected heads already exported to site/fishvis-heads.js and site/fishvis-length.js")
         return 0
+    if args.cmd == "optimize-coverage":
+        return run([PY, SITE / "tools/stage2_optimize_coverage.py"])
     if args.cmd == "evaluate":
         rc1 = run([PY, SITE / "tools/stage2_eval_length_e2e.py"])
         rc2 = run([PY, SITE / "tools/stage2_eval_weight.py"])
