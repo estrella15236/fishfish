@@ -41,5 +41,19 @@ window.FISHFISH_LWR = [
   { sci: "Spicara maena", zh: "黑斑棒鲈", a: 0.01096, b: 3.02, lengthType: "TL", minCm: 3.2, maxCm: 26.0, src: "FishBase Bayesian · doi:10.1111/jai.12299", status: "已核" },
   { sci: "Symphodus tinca", zh: "丁卡扁隆头鱼", a: 0.00933, b: 3.03, lengthType: "TL", minCm: 2.1, maxCm: 42.5, src: "FishBase Bayesian · doi:10.1111/jai.12299", status: "已核" },
   { sci: "Scorpaena porcus", zh: "石鲉", a: 0.01349, b: 3.02, lengthType: "TL", minCm: 3.0, maxCm: 40.5, src: "FishBase Bayesian · doi:10.1111/jai.12299", status: "已核" },
-  { sci: "Sphyraena sphyraena", zh: "欧洲魣", a: 0.00759, b: 2.92, lengthType: "TL", minCm: 8.5, maxCm: 93.2, src: "FishBase Bayesian · doi:10.1111/jai.12299", status: "已核" }
+  { sci: "Sphyraena sphyraena", zh: "欧洲魣", a: 0.00759, b: 2.92, lengthType: "TL", minCm: 8.5, maxCm: 93.2, src: "FishBase Bayesian · doi:10.1111/jai.12299", status: "已核" },
+
+  // ---- FishVIS v1.02 北海鱼种（FishBase Bayesian LWR, TL, 2026-12-10）----
+  // 参数从 FishBase summary 的 Bayesian length-weight 行读取；适用体长范围取本轮 FishVIS 观测范围。
+  { sci: "Pleuronectes platessa", zh: "欧鲽", a: 0.00776, b: 3.07, lengthType: "TL", minCm: 14.3, maxCm: 35.4, src: "FishBase Bayesian Ref 93245 (2026-12-10)", status: "已核" },
+  { sci: "Merlangius merlangus", zh: "牙鳕", a: 0.00631, b: 3.06, lengthType: "TL", minCm: 17.2, maxCm: 46.2, src: "FishBase Bayesian Ref 93245 (2026-12-10)", status: "已核" },
+  { sci: "Gadus morhua", zh: "大西洋鳕", a: 0.00676, b: 3.08, lengthType: "TL", minCm: 19.0, maxCm: 65.8, src: "FishBase Bayesian Ref 93245 (2026-12-10)", status: "已核" },
+  { sci: "Limanda limanda", zh: "黄盖鲽", a: 0.00776, b: 3.09, lengthType: "TL", minCm: 14.9, maxCm: 30.0, src: "FishBase Bayesian Ref 93245 (2026-12-10)", status: "已核" },
+  { sci: "Melanogrammus aeglefinus", zh: "黑线鳕", a: 0.00661, b: 3.08, lengthType: "TL", minCm: 22.1, maxCm: 35.6, src: "FishBase Bayesian Ref 93245 (2026-12-10)", status: "已核" },
+  { sci: "Clupea harengus", zh: "大西洋鲱", a: 0.00550, b: 3.10, lengthType: "TL", minCm: 8.9, maxCm: 27.6, src: "FishBase Bayesian Ref 93245 (2026-12-10)", status: "已核" },
+  { sci: "Platichthys flesus", zh: "欧川鲽", a: 0.00759, b: 3.07, lengthType: "TL", minCm: 19.8, maxCm: 41.2, src: "FishBase Bayesian Ref 93245 (2026-12-10)", status: "已核" },
+  { sci: "Merluccius merluccius", zh: "欧洲无须鳕", a: 0.00513, b: 3.11, lengthType: "TL", minCm: 21.3, maxCm: 33.6, src: "FishBase Bayesian Ref 93245 (2026-12-10)", status: "已核" },
+  { sci: "Microstomus kitt", zh: "小头鲽", a: 0.00741, b: 3.09, lengthType: "TL", minCm: 20.2, maxCm: 29.2, src: "FishBase Bayesian Ref 93245 (2026-12-10)", status: "已核" },
+  { sci: "Hippoglossoides platessoides", zh: "美洲拟鲽", a: 0.00646, b: 3.06, lengthType: "TL", minCm: 16.6, maxCm: 26.3, src: "FishBase Bayesian Ref 93245 (2026-12-10)", status: "已核" },
+  { sci: "Eutrigla gurnardus", zh: "灰鲂鮄", a: 0.00661, b: 3.06, lengthType: "TL", minCm: 15.0, maxCm: 34.7, src: "FishBase Bayesian Ref 93245 (2026-12-10)", status: "已核" }
 ];

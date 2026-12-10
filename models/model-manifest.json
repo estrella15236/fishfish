@@ -1,16 +1,23 @@
 {
-  "bundleVersion": "r5-2026-12-09",
+  "bundleVersion": "stage2-r1-2026-12-10",
   "classMapVersion": "fishial-cls-v9.2-labels-2026-12-08",
-  "decisionThresholdVersion": "species-support-2026-12-09",
-  "captureProfileVersion": "r5-profiles-2026-12-09",
+  "decisionThresholdVersion": "stage2-fishvis-per-class-2026-12-10",
+  "captureProfileVersion": "stage2-r1-2026-12-10",
   "models": {
     "detector": {
       "modelId": "fishial-det-fp16",
       "path": "models/fishial-det-fp16.onnx",
       "sha256": "bac50ca077f3c3ad9e63d7a18748a7cd4f09cbee85cac2732a1f05c8c0f0057c",
       "byteSize": 18739476,
-      "inputNames": ["images"],
-      "inputShape": [1, 3, 640, 640],
+      "inputNames": [
+        "images"
+      ],
+      "inputShape": [
+        1,
+        3,
+        640,
+        640
+      ],
       "dtype": "float32",
       "preprocessing": "letterbox 640, RGB, /255"
     },
@@ -19,8 +26,15 @@
       "path": "models/fishial-seg-fp16.onnx",
       "sha256": "7bdbdd6c9c7c77a2394f0392cf8be096a2210a8dbf716e59063bbbfa9c095050",
       "byteSize": 26184643,
-      "inputNames": ["images"],
-      "inputShape": [1, 3, 416, 416],
+      "inputNames": [
+        "images"
+      ],
+      "inputShape": [
+        1,
+        3,
+        416,
+        416
+      ],
       "dtype": "float32",
       "preprocessing": "letterbox 416, RGB, /255"
     },
@@ -29,11 +43,20 @@
       "path": "models/fishial-cls-v9.2-fp16.onnx",
       "sha256": "3d5d0340cf1334cd1a8d3f1d5c4ee10cd368d7d354f513270bfac180bd094e49",
       "byteSize": 56677237,
-      "inputNames": ["input"],
-      "inputShape": [1, 3, 224, 224],
+      "inputNames": [
+        "input"
+      ],
+      "inputShape": [
+        1,
+        3,
+        224,
+        224
+      ],
       "dtype": "float32",
       "preprocessing": "resize 224, RGB, ImageNet mean/std",
-      "outputNames": ["output"],
+      "outputNames": [
+        "logits"
+      ],
       "outputKind": "logits",
       "featureType": "fc-logits",
       "featureDimension": 639,
@@ -46,17 +69,60 @@
       "path": "models/fishvis-det-r5.onnx",
       "sha256": "3213bfe205867840d367e028ed9d13f079a057a20d22ab0f64393a89e2f63851",
       "byteSize": 10663358,
-      "inputNames": ["images"],
-      "inputShape": [1, 3, 640, 640],
+      "inputNames": [
+        "images"
+      ],
+      "inputShape": [
+        1,
+        3,
+        640,
+        640
+      ],
       "dtype": "float32",
       "preprocessing": "letterbox 640, RGB, /255",
-      "outputNames": ["output0"],
-      "outputShape": [1, 5, 8400],
+      "outputNames": [
+        "output0"
+      ],
+      "outputShape": [
+        1,
+        5,
+        8400
+      ],
       "outputKind": "yolov8-detect",
-      "classes": ["fish"],
+      "classes": [
+        "fish"
+      ],
       "trainedOn": "FishVIS v1.02 batch_01-02 (2200 sampled frames), val batch_03 (700 frames)",
-      "validation": { "precision": 0.953, "recall": 0.944, "mAP50": 0.958, "mAP50_95": 0.710 },
+      "validation": {
+        "precision": 0.953,
+        "recall": 0.944,
+        "mAP50": 0.958,
+        "mAP50_95": 0.71
+      },
       "classMapVersion": "fishvis-det-single-class"
+    },
+    "fishvisHead": {
+      "modelId": "fishvis-head-stage2-2026-12-10",
+      "path": "fishvis-heads.js",
+      "sha256": "cb4d502e2c54d16b214e3cfa1927f5608b6c9934b3b7abe8b270a92a9ba7adf9",
+      "byteSize": 161298,
+      "inputKind": "fishial-639-logits",
+      "featureDimension": 639,
+      "classCount": 10,
+      "policy": "per-class thresholds selected on val batch_03; test batch_04 once",
+      "trainedOn": "FishVIS v1.02 run_01 batch_01-02",
+      "validation": "site/validation/stage2_r1/species-eval.json"
+    },
+    "fishvisLength": {
+      "modelId": "fishvis-length-l0-2026-12-10",
+      "path": "fishvis-length.js",
+      "sha256": "52648679d511078c54b5522c91cdf3695ef7f46e77effa811dc3173c2673dab4",
+      "byteSize": 2115,
+      "inputKind": "feret_px",
+      "outputKind": "length_mm",
+      "mmPerFeretPx": 1.573971825003355,
+      "trainedOn": "FishVIS v1.02 run_01 batch_01-02; deployment ratio calibrated on val batch_03",
+      "validation": "site/validation/stage2_r1/length-eval.json"
     }
   }
 }

@@ -48,7 +48,7 @@
           "complete": null,
           "estimatedTotalG": null,
           "status": "partial",
-          "countSemantics": "closed_container_entities",
+          "countSemantics": "single_frame",
           "pendingReasons": {
             "geometry_blocked": 1
           }
@@ -76,9 +76,9 @@
           "complete": null,
           "estimatedTotalG": null,
           "status": "partial",
-          "countSemantics": "closed_container_entities",
+          "countSemantics": "visible_entities",
           "pendingReasons": {
-            "species_not_accepted": 1
+            "species_unknown": 1
           }
         }
       }
@@ -105,7 +105,7 @@
           "complete": null,
           "estimatedTotalG": null,
           "status": "partial",
-          "countSemantics": "closed_container_entities",
+          "countSemantics": "single_frame",
           "pendingReasons": {
             "no_physical_scale": 1,
             "no_weight_model": 1
@@ -134,7 +134,7 @@
           "complete": 107.13820115317857,
           "estimatedTotalG": 107.13820115317857,
           "status": "complete",
-          "countSemantics": "closed_container_entities",
+          "countSemantics": "single_frame",
           "pendingReasons": {}
         },
         "replacement": "Sparus aurata"
@@ -200,7 +200,7 @@
         "s15": 60,
         "s30": 60,
         "s60": 120,
-        "policy": "dur<=20s:4fps;long:2fps;cap=240"
+        "policy": "range:0.0-15.0;dur<=20s:4fps;long:2fps;cap=240"
       }
     },
     {
@@ -264,7 +264,7 @@
         "complete": 20,
         "estimatedTotalG": 20,
         "status": "complete",
-        "countSemantics": "closed_container_entities",
+        "countSemantics": "visible_entities",
         "pendingReasons": {}
       }
     },
@@ -279,12 +279,14 @@
       "id": "B13_model_manifest_versions_and_hashes",
       "pass": true,
       "observed": {
-        "bundleVersion": "r5-2026-12-09",
+        "bundleVersion": "stage2-r1-2026-12-10",
         "models": [
           "detector",
           "segmenter",
           "classifier",
-          "fishvisDetector"
+          "fishvisDetector",
+          "fishvisHead",
+          "fishvisLength"
         ]
       }
     }

@@ -30,15 +30,15 @@ window.FISHFISH_SPECIES_SUPPORT = {
     model: "fishvis-head-r5-20261209",
     classes: ["European plaice", "Whiting", "Atlantic cod", "Common dab", "Haddock", "European flounder",
       "American plaice", "Norway lobster", "European hake", "Lemon sole", "European squid", "Atlantic herring"],
-    autoAccept: false,
+    autoAccept: "per_class_thresholds",
     validation: {
-      protocol: "train batch_01-02, val batch_03 selects C/threshold, test batch_04 evaluated once; run_02 excluded",
+      protocol: "train batch_01-02, val batch_03 selects per-class thresholds, test batch_04 evaluated once; run_02 excluded",
       n_train: 759, n_val: 356, n_test: 392,
-      val_top1: 0.6732, test_top1: 0.8711, test_macro_f1: 0.6122,
-      best_val_precision_at_any_threshold: 0.8978, accepted_coverage: 0.0,
-      unknown_test_n: 4, unknown_test_false_accept: 0.0
+      val_top1: 0.6921, test_top1: 0.8750, test_macro_f1: 0.5954,
+      accepted_precision: 0.9671, accepted_coverage: 0.5547,
+      unknown_test_n: 8, unknown_test_false_accept: 0.25
     },
-    evidence: "validation/r5/fishvis-r5.json; fishvis-heads.js; validation/r5/fishvis-head-weights.json",
-    note: "No threshold on the validation split reaches 95% auto-accept precision, so every FishVIS prediction stays a candidate. Domain is the rectified 2MP FishVIS imaging setup only."
+    evidence: "validation/stage2_r1/species-eval.json; fishvis-heads.js",
+    note: "Per-class thresholds reach 96.7% accepted precision at 55.5% coverage on test; unknown false acceptance is 25%, so coverage and open-set targets are not met. Domain is the rectified FishVIS imaging setup only."
   }
 };

@@ -1,0 +1,7 @@
+{
+ "n": 20,
+ "maxAbsProbDiff": 3.0259019850875646e-06,
+ "argmaxMismatches": 0,
+ "pass": true,
+ "threshold": 1e-05
+}

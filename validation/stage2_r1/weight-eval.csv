@@ -1,0 +1,749 @@
+split,individual_key,batch,species_true,species_pred,accepted,prob,threshold,length_true_mm,length_pred_mm,weight_g,status
+val,batch_03|1,batch_03,Atlantic cod,Gadus morhua,False,0.9046559702369081,1.01,239.0,234.94923696441674,,species_not_accepted
+val,batch_03|10,batch_03,European plaice,Pleuronectes platessa,True,0.9999460918677566,0.9973311036789299,324.0,310.39586390063545,295.1505607646713,ok
+val,batch_03|100,batch_03,Atlantic herring,Merluccius merluccius,False,0.9378100265207878,1.01,209.0,203.34107832787822,,species_not_accepted
+val,batch_03|101,batch_03,Common dab,Hippoglossoides platessoides,False,0.716941861953384,0.9689598662207358,230.0,227.57368395737524,,species_not_accepted
+val,batch_03|102,batch_03,European flounder,Gadus morhua,False,0.7789312743545553,1.01,230.0,233.2454184708897,,species_not_accepted
+val,batch_03|103,batch_03,Atlantic herring,Merluccius merluccius,False,0.8737609697858438,1.01,220.0,185.12745876795628,,species_not_accepted
+val,batch_03|104,batch_03,Haddock,Merluccius merluccius,False,0.8569378004577256,1.01,263.0,251.72725817920977,,species_not_accepted
+val,batch_03|105,batch_03,Whiting,Nephrops norvegicus,False,0.4792080726676652,0.5,257.0,254.23421251091597,,species_not_accepted
+val,batch_03|106,batch_03,European plaice,Pleuronectes platessa,False,0.9435491607621443,0.9973311036789299,182.0,177.86578056613106,,species_not_accepted
+val,batch_03|107,batch_03,Atlantic cod,Gadus morhua,False,0.9995563987541873,1.01,267.0,255.9386601422654,,species_not_accepted
+val,batch_03|108,batch_03,European plaice,Pleuronectes platessa,True,0.9994432350152075,0.9973311036789299,215.0,211.49871204196424,90.89844277372535,ok
+val,batch_03|109,batch_03,European plaice,Pleuronectes platessa,True,0.999292835031063,0.9973311036789299,270.0,252.93976985634526,157.44333365544347,ok
+val,batch_03|11,batch_03,Common dab,Hippoglossoides platessoides,True,0.9999339459657304,0.9689598662207358,191.0,183.55507990872857,47.57269193251826,ok
+val,batch_03|110,batch_03,European plaice,Pleuronectes platessa,False,0.9191358943721023,0.9973311036789299,174.0,171.45459390713773,,species_not_accepted
+val,batch_03|111,batch_03,European plaice,Pleuronectes platessa,True,0.9985897656427407,0.9973311036789299,170.0,177.6567315843167,53.22031514849518,ok
+val,batch_03|112,batch_03,Norway lobster,Nephrops norvegicus,True,0.9999999721407634,0.5,43.0,185.2746029832779,,no_weight_model
+val,batch_03|113,batch_03,Lemon sole,Merluccius merluccius,False,0.9513784856159188,1.01,214.0,209.1961920274867,,species_not_accepted
+val,batch_03|114,batch_03,Common dab,Merluccius merluccius,False,0.3610255729223809,1.01,198.0,185.54851492306085,,species_not_accepted
+val,batch_03|115,batch_03,European plaice,Pleuronectes platessa,False,0.9772573729533635,0.9973311036789299,181.0,179.96356367356174,,species_not_accepted
+val,batch_03|116,batch_03,Whiting,Merluccius merluccius,False,0.9349356867963506,1.01,210.0,206.9578438517879,,species_not_accepted
+val,batch_03|117,batch_03,Common dab,Hippoglossoides platessoides,True,0.9705869954802221,0.9689598662207358,222.0,216.20208992469077,78.50616713351789,ok
+val,batch_03|118,batch_03,European plaice,Pleuronectes platessa,False,0.9932527025035589,0.9973311036789299,190.0,184.22867879591976,,species_not_accepted
+val,batch_03|119,batch_03,Common dab,Hippoglossoides platessoides,True,0.9998906985853206,0.9689598662207358,195.0,194.37118205907475,56.68211645181097,ok
+val,batch_03|12,batch_03,Atlantic herring,Clupea harengus,True,0.9738474749033388,0.7269698996655518,209.0,205.79944942040413,64.86937834115237,ok
+val,batch_03|120,batch_03,Atlantic herring,Clupea harengus,True,0.9099709041746298,0.7269698996655518,220.0,210.524247778325,69.59840304082037,ok
+val,batch_03|121,batch_03,Haddock,Melanogrammus aeglefinus,True,0.9685196648657907,0.7319765886287626,249.0,237.06440271462338,113.44616111896121,ok
+val,batch_03|122,batch_03,European plaice,Pleuronectes platessa,False,0.9876471639259535,0.9973311036789299,201.0,200.11738005466813,,species_not_accepted
+val,batch_03|123,batch_03,American plaice,Hippoglossoides platessoides,True,0.9987461566855079,0.9689598662207358,263.0,254.2049773061302,128.8533488551777,ok
+val,batch_03|124,batch_03,Atlantic herring,Merluccius merluccius,False,0.8478813658790697,1.01,205.0,203.15824501202792,,species_not_accepted
+val,batch_03|125,batch_03,Whiting,Hippoglossoides platessoides,True,0.9882396836218679,0.9689598662207358,206.0,201.96579411305225,63.73568412239588,ok
+val,batch_03|126,batch_03,Whiting,Merluccius merluccius,False,0.9998502488047939,1.01,321.0,295.50875646217986,,species_not_accepted
+val,batch_03|127,batch_03,Whiting,Gadus morhua,False,0.9884789385480867,1.01,304.0,297.91341063138606,,species_not_accepted
+val,batch_03|128,batch_03,Brill,Pleuronectes platessa,True,0.9999411536311591,0.9973311036789299,231.0,224.43866888518565,109.07660498812812,ok
+val,batch_03|129,batch_03,European plaice,Hippoglossoides platessoides,True,0.99909404172471,0.9689598662207358,179.0,178.44287333146468,43.63350431853555,ok
+val,batch_03|13,batch_03,Haddock,Merluccius merluccius,False,0.6320901539573505,1.01,290.0,206.14224326464003,,species_not_accepted
+val,batch_03|130,batch_03,Whiting,Nephrops norvegicus,False,0.3307381736401531,0.5,225.0,223.1545702780568,,species_not_accepted
+val,batch_03|131,batch_03,European plaice,Limanda limanda,False,0.524689509214531,0.9606153846153846,173.0,170.0618105546565,,species_not_accepted
+val,batch_03|132,batch_03,European plaice,Pleuronectes platessa,False,0.9927554041269944,0.9973311036789299,177.0,172.5994853801723,,species_not_accepted
+val,batch_03|133,batch_03,European plaice,Pleuronectes platessa,False,0.5453624323806463,0.9973311036789299,180.0,177.0840718928097,,species_not_accepted
+val,batch_03|134,batch_03,Whiting,Merluccius merluccius,False,0.9996766185367079,1.01,225.0,217.89705761587894,,species_not_accepted
+val,batch_03|135,batch_03,Whiting,Hippoglossoides platessoides,True,0.9911495148490483,0.9689598662207358,287.0,281.2304921963437,,length_out_of_range
+val,batch_03|136,batch_03,European plaice,Hippoglossoides platessoides,True,0.9965537447594014,0.9689598662207358,204.0,202.25997276376566,64.02018840993591,ok
+val,batch_03|137,batch_03,European hake,Merluccius merluccius,False,0.9999974150365586,1.01,253.0,241.6392795322412,,species_not_accepted
+val,batch_03|138,batch_03,European plaice,Pleuronectes platessa,False,0.8365086539100292,0.9973311036789299,241.0,238.01868185380246,,species_not_accepted
+val,batch_03|139,batch_03,European flounder,Pleuronectes platessa,False,0.49751487798950655,0.9973311036789299,369.0,357.4163908230287,,species_not_accepted
+val,batch_03|14,batch_03,Atlantic herring,Merluccius merluccius,False,0.6330735486535113,1.01,213.0,215.45024008046636,,species_not_accepted
+val,batch_03|140,batch_03,Whiting,Merluccius merluccius,False,0.8939497044370345,1.01,231.0,230.95053300679254,,species_not_accepted
+val,batch_03|141,batch_03,Common dab,Hippoglossoides platessoides,True,0.9999998420437705,0.9689598662207358,182.0,178.80347642788206,43.9038848603661,ok
+val,batch_03|142,batch_03,European plaice,Pleuronectes platessa,True,0.998860552246441,0.9973311036789299,278.0,270.3064627659469,193.04606764912162,ok
+val,batch_03|143,batch_03,Whiting,Merlangius merlangus,True,0.9838056950442596,0.8621505016722408,207.0,202.21097270907921,62.48730539879742,ok
+val,batch_03|144,batch_03,Common dab,Hippoglossoides platessoides,True,0.9908955044910343,0.9689598662207358,171.0,164.72651019666142,,length_out_of_range
+val,batch_03|145,batch_03,Atlantic cod,Merluccius merluccius,False,0.6591500715129683,1.01,304.0,266.981998579457,,species_not_accepted
+val,batch_03|146,batch_03,Whiting,Nephrops norvegicus,True,0.809776131339908,0.5,284.0,295.190012890977,,no_weight_model
+val,batch_03|147,batch_03,Common dab,Limanda limanda,False,0.9191642012872808,0.9606153846153846,190.0,183.46057870293845,,species_not_accepted
+val,batch_03|148,batch_03,European plaice,Hippoglossoides platessoides,True,0.9980822654683482,0.9689598662207358,160.0,162.027384354216,,length_out_of_range
+val,batch_03|149,batch_03,Whiting,Gadus morhua,False,0.9470883826914002,1.01,300.0,298.6401563965538,,species_not_accepted
+val,batch_03|15,batch_03,American plaice,Nephrops norvegicus,True,0.7164179601560279,0.5,189.0,176.73397848982682,,no_weight_model
+val,batch_03|150,batch_03,European flounder,Hippoglossoides platessoides,False,0.5666477124485607,0.9689598662207358,270.0,261.9469339611249,,species_not_accepted
+val,batch_03|151,batch_03,European plaice,Limanda limanda,False,0.4493053109297445,0.9606153846153846,160.0,154.34557438934436,,species_not_accepted
+val,batch_03|152,batch_03,European flounder,Pleuronectes platessa,False,0.9949603589820601,0.9973311036789299,232.0,226.91957860269085,,species_not_accepted
+val,batch_03|153,batch_03,Whiting,Merluccius merluccius,False,0.9259116546489522,1.01,308.0,305.0826790934353,,species_not_accepted
+val,batch_03|154,batch_03,European plaice,Pleuronectes platessa,False,0.4359385381294128,0.9973311036789299,258.0,259.5717676456393,,species_not_accepted
+val,batch_03|155,batch_03,Whiting,Merluccius merluccius,False,0.7648513003461926,1.01,292.0,298.0796801633097,,species_not_accepted
+val,batch_03|156,batch_03,Atlantic herring,Clupea harengus,True,0.995868851281007,0.7269698996655518,202.0,196.80313295399864,56.47573784716036,ok
+val,batch_03|157,batch_03,European plaice,Limanda limanda,False,0.45836275034939644,0.9606153846153846,184.0,181.58069185428707,,species_not_accepted
+val,batch_03|158,batch_03,European plaice,Pleuronectes platessa,False,0.4510212872451332,0.9973311036789299,207.0,202.33345059596567,,species_not_accepted
+val,batch_03|159,batch_03,European plaice,Pleuronectes platessa,False,0.9471297831016835,0.9973311036789299,223.0,214.32040975785142,,species_not_accepted
+val,batch_03|16,batch_03,European plaice,Pleuronectes platessa,False,0.518724431310475,0.9973311036789299,177.0,172.87914986611483,,species_not_accepted
+val,batch_03|160,batch_03,European hake,Merluccius merluccius,False,0.9996974375114799,1.01,222.0,179.4603994667266,,species_not_accepted
+val,batch_03|161,batch_03,Atlantic herring,Merluccius merluccius,False,0.4073440127697731,1.01,196.0,204.79786885844626,,species_not_accepted
+val,batch_03|162,batch_03,Common dab,Hippoglossoides platessoides,True,0.9863608878058248,0.9689598662207358,151.0,148.52990930812086,,length_out_of_range
+val,batch_03|163,batch_03,Whiting,Gadus morhua,False,0.9035033290774381,1.01,260.0,254.54097943419163,,species_not_accepted
+val,batch_03|164,batch_03,Norway lobster,Nephrops norvegicus,True,0.9999783559331193,0.5,50.0,211.0413916404769,,no_weight_model
+val,batch_03|165,batch_03,European plaice,Pleuronectes platessa,True,0.9999896031171517,0.9973311036789299,228.0,225.49584132237925,110.66162147449221,ok
+val,batch_03|166,batch_03,European plaice,Pleuronectes platessa,True,0.9999892580962582,0.9973311036789299,189.0,247.9692580392719,148.13684739960095,ok
+val,batch_03|167,batch_03,European flounder,Platichthys flesus,True,0.8198908881072293,0.735314381270903,369.0,361.9211226566956,462.5796702811308,ok
+val,batch_03|168,batch_03,European plaice,Pleuronectes platessa,False,0.8100106274416696,0.9973311036789299,181.0,175.02255293963634,,species_not_accepted
+val,batch_03|169,batch_03,European flounder,Hippoglossoides platessoides,True,0.9825748421301254,0.9689598662207358,214.0,205.22685396331684,66.93744513592812,ok
+val,batch_03|17,batch_03,Common dab,Hippoglossoides platessoides,False,0.8351572668662123,0.9689598662207358,191.0,191.04802322423913,,species_not_accepted
+val,batch_03|170,batch_03,Atlantic herring,Merluccius merluccius,False,0.9649165614041096,1.01,199.0,202.35181588507623,,species_not_accepted
+val,batch_03|171,batch_03,European flounder,Hippoglossoides platessoides,False,0.924611901984408,0.9689598662207358,297.0,293.38851706167384,,species_not_accepted
+val,batch_03|172,batch_03,Atlantic herring,Merluccius merluccius,False,0.9870763552711942,1.01,219.0,170.86839789757278,,species_not_accepted
+val,batch_03|173,batch_03,Common dab,Pleuronectes platessa,True,0.9991988145928774,0.9973311036789299,182.0,173.59417959430849,49.5717968861975,ok
+val,batch_03|174,batch_03,Atlantic herring,Merluccius merluccius,False,0.9896707677219054,1.01,197.0,200.33390715415888,,species_not_accepted
+val,batch_03|175,batch_03,European plaice,Pleuronectes platessa,True,0.9999475065131369,0.9973311036789299,263.0,260.53869613126636,172.42073174456954,ok
+val,batch_03|176,batch_03,Atlantic herring,Clupea harengus,True,0.7308422426325065,0.7269698996655518,216.0,212.6027549121263,71.7507164123791,ok
+val,batch_03|177,batch_03,European flounder,Pleuronectes platessa,False,0.9488058107290885,0.9973311036789299,231.0,228.22048707189708,,species_not_accepted
+val,batch_03|178,batch_03,Common dab,Hippoglossoides platessoides,True,0.9979938208222466,0.9689598662207358,149.0,150.74016176770903,,length_out_of_range
+val,batch_03|179,batch_03,European flounder,Pleuronectes platessa,False,0.9686212764154221,0.9973311036789299,262.0,255.16311603849277,,species_not_accepted
+val,batch_03|18,batch_03,European plaice,Nephrops norvegicus,True,0.9892543975354225,0.5,279.0,263.3241221478922,,no_weight_model
+val,batch_03|180,batch_03,Atlantic herring,Clupea harengus,False,0.5893787797942625,0.7269698996655518,205.0,206.25638127580493,,species_not_accepted
+val,batch_03|181,batch_03,Atlantic herring,Merluccius merluccius,False,0.8117822314460496,1.01,208.0,199.5036452214845,,species_not_accepted
+val,batch_03|182,batch_03,European plaice,Pleuronectes platessa,False,0.9419959786726656,0.9973311036789299,181.0,178.6579358698409,,species_not_accepted
+val,batch_03|183,batch_03,European flounder,Platichthys flesus,True,0.9978118936283212,0.735314381270903,293.0,285.9088518140376,224.31613444171657,ok
+val,batch_03|184,batch_03,European plaice,Hippoglossoides platessoides,False,0.8012229042261881,0.9689598662207358,170.0,170.46194798532784,,species_not_accepted
+val,batch_03|185,batch_03,European plaice,Hippoglossoides platessoides,False,0.8896980721224969,0.9689598662207358,194.0,190.30093966586293,,species_not_accepted
+val,batch_03|186,batch_03,European flounder,Pleuronectes platessa,True,0.998730832570437,0.9973311036789299,349.0,346.00540683323106,411.95158598458465,ok
+val,batch_03|187,batch_03,European flounder,Pleuronectes platessa,False,0.9942119648978811,0.9973311036789299,290.0,280.3305240793325,,species_not_accepted
+val,batch_03|188,batch_03,Atlantic herring,Clupea harengus,False,0.4323330395198288,0.7269698996655518,204.0,197.19297947309212,,species_not_accepted
+val,batch_03|189,batch_03,Haddock,Hippoglossoides platessoides,False,0.8192632327372272,0.9689598662207358,241.0,231.56650931492783,,species_not_accepted
+val,batch_03|19,batch_03,Haddock,Hippoglossoides platessoides,False,0.6728964214487785,0.9689598662207358,272.0,221.17524667644915,,species_not_accepted
+val,batch_03|190,batch_03,Whiting,Merluccius merluccius,False,0.9974267330483129,1.01,229.0,219.5281650762793,,species_not_accepted
+val,batch_03|191,batch_03,European flounder,Pleuronectes platessa,True,0.9998133642886872,0.9973311036789299,198.0,189.6750338245484,65.06582544068313,ok
+val,batch_03|192,batch_03,Whiting,Merluccius merluccius,False,0.7705278611780446,1.01,222.0,219.27410433745348,,species_not_accepted
+val,batch_03|193,batch_03,Atlantic herring,Merluccius merluccius,False,0.998946983345433,1.01,208.0,203.09726399759333,,species_not_accepted
+val,batch_03|194,batch_03,Atlantic herring,Merluccius merluccius,False,0.908201625096463,1.01,196.0,186.21490305757962,,species_not_accepted
+val,batch_03|195,batch_03,American plaice,Hippoglossoides platessoides,True,0.9916827624540339,0.9689598662207358,187.0,179.52250962625894,44.44637898624369,ok
+val,batch_03|196,batch_03,Atlantic herring,Hippoglossoides platessoides,False,0.8424096941357826,0.9689598662207358,184.0,189.35476354809313,,species_not_accepted
+val,batch_03|197,batch_03,European flounder,Pleuronectes platessa,False,0.5453369452189541,0.9973311036789299,313.0,302.2189854957546,,species_not_accepted
+val,batch_03|198,batch_03,European flounder,Pleuronectes platessa,False,0.968026674657863,0.9973311036789299,227.0,232.02074510117072,,species_not_accepted
+val,batch_03|199,batch_03,Haddock,Nephrops norvegicus,True,0.7454571664450463,0.5,241.0,221.61724513122746,,no_weight_model
+val,batch_03|2,batch_03,Atlantic herring,Merluccius merluccius,False,0.9666843932090436,1.01,204.0,197.05473511881272,,species_not_accepted
+val,batch_03|20,batch_03,Common dab,Nephrops norvegicus,True,0.8179080658118723,0.5,217.0,213.97913960880618,,no_weight_model
+val,batch_03|200,batch_03,Atlantic herring,Merluccius merluccius,False,0.9889746483025978,1.01,184.0,227.21961063043727,,species_not_accepted
+val,batch_03|201,batch_03,European plaice,Pleuronectes platessa,True,0.9984687907897003,0.9973311036789299,181.0,175.22060632834578,51.01151480350662,ok
+val,batch_03|202,batch_03,European plaice,Pleuronectes platessa,False,0.9794345873505649,0.9973311036789299,203.0,203.09726399759333,,species_not_accepted
+val,batch_03|203,batch_03,European plaice,Pleuronectes platessa,True,0.9999999466331058,0.9973311036789299,195.0,190.52862302923688,65.96895789140045,ok
+val,batch_03|204,batch_03,American plaice,Hippoglossoides platessoides,True,0.9999938187323825,0.9689598662207358,166.0,161.63702090816855,,length_out_of_range
+val,batch_03|205,batch_03,European plaice,Limanda limanda,False,0.7228975241344154,0.9606153846153846,174.0,172.77880956919435,,species_not_accepted
+val,batch_03|206,batch_03,American plaice,Hippoglossoides platessoides,True,0.9994986321126751,0.9689598662207358,208.0,212.31707283738706,74.26879322545886,ok
+val,batch_03|207,batch_03,Atlantic herring,Merluccius merluccius,False,0.6429422175142874,1.01,198.0,196.9038123993635,,species_not_accepted
+val,batch_03|208,batch_03,European plaice,Pleuronectes platessa,False,0.6844063090435261,0.9973311036789299,191.0,186.32130398222915,,species_not_accepted
+val,batch_03|209,batch_03,Whiting,Gadus morhua,False,0.5671885716711169,1.01,273.0,276.1098324301325,,species_not_accepted
+val,batch_03|21,batch_03,European plaice,Pleuronectes platessa,False,0.6111356829549094,0.9973311036789299,210.0,205.61277775288784,,species_not_accepted
+val,batch_03|210,batch_03,Whiting,Hippoglossoides platessoides,False,0.539816403795588,0.9689598662207358,252.0,251.06700820982306,,species_not_accepted
+val,batch_03|211,batch_03,Common dab,Nephrops norvegicus,True,0.71770041278934,0.5,176.0,171.41846701954836,,no_weight_model
+val,batch_03|212,batch_03,Whiting,Merluccius merluccius,False,0.9997101918895972,1.01,207.0,208.2525922459605,,species_not_accepted
+val,batch_03|213,batch_03,Whiting,Merluccius merluccius,False,0.6336973355534307,1.01,262.0,267.79732584796346,,species_not_accepted
+val,batch_03|214,batch_03,European plaice,Pleuronectes platessa,False,0.9776854351730216,0.9973311036789299,179.0,181.00675987538582,,species_not_accepted
+val,batch_03|215,batch_03,Atlantic cod,Merluccius merluccius,False,0.9860486870693205,1.01,241.0,169.65342825889851,,species_not_accepted
+val,batch_03|216,batch_03,Whiting,Merluccius merluccius,False,0.9702960870197312,1.01,250.0,249.00612340297002,,species_not_accepted
+val,batch_03|217,batch_03,European plaice,Pleuronectes platessa,False,0.8461655541909957,0.9973311036789299,203.0,213.19040202157782,,species_not_accepted
+val,batch_03|219,batch_03,American plaice,Hippoglossoides platessoides,True,0.9999999647697394,0.9689598662207358,166.0,148.3630217168703,,length_out_of_range
+val,batch_03|22,batch_03,European plaice,Pleuronectes platessa,False,0.8794859455562625,0.9973311036789299,198.0,207.62710928499274,,species_not_accepted
+val,batch_03|220,batch_03,European plaice,Hippoglossoides platessoides,False,0.9275686196971311,0.9689598662207358,158.0,154.67426810274137,,species_not_accepted
+val,batch_03|221,batch_03,Atlantic herring,Merluccius merluccius,False,0.9998746987158601,1.01,185.0,146.71747783070447,,species_not_accepted
+val,batch_03|222,batch_03,European plaice,Merluccius merluccius,False,0.6876948831151228,1.01,204.0,203.43243336580542,,species_not_accepted
+val,batch_03|223,batch_03,Common dab,Hippoglossoides platessoides,False,0.8767141621142674,0.9689598662207358,224.0,211.93166789332506,,species_not_accepted
+val,batch_03|224,batch_03,Atlantic herring,Merluccius merluccius,False,0.43492716672141196,1.01,204.0,200.11119012348757,,species_not_accepted
+val,batch_03|225,batch_03,Common dab,Limanda limanda,False,0.8210335157785033,0.9606153846153846,218.0,207.62710928499274,,species_not_accepted
+val,batch_03|226,batch_03,European flounder,Pleuronectes platessa,False,0.9388282948694323,0.9973311036789299,229.0,218.39674402467006,,species_not_accepted
+val,batch_03|227,batch_03,European flounder,Merluccius merluccius,False,0.7463314146034122,1.01,229.0,225.27600618230844,,species_not_accepted
+val,batch_03|228,batch_03,Atlantic herring,Merluccius merluccius,False,0.9999368714741252,1.01,206.0,206.77221797257482,,species_not_accepted
+val,batch_03|229,batch_03,European plaice,Pleuronectes platessa,True,0.9999800857237231,0.9973311036789299,297.0,295.24455921414017,253.11632943028414,ok
+val,batch_03|23,batch_03,Whiting,Merluccius merluccius,False,0.9417141396508147,1.01,324.0,316.27827089101066,,species_not_accepted
+val,batch_03|230,batch_03,Haddock,Melanogrammus aeglefinus,False,0.6259191247521212,0.7319765886287626,251.0,244.45257046249245,,species_not_accepted
+val,batch_03|231,batch_03,European plaice,Hippoglossoides platessoides,True,0.9998581782908248,0.9689598662207358,240.0,235.28114958583836,101.69255205075987,ok
+val,batch_03|232,batch_03,European flounder,Pleuronectes platessa,False,0.8581868535536215,0.9973311036789299,285.0,267.4455576300934,,species_not_accepted
+val,batch_03|233,batch_03,European plaice,Hippoglossoides platessoides,False,0.4131336642217387,0.9689598662207358,181.0,180.1905603276236,,species_not_accepted
+val,batch_03|234,batch_03,European flounder,Pleuronectes platessa,True,0.9996448524355842,0.9973311036789299,223.0,215.65137260503874,96.48972249248212,ok
+val,batch_03|235,batch_03,Atlantic herring,Nephrops norvegicus,True,0.5396390379362064,0.5,191.0,188.0484682322068,,no_weight_model
+val,batch_03|236,batch_03,European flounder,Pleuronectes platessa,True,0.9978731589432189,0.9973311036789299,353.0,342.8116416199815,400.3891461573366,ok
+val,batch_03|237,batch_03,American plaice,Hippoglossoides platessoides,True,0.9999999740346279,0.9689598662207358,249.0,234.0618355964289,100.0884985141543,ok
+val,batch_03|238,batch_03,European flounder,Pleuronectes platessa,True,0.9992286424524232,0.9973311036789299,342.0,335.2707774781452,373.96118305432526,ok
+val,batch_03|239,batch_03,Atlantic herring,Clupea harengus,True,0.9974930025537232,0.7269698996655518,202.0,186.15502581179652,47.530727701287205,ok
+val,batch_03|24,batch_03,Whiting,Merluccius merluccius,False,0.49043306347450394,1.01,249.0,240.7353759774858,,species_not_accepted
+val,batch_03|240,batch_03,Atlantic herring,Merluccius merluccius,False,0.5572352609582965,1.01,197.0,189.66850310222222,,species_not_accepted
+val,batch_03|241,batch_03,European plaice,Pleuronectes platessa,False,0.9850357963828426,0.9973311036789299,241.0,235.28114958583836,,species_not_accepted
+val,batch_03|242,batch_03,European flounder,Pleuronectes platessa,False,0.7408804340479761,0.9973311036789299,199.0,195.6859105489309,,species_not_accepted
+val,batch_03|243,batch_03,European plaice,Hippoglossoides platessoides,True,0.9966959355357659,0.9689598662207358,165.0,163.39768356905074,,length_out_of_range
+val,batch_03|244,batch_03,Haddock,Nephrops norvegicus,True,0.892782443938426,0.5,227.0,219.24020732784624,,no_weight_model
+val,batch_03|245,batch_03,European flounder,Pleuronectes platessa,False,0.9033818406276632,0.9973311036789299,275.0,270.8375172322386,,species_not_accepted
+val,batch_03|246,batch_03,European plaice,Limanda limanda,False,0.5990531956511167,0.9606153846153846,279.0,277.5060078701685,,species_not_accepted
+val,batch_03|247,batch_03,Common dab,Hippoglossoides platessoides,True,0.9850090737916255,0.9689598662207358,176.0,164.57604751437165,,length_out_of_range
+val,batch_03|248,batch_03,European plaice,Pleuronectes platessa,False,0.671727358629593,0.9973311036789299,196.0,200.0430882391932,,species_not_accepted
+val,batch_03|249,batch_03,Atlantic herring,Clupea harengus,True,0.9803822759732912,0.7269698996655518,218.0,212.2528872780565,71.38531334111607,ok
+val,batch_03|25,batch_03,Atlantic herring,Merluccius merluccius,False,0.9969052459967077,1.01,196.0,182.75026202689043,,species_not_accepted
+val,batch_03|250,batch_03,Atlantic herring,Clupea harengus,True,0.9534032230441464,0.7269698996655518,251.0,247.1687095155904,114.45703960072213,ok
+val,batch_03|251,batch_03,European plaice,Hippoglossoides platessoides,True,0.9981396881793385,0.9689598662207358,147.0,143.65457270196302,,length_out_of_range
+val,batch_03|252,batch_03,European flounder,Hippoglossoides platessoides,False,0.5944092034703917,0.9689598662207358,312.0,315.69025411298634,,species_not_accepted
+val,batch_03|253,batch_03,Atlantic herring,Merluccius merluccius,False,0.8316696644807072,1.01,203.0,200.04928027758447,,species_not_accepted
+val,batch_03|254,batch_03,Common dab,Hippoglossoides platessoides,True,0.9998278480647874,0.9689598662207358,177.0,176.01762879791423,41.84411494260253,ok
+val,batch_03|255,batch_03,Common dab,Hippoglossoides platessoides,True,0.9905722958709284,0.9689598662207358,250.0,242.91235220142843,112.12650678818697,ok
+val,batch_03|256,batch_03,European plaice,Hippoglossoides platessoides,True,0.9880385447354804,0.9689598662207358,148.0,148.76323740643699,,length_out_of_range
+val,batch_03|257,batch_03,European plaice,Pleuronectes platessa,False,0.9924811871610866,0.9973311036789299,193.0,186.26146094102535,,species_not_accepted
+val,batch_03|258,batch_03,European flounder,Pleuronectes platessa,False,0.9833130429572646,0.9973311036789299,254.0,245.08009962388212,,species_not_accepted
+val,batch_03|259,batch_03,European flounder,Pleuronectes platessa,False,0.9944986391122491,0.9973311036789299,249.0,240.90511623482863,,species_not_accepted
+val,batch_03|26,batch_03,European flounder,Hippoglossoides platessoides,False,0.41749262181915375,0.9689598662207358,235.0,229.10888729488923,,species_not_accepted
+val,batch_03|260,batch_03,Atlantic herring,Merluccius merluccius,False,0.9995841714944852,1.01,233.0,232.3141891041681,,species_not_accepted
+val,batch_03|261,batch_03,Whiting,Merlangius merlangus,False,0.7221623637743294,0.8621505016722408,234.0,233.05947026875734,,species_not_accepted
+val,batch_03|262,batch_03,Common dab,Hippoglossoides platessoides,True,0.9971685675306005,0.9689598662207358,272.0,275.55297773506953,,length_out_of_range
+val,batch_03|263,batch_03,European plaice,Pleuronectes platessa,False,0.8340479086172266,0.9973311036789299,143.0,145.11303215144852,,species_not_accepted
+val,batch_03|264,batch_03,Common dab,Pleuronectes platessa,False,0.957862418702724,0.9973311036789299,239.0,233.17105698473338,,species_not_accepted
+val,batch_03|265,batch_03,European flounder,Hippoglossoides platessoides,False,0.9156489217383899,0.9689598662207358,198.0,194.11610165775997,,species_not_accepted
+val,batch_03|266,batch_03,European plaice,Pleuronectes platessa,False,0.9328052248711678,0.9973311036789299,246.0,244.65517508925907,,species_not_accepted
+val,batch_03|267,batch_03,Atlantic herring,Merluccius merluccius,False,0.9489204378474312,1.01,216.0,209.28499126404083,,species_not_accepted
+val,batch_03|268,batch_03,Atlantic herring,Clupea harengus,False,0.5914073508514011,0.7269698996655518,206.0,203.09726399759333,,species_not_accepted
+val,batch_03|269,batch_03,Atlantic herring,Merluccius merluccius,False,0.9911488817561114,1.01,221.0,220.41226161170147,,species_not_accepted
+val,batch_03|27,batch_03,Whiting,Nephrops norvegicus,True,0.6926615126265425,0.5,216.0,212.6318845628641,,no_weight_model
+val,batch_03|270,batch_03,European plaice,Pleuronectes platessa,False,0.9880746379778196,0.9973311036789299,248.0,248.0941104000549,,species_not_accepted
+val,batch_03|271,batch_03,European flounder,Pleuronectes platessa,False,0.7286874184728567,0.9973311036789299,256.0,242.6419364512612,,species_not_accepted
+val,batch_03|272,batch_03,European plaice,Hippoglossoides platessoides,True,0.9968662943037525,0.9689598662207358,182.0,175.04378366404652,41.13972613667866,ok
+val,batch_03|273,batch_03,Atlantic herring,Merluccius merluccius,False,0.8732246978804364,1.01,190.0,189.57051526925045,,species_not_accepted
+val,batch_03|274,batch_03,American plaice,Nephrops norvegicus,True,0.9394226328720047,0.5,175.0,161.65234703733665,,no_weight_model
+val,batch_03|275,batch_03,Common dab,Hippoglossoides platessoides,True,0.9909662613629672,0.9689598662207358,221.0,224.87976137355346,88.55246512103015,ok
+val,batch_03|276,batch_03,Common dab,Hippoglossoides platessoides,False,0.8781995763632405,0.9689598662207358,198.0,189.6750338245484,,species_not_accepted
+val,batch_03|277,batch_03,European plaice,Nephrops norvegicus,True,0.8289632100146075,0.5,148.0,148.2293763599714,,no_weight_model
+val,batch_03|278,batch_03,European plaice,Limanda limanda,False,0.6414757555101033,0.9606153846153846,237.0,215.3122120442519,,species_not_accepted
+val,batch_03|279,batch_03,Common dab,Pleuronectes platessa,True,0.9994753426963839,0.9973311036789299,215.0,229.65969551208698,117.0555500996445,ok
+val,batch_03|28,batch_03,Atlantic herring,Merluccius merluccius,False,0.9999356756625671,1.01,192.0,191.1322924386828,,species_not_accepted
+val,batch_03|280,batch_03,Common dab,Hippoglossoides platessoides,True,0.9996920552737432,0.9689598662207358,181.0,175.21353684794798,41.26193080437653,ok
+val,batch_03|281,batch_03,European plaice,Hippoglossoides platessoides,True,0.9763894518837328,0.9689598662207358,287.0,280.50280004934615,,length_out_of_range
+val,batch_03|282,batch_03,European flounder,Platichthys flesus,False,0.6548200882000254,0.735314381270903,323.0,315.44296020302926,,species_not_accepted
+val,batch_03|283,batch_03,Atlantic herring,Merluccius merluccius,False,0.9885953539153034,1.01,204.0,197.87649271659055,,species_not_accepted
+val,batch_03|284,batch_03,European flounder,Hippoglossoides platessoides,False,0.6510240792982648,0.9689598662207358,272.0,264.712863207487,,species_not_accepted
+val,batch_03|285,batch_03,American plaice,Hippoglossoides platessoides,True,0.9999017930479285,0.9689598662207358,220.0,230.75199970055098,95.82033091223308,ok
+val,batch_03|286,batch_03,European flounder,Pleuronectes platessa,False,0.9919989302300594,0.9973311036789299,272.0,243.00922042351186,,species_not_accepted
+val,batch_03|287,batch_03,European plaice,Limanda limanda,False,0.5540186837749449,0.9606153846153846,209.0,205.3776917543095,,species_not_accepted
+val,batch_03|288,batch_03,European plaice,Pleuronectes platessa,False,0.9954385785475446,0.9973311036789299,146.0,145.29217884528856,,species_not_accepted
+val,batch_03|289,batch_03,European plaice,Pleuronectes platessa,False,0.9723468106719646,0.9973311036789299,149.0,145.11303215144852,,species_not_accepted
+val,batch_03|29,batch_03,Norway lobster,Nephrops norvegicus,True,0.9892028862584605,0.5,40.0,151.70671729311067,,no_weight_model
+val,batch_03|290,batch_03,Common dab,Hippoglossoides platessoides,True,0.9999668918218917,0.9689598662207358,194.0,192.49488807345506,55.02439453303776,ok
+val,batch_03|291,batch_03,Common dab,Pleuronectes platessa,False,0.9670874303652103,0.9973311036789299,160.0,153.07230036568907,,species_not_accepted
+val,batch_03|292,batch_03,Haddock,Nephrops norvegicus,True,0.964403364095036,0.5,237.0,237.69059197021167,,no_weight_model
+val,batch_03|293,batch_03,Haddock,Hippoglossoides platessoides,False,0.9252344889775318,0.9689598662207358,267.0,258.4814466319305,,species_not_accepted
+val,batch_03|294,batch_03,Whiting,Hippoglossoides platessoides,False,0.8278595418872178,0.9689598662207358,224.0,221.75693455268132,,species_not_accepted
+val,batch_03|295,batch_03,Haddock,Hippoglossoides platessoides,True,0.9815814879038456,0.9689598662207358,286.0,257.79044683790227,134.49588129727064,ok
+val,batch_03|296,batch_03,Common dab,Hippoglossoides platessoides,True,0.9950351914848179,0.9689598662207358,231.0,226.94141248887652,91.06020087202782,ok
+val,batch_03|297,batch_03,European plaice,Pleuronectes platessa,True,0.9978065566378875,0.9973311036789299,241.0,238.79803392680455,131.95204157230697,ok
+val,batch_03|298,batch_03,European plaice,Pleuronectes platessa,False,0.5409092493348666,0.9973311036789299,179.0,175.41843610817665,,species_not_accepted
+val,batch_03|299,batch_03,Whiting,Nephrops norvegicus,True,0.9235484290177114,0.5,225.0,220.41226161170147,,no_weight_model
+val,batch_03|3,batch_03,European plaice,Pleuronectes platessa,False,0.9530671641713773,0.9973311036789299,181.0,184.15470352539253,,species_not_accepted
+val,batch_03|30,batch_03,European plaice,Pleuronectes platessa,True,0.99836904641355,0.9973311036789299,265.0,261.18448815996584,173.7361443929031,ok
+val,batch_03|300,batch_03,European plaice,Hippoglossoides platessoides,True,0.9970305260189727,0.9689598662207358,146.0,138.83109608418485,,length_out_of_range
+val,batch_03|301,batch_03,European flounder,Limanda limanda,False,0.41115421801826363,0.9606153846153846,219.0,214.1527347640046,,species_not_accepted
+val,batch_03|302,batch_03,European plaice,Hippoglossoides platessoides,False,0.6916824452973104,0.9689598662207358,158.0,156.9084925874882,,species_not_accepted
+val,batch_03|303,batch_03,Common dab,Hippoglossoides platessoides,True,0.997192949303398,0.9689598662207358,184.0,180.12180367219267,44.90196600634945,ok
+val,batch_03|304,batch_03,Common dab,Hippoglossoides platessoides,True,0.9960428527033464,0.9689598662207358,181.0,177.81005820243084,43.16173259629406,ok
+val,batch_03|305,batch_03,Common dab,Hippoglossoides platessoides,True,0.9999886161913056,0.9689598662207358,202.0,202.62709547529295,64.3764355462992,ok
+val,batch_03|306,batch_03,European plaice,Nephrops norvegicus,True,0.6478917920726996,0.5,198.0,198.201741944227,,no_weight_model
+val,batch_03|307,batch_03,Common dab,Pleuronectes platessa,False,0.7562376474144946,0.9973311036789299,268.0,265.7962637105261,,species_not_accepted
+val,batch_03|308,batch_03,European plaice,Hippoglossoides platessoides,True,0.9886919636342001,0.9689598662207358,160.0,156.29151875971166,,length_out_of_range
+val,batch_03|309,batch_03,Whiting,Merlangius merlangus,False,0.7287189970756601,0.8621505016722408,213.0,215.76622129646555,,species_not_accepted
+val,batch_03|31,batch_03,Common dab,Limanda limanda,False,0.3823198245689797,0.9606153846153846,171.0,164.304867464236,,species_not_accepted
+val,batch_03|310,batch_03,Common dab,Hippoglossoides platessoides,True,0.9934477872705024,0.9689598662207358,197.0,194.72137200848476,56.995188989833906,ok
+val,batch_03|311,batch_03,Whiting,Merluccius merluccius,False,0.9521252568414159,1.01,388.0,381.3691832791882,,species_not_accepted
+val,batch_03|312,batch_03,Whiting,Merluccius merluccius,False,0.9995622578229308,1.01,265.0,267.227785031224,,species_not_accepted
+val,batch_03|313,batch_03,Whiting,Merlangius merlangus,False,0.49533982910318136,0.8621505016722408,267.0,270.10475518135263,,species_not_accepted
+val,batch_03|314,batch_03,Whiting,Merluccius merluccius,False,0.8163018504779916,1.01,222.0,221.79044692239924,,species_not_accepted
+val,batch_03|315,batch_03,Whiting,Merluccius merluccius,False,0.9989841266646371,1.01,201.0,195.03282978733614,,species_not_accepted
+val,batch_03|316,batch_03,Atlantic herring,Nephrops norvegicus,True,0.5888909133457364,0.5,182.0,171.88031772983746,,no_weight_model
+val,batch_03|317,batch_03,Atlantic cod,Gadus morhua,False,0.94894888225693,1.01,248.0,233.62747510446104,,species_not_accepted
+val,batch_03|318,batch_03,European plaice,Pleuronectes platessa,False,0.9705711337553324,0.9973311036789299,230.0,227.00144484740918,,species_not_accepted
+val,batch_03|319,batch_03,Whiting,Merluccius merluccius,False,0.9878554306648484,1.01,243.0,238.39828477728747,,species_not_accepted
+val,batch_03|32,batch_03,Whiting,Gadus morhua,False,0.949499708858418,1.01,275.0,269.6273919537189,,species_not_accepted
+val,batch_03|320,batch_03,Whiting,Gadus morhua,False,0.49996622835491844,1.01,320.0,319.52015723005644,,species_not_accepted
+val,batch_03|321,batch_03,Common dab,Limanda limanda,False,0.5809993166546084,0.9606153846153846,275.0,269.88912828826756,,species_not_accepted
+val,batch_03|322,batch_03,Whiting,Nephrops norvegicus,True,0.6177133195973808,0.5,308.0,303.9844510994498,,no_weight_model
+val,batch_03|323,batch_03,Common dab,Hippoglossoides platessoides,True,0.9996667553186176,0.9689598662207358,280.0,272.2288814009711,,length_out_of_range
+val,batch_03|324,batch_03,Common dab,Hippoglossoides platessoides,True,0.9928548715717043,0.9689598662207358,181.0,174.88803183378678,41.0278155405285,ok
+val,batch_03|325,batch_03,Common dab,Hippoglossoides platessoides,True,0.9976515836110932,0.9689598662207358,272.0,264.4319509990263,,length_out_of_range
+val,batch_03|326,batch_03,Common dab,Limanda limanda,True,0.9866095093238094,0.9606153846153846,247.0,243.94024491219872,150.16461216752316,ok
+val,batch_03|327,batch_03,Atlantic herring,Merluccius merluccius,False,0.9292147747175943,1.01,207.0,205.63687394162085,,species_not_accepted
+val,batch_03|329,batch_03,Whiting,Gadus morhua,False,0.9493302183185455,1.01,249.0,267.6770361113684,,species_not_accepted
+val,batch_03|33,batch_03,European plaice,Pleuronectes platessa,False,0.55180770456286,0.9973311036789299,229.0,159.3058553904551,,species_not_accepted
+val,batch_03|330,batch_03,Whiting,Merluccius merluccius,False,0.8786606055227502,1.01,230.0,222.6043595545686,,species_not_accepted
+val,batch_03|331,batch_03,Whiting,Hippoglossoides platessoides,False,0.4468938046721174,0.9689598662207358,212.0,213.9270335931666,,species_not_accepted
+val,batch_03|332,batch_03,Whiting,Merluccius merluccius,False,0.975096423975153,1.01,216.0,215.92690683914464,,species_not_accepted
+val,batch_03|333,batch_03,Whiting,Merluccius merluccius,False,0.9004843408219959,1.01,288.0,288.10564327053135,,species_not_accepted
+val,batch_03|334,batch_03,Atlantic herring,Merluccius merluccius,False,0.9985878596357007,1.01,203.0,206.76622726642788,,species_not_accepted
+val,batch_03|335,batch_03,European plaice,Hippoglossoides platessoides,True,0.985954262161282,0.9689598662207358,200.0,198.42035950333474,60.37350482630272,ok
+val,batch_03|336,batch_03,Common dab,Hippoglossoides platessoides,True,0.9971154994641324,0.9689598662207358,219.0,220.8109136059727,83.74046227441706,ok
+val,batch_03|337,batch_03,Common dab,Hippoglossoides platessoides,True,0.9999434866840136,0.9689598662207358,251.0,253.35079970009346,127.53303445654478,ok
+val,batch_03|338,batch_03,Common dab,Hippoglossoides platessoides,True,0.9999998708639444,0.9689598662207358,182.0,178.27619512275734,43.50890856462069,ok
+val,batch_03|339,batch_03,Whiting,Merlangius merlangus,True,0.9855796811799561,0.8621505016722408,216.0,215.358231219139,75.77107949716367,ok
+val,batch_03|34,batch_03,Common dab,Limanda limanda,False,0.7573548621268831,0.9606153846153846,245.0,240.20480918273321,,species_not_accepted
+val,batch_03|340,batch_03,Common dab,Hippoglossoides platessoides,True,0.9782507931367538,0.9689598662207358,251.0,247.5693073627558,118.83509862588508,ok
+val,batch_03|341,batch_03,Whiting,Merluccius merluccius,False,0.9997956317072504,1.01,251.0,250.2268705983184,,species_not_accepted
+val,batch_03|342,batch_03,Atlantic herring,Merlangius merlangus,False,0.6219749087421845,0.8621505016722408,208.0,209.28499126404083,,species_not_accepted
+val,batch_03|343,batch_03,European plaice,Nephrops norvegicus,True,0.9396003903064511,0.5,193.0,182.74348383346313,,no_weight_model
+val,batch_03|344,batch_03,Common dab,Pleuronectes platessa,False,0.9669331719720016,0.9973311036789299,226.0,221.45509501405323,,species_not_accepted
+val,batch_03|345,batch_03,Atlantic herring,Nephrops norvegicus,True,0.7896937731105158,0.5,194.0,189.57051526925045,,no_weight_model
+val,batch_03|346,batch_03,European plaice,Limanda limanda,False,0.7966731562968287,0.9606153846153846,183.0,177.92148547841634,,species_not_accepted
+val,batch_03|347,batch_03,European plaice,Pleuronectes platessa,False,0.6397529907582596,0.9973311036789299,202.0,201.9105878996014,,species_not_accepted
+val,batch_03|348,batch_03,Common dab,Nephrops norvegicus,True,0.6993401034765919,0.5,209.0,200.8094449427262,,no_weight_model
+val,batch_03|349,batch_03,European plaice,Pleuronectes platessa,False,0.9834438455349604,0.9973311036789299,310.0,310.2641431837185,,species_not_accepted
+val,batch_03|35,batch_03,European plaice,Hippoglossoides platessoides,True,0.9964821698299245,0.9689598662207358,190.0,190.57412705967823,53.36151751548686,ok
+val,batch_03|350,batch_03,European plaice,Pleuronectes platessa,True,0.9998642319474237,0.9973311036789299,260.0,259.07021614141945,169.45461757574202,ok
+val,batch_03|351,batch_03,Common dab,Nephrops norvegicus,True,0.8657971015633472,0.5,246.0,246.3906977367188,,no_weight_model
+val,batch_03|352,batch_03,Common dab,Hippoglossoides platessoides,True,0.9999987431527397,0.9689598662207358,216.0,217.8515747457668,80.35340243498756,ok
+val,batch_03|353,batch_03,European plaice,Pleuronectes platessa,False,0.9364441592746049,0.9973311036789299,193.0,190.6845916395941,,species_not_accepted
+val,batch_03|354,batch_03,Common dab,Nephrops norvegicus,True,0.512200635160496,0.5,278.0,294.94232971807696,,no_weight_model
+val,batch_03|355,batch_03,Common dab,Hippoglossoides platessoides,True,0.9999108879267511,0.9689598662207358,197.0,197.5945949186192,59.60795235792654,ok
+val,batch_03|356,batch_03,Common dab,Hippoglossoides platessoides,True,0.9938332398684735,0.9689598662207358,261.0,271.8236126582797,,length_out_of_range
+val,batch_03|357,batch_03,Common dab,Hippoglossoides platessoides,True,0.999993335589008,0.9689598662207358,211.0,185.96861775693586,49.512845637600066,ok
+val,batch_03|358,batch_03,European plaice,Nephrops norvegicus,True,0.8561019087632767,0.5,165.0,160.29803846847395,,no_weight_model
+val,batch_03|359,batch_03,Whiting,Merluccius merluccius,False,0.9682789721173733,1.01,258.0,251.88467381762527,,species_not_accepted
+val,batch_03|36,batch_03,European plaice,Pleuronectes platessa,False,0.9942583207183524,0.9973311036789299,245.0,244.8221976844642,,species_not_accepted
+val,batch_03|360,batch_03,European plaice,Pleuronectes platessa,False,0.992981947376467,0.9973311036789299,248.0,246.14926638221718,,species_not_accepted
+val,batch_03|37,batch_03,European plaice,Pleuronectes platessa,False,0.9860992554586825,0.9973311036789299,192.0,188.2722963499411,,species_not_accepted
+val,batch_03|38,batch_03,European plaice,Pleuronectes platessa,False,0.9859451954752552,0.9973311036789299,212.0,217.19670595805874,,species_not_accepted
+val,batch_03|39,batch_03,European plaice,Hippoglossoides platessoides,False,0.5813088477844959,0.9689598662207358,207.0,188.2722963499411,,species_not_accepted
+val,batch_03|4,batch_03,European plaice,Hippoglossoides platessoides,True,0.9990799694134065,0.9689598662207358,184.0,182.49930120572694,46.74033362180897,ok
+val,batch_03|40,batch_03,European plaice,Pleuronectes platessa,False,0.9864229059426514,0.9973311036789299,221.0,224.90179328909312,,species_not_accepted
+val,batch_03|41,batch_03,European plaice,Hippoglossoides platessoides,False,0.9425672415236479,0.9689598662207358,178.0,171.06401976261017,,species_not_accepted
+val,batch_03|42,batch_03,European plaice,Merluccius merluccius,False,0.897986365127647,1.01,154.0,167.55223946730337,,species_not_accepted
+val,batch_03|43,batch_03,Common dab,Limanda limanda,False,0.4087526715748969,0.9606153846153846,198.0,192.21798635990885,,species_not_accepted
+val,batch_03|44,batch_03,European plaice,Gadus morhua,False,0.4680031837203328,1.01,182.0,182.26838390729725,,species_not_accepted
+val,batch_03|45,batch_03,European plaice,Pleuronectes platessa,True,0.9999979495716699,0.9973311036789299,237.0,236.954649460645,128.84987212431153,ok
+val,batch_03|46,batch_03,European plaice,Hippoglossoides platessoides,False,0.5581171379112513,0.9689598662207358,265.0,256.59602964391524,,species_not_accepted
+val,batch_03|47,batch_03,European flounder,Pleuronectes platessa,False,0.988556056129175,0.9973311036789299,229.0,222.28695376981327,,species_not_accepted
+val,batch_03|48,batch_03,Haddock,Hippoglossoides platessoides,True,0.981180873894978,0.9689598662207358,267.0,260.43407930040655,138.76112987328588,ok
+val,batch_03|49,batch_03,European plaice,Pleuronectes platessa,False,0.9009284951594208,0.9973311036789299,167.0,161.25339426744634,,species_not_accepted
+val,batch_03|5,batch_03,European plaice,Hippoglossoides platessoides,False,0.8989089598463087,0.9689598662207358,220.0,218.9235821468906,,species_not_accepted
+val,batch_03|50,batch_03,Whiting,Merlangius merlangus,False,0.7818234818485928,0.8621505016722408,214.0,210.33588022218325,,species_not_accepted
+val,batch_03|51,batch_03,European plaice,Pleuronectes platessa,False,0.971375387770062,0.9973311036789299,191.0,192.49488807345506,,species_not_accepted
+val,batch_03|52,batch_03,European plaice,Pleuronectes platessa,False,0.9920105501302572,0.9973311036789299,209.0,204.59817523102816,,species_not_accepted
+val,batch_03|53,batch_03,European plaice,Pleuronectes platessa,False,0.9966057990972701,0.9973311036789299,189.0,186.66668813032837,,species_not_accepted
+val,batch_03|54,batch_03,Common dab,Pleuronectes platessa,False,0.4347211485012092,0.9973311036789299,194.0,185.94863438193784,,species_not_accepted
+val,batch_03|55,batch_03,Atlantic herring,Clupea harengus,False,0.6663910505404715,0.7269698996655518,209.0,207.60324409993862,,species_not_accepted
+val,batch_03|56,batch_03,Whiting,Gadus morhua,False,0.9999821820229936,1.01,304.0,299.6753073562021,,species_not_accepted
+val,batch_03|57,batch_03,Atlantic herring,Merluccius merluccius,False,0.9962174240833592,1.01,177.0,181.177762993236,,species_not_accepted
+val,batch_03|58,batch_03,European plaice,Pleuronectes platessa,True,0.9998544284068773,0.9973311036789299,306.0,276.7058584061442,207.4235526429689,ok
+val,batch_03|59,batch_03,Atlantic herring,Hippoglossoides platessoides,True,0.9956639844517994,0.9689598662207358,195.0,195.08363281757715,57.32027577000974,ok
+val,batch_03|6,batch_03,European plaice,Nephrops norvegicus,False,0.43817242684826146,0.5,177.0,180.28677559229246,,species_not_accepted
+val,batch_03|60,batch_03,European plaice,Pleuronectes platessa,False,0.9616948648022036,0.9973311036789299,193.0,185.2879739357713,,species_not_accepted
+val,batch_03|61,batch_03,Haddock,Hippoglossoides platessoides,False,0.9238832422907718,0.9689598662207358,229.0,222.16990048798039,,species_not_accepted
+val,batch_03|62,batch_03,European hake,Merluccius merluccius,False,0.9969813642888851,1.01,254.0,247.75436480190035,,species_not_accepted
+val,batch_03|63,batch_03,Atlantic herring,Clupea harengus,True,0.778280939873359,0.7269698996655518,197.0,196.670912966522,56.358198759854815,ok
+val,batch_03|64,batch_03,European plaice,Hippoglossoides platessoides,True,0.9963258711116804,0.9689598662207358,170.0,166.21619426351265,35.115020080661154,ok
+val,batch_03|65,batch_03,European plaice,Pleuronectes platessa,False,0.8814095917768082,0.9973311036789299,169.0,171.33173140916173,,species_not_accepted
+val,batch_03|66,batch_03,European plaice,Hippoglossoides platessoides,True,0.9982436152660195,0.9689598662207358,214.0,216.6942523375086,79.05430735147239,ok
+val,batch_03|67,batch_03,Whiting,Gadus morhua,False,0.5714705980074587,1.01,267.0,263.2347297492218,,species_not_accepted
+val,batch_03|68,batch_03,Common dab,Hippoglossoides platessoides,True,0.9965153425344856,0.9689598662207358,201.0,191.72113982997143,54.35039754627223,ok
+val,batch_03|69,batch_03,European plaice,Pleuronectes platessa,True,0.9995431971566675,0.9973311036789299,238.0,234.2681390793464,124.41745984296311,ok
+val,batch_03|7,batch_03,Common dab,Hippoglossoides platessoides,False,0.9329502766105311,0.9689598662207358,252.0,242.4223209002504,,species_not_accepted
+val,batch_03|70,batch_03,Atlantic cod,Nephrops norvegicus,True,0.9725795783929639,0.5,248.0,240.8588353006033,,no_weight_model
+val,batch_03|71,batch_03,Whiting,Merluccius merluccius,False,0.9985711886034627,1.01,379.0,346.4025570759909,,species_not_accepted
+val,batch_03|72,batch_03,Common dab,Limanda limanda,False,0.47301824049545604,0.9606153846153846,175.0,169.40500155425303,,species_not_accepted
+val,batch_03|73,batch_03,European plaice,Limanda limanda,False,0.8745359590918687,0.9606153846153846,204.0,201.28385926536788,,species_not_accepted
+val,batch_03|74,batch_03,Whiting,Nephrops norvegicus,True,0.9964222655390976,0.5,239.0,270.0818243330138,,no_weight_model
+val,batch_03|75,batch_03,European plaice,Hippoglossoides platessoides,True,0.9999997966766119,0.9689598662207358,171.0,127.05375116568977,,length_out_of_range
+val,batch_03|76,batch_03,European plaice,Pleuronectes platessa,False,0.9874108324571952,0.9973311036789299,160.0,149.28689227094222,,species_not_accepted
+val,batch_03|77,batch_03,European plaice,Pleuronectes platessa,False,0.6203007407619152,0.9973311036789299,354.0,349.1699607432931,,species_not_accepted
+val,batch_03|78,batch_03,Haddock,Hippoglossoides platessoides,False,0.6611400511229646,0.9689598662207358,256.0,256.17086552943806,,species_not_accepted
+val,batch_03|79,batch_03,Atlantic herring,Clupea harengus,True,0.9906653371737765,0.7269698996655518,203.0,201.62204319613755,60.87381569635662,ok
+val,batch_03|8,batch_03,European plaice,Hippoglossoides platessoides,False,0.7951406334964723,0.9689598662207358,185.0,169.6753307994858,,species_not_accepted
+val,batch_03|80,batch_03,Whiting,Merlangius merlangus,False,0.5419882203211861,0.8621505016722408,233.0,234.85959287617206,,species_not_accepted
+val,batch_03|81,batch_03,Whiting,Gadus morhua,False,0.9918580130852294,1.01,349.0,346.4812174844619,,species_not_accepted
+val,batch_03|82,batch_03,Haddock,Merluccius merluccius,False,0.93785217927045,1.01,246.0,245.32258318861594,,species_not_accepted
+val,batch_03|83,batch_03,European flounder,Pleuronectes platessa,False,0.7145800831914215,0.9973311036789299,265.0,257.0204904515214,,species_not_accepted
+val,batch_03|85,batch_03,Common dab,Nephrops norvegicus,True,0.5044995595884947,0.5,214.0,166.94492262846575,,no_weight_model
+val,batch_03|86,batch_03,European plaice,Pleuronectes platessa,False,0.9955708314087591,0.9973311036789299,145.0,138.88461960840587,,species_not_accepted
+val,batch_03|87,batch_03,Haddock,Hippoglossoides platessoides,True,0.9960417168996101,0.9689598662207358,248.0,237.21588325049476,104.27313669252362,ok
+val,batch_03|89,batch_03,Whiting,Nephrops norvegicus,True,0.5106994684466086,0.5,208.0,205.10610386227535,,no_weight_model
+val,batch_03|9,batch_03,Common dab,Hippoglossoides platessoides,True,0.9999826882123275,0.9689598662207358,203.0,198.95028772644304,60.86826279626407,ok
+val,batch_03|90,batch_03,Whiting,Merluccius merluccius,False,0.9638006654192381,1.01,280.0,278.254892987401,,species_not_accepted
+val,batch_03|91,batch_03,Whiting,Merluccius merluccius,False,0.9589570625833861,1.01,340.0,329.5958636935657,,species_not_accepted
+val,batch_03|92,batch_03,European plaice,Pleuronectes platessa,False,0.9278166124141775,0.9973311036789299,241.0,231.35244270174542,,species_not_accepted
+val,batch_03|93,batch_03,European plaice,Pleuronectes platessa,True,0.9999641010091181,0.9973311036789299,245.0,245.33773045386454,143.3633879290334,ok
+val,batch_03|94,batch_03,European plaice,Pleuronectes platessa,True,0.9999961088452142,0.9973311036789299,236.0,233.89242503548672,123.80589454915417,ok
+val,batch_03|95,batch_03,Whiting,Merluccius merluccius,False,0.8799151979658554,1.01,248.0,245.4033577994194,,species_not_accepted
+val,batch_03|96,batch_03,European plaice,Hippoglossoides platessoides,True,0.9993065424815162,0.9689598662207358,203.0,205.08798521523576,66.79894245734347,ok
+val,batch_03|97,batch_03,Atlantic herring,Hippoglossoides platessoides,False,0.6448945873811697,0.9689598662207358,181.0,140.516108784929,,species_not_accepted
+val,batch_03|98,batch_03,Whiting,Gadus morhua,False,0.7300614606719829,1.01,249.0,249.18514288614335,,species_not_accepted
+val,batch_03|99,batch_03,Atlantic herring,Merluccius merluccius,False,0.6562928550898325,1.01,213.0,207.14928318864625,,species_not_accepted
+test,batch_04|1,batch_04,Haddock,Merluccius merluccius,False,0.4733306973736392,1.01,315.0,295.5464796467335,,species_not_accepted
+test,batch_04|10,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9731529832133313,0.7319765886287626,327.0,319.5938066282452,284.684873315719,ok
+test,batch_04|100,batch_04,Haddock,Merluccius merluccius,False,0.3838492266865061,1.01,301.0,298.4617485682281,,species_not_accepted
+test,batch_04|101,batch_04,European plaice,Pleuronectes platessa,True,0.9990507444686036,0.9973311036789299,254.0,248.51315488096515,149.13663039012772,ok
+test,batch_04|102,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9989772298357322,0.7319765886287626,336.0,336.55772521301697,333.8450301979283,ok
+test,batch_04|103,batch_04,Haddock,Melanogrammus aeglefinus,True,0.829936410102248,0.7319765886287626,346.0,335.01945002342546,329.1676335223464,ok
+test,batch_04|104,batch_04,Atlantic cod,Gadus morhua,False,0.9973368652706158,1.01,393.0,369.33375482130214,,species_not_accepted
+test,batch_04|105,batch_04,Haddock,Gadus morhua,False,0.5734819260810518,1.01,320.0,300.87573771418056,,species_not_accepted
+test,batch_04|106,batch_04,Haddock,Nephrops norvegicus,False,0.4348294705249979,0.5,249.0,252.94466699712572,,species_not_accepted
+test,batch_04|107,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9057536276450069,0.7319765886287626,316.0,300.8386827841447,236.30297489687575,ok
+test,batch_04|108,batch_04,Haddock,Hippoglossoides platessoides,True,0.9713769726365609,0.9689598662207358,295.0,284.3318131225875,,length_out_of_range
+test,batch_04|109,batch_04,Atlantic herring,Clupea harengus,False,0.6167281857741227,0.7269698996655518,179.0,176.9861155454154,,species_not_accepted
+test,batch_04|11,batch_04,Atlantic cod,Gadus morhua,False,0.5699583067543199,1.01,375.0,344.03438189647295,,species_not_accepted
+test,batch_04|110,batch_04,Whiting,Merlangius merlangus,True,0.9591311765238661,0.8621505016722408,209.0,209.99403335594604,70.14272629166534,ok
+test,batch_04|111,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9963637847989781,0.7319765886287626,302.0,303.9844510994498,243.996546095958,ok
+test,batch_04|112,batch_04,Whiting,Merluccius merluccius,False,0.9848004589264332,1.01,285.0,274.72459714116843,,species_not_accepted
+test,batch_04|113,batch_04,Haddock,Merluccius merluccius,False,0.8890004437465902,1.01,345.0,340.9275292948875,,species_not_accepted
+test,batch_04|114,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9955894680235836,0.7319765886287626,309.0,307.42454087620695,252.6016258133286,ok
+test,batch_04|115,batch_04,Whiting,Merluccius merluccius,False,0.9761327833277952,1.01,338.0,338.03770423554835,,species_not_accepted
+test,batch_04|116,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9947134320000489,0.7319765886287626,349.0,334.4866038004336,327.5577992942748,ok
+test,batch_04|117,batch_04,Haddock,Melanogrammus aeglefinus,True,0.8748744869268439,0.7319765886287626,338.0,336.0862937184509,332.4068217014067,ok
+test,batch_04|118,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9667437493251612,0.7319765886287626,231.0,229.78910556866313,103.06141914163744,ok
+test,batch_04|119,batch_04,Atlantic herring,Clupea harengus,True,0.9442782052276336,0.7269698996655518,212.0,212.78911576961488,71.94586859622514,ok
+test,batch_04|12,batch_04,Atlantic cod,Gadus morhua,False,0.8854275600486525,1.01,353.0,351.2814565374861,,species_not_accepted
+test,batch_04|120,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9535068250781571,0.7319765886287626,328.0,329.6184122401887,313.0954567636756,ok
+test,batch_04|121,batch_04,Atlantic cod,Gadus morhua,False,0.9999999830508765,1.01,350.0,333.2845850543274,,species_not_accepted
+test,batch_04|122,batch_04,Haddock,Hippoglossoides platessoides,False,0.6276485955072895,0.9689598662207358,301.0,300.3936670941343,,species_not_accepted
+test,batch_04|123,batch_04,Atlantic herring,Hippoglossoides platessoides,False,0.9153223611119795,0.9689598662207358,216.0,212.87641625977062,,species_not_accepted
+test,batch_04|124,batch_04,Common dab,Hippoglossoides platessoides,False,0.8632493439842197,0.9689598662207358,197.0,196.6898069778985,,species_not_accepted
+test,batch_04|125,batch_04,European plaice,Pleuronectes platessa,False,0.9302160841460645,0.9973311036789299,212.0,205.00945257394355,,species_not_accepted
+test,batch_04|126,batch_04,Atlantic cod,Gadus morhua,False,0.8350740674277659,1.01,298.0,295.05570205774063,,species_not_accepted
+test,batch_04|127,batch_04,Atlantic cod,Gadus morhua,False,0.999999991820579,1.01,304.0,297.26407084325507,,species_not_accepted
+test,batch_04|128,batch_04,European plaice,Pleuronectes platessa,False,0.9885708051434476,0.9973311036789299,257.0,248.19394706824076,,species_not_accepted
+test,batch_04|129,batch_04,Haddock,Melanogrammus aeglefinus,True,0.8849325144570606,0.7319765886287626,316.0,318.7050039489184,282.25342272616734,ok
+test,batch_04|13,batch_04,Haddock,Merluccius merluccius,False,0.4137372970214155,1.01,309.0,297.14737247658513,,species_not_accepted
+test,batch_04|130,batch_04,Whiting,Merluccius merluccius,False,0.9483657790426092,1.01,209.0,205.10610386227535,,species_not_accepted
+test,batch_04|131,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9992219039230764,0.7319765886287626,355.0,354.26605950488187,390.96372449398575,ok
+test,batch_04|132,batch_04,Whiting,Gadus morhua,False,0.9984848900627974,1.01,296.0,294.2822251725371,,species_not_accepted
+test,batch_04|133,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9468554100533106,0.7319765886287626,302.0,298.1835515398336,229.93824037432591,ok
+test,batch_04|134,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9999903062195662,0.7319765886287626,334.0,330.702680090666,316.27846349957326,ok
+test,batch_04|135,batch_04,Haddock,Gadus morhua,False,0.9502900693794327,1.01,334.0,331.67138244258973,,species_not_accepted
+test,batch_04|136,batch_04,Haddock,Gadus morhua,False,0.5565917955694774,1.01,313.0,313.9827231730424,,species_not_accepted
+test,batch_04|137,batch_04,Whiting,Merluccius merluccius,False,0.9998237461916927,1.01,344.0,321.6645470534434,,species_not_accepted
+test,batch_04|138,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9977034306801066,0.7319765886287626,337.0,337.5389826542071,336.852043030649,ok
+test,batch_04|139,batch_04,Atlantic cod,Gadus morhua,False,0.9999986021375886,1.01,349.0,340.7930704999705,,species_not_accepted
+test,batch_04|14,batch_04,Haddock,Melanogrammus aeglefinus,True,0.7421145137143029,0.7319765886287626,277.0,268.2456230770468,165.99003028559696,ok
+test,batch_04|140,batch_04,Atlantic cod,Gadus morhua,False,0.9999944574911034,1.01,310.0,308.89974016533836,,species_not_accepted
+test,batch_04|141,batch_04,Atlantic cod,Gadus morhua,False,0.9999656088938657,1.01,285.0,273.7987214664577,,species_not_accepted
+test,batch_04|142,batch_04,European plaice,Pleuronectes platessa,False,0.5799213425332339,0.9973311036789299,263.0,266.70347640615205,,species_not_accepted
+test,batch_04|143,batch_04,Haddock,Merluccius merluccius,False,0.6852978701323899,1.01,316.0,323.32385026045887,,species_not_accepted
+test,batch_04|144,batch_04,Haddock,Hippoglossoides platessoides,True,0.971123768331077,0.9689598662207358,315.0,310.3918731850367,,length_out_of_range
+test,batch_04|145,batch_04,Haddock,Gadus morhua,False,0.8200622058324233,1.01,347.0,338.01938191220717,,species_not_accepted
+test,batch_04|146,batch_04,European plaice,Pleuronectes platessa,True,0.9999910440314945,0.9973311036789299,258.0,251.95842854288492,155.57557566314827,ok
+test,batch_04|147,batch_04,Haddock,Melanogrammus aeglefinus,False,0.7277593269451702,0.7319765886287626,348.0,334.72722969132946,,species_not_accepted
+test,batch_04|148,batch_04,Haddock,Melanogrammus aeglefinus,True,0.8665406010133383,0.7319765886287626,300.0,296.25812642623123,225.39584047097725,ok
+test,batch_04|149,batch_04,Common dab,Limanda limanda,False,0.5149937543326711,0.9606153846153846,300.0,297.7262464165011,,species_not_accepted
+test,batch_04|15,batch_04,Haddock,Merluccius merluccius,False,0.8978428473400195,1.01,246.0,270.8878218024725,,species_not_accepted
+test,batch_04|150,batch_04,Haddock,Merluccius merluccius,False,0.7530990533709075,1.01,287.0,291.52915620286774,,species_not_accepted
+test,batch_04|151,batch_04,American plaice,Hippoglossoides platessoides,True,0.9999889111280292,0.9689598662207358,192.0,178.4220470706225,43.61792310041259,ok
+test,batch_04|152,batch_04,European plaice,Hippoglossoides platessoides,True,0.9994091744079984,0.9689598662207358,166.0,167.47089803946125,35.932457986338356,ok
+test,batch_04|153,batch_04,Haddock,Merluccius merluccius,False,0.7194713321491427,1.01,293.0,287.2229052262654,,species_not_accepted
+test,batch_04|154,batch_04,Atlantic herring,Merluccius merluccius,False,0.7471440021239286,1.01,210.0,217.84588871930663,,species_not_accepted
+test,batch_04|155,batch_04,Haddock,Gadus morhua,False,0.43227840523921685,1.01,300.0,303.78063984549544,,species_not_accepted
+test,batch_04|156,batch_04,Haddock,Nephrops norvegicus,False,0.3854079486202991,0.5,293.0,287.24446769806684,,species_not_accepted
+test,batch_04|157,batch_04,Atlantic cod,Gadus morhua,False,0.9283409189623784,1.01,295.0,289.4268421804467,,species_not_accepted
+test,batch_04|158,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9995623035565371,0.7319765886287626,335.0,340.5058050953485,346.05488337223943,ok
+test,batch_04|159,batch_04,Haddock,Gadus morhua,False,0.5099373272172345,1.01,296.0,291.38890702163184,,species_not_accepted
+test,batch_04|16,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9999482173499109,0.7319765886287626,328.0,337.7590976562902,337.52907646612204,ok
+test,batch_04|160,batch_04,Atlantic cod,Gadus morhua,False,0.9998438762144773,1.01,322.0,309.69270601805044,,species_not_accepted
+test,batch_04|161,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9933586331147103,0.7319765886287626,322.0,319.8223992877618,285.312500947849,ok
+test,batch_04|162,batch_04,Haddock,Melanogrammus aeglefinus,True,0.8602220075943043,0.7319765886287626,321.0,317.7123632770284,279.55452981023177,ok
+test,batch_04|163,batch_04,European plaice,Hippoglossoides platessoides,True,0.9983975903803385,0.9689598662207358,205.0,195.60993568756504,57.79479178914563,ok
+test,batch_04|164,batch_04,Haddock,Hippoglossoides platessoides,False,0.8422143041809764,0.9689598662207358,292.0,281.56943826266433,,species_not_accepted
+test,batch_04|165,batch_04,American plaice,Hippoglossoides platessoides,True,0.9999588490054196,0.9689598662207358,240.0,237.0905269532519,104.10461343402058,ok
+test,batch_04|166,batch_04,Haddock,Hippoglossoides platessoides,False,0.7459571955585593,0.9689598662207358,308.0,304.42828667286716,,species_not_accepted
+test,batch_04|167,batch_04,Haddock,Gadus morhua,False,0.558232270923064,1.01,338.0,326.5716554324306,,species_not_accepted
+test,batch_04|168,batch_04,European plaice,Hippoglossoides platessoides,False,0.7107029821799903,0.9689598662207358,232.0,229.01154832452443,,species_not_accepted
+test,batch_04|169,batch_04,Gray gurnard,Nephrops norvegicus,True,0.861631996386953,0.5,166.0,160.29803846847395,,no_weight_model
+test,batch_04|17,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9018707459777087,0.7319765886287626,295.0,285.635775324712,201.4207787388645,ok
+test,batch_04|170,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9997025565180497,0.7319765886287626,308.0,302.27226341339997,239.78842625519425,ok
+test,batch_04|171,batch_04,European plaice,Pleuronectes platessa,True,0.9997082195020149,0.9973311036789299,208.0,200.0430882391932,76.61450876370633,ok
+test,batch_04|172,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9189589068772638,0.7319765886287626,298.0,301.9606593478878,239.02789325328098,ok
+test,batch_04|173,batch_04,Haddock,Gadus morhua,False,0.8863769626970076,1.01,311.0,309.2363982585322,,species_not_accepted
+test,batch_04|174,batch_04,Atlantic cod,Gadus morhua,False,0.9423126899346741,1.01,329.0,320.7274165327345,,species_not_accepted
+test,batch_04|175,batch_04,Haddock,Nephrops norvegicus,False,0.3228687953200061,0.5,277.0,276.9161773527481,,species_not_accepted
+test,batch_04|176,batch_04,Haddock,Gadus morhua,False,0.8002518886566838,1.01,325.0,322.20322011724767,,species_not_accepted
+test,batch_04|177,batch_04,Haddock,Gadus morhua,False,0.9949258790597274,1.01,344.0,340.7930704999705,,species_not_accepted
+test,batch_04|178,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9834194467126589,0.7319765886287626,336.0,327.3293808888213,306.44689534934923,ok
+test,batch_04|179,batch_04,Atlantic cod,Gadus morhua,False,0.9938898517439069,1.01,352.0,334.07528811780264,,species_not_accepted
+test,batch_04|18,batch_04,Atlantic cod,Gadus morhua,False,0.8279286700680858,1.01,316.0,312.3650093128942,,species_not_accepted
+test,batch_04|180,batch_04,Haddock,Gadus morhua,False,0.8932084399978626,1.01,331.0,305.0826790934353,,species_not_accepted
+test,batch_04|181,batch_04,European plaice,Hippoglossoides platessoides,False,0.6874412713070286,0.9689598662207358,255.0,252.09113267042824,,species_not_accepted
+test,batch_04|182,batch_04,Haddock,Gadus morhua,False,0.5386439870200314,1.01,314.0,305.63031323663745,,species_not_accepted
+test,batch_04|183,batch_04,European plaice,Pleuronectes platessa,True,0.9997797785658438,0.9973311036789299,252.0,251.85516587986842,155.37991208614798,ok
+test,batch_04|184,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9506267409240208,0.7319765886287626,287.0,294.9381299056141,222.31701361163618,ok
+test,batch_04|185,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9999879205648959,0.7319765886287626,265.0,272.8470057420953,174.91722197310665,ok
+test,batch_04|186,batch_04,Atlantic herring,Merluccius merluccius,False,0.985696624776732,1.01,206.0,201.15458450489373,,species_not_accepted
+test,batch_04|187,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9316821136699972,0.7319765886287626,299.0,305.610047990238,248.03773510386216,ok
+test,batch_04|188,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9999999076015279,0.7319765886287626,328.0,321.00151123395256,288.5647357078683,ok
+test,batch_04|189,batch_04,Haddock,Melanogrammus aeglefinus,True,0.7721470851533728,0.7319765886287626,325.0,325.7817514414367,302.0062016090422,ok
+test,batch_04|19,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9999207850170476,0.7319765886287626,296.0,275.0085083677399,179.22044089273032,ok
+test,batch_04|190,batch_04,Atlantic cod,Gadus morhua,False,0.9999750536307845,1.01,657.0,632.7229697681538,,species_not_accepted
+test,batch_04|191,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9058167460304652,0.7319765886287626,310.0,310.85445447476025,261.3829844332473,ok
+test,batch_04|192,batch_04,European plaice,Limanda limanda,False,0.7642379113891719,0.9606153846153846,277.0,276.39232074149203,,species_not_accepted
+test,batch_04|193,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9993621125568498,0.7319765886287626,314.0,322.17246306206295,291.8191478763247,ok
+test,batch_04|194,batch_04,Haddock,Melanogrammus aeglefinus,False,0.6487368883020718,0.7319765886287626,341.0,337.3774737142023,,species_not_accepted
+test,batch_04|195,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9998737637132452,0.7319765886287626,272.0,272.95140309304657,175.12343988328072,ok
+test,batch_04|196,batch_04,Haddock,Melanogrammus aeglefinus,True,0.8525580951935096,0.7319765886287626,335.0,332.033450875136,320.21489090246104,ok
+test,batch_04|197,batch_04,Haddock,Nephrops norvegicus,True,0.511610537536781,0.5,305.0,297.6138913894977,,no_weight_model
+test,batch_04|198,batch_04,American plaice,Hippoglossoides platessoides,True,0.9999999991485591,0.9689598662207358,207.0,198.7073196475263,60.64108254255596,ok
+test,batch_04|199,batch_04,Atlantic cod,Gadus morhua,False,0.7722717600167937,1.01,483.0,457.48730515437785,,species_not_accepted
+test,batch_04|2,batch_04,Haddock,Hippoglossoides platessoides,False,0.8025454235859808,0.9689598662207358,300.0,310.67907368431014,,species_not_accepted
+test,batch_04|20,batch_04,Haddock,Merluccius merluccius,False,0.9054693156238192,1.01,287.0,282.27244026382925,,species_not_accepted
+test,batch_04|200,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9989868748166368,0.7319765886287626,320.0,318.6000472140904,281.9672273512687,ok
+test,batch_04|201,batch_04,Atlantic cod,Gadus morhua,False,0.9999594101967139,1.01,320.0,309.75269646989545,,species_not_accepted
+test,batch_04|202,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9983473124826581,0.7319765886287626,327.0,351.0521777915841,380.1423086690315,ok
+test,batch_04|203,batch_04,Haddock,Melanogrammus aeglefinus,True,0.7964412374889105,0.7319765886287626,346.0,342.3777667335864,351.94805398667836,ok
+test,batch_04|204,batch_04,Haddock,Melanogrammus aeglefinus,True,0.994114324853405,0.7319765886287626,310.0,311.6066720524718,263.3360055889222,ok
+test,batch_04|205,batch_04,Haddock,Gadus morhua,False,0.9864522419740032,1.01,305.0,302.63676032380033,,species_not_accepted
+test,batch_04|206,batch_04,Haddock,Gadus morhua,False,0.8498717242638671,1.01,348.0,341.5845244349999,,species_not_accepted
+test,batch_04|207,batch_04,Haddock,Merluccius merluccius,False,0.6653467861452139,1.01,272.0,271.9876143165549,,species_not_accepted
+test,batch_04|208,batch_04,European plaice,Pleuronectes platessa,False,0.9414213772467219,0.9973311036789299,273.0,267.34364360377396,,species_not_accepted
+test,batch_04|209,batch_04,Whiting,Merluccius merluccius,False,0.9256277072725486,1.01,308.0,304.1351834966686,,species_not_accepted
+test,batch_04|21,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9999184398782406,0.7319765886287626,309.0,309.5006584324163,257.8927406614056,ok
+test,batch_04|210,batch_04,Haddock,Gadus morhua,False,0.9795224397790792,1.01,289.0,291.456915052904,,species_not_accepted
+test,batch_04|211,batch_04,Haddock,Melanogrammus aeglefinus,True,0.999908373170316,0.7319765886287626,302.0,300.9909905455937,236.67164414403132,ok
+test,batch_04|212,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9993300475322442,0.7319765886287626,310.0,316.3644214486475,275.91758489072583,ok
+test,batch_04|213,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9602169243103567,0.7319765886287626,313.0,301.4310150454818,237.73892925579128,ok
+test,batch_04|214,batch_04,Haddock,Hippoglossoides platessoides,False,0.939470952986978,0.9689598662207358,274.0,260.3579679290725,,species_not_accepted
+test,batch_04|215,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9999571009137492,0.7319765886287626,285.0,278.67747893486273,186.6874950313417,ok
+test,batch_04|216,batch_04,Monkfish,Nephrops norvegicus,True,0.9982387378812859,0.5,831.0,805.3631015470231,,no_weight_model
+test,batch_04|217,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9744726263242528,0.7319765886287626,294.0,297.4973302458938,228.312307516426,ok
+test,batch_04|218,batch_04,Haddock,Melanogrammus aeglefinus,True,0.969195437380926,0.7319765886287626,336.0,327.0113500466965,305.530777618719,ok
+test,batch_04|219,batch_04,Atlantic cod,Gadus morhua,False,0.993564755067991,1.01,494.0,506.43995734240383,,species_not_accepted
+test,batch_04|22,batch_04,Haddock,Merluccius merluccius,False,0.8293838606045418,1.01,296.0,300.79750528593183,,species_not_accepted
+test,batch_04|220,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9996148496747082,0.7319765886287626,322.0,312.8444707950884,266.57117678920974,ok
+test,batch_04|221,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9977083471547997,0.7319765886287626,309.0,303.6786829237294,243.24141749834996,ok
+test,batch_04|222,batch_04,Haddock,Merluccius merluccius,False,0.5186836192874092,1.01,245.0,239.49728243469568,,species_not_accepted
+test,batch_04|223,batch_04,Haddock,Melanogrammus aeglefinus,False,0.6327700346253688,0.7319765886287626,320.0,324.23055522073633,,species_not_accepted
+test,batch_04|224,batch_04,Saithe,Melanogrammus aeglefinus,True,0.9232620368542571,0.7319765886287626,324.0,310.53550663704857,260.5578454718414,ok
+test,batch_04|225,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9999816897595916,0.7319765886287626,287.0,292.4581965620884,216.60972754159252,ok
+test,batch_04|226,batch_04,Haddock,Melanogrammus aeglefinus,True,0.931724887880699,0.7319765886287626,325.0,325.0547163122269,299.9351692107934,ok
+test,batch_04|227,batch_04,Haddock,Melanogrammus aeglefinus,True,0.7352056143900042,0.7319765886287626,295.0,264.72690099312433,159.37475584347283,ok
+test,batch_04|228,batch_04,Haddock,Hippoglossoides platessoides,False,0.6760759875805629,0.9689598662207358,276.0,263.2864869424764,,species_not_accepted
+test,batch_04|229,batch_04,Haddock,Melanogrammus aeglefinus,True,0.8819878340646008,0.7319765886287626,292.0,293.69234554150916,219.4374525313691,ok
+test,batch_04|23,batch_04,Atlantic cod,Gadus morhua,False,0.9999859651638191,1.01,298.0,294.67342104768954,,species_not_accepted
+test,batch_04|230,batch_04,Atlantic cod,Gadus morhua,False,0.9655295914852612,1.01,326.0,321.8377902917285,,species_not_accepted
+test,batch_04|231,batch_04,Haddock,Melanogrammus aeglefinus,True,0.8926841815205396,0.7319765886287626,279.0,275.02652458239896,179.2566056258162,ok
+test,batch_04|232,batch_04,Haddock,Merluccius merluccius,False,0.9667547673994844,1.01,267.0,262.49018220080717,,species_not_accepted
+test,batch_04|233,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9999465288924431,0.7319765886287626,303.0,294.67342104768954,221.70303175621137,ok
+test,batch_04|234,batch_04,Haddock,Hippoglossoides platessoides,False,0.652987685665494,0.9689598662207358,302.0,300.69041740016706,,species_not_accepted
+test,batch_04|235,batch_04,Haddock,Melanogrammus aeglefinus,True,0.8298014359979844,0.7319765886287626,316.0,329.5169316294439,312.79865940697596,ok
+test,batch_04|236,batch_04,Haddock,Gadus morhua,False,0.9730693961329817,1.01,291.0,290.503353811334,,species_not_accepted
+test,batch_04|237,batch_04,Haddock,Gadus morhua,False,0.8893723040626506,1.01,347.0,340.1563965623234,,species_not_accepted
+test,batch_04|238,batch_04,Whiting,Merluccius merluccius,False,0.9797261040111427,1.01,341.0,321.4295571434537,,species_not_accepted
+test,batch_04|239,batch_04,European plaice,Limanda limanda,False,0.6757584516555307,0.9606153846153846,304.0,296.61748563071694,,species_not_accepted
+test,batch_04|24,batch_04,Atlantic cod,Gadus morhua,False,0.9834865521194683,1.01,422.0,414.2537160879686,,species_not_accepted
+test,batch_04|240,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9921671091918176,0.7319765886287626,305.0,308.22933960628654,254.643916314186,ok
+test,batch_04|241,batch_04,Haddock,Hippoglossoides platessoides,False,0.7833855250542874,0.9689598662207358,348.0,344.1243824688042,,species_not_accepted
+test,batch_04|242,batch_04,European plaice,Pleuronectes platessa,False,0.9968840762406496,0.9973311036789299,339.0,321.76850418951256,,species_not_accepted
+test,batch_04|243,batch_04,Haddock,Gadus morhua,False,0.7544167540341323,1.01,295.0,285.4275416890702,,species_not_accepted
+test,batch_04|244,batch_04,Haddock,Melanogrammus aeglefinus,True,0.8618053729035545,0.7319765886287626,319.0,315.713795811582,274.17359307281157,ok
+test,batch_04|245,batch_04,Atlantic cod,Merluccius merluccius,False,0.9898055340586261,1.01,540.0,525.8856337006356,,species_not_accepted
+test,batch_04|246,batch_04,Haddock,Melanogrammus aeglefinus,False,0.5521889705762698,0.7319765886287626,335.0,298.85576312406147,,species_not_accepted
+test,batch_04|247,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9995081602032995,0.7319765886287626,270.0,267.227785031224,164.05777767670241,ok
+test,batch_04|248,batch_04,Atlantic herring,Clupea harengus,False,0.4504822020511648,0.7269698996655518,190.0,187.4282582689288,,species_not_accepted
+test,batch_04|249,batch_04,Haddock,Hippoglossoides platessoides,False,0.45550080323099085,0.9689598662207358,308.0,296.39607159116605,,species_not_accepted
+test,batch_04|25,batch_04,Haddock,Gadus morhua,False,0.9639796279573437,1.01,356.0,337.8471035023581,,species_not_accepted
+test,batch_04|250,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9999783753220088,0.7319765886287626,295.0,292.7968369378697,217.3831673204069,ok
+test,batch_04|251,batch_04,European plaice,Pleuronectes platessa,True,0.9999642048569937,0.9973311036789299,291.0,292.87720648700827,246.9371502764756,ok
+test,batch_04|252,batch_04,European plaice,Pleuronectes platessa,True,0.999751714007546,0.9973311036789299,286.0,285.01061800097744,227.13555035130852,ok
+test,batch_04|253,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9921170010610685,0.7319765886287626,315.0,311.98805626014524,264.3299672123909,ok
+test,batch_04|254,batch_04,Haddock,Melanogrammus aeglefinus,True,0.886550853262324,0.7319765886287626,281.0,283.12248880977734,196.011932709396,ok
+test,batch_04|255,batch_04,Whiting,Merluccius merluccius,False,0.6636350735095724,1.01,328.0,328.4890888537573,,species_not_accepted
+test,batch_04|256,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9533516550756835,0.7319765886287626,333.0,327.4201901050098,306.70881988227444,ok
+test,batch_04|257,batch_04,Haddock,Gadus morhua,False,0.9988968208477552,1.01,340.0,317.13481747957064,,species_not_accepted
+test,batch_04|258,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9127465359648419,0.7319765886287626,316.0,312.7929936428918,266.4361015910292,ok
+test,batch_04|259,batch_04,European plaice,Pleuronectes platessa,False,0.9765620711286579,0.9973311036789299,291.0,284.7279793037827,,species_not_accepted
+test,batch_04|26,batch_04,Haddock,Gadus morhua,False,0.9542448451506039,1.01,326.0,325.2642385794157,,species_not_accepted
+test,batch_04|260,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9997779933096114,0.7319765886287626,297.0,297.26407084325507,227.7613958835513,ok
+test,batch_04|261,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9996183993143963,0.7319765886287626,296.0,296.84708030181685,226.77878653139675,ok
+test,batch_04|262,batch_04,Haddock,Gadus morhua,False,0.8417908163343745,1.01,324.0,323.92477823450713,,species_not_accepted
+test,batch_04|263,batch_04,Haddock,Melanogrammus aeglefinus,False,0.5140968114996131,0.7319765886287626,325.0,329.2010141187108,,species_not_accepted
+test,batch_04|264,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9026990924522981,0.7319765886287626,285.0,280.1537207290973,189.7502493265953,ok
+test,batch_04|265,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9995374589871157,0.7319765886287626,320.0,319.79916004008686,285.24865227347516,ok
+test,batch_04|266,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9737335942066223,0.7319765886287626,315.0,322.62967167462904,293.09656084236605,ok
+test,batch_04|267,batch_04,Haddock,Melanogrammus aeglefinus,True,0.8709056159105166,0.7319765886287626,280.0,275.8899193276306,180.99551887054358,ok
+test,batch_04|268,batch_04,European plaice,Pleuronectes platessa,True,0.9999926801801632,0.9973311036789299,287.0,283.35427506401845,223.10747094421066,ok
+test,batch_04|269,batch_04,European plaice,Pleuronectes platessa,False,0.9794774380122175,0.9973311036789299,272.0,260.372240505922,,species_not_accepted
+test,batch_04|27,batch_04,Atlantic cod,Gadus morhua,False,0.9985352491802952,1.01,278.0,281.5826356959357,,species_not_accepted
+test,batch_04|270,batch_04,Atlantic cod,Gadus morhua,False,0.9999694706916231,1.01,308.0,303.335856648361,,species_not_accepted
+test,batch_04|271,batch_04,Haddock,Gadus morhua,False,0.6712427920879587,1.01,349.0,348.73334060116275,,species_not_accepted
+test,batch_04|272,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9904788175865636,0.7319765886287626,270.0,271.64583246143906,172.55630911930947,ok
+test,batch_04|273,batch_04,Haddock,Gadus morhua,False,0.8147440038190509,1.01,293.0,291.4271634920368,,species_not_accepted
+test,batch_04|274,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9999266091132277,0.7319765886287626,323.0,318.2577257536745,281.0351493408766,ok
+test,batch_04|275,batch_04,Haddock,Melanogrammus aeglefinus,True,0.8583292994714725,0.7319765886287626,320.0,325.2375796052875,300.4551678903237,ok
+test,batch_04|276,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9459270341066477,0.7319765886287626,308.0,297.81776361726486,229.07057269179,ok
+test,batch_04|277,batch_04,Whiting,Gadus morhua,False,0.6915909083050783,1.01,350.0,349.70877077358284,,species_not_accepted
+test,batch_04|278,batch_04,Atlantic cod,Gadus morhua,False,0.999990507525349,1.01,411.0,418.71496540194016,,species_not_accepted
+test,batch_04|279,batch_04,Whiting,Merlangius merlangus,True,0.8808871468278668,0.8621505016722408,208.0,207.36444118648336,67.48950976628687,ok
+test,batch_04|28,batch_04,Haddock,Merluccius merluccius,False,0.7534482144680822,1.01,334.0,333.9825795581938,,species_not_accepted
+test,batch_04|280,batch_04,Whiting,Gadus morhua,False,0.9285738275680127,1.01,415.0,403.1365583206688,,species_not_accepted
+test,batch_04|281,batch_04,European plaice,Pleuronectes platessa,False,0.9831240870493728,0.9973311036789299,207.0,203.19482483617196,,species_not_accepted
+test,batch_04|282,batch_04,European plaice,Pleuronectes platessa,False,0.9892173033466649,0.9973311036789299,230.0,222.44292899714392,,species_not_accepted
+test,batch_04|283,batch_04,American plaice,Hippoglossoides platessoides,True,0.999999974263732,0.9689598662207358,225.0,214.71883420622592,76.86969325526421,ok
+test,batch_04|284,batch_04,Haddock,Gadus morhua,False,0.9705685710376598,1.01,296.0,298.1170780281032,,species_not_accepted
+test,batch_04|285,batch_04,Atlantic cod,Gadus morhua,False,0.9999918979674964,1.01,371.0,367.14052612991674,,species_not_accepted
+test,batch_04|286,batch_04,European plaice,Hippoglossoides platessoides,False,0.8883820913591807,0.9689598662207358,184.0,175.16404249624378,,species_not_accepted
+test,batch_04|287,batch_04,Haddock,Merluccius merluccius,False,0.9890051621590655,1.01,336.0,319.52015723005644,,species_not_accepted
+test,batch_04|288,batch_04,Whiting,Melanogrammus aeglefinus,True,0.7873064863035427,0.7319765886287626,357.0,361.2359638296027,,length_out_of_range
+test,batch_04|289,batch_04,Haddock,Gadus morhua,False,0.9598887582424982,1.01,316.0,309.52867279339495,,species_not_accepted
+test,batch_04|29,batch_04,Atlantic cod,Gadus morhua,False,0.9998342268988838,1.01,345.0,341.4974817449513,,species_not_accepted
+test,batch_04|290,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9999440811799065,0.7319765886287626,296.0,293.70499824073636,219.46657119799627,ok
+test,batch_04|291,batch_04,American plaice,Hippoglossoides platessoides,True,0.9999987756698414,0.9689598662207358,197.0,187.67922824689109,50.91973294639132,ok
+test,batch_04|292,batch_04,Haddock,Melanogrammus aeglefinus,True,0.999998958987783,0.7319765886287626,302.0,301.22136391489295,237.23001324526248,ok
+test,batch_04|293,batch_04,European plaice,Pleuronectes platessa,False,0.9845935914830288,0.9973311036789299,259.0,253.13068814332092,,species_not_accepted
+test,batch_04|294,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9930704149968262,0.7319765886287626,292.0,291.86463045994884,215.25853581514608,ok
+test,batch_04|295,batch_04,Haddock,Melanogrammus aeglefinus,False,0.5804425769528239,0.7319765886287626,278.0,271.3675324500115,,species_not_accepted
+test,batch_04|296,batch_04,Atlantic cod,Gadus morhua,False,0.9438497087211506,1.01,277.0,274.11522575019467,,species_not_accepted
+test,batch_04|297,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9027557092492043,0.7319765886287626,227.0,216.05307592776956,,length_out_of_range
+test,batch_04|298,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9989353218287018,0.7319765886287626,317.0,307.8312272184922,253.63226176349664,ok
+test,batch_04|299,batch_04,European plaice,Pleuronectes platessa,False,0.9926664223741197,0.9973311036789299,224.0,218.98581250937536,,species_not_accepted
+test,batch_04|3,batch_04,Haddock,Melanogrammus aeglefinus,False,0.7244216882115945,0.7319765886287626,322.0,313.9472152534662,,species_not_accepted
+test,batch_04|30,batch_04,Haddock,Hippoglossoides platessoides,False,0.890153495056853,0.9689598662207358,249.0,240.75081185520258,,species_not_accepted
+test,batch_04|300,batch_04,Common dab,Hippoglossoides platessoides,True,0.9999983808934889,0.9689598662207358,209.0,204.01613692671393,65.7364048766779,ok
+test,batch_04|301,batch_04,European plaice,Pleuronectes platessa,True,0.9999992488697753,0.9973311036789299,237.0,230.68757382688008,118.67138744572486,ok
+test,batch_04|302,batch_04,Whiting,Gadus morhua,False,0.7292587390808022,1.01,402.0,397.28059085722134,,species_not_accepted
+test,batch_04|303,batch_04,Whiting,Merluccius merluccius,False,0.9155526944116446,1.01,302.0,297.0764975314238,,species_not_accepted
+test,batch_04|304,batch_04,Saithe,Hippoglossoides platessoides,False,0.8257638571216389,0.9689598662207358,336.0,342.4790533712149,,species_not_accepted
+test,batch_04|305,batch_04,Haddock,Gadus morhua,False,0.5101982633122473,1.01,299.0,299.7538326658166,,species_not_accepted
+test,batch_04|306,batch_04,European plaice,Pleuronectes platessa,False,0.9565980362198973,0.9973311036789299,287.0,282.68902052707665,,species_not_accepted
+test,batch_04|307,batch_04,Common dab,Hippoglossoides platessoides,True,0.9930496408931987,0.9689598662207358,221.0,224.12386087723334,87.6447869068843,ok
+test,batch_04|308,batch_04,Lemon sole,Hippoglossoides platessoides,True,0.9987181168817308,0.9689598662207358,236.0,228.48628557820106,92.97036562184363,ok
+test,batch_04|309,batch_04,European plaice,Nephrops norvegicus,True,0.8736967970908069,0.5,144.0,144.8481725590775,,no_weight_model
+test,batch_04|31,batch_04,Haddock,Hippoglossoides platessoides,True,0.970906743354206,0.9689598662207358,285.0,281.14238740339323,,length_out_of_range
+test,batch_04|310,batch_04,Atlantic cod,Gadus morhua,False,0.9999681828391453,1.01,278.0,270.1001691674267,,species_not_accepted
+test,batch_04|311,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9954986105675285,0.7319765886287626,300.0,297.91341063138606,229.29723843382445,ok
+test,batch_04|312,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9999925174954238,0.7319765886287626,322.0,315.4586671671481,273.49176172777936,ok
+test,batch_04|313,batch_04,Haddock,Gadus morhua,False,0.6583299573864165,1.01,301.0,299.9025610775256,,species_not_accepted
+test,batch_04|314,batch_04,Whiting,Gadus morhua,False,0.5690848987702615,1.01,240.0,245.10536952131733,,species_not_accepted
+test,batch_04|315,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9998516260920213,0.7319765886287626,347.0,350.82628000854794,379.38939262796947,ok
+test,batch_04|316,batch_04,European plaice,Hippoglossoides platessoides,False,0.9151871242829298,0.9689598662207358,269.0,253.4681143734229,,species_not_accepted
+test,batch_04|317,batch_04,European plaice,Pleuronectes platessa,True,0.9985362292770085,0.9973311036789299,198.0,196.14114171532015,72.11865639886238,ok
+test,batch_04|318,batch_04,Atlantic cod,Merluccius merluccius,False,0.92505516651524,1.01,285.0,281.56943826266433,,species_not_accepted
+test,batch_04|319,batch_04,Haddock,Melanogrammus aeglefinus,False,0.6052725033430655,0.7319765886287626,332.0,317.24416354342264,,species_not_accepted
+test,batch_04|32,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9999164192880368,0.7319765886287626,285.0,283.55966285851196,196.94563943413982,ok
+test,batch_04|320,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9984755781762923,0.7319765886287626,309.0,310.96999228007843,261.68232316340016,ok
+test,batch_04|321,batch_04,Atlantic cod,Gadus morhua,False,0.9999997364523239,1.01,308.0,301.336484553918,,species_not_accepted
+test,batch_04|322,batch_04,European plaice,Pleuronectes platessa,False,0.9905952402367303,0.9973311036789299,270.0,263.4181866369065,,species_not_accepted
+test,batch_04|323,batch_04,European plaice,Hippoglossoides platessoides,True,0.982176850283384,0.9689598662207358,148.0,140.516108784929,,length_out_of_range
+test,batch_04|324,batch_04,European plaice,Limanda limanda,True,0.9938089827651684,0.9606153846153846,258.0,250.77574994481222,163.55131231294564,ok
+test,batch_04|325,batch_04,European plaice,Pleuronectes platessa,False,0.9944136635835751,0.9973311036789299,312.0,302.40746520242305,,species_not_accepted
+test,batch_04|326,batch_04,Haddock,Gadus morhua,False,0.8722857105866567,1.01,321.0,320.63084853631057,,species_not_accepted
+test,batch_04|327,batch_04,Atlantic cod,Gadus morhua,False,0.990272518641659,1.01,385.0,381.1547538636313,,species_not_accepted
+test,batch_04|328,batch_04,European flounder,Pleuronectes platessa,False,0.6865293712173907,0.9973311036789299,221.0,215.24316483391067,,species_not_accepted
+test,batch_04|329,batch_04,European flounder,Hippoglossoides platessoides,True,0.9945559847507679,0.9689598662207358,248.0,240.09649148017405,108.19647407807365,ok
+test,batch_04|33,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9854181320474976,0.7319765886287626,308.0,305.63436612467353,248.0985299885687,ok
+test,batch_04|330,batch_04,Whiting,Merluccius merluccius,False,0.8030770220911819,1.01,340.0,339.01833177989425,,species_not_accepted
+test,batch_04|331,batch_04,European plaice,Pleuronectes platessa,False,0.9819243841998262,0.9973311036789299,231.0,229.78371493807018,,species_not_accepted
+test,batch_04|332,batch_04,European plaice,Pleuronectes platessa,False,0.9733077064594574,0.9973311036789299,201.0,197.3750627241105,,species_not_accepted
+test,batch_04|333,batch_04,European flounder,Hippoglossoides platessoides,True,0.9974625583513173,0.9689598662207358,229.0,225.93486990316478,89.82998021099472,ok
+test,batch_04|334,batch_04,European plaice,Pleuronectes platessa,True,0.9999797508591086,0.9973311036789299,314.0,308.9558753228302,290.96707536306997,ok
+test,batch_04|335,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9982791049908191,0.7319765886287626,323.0,320.0895293668444,286.0471207561086,ok
+test,batch_04|336,batch_04,Haddock,Melanogrammus aeglefinus,True,0.999997599033574,0.7319765886287626,289.0,289.37119922267397,209.64465588503333,ok
+test,batch_04|337,batch_04,Atlantic cod,Gadus morhua,False,0.9999993184384055,1.01,443.0,440.445016987187,,species_not_accepted
+test,batch_04|338,batch_04,Haddock,Merluccius merluccius,False,0.6700441377181481,1.01,327.0,321.0169462251253,,species_not_accepted
+test,batch_04|339,batch_04,Atlantic cod,Gadus morhua,False,0.9999739886741755,1.01,565.0,543.3395423748366,,species_not_accepted
+test,batch_04|34,batch_04,Atlantic herring,Merluccius merluccius,False,0.8844536313484701,1.01,276.0,268.3564264096069,,species_not_accepted
+test,batch_04|340,batch_04,Whiting,Merluccius merluccius,False,0.9945349932444584,1.01,265.0,263.0841054726737,,species_not_accepted
+test,batch_04|341,batch_04,Haddock,Gadus morhua,False,0.6631395538743556,1.01,297.0,298.61112052536953,,species_not_accepted
+test,batch_04|342,batch_04,Common dab,Hippoglossoides platessoides,True,0.9976151683862491,0.9689598662207358,221.0,217.04837481326118,79.45029705005061,ok
+test,batch_04|343,batch_04,Atlantic cod,Gadus morhua,False,0.973450203226247,1.01,417.0,420.84839701930287,,species_not_accepted
+test,batch_04|344,batch_04,Haddock,Melanogrammus aeglefinus,True,0.999997249962541,0.7319765886287626,272.0,278.9618075168512,187.27477520710468,ok
+test,batch_04|345,batch_04,European plaice,Pleuronectes platessa,True,0.99978610268765,0.9973311036789299,226.0,202.76764961104934,79.86336943124157,ok
+test,batch_04|346,batch_04,Atlantic cod,Gadus morhua,False,0.9457727315044331,1.01,344.0,342.2040627502758,,species_not_accepted
+test,batch_04|347,batch_04,Haddock,Melanogrammus aeglefinus,False,0.6017911302065844,0.7319765886287626,266.0,271.3675324500115,,species_not_accepted
+test,batch_04|348,batch_04,Atlantic cod,Gadus morhua,False,0.9967612376372954,1.01,351.0,351.6162873092751,,species_not_accepted
+test,batch_04|349,batch_04,European plaice,Pleuronectes platessa,False,0.9346885225109526,0.9973311036789299,212.0,204.0707735376451,,species_not_accepted
+test,batch_04|35,batch_04,Atlantic cod,Gadus morhua,False,0.9969477616828984,1.01,648.0,639.6447985755236,,species_not_accepted
+test,batch_04|350,batch_04,Whiting,Gadus morhua,False,0.9915567371593708,1.01,409.0,406.0267703876282,,species_not_accepted
+test,batch_04|351,batch_04,European plaice,Pleuronectes platessa,False,0.9908364549970843,0.9973311036789299,277.0,271.71422322590473,,species_not_accepted
+test,batch_04|352,batch_04,European plaice,Pleuronectes platessa,True,0.9975013417676654,0.9973311036789299,279.0,276.9161773527481,207.9079459106138,ok
+test,batch_04|353,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9937905896847156,0.7319765886287626,293.0,298.4824991434736,230.64900542427168,ok
+test,batch_04|354,batch_04,Haddock,Melanogrammus aeglefinus,False,0.6822310257605977,0.7319765886287626,325.0,315.0775525520674,,species_not_accepted
+test,batch_04|355,batch_04,Haddock,Melanogrammus aeglefinus,False,0.5661353174657034,0.7319765886287626,321.0,320.5651656822902,,species_not_accepted
+test,batch_04|356,batch_04,Common dab,Hippoglossoides platessoides,True,0.9999993941609087,0.9689598662207358,222.0,208.82282288708078,70.59160927945739,ok
+test,batch_04|357,batch_04,Haddock,Merluccius merluccius,False,0.4834156193758928,1.01,279.0,256.22404962545255,,species_not_accepted
+test,batch_04|358,batch_04,Haddock,Melanogrammus aeglefinus,True,0.8885159072803241,0.7319765886287626,312.0,305.7923868597145,248.49382406208701,ok
+test,batch_04|359,batch_04,Atlantic cod,Gadus morhua,False,0.9999999163794245,1.01,327.0,299.78688980056086,,species_not_accepted
+test,batch_04|36,batch_04,Lemon sole,Hippoglossoides platessoides,True,0.9999999875693376,0.9689598662207358,202.0,195.1344226213061,57.365953220234985,ok
+test,batch_04|360,batch_04,European plaice,Pleuronectes platessa,True,0.9978506039892502,0.9973311036789299,149.0,148.8880841881999,30.941526957696944,ok
+test,batch_04|361,batch_04,American plaice,Nephrops norvegicus,True,0.9937955250905159,0.5,189.0,183.6697660054591,,no_weight_model
+test,batch_04|362,batch_04,Atlantic cod,Gadus morhua,False,0.9999402427047032,1.01,375.0,375.2396366568729,,species_not_accepted
+test,batch_04|363,batch_04,Shorthorn sculpin,Nephrops norvegicus,True,0.9997360173950454,0.5,175.0,168.24573503439422,,no_weight_model
+test,batch_04|364,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9863545081482241,0.7319765886287626,348.0,351.0521777915841,380.1423086690315,ok
+test,batch_04|365,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9349147051774176,0.7319765886287626,276.0,275.1886174369962,179.58220334122655,ok
+test,batch_04|366,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9314949168166536,0.7319765886287626,331.0,336.5540447138538,333.8337857573857,ok
+test,batch_04|367,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9975080256831135,0.7319765886287626,334.0,332.51062851464934,321.63440412736776,ok
+test,batch_04|368,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9824285613109963,0.7319765886287626,312.0,312.85634893506096,266.60235139781054,ok
+test,batch_04|369,batch_04,European plaice,Hippoglossoides platessoides,False,0.3592799562213572,0.9689598662207358,290.0,268.6147897723903,,species_not_accepted
+test,batch_04|37,batch_04,Haddock,Melanogrammus aeglefinus,True,0.934986674071179,0.7319765886287626,320.0,317.7123632770284,279.55452981023177,ok
+test,batch_04|370,batch_04,Haddock,Melanogrammus aeglefinus,False,0.6104756785403468,0.7319765886287626,306.0,297.0598186162417,,species_not_accepted
+test,batch_04|371,batch_04,Haddock,Melanogrammus aeglefinus,True,0.7865937842873186,0.7319765886287626,345.0,345.13437447245815,360.74902405399274,ok
+test,batch_04|372,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9903527926663956,0.7319765886287626,343.0,337.09832146501196,335.49940688575236,ok
+test,batch_04|373,batch_04,Haddock,Melanogrammus aeglefinus,True,0.997730345385185,0.7319765886287626,298.0,295.7140800229391,224.12341426578917,ok
+test,batch_04|374,batch_04,Common dab,Hippoglossoides platessoides,False,0.944090364546404,0.9689598662207358,229.0,223.59265603581576,,species_not_accepted
+test,batch_04|375,batch_04,Whiting,Nephrops norvegicus,True,0.7996880905599081,0.5,246.0,241.40848987576,,no_weight_model
+test,batch_04|376,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9965154212893906,0.7319765886287626,307.0,308.2092452500379,254.5927887977016,ok
+test,batch_04|377,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9991566810127843,0.7319765886287626,325.0,329.5131724881081,312.787668807875,ok
+test,batch_04|378,batch_04,European plaice,Pleuronectes platessa,True,0.9999929971230722,0.9973311036789299,215.0,210.38298792271172,89.43434300733273,ok
+test,batch_04|379,batch_04,Haddock,Hippoglossoides platessoides,False,0.6931731851515825,0.9689598662207358,221.0,227.97067992016503,,species_not_accepted
+test,batch_04|38,batch_04,Haddock,Gadus morhua,False,0.9891270898847798,1.01,335.0,329.69732000907595,,species_not_accepted
+test,batch_04|380,batch_04,Common dab,Hippoglossoides platessoides,True,0.9993293796260687,0.9689598662207358,255.0,255.00286666109946,130.09494137539252,ok
+test,batch_04|381,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9995288330615063,0.7319765886287626,323.0,318.58838322026577,281.9354341499636,ok
+test,batch_04|382,batch_04,Haddock,Melanogrammus aeglefinus,False,0.5316483571450551,0.7319765886287626,337.0,323.2625464701303,,species_not_accepted
+test,batch_04|383,batch_04,Haddock,Melanogrammus aeglefinus,True,0.8799526555481461,0.7319765886287626,319.0,321.402580099002,289.6766467872808,ok
+test,batch_04|384,batch_04,Haddock,Merluccius merluccius,False,0.4012509769238771,1.01,288.0,282.9693183264501,,species_not_accepted
+test,batch_04|385,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9183275178795155,0.7319765886287626,286.0,290.87833996114716,213.0259541673131,ok
+test,batch_04|386,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9572101602017884,0.7319765886287626,311.0,316.77527180267305,277.02271284686304,ok
+test,batch_04|387,batch_04,Atlantic cod,Gadus morhua,False,0.9998994527520356,1.01,289.0,291.8349204642604,,species_not_accepted
+test,batch_04|388,batch_04,Haddock,Melanogrammus aeglefinus,True,0.921997894250576,0.7319765886287626,324.0,328.2363425132508,309.069668825938,ok
+test,batch_04|389,batch_04,Haddock,Hippoglossoides platessoides,True,0.9995388922390911,0.9689598662207358,325.0,310.9978742850397,,length_out_of_range
+test,batch_04|39,batch_04,Atlantic herring,Clupea harengus,True,0.9999321262414425,0.7269698996655518,213.0,208.48443654645436,67.52910195976149,ok
+test,batch_04|390,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9590872496698601,0.7319765886287626,313.0,312.7929936428918,266.4361015910292,ok
+test,batch_04|391,batch_04,Common dab,Hippoglossoides platessoides,True,0.9877660168790833,0.9689598662207358,202.0,204.1314637318605,65.85017964441224,ok
+test,batch_04|392,batch_04,Haddock,Melanogrammus aeglefinus,True,0.7419848889209341,0.7319765886287626,288.0,292.8179889579037,217.4315393963115,ok
+test,batch_04|4,batch_04,Haddock,Merluccius merluccius,False,0.8744612275607065,1.01,309.0,313.9472152534662,,species_not_accepted
+test,batch_04|40,batch_04,Haddock,Gadus morhua,False,0.9400697948932123,1.01,296.0,305.92198393569265,,species_not_accepted
+test,batch_04|41,batch_04,Lemon sole,Hippoglossoides platessoides,True,0.973540794851719,0.9689598662207358,260.0,254.28293038288007,128.9742981985525,ok
+test,batch_04|42,batch_04,Atlantic herring,Merluccius merluccius,False,0.8409676302789624,1.01,198.0,197.2495060557275,,species_not_accepted
+test,batch_04|43,batch_04,Haddock,Hippoglossoides platessoides,False,0.6821304495707019,0.9689598662207358,276.0,279.4808479446482,,species_not_accepted
+test,batch_04|44,batch_04,European flounder,Pleuronectes platessa,False,0.8463013025035632,0.9973311036789299,296.0,292.8645180244885,,species_not_accepted
+test,batch_04|45,batch_04,European plaice,Pleuronectes platessa,False,0.9782820369845117,0.9973311036789299,240.0,233.00099875663375,,species_not_accepted
+test,batch_04|46,batch_04,Haddock,Melanogrammus aeglefinus,True,0.757773800442895,0.7319765886287626,314.0,317.6499765184628,279.38549083011856,ok
+test,batch_04|47,batch_04,Haddock,Melanogrammus aeglefinus,False,0.5210845602600339,0.7319765886287626,320.0,324.7153848012084,,species_not_accepted
+test,batch_04|48,batch_04,Whiting,Merluccius merluccius,False,0.43469925566726986,1.01,353.0,356.2187218668089,,species_not_accepted
+test,batch_04|49,batch_04,Haddock,Melanogrammus aeglefinus,False,0.5627314688248379,0.7319765886287626,296.0,297.48483884311935,,species_not_accepted
+test,batch_04|5,batch_04,Atlantic cod,Gadus morhua,False,0.5956911343075069,1.01,289.0,272.64263443867554,,species_not_accepted
+test,batch_04|50,batch_04,Haddock,Melanogrammus aeglefinus,True,0.7619197852979112,0.7319765886287626,324.0,316.56013097645865,276.44364311112287,ok
+test,batch_04|51,batch_04,Whiting,Gadus morhua,False,0.9956581657695931,1.01,312.0,314.499106816272,,species_not_accepted
+test,batch_04|52,batch_04,Haddock,Gadus morhua,False,0.9946261242795114,1.01,308.0,317.00589691156495,,species_not_accepted
+test,batch_04|53,batch_04,Atlantic cod,Gadus morhua,False,0.9999903838595895,1.01,327.0,329.70859100588314,,species_not_accepted
+test,batch_04|54,batch_04,European plaice,Pleuronectes platessa,False,0.8360083007890763,0.9973311036789299,192.0,188.7847816502712,,species_not_accepted
+test,batch_04|55,batch_04,Atlantic cod,Gadus morhua,False,0.9992974409879092,1.01,281.0,277.4658319834802,,species_not_accepted
+test,batch_04|56,batch_04,Haddock,Merluccius merluccius,False,0.7196964937241404,1.01,327.0,327.7642798311586,,species_not_accepted
+test,batch_04|57,batch_04,European plaice,Pleuronectes platessa,True,0.9996087324049311,0.9973311036789299,172.0,169.69723051314847,46.234186223558865,ok
+test,batch_04|58,batch_04,Atlantic cod,Gadus morhua,False,0.9994586441053394,1.01,312.0,313.18875395306355,,species_not_accepted
+test,batch_04|59,batch_04,Haddock,Gadus morhua,False,0.9849670192173005,1.01,337.0,324.5971073810021,,species_not_accepted
+test,batch_04|6,batch_04,Haddock,Gadus morhua,False,0.6943824608581078,1.01,277.0,235.41273124680671,,species_not_accepted
+test,batch_04|60,batch_04,Haddock,Gadus morhua,False,0.9370417966208905,1.01,331.0,318.31610202986843,,species_not_accepted
+test,batch_04|61,batch_04,Whiting,Nephrops norvegicus,True,0.8081723506902139,0.5,312.0,299.48924423135554,,no_weight_model
+test,batch_04|62,batch_04,Haddock,Merluccius merluccius,False,0.7602805209264357,1.01,314.0,302.5180399040926,,species_not_accepted
+test,batch_04|63,batch_04,Atlantic cod,Hippoglossoides platessoides,False,0.6385155740834929,0.9689598662207358,346.0,320.5419802850771,,species_not_accepted
+test,batch_04|64,batch_04,Whiting,Hippoglossoides platessoides,True,0.9999980101047115,0.9689598662207358,322.0,310.3000725608682,,length_out_of_range
+test,batch_04|65,batch_04,Atlantic cod,Gadus morhua,False,0.9994621640255928,1.01,297.0,296.6467166395575,,species_not_accepted
+test,batch_04|66,batch_04,Atlantic cod,Gadus morhua,False,0.99951355659804,1.01,427.0,418.03103447457585,,species_not_accepted
+test,batch_04|67,batch_04,Haddock,Gadus morhua,False,0.9946021994318913,1.01,325.0,316.86910565878634,,species_not_accepted
+test,batch_04|68,batch_04,Haddock,Merluccius merluccius,False,0.5067341571522394,1.01,275.0,260.2723160319777,,species_not_accepted
+test,batch_04|69,batch_04,Haddock,Merluccius merluccius,False,0.6134651648420304,1.01,262.0,259.0128341296835,,species_not_accepted
+test,batch_04|7,batch_04,Haddock,Merluccius merluccius,False,0.9833258977356244,1.01,278.0,272.6380911141277,,species_not_accepted
+test,batch_04|70,batch_04,Atlantic cod,Gadus morhua,False,0.9905811507562645,1.01,292.0,285.32336788164446,,species_not_accepted
+test,batch_04|71,batch_04,Whiting,Merluccius merluccius,False,0.9932829199013535,1.01,333.0,279.05060078628543,,species_not_accepted
+test,batch_04|72,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9942707410285098,0.7319765886287626,334.0,329.14456836958294,311.7112472082081,ok
+test,batch_04|73,batch_04,Haddock,Gadus morhua,False,0.9933441501884388,1.01,321.0,312.11111203458717,,species_not_accepted
+test,batch_04|74,batch_04,Atlantic cod,Gadus morhua,False,0.999947551227789,1.01,274.0,275.89440910230934,,species_not_accepted
+test,batch_04|75,batch_04,European plaice,Pleuronectes platessa,False,0.9695770352565447,0.9973311036789299,289.0,286.7092398183456,,species_not_accepted
+test,batch_04|76,batch_04,Atlantic cod,Gadus morhua,False,0.6020129649642987,1.01,482.0,457.49542788899277,,species_not_accepted
+test,batch_04|77,batch_04,Haddock,Melanogrammus aeglefinus,True,0.8652551042549216,0.7319765886287626,272.0,271.8919587045322,173.03830753516567,ok
+test,batch_04|78,batch_04,Atlantic cod,Gadus morhua,False,0.9991742153879641,1.01,391.0,375.81358451978474,,species_not_accepted
+test,batch_04|79,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9995092250334285,0.7319765886287626,312.0,311.2884949418214,262.50870776785035,ok
+test,batch_04|8,batch_04,Haddock,Gadus morhua,False,0.979385740415134,1.01,248.0,244.3917563217896,,species_not_accepted
+test,batch_04|80,batch_04,European flounder,Platichthys flesus,False,0.6308098300759813,0.735314381270903,323.0,324.2267347882359,,species_not_accepted
+test,batch_04|81,batch_04,European plaice,Pleuronectes platessa,True,0.9985209590748049,0.9973311036789299,243.0,238.51776053952136,131.4771680658733,ok
+test,batch_04|82,batch_04,Common dab,Hippoglossoides platessoides,True,0.9692885276042285,0.9689598662207358,198.0,187.46129983080186,50.73902149285627,ok
+test,batch_04|83,batch_04,European plaice,Pleuronectes platessa,False,0.9450768436647151,0.9973311036789299,149.0,143.65457270196302,,species_not_accepted
+test,batch_04|84,batch_04,Atlantic cod,Gadus morhua,False,0.9986980985471212,1.01,333.0,320.820094462775,,species_not_accepted
+test,batch_04|85,batch_04,Haddock,Melanogrammus aeglefinus,False,0.5339504209549143,0.7319765886287626,344.0,307.89560348880826,,species_not_accepted
+test,batch_04|86,batch_04,Haddock,Hippoglossoides platessoides,False,0.9404244898562611,0.9689598662207358,311.0,342.6236966268965,,species_not_accepted
+test,batch_04|87,batch_04,Atlantic herring,Merluccius merluccius,False,0.9752639155482873,1.01,209.0,211.46356866272328,,species_not_accepted
+test,batch_04|88,batch_04,Atlantic cod,Gadus morhua,False,0.9999695957611128,1.01,461.0,443.89912315415035,,species_not_accepted
+test,batch_04|89,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9973712941386584,0.7319765886287626,292.0,292.4116028408999,216.5034551849501,ok
+test,batch_04|9,batch_04,Haddock,Merluccius merluccius,False,0.9992021338807641,1.01,336.0,330.3466525107958,,species_not_accepted
+test,batch_04|90,batch_04,Atlantic cod,Gadus morhua,False,0.9997793087053144,1.01,315.0,302.9599351340897,,species_not_accepted
+test,batch_04|91,batch_04,Whiting,Merluccius merluccius,False,0.9951535734405434,1.01,229.0,225.53978263742047,,species_not_accepted
+test,batch_04|92,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9896534840907636,0.7319765886287626,315.0,283.75180605926147,197.35696308001317,ok
+test,batch_04|93,batch_04,Atlantic cod,Gadus morhua,False,0.9999999792271905,1.01,325.0,323.3046940746733,,species_not_accepted
+test,batch_04|94,batch_04,Common dab,Hippoglossoides platessoides,True,0.9997997848357204,0.9689598662207358,238.0,237.27331608648558,104.35040807099583,ok
+test,batch_04|95,batch_04,Haddock,Gadus morhua,False,0.9958273776165982,1.01,308.0,299.9066913694405,,species_not_accepted
+test,batch_04|96,batch_04,European plaice,Pleuronectes platessa,False,0.980932429399522,0.9973311036789299,214.0,207.2688429834259,,species_not_accepted
+test,batch_04|97,batch_04,Haddock,Melanogrammus aeglefinus,True,0.8594637083884519,0.7319765886287626,314.0,316.58360798952947,276.5067937059285,ok
+test,batch_04|98,batch_04,Haddock,Melanogrammus aeglefinus,True,0.9935208398689704,0.7319765886287626,311.0,305.610047990238,248.03773510386216,ok
+test,batch_04|99,batch_04,Atlantic cod,Gadus morhua,False,0.9935595902429165,1.01,313.0,322.60663465130955,,species_not_accepted

@@ -1,0 +1,19 @@
+entity_id,scientific_name,decision,identity_status,frames,length_mm,length_source,weight_g,weight_status,reasons
+E1,Hippoglossoides platessoides,accepted,confirmed,40,228.16077546100902,none,92.56566590646666,valid,
+E2,,unknown,confirmed,14,,none,,unavailable,species_unknown
+E3,Melanogrammus aeglefinus,accepted,confirmed,36,293.2702765352854,none,218.46760590626454,valid,
+E4,Limanda limanda,review,confirmed,40,245.32258318861594,none,,unavailable,species_not_accepted
+E5,Hippoglossoides platessoides,review,confirmed,30,240.00876991661977,none,,unavailable,species_not_accepted
+E6,Hippoglossoides platessoides,accepted,confirmed,40,217.57847786149952,none,80.04556540176108,valid,
+E7,Hippoglossoides platessoides,accepted,confirmed,40,215.92690683914464,none,78.20080331570232,valid,
+E8,Hippoglossoides platessoides,accepted,confirmed,40,165.4543131207027,none,,unavailable,length_below_formula_range
+E9,,unknown,confirmed,12,,none,,unavailable,species_unknown
+E10,Gadus morhua,review,confirmed,28,341.9034913779101,none,,unavailable,species_not_accepted
+E11,,unknown,confirmed,40,242.90215329926366,none,,unavailable,species_unknown
+E12,Hippoglossoides platessoides,accepted,confirmed,40,233.17105698473338,none,98.927474156638,valid,
+E13,Hippoglossoides platessoides,accepted,confirmed,35,223.22671943779702,none,86.57566163143578,valid,
+E14,Hippoglossoides platessoides,accepted,confirmed,28,214.43019469651546,none,76.55393060439786,valid,
+E15,Pleuronectes platessa,accepted,confirmed,22,271.5637408089709,none,195.81596331134793,valid,
+E16,,unknown,tentative,1,,none,,unavailable,species_unknown
+E17,,unknown,confirmed,6,,none,,unavailable,species_unknown
+E18,,unknown,tentative,1,,none,,unavailable,species_unknown

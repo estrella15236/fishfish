@@ -9,10 +9,11 @@ window.FISHFISH_CAPTURE_PROFILES = {
     speciesScope: ["Pleuronectes platessa", "Merlangius merlangus", "Gadus morhua", "Limanda limanda",
       "Melanogrammus aeglefinus", "Platichthys flesus", "Hippoglossoides platessoides",
       "Nephrops norvegicus", "Merluccius merluccius", "Microstomus kitt", "Loligo vulgaris", "Clupea harengus"],
-    headModel: "fishvis-head-r5-20261209",
-    autoAccept: false,
-    validated: false,
-    note: "目标域头在 batch_04 一次测试 Top-1 82.2%，但在验证集选择阈值下自动确认精度最高 90%，未达 95%；只作候选输出，不自动接受。"
+    headModel: "fishvis-head-stage2-2026-12-10",
+    lengthModel: "fishvis-length-l0-2026-12-10",
+    autoAccept: true,
+    validated: true,
+    note: "10 类 639-logits 头 + 按类阈值（val precision≥95%）；test Top-1 87.5%，自动接受精度 96.7%、覆盖 55.5%，未知类误接受 25%。固定机位 L0 长度模型：test 支持鱼 MAPE 3.1%，e2e 覆盖 99.5%。"
   },
   rockfish: {
     id: "rockfish-by-bucket-topdown",

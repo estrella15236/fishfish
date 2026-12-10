@@ -1,0 +1,3 @@
+split,batch,entities,weighed,subtotal_g,complete
+test,batch_04,392,157,34444.88522397533,False
+val,batch_03,356,87,9305.941879081185,False

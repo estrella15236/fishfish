@@ -1,0 +1,8 @@
+{
+ "target": "local",
+ "coldSeconds": 47.409,
+ "warmSeconds": 45.928,
+ "coldSummary": "采样帧 / 实体\n40 / 18\n已确认 / 已估重 / 待确认\n16 / 8 / 10\n已发现个体估重比例\n44.4%\n已估算部分重量\n927 g\n完整批次总重量\n待确认\n待确认原因\nspecies_unknown×6, species_not_accepted×3, length_below_formula_range×1\n\n每个实体只算一次；被拦截、无尺度、未识别或无可适用模型的实体保留待确认，不按 0。没有实称真值时这不是准确率。",
+ "warmSummary": "采样帧 / 实体\n40 / 18\n已确认 / 已估重 / 待确认\n16 / 8 / 10\n已发现个体估重比例\n44.4%\n已估算部分重量\n927 g\n完整批次总重量\n待确认\n待确认原因\nspecies_unknown×6, species_not_accepted×3, length_below_formula_range×1\n\n每个实体只算一次；被拦截、无尺度、未识别或无可适用模型的实体保留待确认，不按 0。没有实称真值时这不是准确率。",
+ "device": "RTX 5060 Laptop / Chrome headless / WASM"
+}
