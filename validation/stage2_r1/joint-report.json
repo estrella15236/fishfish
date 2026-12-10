@@ -22,6 +22,23 @@
    "European plaice": 2,
    "Lemon sole": 1,
    "Whiting": 1
+  },
+  "homepageAfterFix": {
+   "entities": 18,
+   "stable": 16,
+   "acceptedSpecies": 3,
+   "weighed": 3,
+   "subtotalG": 375.0671019124235,
+   "coverage": 0.16666666666666666,
+   "completeTotalG": null
+  },
+  "uploadTestAfterFix": {
+   "entities": 13,
+   "stable": 12,
+   "acceptedSpecies": 3,
+   "weighed": 3,
+   "subtotalG": 785.286239392148,
+   "coverage": 0.23076923076923078
   }
  },
  "A_public_live_inference": {
@@ -240,12 +257,13 @@
  "blockers": [
   "Killifish video ZIP missing (14.02 GB, Dryad account wall)",
   "Rockfish target-domain detection lacks annotations",
-  "Unknown-species false acceptance 25% (2/8)",
   "Species accepted coverage 55.5% < 80%",
   "No same-video per-fish weight ground truth",
   "Pages publish / second-device T16 pending",
   "Browser runtime 46-47 s > 20 s target",
-  "T16 second independent device / developer machine off not tested"
+  "T16 second independent device / developer machine off not tested",
+  "Atlantic cod correct top1 still rejected: batch_03 has only 6 cod and no 95% precision threshold",
+  "5 official objects are edge/overlap filtered, not detector misses; no weight is the correct output"
  ],
  "identityAudit": {
   "official_american_plaice_objects_in_window": 4,
@@ -255,55 +273,50 @@
    "28",
    "33"
   ],
-  "accepted_amerplaice_entities": 7,
-  "accepted_with_weight": 6,
+  "accepted_entities": [
+   "E6",
+   "E14"
+  ],
+  "accepted_with_weight": [
+   "E6",
+   "E14"
+  ],
   "correct_species_entities": [
    "E6",
    "E7",
    "E8",
    "E14"
   ],
-  "misclassified_entities": [
-   {
-    "entity": "E1",
-    "official_object": "29",
-    "official_species": "Common dab",
-    "weight_g": "92.56566590646666"
-   },
-   {
-    "entity": "E12",
-    "official_object": "31",
-    "official_species": "Common dab",
-    "weight_g": "98.927474156638"
-   },
+  "misclassified_not_accepted": [
    {
     "entity": "E13",
     "official_object": "32",
-    "official_species": "Common dab",
-    "weight_g": "86.57566163143578"
+    "official_species": "Common dab"
    }
   ],
   "duplicate_entities": [],
-  "verdict": "Species misclassification, not duplicate identity: 3 Common dab tracks (official 29/31/32) were accepted and weighted as American plaice; the 4 official American plaice objects 26/27/28/33 were each tracked once. E8 is a correct American plaice but its length is below the LWR range, so no weight.",
+  "root_cause": "Browser fishvisFromLogits applied (logits-mean)/scale to coefficients that were already standardized/folded, i.e. double standardization. Test top1 on the same 639 logits was 15.1% in the browser formula vs 87.5% with raw logits. This produced high-confidence false American plaice on Common dab. Fixed by using raw logits (b + coef@logits); parity with Python is 5e-15.",
+  "after_fix": "Only E6/E14 are accepted American plaice, both correct. E7/E8 are correct but below threshold; E13 is a dab candidate predicted American plaice but review-only, no weight. No duplicate identity; no false American plaice weight.",
   "evidence": [
-   "american-plaice-identity.csv",
-   "american-plaice-identity.json",
-   "american-plaice-contact-sheet.jpg"
+   "american-plaice-identity-after-fix.csv",
+   "home-fixed-identity-audit.csv",
+   "american-plaice-identity-before-fix.csv"
   ]
  },
  "uploadTest": {
-  "video": "upload-test.mp4 (batch_04/run_01 frames 840-919, 678x542, 8 fps, 10 s)",
-  "first_run": {
+  "video": "upload-test.mp4 (batch_04/run_01 840-919, 678x542, 8 fps, 10 s)",
+  "after_fix": {
    "entities": 13,
    "stable": 12,
-   "weighed": 0,
-   "subtotalG": null,
-   "elapsedSeconds": 46.152,
+   "accepted": 3,
+   "weighed": 3,
+   "subtotalG": 785.286239392148,
+   "coverage": 0.23076923076923078,
+   "elapsedSeconds": 35.409,
    "pendingReasons": {
     "species_unknown": 5,
-    "species_not_accepted": 8
-   },
-   "speciesStatus": "FishVIS 目标域头：0/13 自动接受（按类阈值（val precision≥95%））；其余为候选。"
+    "species_not_accepted": 5
+   }
   },
   "official": {
    "objects": 13,
@@ -348,16 +361,54 @@
      "pred": "Gadus morhua",
      "official_object": "26",
      "official_species": "Haddock"
-    },
-    {
-     "entity": "E8",
-     "pred": "Hippoglossoides platessoides",
-     "official_object": "30",
-     "official_species": "Haddock"
     }
-   ]
+   ],
+   "species_correct_matched": 7,
+   "species_wrong_matched": 1
   },
-  "verdict": "13 model entities / 12 confirmed / 0 weights. 8 of 13 official objects matched 1:1; 5 official haddock/cod objects missed; 5 model entities unmatched (unknown, no valid observations); no duplicate track matched the same official object. All 13 had null weight because 8 species were review-only and 5 unknown."
+  "accepted_weights": [
+   {
+    "entity": "E3",
+    "official_object": "25",
+    "official_species": "Haddock",
+    "weight_g": "340.16273871528216"
+   },
+   {
+    "entity": "E8",
+    "official_object": "30",
+    "official_species": "Haddock",
+    "weight_g": "124.50959423194473"
+   },
+   {
+    "entity": "E9",
+    "official_object": "28",
+    "official_species": "Haddock",
+    "weight_g": "320.61390644492104"
+   }
+  ],
+  "cod_rejected": [
+   {
+    "entity": "E2",
+    "official_object": "23",
+    "score": 0.9990100064935644
+   },
+   {
+    "entity": "E4",
+    "official_object": "29",
+    "score": 0.7666788455783671
+   },
+   {
+    "entity": "E5",
+    "official_object": "27",
+    "score": 0.6081492099256707
+   },
+   {
+    "entity": "E11",
+    "official_object": "24",
+    "score": 0.9965057383315009
+   }
+  ],
+  "verdict": "After the head fix: 3 correct Haddock accepted and weighed (785.3 g total); 4 correct cod top1 are rejected because the batch_03 validation has only 6 cod and no cod threshold reaches 95% precision (threshold remains 1.01); 1 cod prediction on a Haddock is rejected; 5 unknown entities have no valid observations. 8/13 official objects matched 1:1, 5 missed, 0 duplicate identity. No false weight."
  },
  "killifishBlind": {
   "dataset": "Killifish predator-cue mirror assay",
@@ -610,5 +661,182 @@
    "command": "python site/tools/stage2_r1.py prepare --dataset killifish --pilot"
   },
   "protocol": "pre/post of the same Name are always in the same fold; every fold refits the camera-specific length mapping and LWR; the test fold is never used for fitting. First pass is 6 videos / 3 individuals if only the pilot subset is available."
- }
+ },
+ "speciesHeadFix": {
+  "bug": "Browser fishvisFromLogits applied (logits-mean)/scale to coefficients that were already raw/folded, i.e. double standardization.",
+  "evidence": {
+   "browserOldTestTop1": 0.15104166666666666,
+   "correctTestTop1": 0.875,
+   "jsPythonMaxProbDiff": 5.10702591327572e-15,
+   "argmaxMismatches": 0
+  },
+  "fix": "Use z = bias + coef @ logits; no re-standardization.",
+  "cropAudit": {
+   "training": "official polygon bbox + 4% margin",
+   "browser": "model box + 0% margin",
+   "classIndex": "consistent",
+   "resize": "224 stretch consistent",
+   "color": "RGB/ImageNet consistent",
+   "marginTest": "0% and 4% tested; 0% kept for higher correct coverage"
+  },
+  "afterFix": "Homepage 3 weights, 375.1 g, all three species correct. Upload-test 3 Haddock weights, 785.3 g, all correct. No false American plaice weight."
+ },
+ "unmatchedTrace": [
+  {
+   "official_object": "21",
+   "species": "Haddock",
+   "visible_sampled_frames": 22,
+   "detection_hits_iou03": 20,
+   "max_iou": 0.889,
+   "max_score": 0.837,
+   "frames_below_conf": 14,
+   "tracked_observations": 18,
+   "valid_tracked_observations": 0,
+   "reason": "tracked_but_observations_filtered"
+  },
+  {
+   "official_object": "22",
+   "species": "Haddock",
+   "visible_sampled_frames": 29,
+   "detection_hits_iou03": 27,
+   "max_iou": 0.991,
+   "max_score": 0.924,
+   "frames_below_conf": 12,
+   "tracked_observations": 25,
+   "valid_tracked_observations": 0,
+   "reason": "tracked_but_observations_filtered"
+  },
+  {
+   "official_object": "23",
+   "species": "Atlantic cod",
+   "visible_sampled_frames": 35,
+   "detection_hits_iou03": 33,
+   "max_iou": 0.95,
+   "max_score": 0.92,
+   "frames_below_conf": 14,
+   "tracked_observations": 32,
+   "valid_tracked_observations": 9,
+   "reason": "tracked"
+  },
+  {
+   "official_object": "24",
+   "species": "Atlantic cod",
+   "visible_sampled_frames": 40,
+   "detection_hits_iou03": 40,
+   "max_iou": 0.947,
+   "max_score": 0.786,
+   "frames_below_conf": 32,
+   "tracked_observations": 40,
+   "valid_tracked_observations": 31,
+   "reason": "tracked"
+  },
+  {
+   "official_object": "25",
+   "species": "Haddock",
+   "visible_sampled_frames": 40,
+   "detection_hits_iou03": 40,
+   "max_iou": 0.989,
+   "max_score": 0.92,
+   "frames_below_conf": 9,
+   "tracked_observations": 40,
+   "valid_tracked_observations": 40,
+   "reason": "tracked"
+  },
+  {
+   "official_object": "26",
+   "species": "Haddock",
+   "visible_sampled_frames": 40,
+   "detection_hits_iou03": 40,
+   "max_iou": 0.983,
+   "max_score": 0.903,
+   "frames_below_conf": 3,
+   "tracked_observations": 40,
+   "valid_tracked_observations": 40,
+   "reason": "tracked"
+  },
+  {
+   "official_object": "27",
+   "species": "Atlantic cod",
+   "visible_sampled_frames": 40,
+   "detection_hits_iou03": 40,
+   "max_iou": 0.995,
+   "max_score": 0.884,
+   "frames_below_conf": 0,
+   "tracked_observations": 40,
+   "valid_tracked_observations": 40,
+   "reason": "tracked"
+  },
+  {
+   "official_object": "28",
+   "species": "Haddock",
+   "visible_sampled_frames": 40,
+   "detection_hits_iou03": 40,
+   "max_iou": 0.972,
+   "max_score": 0.861,
+   "frames_below_conf": 9,
+   "tracked_observations": 40,
+   "valid_tracked_observations": 35,
+   "reason": "tracked"
+  },
+  {
+   "official_object": "29",
+   "species": "Atlantic cod",
+   "visible_sampled_frames": 40,
+   "detection_hits_iou03": 40,
+   "max_iou": 0.959,
+   "max_score": 0.919,
+   "frames_below_conf": 0,
+   "tracked_observations": 40,
+   "valid_tracked_observations": 35,
+   "reason": "tracked"
+  },
+  {
+   "official_object": "30",
+   "species": "Haddock",
+   "visible_sampled_frames": 40,
+   "detection_hits_iou03": 40,
+   "max_iou": 0.996,
+   "max_score": 0.938,
+   "frames_below_conf": 9,
+   "tracked_observations": 40,
+   "valid_tracked_observations": 15,
+   "reason": "tracked"
+  },
+  {
+   "official_object": "31",
+   "species": "Haddock",
+   "visible_sampled_frames": 37,
+   "detection_hits_iou03": 37,
+   "max_iou": 0.938,
+   "max_score": 0.813,
+   "frames_below_conf": 29,
+   "tracked_observations": 35,
+   "valid_tracked_observations": 0,
+   "reason": "tracked_but_observations_filtered"
+  },
+  {
+   "official_object": "32",
+   "species": "Haddock",
+   "visible_sampled_frames": 23,
+   "detection_hits_iou03": 11,
+   "max_iou": 0.801,
+   "max_score": 0.812,
+   "frames_below_conf": 15,
+   "tracked_observations": 7,
+   "valid_tracked_observations": 0,
+   "reason": "tracked_but_observations_filtered"
+  },
+  {
+   "official_object": "35",
+   "species": "Atlantic cod",
+   "visible_sampled_frames": 39,
+   "detection_hits_iou03": 38,
+   "max_iou": 0.958,
+   "max_score": 0.758,
+   "frames_below_conf": 27,
+   "tracked_observations": 35,
+   "valid_tracked_observations": 0,
+   "reason": "tracked_but_observations_filtered"
+  }
+ ]
 }

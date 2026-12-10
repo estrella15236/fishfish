@@ -1,5 +1,5 @@
 {
-  "bundleVersion": "stage2-r1-2026-12-10",
+  "bundleVersion": "stage2-r1.1-2026-12-10",
   "classMapVersion": "fishial-cls-v9.2-labels-2026-12-08",
   "decisionThresholdVersion": "stage2-fishvis-per-class-2026-12-10",
   "captureProfileVersion": "stage2-r1-2026-12-10",
@@ -111,7 +111,8 @@
       "classCount": 10,
       "policy": "per-class thresholds selected on val batch_03; test batch_04 once",
       "trainedOn": "FishVIS v1.02 run_01 batch_01-02",
-      "validation": "site/validation/stage2_r1/species-eval.json"
+      "validation": "site/validation/stage2_r1/species-eval.json",
+      "scoring": "raw logits: z = bias + coef @ logits; do not re-standardize mean/scale"
     },
     "fishvisLength": {
       "modelId": "fishvis-length-l0-2026-12-10",

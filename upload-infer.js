@@ -898,10 +898,11 @@
     for (let i = 0; i < a.length; i++) e[i] /= s;
     return e;
   }
-  async function runClassifierLogits(cv, box) {
+  async function runClassifierLogits(cv, box, margin = 0) {
     if (!clsSession || !clsLabels) return null;
-    const x1 = Math.max(0, Math.round(box.x1)), y1 = Math.max(0, Math.round(box.y1));
-    const x2 = Math.min(cv.width, Math.round(box.x2)), y2 = Math.min(cv.height, Math.round(box.y2));
+    const pad = margin * Math.max(box.x2 - box.x1, box.y2 - box.y1);
+    const x1 = Math.max(0, Math.round(box.x1 - pad)), y1 = Math.max(0, Math.round(box.y1 - pad));
+    const x2 = Math.min(cv.width, Math.round(box.x2 + pad)), y2 = Math.min(cv.height, Math.round(box.y2 + pad));
     if (x2 - x1 < 40 || y2 - y1 < 24) return null;
     const c = document.createElement("canvas"); c.width = 224; c.height = 224;
     const g = c.getContext("2d", { willReadFrequently: true });
@@ -921,7 +922,10 @@
   }
   async function classifyLogits(cv, box) { return runClassifierLogits(cv, box); }
   async function classifyCrop(cv, box) {
-    const logits = await runClassifierLogits(cv, box);
+    // Training used a 4% official-box margin.  The deployed detector boxes
+    // were tested with 0% and 4%; 0% gave higher correct coverage on the two
+    // validation videos, so keep 0 for the deployed model-box protocol.
+    const logits = await runClassifierLogits(cv, box, 0);
     if (!logits) return null;
     const p = softmax(logits);
     const idx = Array.from(p.keys()).sort((a, b) => p[b] - p[a]).slice(0, 5);

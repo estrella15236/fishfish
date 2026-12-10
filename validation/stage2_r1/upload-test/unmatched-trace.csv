@@ -1,0 +1,14 @@
+official_object,species,visible_sampled_frames,detection_hits_iou03,max_iou,max_score,frames_below_conf,tracked_observations,valid_tracked_observations,reason
+21,Haddock,22,20,0.889,0.837,14,18,0,tracked_but_observations_filtered
+22,Haddock,29,27,0.991,0.924,12,25,0,tracked_but_observations_filtered
+23,Atlantic cod,35,33,0.95,0.92,14,32,9,tracked
+24,Atlantic cod,40,40,0.947,0.786,32,40,31,tracked
+25,Haddock,40,40,0.989,0.92,9,40,40,tracked
+26,Haddock,40,40,0.983,0.903,3,40,40,tracked
+27,Atlantic cod,40,40,0.995,0.884,0,40,40,tracked
+28,Haddock,40,40,0.972,0.861,9,40,35,tracked
+29,Atlantic cod,40,40,0.959,0.919,0,40,35,tracked
+30,Haddock,40,40,0.996,0.938,9,40,15,tracked
+31,Haddock,37,37,0.938,0.813,29,35,0,tracked_but_observations_filtered
+32,Haddock,23,11,0.801,0.812,15,7,0,tracked_but_observations_filtered
+35,Atlantic cod,39,38,0.958,0.758,27,35,0,tracked_but_observations_filtered

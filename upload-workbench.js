@@ -97,7 +97,10 @@
     const z = new Array(h.classes.length);
     for (let k = 0; k < z.length; k++) {
       let s = h.bias[k]; const row = h.coef[k];
-      for (let j = 0; j < logits.length; j++) s += row[j] * (logits[j] - h.mean[j]) / h.scale[j];
+      // stage2 export stores raw logistic coefficients.  Do NOT standardize
+      // again here: the previous (logits-mean)/scale double-scaled the head
+      // and collapsed test top1 from 87.5% to 15.1%.
+      for (let j = 0; j < logits.length; j++) s += row[j] * logits[j];
       z[k] = s;
     }
     const p = softmaxArr(z); let best = 0;
@@ -401,13 +404,13 @@
     const reasons = [];
     const prof = captureProfile();
     const agnostic = !!(prof && prof.directWeight && prof.directWeight.speciesAgnostic);
+    if (blocked) return { g: null, status: "blocked", method: "none", reasons: ["geometry_blocked"], species: sp || null };
     if (sp && sp.name && !(sp.accepted || sp.manual) && !agnostic) {
       return { g: null, status: "unavailable", method: "none", reasons: ["species_not_accepted"], species: sp };
     }
     if (!sp || !sp.name) {
       if (!agnostic) return { g: null, status: "unavailable", method: "none", reasons: ["species_unknown"], species: sp || null };
     }
-    if (blocked) return { g: null, status: "blocked", method: "none", reasons: ["geometry_blocked"], species: sp || null };
     const fd = (d._tr && d._tr.fdwe) || d._fdwe;
     if (sp && sp.fdwe && fd && domain() === "fdwe") {
       if (!fd.accepted) return { g: null, status: "unavailable", method: "none", reasons: ["species_below_threshold"], species: sp };

@@ -1,0 +1,132 @@
+[
+ {
+  "entity": "E1",
+  "official_object": "",
+  "official_species": "",
+  "top1": null,
+  "score": null,
+  "decision": "unknown",
+  "accepted": false,
+  "threshold": null
+ },
+ {
+  "entity": "E2",
+  "official_object": "23",
+  "official_species": "Atlantic cod",
+  "top1": "Gadus morhua",
+  "score": 0.999988717208524,
+  "decision": "review",
+  "accepted": false,
+  "threshold": 1.01
+ },
+ {
+  "entity": "E3",
+  "official_object": "25",
+  "official_species": "Haddock",
+  "top1": "Melanogrammus aeglefinus",
+  "score": 0.6201496999556839,
+  "decision": "review",
+  "accepted": false,
+  "threshold": 0.7319765886287626
+ },
+ {
+  "entity": "E4",
+  "official_object": "29",
+  "official_species": "Atlantic cod",
+  "top1": "Gadus morhua",
+  "score": 0.6232040407181121,
+  "decision": "review",
+  "accepted": false,
+  "threshold": 1.01
+ },
+ {
+  "entity": "E5",
+  "official_object": "27",
+  "official_species": "Atlantic cod",
+  "top1": "Gadus morhua",
+  "score": 0.9939536563510204,
+  "decision": "review",
+  "accepted": false,
+  "threshold": 1.01
+ },
+ {
+  "entity": "E6",
+  "official_object": "26",
+  "official_species": "Haddock",
+  "top1": "Gadus morhua",
+  "score": 0.9934645476887043,
+  "decision": "review",
+  "accepted": false,
+  "threshold": 1.01
+ },
+ {
+  "entity": "E7",
+  "official_object": "",
+  "official_species": "",
+  "top1": null,
+  "score": null,
+  "decision": "unknown",
+  "accepted": false,
+  "threshold": null
+ },
+ {
+  "entity": "E8",
+  "official_object": "30",
+  "official_species": "Haddock",
+  "top1": "Hippoglossoides platessoides",
+  "score": 0.8921559188093554,
+  "decision": "review",
+  "accepted": false,
+  "threshold": 0.9689598662207358
+ },
+ {
+  "entity": "E9",
+  "official_object": "28",
+  "official_species": "Haddock",
+  "top1": "Melanogrammus aeglefinus",
+  "score": 0.4866731501780209,
+  "decision": "review",
+  "accepted": false,
+  "threshold": 0.7319765886287626
+ },
+ {
+  "entity": "E11",
+  "official_object": "24",
+  "official_species": "Atlantic cod",
+  "top1": "Gadus morhua",
+  "score": 0.999924072118433,
+  "decision": "review",
+  "accepted": false,
+  "threshold": 1.01
+ },
+ {
+  "entity": "E12",
+  "official_object": "",
+  "official_species": "",
+  "top1": null,
+  "score": null,
+  "decision": "unknown",
+  "accepted": false,
+  "threshold": null
+ },
+ {
+  "entity": "E13",
+  "official_object": "",
+  "official_species": "",
+  "top1": null,
+  "score": null,
+  "decision": "unknown",
+  "accepted": false,
+  "threshold": null
+ },
+ {
+  "entity": "E14",
+  "official_object": "",
+  "official_species": "",
+  "top1": null,
+  "score": null,
+  "decision": "unknown",
+  "accepted": false,
+  "threshold": null
+ }
+]
