@@ -81,7 +81,7 @@
 
 #### 1.5.2 修复前后对比
 
-**修复前**：7 个实体被接受为 American plaice，6 个有重量；其中 3 个是 Common dab 错分（官方 29/31/32），3 个正确，E8 正确但长度低于 LWR 下限。
+**修复前**：7 个实体被接受为 American plaice，6 个有重量；其中 3 个是 Common dab 错分（官方 29/31/32），3 个正确，E8 正确但长度低于 LWR 下限，无重量。
 
 **修复后**（同一视频、同一 0% 模型框协议）：
 
@@ -89,7 +89,7 @@
 |---|---|---|---:|---|---:|---|
 | E6 | 7.625 s | 28 | American plaice | American plaice | 80.0 g | 正确，接受 |
 | E7 | 1.875 s | 26 | American plaice | American plaice | —（review） | 正确，未接受 |
-| E8 | 7.625 s | 27 | American plaice | American plaice | —（长度低于 LWR 下限） | 正确，未接受 |
+| E8 | 7.625 s | 27 | American plaice | American plaice | —（review，分数低于阈值） | 正确，未接受 |
 | E14 | 7.125 s | 33 | American plaice | American plaice | 76.6 g | 正确，接受 |
 | E13 | 8.875 s | 32 | Common dab | American plaice | —（review） | 错分，但未接受、无重量 |
 
