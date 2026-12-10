@@ -91,7 +91,15 @@
     }
     return { species: heads.speciesNames[best], zh: heads.speciesZh[best], prob: p[best], accepted, mass, modelVersion: heads.modelVersion, domain: heads.domain };
   }
-  function fishvisFromLogits(logits) {
+  function codProbFromLogits(logits) {
+    const cr = window.FISHFISH_COD_RECHECKER;
+    if (!cr || !logits) return null;
+    let z = cr.bias;
+    for (let j = 0; j < logits.length; j++) z += cr.coef[j] * (logits[j] - cr.mean[j]) / cr.scale[j];
+    return 1 / (1 + Math.exp(-z));
+  }
+
+  function fishvisFromLogits(logits, codProbOverride = null) {
     const h = window.FISHFISH_FISHVIS_HEAD;
     if (!h || !logits || logits.length !== h.featureDimension) return null;
     const z = new Array(h.classes.length);
@@ -108,9 +116,30 @@
     const th = (h.classThresholds && h.classThresholds[best] != null)
       ? h.classThresholds[best]
       : (h.acceptThreshold != null ? h.acceptThreshold : 1.01);
-    const accepted = p[best] >= th;
     const common = h.classes[best];
     const sci = h.sci ? (Array.isArray(h.sci) ? h.sci[best] : h.sci[common]) : null;
+    // cod-vs-haddock binary rechecker.  It only runs when the multiclass
+    // head already says one of these two; it does not invent new classes.
+    const cr = window.FISHFISH_COD_RECHECKER;
+    if (cr && (common === "Atlantic cod" || common === "Haddock")) {
+      let pc = codProbOverride;
+      if (pc == null) {
+        let z = cr.bias;
+        for (let j = 0; j < logits.length; j++) z += cr.coef[j] * (logits[j] - cr.mean[j]) / cr.scale[j];
+        pc = 1 / (1 + Math.exp(-z));
+      }
+      if (pc >= cr.threshold) {
+        return { name: "Gadus morhua", commonName: "Atlantic cod", prob: pc, accepted: true,
+                 threshold: cr.threshold, modelVersion: cr.modelVersion, rechecker: "cod" };
+      }
+      if (common === "Atlantic cod") {
+        return { name: "Gadus morhua", commonName: "Atlantic cod", prob: pc, accepted: false,
+                 threshold: cr.threshold, modelVersion: cr.modelVersion, rechecker: "cod_rejected" };
+      }
+      // Haddock candidate that the binary says is not cod: fall through to
+      // the normal Haddock threshold, not an automatic accept.
+    }
+    const accepted = p[best] >= th;
     return { name: sci || common, commonName: common, prob: p[best], accepted, threshold: th, modelVersion: h.modelVersion };
   }
 
@@ -932,7 +961,7 @@
           const picks = []; let last = -1e9;
           for (const o of cands) { if (o.t - last >= 0.5) { picks.push(o); last = o.t; } if (picks.length >= 5) break; }
           if (!picks.length && tr.best && tr.best.canvas) picks.push({ canvas: tr.best.canvas, d: tr.best.box, t: tr.best.t });
-          let logitSum = null, logitN = 0, topAgg = new Map(), topN = 0;
+          let logitSum = null, logitN = 0, topAgg = new Map(), topN = 0, codPs = [];
           for (const o of picks) {
             const probs = await window.FishCore.classifyCrop(o.canvas, o.d);
             if (!probs) continue;
@@ -940,6 +969,7 @@
               if (!logitSum) logitSum = new Float64Array(probs.logits.length);
               for (let j = 0; j < probs.logits.length; j++) logitSum[j] += probs.logits[j];
               logitN++;
+              const cp = codProbFromLogits(probs.logits); if (cp != null) codPs.push(cp);
             }
             for (const x of probs) topAgg.set(x.name, (topAgg.get(x.name) || 0) + x.prob);
             topN++;
@@ -950,7 +980,8 @@
           if (logitN && probs) probs.logits = Array.from(logitSum, v => v / logitN);
           tr.sp = window.FishCore.speciesDecision(probs);
           tr.fdwe = logitN ? fdweFromLogits(probs.logits, bboxDimsFor(tr.best.box)) : null;
-          tr.fishvis = logitN ? fishvisFromLogits(probs.logits) : null;
+          const codMed = codPs.length ? median(codPs) : null;
+          tr.fishvis = logitN ? fishvisFromLogits(probs.logits, codMed) : null;
           tr.best.box._fdwe = tr.fdwe; tr.best.box._fishvis = tr.fishvis;
           if (tr.override) tr.sp = { name: tr.override, accepted: true, manual: true, top: null, scoreMeaning: "human_override", modelVersion: "human" };
         } catch (e) { tr.sp = null; S.classifierError = e.message || String(e); }
