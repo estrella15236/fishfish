@@ -113,7 +113,7 @@
 - 方式：**全新无缓存浏览器会话**打开公开首页 → “上传视频”选择文件 → 默认设置（无尺度、FishVIS 自动机位、未开分块）→ 整段分析一次。
 
 **修复前首次运行**：13 实体 / 12 confirmed / **0 重量** / 46.15 s；原因 `species_not_accepted` 8、`species_unknown` 5。  
-**修复后复跑**：13 实体 / 12 confirmed / **3 重量** / **785.3 g 小计** / 23.1% 覆盖 / 35.4 s；原因 `geometry_blocked` 5、`species_not_accepted` 5。3 尾接受均为 Haddock 且官方对象正确（E3→25、E8→30、E9→28；340.2 + 124.5 + 320.6 g）。
+**修复后复跑**：本地 35.4 s、公开首页无缓存会话 46.24 s；13 实体 / 12 confirmed / **3 重量** / **785.3 g 小计** / 23.1% 覆盖；原因 `geometry_blocked` 5、`species_not_accepted` 5。3 尾接受均为 Haddock 且官方对象正确（E3→25、E8→30、E9→28；340.2 + 124.5 + 320.6 g）。
 
 官方窗口 **13 个对象**（Haddock 8、Atlantic cod 5）。身份核对：
 
@@ -138,7 +138,7 @@
 
 结论：**不是检测器漏掉全部 5 尾，也不是跟踪完全丢失**。5 尾都有检测框和高 IoU，且被跟踪成观测；但所有观测都被质量门禁拦截，主要原因是鱼体贴到画面左/右边缘（部分还与其他鱼重叠），长度不可信，因此没有有效观测、没有物种、没有重量。修复方式是保持几何门禁不放宽，把汇总原因改为 `geometry_blocked`（本次已改），并改善拍摄 ROI/边缘裁剪；不能用放宽边缘门禁换取假重量。
 
-证据：`upload-test/first-run.png`、`upload-test/first-run.csv`、`upload-test/first-run.json`、`upload-test/official-summary-after-fix.json`、`upload-test/unmatched-trace.csv`、`upload-test-fixed-identity-audit.csv`。
+证据：`upload-test/first-run.png`、`upload-test/first-run.csv`、`upload-test/first-run.json`（修复前）；`upload-test/fixed-run.png`、`upload-test/fixed-run.csv`、`upload-test/fixed-public.json`（修复后公开首页）；`upload-test/official-summary-after-fix.json`、`upload-test/unmatched-trace.csv`、`upload-test-fixed-identity-audit.csv`。
 
 ### 1.7 重要边界
 
