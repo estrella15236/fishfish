@@ -1,0 +1,6 @@
+entity,best_t_s,frames,pred_species,decision,weight_g,official_object,official_species,match_observations,same_object_duplicates,verdict
+E6,7.625,40,Hippoglossoides platessoides,accepted,80.04556540176108,28,American plaice,40,0,correct species
+E7,1.875,40,Hippoglossoides platessoides,review,,26,American plaice,39,0,correct species
+E8,7.625,40,Hippoglossoides platessoides,review,,27,American plaice,40,0,correct species
+E13,8.875,35,Hippoglossoides platessoides,review,,32,Common dab,25,0,misclassified as American plaice (not accepted)
+E14,7.125,28,Hippoglossoides platessoides,accepted,76.55393060439786,33,American plaice,17,0,correct species

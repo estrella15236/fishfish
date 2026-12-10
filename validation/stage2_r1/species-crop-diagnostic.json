@@ -1,0 +1,284 @@
+[
+ {
+  "entity": "E1",
+  "frame": 845,
+  "t": 0.625,
+  "official_object": "29",
+  "official_species": "Common dab",
+  "official_box": [
+   138.0,
+   288.9,
+   243.1,
+   372.9
+  ],
+  "model_box": [
+   141.7,
+   289.0,
+   249.6,
+   374.4
+  ],
+  "official_m0": {
+   "top1": "American plaice",
+   "sci": "Hippoglossoides platessoides",
+   "prob": 0.9939602613449097,
+   "threshold": 0.9689598662207358,
+   "accepted": true
+  },
+  "official_m04": {
+   "top1": "American plaice",
+   "sci": "Hippoglossoides platessoides",
+   "prob": 0.9995567202568054,
+   "threshold": 0.9689598662207358,
+   "accepted": true
+  },
+  "model_m0": {
+   "top1": "American plaice",
+   "sci": "Hippoglossoides platessoides",
+   "prob": 0.998568058013916,
+   "threshold": 0.9689598662207358,
+   "accepted": true
+  },
+  "model_m04": {
+   "top1": "American plaice",
+   "sci": "Hippoglossoides platessoides",
+   "prob": 0.9992414712905884,
+   "threshold": 0.9689598662207358,
+   "accepted": true
+  }
+ },
+ {
+  "entity": "E6",
+  "frame": 901,
+  "t": 7.625,
+  "official_object": "28",
+  "official_species": "American plaice",
+  "official_box": [
+   398.1,
+   220.9,
+   519.2,
+   274.9
+  ],
+  "model_box": [
+   402.0,
+   218.8,
+   523.8,
+   275.3
+  ],
+  "official_m0": {
+   "top1": "American plaice",
+   "sci": "Hippoglossoides platessoides",
+   "prob": 0.999789297580719,
+   "threshold": 0.9689598662207358,
+   "accepted": true
+  },
+  "official_m04": {
+   "top1": "American plaice",
+   "sci": "Hippoglossoides platessoides",
+   "prob": 0.9994569420814514,
+   "threshold": 0.9689598662207358,
+   "accepted": true
+  },
+  "model_m0": {
+   "top1": "American plaice",
+   "sci": "Hippoglossoides platessoides",
+   "prob": 0.9999202489852905,
+   "threshold": 0.9689598662207358,
+   "accepted": true
+  },
+  "model_m04": {
+   "top1": "American plaice",
+   "sci": "Hippoglossoides platessoides",
+   "prob": 0.9998795986175537,
+   "threshold": 0.9689598662207358,
+   "accepted": true
+  }
+ },
+ {
+  "entity": "E7",
+  "frame": 855,
+  "t": 1.875,
+  "official_object": "26",
+  "official_species": "American plaice",
+  "official_box": [
+   313.1,
+   296.9,
+   407.2,
+   385.9
+  ],
+  "model_box": [
+   315.0,
+   294.3,
+   412.1,
+   386.8
+  ],
+  "official_m0": {
+   "top1": "American plaice",
+   "sci": "Hippoglossoides platessoides",
+   "prob": 0.7455847263336182,
+   "threshold": 0.9689598662207358,
+   "accepted": false
+  },
+  "official_m04": {
+   "top1": "American plaice",
+   "sci": "Hippoglossoides platessoides",
+   "prob": 0.9020705223083496,
+   "threshold": 0.9689598662207358,
+   "accepted": false
+  },
+  "model_m0": {
+   "top1": "American plaice",
+   "sci": "Hippoglossoides platessoides",
+   "prob": 0.9967498779296875,
+   "threshold": 0.9689598662207358,
+   "accepted": true
+  },
+  "model_m04": {
+   "top1": "American plaice",
+   "sci": "Hippoglossoides platessoides",
+   "prob": 0.6405816674232483,
+   "threshold": 0.9689598662207358,
+   "accepted": false
+  }
+ },
+ {
+  "entity": "E12",
+  "frame": 895,
+  "t": 6.875,
+  "official_object": "31",
+  "official_species": "Common dab",
+  "official_box": [
+   167.0,
+   140.9,
+   251.1,
+   276.9
+  ],
+  "model_box": [
+   171.8,
+   141.4,
+   253.7,
+   278.1
+  ],
+  "official_m0": {
+   "top1": "American plaice",
+   "sci": "Hippoglossoides platessoides",
+   "prob": 0.9996129870414734,
+   "threshold": 0.9689598662207358,
+   "accepted": true
+  },
+  "official_m04": {
+   "top1": "American plaice",
+   "sci": "Hippoglossoides platessoides",
+   "prob": 0.603481113910675,
+   "threshold": 0.9689598662207358,
+   "accepted": false
+  },
+  "model_m0": {
+   "top1": "American plaice",
+   "sci": "Hippoglossoides platessoides",
+   "prob": 0.9970734119415283,
+   "threshold": 0.9689598662207358,
+   "accepted": true
+  },
+  "model_m04": {
+   "top1": "American plaice",
+   "sci": "Hippoglossoides platessoides",
+   "prob": 0.9391888976097107,
+   "threshold": 0.9689598662207358,
+   "accepted": false
+  }
+ },
+ {
+  "entity": "E13",
+  "frame": 911,
+  "t": 8.875,
+  "official_object": "32",
+  "official_species": "Common dab",
+  "official_box": [
+   175.0,
+   271.9,
+   261.1,
+   389.9
+  ],
+  "model_box": [
+   177.2,
+   271.8,
+   266.2,
+   389.3
+  ],
+  "official_m0": {
+   "top1": "European plaice",
+   "sci": "Pleuronectes platessa",
+   "prob": 0.9881773591041565,
+   "threshold": 0.9973311036789299,
+   "accepted": false
+  },
+  "official_m04": {
+   "top1": "European plaice",
+   "sci": "Pleuronectes platessa",
+   "prob": 0.6589562892913818,
+   "threshold": 0.9973311036789299,
+   "accepted": false
+  },
+  "model_m0": {
+   "top1": "European plaice",
+   "sci": "Pleuronectes platessa",
+   "prob": 0.8664471507072449,
+   "threshold": 0.9973311036789299,
+   "accepted": false
+  },
+  "model_m04": {
+   "top1": "American plaice",
+   "sci": "Hippoglossoides platessoides",
+   "prob": 0.49585863947868347,
+   "threshold": 0.9689598662207358,
+   "accepted": false
+  }
+ },
+ {
+  "entity": "E14",
+  "frame": 897,
+  "t": 7.125,
+  "official_object": "33",
+  "official_species": "American plaice",
+  "official_box": [
+   49.0,
+   167.9,
+   157.0,
+   254.9
+  ],
+  "model_box": [
+   51.8,
+   168.2,
+   160.9,
+   254.7
+  ],
+  "official_m0": {
+   "top1": "American plaice",
+   "sci": "Hippoglossoides platessoides",
+   "prob": 0.9995864033699036,
+   "threshold": 0.9689598662207358,
+   "accepted": true
+  },
+  "official_m04": {
+   "top1": "American plaice",
+   "sci": "Hippoglossoides platessoides",
+   "prob": 0.9811251163482666,
+   "threshold": 0.9689598662207358,
+   "accepted": true
+  },
+  "model_m0": {
+   "top1": "European plaice",
+   "sci": "Pleuronectes platessa",
+   "prob": 0.9055221676826477,
+   "threshold": 0.9973311036789299,
+   "accepted": false
+  },
+  "model_m04": {
+   "top1": "American plaice",
+   "sci": "Hippoglossoides platessoides",
+   "prob": 0.7049480080604553,
+   "threshold": 0.9689598662207358,
+   "accepted": false
+  }
+ }
+]

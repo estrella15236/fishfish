@@ -78,7 +78,7 @@
           "status": "partial",
           "countSemantics": "visible_entities",
           "pendingReasons": {
-            "species_unknown": 1
+            "geometry_blocked": 1
           }
         }
       }
@@ -279,7 +279,7 @@
       "id": "B13_model_manifest_versions_and_hashes",
       "pass": true,
       "observed": {
-        "bundleVersion": "stage2-r1-2026-12-10",
+        "bundleVersion": "stage2-r1.1-2026-12-10",
         "models": [
           "detector",
           "segmenter",

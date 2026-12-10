@@ -22,83 +22,127 @@
 | 采样帧 | 40（4.0 fps） |
 | 发现实体 | 18（官方窗口对象 16） |
 | 稳定跟踪（confirmed） | 16 |
-| 自动确认鱼种 | 9 |
-| 有效逐鱼重量 | **8** |
-| 已估重小计 | **927 g** |
-| 已发现个体估重比例 | **44.4%** |
-| 完整批次总重 | **null**（10 个实体未估重；E2E 某次运行为 7 个重量，存在运行间波动） |
+| 自动确认鱼种 | **3** |
+| 有效逐鱼重量 | **3** |
+| 已估重小计 | **375.07 g** |
+| 已发现个体估重比例 | **16.7%** |
+| 完整批次总重 | **null**（15 个实体未估重） |
 
 官方标注在 840–919 帧内共 **16 个对象**（American plaice 4、Haddock 3、Common dab 3、Atlantic cod 2、European plaice 2、Lemon sole 1、Whiting 1）。模型 18 个实体、16 个 confirmed，另有 2 个 tentative；没有逐帧身份 GT，**漏计/重复未独立核验**。
 
-逐鱼结果（节选；完整表见页面“逐鱼表”与导出 JSON）：
+逐鱼结果（修复后；完整表见页面“逐鱼表”与导出 JSON）：
 
-### 1.4 逐鱼结果（8 条有效克重）
+### 1.2 逐鱼结果（3 条有效克重）
 
 | 实体 | 鱼种 | 体长 | 估重 | 有效帧 |
 |---|---|---|---:|---:|
-| E1 | *Hippoglossoides platessoides* | 22.82 cm | 92.6 g | 40 |
 | E3 | *Melanogrammus aeglefinus* | 29.33 cm | 218.5 g | 36 |
 | E6 | *Hippoglossoides platessoides* | 21.76 cm | 80.0 g | 40 |
-| E7 | *Hippoglossoides platessoides* | 21.59 cm | 78.2 g | 40 |
-| E12 | *Hippoglossoides platessoides* | 23.32 cm | 98.9 g | 40 |
-| E13 | *Hippoglossoides platessoides* | 22.32 cm | 86.6 g | 35 |
+| E14 | *Hippoglossoides platessoides* | 21.44 cm | 76.6 g | 28 |
 
-**空值原因**：6 个 `species_unknown`、3 个 `species_not_accepted`、1 个 `length_below_formula_range`。这些实体保留在发现列表，不按 0 计入总重。
+**空值原因**（修复后）：9 个 `species_not_accepted`、5 个 `geometry_blocked`、1 个 `species_unknown`。这些实体保留在发现列表，不按 0 计入总重。旧版 927 g 是未修复的 double-standardization 结果，不能作为当前成绩。
 
-### 1.2 区间分析
+### 1.3 区间分析
 
 同一视频，区间 `[2.3, 6.7)`：
 
-- 18 个采样帧（4.1 fps），15 实体，15 confirmed，8 有效重量，小计 **813 g**，估重比例 **53.3%**。
-- 完整总重仍为 null，因为 7 个实体未估重。
+- 18 个采样帧（4.1 fps），15 实体，15 confirmed，**5 有效重量，小计 539.5 g**，估重比例 **33.3%**。
+- 完整总重仍为 null；5 个 `species_not_accepted`、4 个 `geometry_blocked`、1 个 `species_unknown`。
 
-### 1.3 单帧分析
+### 1.4 单帧分析
 
 点击“分析当前帧”：
 
-- 12 条检测，4 条有效重量，小计 293 g；
-- **完整总重 null**（单帧不输出整段总重）。
+- 13 条检测，**2 条有效重量，小计 162.3 g**；
+- **完整总重 null**（单帧不输出整段总重）；6 个 `species_not_accepted`、4 个 `geometry_blocked`、1 个 `species_unknown`。
 
 
-### 1.5 American plaice 错认/重复专项核对
+### 1.5 American plaice 错认/重复专项核对与鱼种头修复
 
-首页 Demo 的逐鱼表中，**7 个实体被接受为 American plaice**，其中 **6 个有重量**，而官方窗口只有 **4 尾 American plaice**。逐条用官方多边形按帧 IoU≥0.3 匹配后：
+#### 1.5.1 训练/网页一致性核对
+
+| 项目 | 训练端 | 网页端 | 判定 |
+|---|---|---|---|
+| 输入颜色 | BGR 解码 → RGB | canvas RGB | 一致 |
+| 缩放 | 直接 resize 224×224（拉伸） | drawImage 到 224×224（拉伸） | 一致 |
+| 归一化 | ImageNet mean/std | 同左 | 一致 |
+| 类别编号 | `classes` 排序 + 系数行序 | 同 `fishvis-heads.js` | 一致；20 个测试 logits argmax 0 差异 |
+| 裁剪边距 | 官方框 + **4%** margin | 模型框 + **0%** | **不一致**；0% 与 4% 均实测，0% 正确覆盖更高，部署保留 0% |
+| 特征聚合 | 单最佳帧 | 最多 5 帧 logits 平均 | 额外步骤；会放大系统性偏差 |
+| 标准化 | 训练时 `StandardScaler` | 旧代码再次 `(x-mean)/scale` | **严重不一致，已修复** |
+
+**根因**：`fishvisFromLogits()` 对已经导出为原始尺度的系数又做了一次标准化（double standardization）。同一批 639 logits 上：
+
+- 旧网页公式 test Top-1 = **15.1%**；
+- 正确原始 logits 公式 test Top-1 = **87.5%**；
+- 修复后 JS 与 Python 概率最大差 **5.1e-15**，argmax 0 差异。
+
+这不是阈值问题，而是推理公式错误；旧公式把大量 dab 以 97–100% 推成 American plaice。
+
+#### 1.5.2 修复前后对比
+
+**修复前**：7 个实体被接受为 American plaice，6 个有重量；其中 3 个是 Common dab 错分（官方 29/31/32），3 个正确，E8 正确但长度低于 LWR 下限。
+
+**修复后**（同一视频、同一 0% 模型框协议）：
 
 | 实体 | 最佳时间 | 官方对象 | 官方鱼种 | 模型鱼种 | 重量 | 判定 |
 |---|---|---|---:|---|---:|---|
-| E1 | 0.625 s | 29 | Common dab | American plaice | 92.6 g | **错分** |
-| E6 | 7.625 s | 28 | American plaice | American plaice | 80.0 g | 正确 |
-| E7 | 1.875 s | 26 | American plaice | American plaice | 78.2 g | 正确 |
-| E8 | 7.625 s | 27 | American plaice | American plaice | —（长度低于 LWR 下限） | 正确 |
-| E12 | 6.875 s | 31 | Common dab | American plaice | 98.9 g | **错分** |
-| E13 | 8.875 s | 32 | Common dab | American plaice | 86.6 g | **错分** |
-| E14 | 7.125 s | 33 | American plaice | American plaice | 76.6 g | 正确 |
+| E6 | 7.625 s | 28 | American plaice | American plaice | 80.0 g | 正确，接受 |
+| E7 | 1.875 s | 26 | American plaice | American plaice | —（review） | 正确，未接受 |
+| E8 | 7.625 s | 27 | American plaice | American plaice | —（长度低于 LWR 下限） | 正确，未接受 |
+| E14 | 7.125 s | 33 | American plaice | American plaice | 76.6 g | 正确，接受 |
+| E13 | 8.875 s | 32 | Common dab | American plaice | —（review） | 错分，但未接受、无重量 |
 
-**结论**：
+- **修复后只有 2 个 American plaice 被接受/计重，均为正确对象**；E7/E8 正确但未过阈值；E13 仍是 dab 候选错分为 American plaice，但 review-only，不计重。
+- **没有重复计重**：官方 4 个 American plaice 对象 26/27/28/33 各自只对应一个模型实体；无两个实体匹配同一对象。
+- 首页整段由 8 个重量降为 **3 个重量、375.1 g 小计**；这是牺牲覆盖率换取正确性，不能把旧 927 g 当修好后的成绩。
+- 直接放宽阈值会重新引入 dab 假重量；修复方向是推理公式、特征和训练数据，不是降阈值。
 
-- **不是重复计重**：4 个官方 American plaice 对象 26/27/28/33 各自只被一个模型实体匹配；7 个被接受的 American plaice 实体分别对应 7 个不同的官方对象（29/28/26/27/31/32/33），没有两个实体匹配同一对象。
-- **是鱼种错分**：3 尾 Common dab（官方 29/31/32）被 639-logits 头以高置信度接受为 American plaice；6 个有重量的 American plaice 中，3 个正确、3 个是 dab 错分。
-- E8 是正确的 American plaice，但 16.55 cm 低于 LWR 下限 16.6 cm，因此没有重量；这不是身份重复。
-- 另有 E5（Haddock，官方 23）只是 American plaice 候选、未接受、无重量。
+#### 1.5.3 为什么新片 6 尾首选正确却全部被拒
 
-**直接放宽阈值会掩盖问题**：本次不是“阈值太严导致漏掉 2 尾”，而是 3 尾 dab 被高置信度错分。正确修复方向是鱼种头/特征/训练数据，不是降低接受阈值。
+- 旧网页 double standardization 使概率和 top1 失真；修复后同一批 logits 恢复 87.5% test top1。
+- 新片修复后（0% margin）有 **7/8 匹配实体鱼种正确**；其中 3 尾 Haddock（E3/E8/E9）被接受并计重，共 **785.3 g**。
+- 仍有 **4 尾 Atlantic cod 首选正确但被拒**（E2/E4/E5/E11）：batch_03 验证集只有 **6 尾 cod**，top1 仅 3/6，任何阈值都达不到 95% 接受精度，因此 cod 的 `classThreshold=1.01`（永不接受）。这是**验证数据不足**，不是继续降阈值能解决的问题。
+- E6 把 Haddock 预测成 cod，review；5 尾边缘鱼无有效观测，见 1.6。
 
-证据：`american-plaice-identity.csv`、`american-plaice-identity.json`、`american-plaice-contact-sheet.jpg`、`full-identity-audit.csv`。
+证据：`species-crop-diagnostic.json`、`model-parity.json`、`american-plaice-identity-before-fix.csv`、`american-plaice-identity-after-fix.csv`、`home-fixed-identity-audit.csv`、`american-plaice-audit-summary-after-fix.json`。
 
-### 1.6 公开首页上传 `upload-test.mp4` 首次运行
+### 1.6 公开首页上传 `upload-test.mp4` 首次运行与 5 尾未匹配追查
 
 - 输入：`20231213-batch_04-run_01-no_occlusion` 第 840–919 帧，678×542，8 fps，10 s，无标注。
-- 方式：**全新无缓存浏览器会话**打开公开首页 → “上传视频”选择文件 → 保持默认设置（无尺度、FishVIS 自动机位、未开分块）→ 整段分析一次。
-- 结果：**13 实体 / 12 confirmed / 0 有效重量 / 小计 null / 46.15 s**。
-- 未估重原因：`species_not_accepted` 8、`species_unknown` 5。
-- 官方窗口：**13 个对象**（Haddock 8、Atlantic cod 5）。
-- 身份核对：8 个官方对象被 1:1 匹配；**5 个官方对象漏检**（Haddock 21/22/31/32、Atlantic cod 35）；5 个模型实体未匹配（unknown、无有效观测）；**没有两个实体匹配同一官方对象，重复计重 0**。
-- 匹配上的 8 个实体中，6 个鱼种正确，2 个错分：E6（预测 cod，官方 Haddock）、E8（预测 American plaice，官方 Haddock）。
-- 证据：`upload-test/first-run.png`、`upload-test/first-run.csv`、`upload-test/first-run.json`、`upload-test/identity-audit.csv`、`upload-test/official-summary.json`。
+- 方式：**全新无缓存浏览器会话**打开公开首页 → “上传视频”选择文件 → 默认设置（无尺度、FishVIS 自动机位、未开分块）→ 整段分析一次。
+
+**修复前首次运行**：13 实体 / 12 confirmed / **0 重量** / 46.15 s；原因 `species_not_accepted` 8、`species_unknown` 5。  
+**修复后复跑**：13 实体 / 12 confirmed / **3 重量** / **785.3 g 小计** / 23.1% 覆盖 / 35.4 s；原因 `geometry_blocked` 5、`species_not_accepted` 5。3 尾接受均为 Haddock 且官方对象正确（E3→25、E8→30、E9→28；340.2 + 124.5 + 320.6 g）。
+
+官方窗口 **13 个对象**（Haddock 8、Atlantic cod 5）。身份核对：
+
+| 项目 | 结果 |
+|---|---|
+| 1:1 匹配官方对象 | 8 / 13 |
+| 漏检官方对象 | 5：Haddock 21/22/31/32、Atlantic cod 35 |
+| 重复匹配同一官方对象 | **0** |
+| 未匹配模型实体 | 5：E1、E7、E12、E13、E14 |
+| 匹配实体鱼种正确 | 7 / 8 |
+| 匹配实体鱼种错分 | 1：E6 预测 cod、官方 Haddock |
+
+**5 尾未匹配逐 ID 追查**（官方多边形 vs 同 40 个 4 fps 采样帧的 fishvis-det-r5）：
+
+| 官方对象 | 鱼种 | 可见采样帧 | 检测命中（IoU≥0.3） | 最高 IoU | 最高分 | 跟踪观测 | 有效观测 | 结论 |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| 21 | Haddock | 22 | 20 | 0.889 | 0.837 | 18 | **0** | 观测被过滤 |
+| 22 | Haddock | 29 | 27 | 0.991 | 0.924 | 25 | **0** | 观测被过滤 |
+| 31 | Haddock | 37 | 37 | 0.938 | 0.813 | 35 | **0** | 观测被过滤 |
+| 32 | Haddock | 23 | 11 | 0.801 | 0.812 | 7 | **0** | 观测被过滤 |
+| 35 | Atlantic cod | 39 | 38 | 0.958 | 0.758 | 35 | **0** | 观测被过滤 |
+
+结论：**不是检测器漏掉全部 5 尾，也不是跟踪完全丢失**。5 尾都有检测框和高 IoU，且被跟踪成观测；但所有观测都被质量门禁拦截，主要原因是鱼体贴到画面左/右边缘（部分还与其他鱼重叠），长度不可信，因此没有有效观测、没有物种、没有重量。修复方式是保持几何门禁不放宽，把汇总原因改为 `geometry_blocked`（本次已改），并改善拍摄 ROI/边缘裁剪；不能用放宽边缘门禁换取假重量。
+
+证据：`upload-test/first-run.png`、`upload-test/first-run.csv`、`upload-test/first-run.json`、`upload-test/official-summary-after-fix.json`、`upload-test/unmatched-trace.csv`、`upload-test-fixed-identity-audit.csv`。
 
 ### 1.7 重要边界
 
-- FishVIS **没有逐鱼实称重量**。上述 927 g / 813 g 是“预测体长 × FishBase LWR”的估计值，**不是实称验证**。
+- FishVIS **没有逐鱼实称重量**。上述 375.1 g / 785.3 g 是“预测体长 × FishBase LWR”的估计值，**不是实称验证**。
 - 页面明确写“此片段无逐鱼实称”。
 - FDWE 的逐鱼实称是另一条对照线（图片，不是视频）。
 
@@ -125,16 +169,16 @@ T16 要求第二台电脑/全新浏览器、开发机关机；当前只有单机
 同一 10 s 视频内：
 
 - 自动检测/跟踪 18 实体，16 稳定；
-- 自动鱼种 9/18；
+- 自动鱼种 3/18（修复后；upload-test 3/13）；
 - 自动体长 14/18（固定机位 L0）；
-- 自动逐鱼重量 8/18；
+- 自动逐鱼重量 3/18（首页修复后；upload-test 3/13）；
 - 不需要人工标定或确认；
 - 展示方法、适用范围和未估重原因。
 
 **未通过项**：
 
-- 完整个体输出率 44.4%，低于 80%；
-- 鱼种接受覆盖 50%，低于 80%；
+- 完整个体输出率 16.7%（首页）/ 23.1%（upload-test），低于 80%；
+- 鱼种接受覆盖 16.7%（首页）/ 23.1%（upload-test），低于 80%；
 - 没有逐鱼实称，不能证明重量精度；
 - 没有独立第二视频的 T17 验收。
 
@@ -156,10 +200,10 @@ C 的具体缺口与恢复命令见第 6 节。
 
 | 项目 | R5 | Stage2 R1 | 说明 |
 |---|---|---|---|
-| FishVIS 入口 | 默认 general；显式 FishVIS 15 实体/0 重量 | 首页自动 FishVIS；18 实体/8 重量 | 自动机位 + 固定机位长度 |
+| FishVIS 入口 | 默认 general；显式 FishVIS 15 实体/0 重量 | 首页自动 FishVIS；18 实体/3 重量（修复后） | 自动机位 + 固定机位长度 |
 | 鱼种头 | 13 类，`acceptThreshold=1.01`，接受 0 | 10 类，按类阈值，test 接受精度 96.7%、覆盖 55.5% | 修复“永久拒绝” |
 | 长度 | 需要尺度；FishVIS 无 mm | L0 固定机位 `feret_px × 1.57397`；test 支持鱼 MAPE 3.12%、e2e 覆盖 99.5% | 新增 fixed_view_model |
-| 重量 | FishVIS 0 | FishVIS 8/18，927 g 小计；无实称 | LWR 估计，不是实称 |
+| 重量 | FishVIS 0 | 首页 3/18、375.1 g；upload-test 3/13、785.3 g；均无实称 | LWR 估计，不是实称 |
 | FDWE | GT 框 21.4–23.0%，e2e 26.9%，批次 28.4% | 未重训，沿用 R5 对照 | W 线只在 FDWE |
 | 跟踪 | IDF1 30.1% | 保留 R5 跟踪；新增多帧物种聚合 | 身份指标未重算 |
 | 浏览器 | 52.1 s（通用）/27.4 s（FishVIS） | 冷启动 47.4 s，热启动 45.9 s（10 s/40 帧，含多帧分类/分割） | 未达 20 s 目标 |
@@ -304,7 +348,7 @@ node .\claude-track\site\tools\stage2-r1.e2e.cjs --target local
 2. **Rockfish 检测**：需要 ≥50 帧/≥100 框目标域标注，或作者提供可用检测权重。
 3. **线上 T16**：需要 GitHub Pages 发布成功后，在第二台电脑用全新浏览器打开公开 URL。
 4. **未知种拒识**：当前 FAR 25%，需要 4 类/unknown 头或更多负样本；本轮未解决。
-5. **完整个体输出率**：44.4%，低于 80%；主要受鱼种接受覆盖限制。
+5. **完整个体输出率**：首页 16.7%、upload-test 23.1%，低于 80%；主要受鱼种接受覆盖和边缘门禁限制。
 6. **性能**：10 s 全片约 52 s，未达 20 s 目标；多帧分类/分割是主要耗时。
 7. **本地化 CDN**：Tailwind/Google Fonts 仍为外链，T09 未完全通过。
 
@@ -313,6 +357,6 @@ node .\claude-track\site\tools\stage2-r1.e2e.cjs --target local
 ## 9. 结论
 
 - **A**：本地现场推理可用；线上/第二设备待测。
-- **B**：同一真实视频的自动多鱼种逐鱼估重已跑通（18 实体/16 稳定/9 确认/8 重量/927 g 小计），但覆盖率和未知种拒识未达目标，且无实称。
+- **B**：同一真实视频的自动多鱼种逐鱼估重已跑通（首页 18 实体/16 稳定/3 确认/3 重量/375.1 g；upload-test 13/12/3/3/785.3 g），但覆盖率和未知种拒识未达目标，且无实称。
 - **C**：未通过；缺“同视频逐鱼实称 + 可用自动检测”的数据。
-- **下一轮第一优先级**：由 C 的最大缺口决定——取得 Killifish 视频或完成 Rockfish 目标域标注；同时把鱼种接受覆盖从 44% 提升到 80%、未知 FAR 从 25% 降到 ≤5%。
+- **下一轮第一优先级**：由 C 的最大缺口决定——取得 Killifish 视频或完成 Rockfish 目标域标注；同时把鱼种接受覆盖从 16.7–23.1% 提升到 80%、未知 FAR 从 25% 降到 ≤5%。

@@ -1,146 +1,67 @@
 [
  {
-  "entity": "E1",
-  "accepted": "accepted",
-  "weight_g": 92.56566590646666,
-  "best_t": 0.625,
-  "frames": 40,
-  "matches": [
-   [
-    [
-     "29",
-     "Common dab"
-    ],
-    40
-   ]
-  ],
-  "official_total_objects": 1,
-  "share_top": 1.0
- },
- {
-  "entity": "E5",
-  "accepted": "review",
-  "weight_g": null,
-  "best_t": 0.125,
-  "frames": 30,
-  "matches": [
-   [
-    [
-     "23",
-     "Haddock"
-    ],
-    15
-   ]
-  ],
-  "official_total_objects": 1,
-  "share_top": 1.0
- },
- {
   "entity": "E6",
-  "accepted": "accepted",
-  "weight_g": 80.04556540176108,
-  "best_t": 7.625,
-  "frames": 40,
-  "matches": [
-   [
-    [
-     "28",
-     "American plaice"
-    ],
-    40
-   ]
-  ],
-  "official_total_objects": 1,
-  "share_top": 1.0
+  "best_t_s": "7.625",
+  "frames": "40",
+  "pred_species": "Hippoglossoides platessoides",
+  "decision": "accepted",
+  "weight_g": "80.04556540176108",
+  "official_object": "28",
+  "official_species": "American plaice",
+  "match_observations": "40",
+  "same_object_duplicates": "0",
+  "verdict": "correct species"
  },
  {
   "entity": "E7",
-  "accepted": "accepted",
-  "weight_g": 78.20080331570232,
-  "best_t": 1.875,
-  "frames": 40,
-  "matches": [
-   [
-    [
-     "26",
-     "American plaice"
-    ],
-    39
-   ]
-  ],
-  "official_total_objects": 1,
-  "share_top": 1.0
+  "best_t_s": "1.875",
+  "frames": "40",
+  "pred_species": "Hippoglossoides platessoides",
+  "decision": "review",
+  "weight_g": "",
+  "official_object": "26",
+  "official_species": "American plaice",
+  "match_observations": "39",
+  "same_object_duplicates": "0",
+  "verdict": "correct species"
  },
  {
   "entity": "E8",
-  "accepted": "accepted",
-  "weight_g": null,
-  "best_t": 7.625,
-  "frames": 40,
-  "matches": [
-   [
-    [
-     "27",
-     "American plaice"
-    ],
-    40
-   ]
-  ],
-  "official_total_objects": 1,
-  "share_top": 1.0
- },
- {
-  "entity": "E12",
-  "accepted": "accepted",
-  "weight_g": 98.927474156638,
-  "best_t": 6.875,
-  "frames": 40,
-  "matches": [
-   [
-    [
-     "31",
-     "Common dab"
-    ],
-    32
-   ]
-  ],
-  "official_total_objects": 1,
-  "share_top": 1.0
+  "best_t_s": "7.625",
+  "frames": "40",
+  "pred_species": "Hippoglossoides platessoides",
+  "decision": "review",
+  "weight_g": "",
+  "official_object": "27",
+  "official_species": "American plaice",
+  "match_observations": "40",
+  "same_object_duplicates": "0",
+  "verdict": "correct species"
  },
  {
   "entity": "E13",
-  "accepted": "accepted",
-  "weight_g": 86.57566163143578,
-  "best_t": 8.875,
-  "frames": 35,
-  "matches": [
-   [
-    [
-     "32",
-     "Common dab"
-    ],
-    25
-   ]
-  ],
-  "official_total_objects": 1,
-  "share_top": 1.0
+  "best_t_s": "8.875",
+  "frames": "35",
+  "pred_species": "Hippoglossoides platessoides",
+  "decision": "review",
+  "weight_g": "",
+  "official_object": "32",
+  "official_species": "Common dab",
+  "match_observations": "25",
+  "same_object_duplicates": "0",
+  "verdict": "misclassified as American plaice (not accepted)"
  },
  {
   "entity": "E14",
-  "accepted": "accepted",
-  "weight_g": 76.55393060439786,
-  "best_t": 7.125,
-  "frames": 28,
-  "matches": [
-   [
-    [
-     "33",
-     "American plaice"
-    ],
-    17
-   ]
-  ],
-  "official_total_objects": 1,
-  "share_top": 1.0
+  "best_t_s": "7.125",
+  "frames": "28",
+  "pred_species": "Hippoglossoides platessoides",
+  "decision": "accepted",
+  "weight_g": "76.55393060439786",
+  "official_object": "33",
+  "official_species": "American plaice",
+  "match_observations": "17",
+  "same_object_duplicates": "0",
+  "verdict": "correct species"
  }
 ]

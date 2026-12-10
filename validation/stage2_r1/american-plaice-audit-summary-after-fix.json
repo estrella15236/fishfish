@@ -1,0 +1,38 @@
+{
+ "official_american_plaice_objects_in_window": 4,
+ "official_objects": [
+  "26",
+  "27",
+  "28",
+  "33"
+ ],
+ "accepted_entities": [
+  "E6",
+  "E14"
+ ],
+ "accepted_with_weight": [
+  "E6",
+  "E14"
+ ],
+ "correct_species_entities": [
+  "E6",
+  "E7",
+  "E8",
+  "E14"
+ ],
+ "misclassified_not_accepted": [
+  {
+   "entity": "E13",
+   "official_object": "32",
+   "official_species": "Common dab"
+  }
+ ],
+ "duplicate_entities": [],
+ "root_cause": "Browser fishvisFromLogits applied (logits-mean)/scale to coefficients that were already standardized/folded, i.e. double standardization. Test top1 on the same 639 logits was 15.1% in the browser formula vs 87.5% with raw logits. This produced high-confidence false American plaice on Common dab. Fixed by using raw logits (b + coef@logits); parity with Python is 5e-15.",
+ "after_fix": "Only E6/E14 are accepted American plaice, both correct. E7/E8 are correct but below threshold; E13 is a dab candidate predicted American plaice but review-only, no weight. No duplicate identity; no false American plaice weight.",
+ "evidence": [
+  "american-plaice-identity-after-fix.csv",
+  "home-fixed-identity-audit.csv",
+  "american-plaice-identity-before-fix.csv"
+ ]
+}

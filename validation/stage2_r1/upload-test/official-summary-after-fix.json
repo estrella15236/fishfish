@@ -1,0 +1,107 @@
+{
+ "video": "upload-test.mp4 (batch_04/run_01 840-919, 678x542, 8 fps, 10 s)",
+ "after_fix": {
+  "entities": 13,
+  "stable": 12,
+  "accepted": 3,
+  "weighed": 3,
+  "subtotalG": 785.286239392148,
+  "coverage": 0.23076923076923078,
+  "elapsedSeconds": 35.409,
+  "pendingReasons": {
+   "species_unknown": 5,
+   "species_not_accepted": 5
+  }
+ },
+ "official": {
+  "objects": 13,
+  "haddock": 8,
+  "atlantic_cod": 5
+ },
+ "identity": {
+  "matched_official_objects": 8,
+  "duplicates": 0,
+  "unmatched_model_entities": [
+   "E1",
+   "E7",
+   "E12",
+   "E13",
+   "E14"
+  ],
+  "missed_official_objects": [
+   {
+    "object": "21",
+    "species": "Haddock"
+   },
+   {
+    "object": "22",
+    "species": "Haddock"
+   },
+   {
+    "object": "31",
+    "species": "Haddock"
+   },
+   {
+    "object": "32",
+    "species": "Haddock"
+   },
+   {
+    "object": "35",
+    "species": "Atlantic cod"
+   }
+  ],
+  "misclassified_matched": [
+   {
+    "entity": "E6",
+    "pred": "Gadus morhua",
+    "official_object": "26",
+    "official_species": "Haddock"
+   }
+  ],
+  "species_correct_matched": 7,
+  "species_wrong_matched": 1
+ },
+ "accepted_weights": [
+  {
+   "entity": "E3",
+   "official_object": "25",
+   "official_species": "Haddock",
+   "weight_g": "340.16273871528216"
+  },
+  {
+   "entity": "E8",
+   "official_object": "30",
+   "official_species": "Haddock",
+   "weight_g": "124.50959423194473"
+  },
+  {
+   "entity": "E9",
+   "official_object": "28",
+   "official_species": "Haddock",
+   "weight_g": "320.61390644492104"
+  }
+ ],
+ "cod_rejected": [
+  {
+   "entity": "E2",
+   "official_object": "23",
+   "score": 0.9990100064935644
+  },
+  {
+   "entity": "E4",
+   "official_object": "29",
+   "score": 0.7666788455783671
+  },
+  {
+   "entity": "E5",
+   "official_object": "27",
+   "score": 0.6081492099256707
+  },
+  {
+   "entity": "E11",
+   "official_object": "24",
+   "score": 0.9965057383315009
+  }
+ ],
+ "verdict": "After the head fix: 3 correct Haddock accepted and weighed (785.3 g total); 4 correct cod top1 are rejected because the batch_03 validation has only 6 cod and no cod threshold reaches 95% precision (threshold remains 1.01); 1 cod prediction on a Haddock is rejected; 5 unknown entities have no valid observations. 8/13 official objects matched 1:1, 5 missed, 0 duplicate identity. No false weight."
+}
