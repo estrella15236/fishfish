@@ -8,6 +8,11 @@
 FishVIS 无逐鱼实称，上述是 LWR 估计；C 项仍缺“同视频逐鱼实称”。
 
 Stage2 文档：`docs/stage2_r1/report.md`、`reproduce.md`、`supported-inputs.md`、`demo.md`。  
+
+**阶段 2A 交互 Demo：`phase2-demo.html`**（首页导航“阶段2A Demo”）。  
+固定案例：41 秒官方窗口（源帧 760–1087）原 13 尾 **11/13 = 84.6%** 正确有效克重，0 错种、0 重复；新增 21、22、31、32。  
+Demo 包含观察/测量证据时间轴、逐鱼 crop 与决策链、同视频旧/新与 10 s/41 s 双维度比较、参数实验、六类图表、输入质量提示、四类案例，以及在页面内启动完整工作台分析。  
+证据包：`validation/phase2/demo-data.json`；自检：`validation/phase2/demo-check.json`（17/17）。
 Stage2 结果：`validation/stage2_r1/`。  
 回归：`node tools/upload-regressions.test.cjs .`、`node tools/stage2-r1.e2e.cjs --target local`。
 
@@ -43,6 +48,7 @@ python -m http.server 8773 --bind 127.0.0.1 --directory claude-track/site
 - `upload.html`：上传工作台；图片/视频、ArUco/手动两点/无尺度、逐帧检测、逐实体分析、实体 JSON/CSV 导出。
   新增“小目标 3×3 分块”选项（默认关闭，约 9× 检测耗时）；FishVIS/GRIIDC 公开样例按钮走同一 FishCore 入口。
   “估重域”可选 **通用场景** 或 **FDWE 固定传送带机位**：后者对上传的同域图片/视频使用 FDWE 线性头直接给出鱼种与重量；通用模式只对通过支持矩阵的鱼种自动接受，目前没有通用鱼种达到该门槛，因此保留候选。
+- `phase2-demo.html`：阶段 2A 交互 Demo；真实 41 秒证据、时间轴、比较、参数、图表、案例与页面内分析。
 - `upload-classic.html`：保留的旧版完整参数页（矩形/刻度尺/激光/本地标定等）。
 - 线上入口以 `index.html` 为准；上传页与经典页互链。
 
