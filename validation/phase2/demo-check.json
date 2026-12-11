@@ -5,7 +5,7 @@
       "id": "D01_data_loaded",
       "pass": true,
       "detail": {
-        "kpis": "B · 原 13 尾\n11/13\n84.6% · 错种 0 · 重复 0\nC · 全部个体\n14/21\n66.7% · 错种 0\n长度误差\n7.8 mm\nMAPE 2.6% · n=11\n热运行\n— s\n10 秒 · 41 秒 74.0 s",
+        "kpis": "B · 原 13 尾\n11/13\n84.6% · 错种 0 · 重复 0\nC · 全部个体\n14/21\n66.7% · 错种 0\n长度误差\n7.8 mm\nMAPE 2.6% · n=11\n热运行\n33.2 s\n10 秒 · 41 秒 74.0 s",
         "timeline": 13,
         "timeline10": 13,
         "chips": "code 3a0f5bc7\nbundle phase1-core-2026-12-10\ninput 2139eb76\nframes 760–1087\nconfig phase2A",
@@ -16,7 +16,7 @@
       "id": "D02_timeline_rows",
       "pass": true,
       "detail": {
-        "kpis": "B · 原 13 尾\n11/13\n84.6% · 错种 0 · 重复 0\nC · 全部个体\n14/21\n66.7% · 错种 0\n长度误差\n7.8 mm\nMAPE 2.6% · n=11\n热运行\n— s\n10 秒 · 41 秒 74.0 s",
+        "kpis": "B · 原 13 尾\n11/13\n84.6% · 错种 0 · 重复 0\nC · 全部个体\n14/21\n66.7% · 错种 0\n长度误差\n7.8 mm\nMAPE 2.6% · n=11\n热运行\n33.2 s\n10 秒 · 41 秒 74.0 s",
         "timeline": 13,
         "timeline10": 13,
         "chips": "code 3a0f5bc7\nbundle phase1-core-2026-12-10\ninput 2139eb76\nframes 760–1087\nconfig phase2A",

@@ -6,7 +6,7 @@ with Contents: Read and write from GITHUB_TOKEN or D:/fishfish/.github_token.
 It creates one commit on top of main containing the full local branch tree.
 The local git history remains intact; this is an upload fallback.
 """
-import os, sys, base64, subprocess, json, time
+import os, sys, base64, subprocess, json
 from pathlib import Path
 import httpx
 
@@ -31,35 +31,24 @@ if not TOKEN:
     sys.exit(2)
 H={'Authorization':f'Bearer {TOKEN}','Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}
 API='https://api.github.com'
-def request_retry(method,path,**kw):
-    last=None
-    for attempt in range(8):
-        try:
-            r=httpx.request(method,API+path,headers=H,timeout=30,**kw)
-            if r.status_code>=500:
-                last=r; print(method,path,r.status_code,'retry',attempt+1,flush=True); time.sleep(1+attempt); continue
-            return r
-        except Exception as e:
-            last=e; print(method,path,type(e).__name__,'retry',attempt+1,flush=True); time.sleep(1+attempt)
-    if isinstance(last,Exception): raise last
-    return last
 # Validate token and repository access before uploading anything.
-me=request_retry('GET','/user')
-if me.status_code!=200:
-    print('Token validation failed: /user HTTP',me.status_code,me.text[:200],flush=True); sys.exit(3)
-print('authenticated as',me.json().get('login'),flush=True)
-rr=request_retry('GET',f'/repos/{REPO}')
-if rr.status_code!=200:
-    print('Repository access failed: HTTP',rr.status_code,rr.text[:200],flush=True); sys.exit(3)
-print('repository access ok:',REPO,flush=True)
+try:
+    me=httpx.get(API+'/user',headers=H,timeout=30)
+    if me.status_code!=200:
+        print('Token validation failed: /user HTTP',me.status_code,me.text[:200],flush=True); sys.exit(3)
+    print('authenticated as',me.json().get('login'),flush=True)
+    rr=httpx.get(API+f'/repos/{REPO}',headers=H,timeout=30)
+    if rr.status_code!=200:
+        print('Repository access failed: HTTP',rr.status_code,rr.text[:200],flush=True); sys.exit(3)
+    print('repository access ok:',REPO,flush=True)
+except Exception as e:
+    print('Token check error:',type(e).__name__,str(e)[:200],flush=True); sys.exit(3)
 def gh(method,path,**kw):
-    r=request_retry(method,path,**kw)
+    r=httpx.request(method,API+path,headers=H,timeout=120,**kw)
     if r.status_code>=400:
         print(method,path,r.status_code,r.text[:500]); r.raise_for_status()
     return r.json()
-print('fetching base ref...',flush=True)
 base=gh('GET',f'/repos/{REPO}/git/ref/heads/main')['object']['sha']
-print('base',base,flush=True)
 base_commit=gh('GET',f'/repos/{REPO}/git/commits/{base}')
 base_tree=base_commit['tree']['sha']
 diff=subprocess.check_output(['git','diff','--name-status','main..round4-fixes'],cwd=SITE,text=True)
