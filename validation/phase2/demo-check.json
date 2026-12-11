@@ -8,7 +8,7 @@
         "kpis": "B · 原 13 尾\n11/13\n84.6% · 错种 0 · 重复 0\nC · 全部个体\n14/21\n66.7% · 错种 0\n长度误差\n7.8 mm\nMAPE 2.6% · n=11\n热运行\n— s\n10 秒 · 41 秒 74.0 s",
         "timeline": 13,
         "timeline10": 13,
-        "chips": "code 43ba4684\nbundle phase1-core-2026-12-10\ninput 2139eb76\nframes 760–1087\nconfig phase2A",
+        "chips": "code 09eb1f11\nbundle phase1-core-2026-12-10\ninput 2139eb76\nframes 760–1087\nconfig phase2A",
         "recovered": 4
       }
     },
@@ -19,7 +19,7 @@
         "kpis": "B · 原 13 尾\n11/13\n84.6% · 错种 0 · 重复 0\nC · 全部个体\n14/21\n66.7% · 错种 0\n长度误差\n7.8 mm\nMAPE 2.6% · n=11\n热运行\n— s\n10 秒 · 41 秒 74.0 s",
         "timeline": 13,
         "timeline10": 13,
-        "chips": "code 43ba4684\nbundle phase1-core-2026-12-10\ninput 2139eb76\nframes 760–1087\nconfig phase2A",
+        "chips": "code 09eb1f11\nbundle phase1-core-2026-12-10\ninput 2139eb76\nframes 760–1087\nconfig phase2A",
         "recovered": 4
       }
     },
@@ -99,7 +99,7 @@
     {
       "id": "D15_version_display",
       "pass": true,
-      "detail": "代码\n43ba4684f090\nBundle\nphase1-core-2026-12-10\n视频哈希\n6a3d9072139eb76fe821d118…\n标注哈希\n291cb80fd519d1f72b384b98…\n输入窗口\n760–108"
+      "detail": "代码\n09eb1f11a8e9\nBundle\nphase1-core-2026-12-10\n视频哈希\n6a3d9072139eb76fe821d118…\n标注哈希\n291cb80fd519d1f72b384b98…\n输入窗口\n760–108"
     },
     {
       "id": "D16_no_page_errors",

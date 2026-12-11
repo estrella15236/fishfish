@@ -1,55 +1,18 @@
 {
   "schemaVersion": "phase2-handoff-v1",
-  "generatedAt": "2026-12-11T04:34:05.010216+00:00",
+  "generatedAt": "2026-12-11T04:40:13.453409+00:00",
   "codeVersion": {
     "branch": "phase2a/coverage",
-    "commit": "43ba4684f090dc55fc292d2ec871d46ebe34d339",
+    "commit": "09eb1f11a8e93333b58660e0858c62c3cf7e505d",
     "dirty": true,
     "dirtyFiles": [
-      "configs/selected-pipeline.json",
-      "handoff/phase1.json",
-      "handoff/phase1.md",
-      "handoff/phase2.json",
-      "handoff/phase2.md",
-      "index.html",
-      "reports/phase1-checks.json",
-      "reports/phase1-comparison.md",
-      "reports/phase1-selected.json",
-      "reports/phase2-coverage.json",
-      "reports/phase2-coverage.md",
-      "runs/phase1/last-run.json",
-      "runs/phase1/logs/browser_sample.log",
-      "runs/phase1/logs/browser_upload.log",
-      "runs/phase1/logs/metrics.log",
-      "runs/phase1/logs/phase2_report.log",
-      "runs/phase1/logs/phase2_run41.log",
-      "runs/phase1/state.json",
-      "tools/phase2_report.py",
       "tools/push_branch_via_github_api.py",
-      "tools/run_demo_workflow.py",
-      "validation/phase1/browser-check.json",
-      "validation/phase1/browser-export.json",
-      "validation/phase1/data-check.json",
-      "validation/phase1/metrics.json",
-      "validation/phase1/upload-check.json",
-      "validation/phase1/upload-export.json",
-      "validation/phase2/evaluation.json",
-      "validation/phase2/run-10s-new.json",
-      "validation/phase2/run-41s-export.json",
-      "validation/phase2/run-41s.json",
-      "assets/phase2/",
-      "phase2-demo.html",
-      "runs/phase1/logs/demo_build.log",
-      "runs/phase1/logs/demo_check.log",
-      "tools/build_phase2_demo.py",
-      "tools/phase2-demo.test.cjs",
       "validation/phase2/demo-check.json",
-      "validation/phase2/demo-data.json",
-      "validation/phase2/evidence/"
+      "validation/phase2/demo-data.json"
     ],
-    "digest": "b9dc300bd18c8eadcddf811176344a952c7542cbd1f65109d36c7466607c9a99"
+    "digest": "4fd2a5e8fbbdf13c1c5ad78a6c3b3893ca8a8a96f57b565daf3a51f26438fd66"
   },
-  "baseCommit": "43ba4684f090dc55fc292d2ec871d46ebe34d339",
+  "baseCommit": "09eb1f11a8e93333b58660e0858c62c3cf7e505d",
   "commitNote": "The delivery commit is the commit containing handoff/phase2.json.",
   "entrypoint": "python tools/run_demo_workflow.py --phase coverage --resume",
   "input": {
@@ -854,7 +817,7 @@
           "kpis": "B · 原 13 尾\n11/13\n84.6% · 错种 0 · 重复 0\nC · 全部个体\n14/21\n66.7% · 错种 0\n长度误差\n7.8 mm\nMAPE 2.6% · n=11\n热运行\n— s\n10 秒 · 41 秒 74.0 s",
           "timeline": 13,
           "timeline10": 13,
-          "chips": "code 43ba4684\nbundle phase1-core-2026-12-10\ninput 2139eb76\nframes 760–1087\nconfig phase2A",
+          "chips": "code 09eb1f11\nbundle phase1-core-2026-12-10\ninput 2139eb76\nframes 760–1087\nconfig phase2A",
           "recovered": 4
         }
       },
@@ -865,7 +828,7 @@
           "kpis": "B · 原 13 尾\n11/13\n84.6% · 错种 0 · 重复 0\nC · 全部个体\n14/21\n66.7% · 错种 0\n长度误差\n7.8 mm\nMAPE 2.6% · n=11\n热运行\n— s\n10 秒 · 41 秒 74.0 s",
           "timeline": 13,
           "timeline10": 13,
-          "chips": "code 43ba4684\nbundle phase1-core-2026-12-10\ninput 2139eb76\nframes 760–1087\nconfig phase2A",
+          "chips": "code 09eb1f11\nbundle phase1-core-2026-12-10\ninput 2139eb76\nframes 760–1087\nconfig phase2A",
           "recovered": 4
         }
       },
@@ -945,7 +908,7 @@
       {
         "id": "D15_version_display",
         "pass": true,
-        "detail": "代码\n43ba4684f090\nBundle\nphase1-core-2026-12-10\n视频哈希\n6a3d9072139eb76fe821d118…\n标注哈希\n291cb80fd519d1f72b384b98…\n输入窗口\n760–108"
+        "detail": "代码\n09eb1f11a8e9\nBundle\nphase1-core-2026-12-10\n视频哈希\n6a3d9072139eb76fe821d118…\n标注哈希\n291cb80fd519d1f72b384b98…\n输入窗口\n760–108"
       },
       {
         "id": "D16_no_page_errors",
