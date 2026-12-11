@@ -1,8 +1,8 @@
 {
-  "bundleVersion": "stage2-r1.2-2026-12-10",
+  "bundleVersion": "phase1-core-2026-12-10",
   "classMapVersion": "fishial-cls-v9.2-labels-2026-12-08",
   "decisionThresholdVersion": "stage2-fishvis-per-class-2026-12-10",
-  "captureProfileVersion": "stage2-r1-2026-12-10",
+  "captureProfileVersion": "phase1-2026-12-10",
   "models": {
     "detector": {
       "modelId": "fishial-det-fp16",
@@ -128,10 +128,65 @@
     "codRechecker": {
       "modelId": "cod-haddock-rechecker-v1-2026-12-10",
       "path": "fishvis-cod-rechecker.js",
-      "sha256": "48ce9136b6dde394d52450487462001cc9c5784ef39e00f01dd8b68dac2a3c02",
-      "byteSize": 38982,
+      "sha256": "019ecf88dfcd2321e467ed9987259eb401b5da15ef0451628792988c8b25fa67",
+      "byteSize": 39205,
       "threshold": 0.9,
       "policy": "binary rechecker only when multiclass top1 is cod/haddock"
+    },
+    "speciesDecision": {
+      "modelId": "species-decision-v1",
+      "path": "species-decision.js",
+      "sha256": "7c51e70294f9419feb76f95050a6f98d84d7ca8a3703e6dae0309bf3a9e5d6c2",
+      "byteSize": 7802,
+      "kind": "decision-entry",
+      "policy": "human_override > FishVIS head(+cod rechecker) > FDWE head > general classifier"
+    },
+    "entityLedger": {
+      "modelId": "entity-ledger-v1",
+      "path": "entity-ledger.js",
+      "sha256": "6bc3e0f2d36e69fb804ddec6ff20c65c05e1a777feb55a6dc21c284fcb682460",
+      "byteSize": 7159,
+      "kind": "aggregation",
+      "policy": "tentative/experimental/pending separated; superseded tracklets excluded; departed confirmed kept"
+    },
+    "predictionInterval": {
+      "modelId": "prediction-interval-v1",
+      "path": "prediction-interval.js",
+      "sha256": "bdc4a197279c8a13354701c34ff2cef100695d9565be851e929b08543ec4c0e3",
+      "byteSize": 4349,
+      "kind": "interval",
+      "policy": "method selected by interval.method; split-conformal and gaussian-log"
+    },
+    "captureGeometry": {
+      "modelId": "capture-geometry-v1",
+      "path": "capture-geometry.js",
+      "sha256": "05a607c721567864df75dce5d38544878975bcf441b463344b9051adffa130ef",
+      "byteSize": 4960,
+      "kind": "scale-geometry",
+      "policy": "reference-resolution scale; explicit crop/rectification; binding key invalidation"
+    },
+    "captureProfiles": {
+      "modelId": "capture-profiles-phase1",
+      "path": "capture-profiles.js",
+      "sha256": "f373321068851e64d804a818522d85def5b561da76e6dae743ef9976be9ef319",
+      "byteSize": 3740,
+      "kind": "capture-profile",
+      "policy": "content-hash binding; no aspect-ratio auto-switch"
+    },
+    "captureManifest": {
+      "modelId": "capture-manifest-v1",
+      "path": "assets/demo-videos/capture-manifest.json",
+      "sha256": "bd38516cf435bcd10a6bd506bcac3607ce1ea59ce1733633e6859b84d052a1a2",
+      "byteSize": 3607,
+      "kind": "data-manifest"
+    },
+    "speciesSupport": {
+      "modelId": "species-support-generated",
+      "path": "species-support.js",
+      "sha256": "e10a8495f3c28010afd8a355e9f6948b660622830e433efbbb8857dada2e7109",
+      "byteSize": 7599,
+      "kind": "support-matrix",
+      "generatedBy": "tools/gen_species_support.py"
     }
   }
 }

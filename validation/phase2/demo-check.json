@@ -1,0 +1,165 @@
+{
+  "target": "http://127.0.0.1:8012/",
+  "checks": [
+    {
+      "id": "D01_data_loaded",
+      "pass": true,
+      "detail": {
+        "kpis": "B · 原 13 尾\n11/13\n84.6% · 错种 0 · 重复 0\nC · 全部个体\n14/21\n66.7% · 错种 0\n长度误差\n7.8 mm\nMAPE 2.6% · n=11\n热运行\n— s\n10 秒 · 41 秒 74.0 s",
+        "timeline": 13,
+        "timeline10": 13,
+        "chips": "code 3a0f5bc7\nbundle phase1-core-2026-12-10\ninput 2139eb76\nframes 760–1087\nconfig phase2A",
+        "recovered": 4
+      }
+    },
+    {
+      "id": "D02_timeline_rows",
+      "pass": true,
+      "detail": {
+        "kpis": "B · 原 13 尾\n11/13\n84.6% · 错种 0 · 重复 0\nC · 全部个体\n14/21\n66.7% · 错种 0\n长度误差\n7.8 mm\nMAPE 2.6% · n=11\n热运行\n— s\n10 秒 · 41 秒 74.0 s",
+        "timeline": 13,
+        "timeline10": 13,
+        "chips": "code 3a0f5bc7\nbundle phase1-core-2026-12-10\ninput 2139eb76\nframes 760–1087\nconfig phase2A",
+        "recovered": 4
+      }
+    },
+    {
+      "id": "D03_recovered_cards",
+      "pass": true,
+      "detail": 4
+    },
+    {
+      "id": "D04_evidence_detail",
+      "pass": true,
+      "detail": "AUTO / VALID"
+    },
+    {
+      "id": "D05_evidence_reasons",
+      "pass": true,
+      "detail": "无待确认原因"
+    },
+    {
+      "id": "D06_compare_same_video",
+      "pass": true,
+      "detail": "旧方法 10S\n7/13\n53.8%\n新方法 10S\n7/13\n53.8%\n新增正确个体\n0\n无\n错种 / 重复\n0 / 0\n长度 MAPE 2.6%"
+    },
+    {
+      "id": "D07_compare_time",
+      "pass": true,
+      "detail": "新方法 10S\n7/13\n53.8%\n新方法 41S\n11/13\n84.6%\n新增正确个体\n4\n21, 22, 31, 32\n错种 / 重复\n0 / 0\n长度 "
+    },
+    {
+      "id": "D08_param_threshold_recompute",
+      "pass": true,
+      "detail": "B 正确覆盖 11/13 84.6% 错种计重 1 目标 0 状态/重量变化 1 与自动结果比较 当前测量帧数 1 手动配置"
+    },
+    {
+      "id": "D09_param_restore",
+      "pass": true,
+      "detail": {
+        "state": "推荐配置",
+        "frames": "1",
+        "cod": "0.9"
+      }
+    },
+    {
+      "id": "D10_param_frames_candidate",
+      "pass": true,
+      "detail": "该候选来自实际重新推理：B 11/13，C 14/21，长度 MAPE 2.5%，耗时 92.2 s。"
+    },
+    {
+      "id": "D11_charts",
+      "pass": true,
+      "detail": {
+        "frames": 13,
+        "scatter": 11,
+        "weight": 17,
+        "timing": 8,
+        "threshold": 2
+      }
+    },
+    {
+      "id": "D12_export_json_csv",
+      "pass": true,
+      "detail": {
+        "id": "E18",
+        "csvLen": 526
+      }
+    },
+    {
+      "id": "D13_quality_guidance",
+      "pass": true,
+      "detail": 21
+    },
+    {
+      "id": "D14_selfcheck",
+      "pass": true,
+      "detail": "检查\t状态\t细节 | data_loaded\tPASS\tdemo-data / evaluation / run loaded | report_loaded\tPASS\tphase2 report loaded | B_count\tPASS\t11 == 11"
+    },
+    {
+      "id": "D15_version_display",
+      "pass": true,
+      "detail": "代码\n3a0f5bc76cab\nBundle\nphase1-core-2026-12-10\n视频哈希\n6a3d9072139eb76fe821d118…\n标注哈希\n291cb80fd519d1f72b384b98…\n输入窗口\n760–108"
+    },
+    {
+      "id": "D16_no_page_errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "D17_full_analysis_from_page",
+      "pass": true,
+      "detail": {
+        "frames": 82,
+        "entities": 22,
+        "observedEntityCount": 22,
+        "confirmedIdentityCount": 22,
+        "tentativeEntityCount": 0,
+        "validWeightCount": 15,
+        "experimentalWeightCount": 0,
+        "pendingEntityCount": 7,
+        "pendingWeightCount": 7,
+        "confirmedEntityCount": 22,
+        "weighedEntityCount": 15,
+        "weighed": 15,
+        "pending": 7,
+        "excludedTrackletCount": 0,
+        "duplicateEntityCount": 0,
+        "duplicateEntityIds": [],
+        "validSubtotalG": 4178.312702440112,
+        "experimentalSubtotalG": null,
+        "tentativeEstimates": [],
+        "tentativeEstimateCount": 0,
+        "subtotal": 4178.312702440112,
+        "estimatedSubtotalG": 4178.312702440112,
+        "completeTotalG": null,
+        "complete": null,
+        "estimatedTotalG": null,
+        "observedWeightCoverage": 0.6818181818181818,
+        "confirmedWeightCoverage": 0.6818181818181818,
+        "completeReasons": [
+          "pending_weights_present",
+          "confirmed_identity_without_valid_weight"
+        ],
+        "status": "partial",
+        "pendingReasons": {
+          "species_not_accepted": 4,
+          "geometry_blocked": 3
+        },
+        "experimentalReasons": {},
+        "countSemantics": "individuals_seen_in_range",
+        "oncePerIdentity": true,
+        "tracksFound": 22,
+        "stableEntities": 22,
+        "acceptedSpecies": 15,
+        "eligibleEntities": 22,
+        "weighedEntities": 15,
+        "experimentalEntities": 0,
+        "subtotalG": 4178.312702440112,
+        "unresolvedIds": 7
+      }
+    }
+  ],
+  "allPassed": true,
+  "errors": []
+}

@@ -1,0 +1,239 @@
+{
+  "schemaVersion": "fishfish-selected-pipeline-v1",
+  "phase": 1,
+  "frozenAt": "2026-12-11T04:26:46.257970+00:00",
+  "codeVersion": {
+    "branch": "phase2a/coverage",
+    "commit": "43ba4684f090dc55fc292d2ec871d46ebe34d339",
+    "workingTreeDirty": true,
+    "dirtyFiles": [
+      "index.html",
+      "reports/phase1-checks.json",
+      "runs/phase1/logs/browser_sample.log",
+      "runs/phase1/logs/browser_upload.log",
+      "runs/phase1/logs/metrics.log",
+      "runs/phase1/logs/report.log",
+      "runs/phase1/state.json",
+      "tools/phase2_report.py",
+      "tools/push_branch_via_github_api.py",
+      "tools/run_demo_workflow.py",
+      "validation/phase1/browser-check.json",
+      "validation/phase1/browser-export.json",
+      "validation/phase1/data-check.json",
+      "validation/phase1/metrics.json",
+      "validation/phase1/upload-check.json",
+      "validation/phase1/upload-export.json",
+      "assets/phase2/",
+      "phase2-demo.html",
+      "tools/build_phase2_demo.py",
+      "tools/phase2-demo.test.cjs",
+      "validation/phase2/demo-check.json",
+      "validation/phase2/demo-data.json",
+      "validation/phase2/evidence/"
+    ],
+    "workingTreeDigest": "0d6639cbdc1844d3b022b0092aa55654e703ed082c417280dab269de566d7e02"
+  },
+  "bundleVersion": "phase1-core-2026-12-10",
+  "capture": {
+    "binding": "content_hash_manifest",
+    "manifest": "assets/demo-videos/capture-manifest.json",
+    "profile": "fishvis-v102-rectified",
+    "referenceWidth": 678,
+    "referenceHeight": 542,
+    "lengthScale": "feret_px * (referenceWidth / frameWidth) * mm_per_feret_px",
+    "mmPerFeretPx": 1.573971825003355,
+    "invalidation": "profileId + rectificationId + reference resolution + calibration revision + length model version"
+  },
+  "detection": {
+    "native": "fishvis-det-r5",
+    "input": 640,
+    "confidence": 0.25,
+    "nmsIoU": 0.45,
+    "fallback": "fishial-det-fp16",
+    "segmentation": "fishial-seg-fp16 (416)"
+  },
+  "tracking": {
+    "sampling": "<=20 s: 4 fps; >20 s: 2 fps; cap 240 frames",
+    "association": "motion prediction + global one-to-one",
+    "confirmHits": 3,
+    "lostToleranceSec": 3.0,
+    "matchIoU": 0.05,
+    "merge": {
+      "fragmentConfirmHits": 3,
+      "sameFrameIoU": 0.55,
+      "maxTimeGapSec": 0.75
+    }
+  },
+  "species": {
+    "decisionOrder": [
+      "human_override",
+      "fishvis_head(+cod_rechecker)",
+      "fdwe_head",
+      "general_classifier"
+    ],
+    "head": "fishvis-head-stage2-2026-12-10",
+    "headFormula": "z = bias + coef @ raw_logits; softmax; no re-standardization",
+    "classThresholds": "per class from fishvis-heads.js (val precision >= 0.95)",
+    "codRechecker": {
+      "model": "cod-haddock-rechecker-v1-2026-12-10",
+      "threshold": 0.9,
+      "formula": "sigmoid(bias + coef @ ((logits-mean)/scale))"
+    },
+    "aggregation": {
+      "frames": 5,
+      "minSpacingSec": 0.5,
+      "method": "logit_mean"
+    },
+    "statusText": "derived from the same decisions as detail and export"
+  },
+  "measurement": {
+    "frames": 3,
+    "minSpacingSec": 0.5,
+    "selection": "highest detection score with time spread",
+    "aggregation": "median of valid feret lengths",
+    "qualityGate": "mask boundary/edge/overlap blocks length; detection/tracking/classification remain separate",
+    "validation": "3 vs 5 vs 1 frame comparison blocked by one-frame-per-individual cached logits; current 3-frame choice is a deployment policy pending independent per-frame data"
+  },
+  "weights": {
+    "routeFixedView": "length_weight (LWR) from fixed-view length",
+    "routeDirect": "fixed-camera direct regression (FDWE only, profile validated)",
+    "intervals": {
+      "method": "gaussian_log for LWR/direct",
+      "splitConformal": "FDWE where interval.method=split_conformal",
+      "nominalCoverage": 0.9,
+      "metadata": [
+        "method",
+        "nominalCoverage",
+        "calibrationSplit",
+        "modelVersion",
+        "calibrationVersion"
+      ]
+    }
+  },
+  "ledger": {
+    "observed": "unique non-superseded entities, including confirmed departed fish",
+    "tentative": "visible but excluded from formal subtotal and complete total",
+    "validSubtotal": "valid weights on confirmed identities only",
+    "experimental": "reported separately, excluded from complete total",
+    "completeRequires": [
+      "analysisComplete",
+      "no tentative",
+      "no pending",
+      "valid weight for every confirmed identity",
+      "frames>1"
+    ],
+    "nullVsZero": "null = not established; 0 is a real weight"
+  },
+  "targets": {
+    "acceptedPrecision": 0.95,
+    "correctAcceptanceCoverage": 0.8,
+    "observedWeightCoverage": 0.8,
+    "hotRuntimeSec": 60,
+    "cacheUpdateMs": 500
+  },
+  "achieved": {
+    "acceptedPrecision": 1.0,
+    "acceptedPrecisionCiLower": 0.6518363448688391,
+    "correctAcceptanceCoverage": 0.5384615384615384,
+    "groundTruthWeightCoverage": 0.5384615384615384,
+    "runtimeSec": 33.2
+  },
+  "knownLimits": [
+    "5 of 13 official objects never have a full fish body inside this 10 s clip; they remain geometry-blocked, not measured.",
+    "The extended 30 s clip yields 12 valid weights but contains additional individuals and has no audited per-object mapping; it is a candidate, not the selected pipeline.",
+    "Accepted precision point estimate is 7/7, but n=7 gives a one-sided 95% exact lower bound of about 0.65; the 95% target is not proven.",
+    "Weight accuracy for this clip cannot be computed (no per-fish weights). Killifish 17 independent weights are reported separately.",
+    "The direct camera regression and partial-visible branch were not selected without independent validation."
+  ],
+  "phase2": {
+    "frozenAt": "2026-12-11T04:42:25.837154+00:00",
+    "input": {
+      "video": {
+        "path": "D:\\fishfish\\validation-data\\fishvis\\phase2\\fishvis-b04-760-1087.webm",
+        "sha256": "6a3d9072139eb76fe821d1189db284f05b45ecbdd7963f2bcf9b055a8c2af10f",
+        "byteSize": 15201570,
+        "width": 678,
+        "height": 542,
+        "fps": 8.0,
+        "sourceFrameStart": 760,
+        "sourceFrameEnd": 1087,
+        "frames": 328,
+        "durationSec": 41.0,
+        "timeToSourceFrame": "sourceFrame = 760 + round(t * 8.0)"
+      },
+      "annotations": {
+        "path": "D:\\fishfish\\validation-data\\fishvis\\phase2\\annotations-760-1087.json",
+        "sha256": "291cb80fd519d1f72b384b98be1124d2fc617cea4a234362acd61763ac4e4da1",
+        "member": "rectified/20231213-batch_04-run_01-no_occlusion/annotations.xml",
+        "memberSha256": "b6cb3d48b764aae7faa7da362d30e3b88f9d3fdf9047100aa922f7af25e9c247",
+        "lengthMeaning": "Total length (mm)",
+        "weightInformation": "No"
+      },
+      "sourceFrames": [
+        760,
+        1087
+      ],
+      "fps": 8,
+      "resolution": [
+        678,
+        542
+      ]
+    },
+    "measurement": {
+      "frames": 1,
+      "selection": "trajectory-stratified highest-quality frame",
+      "overlapGate": 0.3,
+      "fullMarginPx10": 10
+    },
+    "species": {
+      "codThreshold": 0.9,
+      "haddockThreshold": 0.2,
+      "haddockOverrideHeadProb": 0.9
+    },
+    "results": {
+      "A_old": {
+        "correct": 7,
+        "objects": 13,
+        "coverage": 0.5384615384615384,
+        "subtotalG": 2232.398460002479
+      },
+      "A_new": {
+        "correct": 7,
+        "objects": 13,
+        "coverage": 0.5384615384615384,
+        "subtotalG": 2232.7119541120546
+      },
+      "B": {
+        "correct": 11,
+        "objects": 13,
+        "coverage": 0.8461538461538461,
+        "subtotalG": 3254.204456091612
+      },
+      "C": {
+        "correct": 14,
+        "objects": 21,
+        "coverage": 0.6666666666666666
+      },
+      "lengthMape": 0.025557685179593625,
+      "lengthMaeMm": 7.785190210331587
+    },
+    "recoveredObjects": [
+      "21",
+      "22",
+      "31",
+      "32"
+    ],
+    "selectedCandidate": {
+      "B": 11,
+      "C": 14,
+      "Bcoverage": 0.8461538461538461,
+      "Ccoverage": 0.6666666666666666,
+      "lengthMaeMm": 7.785190210331587,
+      "lengthMape": 0.025557685179593625,
+      "runtimeSec": 71.6,
+      "wrongSpeciesWeights": 0,
+      "duplicates": 0,
+      "source": "validation/phase2/candidates/measure1/evaluation.json"
+    }
+  }
+}

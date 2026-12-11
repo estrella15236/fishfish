@@ -1,0 +1,203 @@
+{
+  "status": "blocked_single_frame_per_individual",
+  "maxFramesPerIndividual": 1,
+  "dataset": "FishVIS v1.02 per-frame logits (639), official boxes",
+  "units": "individual (grouped by run + object_id)",
+  "splitProtocol": "val batch_03 selects; test batch_04 evaluated once",
+  "qualityFeatures": [
+    "bbox area",
+    "border distance / completeness",
+    "bbox aspect"
+  ],
+  "missingQualityFeatures": [
+    "sharpness",
+    "occlusion mask",
+    "pose"
+  ],
+  "val": [
+    {
+      "n": 356,
+      "framesPerIndividual": 1.0,
+      "accepted": 94,
+      "precision": 0.925531914893617,
+      "coverage": 0.2640449438202247,
+      "top1": 0.6882022471910112,
+      "correctAccepted": 87,
+      "falseAccepted": 7,
+      "strategy": "first5",
+      "aggregation": "logit_mean"
+    },
+    {
+      "n": 356,
+      "framesPerIndividual": 1.0,
+      "accepted": 94,
+      "precision": 0.925531914893617,
+      "coverage": 0.2640449438202247,
+      "top1": 0.6882022471910112,
+      "correctAccepted": 87,
+      "falseAccepted": 7,
+      "strategy": "first5",
+      "aggregation": "prob_mean"
+    },
+    {
+      "n": 356,
+      "framesPerIndividual": 1.0,
+      "accepted": 94,
+      "precision": 0.925531914893617,
+      "coverage": 0.2640449438202247,
+      "top1": 0.6882022471910112,
+      "correctAccepted": 87,
+      "falseAccepted": 7,
+      "strategy": "first5",
+      "aggregation": "quality_prob"
+    },
+    {
+      "n": 356,
+      "framesPerIndividual": 1.0,
+      "accepted": 343,
+      "precision": 0.7084548104956269,
+      "coverage": 0.9634831460674157,
+      "top1": 0.6882022471910112,
+      "correctAccepted": 243,
+      "falseAccepted": 100,
+      "strategy": "first5",
+      "aggregation": "majority"
+    },
+    {
+      "n": 356,
+      "framesPerIndividual": 1.0,
+      "accepted": 94,
+      "precision": 0.925531914893617,
+      "coverage": 0.2640449438202247,
+      "top1": 0.6882022471910112,
+      "correctAccepted": 87,
+      "falseAccepted": 7,
+      "strategy": "quality3",
+      "aggregation": "logit_mean"
+    },
+    {
+      "n": 356,
+      "framesPerIndividual": 1.0,
+      "accepted": 94,
+      "precision": 0.925531914893617,
+      "coverage": 0.2640449438202247,
+      "top1": 0.6882022471910112,
+      "correctAccepted": 87,
+      "falseAccepted": 7,
+      "strategy": "quality3",
+      "aggregation": "prob_mean"
+    },
+    {
+      "n": 356,
+      "framesPerIndividual": 1.0,
+      "accepted": 94,
+      "precision": 0.925531914893617,
+      "coverage": 0.2640449438202247,
+      "top1": 0.6882022471910112,
+      "correctAccepted": 87,
+      "falseAccepted": 7,
+      "strategy": "quality3",
+      "aggregation": "quality_prob"
+    },
+    {
+      "n": 356,
+      "framesPerIndividual": 1.0,
+      "accepted": 343,
+      "precision": 0.7084548104956269,
+      "coverage": 0.9634831460674157,
+      "top1": 0.6882022471910112,
+      "correctAccepted": 243,
+      "falseAccepted": 100,
+      "strategy": "quality3",
+      "aggregation": "majority"
+    },
+    {
+      "n": 356,
+      "framesPerIndividual": 1.0,
+      "accepted": 94,
+      "precision": 0.925531914893617,
+      "coverage": 0.2640449438202247,
+      "top1": 0.6882022471910112,
+      "correctAccepted": 87,
+      "falseAccepted": 7,
+      "strategy": "quality5",
+      "aggregation": "logit_mean"
+    },
+    {
+      "n": 356,
+      "framesPerIndividual": 1.0,
+      "accepted": 94,
+      "precision": 0.925531914893617,
+      "coverage": 0.2640449438202247,
+      "top1": 0.6882022471910112,
+      "correctAccepted": 87,
+      "falseAccepted": 7,
+      "strategy": "quality5",
+      "aggregation": "prob_mean"
+    },
+    {
+      "n": 356,
+      "framesPerIndividual": 1.0,
+      "accepted": 94,
+      "precision": 0.925531914893617,
+      "coverage": 0.2640449438202247,
+      "top1": 0.6882022471910112,
+      "correctAccepted": 87,
+      "falseAccepted": 7,
+      "strategy": "quality5",
+      "aggregation": "quality_prob"
+    },
+    {
+      "n": 356,
+      "framesPerIndividual": 1.0,
+      "accepted": 343,
+      "precision": 0.7084548104956269,
+      "coverage": 0.9634831460674157,
+      "top1": 0.6882022471910112,
+      "correctAccepted": 243,
+      "falseAccepted": 100,
+      "strategy": "quality5",
+      "aggregation": "majority"
+    }
+  ],
+  "selectionRule": "max coverage with val accepted precision >= 0.95; tie by top1",
+  "chosen": {
+    "n": 356,
+    "framesPerIndividual": 1.0,
+    "accepted": 94,
+    "precision": 0.925531914893617,
+    "coverage": 0.2640449438202247,
+    "top1": 0.6882022471910112,
+    "correctAccepted": 87,
+    "falseAccepted": 7,
+    "strategy": "first5",
+    "aggregation": "logit_mean"
+  },
+  "testOnce": {
+    "n": 392,
+    "framesPerIndividual": 1.0,
+    "accepted": 270,
+    "precision": 0.9481481481481482,
+    "coverage": 0.6887755102040817,
+    "top1": 0.8571428571428571,
+    "correctAccepted": 256,
+    "falseAccepted": 14
+  },
+  "testBaselineFirst5LogitMean": {
+    "n": 392,
+    "framesPerIndividual": 1.0,
+    "accepted": 270,
+    "precision": 0.9481481481481482,
+    "coverage": 0.6887755102040817,
+    "top1": 0.8571428571428571,
+    "correctAccepted": 256,
+    "falseAccepted": 14
+  },
+  "deltaTest": {
+    "precision": 0.0,
+    "coverage": 0.0,
+    "top1": 0.0,
+    "framesPerIndividual": 0.0
+  },
+  "note": "The cached logits contain exactly one frame per individual, so first-3/first-5 quality strategies cannot be compared on independent data. The exported table is therefore a single-frame baseline only; multi-frame aggregation stays a deployment choice pending per-frame crops/logits. It does not include detector/tracker losses and cannot replace the full deployment report."
+}

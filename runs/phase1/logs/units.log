@@ -1,0 +1,31 @@
+{
+  "allPassed": true,
+  "cases": [
+    "B01_pipeline_loads_and_reports_classifier_failure",
+    "B02_quality_check_uses_actual_index",
+    "B03_blocked_measurement_has_no_weight",
+    "B04_all_blocked_frames_not_aggregated",
+    "B05_scale_revision_invalidates_derived_values",
+    "B06_manual_species_recomputes_total",
+    "B07_seek_restores_matching_frame",
+    "direct_weight_grams_and_experimental",
+    "species_acceptance_independent_of_lwr",
+    "B08_time_based_frame_scheduler",
+    "B09_direct_weight_without_physical_scale",
+    "B10_observation_level_calibration",
+    "B11_summary_unique_active_entities",
+    "B12_two_simultaneous_fish_two_entities",
+    "B13_model_manifest_versions_and_hashes",
+    "P1A_unified_species_decision_fishvis_wins",
+    "P1B_tentative_estimate_not_in_formal_total",
+    "P1B_experimental_separate_from_valid",
+    "P1B_merge_tracklets_single_identity",
+    "P1B_confirmed_departed_entity_retained",
+    "P1B_zero_weight_is_preserved",
+    "P1C_resolution_invariant_scale",
+    "P1D_interval_methods_and_metadata",
+    "P1E_evidence_times_real",
+    "P1E_time_offset_and_analysis_range",
+    "P1F_model_class_support_consistency"
+  ]
+}

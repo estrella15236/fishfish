@@ -1,0 +1,2537 @@
+{
+  "target": "http://127.0.0.1:8010/",
+  "elapsedSec": 141.3,
+  "loaded": {
+    "title": "fishvis-multispecies-10s.mp4",
+    "domain": "fishvis",
+    "capture": {
+      "source": "content_hash_manifest",
+      "videoId": "fishvis-b02-840-10s",
+      "contentHash": "sha256:0671e1ef18e6545db967d3ad9fe0729ee14bb9ecd51a4ccfcea03d4f0d7f0e79",
+      "profileId": "fishvis-v102-rectified",
+      "split": "dev_demo",
+      "captureSession": "fishvis-v102-run01-batch04-840-919",
+      "annotationSource": "FishVIS official annotations (13 objects in window)",
+      "matched": true
+    },
+    "dimensions": [
+      678,
+      542
+    ]
+  },
+  "status": "整段完成：已发现 18 · 已确认 16 · 有效估重 5 · 实验性 0 · 待确认 11；处理 39/40 帧（4.0 fps）",
+  "speciesStatus": "FishVIS 目标域头：5/18 自动接受，7 候选，6 未知（fishvis_head+cod_rechecker×3, fishvis_head×2）；当前帧状态条、逐鱼详情与导出读取同一决定。",
+  "summary": {
+    "frames": 39,
+    "entities": 18,
+    "observedEntityCount": 18,
+    "confirmedIdentityCount": 16,
+    "tentativeEntityCount": 2,
+    "validWeightCount": 5,
+    "experimentalWeightCount": 0,
+    "pendingEntityCount": 11,
+    "pendingWeightCount": 11,
+    "confirmedEntityCount": 16,
+    "weighedEntityCount": 5,
+    "weighed": 5,
+    "pending": 11,
+    "excludedTrackletCount": 0,
+    "duplicateEntityCount": 0,
+    "duplicateEntityIds": [],
+    "validSubtotalG": 906.9783197441218,
+    "experimentalSubtotalG": null,
+    "tentativeEstimates": [],
+    "tentativeEstimateCount": 0,
+    "subtotal": 906.9783197441218,
+    "estimatedSubtotalG": 906.9783197441218,
+    "completeTotalG": null,
+    "complete": null,
+    "estimatedTotalG": null,
+    "observedWeightCoverage": 0.2777777777777778,
+    "confirmedWeightCoverage": 0.3125,
+    "completeReasons": [
+      "analysis_range_incomplete",
+      "tentative_identities_present",
+      "pending_weights_present",
+      "confirmed_identity_without_valid_weight"
+    ],
+    "status": "partial",
+    "pendingReasons": {
+      "species_not_accepted": 7,
+      "geometry_blocked": 5,
+      "species_unknown": 1
+    },
+    "experimentalReasons": {},
+    "countSemantics": "individuals_seen_in_range",
+    "oncePerIdentity": true
+  },
+  "run": {
+    "runId": "run-mxihcswu",
+    "sourceKey": "fishvis-multispecies-10s.mp4|3082838|1796962959331",
+    "pipelineVersion": "phase1-core-v1",
+    "policyVersion": "r5-time-v1",
+    "captureProfileId": "fishvis-v102-rectified",
+    "captureProfile": {
+      "profileId": "fishvis-v102-rectified",
+      "label": "FishVIS v1.02 矩形校正俯拍（2MP rectified）",
+      "referenceWidth": 678,
+      "referenceHeight": 542,
+      "rectificationId": "fishvis-v102-2mp-rectified",
+      "viewDefinition": "俯拍校正托盘，固定机位；鱼体完整入画时测量鱼体端点",
+      "cropDefinition": null,
+      "calibrationSource": "fixed_view_ratio_model",
+      "modelVersion": "fishvis-length-l0-2026-12-10",
+      "speciesScope": [
+        "Pleuronectes platessa",
+        "Merlangius merlangus",
+        "Gadus morhua",
+        "Limanda limanda",
+        "Melanogrammus aeglefinus",
+        "Platichthys flesus",
+        "Hippoglossoides platessoides",
+        "Nephrops norvegicus",
+        "Merluccius merluccius",
+        "Clupea harengus"
+      ],
+      "lengthModel": "fishvis-length-l0-2026-12-10",
+      "directWeight": null,
+      "validated": true,
+      "autoAccept": true
+    },
+    "captureBinding": {
+      "source": "content_hash_manifest",
+      "videoId": "fishvis-b02-840-10s",
+      "contentHash": "sha256:0671e1ef18e6545db967d3ad9fe0729ee14bb9ecd51a4ccfcea03d4f0d7f0e79",
+      "profileId": "fishvis-v102-rectified",
+      "split": "dev_demo",
+      "captureSession": "fishvis-v102-run01-batch04-840-919",
+      "annotationSource": "FishVIS official annotations (13 objects in window)",
+      "matched": true
+    },
+    "modelDomain": "fishvis",
+    "originalFps": null,
+    "trackingFps": 4,
+    "samplingPolicy": "range:0.0-10.0;dur<=20s:4fps;long:2fps;cap=240",
+    "rangeSec": [
+      0,
+      10
+    ],
+    "timeOffsetSec": 0,
+    "fullVideoDurationSec": 10,
+    "analysisComplete": false,
+    "framesPlanned": 40,
+    "framesProcessed": 39,
+    "rejectedFrames": [
+      {
+        "tRequested": 5.625,
+        "tActual": 5.625,
+        "reason": "decode_incomplete"
+      }
+    ],
+    "inputSha256": "sha256:0671e1ef18e6545db967d3ad9fe0729ee14bb9ecd51a4ccfcea03d4f0d7f0e79",
+    "configSource": {
+      "captureProfiles": "capture-profiles.js@fishvis-v102-rectified",
+      "captureBinding": "content_hash_manifest",
+      "speciesHead": "fishvis-head-stage2-2026-12-10",
+      "codRechecker": "cod-haddock-rechecker-v2-2026-12-11",
+      "lengthModel": "fishvis-length-l0-2026-12-10",
+      "decisionModule": "species-decision.js",
+      "ledgerModule": "entity-ledger.js"
+    },
+    "startedAt": "2026-12-11T04:22:49.178Z",
+    "finishedAt": "2026-12-11T04:24:58.032Z",
+    "modelBundleVersion": "phase1-core-2026-12-10",
+    "modelHashes": {
+      "detector": "bac50ca077f3c3ad9e63d7a18748a7cd4f09cbee85cac2732a1f05c8c0f0057c",
+      "segmenter": "7bdbdd6c9c7c77a2394f0392cf8be096a2210a8dbf716e59063bbbfa9c095050",
+      "classifier": "3d5d0340cf1334cd1a8d3f1d5c4ee10cd368d7d354f513270bfac180bd094e49",
+      "fishvisDetector": "3213bfe205867840d367e028ed9d13f079a057a20d22ab0f64393a89e2f63851",
+      "fishvisHead": "cb4d502e2c54d16b214e3cfa1927f5608b6c9934b3b7abe8b270a92a9ba7adf9",
+      "fishvisLength": "52648679d511078c54b5522c91cdf3695ef7f46e77effa811dc3173c2673dab4",
+      "codRechecker": "019ecf88dfcd2321e467ed9987259eb401b5da15ef0451628792988c8b25fa67",
+      "speciesDecision": "7c51e70294f9419feb76f95050a6f98d84d7ca8a3703e6dae0309bf3a9e5d6c2",
+      "entityLedger": "6bc3e0f2d36e69fb804ddec6ff20c65c05e1a777feb55a6dc21c284fcb682460",
+      "predictionInterval": "bdc4a197279c8a13354701c34ff2cef100695d9565be851e929b08543ec4c0e3",
+      "captureGeometry": "05a607c721567864df75dce5d38544878975bcf441b463344b9051adffa130ef",
+      "captureProfiles": "f373321068851e64d804a818522d85def5b561da76e6dae743ef9976be9ef319",
+      "captureManifest": "bd38516cf435bcd10a6bd506bcac3607ce1ea59ce1733633e6859b84d052a1a2",
+      "speciesSupport": "e10a8495f3c28010afd8a355e9f6948b660622830e433efbbb8857dada2e7109"
+    },
+    "executionProvider": "wasm/webgpu",
+    "timing": {
+      "modelLoadMs": 8177,
+      "decodeMs": 17754,
+      "detectMs": 32459,
+      "scaleMs": 35,
+      "trackMs": 10,
+      "classifyMs": 56293,
+      "segmentMs": 22192,
+      "measureMs": 39,
+      "aggregateMs": 0
+    }
+  },
+  "capture": {
+    "source": "content_hash_manifest",
+    "videoId": "fishvis-b02-840-10s",
+    "contentHash": "sha256:0671e1ef18e6545db967d3ad9fe0729ee14bb9ecd51a4ccfcea03d4f0d7f0e79",
+    "profileId": "fishvis-v102-rectified",
+    "split": "dev_demo",
+    "captureSession": "fishvis-v102-run01-batch04-840-919",
+    "annotationSource": "FishVIS official annotations (13 objects in window)",
+    "matched": true
+  },
+  "captureProfile": {
+    "profileId": "fishvis-v102-rectified",
+    "label": "FishVIS v1.02 矩形校正俯拍（2MP rectified）",
+    "referenceWidth": 678,
+    "referenceHeight": 542,
+    "rectificationId": "fishvis-v102-2mp-rectified",
+    "viewDefinition": "俯拍校正托盘，固定机位；鱼体完整入画时测量鱼体端点",
+    "cropDefinition": null,
+    "calibrationSource": "fixed_view_ratio_model",
+    "modelVersion": "fishvis-length-l0-2026-12-10",
+    "speciesScope": [
+      "Pleuronectes platessa",
+      "Merlangius merlangus",
+      "Gadus morhua",
+      "Limanda limanda",
+      "Melanogrammus aeglefinus",
+      "Platichthys flesus",
+      "Hippoglossoides platessoides",
+      "Nephrops norvegicus",
+      "Merluccius merluccius",
+      "Clupea harengus"
+    ],
+    "lengthModel": "fishvis-length-l0-2026-12-10",
+    "directWeight": null,
+    "validated": true,
+    "autoAccept": true
+  },
+  "oneX": 157.3971825003355,
+  "twoX": 157.3971825003355,
+  "entities": [
+    {
+      "entityId": "E1",
+      "species": "Limanda limanda",
+      "speciesDecision": {
+        "scientificName": "Limanda limanda",
+        "commonName": "Common dab",
+        "accepted": false,
+        "decision": "review",
+        "score": 0.7856601319735581,
+        "threshold": 0.9606153846153846,
+        "scoreMeaning": "raw_softmax",
+        "source": "fishvis_head",
+        "modelVersion": "fishvis-head-stage2-2026-12-10",
+        "reason": "fishvis_below_threshold",
+        "codProb": null,
+        "topK": [
+          {
+            "scientificName": "Seriola dumerili",
+            "commonName": null,
+            "prob": 0.05961121805012226
+          },
+          {
+            "scientificName": "Pomatomus saltatrix",
+            "commonName": null,
+            "prob": 0.057500381767749784
+          },
+          {
+            "scientificName": "Seriola rivoliana",
+            "commonName": null,
+            "prob": 0.026863567903637885
+          },
+          {
+            "scientificName": "Selar crumenophthalmus",
+            "commonName": null,
+            "prob": 0.012312076985836029
+          },
+          {
+            "scientificName": "Caranx crysos",
+            "commonName": null,
+            "prob": 0.008771300502121448
+          }
+        ],
+        "domain": "fishvis",
+        "generalCandidate": {
+          "scientificName": "Seriola dumerili",
+          "accepted": false,
+          "score": 0.05961121805012226
+        },
+        "fishvisCandidate": {
+          "scientificName": "Limanda limanda",
+          "accepted": false,
+          "score": 0.7856601319735581,
+          "codProb": null,
+          "rechecker": null
+        }
+      },
+      "identityStatus": "confirmed",
+      "detectionValid": true,
+      "bestFrameTime": 0.625,
+      "validFrameTimes": [
+        0.125,
+        0.375,
+        0.625,
+        0.875,
+        1.125,
+        1.375,
+        1.625,
+        1.875,
+        2.125,
+        2.375,
+        2.625,
+        2.875,
+        3.125,
+        3.375,
+        3.625,
+        3.875,
+        4.125,
+        4.375,
+        4.625,
+        4.875,
+        5.125,
+        5.375,
+        5.875,
+        6.125,
+        6.375,
+        6.625,
+        6.875,
+        7.125,
+        7.375,
+        7.625,
+        7.875,
+        8.125,
+        8.375,
+        8.625,
+        8.875,
+        9.125,
+        9.375,
+        9.625,
+        9.875
+      ],
+      "rejectedFrames": [],
+      "lengthMm": 209.28499126404083,
+      "weightG": null,
+      "weightStatus": "unavailable",
+      "interval": null,
+      "reasons": [
+        "species_not_accepted"
+      ]
+    },
+    {
+      "entityId": "E2",
+      "species": null,
+      "speciesDecision": {
+        "scientificName": null,
+        "commonName": null,
+        "accepted": false,
+        "decision": "unknown",
+        "score": null,
+        "threshold": null,
+        "scoreMeaning": "none",
+        "source": "none",
+        "modelVersion": "unknown",
+        "reason": "fishvis_head_missing",
+        "codProb": null,
+        "topK": [],
+        "domain": "fishvis",
+        "generalCandidate": null,
+        "fishvisCandidate": null
+      },
+      "identityStatus": "confirmed",
+      "detectionValid": false,
+      "bestFrameTime": null,
+      "validFrameTimes": [],
+      "rejectedFrames": [
+        {
+          "t": 0.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 0.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 0.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 0.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 1.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 1.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 1.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 1.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 2.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 2.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 2.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 2.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 3.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 3.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        }
+      ],
+      "lengthMm": null,
+      "weightG": null,
+      "weightStatus": "blocked",
+      "interval": null,
+      "reasons": [
+        "geometry_blocked"
+      ]
+    },
+    {
+      "entityId": "E3",
+      "species": "Melanogrammus aeglefinus",
+      "speciesDecision": {
+        "scientificName": "Melanogrammus aeglefinus",
+        "commonName": "Haddock",
+        "accepted": true,
+        "decision": "accepted",
+        "score": 0.9995290803916841,
+        "threshold": 0.7319765886287626,
+        "scoreMeaning": "binary_rechecker_probability",
+        "source": "fishvis_head+cod_rechecker",
+        "modelVersion": "cod-haddock-rechecker-v2-2026-12-11",
+        "reason": "accepted_fishvis_head",
+        "codProb": 9.955506262887368e-8,
+        "topK": [
+          {
+            "scientificName": "Pomatomus saltatrix",
+            "commonName": null,
+            "prob": 0.04746651897827784
+          },
+          {
+            "scientificName": "Merlangius merlangus",
+            "commonName": null,
+            "prob": 0.03684430569410324
+          },
+          {
+            "scientificName": "Selar crumenophthalmus",
+            "commonName": null,
+            "prob": 0.02403501731654008
+          },
+          {
+            "scientificName": "Caranx crysos",
+            "commonName": null,
+            "prob": 0.02356095425784588
+          },
+          {
+            "scientificName": "Pollachius virens",
+            "commonName": null,
+            "prob": 0.016233544796705246
+          }
+        ],
+        "domain": "fishvis",
+        "generalCandidate": {
+          "scientificName": "Pomatomus saltatrix",
+          "accepted": false,
+          "score": 0.04746651897827784
+        },
+        "fishvisCandidate": {
+          "scientificName": "Melanogrammus aeglefinus",
+          "accepted": true,
+          "score": 0.9995290803916841,
+          "codProb": 9.955506262887368e-8,
+          "rechecker": "haddock"
+        }
+      },
+      "identityStatus": "confirmed",
+      "detectionValid": true,
+      "bestFrameTime": 2.125,
+      "validFrameTimes": [
+        0.125,
+        0.375,
+        0.625,
+        0.875,
+        1.125,
+        1.375,
+        1.625,
+        1.875,
+        2.125,
+        2.375,
+        2.625,
+        2.875,
+        3.125,
+        3.375,
+        3.625,
+        3.875,
+        4.125,
+        4.375
+      ],
+      "rejectedFrames": [
+        {
+          "t": 4.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 4.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 5.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 5.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 5.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 6.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 6.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 6.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 6.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 7.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 7.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 7.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 7.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 8.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 8.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 8.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 8.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        }
+      ],
+      "lengthMm": 293.2702765352854,
+      "weightG": 218.46760590626454,
+      "weightStatus": "valid",
+      "interval": {
+        "lower": 141.82900586518315,
+        "upper": 336.51857417504067,
+        "lo": 141.82900586518315,
+        "hi": 336.51857417504067,
+        "sigma": 0.26264683512275566,
+        "z": 1.644853625133699,
+        "method": "gaussian_log",
+        "nominalCoverage": 0.9,
+        "calibrationSplit": "train",
+        "modelVersion": "LWR:FishBase Bayesian Ref 93245 (2026-12-10)",
+        "calibrationVersion": "FishBase Bayesian Ref 93245 (2026-12-10)"
+      },
+      "reasons": []
+    },
+    {
+      "entityId": "E4",
+      "species": "Pleuronectes platessa",
+      "speciesDecision": {
+        "scientificName": "Pleuronectes platessa",
+        "commonName": "European plaice",
+        "accepted": false,
+        "decision": "review",
+        "score": 0.5700148754322172,
+        "threshold": 0.9973311036789299,
+        "scoreMeaning": "raw_softmax",
+        "source": "fishvis_head",
+        "modelVersion": "fishvis-head-stage2-2026-12-10",
+        "reason": "fishvis_below_threshold",
+        "codProb": null,
+        "topK": [
+          {
+            "scientificName": "Pogonias cromis",
+            "commonName": null,
+            "prob": 0.01811793725937605
+          },
+          {
+            "scientificName": "Sparus aurata",
+            "commonName": null,
+            "prob": 0.014589500799775123
+          },
+          {
+            "scientificName": "Aluterus monoceros",
+            "commonName": null,
+            "prob": 0.013445180468261242
+          },
+          {
+            "scientificName": "Pachymetopon blochii",
+            "commonName": null,
+            "prob": 0.012065156921744346
+          },
+          {
+            "scientificName": "Parapercis colias",
+            "commonName": null,
+            "prob": 0.010158430598676205
+          }
+        ],
+        "domain": "fishvis",
+        "generalCandidate": {
+          "scientificName": "Pogonias cromis",
+          "accepted": false,
+          "score": 0.01811793725937605
+        },
+        "fishvisCandidate": {
+          "scientificName": "Pleuronectes platessa",
+          "accepted": false,
+          "score": 0.5700148754322172,
+          "codProb": null,
+          "rechecker": null
+        }
+      },
+      "identityStatus": "confirmed",
+      "detectionValid": true,
+      "bestFrameTime": 2.625,
+      "validFrameTimes": [
+        0.125,
+        0.375,
+        0.625,
+        0.875,
+        1.125,
+        1.375,
+        1.625,
+        1.875,
+        2.125,
+        2.375,
+        2.625,
+        2.875,
+        3.125,
+        3.375,
+        3.625,
+        3.875,
+        4.125,
+        4.375,
+        4.625,
+        4.875,
+        5.125,
+        5.375,
+        5.875,
+        6.125,
+        6.375,
+        6.625,
+        6.875,
+        7.125,
+        7.375,
+        7.625,
+        7.875
+      ],
+      "rejectedFrames": [
+        {
+          "t": 8.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 8.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 8.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 8.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 9.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 9.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 9.625,
+          "reason": "geometry_blocked",
+          "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放; 鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 9.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        }
+      ],
+      "lengthMm": 245.32258318861594,
+      "weightG": null,
+      "weightStatus": "unavailable",
+      "interval": null,
+      "reasons": [
+        "species_not_accepted"
+      ]
+    },
+    {
+      "entityId": "E5",
+      "species": "Melanogrammus aeglefinus",
+      "speciesDecision": {
+        "scientificName": "Melanogrammus aeglefinus",
+        "commonName": "Haddock",
+        "accepted": true,
+        "decision": "accepted",
+        "score": 0.9229084662771851,
+        "threshold": 0.7319765886287626,
+        "scoreMeaning": "binary_rechecker_probability",
+        "source": "fishvis_head+cod_rechecker",
+        "modelVersion": "cod-haddock-rechecker-v2-2026-12-11",
+        "reason": "accepted_fishvis_head",
+        "codProb": 0.006058789008543502,
+        "topK": [
+          {
+            "scientificName": "Merlangius merlangus",
+            "commonName": null,
+            "prob": 0.05174800902605057
+          },
+          {
+            "scientificName": "Melanogrammus aeglefinus",
+            "commonName": null,
+            "prob": 0.016722507402300836
+          },
+          {
+            "scientificName": "Pollachius pollachius",
+            "commonName": null,
+            "prob": 0.01655463222414255
+          },
+          {
+            "scientificName": "Gadus morhua",
+            "commonName": null,
+            "prob": 0.014983356185257434
+          },
+          {
+            "scientificName": "Pomatomus saltatrix",
+            "commonName": null,
+            "prob": 0.009566205367445946
+          }
+        ],
+        "domain": "fishvis",
+        "generalCandidate": {
+          "scientificName": "Merlangius merlangus",
+          "accepted": false,
+          "score": 0.05174800902605057
+        },
+        "fishvisCandidate": {
+          "scientificName": "Melanogrammus aeglefinus",
+          "accepted": true,
+          "score": 0.9229084662771851,
+          "codProb": 0.006058789008543502,
+          "rechecker": "haddock"
+        }
+      },
+      "identityStatus": "confirmed",
+      "detectionValid": true,
+      "bestFrameTime": 0.125,
+      "validFrameTimes": [
+        0.125,
+        0.375,
+        0.625,
+        0.875,
+        1.125,
+        1.375,
+        1.625,
+        1.875,
+        2.125,
+        2.375,
+        2.625,
+        2.875,
+        3.125,
+        3.375,
+        4.125
+      ],
+      "rejectedFrames": [
+        {
+          "t": 3.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 3.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 4.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 4.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 4.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 5.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 5.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 5.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 6.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 6.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 6.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 6.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 7.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 7.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        }
+      ],
+      "lengthMm": 241.0695987093877,
+      "weightG": 119.4538605321804,
+      "weightStatus": "valid",
+      "interval": {
+        "lower": 77.54935664606728,
+        "upper": 184.00184621989683,
+        "lo": 77.54935664606728,
+        "hi": 184.00184621989683,
+        "sigma": 0.26264683512275566,
+        "z": 1.644853625133699,
+        "method": "gaussian_log",
+        "nominalCoverage": 0.9,
+        "calibrationSplit": "train",
+        "modelVersion": "LWR:FishBase Bayesian Ref 93245 (2026-12-10)",
+        "calibrationVersion": "FishBase Bayesian Ref 93245 (2026-12-10)"
+      },
+      "reasons": []
+    },
+    {
+      "entityId": "E6",
+      "species": "Hippoglossoides platessoides",
+      "speciesDecision": {
+        "scientificName": "Hippoglossoides platessoides",
+        "commonName": "American plaice",
+        "accepted": true,
+        "decision": "accepted",
+        "score": 0.9966689849066158,
+        "threshold": 0.9689598662207358,
+        "scoreMeaning": "raw_softmax",
+        "source": "fishvis_head",
+        "modelVersion": "fishvis-head-stage2-2026-12-10",
+        "reason": "accepted_fishvis_head",
+        "codProb": null,
+        "topK": [
+          {
+            "scientificName": "Seriola dumerili",
+            "commonName": null,
+            "prob": 0.028783644859989483
+          },
+          {
+            "scientificName": "Oligoplites saurus",
+            "commonName": null,
+            "prob": 0.013938494647542635
+          },
+          {
+            "scientificName": "Pomatomus saltatrix",
+            "commonName": null,
+            "prob": 0.013141913649936518
+          },
+          {
+            "scientificName": "Caranx crysos",
+            "commonName": null,
+            "prob": 0.010132530083258947
+          },
+          {
+            "scientificName": "Aluterus schoepfii",
+            "commonName": null,
+            "prob": 0.005431776245435079
+          }
+        ],
+        "domain": "fishvis",
+        "generalCandidate": {
+          "scientificName": "Seriola dumerili",
+          "accepted": false,
+          "score": 0.028783644859989483
+        },
+        "fishvisCandidate": {
+          "scientificName": "Hippoglossoides platessoides",
+          "accepted": true,
+          "score": 0.9966689849066158,
+          "codProb": null,
+          "rechecker": null
+        }
+      },
+      "identityStatus": "confirmed",
+      "detectionValid": true,
+      "bestFrameTime": 7.625,
+      "validFrameTimes": [
+        0.125,
+        0.375,
+        0.625,
+        0.875,
+        1.125,
+        1.375,
+        1.625,
+        1.875,
+        2.125,
+        2.375,
+        2.625,
+        2.875,
+        3.125,
+        3.375,
+        3.625,
+        3.875,
+        4.125,
+        4.375,
+        4.625,
+        4.875,
+        5.125,
+        5.375,
+        5.875,
+        6.125,
+        6.375,
+        6.625,
+        6.875,
+        7.125,
+        7.375,
+        7.625,
+        7.875,
+        8.125,
+        8.375,
+        8.625,
+        8.875,
+        9.125,
+        9.375,
+        9.625,
+        9.875
+      ],
+      "rejectedFrames": [],
+      "lengthMm": 217.57847786149952,
+      "weightG": 80.04556540176108,
+      "weightStatus": "valid",
+      "interval": {
+        "lower": 52.06373991602007,
+        "upper": 123.06631353841871,
+        "lo": 52.06373991602007,
+        "hi": 123.06631353841871,
+        "sigma": 0.26149883364940657,
+        "z": 1.644853625133699,
+        "method": "gaussian_log",
+        "nominalCoverage": 0.9,
+        "calibrationSplit": "train",
+        "modelVersion": "LWR:FishBase Bayesian Ref 93245 (2026-12-10)",
+        "calibrationVersion": "FishBase Bayesian Ref 93245 (2026-12-10)"
+      },
+      "reasons": []
+    },
+    {
+      "entityId": "E7",
+      "species": "Hippoglossoides platessoides",
+      "speciesDecision": {
+        "scientificName": "Hippoglossoides platessoides",
+        "commonName": "American plaice",
+        "accepted": false,
+        "decision": "review",
+        "score": 0.688977147960478,
+        "threshold": 0.9689598662207358,
+        "scoreMeaning": "raw_softmax",
+        "source": "fishvis_head",
+        "modelVersion": "fishvis-head-stage2-2026-12-10",
+        "reason": "fishvis_below_threshold",
+        "codProb": null,
+        "topK": [
+          {
+            "scientificName": "Pomatomus saltatrix",
+            "commonName": null,
+            "prob": 0.03695104792714119
+          },
+          {
+            "scientificName": "Seriola dumerili",
+            "commonName": null,
+            "prob": 0.022316386736929417
+          },
+          {
+            "scientificName": "Hippoglossus stenolepis",
+            "commonName": null,
+            "prob": 0.011972345039248466
+          },
+          {
+            "scientificName": "Polyodon spathula",
+            "commonName": null,
+            "prob": 0.009926244989037514
+          },
+          {
+            "scientificName": "Alectis ciliaris",
+            "commonName": null,
+            "prob": 0.009533214569091796
+          }
+        ],
+        "domain": "fishvis",
+        "generalCandidate": {
+          "scientificName": "Pomatomus saltatrix",
+          "accepted": false,
+          "score": 0.03695104792714119
+        },
+        "fishvisCandidate": {
+          "scientificName": "Hippoglossoides platessoides",
+          "accepted": false,
+          "score": 0.688977147960478,
+          "codProb": null,
+          "rechecker": null
+        }
+      },
+      "identityStatus": "confirmed",
+      "detectionValid": true,
+      "bestFrameTime": 1.875,
+      "validFrameTimes": [
+        0.125,
+        0.375,
+        0.625,
+        0.875,
+        1.125,
+        1.375,
+        1.625,
+        1.875,
+        2.125,
+        2.375,
+        2.625,
+        2.875,
+        3.125,
+        3.375,
+        3.625,
+        3.875,
+        4.125,
+        4.375,
+        4.625,
+        4.875,
+        5.125,
+        5.375,
+        5.875,
+        6.125,
+        6.375,
+        6.625,
+        6.875,
+        7.125,
+        7.375,
+        7.625,
+        7.875,
+        8.125,
+        8.375,
+        8.625,
+        8.875,
+        9.125,
+        9.375,
+        9.625
+      ],
+      "rejectedFrames": [
+        {
+          "t": 9.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        }
+      ],
+      "lengthMm": 214.82841553596424,
+      "weightG": null,
+      "weightStatus": "unavailable",
+      "interval": null,
+      "reasons": [
+        "species_not_accepted"
+      ]
+    },
+    {
+      "entityId": "E8",
+      "species": "Hippoglossoides platessoides",
+      "speciesDecision": {
+        "scientificName": "Hippoglossoides platessoides",
+        "commonName": "American plaice",
+        "accepted": false,
+        "decision": "review",
+        "score": 0.91908952576798,
+        "threshold": 0.9689598662207358,
+        "scoreMeaning": "raw_softmax",
+        "source": "fishvis_head",
+        "modelVersion": "fishvis-head-stage2-2026-12-10",
+        "reason": "fishvis_below_threshold",
+        "codProb": null,
+        "topK": [
+          {
+            "scientificName": "Arripis trutta",
+            "commonName": null,
+            "prob": 0.014721076376736164
+          },
+          {
+            "scientificName": "Pomatomus saltatrix",
+            "commonName": null,
+            "prob": 0.01165047474205494
+          },
+          {
+            "scientificName": "Seriola dumerili",
+            "commonName": null,
+            "prob": 0.007066887617111206
+          },
+          {
+            "scientificName": "Scomber japonicus",
+            "commonName": null,
+            "prob": 0.006530966982245446
+          },
+          {
+            "scientificName": "Scomberoides commersonnianus",
+            "commonName": null,
+            "prob": 0.00491354689002037
+          }
+        ],
+        "domain": "fishvis",
+        "generalCandidate": {
+          "scientificName": "Arripis trutta",
+          "accepted": false,
+          "score": 0.014721076376736164
+        },
+        "fishvisCandidate": {
+          "scientificName": "Hippoglossoides platessoides",
+          "accepted": false,
+          "score": 0.91908952576798,
+          "codProb": null,
+          "rechecker": null
+        }
+      },
+      "identityStatus": "confirmed",
+      "detectionValid": true,
+      "bestFrameTime": 7.625,
+      "validFrameTimes": [
+        0.125,
+        0.375,
+        0.625,
+        0.875,
+        1.125,
+        1.375,
+        1.625,
+        1.875,
+        2.125,
+        2.375,
+        2.625,
+        2.875,
+        3.125,
+        3.375,
+        3.625,
+        3.875,
+        4.125,
+        4.375,
+        4.625,
+        4.875,
+        5.125,
+        5.375,
+        5.875,
+        6.125,
+        6.375,
+        6.625,
+        6.875,
+        7.125,
+        7.375,
+        7.625,
+        7.875,
+        8.125,
+        8.375,
+        8.625,
+        8.875,
+        9.125,
+        9.375,
+        9.625,
+        9.875
+      ],
+      "rejectedFrames": [],
+      "lengthMm": 165.4543131207027,
+      "weightG": null,
+      "weightStatus": "unavailable",
+      "interval": null,
+      "reasons": [
+        "species_not_accepted"
+      ]
+    },
+    {
+      "entityId": "E9",
+      "species": null,
+      "speciesDecision": {
+        "scientificName": null,
+        "commonName": null,
+        "accepted": false,
+        "decision": "unknown",
+        "score": null,
+        "threshold": null,
+        "scoreMeaning": "none",
+        "source": "none",
+        "modelVersion": "unknown",
+        "reason": "fishvis_head_missing",
+        "codProb": null,
+        "topK": [],
+        "domain": "fishvis",
+        "generalCandidate": null,
+        "fishvisCandidate": null
+      },
+      "identityStatus": "confirmed",
+      "detectionValid": false,
+      "bestFrameTime": null,
+      "validFrameTimes": [],
+      "rejectedFrames": [
+        {
+          "t": 0.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 0.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 0.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 0.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 1.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 1.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 1.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 1.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 2.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 2.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 2.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 2.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        }
+      ],
+      "lengthMm": null,
+      "weightG": null,
+      "weightStatus": "blocked",
+      "interval": null,
+      "reasons": [
+        "geometry_blocked"
+      ]
+    },
+    {
+      "entityId": "E10",
+      "species": "Gadus morhua",
+      "speciesDecision": {
+        "scientificName": "Gadus morhua",
+        "commonName": "Atlantic cod",
+        "accepted": true,
+        "decision": "accepted",
+        "score": 0.9999996283609318,
+        "threshold": 0.9,
+        "scoreMeaning": "binary_rechecker_probability",
+        "source": "fishvis_head+cod_rechecker",
+        "modelVersion": "cod-haddock-rechecker-v2-2026-12-11",
+        "reason": "accepted_cod_rechecker",
+        "codProb": 0.9999996283609318,
+        "topK": [
+          {
+            "scientificName": "Merlangius merlangus",
+            "commonName": null,
+            "prob": 0.14460334926843643
+          },
+          {
+            "scientificName": "Ictalurus furcatus",
+            "commonName": null,
+            "prob": 0.04173652703563372
+          },
+          {
+            "scientificName": "Ameiurus catus",
+            "commonName": null,
+            "prob": 0.03162383784850439
+          },
+          {
+            "scientificName": "Cynoscion regalis",
+            "commonName": null,
+            "prob": 0.029769872625668842
+          },
+          {
+            "scientificName": "Ictalurus punctatus",
+            "commonName": null,
+            "prob": 0.02406962091724078
+          }
+        ],
+        "domain": "fishvis",
+        "generalCandidate": {
+          "scientificName": "Merlangius merlangus",
+          "accepted": false,
+          "score": 0.14460334926843643
+        },
+        "fishvisCandidate": {
+          "scientificName": "Gadus morhua",
+          "accepted": true,
+          "score": 0.9999996283609318,
+          "codProb": 0.9999996283609318,
+          "rechecker": "cod"
+        }
+      },
+      "identityStatus": "confirmed",
+      "detectionValid": true,
+      "bestFrameTime": 0.375,
+      "validFrameTimes": [
+        0.125,
+        0.375,
+        0.625,
+        0.875
+      ],
+      "rejectedFrames": [
+        {
+          "t": 1.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 1.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 1.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 1.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 2.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 2.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 2.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 2.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 3.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 3.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 3.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 3.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 4.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 4.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 4.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 4.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 5.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 5.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 5.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 6.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 6.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 6.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 6.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        }
+      ],
+      "lengthMm": 341.9034913779101,
+      "weightG": 358.40130782986273,
+      "weightStatus": "valid",
+      "interval": {
+        "lower": 232.6738601790725,
+        "upper": 552.0667313263984,
+        "lo": 232.6738601790725,
+        "hi": 552.0667313263984,
+        "sigma": 0.26264683512275566,
+        "z": 1.644853625133699,
+        "method": "gaussian_log",
+        "nominalCoverage": 0.9,
+        "calibrationSplit": "train",
+        "modelVersion": "LWR:FishBase Bayesian Ref 93245 (2026-12-10)",
+        "calibrationVersion": "FishBase Bayesian Ref 93245 (2026-12-10)"
+      },
+      "reasons": []
+    },
+    {
+      "entityId": "E11",
+      "species": null,
+      "speciesDecision": {
+        "scientificName": null,
+        "commonName": null,
+        "accepted": false,
+        "decision": "unknown",
+        "score": null,
+        "threshold": null,
+        "scoreMeaning": "none",
+        "source": "none",
+        "modelVersion": "unknown",
+        "reason": "fishvis_head_missing",
+        "codProb": null,
+        "topK": [],
+        "domain": "fishvis",
+        "generalCandidate": null,
+        "fishvisCandidate": null
+      },
+      "identityStatus": "confirmed",
+      "detectionValid": true,
+      "bestFrameTime": 1.625,
+      "validFrameTimes": [
+        0.125,
+        0.375,
+        0.625,
+        0.875,
+        1.125,
+        1.375,
+        1.625,
+        1.875,
+        2.125,
+        2.375,
+        2.625,
+        2.875,
+        3.125,
+        3.375,
+        3.625,
+        3.875,
+        4.125,
+        4.375,
+        4.625,
+        4.875,
+        5.125,
+        5.375,
+        5.875,
+        6.125,
+        6.375,
+        6.625,
+        6.875,
+        7.125,
+        7.375,
+        7.625,
+        7.875,
+        8.125,
+        8.375,
+        8.625,
+        8.875,
+        9.125,
+        9.375,
+        9.625,
+        9.875
+      ],
+      "rejectedFrames": [],
+      "lengthMm": 241.33151094398414,
+      "weightG": null,
+      "weightStatus": "unavailable",
+      "interval": null,
+      "reasons": [
+        "species_unknown"
+      ]
+    },
+    {
+      "entityId": "E12",
+      "species": "Limanda limanda",
+      "speciesDecision": {
+        "scientificName": "Limanda limanda",
+        "commonName": "Common dab",
+        "accepted": true,
+        "decision": "accepted",
+        "score": 0.9625914969817476,
+        "threshold": 0.9606153846153846,
+        "scoreMeaning": "raw_softmax",
+        "source": "fishvis_head",
+        "modelVersion": "fishvis-head-stage2-2026-12-10",
+        "reason": "accepted_fishvis_head",
+        "codProb": null,
+        "topK": [
+          {
+            "scientificName": "Selene setapinnis",
+            "commonName": null,
+            "prob": 0.013492713309824466
+          },
+          {
+            "scientificName": "Euthynnus alletteratus",
+            "commonName": null,
+            "prob": 0.011950852163136006
+          },
+          {
+            "scientificName": "Scomber japonicus",
+            "commonName": null,
+            "prob": 0.008907412551343441
+          },
+          {
+            "scientificName": "Pogonias cromis",
+            "commonName": null,
+            "prob": 0.007948284968733788
+          },
+          {
+            "scientificName": "Thunnus thynnus",
+            "commonName": null,
+            "prob": 0.005597087927162648
+          }
+        ],
+        "domain": "fishvis",
+        "generalCandidate": {
+          "scientificName": "Selene setapinnis",
+          "accepted": false,
+          "score": 0.013492713309824466
+        },
+        "fishvisCandidate": {
+          "scientificName": "Limanda limanda",
+          "accepted": true,
+          "score": 0.9625914969817476,
+          "codProb": null,
+          "rechecker": null
+        }
+      },
+      "identityStatus": "confirmed",
+      "detectionValid": true,
+      "bestFrameTime": 6.875,
+      "validFrameTimes": [
+        2.125,
+        2.375,
+        2.625,
+        2.875,
+        3.125,
+        3.375,
+        3.625,
+        3.875,
+        4.125,
+        4.375,
+        4.625,
+        4.875,
+        5.125,
+        5.375,
+        5.875,
+        6.125,
+        6.375,
+        6.625,
+        6.875,
+        7.125,
+        7.375,
+        7.625,
+        7.875,
+        8.125,
+        8.375,
+        8.625,
+        8.875,
+        9.125,
+        9.375,
+        9.625,
+        9.875
+      ],
+      "rejectedFrames": [
+        {
+          "t": 0.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 0.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 0.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 0.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 1.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 1.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 1.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 1.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        }
+      ],
+      "lengthMm": 233.17105698473338,
+      "weightG": 130.60998007405308,
+      "weightStatus": "valid",
+      "interval": {
+        "lower": 84.71175536713963,
+        "upper": 201.3766191127926,
+        "lo": 84.71175536713963,
+        "hi": 201.3766191127926,
+        "sigma": 0.2632217506210306,
+        "z": 1.644853625133699,
+        "method": "gaussian_log",
+        "nominalCoverage": 0.9,
+        "calibrationSplit": "train",
+        "modelVersion": "LWR:FishBase Bayesian Ref 93245 (2026-12-10)",
+        "calibrationVersion": "FishBase Bayesian Ref 93245 (2026-12-10)"
+      },
+      "reasons": []
+    },
+    {
+      "entityId": "E13",
+      "species": "Hippoglossoides platessoides",
+      "speciesDecision": {
+        "scientificName": "Hippoglossoides platessoides",
+        "commonName": "American plaice",
+        "accepted": false,
+        "decision": "review",
+        "score": 0.6853210591862071,
+        "threshold": 0.9689598662207358,
+        "scoreMeaning": "raw_softmax",
+        "source": "fishvis_head",
+        "modelVersion": "fishvis-head-stage2-2026-12-10",
+        "reason": "fishvis_below_threshold",
+        "codProb": null,
+        "topK": [
+          {
+            "scientificName": "Pomatomus saltatrix",
+            "commonName": null,
+            "prob": 0.016880411840975284
+          },
+          {
+            "scientificName": "Seriola dumerili",
+            "commonName": null,
+            "prob": 0.013151775300502776
+          },
+          {
+            "scientificName": "Caranx crysos",
+            "commonName": null,
+            "prob": 0.011034134961664676
+          },
+          {
+            "scientificName": "Aluterus monoceros",
+            "commonName": null,
+            "prob": 0.009154544956982136
+          },
+          {
+            "scientificName": "Arripis trutta",
+            "commonName": null,
+            "prob": 0.007972416654229163
+          }
+        ],
+        "domain": "fishvis",
+        "generalCandidate": {
+          "scientificName": "Pomatomus saltatrix",
+          "accepted": false,
+          "score": 0.016880411840975284
+        },
+        "fishvisCandidate": {
+          "scientificName": "Hippoglossoides platessoides",
+          "accepted": false,
+          "score": 0.6853210591862071,
+          "codProb": null,
+          "rechecker": null
+        }
+      },
+      "identityStatus": "confirmed",
+      "detectionValid": true,
+      "bestFrameTime": 8.875,
+      "validFrameTimes": [
+        3.875,
+        4.125,
+        4.375,
+        4.625,
+        4.875,
+        5.125,
+        5.375,
+        5.875,
+        6.125,
+        6.375,
+        6.625,
+        6.875,
+        7.125,
+        7.375,
+        7.625,
+        7.875,
+        8.125,
+        8.375,
+        8.625,
+        8.875,
+        9.125,
+        9.375,
+        9.625,
+        9.875
+      ],
+      "rejectedFrames": [
+        {
+          "t": 1.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 1.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 1.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 2.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 2.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 2.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 2.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 3.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 3.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 3.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        }
+      ],
+      "lengthMm": 223.22671943779702,
+      "weightG": null,
+      "weightStatus": "unavailable",
+      "interval": null,
+      "reasons": [
+        "species_not_accepted"
+      ]
+    },
+    {
+      "entityId": "E14",
+      "species": "Hippoglossoides platessoides",
+      "speciesDecision": {
+        "scientificName": "Hippoglossoides platessoides",
+        "commonName": "American plaice",
+        "accepted": false,
+        "decision": "review",
+        "score": 0.865236235685001,
+        "threshold": 0.9689598662207358,
+        "scoreMeaning": "raw_softmax",
+        "source": "fishvis_head",
+        "modelVersion": "fishvis-head-stage2-2026-12-10",
+        "reason": "fishvis_below_threshold",
+        "codProb": null,
+        "topK": [
+          {
+            "scientificName": "Aluterus schoepfii",
+            "commonName": null,
+            "prob": 0.017454135790467264
+          },
+          {
+            "scientificName": "Hypanus americanus",
+            "commonName": null,
+            "prob": 0.0109443424269557
+          },
+          {
+            "scientificName": "Sparisoma aurofrenatum",
+            "commonName": null,
+            "prob": 0.007473001256585121
+          },
+          {
+            "scientificName": "Selene setapinnis",
+            "commonName": null,
+            "prob": 0.006308665126562118
+          },
+          {
+            "scientificName": "Seriola dumerili",
+            "commonName": null,
+            "prob": 0.005883723497390747
+          }
+        ],
+        "domain": "fishvis",
+        "generalCandidate": {
+          "scientificName": "Aluterus schoepfii",
+          "accepted": false,
+          "score": 0.017454135790467264
+        },
+        "fishvisCandidate": {
+          "scientificName": "Hippoglossoides platessoides",
+          "accepted": false,
+          "score": 0.865236235685001,
+          "codProb": null,
+          "rechecker": null
+        }
+      },
+      "identityStatus": "confirmed",
+      "detectionValid": true,
+      "bestFrameTime": 7.125,
+      "validFrameTimes": [
+        5.875,
+        6.125,
+        6.375,
+        6.625,
+        6.875,
+        7.125,
+        7.375,
+        7.625,
+        7.875,
+        8.125,
+        8.375,
+        8.625,
+        8.875,
+        9.125,
+        9.375,
+        9.625,
+        9.875
+      ],
+      "rejectedFrames": [
+        {
+          "t": 3.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 3.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 3.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 3.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 4.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 4.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 4.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 4.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 5.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 5.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        }
+      ],
+      "lengthMm": 214.43019469651546,
+      "weightG": null,
+      "weightStatus": "unavailable",
+      "interval": null,
+      "reasons": [
+        "species_not_accepted"
+      ]
+    },
+    {
+      "entityId": "E15",
+      "species": "Pleuronectes platessa",
+      "speciesDecision": {
+        "scientificName": "Pleuronectes platessa",
+        "commonName": "European plaice",
+        "accepted": false,
+        "decision": "review",
+        "score": 0.9881185663747959,
+        "threshold": 0.9973311036789299,
+        "scoreMeaning": "raw_softmax",
+        "source": "fishvis_head",
+        "modelVersion": "fishvis-head-stage2-2026-12-10",
+        "reason": "fishvis_below_threshold",
+        "codProb": null,
+        "topK": [
+          {
+            "scientificName": "Hypanus sabinus",
+            "commonName": null,
+            "prob": 0.11081303805112838
+          },
+          {
+            "scientificName": "Platichthys flesus",
+            "commonName": null,
+            "prob": 0.08741617426276208
+          },
+          {
+            "scientificName": "Hippoglossus stenolepis",
+            "commonName": null,
+            "prob": 0.045066467672586444
+          },
+          {
+            "scientificName": "Aluterus schoepfii",
+            "commonName": null,
+            "prob": 0.02704100199043751
+          },
+          {
+            "scientificName": "Hypanus americanus",
+            "commonName": null,
+            "prob": 0.02687755338847637
+          }
+        ],
+        "domain": "fishvis",
+        "generalCandidate": {
+          "scientificName": "Hypanus sabinus",
+          "accepted": false,
+          "score": 0.11081303805112838
+        },
+        "fishvisCandidate": {
+          "scientificName": "Pleuronectes platessa",
+          "accepted": false,
+          "score": 0.9881185663747959,
+          "codProb": null,
+          "rechecker": null
+        }
+      },
+      "identityStatus": "confirmed",
+      "detectionValid": true,
+      "bestFrameTime": 7.875,
+      "validFrameTimes": [
+        7.625,
+        7.875,
+        8.125,
+        8.375,
+        8.625,
+        8.875,
+        9.125,
+        9.375,
+        9.625,
+        9.875
+      ],
+      "rejectedFrames": [
+        {
+          "t": 4.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 4.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 5.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 5.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 5.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 6.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 6.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 6.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 6.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 7.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 7.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        }
+      ],
+      "lengthMm": 270.672818726799,
+      "weightG": null,
+      "weightStatus": "unavailable",
+      "interval": null,
+      "reasons": [
+        "species_not_accepted"
+      ]
+    },
+    {
+      "entityId": "E16",
+      "species": null,
+      "speciesDecision": {
+        "scientificName": null,
+        "commonName": null,
+        "accepted": false,
+        "decision": "unknown",
+        "score": null,
+        "threshold": null,
+        "scoreMeaning": "none",
+        "source": "none",
+        "modelVersion": "unknown",
+        "reason": "fishvis_head_missing",
+        "codProb": null,
+        "topK": [],
+        "domain": "fishvis",
+        "generalCandidate": null,
+        "fishvisCandidate": null
+      },
+      "identityStatus": "tentative",
+      "detectionValid": false,
+      "bestFrameTime": null,
+      "validFrameTimes": [],
+      "rejectedFrames": [
+        {
+          "t": 7.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        }
+      ],
+      "lengthMm": null,
+      "weightG": null,
+      "weightStatus": "blocked",
+      "interval": null,
+      "reasons": [
+        "geometry_blocked"
+      ]
+    },
+    {
+      "entityId": "E17",
+      "species": null,
+      "speciesDecision": {
+        "scientificName": null,
+        "commonName": null,
+        "accepted": false,
+        "decision": "unknown",
+        "score": null,
+        "threshold": null,
+        "scoreMeaning": "none",
+        "source": "none",
+        "modelVersion": "unknown",
+        "reason": "fishvis_head_missing",
+        "codProb": null,
+        "topK": [],
+        "domain": "fishvis",
+        "generalCandidate": null,
+        "fishvisCandidate": null
+      },
+      "identityStatus": "confirmed",
+      "detectionValid": false,
+      "bestFrameTime": null,
+      "validFrameTimes": [],
+      "rejectedFrames": [
+        {
+          "t": 8.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 8.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 9.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 9.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 9.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 9.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        }
+      ],
+      "lengthMm": null,
+      "weightG": null,
+      "weightStatus": "blocked",
+      "interval": null,
+      "reasons": [
+        "geometry_blocked"
+      ]
+    },
+    {
+      "entityId": "E18",
+      "species": null,
+      "speciesDecision": {
+        "scientificName": null,
+        "commonName": null,
+        "accepted": false,
+        "decision": "unknown",
+        "score": null,
+        "threshold": null,
+        "scoreMeaning": "none",
+        "source": "none",
+        "modelVersion": "unknown",
+        "reason": "fishvis_head_missing",
+        "codProb": null,
+        "topK": [],
+        "domain": "fishvis",
+        "generalCandidate": null,
+        "fishvisCandidate": null
+      },
+      "identityStatus": "tentative",
+      "detectionValid": false,
+      "bestFrameTime": null,
+      "validFrameTimes": [],
+      "rejectedFrames": [
+        {
+          "t": 9.625,
+          "reason": "geometry_blocked",
+          "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放; 鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 9.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        }
+      ],
+      "lengthMm": null,
+      "weightG": null,
+      "weightStatus": "blocked",
+      "interval": null,
+      "reasons": [
+        "geometry_blocked"
+      ]
+    }
+  ],
+  "currentFrame": {
+    "status": "当前帧：13 条检测",
+    "speciesStatus": "FishVIS 目标域头：5/13 自动接受，6 候选，2 未知（fishvis_head+cod_rechecker×2, fishvis_head×3）；当前帧状态条、逐鱼详情与导出读取同一决定。",
+    "detail": "检测 #1\nMelanogrammus aeglefinus\ntop-1 100.0% · top-2 3.6%\n像素体长\n186.3 px\n绝对体长\n29.33 cm（TL）\n估重\n218.5 g\n90% 区间\n142 – 337 g\n鱼种状态\n自动接受（fishvis_head+cod_rechecker）\n决定来源 / 版本\nfishvis_head+cod_rechecker · cod-haddock-rechecker-v2-2026-12-11\n检测\n有效\n身份\nconfirmed\n长度状态\nvalid\n估重状态\nvalid\n估重方法\n长重公式\n模型版本\nLWR:FishBase Bayesian Ref 93245 (2026-12-10)",
+    "currentAccepted": 5,
+    "currentAcceptedSources": [
+      "fishvis_head+cod_rechecker",
+      "fishvis_head",
+      "fishvis_head",
+      "fishvis_head+cod_rechecker",
+      "fishvis_head"
+    ],
+    "exportAccepted": 5,
+    "videoEntities": 18
+  },
+  "checks": [
+    {
+      "id": "P1_B01_sample_bound_by_content_hash",
+      "pass": true,
+      "detail": {
+        "capture": {
+          "source": "content_hash_manifest",
+          "videoId": "fishvis-b02-840-10s",
+          "contentHash": "sha256:0671e1ef18e6545db967d3ad9fe0729ee14bb9ecd51a4ccfcea03d4f0d7f0e79",
+          "profileId": "fishvis-v102-rectified",
+          "split": "dev_demo",
+          "captureSession": "fishvis-v102-run01-batch04-840-919",
+          "annotationSource": "FishVIS official annotations (13 objects in window)",
+          "matched": true
+        },
+        "domain": "fishvis",
+        "dims": [
+          678,
+          542
+        ]
+      }
+    },
+    {
+      "id": "P1_B02_analysis_completes",
+      "pass": true,
+      "detail": "整段完成：已发现 18 · 已确认 16 · 有效估重 5 · 实验性 0 · 待确认 11；处理 39/40 帧（4.0 fps）"
+    },
+    {
+      "id": "P1_B03_status_and_export_same_species_decision",
+      "pass": true,
+      "detail": {
+        "status": "FishVIS 目标域头：5/18 自动接受，7 候选，6 未知（fishvis_head+cod_rechecker×3, fishvis_head×2）；当前帧状态条、逐鱼详情与导出读取同一决定。",
+        "accepted": 5
+      }
+    },
+    {
+      "id": "P1_B04_capture_profile_fields",
+      "pass": true,
+      "detail": {
+        "profileId": "fishvis-v102-rectified",
+        "label": "FishVIS v1.02 矩形校正俯拍（2MP rectified）",
+        "referenceWidth": 678,
+        "referenceHeight": 542,
+        "rectificationId": "fishvis-v102-2mp-rectified",
+        "viewDefinition": "俯拍校正托盘，固定机位；鱼体完整入画时测量鱼体端点",
+        "cropDefinition": null,
+        "calibrationSource": "fixed_view_ratio_model",
+        "modelVersion": "fishvis-length-l0-2026-12-10",
+        "speciesScope": [
+          "Pleuronectes platessa",
+          "Merlangius merlangus",
+          "Gadus morhua",
+          "Limanda limanda",
+          "Melanogrammus aeglefinus",
+          "Platichthys flesus",
+          "Hippoglossoides platessoides",
+          "Nephrops norvegicus",
+          "Merluccius merluccius",
+          "Clupea harengus"
+        ],
+        "lengthModel": "fishvis-length-l0-2026-12-10",
+        "directWeight": null,
+        "validated": true,
+        "autoAccept": true
+      }
+    },
+    {
+      "id": "P1_B05_resolution_invariant_length",
+      "pass": true,
+      "detail": {
+        "oneX": 157.3971825003355,
+        "twoX": 157.3971825003355
+      }
+    },
+    {
+      "id": "P1_B06_evidence_times_are_real",
+      "pass": true,
+      "detail": {
+        "entities": 18,
+        "withBest": 13,
+        "bestInValid": 13,
+        "rejectedFrames": 137
+      }
+    },
+    {
+      "id": "P1_B07_prediction_interval_metadata",
+      "pass": true,
+      "detail": {
+        "weighed": 5
+      }
+    },
+    {
+      "id": "P1_B08_ledger_counts_consistent",
+      "pass": true,
+      "detail": {
+        "summary": {
+          "frames": 39,
+          "entities": 18,
+          "observedEntityCount": 18,
+          "confirmedIdentityCount": 16,
+          "tentativeEntityCount": 2,
+          "validWeightCount": 5,
+          "experimentalWeightCount": 0,
+          "pendingEntityCount": 11,
+          "pendingWeightCount": 11,
+          "confirmedEntityCount": 16,
+          "weighedEntityCount": 5,
+          "weighed": 5,
+          "pending": 11,
+          "excludedTrackletCount": 0,
+          "duplicateEntityCount": 0,
+          "duplicateEntityIds": [],
+          "validSubtotalG": 906.9783197441218,
+          "experimentalSubtotalG": null,
+          "tentativeEstimates": [],
+          "tentativeEstimateCount": 0,
+          "subtotal": 906.9783197441218,
+          "estimatedSubtotalG": 906.9783197441218,
+          "completeTotalG": null,
+          "complete": null,
+          "estimatedTotalG": null,
+          "observedWeightCoverage": 0.2777777777777778,
+          "confirmedWeightCoverage": 0.3125,
+          "completeReasons": [
+            "analysis_range_incomplete",
+            "tentative_identities_present",
+            "pending_weights_present",
+            "confirmed_identity_without_valid_weight"
+          ],
+          "status": "partial",
+          "pendingReasons": {
+            "species_not_accepted": 7,
+            "geometry_blocked": 5,
+            "species_unknown": 1
+          },
+          "experimentalReasons": {},
+          "countSemantics": "individuals_seen_in_range",
+          "oncePerIdentity": true
+        }
+      }
+    },
+    {
+      "id": "P1_B09_input_hash_and_model_hashes",
+      "pass": true,
+      "detail": {
+        "inputSha256": "sha256:0671e1ef18e6545db967d3ad9fe0729ee14bb9ecd51a4ccfcea03d4f0d7f0e79",
+        "bundle": "phase1-core-2026-12-10",
+        "analysisComplete": false
+      }
+    },
+    {
+      "id": "P1_B10_no_page_errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "P1_B11_current_frame_same_decision",
+      "pass": true,
+      "detail": {
+        "status": "当前帧：13 条检测",
+        "speciesStatus": "FishVIS 目标域头：5/13 自动接受，6 候选，2 未知（fishvis_head+cod_rechecker×2, fishvis_head×3）；当前帧状态条、逐鱼详情与导出读取同一决定。",
+        "detail": "检测 #1\nMelanogrammus aeglefinus\ntop-1 100.0% · top-2 3.6%\n像素体长\n186.3 px\n绝对体长\n29.33 cm（TL）\n估重\n218.5 g\n90% 区间\n142 – 337 g\n鱼种状态\n自动接受（fishvis_head+cod_rechecker）\n决定来源 / 版本\nfishvis_head+cod_rechecker · cod-haddock-rechecker-v2-2026-12-11\n检测\n有效\n身份\nconfirmed\n长度状态\nvalid\n估重状态\nvalid\n估重方法\n长重公式\n模型版本\nLWR:FishBase Bayesian Ref 93245 (2026-12-10)",
+        "currentAccepted": 5,
+        "currentAcceptedSources": [
+          "fishvis_head+cod_rechecker",
+          "fishvis_head",
+          "fishvis_head",
+          "fishvis_head+cod_rechecker",
+          "fishvis_head"
+        ],
+        "exportAccepted": 5,
+        "videoEntities": 18
+      }
+    }
+  ],
+  "allPassed": true
+}

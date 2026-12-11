@@ -6,17 +6,32 @@ validation JSON. Official labels are reference-only (not model input).
 import json, math
 from pathlib import Path
 import numpy as np, cv2, onnxruntime as ort
-ROOT=Path('D:/fishfish/claude-track'); SITE=ROOT/'site'
-BASE=Path('D:/fishfish/validation-data/public-evidence/fishfish-public-data-evidence/fishvis')
+import os
+ROOT=Path(os.environ.get('FISHFISH_SITE_ROOT', Path(__file__).resolve().parents[1])); SITE=ROOT
+BASE=Path(os.environ.get('FISHFISH_PUBLIC_EVIDENCE', SITE.parent.parent/'validation-data/public-evidence/fishfish-public-data-evidence/fishvis'))
 ann=json.load(open(BASE/'window_original_annotations.json'))
 labels=json.load(open(SITE/'models/fishial-cls-v9.2-labels.json'))
-HW=json.load(open(SITE/'validation/r5/fishvis-head-weights.json'))
-HMEAN=np.array(HW['mean'],np.float32); HSCALE=np.array(HW['scale'],np.float32)
+def _load_js(fname, var):
+    t=(SITE/fname).read_text(encoding='utf-8'); i=t.index('=',t.index('window.'+var)); return json.JSONDecoder().raw_decode(t[i+1:].lstrip())[0]
+HW=_load_js('fishvis-heads.js','FISHFISH_FISHVIS_HEAD')
+COD=_load_js('fishvis-cod-rechecker.js','FISHFISH_COD_RECHECKER')
 HCOEF=np.array(HW['coef'],np.float32); HBIAS=np.array(HW['bias'],np.float32)
-HCLS=HW['classes']; HSCI=HW['sci']; HTHR=HW['acceptThreshold']
+HCLS=HW['classes']; HSCI=HW['sci']; HTHR=HW['classThresholds']
 def head_from_logits(logits):
-    z=(logits-HMEAN)/HSCALE; s=HCOEF@z+HBIAS; e=np.exp(s-s.max()); p=e/e.sum(); k=int(p.argmax())
-    return {'name':HCLS[k],'sci':HSCI.get(HCLS[k],HCLS[k]),'prob':float(p[k]),'accepted':bool(p[k]>=HTHR),'modelVersion':HW['modelVersion']}
+    z=HCOEF@logits+HBIAS; e=np.exp(z-z.max()); p=e/e.sum(); k=int(p.argmax()); common=HCLS[k]
+    cp=None
+    if common in ('Atlantic cod','Haddock'):
+        zc=COD['bias']+np.dot(np.array(COD['coef'],np.float32),(logits-np.array(COD['mean'],np.float32))/np.array(COD['scale'],np.float32))
+        cp=float(1/(1+np.exp(-zc)))
+        if cp>=COD['threshold']:
+            return {'name':'Gadus morhua','sci':'Gadus morhua','commonName':'Atlantic cod','prob':cp,'accepted':True,
+                    'threshold':COD['threshold'],'modelVersion':COD['modelVersion'],'source':'fishvis_head+cod_rechecker','reason':'accepted_cod_rechecker'}
+        if common=='Atlantic cod':
+            return {'name':'Gadus morhua','sci':'Gadus morhua','commonName':'Atlantic cod','prob':cp,'accepted':False,
+                    'threshold':COD['threshold'],'modelVersion':COD['modelVersion'],'source':'fishvis_head+cod_rechecker','reason':'rejected_cod_rechecker'}
+    return {'name':HSCI.get(common,common),'sci':HSCI.get(common,common),'commonName':common,'prob':float(p[k]),
+            'accepted':bool(p[k]>=HTHR[k]),'threshold':float(HTHR[k]),'modelVersion':HW['modelVersion'],
+            'source':'fishvis_head','reason':'accepted_fishvis_head' if p[k]>=HTHR[k] else 'fishvis_below_threshold'}
 det=ort.InferenceSession(str(SITE/'models/fishial-det-fp16.onnx'),providers=['CPUExecutionProvider']); din=det.get_inputs()[0].name
 cls=ort.InferenceSession(str(SITE/'models/fishial-cls-v9.2-fp16.onnx'),providers=['CPUExecutionProvider']); cin=cls.get_inputs()[0].name
 MEAN=[0.485,0.456,0.406]; STD=[0.229,0.224,0.225]
@@ -87,7 +102,7 @@ for fr in frames:
             if fi==frames.index(fr):
                 fishes.append({'trackId':tr['id'],'bbox':o['box'],'score':o['score']}); break
     frame_out.append({'t':fr['t'],'fishes':fishes,'reference':fr['ref']})
-scene={'fps':8,'duration':10,'name':'fishvis','generatedBy':'Fishial detector + tracker + FishVIS R5 target-domain head (639 logits); 80 original frames','classifier':'FishVIS head r5 on Fishial v9.2 logits','headModelVersion':HW['modelVersion'],'frames':frame_out,'tracks':res,
+scene={'fps':8,'duration':10,'name':'fishvis','generatedBy':'Fishial detector + tracker + FishVIS stage-2 target-domain head (639 logits); 80 original frames','classifier':'fishvis-head-stage2 on Fishial v9.2 raw logits + cod/haddock rechecker','headModelVersion':HW['modelVersion'],'frames':frame_out,'tracks':res,
  'referenceSummary':{'uniqueObjects':14,'species':8,'note':'Official FishVIS window labels; reference-only, not model input.'}}
 (SITE/'assets'/'demo-videos'/'fishvis-scene.json').write_text(json.dumps(scene,ensure_ascii=False),encoding='utf-8')
 (SITE/'validation'/'fishvis-scene-eval.json').write_text(json.dumps({'tracks':res,'n_frames':len(frames),'n_official_objects':14,'note':'Model boxes/tracks/classifier on the 80-frame FishVIS window; official labels used only for reference matching. No weight/scale truth.'},ensure_ascii=False,indent=1),encoding='utf-8')

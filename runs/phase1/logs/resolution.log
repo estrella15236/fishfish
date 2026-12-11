@@ -1,0 +1,9 @@
+{
+  "nativeDetections": 430,
+  "twoXDetections": 426,
+  "matchedPairs": 426,
+  "matchRate": 0.9906976744186047,
+  "medianRelativeLengthDiff": 0.002297261831860809,
+  "p90RelativeLengthDiff": 0.01543678657149501,
+  "maxRelativeLengthDiff": 0.12253251940266557
+}

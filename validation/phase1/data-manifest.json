@@ -1,0 +1,291 @@
+{
+  "schemaVersion": "phase1-data-manifest-v1",
+  "generatedBy": "tools/phase1_data_manifest.py",
+  "policy": "Large archives stay outside the public repo; this manifest records identity, hashes, truth fields and splits.",
+  "clips": [
+    {
+      "videoId": "fishvis-upload-test-840-919",
+      "path": "D:\\fishfish\\runs\\stage2_r1\\fishvis\\upload-test.mp4",
+      "source": "FishVIS v1.02 run_01 batch_04 window 840-919",
+      "license": "FishVIS v1.02 dataset terms",
+      "contentHash": "sha256:31eb2e0c4d3e5641d89fc226e94affbca92c6c08778a075ec75435304aab8e61",
+      "byteSize": 3113806,
+      "captureSession": "fishvis-v102-run01-batch04-840-919",
+      "scaleOrProfile": "fishvis-v102-rectified (678x542 reference)",
+      "split": "dev_demo",
+      "annotationSource": "FishVIS official per-object annotations; entity mapping audited in validation/stage2_r1/upload-test/identity-audit-after-fix.csv",
+      "individuals": 13,
+      "hasLengthTruth": true,
+      "hasWeightTruth": false,
+      "regression": true
+    },
+    {
+      "videoId": "fishvis-b02-840-10s",
+      "path": "assets/demo-videos/fishvis-b02-840-10s.mp4",
+      "source": "FishVIS v1.02 demo clip",
+      "license": "FishVIS v1.02 dataset terms",
+      "contentHash": "sha256:0671e1ef18e6545db967d3ad9fe0729ee14bb9ecd51a4ccfcea03d4f0d7f0e79",
+      "captureSession": "fishvis-v102-run01-batch04-840-919",
+      "scaleOrProfile": "fishvis-v102-rectified",
+      "split": "dev_demo",
+      "annotationSource": "official annotations (reference only)",
+      "hasWeightTruth": false,
+      "regression": true
+    },
+    {
+      "videoId": "fishvis-upload-test-30s",
+      "path": "D:\\fishfish\\runs\\stage2_r1\\fishvis\\upload-test-30s.mp4",
+      "source": "FishVIS v1.02 extended window (30 s)",
+      "license": "FishVIS v1.02 dataset terms",
+      "contentHash": "sha256:7e2d616ed5272da18d22a7ec72cd289048bdbc9497d2449365baa4f4c9ab2845",
+      "captureSession": "fishvis-v102-run01-batch04-extended",
+      "scaleOrProfile": "fishvis-v102-rectified",
+      "split": "candidate_unmapped",
+      "annotationSource": "not audited per object; contains additional individuals",
+      "hasWeightTruth": false,
+      "regression": false,
+      "selected": false
+    }
+  ],
+  "weightSet": {
+    "datasetId": "killifish-predator-cue",
+    "source": "Dryad doi:10.5061/dryad.xwdbrv1pt; Predator_Cue_Videos_Sample.zip",
+    "license": "Dryad dataset terms",
+    "nIndividuals": 17,
+    "splitProtocol": "5-fold grouped by individual; pilot 3 excluded",
+    "individuals": [
+      {
+        "individualId": "amhp13",
+        "fold": 0,
+        "species": "Killifish (pre/post lab population)",
+        "lengthTruthMm": 32.0,
+        "weightTruthG": 0.304,
+        "split": "grouped_fold_0"
+      },
+      {
+        "individualId": "amhp15",
+        "fold": 0,
+        "species": "Killifish (pre/post lab population)",
+        "lengthTruthMm": 32.0,
+        "weightTruthG": 0.316,
+        "split": "grouped_fold_0"
+      },
+      {
+        "individualId": "amhp16",
+        "fold": 2,
+        "species": "Killifish (pre/post lab population)",
+        "lengthTruthMm": 35.0,
+        "weightTruthG": 0.403,
+        "split": "grouped_fold_2"
+      },
+      {
+        "individualId": "amhp6",
+        "fold": 4,
+        "species": "Killifish (pre/post lab population)",
+        "lengthTruthMm": 31.0,
+        "weightTruthG": 0.291,
+        "split": "grouped_fold_4"
+      },
+      {
+        "individualId": "amko10",
+        "fold": 3,
+        "species": "Killifish (pre/post lab population)",
+        "lengthTruthMm": 31.0,
+        "weightTruthG": 0.294,
+        "split": "grouped_fold_3"
+      },
+      {
+        "individualId": "amko12",
+        "fold": 0,
+        "species": "Killifish (pre/post lab population)",
+        "lengthTruthMm": 35.0,
+        "weightTruthG": 0.38,
+        "split": "grouped_fold_0"
+      },
+      {
+        "individualId": "amko3",
+        "fold": 4,
+        "species": "Killifish (pre/post lab population)",
+        "lengthTruthMm": 33.0,
+        "weightTruthG": 0.364,
+        "split": "grouped_fold_4"
+      },
+      {
+        "individualId": "amko5",
+        "fold": 3,
+        "species": "Killifish (pre/post lab population)",
+        "lengthTruthMm": 32.0,
+        "weightTruthG": 0.341,
+        "split": "grouped_fold_3"
+      },
+      {
+        "individualId": "aphp1",
+        "fold": 1,
+        "species": "Killifish (pre/post lab population)",
+        "lengthTruthMm": 32.0,
+        "weightTruthG": 0.317,
+        "split": "grouped_fold_1"
+      },
+      {
+        "individualId": "aphp10",
+        "fold": 2,
+        "species": "Killifish (pre/post lab population)",
+        "lengthTruthMm": 28.0,
+        "weightTruthG": 0.25,
+        "split": "grouped_fold_2"
+      },
+      {
+        "individualId": "aphp11",
+        "fold": 3,
+        "species": "Killifish (pre/post lab population)",
+        "lengthTruthMm": 31.0,
+        "weightTruthG": 0.306,
+        "split": "grouped_fold_3"
+      },
+      {
+        "individualId": "aphp9",
+        "fold": 1,
+        "species": "Killifish (pre/post lab population)",
+        "lengthTruthMm": 29.0,
+        "weightTruthG": 0.233,
+        "split": "grouped_fold_1"
+      },
+      {
+        "individualId": "apko1",
+        "fold": 4,
+        "species": "Killifish (pre/post lab population)",
+        "lengthTruthMm": 32.0,
+        "weightTruthG": 0.32,
+        "split": "grouped_fold_4"
+      },
+      {
+        "individualId": "apko15",
+        "fold": 1,
+        "species": "Killifish (pre/post lab population)",
+        "lengthTruthMm": 29.0,
+        "weightTruthG": 0.252,
+        "split": "grouped_fold_1"
+      },
+      {
+        "individualId": "apko2",
+        "fold": 1,
+        "species": "Killifish (pre/post lab population)",
+        "lengthTruthMm": 34.0,
+        "weightTruthG": 0.367,
+        "split": "grouped_fold_1"
+      },
+      {
+        "individualId": "apko6",
+        "fold": 0,
+        "species": "Killifish (pre/post lab population)",
+        "lengthTruthMm": 32.0,
+        "weightTruthG": 0.358,
+        "split": "grouped_fold_0"
+      },
+      {
+        "individualId": "apko8",
+        "fold": 2,
+        "species": "Killifish (pre/post lab population)",
+        "lengthTruthMm": 32.0,
+        "weightTruthG": 0.291,
+        "split": "grouped_fold_2"
+      }
+    ]
+  },
+  "splits": {
+    "fishvisHead": {
+      "train": "batch_01-02",
+      "val": "batch_03",
+      "testOnce": "batch_04"
+    },
+    "path": "validation/stage2_r1/split-manifest.json"
+  },
+  "unknownSpecies": {
+    "protocol": "held-out classes outside the 10-class head; false acceptance reported separately",
+    "testUnknownCount": 8,
+    "source": "fishvis-heads.js unknown"
+  },
+  "entityToObject": {
+    "E2": "23",
+    "E3": "25",
+    "E4": "29",
+    "E5": "27",
+    "E6": "26",
+    "E8": "30",
+    "E9": "28",
+    "E11": "24"
+  },
+  "unmatchedEntityToObject": {
+    "E1": "22",
+    "E7": "21",
+    "E12": "35",
+    "E13": "31",
+    "E14": "32"
+  },
+  "dataCollectionTasks": [
+    {
+      "priority": 1,
+      "need": "Per-fish weights for a multi-species clip with full-body frames",
+      "fields": [
+        "videoId",
+        "individualId",
+        "species",
+        "weightG",
+        "captureProfile",
+        "scaleOrProfile",
+        "split"
+      ]
+    },
+    {
+      "priority": 1,
+      "need": "Official per-object mapping for the 30 s extended window",
+      "fields": [
+        "objectId",
+        "species",
+        "frame range",
+        "box",
+        "entity mapping"
+      ]
+    },
+    {
+      "priority": 2,
+      "need": "New recordings where every fish fully enters frame for at least 3 frames",
+      "fields": [
+        "profileId",
+        "reference resolution",
+        "fish fully-visible timestamps"
+      ]
+    },
+    {
+      "priority": 2,
+      "need": "Per-frame crops/logits for >=5 frames per individual",
+      "fields": [
+        "individualId",
+        "frameIndex",
+        "crop",
+        "639 logits",
+        "split by individual"
+      ]
+    },
+    {
+      "priority": 2,
+      "need": "Additional Haddock/cod individuals for the cod rechecker two-way thresholds",
+      "fields": [
+        "species",
+        "individualId",
+        "crop/logits",
+        "split by capture session"
+      ]
+    },
+    {
+      "priority": 3,
+      "need": "Unknown-species acceptance set",
+      "fields": [
+        "species outside head",
+        "video",
+        "individualId",
+        "annotation"
+      ]
+    }
+  ]
+}

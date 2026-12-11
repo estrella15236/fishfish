@@ -1,0 +1,1 @@
+{"bundleVersion": "phase1-core-2026-12-10", "models": ["detector", "segmenter", "classifier", "fishvisDetector", "fishvisHead", "fishvisLength", "codRechecker", "speciesDecision", "entityLedger", "predictionInterval", "captureGeometry", "captureProfiles", "captureManifest", "speciesSupport"]}

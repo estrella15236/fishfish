@@ -1,0 +1,11 @@
+{
+  "detectionRecall": 0.6153846153846154,
+  "idf1": 0.6153846153846154,
+  "acceptedPrecision": 1.0,
+  "acceptedCoverage": 0.5384615384615384,
+  "correctAcceptanceCoverage": 0.5384615384615384,
+  "observedWeightCoverage": 0.5384615384615384,
+  "gtWeightCoverage": 0.5384615384615384,
+  "validWeights": 7,
+  "runtimeSec": 33.2
+}

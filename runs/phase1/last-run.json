@@ -1,0 +1,27 @@
+{
+  "phase": "coverage",
+  "finishedAt": "2026-12-11T04:34:05.029811+00:00",
+  "codeVersion": {
+    "commit": "43ba4684f090dc55fc292d2ec871d46ebe34d339",
+    "branch": "phase2a/coverage",
+    "dirty": true,
+    "digest": "38a268a39fe723b0ecf5e47183d7ca25f694413bc8f452d3813c409755872c50"
+  },
+  "done": [
+    "phase2_report"
+  ],
+  "failed": [],
+  "cached": [
+    "baseline",
+    "calibration",
+    "cod_twoway",
+    "data_manifest",
+    "frame_selection",
+    "gen_species_support",
+    "interval",
+    "parity",
+    "phase2_cod_head",
+    "resolution"
+  ],
+  "state": "D:\\fishfish\\claude-track\\site\\runs\\phase1\\state.json"
+}

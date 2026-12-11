@@ -1,0 +1,50 @@
+{
+  "dataset": "FishVIS v1.02 cached 639 logits (one frame per individual)",
+  "splitProtocol": "fit T on val batch_03; test batch_04 once",
+  "nVal": 354,
+  "nTest": 384,
+  "unknownExcludedFromHeadMetrics": 8,
+  "selectedT": 1.420000000000001,
+  "val": {
+    "before": {
+      "T": 1.0,
+      "nll": 0.868499377723751,
+      "ece": 0.10503977670143005,
+      "top1": 0.692090395480226,
+      "accepted": 86,
+      "precision": 0.9767441860465116,
+      "coverage": 0.24293785310734464
+    },
+    "after": {
+      "T": 1.420000000000001,
+      "nll": 0.8175897860504893,
+      "ece": 0.06536227845982237,
+      "top1": 0.692090395480226,
+      "accepted": 53,
+      "precision": 0.9811320754716981,
+      "coverage": 0.1497175141242938
+    }
+  },
+  "test": {
+    "before": {
+      "T": 1.0,
+      "nll": 0.3735447983114446,
+      "ece": 0.027898630271589762,
+      "top1": 0.875,
+      "accepted": 213,
+      "precision": 0.9671361502347418,
+      "coverage": 0.5546875
+    },
+    "after": {
+      "T": 1.420000000000001,
+      "nll": 0.3823836117395074,
+      "ece": 0.04952429441391533,
+      "top1": 0.875,
+      "accepted": 195,
+      "precision": 0.9794871794871794,
+      "coverage": 0.5078125
+    }
+  },
+  "acceptanceNote": "Per-class thresholds were selected on uncalibrated probabilities; temperature changes the accepted set, so precision/coverage are reported both ways.",
+  "limitation": "Track-level aggregation temperature is not fit because the independent cache has one frame per individual."
+}

@@ -1,0 +1,135 @@
+D01_data_loaded PASS {
+  kpis: 'B · 原 13 尾\n' +
+    '11/13\n' +
+    '84.6% · 错种 0 · 重复 0\n' +
+    'C · 全部个体\n' +
+    '14/21\n' +
+    '66.7% · 错种 0\n' +
+    '长度误差\n' +
+    '7.8 mm\n' +
+    'MAPE 2.6% · n=11\n' +
+    '热运行\n' +
+    '— s\n' +
+    '10 秒 · 41 秒 74.0 s',
+  timeline: 13,
+  timeline10: 13,
+  chips: 'code 43ba4684\n' +
+    'bundle phase1-core-2026-12-10\n' +
+    'input 2139eb76\n' +
+    'frames 760–1087\n' +
+    'config phase2A',
+  recovered: 4
+}
+D02_timeline_rows PASS {
+  kpis: 'B · 原 13 尾\n' +
+    '11/13\n' +
+    '84.6% · 错种 0 · 重复 0\n' +
+    'C · 全部个体\n' +
+    '14/21\n' +
+    '66.7% · 错种 0\n' +
+    '长度误差\n' +
+    '7.8 mm\n' +
+    'MAPE 2.6% · n=11\n' +
+    '热运行\n' +
+    '— s\n' +
+    '10 秒 · 41 秒 74.0 s',
+  timeline: 13,
+  timeline10: 13,
+  chips: 'code 43ba4684\n' +
+    'bundle phase1-core-2026-12-10\n' +
+    'input 2139eb76\n' +
+    'frames 760–1087\n' +
+    'config phase2A',
+  recovered: 4
+}
+D03_recovered_cards PASS 4
+D04_evidence_detail PASS AUTO / VALID
+D05_evidence_reasons PASS 无待确认原因
+D06_compare_same_video PASS 旧方法 10S
+7/13
+53.8%
+新方法 10S
+7/13
+53.8%
+新增正确个体
+0
+无
+错种 / 重复
+0 / 0
+长度 MAPE 2.6%
+D07_compare_time PASS 新方法 10S
+7/13
+53.8%
+新方法 41S
+11/13
+84.6%
+新增正确个体
+4
+21, 22, 31, 32
+错种 / 重复
+0 / 0
+长度 
+D08_param_threshold_recompute PASS B 正确覆盖 11/13 84.6% 错种计重 1 目标 0 状态/重量变化 1 与自动结果比较 当前测量帧数 1 手动配置
+D09_param_restore PASS { state: '推荐配置', frames: '1', cod: '0.9' }
+D10_param_frames_candidate PASS 该候选来自实际重新推理：B 11/13，C 14/21，长度 MAPE 2.5%，耗时 92.2 s。
+D11_charts PASS { frames: 13, scatter: 11, weight: 17, timing: 8, threshold: 2 }
+D12_export_json_csv PASS { id: 'E18', csvLen: 526 }
+D13_quality_guidance PASS 21
+D14_selfcheck PASS 检查	状态	细节 | data_loaded	PASS	demo-data / evaluation / run loaded | report_loaded	PASS	phase2 report loaded | B_count	PASS	11 == 11
+D15_version_display PASS 代码
+43ba4684f090
+Bundle
+phase1-core-2026-12-10
+视频哈希
+6a3d9072139eb76fe821d118…
+标注哈希
+291cb80fd519d1f72b384b98…
+输入窗口
+760–108
+D16_no_page_errors PASS []
+D17_full_analysis_from_page PASS {
+  frames: 82,
+  entities: 22,
+  observedEntityCount: 22,
+  confirmedIdentityCount: 22,
+  tentativeEntityCount: 0,
+  validWeightCount: 15,
+  experimentalWeightCount: 0,
+  pendingEntityCount: 7,
+  pendingWeightCount: 7,
+  confirmedEntityCount: 22,
+  weighedEntityCount: 15,
+  weighed: 15,
+  pending: 7,
+  excludedTrackletCount: 0,
+  duplicateEntityCount: 0,
+  duplicateEntityIds: [],
+  validSubtotalG: 4178.312702440112,
+  experimentalSubtotalG: null,
+  tentativeEstimates: [],
+  tentativeEstimateCount: 0,
+  subtotal: 4178.312702440112,
+  estimatedSubtotalG: 4178.312702440112,
+  completeTotalG: null,
+  complete: null,
+  estimatedTotalG: null,
+  observedWeightCoverage: 0.6818181818181818,
+  confirmedWeightCoverage: 0.6818181818181818,
+  completeReasons: [
+    'pending_weights_present',
+    'confirmed_identity_without_valid_weight'
+  ],
+  status: 'partial',
+  pendingReasons: { species_not_accepted: 4, geometry_blocked: 3 },
+  experimentalReasons: {},
+  countSemantics: 'individuals_seen_in_range',
+  oncePerIdentity: true,
+  tracksFound: 22,
+  stableEntities: 22,
+  acceptedSpecies: 15,
+  eligibleEntities: 22,
+  weighedEntities: 15,
+  experimentalEntities: 0,
+  subtotalG: 4178.312702440112,
+  unresolvedIds: 7
+}

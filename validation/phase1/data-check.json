@@ -1,0 +1,55 @@
+{
+  "ok": true,
+  "checkedAt": "2026-12-11T04:22:34.491245+00:00",
+  "manifestEntries": [
+    {
+      "videoId": "fishvis-b02-840-10s",
+      "file": "D:\\fishfish\\claude-track\\site\\assets\\demo-videos\\fishvis-b02-840-10s.mp4",
+      "hashMatches": true,
+      "manifestHash": "sha256:0671e1ef18e6545db967d3ad9fe0729ee14bb9ecd51a4ccfcea03d4f0d7f0e79"
+    },
+    {
+      "videoId": "fishvis-multispecies-10s",
+      "file": "D:\\fishfish\\claude-track\\site\\assets\\demo-videos\\fishvis-multispecies-10s.mp4",
+      "hashMatches": true,
+      "manifestHash": "sha256:975c9382f5ce0d84134ee3391d2a75581bae75b39a8a59db1ff6633e8fbe6656"
+    },
+    {
+      "videoId": "fishvis-upload-test-840-919",
+      "file": "D:\\fishfish\\claude-track\\site\\assets\\demo-videos\\fishvis-upload-test-840-919.mp4",
+      "hashMatches": null,
+      "note": "not a bundled file"
+    },
+    {
+      "videoId": "griidc-mahi-15s",
+      "file": "D:\\fishfish\\claude-track\\site\\assets\\demo-videos\\griidc-mahi-15s.mp4",
+      "hashMatches": true,
+      "manifestHash": "sha256:cfba31877b15337b6f8ab5865df038a0746cd772976fb6dfecd1e93e1caae7da"
+    }
+  ],
+  "groundTruthObjects": 13,
+  "analysisData": {
+    "fishvisLogits": {
+      "path": "D:\\fishfish\\validation-data\\fishvis\\fishvis-logits-full.npz",
+      "exists": true,
+      "bytes": 3506511
+    },
+    "codValMultiframe": {
+      "path": "D:\\fishfish\\runs\\stage2_r1\\cod-val-multiframe.json",
+      "exists": true,
+      "bytes": 4553
+    },
+    "codTestMultiframe": {
+      "path": "D:\\fishfish\\runs\\stage2_r1\\cod-test-multiframe.json",
+      "exists": true,
+      "bytes": 57477
+    }
+  },
+  "groundTruthMapping": 8,
+  "killifishFormal": 17,
+  "uploadTest": "D:\\fishfish\\runs\\stage2_r1\\fishvis\\upload-test.mp4",
+  "splits": {
+    "regression": "dev_demo",
+    "killifish": "5-fold grouped by individual"
+  }
+}

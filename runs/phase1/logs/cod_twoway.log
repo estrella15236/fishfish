@@ -1,0 +1,82 @@
+{
+  "dataset": "FishVIS cod/haddock per-object median probabilities",
+  "splitProtocol": "val batch_03 selects both thresholds; test batch_04 once",
+  "aggregation": "median of per-frame cod probabilities (deployment aggregation)",
+  "minPrecision": 0.95,
+  "selected": {
+    "codThreshold": 0.348476,
+    "haddockThreshold": 0.032057,
+    "middleRule": "keep for review when haddockThreshold < p < codThreshold"
+  },
+  "valSelection": {
+    "cod": {
+      "threshold": 0.348476,
+      "accepted": 5,
+      "precision": 1.0,
+      "recall": 0.8333333333333334
+    },
+    "haddock": {
+      "threshold": 0.032057,
+      "accepted": 15,
+      "precision": 1.0,
+      "recall": 0.9375
+    },
+    "statsAtSelected": {
+      "nCod": 6,
+      "nHaddock": 16,
+      "codAccepted": 5,
+      "codPrecision": 1.0,
+      "codRecall": 0.8333333333333334,
+      "haddockAccepted": 15,
+      "haddockPrecision": 1.0,
+      "haddockRecall": 0.9375,
+      "middle": 2,
+      "acceptedTotal": 20,
+      "acceptedPrecision": 1.0
+    }
+  },
+  "testOnce": {
+    "nCod": 57,
+    "nHaddock": 218,
+    "codAccepted": 52,
+    "codPrecision": 1.0,
+    "codRecall": 0.9122807017543859,
+    "haddockAccepted": 199,
+    "haddockPrecision": 1.0,
+    "haddockRecall": 0.9128440366972477,
+    "middle": 16,
+    "acceptedTotal": 251,
+    "acceptedPrecision": 1.0
+  },
+  "deployedSingleThreshold": 0.9,
+  "deployedTestAt09": {
+    "nCod": 57,
+    "nHaddock": 218,
+    "codAccepted": 44,
+    "codPrecision": 1.0,
+    "codRecall": 0.7719298245614035,
+    "haddockAccepted": 217,
+    "haddockPrecision": 1.0,
+    "haddockRecall": 0.9954128440366973,
+    "middle": 0,
+    "acceptedTotal": 261,
+    "acceptedPrecision": 1.0
+  },
+  "regressionProbe": [
+    {
+      "entity": "E6",
+      "codProbability": 0.6140331635483549,
+      "predicted": "Gadus morhua"
+    }
+  ],
+  "candidateRegressionFailures": [
+    {
+      "entity": "E6",
+      "codProbability": 0.6140331635483549,
+      "predicted": "Gadus morhua"
+    }
+  ],
+  "selectedForDeployment": false,
+  "rejectionReason": "Lowering the cod threshold to the val-selected value would accept a Haddock on the 13-object regression clip and create a wrong-species weight; the deployed 0.9 threshold is kept. The two-way thresholds remain a candidate pending frame-matched validation.",
+  "note": "Selection uses val only; test is reported once. Small cod counts (6 val cod) make the cod threshold coarse. This evaluates the rechecker sub-pipeline, not the full deployment."
+}

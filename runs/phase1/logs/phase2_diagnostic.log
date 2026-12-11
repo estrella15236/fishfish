@@ -1,0 +1,156 @@
+{
+ "26": {
+  "truthSpecies": "Haddock",
+  "truthLengthMm": 326.0,
+  "frames": 5,
+  "headTop1": [
+   "Atlantic cod",
+   "Atlantic cod",
+   "Atlantic cod",
+   "Haddock",
+   "Haddock"
+  ],
+  "codProb": [
+   0.581,
+   0.85,
+   0.643,
+   0.148,
+   0.234
+  ],
+  "acceptedFrames": 0,
+  "auto": {
+   "entity": "E5",
+   "predicted": "Gadus morhua",
+   "accepted": false,
+   "weightG": null,
+   "weightStatus": "unavailable",
+   "bestSourceFrame": 814,
+   "reasons": [
+    "species_not_accepted"
+   ],
+   "autoLengthMm": 325.6334311266578
+  },
+  "lengthsMm": [
+   327.2,
+   327.9,
+   328.7,
+   329.1,
+   329.4
+  ],
+  "lengthErrorsMm": [
+   1.2,
+   1.9,
+   2.7,
+   3.1,
+   3.4
+  ]
+ },
+ "27": {
+  "truthSpecies": "Atlantic cod",
+  "truthLengthMm": 278.0,
+  "frames": 5,
+  "headTop1": [
+   "Haddock",
+   "Haddock",
+   "Haddock",
+   "Haddock",
+   "Atlantic cod"
+  ],
+  "codProb": [
+   0.001,
+   0.622,
+   0.032,
+   0.597,
+   0.999
+  ],
+  "acceptedFrames": 3,
+  "auto": {
+   "entity": "E8",
+   "predicted": "Gadus morhua",
+   "accepted": true,
+   "weightG": 193.79217006022063,
+   "weightStatus": "valid",
+   "bestSourceFrame": 834,
+   "reasons": [],
+   "autoLengthMm": 280.02989196475386
+  },
+  "lengthsMm": [
+   279.8,
+   278.2,
+   278.0,
+   278.8,
+   277.6
+  ],
+  "lengthErrorsMm": [
+   1.8,
+   0.2,
+   0.0,
+   0.8,
+   -0.4
+  ]
+ },
+ "31": {
+  "truthSpecies": "Haddock",
+  "truthLengthMm": 285.0,
+  "frames": 10,
+  "headTop1": [
+   "Haddock",
+   "Haddock",
+   "Haddock",
+   "Haddock",
+   "Haddock",
+   "Haddock",
+   "Haddock",
+   "Haddock",
+   "Haddock",
+   "Haddock"
+  ],
+  "codProb": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "acceptedFrames": 10,
+  "auto": {
+   "entity": "E18",
+   "predicted": "Melanogrammus aeglefinus",
+   "accepted": true,
+   "weightG": 309.40901499302316,
+   "weightStatus": "valid",
+   "bestSourceFrame": 1062,
+   "reasons": [],
+   "autoLengthMm": 328.3533090330584
+  },
+  "lengthsMm": [
+   293.4,
+   296.0,
+   306.5,
+   276.7,
+   307.8,
+   277.4,
+   316.7,
+   323.7,
+   271.1,
+   322.9
+  ],
+  "lengthErrorsMm": [
+   8.4,
+   11.0,
+   21.5,
+   -8.3,
+   22.8,
+   -7.6,
+   31.7,
+   38.7,
+   -13.9,
+   37.9
+  ]
+ }
+}

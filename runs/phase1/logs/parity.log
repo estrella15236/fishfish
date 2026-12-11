@@ -1,0 +1,17 @@
+{"rows":20,"head":"fishvis-head-stage2-2026-12-10","cod":"cod-haddock-rechecker-v2-2026-12-11"}
+{
+  "n": 20,
+  "headModelVersion": "fishvis-head-stage2-2026-12-10",
+  "codModelVersion": "cod-haddock-rechecker-v2-2026-12-11",
+  "featureDimension": 639,
+  "classCount": 10,
+  "classesMatch": true,
+  "maxAbsProbabilityDiff": 5.10702591327572e-15,
+  "maxAbsCodProbDiff": 2.220446049250313e-16,
+  "argmaxMismatches": 0,
+  "formula": {
+    "head": "z = bias + coef @ raw_logits; softmax; no re-standardization",
+    "codRechecker": "z = bias + coef @ ((logits - mean) / scale); sigmoid"
+  },
+  "pass": true
+}

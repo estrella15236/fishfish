@@ -1,0 +1,864 @@
+{
+  "jobs": {
+    "gen_species_support": {
+      "jobId": "gen_species_support",
+      "inputHash": "bba5cdc4798d755acbedf92bc36296d4f776e69a5e23652be474618e48494d9f",
+      "codeVersion": {
+        "commit": "e1e2b375038e82d281e7bff68dd24f06afbc2049",
+        "branch": "phase1/core",
+        "dirty": true,
+        "digest": "249a42da3640b2bff7504d14fb95c6d2939fa5431769eb7fce41f7d1fda56623"
+      },
+      "codeDigest": "249a42da3640b2bff7504d14fb95c6d2939fa5431769eb7fce41f7d1fda56623",
+      "command": [
+        "D:\\fishfish\\.venv-stage2\\Scripts\\python.exe",
+        "D:\\fishfish\\claude-track\\site\\tools\\gen_species_support.py"
+      ],
+      "startedAt": "2026-12-11T03:05:30.799707+00:00",
+      "finishedAt": "2026-12-11T03:05:30.865630+00:00",
+      "elapsedSec": 0.1,
+      "exitCode": 0,
+      "outputs": [
+        "D:\\fishfish\\claude-track\\site\\species-support.js"
+      ],
+      "outputHashes": {
+        "D:\\fishfish\\claude-track\\site\\species-support.js": "8da8efd5629e0446696f2cb4b65dade9e07e46364a96322153667ccc6e8d9230"
+      },
+      "log": "D:\\fishfish\\claude-track\\site\\runs\\phase1\\logs\\gen_species_support.log",
+      "logTail": "{\"classes\": 10, \"entries\": 10, \"head\": \"fishvis-head-stage2-2026-12-10\", \"cod\": \"cod-haddock-rechecker-v2-2026-12-11\"}\n",
+      "cached": true,
+      "lastUsedAt": "2026-12-11T04:22:34.502702+00:00"
+    },
+    "update_model_manifest": {
+      "jobId": "update_model_manifest",
+      "inputHash": "d2fe01553b352cca770f1a42a1ca6b42c0ff47ecf66b88405666233f0a409c6b",
+      "codeVersion": {
+        "commit": "43ba4684f090dc55fc292d2ec871d46ebe34d339",
+        "branch": "phase2a/coverage",
+        "dirty": true,
+        "digest": "85de614e71808f7a79130567bb9012963cd2ce78118e87ebdbba94c75dfa9b76"
+      },
+      "codeDigest": "85de614e71808f7a79130567bb9012963cd2ce78118e87ebdbba94c75dfa9b76",
+      "command": [
+        "D:\\fishfish\\.venv-stage2\\Scripts\\python.exe",
+        "D:\\fishfish\\claude-track\\site\\tools\\update_model_manifest.py"
+      ],
+      "startedAt": "2026-12-11T04:22:34.519123+00:00",
+      "finishedAt": "2026-12-11T04:22:34.653354+00:00",
+      "elapsedSec": 0.1,
+      "exitCode": 0,
+      "outputs": [
+        "D:\\fishfish\\claude-track\\site\\models\\model-manifest.json"
+      ],
+      "outputHashes": {
+        "D:\\fishfish\\claude-track\\site\\models\\model-manifest.json": "81f3ec183cef7d6679793b9f0b1b1e1efbd136438cc11b0654d28b72597f0261"
+      },
+      "log": "D:\\fishfish\\claude-track\\site\\runs\\phase1\\logs\\update_model_manifest.log",
+      "logTail": "{\"bundleVersion\": \"phase1-core-2026-12-10\", \"models\": [\"detector\", \"segmenter\", \"classifier\", \"fishvisDetector\", \"fishvisHead\", \"fishvisLength\", \"codRechecker\", \"speciesDecision\", \"entityLedger\", \"predictionInterval\", \"captureGeometry\", \"captureProfiles\", \"captureManifest\", \"speciesSupport\"]}\n",
+      "cached": false
+    },
+    "units": {
+      "jobId": "units",
+      "inputHash": "003982008606fca2fdcc88f7a0830cc90a075491decd2301bb399384fdf22b6e",
+      "codeVersion": {
+        "commit": "43ba4684f090dc55fc292d2ec871d46ebe34d339",
+        "branch": "phase2a/coverage",
+        "dirty": true,
+        "digest": "85de614e71808f7a79130567bb9012963cd2ce78118e87ebdbba94c75dfa9b76"
+      },
+      "codeDigest": "85de614e71808f7a79130567bb9012963cd2ce78118e87ebdbba94c75dfa9b76",
+      "command": [
+        "node",
+        "D:\\fishfish\\claude-track\\site\\tools\\upload-regressions.test.cjs",
+        "."
+      ],
+      "startedAt": "2026-12-11T04:22:34.667860+00:00",
+      "finishedAt": "2026-12-11T04:22:35.191799+00:00",
+      "elapsedSec": 0.5,
+      "exitCode": 0,
+      "outputs": [
+        "D:\\fishfish\\claude-track\\site\\tools\\upload-regressions-results.json"
+      ],
+      "outputHashes": {
+        "D:\\fishfish\\claude-track\\site\\tools\\upload-regressions-results.json": "97b553dd9213da6d2d4a233aedbb59424fd784fa9bd9906115edc7f28539859c"
+      },
+      "log": "D:\\fishfish\\claude-track\\site\\runs\\phase1\\logs\\units.log",
+      "logTail": "{\n  \"allPassed\": true,\n  \"cases\": [\n    \"B01_pipeline_loads_and_reports_classifier_failure\",\n    \"B02_quality_check_uses_actual_index\",\n    \"B03_blocked_measurement_has_no_weight\",\n    \"B04_all_blocked_frames_not_aggregated\",\n    \"B05_scale_revision_invalidates_derived_values\",\n    \"B06_manual_species_recomputes_total\",\n    \"B07_seek_restores_matching_frame\",\n    \"direct_weight_grams_and_experimental\",\n    \"species_acceptance_independent_of_lwr\",\n    \"B08_time_based_frame_scheduler\",\n    \"B09_direct_weight_without_physical_scale\",\n    \"B10_observation_level_calibration\",\n    \"B11_summary_unique_active_entities\",\n    \"B12_two_simultaneous_fish_two_entities\",\n    \"B13_model_manifest_versions_and_hashes\",\n    \"P1A_unified_species_decision_fishvis_wins\",\n    \"P1B_tentative_estimate_not_in_formal_total\",\n    \"P1B_experimental_separate_from_valid\",\n    \"P1B_merge_tracklets_single_identity\",\n    \"P1B_confirmed_departed_entity_retained\",\n    \"P1B_zero_weight_is_preserved\",\n    \"P1C_resolution_invariant_scale\",\n    \"P1D_interval_methods_and_metadata\",\n    \"P1E_evidence_times_real\",\n    \"P1E_time_offset_and_analysis_range\",\n    \"P1F_model_class_support_consistency\"\n  ]\n}\n",
+      "cached": false
+    },
+    "parity": {
+      "jobId": "parity",
+      "inputHash": "1c3144d5e07ba8c2634ec25c942088a59a8b0d49f1eb734b45f810103c28ea2a",
+      "codeVersion": {
+        "commit": "e1e2b375038e82d281e7bff68dd24f06afbc2049",
+        "branch": "phase1/core",
+        "dirty": true,
+        "digest": "249a42da3640b2bff7504d14fb95c6d2939fa5431769eb7fce41f7d1fda56623"
+      },
+      "codeDigest": "249a42da3640b2bff7504d14fb95c6d2939fa5431769eb7fce41f7d1fda56623",
+      "command": [
+        "D:\\fishfish\\.venv-stage2\\Scripts\\python.exe",
+        "D:\\fishfish\\claude-track\\site\\tools\\phase1_parity_check.py",
+        "--refresh-js"
+      ],
+      "startedAt": "2026-12-11T03:05:31.174776+00:00",
+      "finishedAt": "2026-12-11T03:05:31.352284+00:00",
+      "elapsedSec": 0.2,
+      "exitCode": 0,
+      "outputs": [
+        "D:\\fishfish\\claude-track\\site\\validation\\phase1\\parity.json",
+        "D:\\fishfish\\claude-track\\site\\validation\\phase1\\parity-js.json"
+      ],
+      "outputHashes": {
+        "D:\\fishfish\\claude-track\\site\\validation\\phase1\\parity.json": "5d95464b4f076f3b31265337695c324abacbdc43234509f6090d562caf615bd7",
+        "D:\\fishfish\\claude-track\\site\\validation\\phase1\\parity-js.json": "648dd81e60dad861b64c11194186cd19426fd1bd5e43ddcf2f104958708ab484"
+      },
+      "log": "D:\\fishfish\\claude-track\\site\\runs\\phase1\\logs\\parity.log",
+      "logTail": "{\"rows\":20,\"head\":\"fishvis-head-stage2-2026-12-10\",\"cod\":\"cod-haddock-rechecker-v2-2026-12-11\"}\n{\n  \"n\": 20,\n  \"headModelVersion\": \"fishvis-head-stage2-2026-12-10\",\n  \"codModelVersion\": \"cod-haddock-rechecker-v2-2026-12-11\",\n  \"featureDimension\": 639,\n  \"classCount\": 10,\n  \"classesMatch\": true,\n  \"maxAbsProbabilityDiff\": 5.10702591327572e-15,\n  \"maxAbsCodProbDiff\": 2.220446049250313e-16,\n  \"argmaxMismatches\": 0,\n  \"formula\": {\n    \"head\": \"z = bias + coef @ raw_logits; softmax; no re-standardization\",\n    \"codRechecker\": \"z = bias + coef @ ((logits - mean) / scale); sigmoid\"\n  },\n  \"pass\": true\n}\n",
+      "cached": true,
+      "lastUsedAt": "2026-12-11T04:22:35.198376+00:00"
+    },
+    "resolution": {
+      "jobId": "resolution",
+      "inputHash": "588765266421ad8c1cbae134b81981f0833c22fe9e3f1afd3c91e679f5cbfec0",
+      "codeVersion": {
+        "commit": "e84ce1839b7ac231f81c69b15aa1bca46430015d",
+        "branch": "stage2/r1",
+        "dirty": true,
+        "digest": "fbefde243bbe155edc4d7fa3cc2accf71c4daa12bc885e30c4d40221f170add2"
+      },
+      "codeDigest": "fbefde243bbe155edc4d7fa3cc2accf71c4daa12bc885e30c4d40221f170add2",
+      "command": [
+        "D:\\fishfish\\.venv-stage2\\Scripts\\python.exe",
+        "D:\\fishfish\\claude-track\\site\\tools\\phase1_resolution_check.py"
+      ],
+      "startedAt": "2026-12-10T16:22:23.050547+00:00",
+      "finishedAt": "2026-12-10T16:22:30.270691+00:00",
+      "elapsedSec": 7.2,
+      "exitCode": 0,
+      "outputs": [
+        "D:\\fishfish\\claude-track\\site\\validation\\phase1\\resolution-check.json"
+      ],
+      "outputHashes": {
+        "D:\\fishfish\\claude-track\\site\\validation\\phase1\\resolution-check.json": "92826b97ea2dcb5e4a3416b37c1965e23f77a21ef9aa0a84dea8e5b57ed41858"
+      },
+      "log": "D:\\fishfish\\claude-track\\site\\runs\\phase1\\logs\\resolution.log",
+      "logTail": "{\n  \"nativeDetections\": 430,\n  \"twoXDetections\": 426,\n  \"matchedPairs\": 426,\n  \"matchRate\": 0.9906976744186047,\n  \"medianRelativeLengthDiff\": 0.002297261831860809,\n  \"p90RelativeLengthDiff\": 0.01543678657149501,\n  \"maxRelativeLengthDiff\": 0.12253251940266557\n}\n",
+      "cached": true,
+      "lastUsedAt": "2026-12-11T04:22:35.225813+00:00"
+    },
+    "baseline": {
+      "jobId": "baseline",
+      "inputHash": "bab9e770f83062b5070c495fd272b6e5d885dec4b117ae4dd6aa3df642a133ea",
+      "codeVersion": {
+        "commit": "e1e2b375038e82d281e7bff68dd24f06afbc2049",
+        "branch": "phase1/core",
+        "dirty": true,
+        "digest": "249a42da3640b2bff7504d14fb95c6d2939fa5431769eb7fce41f7d1fda56623"
+      },
+      "codeDigest": "249a42da3640b2bff7504d14fb95c6d2939fa5431769eb7fce41f7d1fda56623",
+      "command": [
+        "D:\\fishfish\\.venv-stage2\\Scripts\\python.exe",
+        "D:\\fishfish\\claude-track\\site\\tools\\phase1_baseline.py"
+      ],
+      "startedAt": "2026-12-11T03:05:31.367704+00:00",
+      "finishedAt": "2026-12-11T03:05:31.423463+00:00",
+      "elapsedSec": 0.1,
+      "exitCode": 0,
+      "outputs": [
+        "D:\\fishfish\\claude-track\\site\\reports\\phase1-baseline.json"
+      ],
+      "outputHashes": {
+        "D:\\fishfish\\claude-track\\site\\reports\\phase1-baseline.json": "f021e8db099930d66a122c5a5308f864478d88ffee7a46a4f2d03060b8c96edd"
+      },
+      "log": "D:\\fishfish\\claude-track\\site\\runs\\phase1\\logs\\baseline.log",
+      "logTail": "{\"observedEntities\": 13, \"confirmedIdentities\": 12, \"accepted\": 7, \"acceptedCorrect\": 7, \"validWeights\": 7, \"validWeightsCorrectSpecies\": 7, \"duplicates\": 0, \"tentative\": 1}\n{\"acceptedPrecision\": 1.0, \"acceptedCoverage\": 0.5384615384615384, \"correctAcceptanceCoverage\": 0.5384615384615384, \"observedWeightCoverage\": 0.5384615384615384, \"groundTruthWeightCoverage\": 0.5384615384615384, \"subtotalG\": 2234.073809448179, \"completeTotalG\": null, \"runtimeSec\": 182.262}\n",
+      "cached": true,
+      "lastUsedAt": "2026-12-11T04:22:35.225813+00:00"
+    },
+    "interval": {
+      "jobId": "interval",
+      "inputHash": "a5e2a1cabf062b502bbab82497e66f9d3e9ed045594faec4a155b8d10d80c2db",
+      "codeVersion": {
+        "commit": "e84ce1839b7ac231f81c69b15aa1bca46430015d",
+        "branch": "stage2/r1",
+        "dirty": true,
+        "digest": "9df7995422affeb18b482606b946a4b8d438e6b4a8d85e06e7c3109027ae82fe"
+      },
+      "codeDigest": "9df7995422affeb18b482606b946a4b8d438e6b4a8d85e06e7c3109027ae82fe",
+      "command": [
+        "D:\\fishfish\\.venv-stage2\\Scripts\\python.exe",
+        "D:\\fishfish\\claude-track\\site\\tools\\phase1_interval_eval.py"
+      ],
+      "startedAt": "2026-12-10T15:51:11.411110+00:00",
+      "finishedAt": "2026-12-10T15:51:11.495412+00:00",
+      "elapsedSec": 0.1,
+      "exitCode": 0,
+      "outputs": [
+        "D:\\fishfish\\claude-track\\site\\validation\\phase1\\interval-eval.json"
+      ],
+      "outputHashes": {
+        "D:\\fishfish\\claude-track\\site\\validation\\phase1\\interval-eval.json": "f62ef5c61379d5ea932835343dd8d6b833c61aad2e02902ab47cc2286346d06c"
+      },
+      "log": "D:\\fishfish\\claude-track\\site\\runs\\phase1\\logs\\interval.log",
+      "logTail": "{\n  \"weightInterval\": {\n    \"dataset\": \"Killifish formal 17 (independent true weights)\",\n    \"split\": \"5-fold grouped by individual; pilot excluded\",\n    \"method\": \"gaussian_log\",\n    \"nominalCoverage\": 0.9,\n    \"calibrationSplit\": \"train LWR residual sigma + scale/model terms\",\n    \"modelVersion\": \"LWR killifish W=0.01917*TL^2.401\",\n    \"calibrationVersion\": \"stage2-r1\",\n    \"n\": 17,\n    \"coverage\": 1.0,\n    \"meanRelativeWidth\": 0.7581544236436253,\n    \"sigmaLog\": 0.2252721130100217,\n    \"z\": 1.6448536269514722,\n    \"details\": [\n      {\n        \"individual\": \"amhp13\",\n        \"pred\": 0.29179711496417166,\n        \"true\": 0.304,\n        \"lo\": 0.2014455450299057,\n        \"hi\": 0.4226728185464399,\n        \"covered\": true\n      },\n      {\n        \"individual\": \"amhp15\",\n        \"pred\": 0.3392733848929296,\n        \"true\": 0.316,\n        \"lo\": 0.234221342257921,\n        \"hi\": 0.49144295983904185,\n        \"covered\": true\n      },\n      {\n        \"individual\": \"amhp16\",\n        \"pred\": 0.32407477312671334,\n        \"true\": 0.403,\n        \"lo\": 0.22372880318220292,\n        \"hi\": 0.46942752601952487,\n        \"covered\": true\n      },\n      {\n        \"individual\": \"amhp6\",\n        \"pred\": 0.31315941757466936,\n        \"true\": 0.291,\n        \"lo\": 0.21619326004070652,\n        \"hi\": 0.45361645778060333,\n        \"covered\": true\n      },\n      {\n        \"individual\": \"amko10\",\n        \"pred\": 0.3091224802870886,\n        \"true\": 0.294,\n        \"lo\": 0.2134063132532165,\n        \"hi\": 0.44776888913056206,\n        \"covered\": true\n      },\n      {\n        \"individual\": \"amko12\",\n        \"pred\": 0.29735828643027096,\n        \"true\": 0.38,\n        \"lo\": 0.2052847646778816,\n        \"hi\": 0.43072826494207966,\n        \"covered\": true\n      },\n      {\n        \"individual\": \"amko3\",\n        \"pred\": 0.2858625946356679,\n        \"true\": 0.364,\n        \"lo\": 0.19734857963594254,\n        \"hi\": 0.4140765703132186,\n        \"covered\": true\n      },\n      {\n        \"individual\": \"amko5\",\n        \"pred\": 0.2870973859081224,\n        \"true\": 0.341,\n        \"lo\": 0.198201032206998,\n        \"hi\": 0.41586518534976197,\n        \"covered\": true\n      },\n      {\n        \"individual\": \"aphp1\",\n        \"pred\": 0.3596351284079454,\n        \"true\": 0.317,\n        \"lo\": 0.24827830961568653,\n        \"hi\": 0.5209372731158135,\n        \"covered\": true\n      },\n      {\n        \"individual\": \"aphp10\",\n        \"pred\": 0.3003491960069993,\n        \"true\": 0.25,\n        \"lo\": 0.2073495740228718,\n        \"hi\": 0.43506064561338453,\n        \"covered\": true\n      },\n      {\n        \"individual\": \"aphp11\",\n        \"pred\": 0.2983017248117081,\n        \"true\": 0.306,\n        \"lo\": 0.20593607837909508,\n        \"hi\": 0.4320948506256149,\n        \"covered\": true\n      },\n      {\n        \"individual\": \"aphp9\",\n        \"pred\": 0.2921124603917704,\n        \"true\": 0.233,\n        \"lo\": 0.20166324742748806,\n        \"hi\": 0.42312960147493206,\n        \"covered\": true\n      },\n      {\n        \"individual\": \"apko1\",\n        \"pred\": \n",
+      "cached": true,
+      "lastUsedAt": "2026-12-11T04:22:35.229850+00:00"
+    },
+    "browser_sample": {
+      "jobId": "browser_sample",
+      "inputHash": "a64569b90c0dff36086a4bea131a9f4a0b50ce10c0e297668ca05d17fd6a0142",
+      "codeVersion": {
+        "commit": "43ba4684f090dc55fc292d2ec871d46ebe34d339",
+        "branch": "phase2a/coverage",
+        "dirty": true,
+        "digest": "85de614e71808f7a79130567bb9012963cd2ce78118e87ebdbba94c75dfa9b76"
+      },
+      "codeDigest": "85de614e71808f7a79130567bb9012963cd2ce78118e87ebdbba94c75dfa9b76",
+      "command": [
+        "node",
+        "D:\\fishfish\\claude-track\\site\\tools\\phase1-browser-check.cjs",
+        "http://127.0.0.1:8010/"
+      ],
+      "startedAt": "2026-12-11T04:22:35.296172+00:00",
+      "finishedAt": "2026-12-11T04:25:26.696775+00:00",
+      "elapsedSec": 171.4,
+      "exitCode": 0,
+      "outputs": [
+        "D:\\fishfish\\claude-track\\site\\validation\\phase1\\browser-check.json",
+        "D:\\fishfish\\claude-track\\site\\validation\\phase1\\browser-export.json"
+      ],
+      "outputHashes": {
+        "D:\\fishfish\\claude-track\\site\\validation\\phase1\\browser-check.json": "213b7142eb8f086288deb22e4ee8ef49127c4e77027e7f44bff4c77063582659",
+        "D:\\fishfish\\claude-track\\site\\validation\\phase1\\browser-export.json": "95cab604e5a56f643fad0c8ab2484180efb86b91430162fcbfa70234a42991c8"
+      },
+      "log": "D:\\fishfish\\claude-track\\site\\runs\\phase1\\logs\\browser_sample.log",
+      "logTail": "P1_B01_sample_bound_by_content_hash PASS \nP1_B02_analysis_completes PASS 整段完成：已发现 18 · 已确认 16 · 有效估重 5 · 实验性 0 · 待确认 11；处理 39/40 帧（4.0 fps）\nP1_B03_status_and_export_same_species_decision PASS \nP1_B04_capture_profile_fields PASS \nP1_B05_resolution_invariant_length PASS \nP1_B06_evidence_times_are_real PASS \nP1_B07_prediction_interval_metadata PASS \nP1_B08_ledger_counts_consistent PASS \nP1_B09_input_hash_and_model_hashes PASS \nP1_B10_no_page_errors PASS \nP1_B11_current_frame_same_decision PASS \n{\n  \"allPassed\": true,\n  \"elapsedSec\": 141.3,\n  \"summary\": {\n    \"frames\": 39,\n    \"entities\": 18,\n    \"observedEntityCount\": 18,\n    \"confirmedIdentityCount\": 16,\n    \"tentativeEntityCount\": 2,\n    \"validWeightCount\": 5,\n    \"experimentalWeightCount\": 0,\n    \"pendingEntityCount\": 11,\n    \"pendingWeightCount\": 11,\n    \"confirmedEntityCount\": 16,\n    \"weighedEntityCount\": 5,\n    \"weighed\": 5,\n    \"pending\": 11,\n    \"excludedTrackletCount\": 0,\n    \"duplicateEntityCount\": 0,\n    \"duplicateEntityIds\": [],\n    \"validSubtotalG\": 906.9783197441218,\n    \"experimentalSubtotalG\": null,\n    \"tentativeEstimates\": [],\n    \"tentativeEstimateCount\": 0,\n    \"subtotal\": 906.9783197441218,\n    \"estimatedSubtotalG\": 906.9783197441218,\n    \"completeTotalG\": null,\n    \"complete\": null,\n    \"estimatedTotalG\": null,\n    \"observedWeightCoverage\": 0.2777777777777778,\n    \"confirmedWeightCoverage\": 0.3125,\n    \"completeReasons\": [\n      \"analysis_range_incomplete\",\n      \"tentative_identities_present\",\n      \"pending_weights_present\",\n      \"confirmed_identity_without_valid_weight\"\n    ],\n    \"status\": \"partial\",\n    \"pendingReasons\": {\n      \"species_not_accepted\": 7,\n      \"geometry_blocked\": 5,\n      \"species_unknown\": 1\n    },\n    \"experimentalReasons\": {},\n    \"countSemantics\": \"individuals_seen_in_range\",\n    \"oncePerIdentity\": true\n  }\n}\n",
+      "cached": false
+    },
+    "browser_upload": {
+      "jobId": "browser_upload",
+      "inputHash": "2f95cdcbf5df1782d1df72520852215ed6ffb46d085daf599d079f8f6f63ef6c",
+      "codeVersion": {
+        "commit": "43ba4684f090dc55fc292d2ec871d46ebe34d339",
+        "branch": "phase2a/coverage",
+        "dirty": true,
+        "digest": "85de614e71808f7a79130567bb9012963cd2ce78118e87ebdbba94c75dfa9b76"
+      },
+      "codeDigest": "85de614e71808f7a79130567bb9012963cd2ce78118e87ebdbba94c75dfa9b76",
+      "command": [
+        "node",
+        "D:\\fishfish\\claude-track\\site\\tools\\phase1-upload-check.cjs",
+        "D:\\fishfish\\runs\\stage2_r1\\fishvis\\upload-test.mp4",
+        "http://127.0.0.1:8010/"
+      ],
+      "startedAt": "2026-12-11T04:25:26.739804+00:00",
+      "finishedAt": "2026-12-11T04:26:45.641584+00:00",
+      "elapsedSec": 78.9,
+      "exitCode": 0,
+      "outputs": [
+        "D:\\fishfish\\claude-track\\site\\validation\\phase1\\upload-check.json",
+        "D:\\fishfish\\claude-track\\site\\validation\\phase1\\upload-export.json"
+      ],
+      "outputHashes": {
+        "D:\\fishfish\\claude-track\\site\\validation\\phase1\\upload-check.json": "1a4e904ff115e628a8a12d598239e6954e36df79ab392af054e7c6ae2e9755af",
+        "D:\\fishfish\\claude-track\\site\\validation\\phase1\\upload-export.json": "f47d87d9d30026374a7a207b6e39b55c13d98d02e0023c2a7b171a46072c7bcc"
+      },
+      "log": "D:\\fishfish\\claude-track\\site\\runs\\phase1\\logs\\browser_upload.log",
+      "logTail": "{\n  \"elapsedSec\": 33.2,\n  \"summary\": {\n    \"frames\": 40,\n    \"entities\": 13,\n    \"observedEntityCount\": 13,\n    \"confirmedIdentityCount\": 12,\n    \"tentativeEntityCount\": 1,\n    \"validWeightCount\": 7,\n    \"experimentalWeightCount\": 0,\n    \"pendingEntityCount\": 5,\n    \"pendingWeightCount\": 5,\n    \"confirmedEntityCount\": 12,\n    \"weighedEntityCount\": 7,\n    \"weighed\": 7,\n    \"pending\": 5,\n    \"excludedTrackletCount\": 0,\n    \"duplicateEntityCount\": 0,\n    \"duplicateEntityIds\": [],\n    \"validSubtotalG\": 2232.7119541120546,\n    \"experimentalSubtotalG\": null,\n    \"tentativeEstimates\": [],\n    \"tentativeEstimateCount\": 0,\n    \"subtotal\": 2232.7119541120546,\n    \"estimatedSubtotalG\": 2232.7119541120546,\n    \"completeTotalG\": null,\n    \"complete\": null,\n    \"estimatedTotalG\": null,\n    \"observedWeightCoverage\": 0.5384615384615384,\n    \"confirmedWeightCoverage\": 0.5833333333333334,\n    \"completeReasons\": [\n      \"tentative_identities_present\",\n      \"pending_weights_present\",\n      \"confirmed_identity_without_valid_weight\"\n    ],\n    \"status\": \"partial\",\n    \"pendingReasons\": {\n      \"geometry_blocked\": 5,\n      \"species_not_accepted\": 1\n    },\n    \"experimentalReasons\": {},\n    \"countSemantics\": \"individuals_seen_in_range\",\n    \"oncePerIdentity\": true\n  },\n  \"speciesStatus\": \"FishVIS 目标域头：7/13 自动接受，1 候选，5 未知（fishvis_head+cod_rechecker×7）；当前帧状态条、逐鱼详情与导出读取同一决定。\"\n}\n",
+      "cached": false
+    },
+    "metrics": {
+      "jobId": "metrics",
+      "inputHash": "70b9c495973b0f12ea4217c4e18e7c3ca88e10fd74d188ed98e03a24c2bb005a",
+      "codeVersion": {
+        "commit": "43ba4684f090dc55fc292d2ec871d46ebe34d339",
+        "branch": "phase2a/coverage",
+        "dirty": true,
+        "digest": "85de614e71808f7a79130567bb9012963cd2ce78118e87ebdbba94c75dfa9b76"
+      },
+      "codeDigest": "85de614e71808f7a79130567bb9012963cd2ce78118e87ebdbba94c75dfa9b76",
+      "command": [
+        "D:\\fishfish\\.venv-stage2\\Scripts\\python.exe",
+        "D:\\fishfish\\claude-track\\site\\tools\\phase1_metrics.py"
+      ],
+      "startedAt": "2026-12-11T04:26:45.650852+00:00",
+      "finishedAt": "2026-12-11T04:26:45.741708+00:00",
+      "elapsedSec": 0.1,
+      "exitCode": 0,
+      "outputs": [
+        "D:\\fishfish\\claude-track\\site\\validation\\phase1\\metrics.json"
+      ],
+      "outputHashes": {
+        "D:\\fishfish\\claude-track\\site\\validation\\phase1\\metrics.json": "86d9f23af74be09e164b83c8bd6e3c1c771ca8eb3fd2373101fed18b17272f8f"
+      },
+      "log": "D:\\fishfish\\claude-track\\site\\runs\\phase1\\logs\\metrics.log",
+      "logTail": "{\n  \"detectionRecall\": 0.6153846153846154,\n  \"idf1\": 0.6153846153846154,\n  \"acceptedPrecision\": 1.0,\n  \"acceptedCoverage\": 0.5384615384615384,\n  \"correctAcceptanceCoverage\": 0.5384615384615384,\n  \"observedWeightCoverage\": 0.5384615384615384,\n  \"gtWeightCoverage\": 0.5384615384615384,\n  \"validWeights\": 7,\n  \"runtimeSec\": 33.2\n}\n",
+      "cached": false
+    },
+    "checks": {
+      "jobId": "checks",
+      "inputHash": "906f18bdffdc80ac9786ed1b88a9b1cc2d9bb8b12c774087a747e5c0af8ef04e",
+      "codeVersion": {
+        "commit": "43ba4684f090dc55fc292d2ec871d46ebe34d339",
+        "branch": "phase2a/coverage",
+        "dirty": true,
+        "digest": "85de614e71808f7a79130567bb9012963cd2ce78118e87ebdbba94c75dfa9b76"
+      },
+      "codeDigest": "85de614e71808f7a79130567bb9012963cd2ce78118e87ebdbba94c75dfa9b76",
+      "command": [
+        "D:\\fishfish\\.venv-stage2\\Scripts\\python.exe",
+        "D:\\fishfish\\claude-track\\site\\tools\\phase1_checks.py"
+      ],
+      "startedAt": "2026-12-11T04:26:45.750229+00:00",
+      "finishedAt": "2026-12-11T04:26:45.829058+00:00",
+      "elapsedSec": 0.1,
+      "exitCode": 0,
+      "outputs": [
+        "D:\\fishfish\\claude-track\\site\\reports\\phase1-checks.json"
+      ],
+      "outputHashes": {
+        "D:\\fishfish\\claude-track\\site\\reports\\phase1-checks.json": "ebcafb1bd5d423924178e6d212d089cf996dd49eff6f9feb166512a759e193e8"
+      },
+      "log": "D:\\fishfish\\claude-track\\site\\runs\\phase1\\logs\\checks.log",
+      "logTail": "{\"pass\": 22, \"warn\": 4, \"fail\": 0}\nopen: C15_accepted_precision_ci, C16_coverage_target, C17_weight_coverage_target, C22_frame_selection_comparison\n",
+      "cached": false
+    },
+    "report": {
+      "jobId": "report",
+      "inputHash": "a5ef74513d7178d71034c04d80e7d59a734635cc81680ba734fadc245295c8fe",
+      "codeVersion": {
+        "commit": "43ba4684f090dc55fc292d2ec871d46ebe34d339",
+        "branch": "phase2a/coverage",
+        "dirty": true,
+        "digest": "85de614e71808f7a79130567bb9012963cd2ce78118e87ebdbba94c75dfa9b76"
+      },
+      "codeDigest": "85de614e71808f7a79130567bb9012963cd2ce78118e87ebdbba94c75dfa9b76",
+      "command": [
+        "D:\\fishfish\\.venv-stage2\\Scripts\\python.exe",
+        "D:\\fishfish\\claude-track\\site\\tools\\phase1_report.py"
+      ],
+      "startedAt": "2026-12-11T04:26:45.834387+00:00",
+      "finishedAt": "2026-12-11T04:26:46.295138+00:00",
+      "elapsedSec": 0.5,
+      "exitCode": 0,
+      "outputs": [
+        "D:\\fishfish\\claude-track\\site\\reports\\phase1-selected.json",
+        "D:\\fishfish\\claude-track\\site\\reports\\phase1-comparison.md",
+        "D:\\fishfish\\claude-track\\site\\configs\\selected-pipeline.json",
+        "D:\\fishfish\\claude-track\\site\\handoff\\phase1.json",
+        "D:\\fishfish\\claude-track\\site\\handoff\\phase1.md"
+      ],
+      "outputHashes": {
+        "D:\\fishfish\\claude-track\\site\\reports\\phase1-selected.json": "066e6f2380959e164ccf76359a0987a00c9adb226e318a6f10725bd6ae2c8aac",
+        "D:\\fishfish\\claude-track\\site\\reports\\phase1-comparison.md": "e970c39e927be7dc5c63756943f09bfd939ec7b3bc41c0a573306666b5101ae0",
+        "D:\\fishfish\\claude-track\\site\\configs\\selected-pipeline.json": "efbaf6ab53a89ea73b8363f1ab72c128e8e53604a2f88ee75a8cadbbc3b0cc2f",
+        "D:\\fishfish\\claude-track\\site\\handoff\\phase1.json": "b50e08bd8e47cce66f3f3c2af0cc10b67ee9bfd4c587d6f333aa8386fe823419",
+        "D:\\fishfish\\claude-track\\site\\handoff\\phase1.md": "0f4a9255933695b917414256e27b0e82e0150106f6e35a9ccfb243a3692e2987"
+      },
+      "log": "D:\\fishfish\\claude-track\\site\\runs\\phase1\\logs\\report.log",
+      "logTail": "{\"selected\": \"reports/phase1-selected.json\", \"config\": \"configs/selected-pipeline.json\", \"handoff\": [\"handoff/phase1.json\", \"handoff/phase1.md\"], \"checks\": {\"pass\": 22, \"warn\": 4, \"fail\": 0}}\n",
+      "cached": false
+    },
+    "env": {
+      "jobId": "env",
+      "inputHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "codeVersion": {
+        "commit": "43ba4684f090dc55fc292d2ec871d46ebe34d339",
+        "branch": "phase2a/coverage",
+        "dirty": true,
+        "digest": "85de614e71808f7a79130567bb9012963cd2ce78118e87ebdbba94c75dfa9b76"
+      },
+      "codeDigest": "85de614e71808f7a79130567bb9012963cd2ce78118e87ebdbba94c75dfa9b76",
+      "command": [
+        "internal",
+        "env"
+      ],
+      "startedAt": "2026-12-11T04:22:30.943748+00:00",
+      "finishedAt": "2026-12-11T04:22:34.447916+00:00",
+      "exitCode": 0,
+      "outputs": [
+        "D:\\fishfish\\claude-track\\site\\validation\\phase1\\env.json"
+      ],
+      "outputHashes": {
+        "D:\\fishfish\\claude-track\\site\\validation\\phase1\\env.json": "fcd5cf14e212ee99ed40af614338f94b323f9c17a7499cb1b88c48ca616cfdbe"
+      },
+      "detail": {
+        "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+        "pythonExecutable": "D:\\fishfish\\.venv-stage2\\Scripts\\python.exe",
+        "node": "v24.18.0",
+        "platform": "win32",
+        "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+        "playwright": "ok",
+        "server": "started",
+        "base": "http://127.0.0.1:8010/",
+        "dataRoot": "D:\\fishfish"
+      },
+      "cached": false
+    },
+    "data": {
+      "jobId": "data",
+      "inputHash": "bd7e601708e1f57e85cc835ab579940fc2d8b08dc251a157aa71680b90a44466",
+      "codeVersion": {
+        "commit": "43ba4684f090dc55fc292d2ec871d46ebe34d339",
+        "branch": "phase2a/coverage",
+        "dirty": true,
+        "digest": "85de614e71808f7a79130567bb9012963cd2ce78118e87ebdbba94c75dfa9b76"
+      },
+      "codeDigest": "85de614e71808f7a79130567bb9012963cd2ce78118e87ebdbba94c75dfa9b76",
+      "command": [
+        "internal",
+        "data"
+      ],
+      "startedAt": "2026-12-11T04:22:34.460801+00:00",
+      "finishedAt": "2026-12-11T04:22:34.494702+00:00",
+      "exitCode": 0,
+      "outputs": [
+        "D:\\fishfish\\claude-track\\site\\validation\\phase1\\data-check.json"
+      ],
+      "outputHashes": {
+        "D:\\fishfish\\claude-track\\site\\validation\\phase1\\data-check.json": "394e8cce88e1659b11764f8ea52173e01d99423b837b2bfc592262022935339d"
+      },
+      "detail": {
+        "ok": true,
+        "checkedAt": "2026-12-11T04:22:34.491245+00:00",
+        "manifestEntries": [
+          {
+            "videoId": "fishvis-b02-840-10s",
+            "file": "D:\\fishfish\\claude-track\\site\\assets\\demo-videos\\fishvis-b02-840-10s.mp4",
+            "hashMatches": true,
+            "manifestHash": "sha256:0671e1ef18e6545db967d3ad9fe0729ee14bb9ecd51a4ccfcea03d4f0d7f0e79"
+          },
+          {
+            "videoId": "fishvis-multispecies-10s",
+            "file": "D:\\fishfish\\claude-track\\site\\assets\\demo-videos\\fishvis-multispecies-10s.mp4",
+            "hashMatches": true,
+            "manifestHash": "sha256:975c9382f5ce0d84134ee3391d2a75581bae75b39a8a59db1ff6633e8fbe6656"
+          },
+          {
+            "videoId": "fishvis-upload-test-840-919",
+            "file": "D:\\fishfish\\claude-track\\site\\assets\\demo-videos\\fishvis-upload-test-840-919.mp4",
+            "hashMatches": null,
+            "note": "not a bundled file"
+          },
+          {
+            "videoId": "griidc-mahi-15s",
+            "file": "D:\\fishfish\\claude-track\\site\\assets\\demo-videos\\griidc-mahi-15s.mp4",
+            "hashMatches": true,
+            "manifestHash": "sha256:cfba31877b15337b6f8ab5865df038a0746cd772976fb6dfecd1e93e1caae7da"
+          }
+        ],
+        "groundTruthObjects": 13,
+        "analysisData": {
+          "fishvisLogits": {
+            "path": "D:\\fishfish\\validation-data\\fishvis\\fishvis-logits-full.npz",
+            "exists": true,
+            "bytes": 3506511
+          },
+          "codValMultiframe": {
+            "path": "D:\\fishfish\\runs\\stage2_r1\\cod-val-multiframe.json",
+            "exists": true,
+            "bytes": 4553
+          },
+          "codTestMultiframe": {
+            "path": "D:\\fishfish\\runs\\stage2_r1\\cod-test-multiframe.json",
+            "exists": true,
+            "bytes": 57477
+          }
+        },
+        "groundTruthMapping": 8,
+        "killifishFormal": 17,
+        "uploadTest": "D:\\fishfish\\runs\\stage2_r1\\fishvis\\upload-test.mp4",
+        "splits": {
+          "regression": "dev_demo",
+          "killifish": "5-fold grouped by individual"
+        }
+      },
+      "cached": false
+    },
+    "model_config": {
+      "jobId": "model_config",
+      "inputHash": "f52ffceb96021a56755a54ad779dcc055265794552f73dd92e8f031e984069b0",
+      "codeVersion": {
+        "commit": "43ba4684f090dc55fc292d2ec871d46ebe34d339",
+        "branch": "phase2a/coverage",
+        "dirty": true,
+        "digest": "85de614e71808f7a79130567bb9012963cd2ce78118e87ebdbba94c75dfa9b76"
+      },
+      "codeDigest": "85de614e71808f7a79130567bb9012963cd2ce78118e87ebdbba94c75dfa9b76",
+      "command": [
+        "internal",
+        "model_config"
+      ],
+      "startedAt": "2026-12-11T04:22:34.653354+00:00",
+      "finishedAt": "2026-12-11T04:22:34.658062+00:00",
+      "exitCode": 0,
+      "outputs": [
+        "D:\\fishfish\\claude-track\\site\\species-support.js",
+        "D:\\fishfish\\claude-track\\site\\models\\model-manifest.json"
+      ],
+      "outputHashes": {
+        "D:\\fishfish\\claude-track\\site\\species-support.js": "8da8efd5629e0446696f2cb4b65dade9e07e46364a96322153667ccc6e8d9230",
+        "D:\\fishfish\\claude-track\\site\\models\\model-manifest.json": "81f3ec183cef7d6679793b9f0b1b1e1efbd136438cc11b0654d28b72597f0261"
+      },
+      "detail": null,
+      "cached": false
+    },
+    "frame_selection": {
+      "jobId": "frame_selection",
+      "inputHash": "876390fdcdad08a059004c4cf6501772969ff2ca661786cc696dbc907c14f1bb",
+      "codeVersion": {
+        "commit": "e1e2b375038e82d281e7bff68dd24f06afbc2049",
+        "branch": "phase1/core",
+        "dirty": true,
+        "digest": "249a42da3640b2bff7504d14fb95c6d2939fa5431769eb7fce41f7d1fda56623"
+      },
+      "codeDigest": "249a42da3640b2bff7504d14fb95c6d2939fa5431769eb7fce41f7d1fda56623",
+      "command": [
+        "D:\\fishfish\\.venv-stage2\\Scripts\\python.exe",
+        "D:\\fishfish\\claude-track\\site\\tools\\phase1_frame_selection_eval.py"
+      ],
+      "startedAt": "2026-12-11T03:05:31.433091+00:00",
+      "finishedAt": "2026-12-11T03:05:32.736765+00:00",
+      "elapsedSec": 1.3,
+      "exitCode": 0,
+      "outputs": [
+        "D:\\fishfish\\claude-track\\site\\validation\\phase1\\frame-selection-eval.json"
+      ],
+      "outputHashes": {
+        "D:\\fishfish\\claude-track\\site\\validation\\phase1\\frame-selection-eval.json": "70f90b929eece358000a12aa9fe9fdccc052501b320ecb980b22e2c59c6a0740"
+      },
+      "log": "D:\\fishfish\\claude-track\\site\\runs\\phase1\\logs\\frame_selection.log",
+      "logTail": "{\n \"chosen\": {\n  \"n\": 356,\n  \"framesPerIndividual\": 1.0,\n  \"accepted\": 94,\n  \"precision\": 0.925531914893617,\n  \"coverage\": 0.2640449438202247,\n  \"top1\": 0.6882022471910112,\n  \"correctAccepted\": 87,\n  \"falseAccepted\": 7,\n  \"strategy\": \"first5\",\n  \"aggregation\": \"logit_mean\"\n },\n \"test\": {\n  \"n\": 392,\n  \"framesPerIndividual\": 1.0,\n  \"accepted\": 270,\n  \"precision\": 0.9481481481481482,\n  \"coverage\": 0.6887755102040817,\n  \"top1\": 0.8571428571428571,\n  \"correctAccepted\": 256,\n  \"falseAccepted\": 14\n },\n \"baselineTest\": {\n  \"n\": 392,\n  \"framesPerIndividual\": 1.0,\n  \"accepted\": 270,\n  \"precision\": 0.9481481481481482,\n  \"coverage\": 0.6887755102040817,\n  \"top1\": 0.8571428571428571,\n  \"correctAccepted\": 256,\n  \"falseAccepted\": 14\n },\n \"valTop\": [\n  {\n   \"n\": 356,\n   \"framesPerIndividual\": 1.0,\n   \"accepted\": 94,\n   \"precision\": 0.925531914893617,\n   \"coverage\": 0.2640449438202247,\n   \"top1\": 0.6882022471910112,\n   \"correctAccepted\": 87,\n   \"falseAccepted\": 7,\n   \"strategy\": \"first5\",\n   \"aggregation\": \"logit_mean\"\n  },\n  {\n   \"n\": 356,\n   \"framesPerIndividual\": 1.0,\n   \"accepted\": 94,\n   \"precision\": 0.925531914893617,\n   \"coverage\": 0.2640449438202247,\n   \"top1\": 0.6882022471910112,\n   \"correctAccepted\": 87,\n   \"falseAccepted\": 7,\n   \"strategy\": \"first5\",\n   \"aggregation\": \"prob_mean\"\n  },\n  {\n   \"n\": 356,\n   \"framesPerIndividual\": 1.0,\n   \"accepted\": 94,\n   \"precision\": 0.925531914893617,\n   \"coverage\": 0.2640449438202247,\n   \"top1\": 0.6882022471910112,\n   \"correctAccepted\": 87,\n   \"falseAccepted\": 7,\n   \"strategy\": \"first5\",\n   \"aggregation\": \"quality_prob\"\n  },\n  {\n   \"n\": 356,\n   \"framesPerIndividual\": 1.0,\n   \"accepted\": 94,\n   \"precision\": 0.925531914893617,\n   \"coverage\": 0.2640449438202247,\n   \"top1\": 0.6882022471910112,\n   \"correctAccepted\": 87,\n   \"falseAccepted\": 7,\n   \"strategy\": \"quality3\",\n   \"aggregation\": \"logit_mean\"\n  },\n  {\n   \"n\": 356,\n   \"framesPerIndividual\": 1.0,\n   \"accepted\": 94,\n   \"precision\": 0.925531914893617,\n   \"coverage\": 0.2640449438202247,\n   \"top1\": 0.6882022471910112,\n   \"correctAccepted\": 87,\n   \"falseAccepted\": 7,\n   \"strategy\": \"quality3\",\n   \"aggregation\": \"prob_mean\"\n  },\n  {\n   \"n\": 356,\n   \"framesPerIndividual\": 1.0,\n   \"accepted\": 94,\n   \"precision\": 0.925531914893617,\n   \"coverage\": 0.2640449438202247,\n   \"top1\": 0.6882022471910112,\n   \"correctAccepted\": 87,\n   \"falseAccepted\": 7,\n   \"strategy\": \"quality3\",\n   \"aggregation\": \"quality_prob\"\n  }\n ]\n}\n",
+      "cached": true,
+      "lastUsedAt": "2026-12-11T04:22:35.229850+00:00"
+    },
+    "calibration": {
+      "jobId": "calibration",
+      "inputHash": "4c6872086d75b167fe497e9e85e3452303790d68d3ce004bb872ad6bbabff840",
+      "codeVersion": {
+        "commit": "e84ce1839b7ac231f81c69b15aa1bca46430015d",
+        "branch": "stage2/r1",
+        "dirty": true,
+        "digest": "fbefde243bbe155edc4d7fa3cc2accf71c4daa12bc885e30c4d40221f170add2"
+      },
+      "codeDigest": "fbefde243bbe155edc4d7fa3cc2accf71c4daa12bc885e30c4d40221f170add2",
+      "command": [
+        "D:\\fishfish\\.venv-stage2\\Scripts\\python.exe",
+        "D:\\fishfish\\claude-track\\site\\tools\\phase1_calibration_eval.py"
+      ],
+      "startedAt": "2026-12-10T16:22:33.117541+00:00",
+      "finishedAt": "2026-12-10T16:22:33.404624+00:00",
+      "elapsedSec": 0.3,
+      "exitCode": 0,
+      "outputs": [
+        "D:\\fishfish\\claude-track\\site\\validation\\phase1\\calibration-eval.json"
+      ],
+      "outputHashes": {
+        "D:\\fishfish\\claude-track\\site\\validation\\phase1\\calibration-eval.json": "36a3e6287380aa1eba2caba4aad96c668ebe9a605223107c92dab9d86a9599ad"
+      },
+      "log": "D:\\fishfish\\claude-track\\site\\runs\\phase1\\logs\\calibration.log",
+      "logTail": "{\n \"T\": 1.420000000000001,\n \"val\": {\n  \"before\": {\n   \"T\": 1.0,\n   \"nll\": 0.868499377723751,\n   \"ece\": 0.10503977670143005,\n   \"top1\": 0.692090395480226,\n   \"accepted\": 86,\n   \"precision\": 0.9767441860465116,\n   \"coverage\": 0.24293785310734464\n  },\n  \"after\": {\n   \"T\": 1.420000000000001,\n   \"nll\": 0.8175897860504893,\n   \"ece\": 0.06536227845982237,\n   \"top1\": 0.692090395480226,\n   \"accepted\": 53,\n   \"precision\": 0.9811320754716981,\n   \"coverage\": 0.1497175141242938\n  }\n },\n \"test\": {\n  \"before\": {\n   \"T\": 1.0,\n   \"nll\": 0.3735447983114446,\n   \"ece\": 0.027898630271589762,\n   \"top1\": 0.875,\n   \"accepted\": 213,\n   \"precision\": 0.9671361502347418,\n   \"coverage\": 0.5546875\n  },\n  \"after\": {\n   \"T\": 1.420000000000001,\n   \"nll\": 0.3823836117395074,\n   \"ece\": 0.04952429441391533,\n   \"top1\": 0.875,\n   \"accepted\": 195,\n   \"precision\": 0.9794871794871794,\n   \"coverage\": 0.5078125\n  }\n }\n}\n",
+      "cached": true,
+      "lastUsedAt": "2026-12-11T04:22:35.275731+00:00"
+    },
+    "cod_twoway": {
+      "jobId": "cod_twoway",
+      "inputHash": "82342c3b885481c2e4166590308660ba83f3b6e04c57a94fdc81e0bec1fd38ee",
+      "codeVersion": {
+        "commit": "e1e2b375038e82d281e7bff68dd24f06afbc2049",
+        "branch": "phase1/core",
+        "dirty": true,
+        "digest": "8943506f1e15af5ee5cf6553fe2157f1f6ede68861a944e2b51ad8411487d732"
+      },
+      "codeDigest": "8943506f1e15af5ee5cf6553fe2157f1f6ede68861a944e2b51ad8411487d732",
+      "command": [
+        "D:\\fishfish\\.venv-stage2\\Scripts\\python.exe",
+        "D:\\fishfish\\claude-track\\site\\tools\\phase1_cod_twoway_eval.py"
+      ],
+      "startedAt": "2026-12-11T03:11:04.534416+00:00",
+      "finishedAt": "2026-12-11T03:11:04.588987+00:00",
+      "elapsedSec": 0.1,
+      "exitCode": 0,
+      "outputs": [
+        "D:\\fishfish\\claude-track\\site\\validation\\phase1\\cod-twoway.json"
+      ],
+      "outputHashes": {
+        "D:\\fishfish\\claude-track\\site\\validation\\phase1\\cod-twoway.json": "b206e0c8e042835f35938be49ec9a5681e054c4d1d85c8d8f16b4e6abf94bd06"
+      },
+      "log": "D:\\fishfish\\claude-track\\site\\runs\\phase1\\logs\\cod_twoway.log",
+      "logTail": "{\n  \"dataset\": \"FishVIS cod/haddock per-object median probabilities\",\n  \"splitProtocol\": \"val batch_03 selects both thresholds; test batch_04 once\",\n  \"aggregation\": \"median of per-frame cod probabilities (deployment aggregation)\",\n  \"minPrecision\": 0.95,\n  \"selected\": {\n    \"codThreshold\": 0.348476,\n    \"haddockThreshold\": 0.032057,\n    \"middleRule\": \"keep for review when haddockThreshold < p < codThreshold\"\n  },\n  \"valSelection\": {\n    \"cod\": {\n      \"threshold\": 0.348476,\n      \"accepted\": 5,\n      \"precision\": 1.0,\n      \"recall\": 0.8333333333333334\n    },\n    \"haddock\": {\n      \"threshold\": 0.032057,\n      \"accepted\": 15,\n      \"precision\": 1.0,\n      \"recall\": 0.9375\n    },\n    \"statsAtSelected\": {\n      \"nCod\": 6,\n      \"nHaddock\": 16,\n      \"codAccepted\": 5,\n      \"codPrecision\": 1.0,\n      \"codRecall\": 0.8333333333333334,\n      \"haddockAccepted\": 15,\n      \"haddockPrecision\": 1.0,\n      \"haddockRecall\": 0.9375,\n      \"middle\": 2,\n      \"acceptedTotal\": 20,\n      \"acceptedPrecision\": 1.0\n    }\n  },\n  \"testOnce\": {\n    \"nCod\": 57,\n    \"nHaddock\": 218,\n    \"codAccepted\": 52,\n    \"codPrecision\": 1.0,\n    \"codRecall\": 0.9122807017543859,\n    \"haddockAccepted\": 199,\n    \"haddockPrecision\": 1.0,\n    \"haddockRecall\": 0.9128440366972477,\n    \"middle\": 16,\n    \"acceptedTotal\": 251,\n    \"acceptedPrecision\": 1.0\n  },\n  \"deployedSingleThreshold\": 0.9,\n  \"deployedTestAt09\": {\n    \"nCod\": 57,\n    \"nHaddock\": 218,\n    \"codAccepted\": 44,\n    \"codPrecision\": 1.0,\n    \"codRecall\": 0.7719298245614035,\n    \"haddockAccepted\": 217,\n    \"haddockPrecision\": 1.0,\n    \"haddockRecall\": 0.9954128440366973,\n    \"middle\": 0,\n    \"acceptedTotal\": 261,\n    \"acceptedPrecision\": 1.0\n  },\n  \"regressionProbe\": [\n    {\n      \"entity\": \"E6\",\n      \"codProbability\": 0.6140331635483549,\n      \"predicted\": \"Gadus morhua\"\n    }\n  ],\n  \"candidateRegressionFailures\": [\n    {\n      \"entity\": \"E6\",\n      \"codProbability\": 0.6140331635483549,\n      \"predicted\": \"Gadus morhua\"\n    }\n  ],\n  \"selectedForDeployment\": false,\n  \"rejectionReason\": \"Lowering the cod threshold to the val-selected value would accept a Haddock on the 13-object regression clip and create a wrong-species weight; the deployed 0.9 threshold is kept. The two-way thresholds remain a candidate pending frame-matched validation.\",\n  \"note\": \"Selection uses val only; test is reported once. Small cod counts (6 val cod) make the cod threshold coarse. This evaluates the rechecker sub-pipeline, not the full deployment.\"\n}\n",
+      "cached": true,
+      "lastUsedAt": "2026-12-11T04:22:35.279821+00:00"
+    },
+    "data_manifest": {
+      "jobId": "data_manifest",
+      "inputHash": "369a7485d579468385b336ca0402cda402587f0bcff7680077584b8b32ae1f90",
+      "codeVersion": {
+        "commit": "e1e2b375038e82d281e7bff68dd24f06afbc2049",
+        "branch": "phase1/core",
+        "dirty": true,
+        "digest": "249a42da3640b2bff7504d14fb95c6d2939fa5431769eb7fce41f7d1fda56623"
+      },
+      "codeDigest": "249a42da3640b2bff7504d14fb95c6d2939fa5431769eb7fce41f7d1fda56623",
+      "command": [
+        "D:\\fishfish\\.venv-stage2\\Scripts\\python.exe",
+        "D:\\fishfish\\claude-track\\site\\tools\\phase1_data_manifest.py"
+      ],
+      "startedAt": "2026-12-11T03:05:32.751600+00:00",
+      "finishedAt": "2026-12-11T03:05:32.824244+00:00",
+      "elapsedSec": 0.1,
+      "exitCode": 0,
+      "outputs": [
+        "D:\\fishfish\\claude-track\\site\\validation\\phase1\\data-manifest.json"
+      ],
+      "outputHashes": {
+        "D:\\fishfish\\claude-track\\site\\validation\\phase1\\data-manifest.json": "04385b05c36abb65872ba77fab07803ba3566f3f6a2db83f7d7683e180eb0817"
+      },
+      "log": "D:\\fishfish\\claude-track\\site\\runs\\phase1\\logs\\data_manifest.log",
+      "logTail": "{\"clips\": 3, \"individuals\": 17, \"truthSeen\": true}\n",
+      "cached": true,
+      "lastUsedAt": "2026-12-11T04:22:35.266985+00:00"
+    },
+    "phase2_coverage": {
+      "jobId": "phase2_coverage",
+      "inputHash": "27051db2bc4fec7bc61e9fa6363076c3c6cbee2a6de1d6c771c769717cba2b58",
+      "codeVersion": {
+        "commit": "78fe9d26dbd00ad8c9e00c2933ce501877ecb860",
+        "branch": "phase1/core",
+        "dirty": true,
+        "digest": "ebf6eb654ac09de0b85ceab5a47809d7881eea5f5f0899cf87b7550fce2a8710"
+      },
+      "codeDigest": "ebf6eb654ac09de0b85ceab5a47809d7881eea5f5f0899cf87b7550fce2a8710",
+      "command": [
+        "D:\\fishfish\\.venv-stage2\\Scripts\\python.exe",
+        "D:\\fishfish\\claude-track\\site\\tools\\phase2_coverage.py"
+      ],
+      "startedAt": "2026-12-10T16:31:20.306722+00:00",
+      "finishedAt": "2026-12-10T16:31:20.395969+00:00",
+      "elapsedSec": 0.1,
+      "exitCode": 0,
+      "outputs": [
+        "D:\\fishfish\\claude-track\\site\\reports\\phase2-coverage.json",
+        "D:\\fishfish\\claude-track\\site\\reports\\phase2-coverage.md"
+      ],
+      "outputHashes": {
+        "D:\\fishfish\\claude-track\\site\\reports\\phase2-coverage.json": "a8ec7c78674ff22ad5cb0dc6b8499e497b1a11844807637f4c1ef3adb54d181a",
+        "D:\\fishfish\\claude-track\\site\\reports\\phase2-coverage.md": "279a9b45b3028c1f2d1d69e2ebbc565fe0915ca0599a870eac90ed1108f1a991"
+      },
+      "log": "D:\\fishfish\\claude-track\\site\\runs\\phase1\\logs\\phase2_coverage.log",
+      "logTail": "{\n \"selected\": 7,\n \"bestExecutable\": \"cod-threshold-0.9\",\n \"killifish\": {\n  \"globalMean\": 0.12893414093698846,\n  \"foldMean\": 0.12756059986201268\n },\n \"blocked\": [\n  \"two-frame-object-31\",\n  \"long-30s-extension\",\n  \"local-visible-length\"\n ]\n}\n",
+      "cached": false
+    },
+    "phase2_run41": {
+      "jobId": "phase2_run41",
+      "inputHash": "d0ad3095664cae0bc52028876c0f02638bc1b40653f2994a48c7ba89b3ea55ec",
+      "codeVersion": {
+        "commit": "43ba4684f090dc55fc292d2ec871d46ebe34d339",
+        "branch": "phase2a/coverage",
+        "dirty": true,
+        "digest": "85de614e71808f7a79130567bb9012963cd2ce78118e87ebdbba94c75dfa9b76"
+      },
+      "codeDigest": "85de614e71808f7a79130567bb9012963cd2ce78118e87ebdbba94c75dfa9b76",
+      "command": [
+        "node",
+        "D:\\fishfish\\claude-track\\site\\tools\\phase2-run-41s.cjs",
+        "D:\\fishfish\\validation-data\\fishvis\\phase2\\fishvis-b04-760-1087.webm",
+        "http://127.0.0.1:8010/",
+        "D:\\fishfish\\claude-track\\site\\validation\\phase2\\run-41s.json",
+        "1"
+      ],
+      "startedAt": "2026-12-11T04:26:46.329988+00:00",
+      "finishedAt": "2026-12-11T04:28:07.602960+00:00",
+      "elapsedSec": 81.3,
+      "exitCode": 0,
+      "outputs": [
+        "D:\\fishfish\\claude-track\\site\\validation\\phase2\\run-41s.json"
+      ],
+      "outputHashes": {
+        "D:\\fishfish\\claude-track\\site\\validation\\phase2\\run-41s.json": "519f2c9702c596d77281ae79e841f0e04a1babdb29b9bd293260bb3dbe6c6a76"
+      },
+      "log": "D:\\fishfish\\claude-track\\site\\runs\\phase1\\logs\\phase2_run41.log",
+      "logTail": "{\n  \"elapsedSec\": 74,\n  \"entities\": 22,\n  \"summary\": {\n    \"frames\": 82,\n    \"entities\": 22,\n    \"observedEntityCount\": 22,\n    \"confirmedIdentityCount\": 22,\n    \"tentativeEntityCount\": 0,\n    \"validWeightCount\": 15,\n    \"experimentalWeightCount\": 0,\n    \"pendingEntityCount\": 7,\n    \"pendingWeightCount\": 7,\n    \"confirmedEntityCount\": 22,\n    \"weighedEntityCount\": 15,\n    \"weighed\": 15,\n    \"pending\": 7,\n    \"excludedTrackletCount\": 0,\n    \"duplicateEntityCount\": 0,\n    \"duplicateEntityIds\": [],\n    \"validSubtotalG\": 4178.312702440112,\n    \"experimentalSubtotalG\": null,\n    \"tentativeEstimates\": [],\n    \"tentativeEstimateCount\": 0,\n    \"subtotal\": 4178.312702440112,\n    \"estimatedSubtotalG\": 4178.312702440112,\n    \"completeTotalG\": null,\n    \"complete\": null,\n    \"estimatedTotalG\": null,\n    \"observedWeightCoverage\": 0.6818181818181818,\n    \"confirmedWeightCoverage\": 0.6818181818181818,\n    \"completeReasons\": [\n      \"pending_weights_present\",\n      \"confirmed_identity_without_valid_weight\"\n    ],\n    \"status\": \"partial\",\n    \"pendingReasons\": {\n      \"species_not_accepted\": 4,\n      \"geometry_blocked\": 3\n    },\n    \"experimentalReasons\": {},\n    \"countSemantics\": \"individuals_seen_in_range\",\n    \"oncePerIdentity\": true\n  },\n  \"errors\": 0\n}\n",
+      "cached": false
+    },
+    "phase2_evaluate": {
+      "jobId": "phase2_evaluate",
+      "inputHash": "aefb60361baee20af20e6be16adb99f90e57c2788969f6f6c6f25af2f9dc8f25",
+      "codeVersion": {
+        "commit": "43ba4684f090dc55fc292d2ec871d46ebe34d339",
+        "branch": "phase2a/coverage",
+        "dirty": true,
+        "digest": "85de614e71808f7a79130567bb9012963cd2ce78118e87ebdbba94c75dfa9b76"
+      },
+      "codeDigest": "85de614e71808f7a79130567bb9012963cd2ce78118e87ebdbba94c75dfa9b76",
+      "command": [
+        "D:\\fishfish\\.venv-stage2\\Scripts\\python.exe",
+        "D:\\fishfish\\claude-track\\site\\tools\\phase2_evaluate.py"
+      ],
+      "startedAt": "2026-12-11T04:28:07.611068+00:00",
+      "finishedAt": "2026-12-11T04:28:07.741466+00:00",
+      "elapsedSec": 0.1,
+      "exitCode": 0,
+      "outputs": [
+        "D:\\fishfish\\claude-track\\site\\validation\\phase2\\evaluation.json"
+      ],
+      "outputHashes": {
+        "D:\\fishfish\\claude-track\\site\\validation\\phase2\\evaluation.json": "9268d4dde7a00626ac88091c2b524c0b46aa440188f653fcbcbdd4635e95225b"
+      },
+      "log": "D:\\fishfish\\claude-track\\site\\runs\\phase1\\logs\\phase2_evaluate.log",
+      "logTail": "{\n \"A_old\": {\n  \"set\": \"A_old_10s_committed\",\n  \"objects\": 13,\n  \"matchedObjects\": 13,\n  \"correctAccepted\": 7,\n  \"coverage\": 0.5384615384615384,\n  \"wrongSpeciesWeights\": 0,\n  \"duplicates\": 0,\n  \"identityConflicts\": 0,\n  \"validWeights\": 7,\n  \"subtotalG\": 2232.398460002479,\n  \"missing\": 6\n },\n \"A_new\": {\n  \"set\": \"A_new_10s\",\n  \"objects\": 13,\n  \"matchedObjects\": 8,\n  \"correctAccepted\": 7,\n  \"coverage\": 0.5384615384615384,\n  \"wrongSpeciesWeights\": 0,\n  \"duplicates\": 0,\n  \"identityConflicts\": 0,\n  \"validWeights\": 7,\n  \"subtotalG\": 2232.7119541120546,\n  \"missing\": 6\n },\n \"B\": {\n  \"set\": \"B_original13_in_41s\",\n  \"objects\": 13,\n  \"matchedObjects\": 13,\n  \"correctAccepted\": 11,\n  \"coverage\": 0.8461538461538461,\n  \"wrongSpeciesWeights\": 0,\n  \"duplicates\": 0,\n  \"identityConflicts\": 0,\n  \"validWeights\": 11,\n  \"subtotalG\": 3254.204456091612,\n  \"missing\": 2\n },\n \"C\": {\n  \"set\": \"C_all_individuals_in_41s\",\n  \"objects\": 21,\n  \"matchedObjects\": 18,\n  \"correctAccepted\": 14,\n  \"coverage\": 0.6666666666666666,\n  \"wrongSpeciesWeights\": 0,\n  \"duplicates\": 0,\n  \"identityConflicts\": 0,\n  \"validWeights\": 14,\n  \"subtotalG\": 3896.3772682901485,\n  \"missing\": 7\n },\n \"recovered\": [\n  \"21\",\n  \"22\",\n  \"31\",\n  \"32\"\n ],\n \"regressed\": [],\n \"length\": {\n  \"n\": 11,\n  \"maeMm\": 7.785190210331587,\n  \"mape\": 0.025557685179593625,\n  \"biasMm\": 2.3281311871361394\n }\n}\n",
+      "cached": false
+    },
+    "phase2_diagnostic": {
+      "jobId": "phase2_diagnostic",
+      "inputHash": "b1216748d87436fafb82f60582e4900f3acdc591e59cfaee59352d7558acd5c0",
+      "codeVersion": {
+        "commit": "43ba4684f090dc55fc292d2ec871d46ebe34d339",
+        "branch": "phase2a/coverage",
+        "dirty": true,
+        "digest": "85de614e71808f7a79130567bb9012963cd2ce78118e87ebdbba94c75dfa9b76"
+      },
+      "codeDigest": "85de614e71808f7a79130567bb9012963cd2ce78118e87ebdbba94c75dfa9b76",
+      "command": [
+        "D:\\fishfish\\.venv-stage2\\Scripts\\python.exe",
+        "D:\\fishfish\\claude-track\\site\\tools\\phase2_object_diagnostic.py"
+      ],
+      "startedAt": "2026-12-11T04:28:07.826904+00:00",
+      "finishedAt": "2026-12-11T04:28:12.256761+00:00",
+      "elapsedSec": 4.4,
+      "exitCode": 0,
+      "outputs": [
+        "D:\\fishfish\\claude-track\\site\\validation\\phase2\\diagnostic\\diagnostic.json"
+      ],
+      "outputHashes": {
+        "D:\\fishfish\\claude-track\\site\\validation\\phase2\\diagnostic\\diagnostic.json": "b33ff2fa62bb57e66bdc40dc87545d373a2ab017407c831c753cb13926bc5703"
+      },
+      "log": "D:\\fishfish\\claude-track\\site\\runs\\phase1\\logs\\phase2_diagnostic.log",
+      "logTail": "{\n \"26\": {\n  \"truthSpecies\": \"Haddock\",\n  \"truthLengthMm\": 326.0,\n  \"frames\": 5,\n  \"headTop1\": [\n   \"Atlantic cod\",\n   \"Atlantic cod\",\n   \"Atlantic cod\",\n   \"Haddock\",\n   \"Haddock\"\n  ],\n  \"codProb\": [\n   0.581,\n   0.85,\n   0.643,\n   0.148,\n   0.234\n  ],\n  \"acceptedFrames\": 0,\n  \"auto\": {\n   \"entity\": \"E5\",\n   \"predicted\": \"Gadus morhua\",\n   \"accepted\": false,\n   \"weightG\": null,\n   \"weightStatus\": \"unavailable\",\n   \"bestSourceFrame\": 814,\n   \"reasons\": [\n    \"species_not_accepted\"\n   ],\n   \"autoLengthMm\": 325.6334311266578\n  },\n  \"lengthsMm\": [\n   327.2,\n   327.9,\n   328.7,\n   329.1,\n   329.4\n  ],\n  \"lengthErrorsMm\": [\n   1.2,\n   1.9,\n   2.7,\n   3.1,\n   3.4\n  ]\n },\n \"27\": {\n  \"truthSpecies\": \"Atlantic cod\",\n  \"truthLengthMm\": 278.0,\n  \"frames\": 5,\n  \"headTop1\": [\n   \"Haddock\",\n   \"Haddock\",\n   \"Haddock\",\n   \"Haddock\",\n   \"Atlantic cod\"\n  ],\n  \"codProb\": [\n   0.001,\n   0.622,\n   0.032,\n   0.597,\n   0.999\n  ],\n  \"acceptedFrames\": 3,\n  \"auto\": {\n   \"entity\": \"E8\",\n   \"predicted\": \"Gadus morhua\",\n   \"accepted\": true,\n   \"weightG\": 193.79217006022063,\n   \"weightStatus\": \"valid\",\n   \"bestSourceFrame\": 834,\n   \"reasons\": [],\n   \"autoLengthMm\": 280.02989196475386\n  },\n  \"lengthsMm\": [\n   279.8,\n   278.2,\n   278.0,\n   278.8,\n   277.6\n  ],\n  \"lengthErrorsMm\": [\n   1.8,\n   0.2,\n   0.0,\n   0.8,\n   -0.4\n  ]\n },\n \"31\": {\n  \"truthSpecies\": \"Haddock\",\n  \"truthLengthMm\": 285.0,\n  \"frames\": 10,\n  \"headTop1\": [\n   \"Haddock\",\n   \"Haddock\",\n   \"Haddock\",\n   \"Haddock\",\n   \"Haddock\",\n   \"Haddock\",\n   \"Haddock\",\n   \"Haddock\",\n   \"Haddock\",\n   \"Haddock\"\n  ],\n  \"codProb\": [\n   0.0,\n   0.0,\n   0.0,\n   0.0,\n   0.0,\n   0.0,\n   0.0,\n   0.0,\n   0.0,\n   0.0\n  ],\n  \"acceptedFrames\": 10,\n  \"auto\": {\n   \"entity\": \"E18\",\n   \"predicted\": \"Melanogrammus aeglefinus\",\n   \"accepted\": true,\n   \"weightG\": 309.40901499302316,\n   \"weightStatus\": \"valid\",\n   \"bestSourceFrame\": 1062,\n   \"reasons\": [],\n   \"autoLengthMm\": 328.3533090330584\n  },\n  \"lengthsMm\": [\n   293.4,\n   296.0,\n   306.5,\n   276.7,\n   307.8,\n   277.4,\n   316.7,\n   323.7,\n   271.1,\n   322.9\n  ],\n  \"lengthErrorsMm\": [\n   8.4,\n   11.0,\n   21.5,\n   -8.3,\n   22.8,\n   -7.6,\n   31.7,\n   38.7,\n   -13.9,\n   37.9\n  ]\n }\n}\n",
+      "cached": false
+    },
+    "phase2_report": {
+      "jobId": "phase2_report",
+      "inputHash": "9da1bd14fd29dc8c8fed14a966cb2360da9972ce682b5bd761cc1c2e91af5435",
+      "codeVersion": {
+        "commit": "43ba4684f090dc55fc292d2ec871d46ebe34d339",
+        "branch": "phase2a/coverage",
+        "dirty": true,
+        "digest": "38a268a39fe723b0ecf5e47183d7ca25f694413bc8f452d3813c409755872c50"
+      },
+      "codeDigest": "38a268a39fe723b0ecf5e47183d7ca25f694413bc8f452d3813c409755872c50",
+      "command": [
+        "D:\\fishfish\\.venv-stage2\\Scripts\\python.exe",
+        "D:\\fishfish\\claude-track\\site\\tools\\phase2_report.py"
+      ],
+      "startedAt": "2026-12-11T04:34:04.571872+00:00",
+      "finishedAt": "2026-12-11T04:34:05.026638+00:00",
+      "elapsedSec": 0.5,
+      "exitCode": 0,
+      "outputs": [
+        "D:\\fishfish\\claude-track\\site\\reports\\phase2-coverage.json",
+        "D:\\fishfish\\claude-track\\site\\reports\\phase2-coverage.md",
+        "D:\\fishfish\\claude-track\\site\\handoff\\phase2.json",
+        "D:\\fishfish\\claude-track\\site\\handoff\\phase2.md",
+        "D:\\fishfish\\claude-track\\site\\configs\\selected-pipeline.json"
+      ],
+      "outputHashes": {
+        "D:\\fishfish\\claude-track\\site\\reports\\phase2-coverage.json": "70f66e79ac811d93cb9e696173b5bfd9689ce048d5009722ac2551ead1df4a81",
+        "D:\\fishfish\\claude-track\\site\\reports\\phase2-coverage.md": "b47eb0829ac153e2a1764fd334af0ba9569c1598b8bdea598b637a42113cb00e",
+        "D:\\fishfish\\claude-track\\site\\handoff\\phase2.json": "2ff688184cd133d18b405c0120222d010a908ed2b946ad05b477d388b0d055f0",
+        "D:\\fishfish\\claude-track\\site\\handoff\\phase2.md": "04bd555e91a7c0550781015f0b6c42272a5483c4663fa7064b365e83f3f14f73",
+        "D:\\fishfish\\claude-track\\site\\configs\\selected-pipeline.json": "5382ef8dc75e2ec993a85239627e3b72f48a153bb5844e52cea0af31eacadda7"
+      },
+      "log": "D:\\fishfish\\claude-track\\site\\runs\\phase1\\logs\\phase2_report.log",
+      "logTail": "{\n \"B\": \"11/13\",\n \"C\": \"14/21\",\n \"lengthMape\": 0.025557685179593625,\n \"engineering\": {\n  \"fail\": 0\n },\n \"capability\": {\n  \"B_coverage\": 0.8461538461538461,\n  \"target\": 0.8,\n  \"met\": true,\n  \"C_coverage\": 0.6666666666666666,\n  \"A_old_regression\": true,\n  \"A_new_regression\": true\n }\n}\n",
+      "cached": false
+    },
+    "phase2_cod_head": {
+      "jobId": "phase2_cod_head",
+      "inputHash": "d800e4fef1157276e1bf4e18214ed368c30e2ee0105782340432c4afe06237f0",
+      "codeVersion": {
+        "commit": "09477bbb13bfd08090b9df8e09ab01637830db18",
+        "branch": "phase2a/coverage",
+        "dirty": true,
+        "digest": "949bbba7139441d65fb009bb2e149310a42a61a85b8585d15cca3198835c29df"
+      },
+      "codeDigest": "949bbba7139441d65fb009bb2e149310a42a61a85b8585d15cca3198835c29df",
+      "command": [
+        "D:\\fishfish\\.venv-stage2\\Scripts\\python.exe",
+        "D:\\fishfish\\claude-track\\site\\tools\\phase2_cod_head.py"
+      ],
+      "startedAt": "2026-12-11T03:37:38.564664+00:00",
+      "finishedAt": "2026-12-11T03:37:40.507472+00:00",
+      "elapsedSec": 1.9,
+      "exitCode": 0,
+      "outputs": [
+        "D:\\fishfish\\claude-track\\site\\validation\\phase2\\cod-head.json"
+      ],
+      "outputHashes": {
+        "D:\\fishfish\\claude-track\\site\\validation\\phase2\\cod-head.json": "c33e0be1136d302fcdb51ca9332f5123ba017ca8244048813cb1c29de777c046"
+      },
+      "log": "D:\\fishfish\\claude-track\\site\\runs\\phase1\\logs\\phase2_cod_head.log",
+      "logTail": "D:\\fishfish\\.venv-stage2\\Lib\\site-packages\\sklearn\\linear_model\\_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.\n  warnings.warn(depr_msg, FutureWarning)\nD:\\fishfish\\.venv-stage2\\Lib\\site-packages\\sklearn\\linear_model\\_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.\n  warnings.warn(depr_msg, FutureWarning)\nD:\\fishfish\\.venv-stage2\\Lib\\site-packages\\sklearn\\linear_model\\_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.\n  warnings.warn(depr_msg, FutureWarning)\nD:\\fishfish\\.venv-stage2\\Lib\\site-packages\\sklearn\\linear_model\\_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.\n  warnings.warn(depr_msg, FutureWarning)\nD:\\fishfish\\.venv-stage2\\Lib\\site-packages\\sklearn\\linear_model\\_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.\n  warnings.warn(depr_msg, FutureWarning)\nD:\\fishfish\\.venv-stage2\\Lib\\site-packages\\sklearn\\linear_model\\_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.\n  warnings.warn(depr_msg, FutureWarning)\nD:\\fishfish\\.venv-stage2\\Lib\\site-packages\\sklearn\\linear_model\\_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.\n  warnings.warn(depr_msg, FutureWarning)\nD:\\fishfish\\.venv-stage2\\Lib\\site-packages\\sklearn\\linear_model\\_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.\n  warnings.warn(depr_msg, FutureWarning)\n{\n \"trainN\": 199,\n \"valN\": 22,\n \"testN\": 275,\n \"selected\": {\n  \"C\": 0.3,\n  \"threshold\": 0.8736231155778895,\n  \"val\": {\n   \"threshold\": 0.8736231155778895,\n   \"codAccepted\": 4,\n   \"codRecall\": 0.6666666666666666,\n   \"precision\": 1.0,\n   \"haddockAccepted\": 16,\n   \"falseCod\": 0\n  }\n },\n \"testOnce\": {\n  \"threshold\": 0.8736231155778895,\n  \"codAccepted\": 51,\n  \"codRecall\": 0.8947368421052632,\n  \"precision\": 0.9444444444444444,\n  \"haddockAccepted\": 215,\n  \"falseCod\": 3\n },\n \"deployedRecheckerTest\": {\n  \"threshold\": 0.9,\n  \"codAccepted\": 52,\n  \"codRecall\": 0.9122807017543859,\n  \"precision\": 0.9454545454545454,\n  \"haddockAccepted\": 215,\n  \"falseCod\": 3\n },\n \"changed\": false,\n \"note\": \"Candidates selected on val only; test reported once. This head is not deployed in phase 2A.\"\n}\n",
+      "cached": true,
+      "lastUsedAt": "2026-12-11T04:28:12.264362+00:00"
+    },
+    "demo_build": {
+      "jobId": "demo_build",
+      "inputHash": "dbb99f05b5752b093a9607e8e1ee2f19c4a1b4beacb6fcea7c760f33a9fbdff3",
+      "codeVersion": {
+        "commit": "43ba4684f090dc55fc292d2ec871d46ebe34d339",
+        "branch": "phase2a/coverage",
+        "dirty": true,
+        "digest": "85de614e71808f7a79130567bb9012963cd2ce78118e87ebdbba94c75dfa9b76"
+      },
+      "codeDigest": "85de614e71808f7a79130567bb9012963cd2ce78118e87ebdbba94c75dfa9b76",
+      "command": [
+        "D:\\fishfish\\.venv-stage2\\Scripts\\python.exe",
+        "D:\\fishfish\\claude-track\\site\\tools\\build_phase2_demo.py"
+      ],
+      "startedAt": "2026-12-11T04:28:12.772840+00:00",
+      "finishedAt": "2026-12-11T04:28:13.718972+00:00",
+      "elapsedSec": 0.9,
+      "exitCode": 0,
+      "outputs": [
+        "D:\\fishfish\\claude-track\\site\\validation\\phase2\\demo-data.json"
+      ],
+      "outputHashes": {
+        "D:\\fishfish\\claude-track\\site\\validation\\phase2\\demo-data.json": "b7047007535c2c35f64f2b09948d764af92143ecbab2a1ac6f88419843dc3c4e"
+      },
+      "log": "D:\\fishfish\\claude-track\\site\\runs\\phase1\\logs\\demo_build.log",
+      "logTail": "{\n \"demo\": \"D:\\\\fishfish\\\\claude-track\\\\site\\\\validation\\\\phase2\\\\demo-data.json\",\n \"bytes\": 758787,\n \"evidence\": 18,\n \"video\": \"D:\\\\fishfish\\\\claude-track\\\\site\\\\assets\\\\phase2\\\\fishvis-b04-760-1087.webm\",\n \"objects\": 21,\n \"commit\": \"43ba4684\"\n}\n",
+      "cached": false
+    },
+    "demo_check": {
+      "jobId": "demo_check",
+      "inputHash": "c5e811387ace6247927f7efffbb0889121e166c64f22c1aa5fa6ca9635d72c25",
+      "codeVersion": {
+        "commit": "43ba4684f090dc55fc292d2ec871d46ebe34d339",
+        "branch": "phase2a/coverage",
+        "dirty": true,
+        "digest": "a02d17242432996c42130f583c6af383b837c085a94304ce306ca6713305dcc1"
+      },
+      "codeDigest": "a02d17242432996c42130f583c6af383b837c085a94304ce306ca6713305dcc1",
+      "command": [
+        "node",
+        "D:\\fishfish\\claude-track\\site\\tools\\phase2-demo.test.cjs"
+      ],
+      "startedAt": "2026-12-11T04:31:44.451283+00:00",
+      "finishedAt": "2026-12-11T04:33:19.355294+00:00",
+      "elapsedSec": 94.9,
+      "exitCode": 0,
+      "outputs": [
+        "D:\\fishfish\\claude-track\\site\\validation\\phase2\\demo-check.json"
+      ],
+      "outputHashes": {
+        "D:\\fishfish\\claude-track\\site\\validation\\phase2\\demo-check.json": "ceebf8dcb49e67ce40a47d4f6ad3bed693d3c68501526f909fc4f4fed2a385f8"
+      },
+      "log": "D:\\fishfish\\claude-track\\site\\runs\\phase1\\logs\\demo_check.log",
+      "logTail": "D01_data_loaded PASS {\n  kpis: 'B · 原 13 尾\\n' +\n    '11/13\\n' +\n    '84.6% · 错种 0 · 重复 0\\n' +\n    'C · 全部个体\\n' +\n    '14/21\\n' +\n    '66.7% · 错种 0\\n' +\n    '长度误差\\n' +\n    '7.8 mm\\n' +\n    'MAPE 2.6% · n=11\\n' +\n    '热运行\\n' +\n    '— s\\n' +\n    '10 秒 · 41 秒 74.0 s',\n  timeline: 13,\n  timeline10: 13,\n  chips: 'code 43ba4684\\n' +\n    'bundle phase1-core-2026-12-10\\n' +\n    'input 2139eb76\\n' +\n    'frames 760–1087\\n' +\n    'config phase2A',\n  recovered: 4\n}\nD02_timeline_rows PASS {\n  kpis: 'B · 原 13 尾\\n' +\n    '11/13\\n' +\n    '84.6% · 错种 0 · 重复 0\\n' +\n    'C · 全部个体\\n' +\n    '14/21\\n' +\n    '66.7% · 错种 0\\n' +\n    '长度误差\\n' +\n    '7.8 mm\\n' +\n    'MAPE 2.6% · n=11\\n' +\n    '热运行\\n' +\n    '— s\\n' +\n    '10 秒 · 41 秒 74.0 s',\n  timeline: 13,\n  timeline10: 13,\n  chips: 'code 43ba4684\\n' +\n    'bundle phase1-core-2026-12-10\\n' +\n    'input 2139eb76\\n' +\n    'frames 760–1087\\n' +\n    'config phase2A',\n  recovered: 4\n}\nD03_recovered_cards PASS 4\nD04_evidence_detail PASS AUTO / VALID\nD05_evidence_reasons PASS 无待确认原因\nD06_compare_same_video PASS 旧方法 10S\n7/13\n53.8%\n新方法 10S\n7/13\n53.8%\n新增正确个体\n0\n无\n错种 / 重复\n0 / 0\n长度 MAPE 2.6%\nD07_compare_time PASS 新方法 10S\n7/13\n53.8%\n新方法 41S\n11/13\n84.6%\n新增正确个体\n4\n21, 22, 31, 32\n错种 / 重复\n0 / 0\n长度 \nD08_param_threshold_recompute PASS B 正确覆盖 11/13 84.6% 错种计重 1 目标 0 状态/重量变化 1 与自动结果比较 当前测量帧数 1 手动配置\nD09_param_restore PASS { state: '推荐配置', frames: '1', cod: '0.9' }\nD10_param_frames_candidate PASS 该候选来自实际重新推理：B 11/13，C 14/21，长度 MAPE 2.5%，耗时 92.2 s。\nD11_charts PASS { frames: 13, scatter: 11, weight: 17, timing: 8, threshold: 2 }\nD12_export_json_csv PASS { id: 'E18', csvLen: 526 }\nD13_quality_guidance PASS 21\nD14_selfcheck PASS 检查\t状态\t细节 | data_loaded\tPASS\tdemo-data / evaluation / run loaded | report_loaded\tPASS\tphase2 report loaded | B_count\tPASS\t11 == 11\nD15_version_display PASS 代码\n43ba4684f090\nBundle\nphase1-core-2026-12-10\n视频哈希\n6a3d9072139eb76fe821d118…\n标注哈希\n291cb80fd519d1f72b384b98…\n输入窗口\n760–108\nD16_no_page_errors PASS []\nD17_full_analysis_from_page PASS {\n  frames: 82,\n  entities: 22,\n  observedEntityCount: 22,\n  confirmedIdentityCount: 22,\n  tentativeEntityCount: 0,\n  validWeightCount: 15,\n  experimentalWeightCount: 0,\n  pendingEntityCount: 7,\n  pendingWeightCount: 7,\n  confirmedEntityCount: 22,\n  weighedEntityCount: 15,\n  weighed: 15,\n  pending: 7,\n  excludedTrackletCount: 0,\n  duplicateEntityCount: 0,\n  duplicateEntityIds: [],\n  validSubtotalG: 4178.312702440112,\n  experimentalSubtotalG: null,\n  tentativeEstimates: [],\n  tentativeEstimateCount: 0,\n  subtotal: 4178.312702440112,\n  estimatedSubtotalG: 4178.312702440112,\n  completeTotalG: null,\n  complete: null,\n  estimatedTotalG: null,\n  observedWeightCoverage: 0.6818181818181818,\n  confirmedWeightCoverage: 0.6818181818181818,\n  completeReasons: [\n    'pending_weights_present',\n    'confirmed_identity_without_valid_weight'\n  ],\n  status: 'partial',\n  pendingReasons: { species_not_accepted: 4, geometry_blocked: 3 },\n  experimentalReasons: {},\n  countSemantics: 'individuals_seen_in_range',\n  oncePerIdentity: true,\n  tracksFound: 22,\n  stableEntities: 22,\n  acceptedSpecies: 15,\n  eligibleEntities: 22,\n  weighedEntities: 15,\n  experimentalEntities: 0,\n  subtotalG: 4178.312702440112,\n  unresolvedIds: 7\n}\n",
+      "cached": false
+    }
+  },
+  "updatedAt": "2026-12-11T04:34:05.027645+00:00"
+}

@@ -1,0 +1,1405 @@
+{
+  "schemaVersion": "phase1-selected-v1",
+  "generatedAt": "2026-12-11T04:26:46.257970+00:00",
+  "codeVersion": {
+    "branch": "phase2a/coverage",
+    "commit": "43ba4684f090dc55fc292d2ec871d46ebe34d339",
+    "workingTreeDirty": true,
+    "dirtyFiles": [
+      "index.html",
+      "reports/phase1-checks.json",
+      "runs/phase1/logs/browser_sample.log",
+      "runs/phase1/logs/browser_upload.log",
+      "runs/phase1/logs/metrics.log",
+      "runs/phase1/logs/report.log",
+      "runs/phase1/state.json",
+      "tools/phase2_report.py",
+      "tools/push_branch_via_github_api.py",
+      "tools/run_demo_workflow.py",
+      "validation/phase1/browser-check.json",
+      "validation/phase1/browser-export.json",
+      "validation/phase1/data-check.json",
+      "validation/phase1/metrics.json",
+      "validation/phase1/upload-check.json",
+      "validation/phase1/upload-export.json",
+      "assets/phase2/",
+      "phase2-demo.html",
+      "tools/build_phase2_demo.py",
+      "tools/phase2-demo.test.cjs",
+      "validation/phase2/demo-check.json",
+      "validation/phase2/demo-data.json",
+      "validation/phase2/evidence/"
+    ],
+    "workingTreeDigest": "0d6639cbdc1844d3b022b0092aa55654e703ed082c417280dab269de566d7e02"
+  },
+  "bundleVersion": "phase1-core-2026-12-10",
+  "captureProfile": {
+    "profileId": "fishvis-v102-rectified",
+    "label": "FishVIS v1.02 矩形校正俯拍（2MP rectified）",
+    "referenceWidth": 678,
+    "referenceHeight": 542,
+    "rectificationId": "fishvis-v102-2mp-rectified",
+    "viewDefinition": "俯拍校正托盘，固定机位；鱼体完整入画时测量鱼体端点",
+    "cropDefinition": null,
+    "calibrationSource": "fixed_view_ratio_model",
+    "modelVersion": "fishvis-length-l0-2026-12-10",
+    "speciesScope": [
+      "Pleuronectes platessa",
+      "Merlangius merlangus",
+      "Gadus morhua",
+      "Limanda limanda",
+      "Melanogrammus aeglefinus",
+      "Platichthys flesus",
+      "Hippoglossoides platessoides",
+      "Nephrops norvegicus",
+      "Merluccius merluccius",
+      "Clupea harengus"
+    ],
+    "lengthModel": "fishvis-length-l0-2026-12-10",
+    "directWeight": null,
+    "validated": true,
+    "autoAccept": true
+  },
+  "run": {
+    "runId": "run-mxihh3iy",
+    "sourceKey": "upload-test.mp4|3113806|1796891769864",
+    "pipelineVersion": "phase1-core-v1",
+    "policyVersion": "r5-time-v1",
+    "captureProfileId": "fishvis-v102-rectified",
+    "captureProfile": {
+      "profileId": "fishvis-v102-rectified",
+      "label": "FishVIS v1.02 矩形校正俯拍（2MP rectified）",
+      "referenceWidth": 678,
+      "referenceHeight": 542,
+      "rectificationId": "fishvis-v102-2mp-rectified",
+      "viewDefinition": "俯拍校正托盘，固定机位；鱼体完整入画时测量鱼体端点",
+      "cropDefinition": null,
+      "calibrationSource": "fixed_view_ratio_model",
+      "modelVersion": "fishvis-length-l0-2026-12-10",
+      "speciesScope": [
+        "Pleuronectes platessa",
+        "Merlangius merlangus",
+        "Gadus morhua",
+        "Limanda limanda",
+        "Melanogrammus aeglefinus",
+        "Platichthys flesus",
+        "Hippoglossoides platessoides",
+        "Nephrops norvegicus",
+        "Merluccius merluccius",
+        "Clupea harengus"
+      ],
+      "lengthModel": "fishvis-length-l0-2026-12-10",
+      "directWeight": null,
+      "validated": true,
+      "autoAccept": true
+    },
+    "captureBinding": {
+      "source": "content_hash_manifest",
+      "videoId": "fishvis-upload-test-840-919",
+      "contentHash": "sha256:31eb2e0c4d3e5641d89fc226e94affbca92c6c08778a075ec75435304aab8e61",
+      "profileId": "fishvis-v102-rectified",
+      "split": "dev_demo",
+      "captureSession": "fishvis-v102-run01-batch04-840-919",
+      "annotationSource": "FishVIS official annotations: 13 objects (8 Haddock, 5 Atlantic cod)",
+      "matched": true
+    },
+    "modelDomain": "fishvis",
+    "originalFps": null,
+    "trackingFps": 4,
+    "samplingPolicy": "range:0.0-10.0;dur<=20s:4fps;long:2fps;cap=240",
+    "rangeSec": [
+      0,
+      10
+    ],
+    "timeOffsetSec": 0,
+    "fullVideoDurationSec": 10,
+    "analysisComplete": true,
+    "framesPlanned": 40,
+    "framesProcessed": 40,
+    "rejectedFrames": [],
+    "inputSha256": "sha256:31eb2e0c4d3e5641d89fc226e94affbca92c6c08778a075ec75435304aab8e61",
+    "configSource": {
+      "captureProfiles": "capture-profiles.js@fishvis-v102-rectified",
+      "captureBinding": "content_hash_manifest",
+      "speciesHead": "fishvis-head-stage2-2026-12-10",
+      "codRechecker": "cod-haddock-rechecker-v2-2026-12-11",
+      "lengthModel": "fishvis-length-l0-2026-12-10",
+      "decisionModule": "species-decision.js",
+      "ledgerModule": "entity-ledger.js"
+    },
+    "startedAt": "2026-12-11T04:26:09.562Z",
+    "finishedAt": "2026-12-11T04:26:42.650Z",
+    "modelBundleVersion": "phase1-core-2026-12-10",
+    "modelHashes": {
+      "detector": "bac50ca077f3c3ad9e63d7a18748a7cd4f09cbee85cac2732a1f05c8c0f0057c",
+      "segmenter": "7bdbdd6c9c7c77a2394f0392cf8be096a2210a8dbf716e59063bbbfa9c095050",
+      "classifier": "3d5d0340cf1334cd1a8d3f1d5c4ee10cd368d7d354f513270bfac180bd094e49",
+      "fishvisDetector": "3213bfe205867840d367e028ed9d13f079a057a20d22ab0f64393a89e2f63851",
+      "fishvisHead": "cb4d502e2c54d16b214e3cfa1927f5608b6c9934b3b7abe8b270a92a9ba7adf9",
+      "fishvisLength": "52648679d511078c54b5522c91cdf3695ef7f46e77effa811dc3173c2673dab4",
+      "codRechecker": "019ecf88dfcd2321e467ed9987259eb401b5da15ef0451628792988c8b25fa67",
+      "speciesDecision": "7c51e70294f9419feb76f95050a6f98d84d7ca8a3703e6dae0309bf3a9e5d6c2",
+      "entityLedger": "6bc3e0f2d36e69fb804ddec6ff20c65c05e1a777feb55a6dc21c284fcb682460",
+      "predictionInterval": "bdc4a197279c8a13354701c34ff2cef100695d9565be851e929b08543ec4c0e3",
+      "captureGeometry": "05a607c721567864df75dce5d38544878975bcf441b463344b9051adffa130ef",
+      "captureProfiles": "f373321068851e64d804a818522d85def5b561da76e6dae743ef9976be9ef319",
+      "captureManifest": "bd38516cf435bcd10a6bd506bcac3607ce1ea59ce1733633e6859b84d052a1a2",
+      "speciesSupport": "e10a8495f3c28010afd8a355e9f6948b660622830e433efbbb8857dada2e7109"
+    },
+    "executionProvider": "wasm/webgpu",
+    "timing": {
+      "modelLoadMs": 0,
+      "decodeMs": 3788,
+      "detectMs": 11330,
+      "scaleMs": 14,
+      "trackMs": 2,
+      "classifyMs": 11439,
+      "segmentMs": 6487,
+      "measureMs": 12,
+      "aggregateMs": 0
+    }
+  },
+  "runtime": {
+    "coldRunSec": 38.1,
+    "warmRunSec": 33.2,
+    "breakdownMs": {
+      "modelLoadMs": 0,
+      "decodeMs": 3788,
+      "detectMs": 11330,
+      "scaleMs": 14,
+      "trackMs": 2,
+      "classifyMs": 11439,
+      "segmentMs": 6487,
+      "measureMs": 12,
+      "aggregateMs": 0
+    }
+  },
+  "counts": {
+    "observedEntities": 13,
+    "confirmedIdentities": 12,
+    "tentativeIdentities": 1,
+    "accepted": 7,
+    "validWeights": 7,
+    "experimentalWeights": 0,
+    "pendingWeights": 5,
+    "excludedTracklets": 0,
+    "validSubtotalG": 2232.7119541120546,
+    "completeTotalG": null,
+    "completeReasons": [
+      "tentative_identities_present",
+      "pending_weights_present",
+      "confirmed_identity_without_valid_weight"
+    ]
+  },
+  "metrics": {
+    "detectionRecall": {
+      "metric": "detection_recall",
+      "statisticalUnit": "individual",
+      "scope": "all 13 official objects in the 10 s clip",
+      "numerator": 8,
+      "denominator": 13,
+      "sampleSize": 13,
+      "split": "dev_demo",
+      "runVersion": "phase1-core-2026-12-10",
+      "value": 0.6153846153846154,
+      "definition": "official individual with at least one matched observed entity",
+      "missedObjects": [
+        "21",
+        "22",
+        "31",
+        "32",
+        "35"
+      ]
+    },
+    "identityQuality": {
+      "metric": "identity_quality",
+      "statisticalUnit": "individual trajectory",
+      "scope": "same 13 official objects",
+      "split": "dev_demo",
+      "runVersion": "phase1-core-2026-12-10",
+      "idf1": 0.6153846153846154,
+      "idf1Formula": "2*IDTP/(2*IDTP+IDFP+IDFN) with audited one-to-one mapping",
+      "idtp": 8,
+      "idfp": 5,
+      "idfn": 5,
+      "idSwitchesAudited": 0,
+      "trackletFragments": 4,
+      "duplicateIndividuals": 0,
+      "uniqueCountPredicted": 13,
+      "uniqueCountTrue": 13,
+      "uniqueCountError": 0,
+      "note": "Fragments are recovery tracklets inside one entity; they do not create a second individual."
+    },
+    "acceptedPrecision": {
+      "metric": "accepted_precision",
+      "statisticalUnit": "individual output",
+      "scope": "automatic accepted outputs on the 13-object clip",
+      "numerator": 7,
+      "denominator": 7,
+      "sampleSize": 7,
+      "split": "dev_demo",
+      "runVersion": "phase1-core-2026-12-10",
+      "value": 1.0,
+      "correctEntities": [
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E8",
+        "E9",
+        "E11"
+      ],
+      "wrongSpecies": [],
+      "unmatchedOutputs": [],
+      "duplicateOutputs": 0,
+      "confidence": {
+        "wilson95": {
+          "low": 0.6456611570247934,
+          "high": 1.0,
+          "method": "wilson95"
+        },
+        "oneSidedExactLower95": 0.6518363448688391
+      }
+    },
+    "acceptedCoverage": {
+      "metric": "accepted_coverage",
+      "statisticalUnit": "individual",
+      "scope": "13 official objects",
+      "numerator": 7,
+      "denominator": 13,
+      "sampleSize": 13,
+      "split": "dev_demo",
+      "runVersion": "phase1-core-2026-12-10",
+      "value": 0.5384615384615384,
+      "acceptedEntities": [
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E8",
+        "E9",
+        "E11"
+      ],
+      "confidence": {
+        "wilson95": {
+          "low": 0.2914343243183205,
+          "high": 0.7679424569851186,
+          "method": "wilson95"
+        }
+      }
+    },
+    "correctAcceptanceCoverage": {
+      "metric": "correct_acceptance_coverage",
+      "statisticalUnit": "individual",
+      "scope": "13 official objects",
+      "numerator": 7,
+      "denominator": 13,
+      "sampleSize": 13,
+      "split": "dev_demo",
+      "runVersion": "phase1-core-2026-12-10",
+      "value": 0.5384615384615384,
+      "confidence": {
+        "wilson95": {
+          "low": 0.2914343243183205,
+          "high": 0.7679424569851186,
+          "method": "wilson95"
+        }
+      }
+    },
+    "observedWeightCoverage": {
+      "metric": "observed_weight_coverage",
+      "statisticalUnit": "observed individual",
+      "scope": "all observed entities (13)",
+      "numerator": 7,
+      "denominator": 13,
+      "sampleSize": 13,
+      "split": "dev_demo",
+      "runVersion": "phase1-core-2026-12-10",
+      "value": 0.5384615384615384,
+      "experimentalCount": 0,
+      "tentativeExcluded": 1
+    },
+    "groundTruthWeightCoverage": {
+      "metric": "ground_truth_weight_coverage",
+      "statisticalUnit": "official individual",
+      "scope": "13 official objects",
+      "numerator": 7,
+      "denominator": 13,
+      "sampleSize": 13,
+      "split": "dev_demo",
+      "runVersion": "phase1-core-2026-12-10",
+      "value": 0.5384615384615384,
+      "definition": "valid weight on the correctly identified official object"
+    },
+    "weightAccuracy": {
+      "metric": "weight_accuracy",
+      "statisticalUnit": "individual (17 Killifish; independent labels)",
+      "scope": "Killifish pre/post videos, own species model/pipeline; not the FishVIS 13-object clip",
+      "split": "5-fold grouped by individual; pilot 3 excluded",
+      "runVersion": "stage2-r1 killifish-eval.json",
+      "n": 17,
+      "coverage": 1.0,
+      "maeG": 0.043006824158647365,
+      "mape": 0.1351015939122136,
+      "biasG": -0.009851748441087695,
+      "p90_ape": null,
+      "totalApe": 0.0310896089657493,
+      "constantBaseline": {
+        "n": 17,
+        "output": 17,
+        "coverage": 1.0,
+        "mae_g": 0.038771538190321884,
+        "mape": 0.1262461214955754,
+        "bias_g": -0.0033126521555069074,
+        "sum_pred_g": 5.330684913356383,
+        "sum_true_g": 5.3870000000000005,
+        "total_ape": 0.010453886512644752
+      },
+      "note": "Upload-test has no per-fish weight truth, so its weight accuracy is not estimated."
+    },
+    "totalWeightError": {
+      "metric": "total_weight_error",
+      "statisticalUnit": "batch",
+      "scope": "13-object FishVIS clip",
+      "value": null,
+      "reason": "no batch ground-truth weight for this clip",
+      "independentKillifishBatchApe": 0.0310896089657493
+    },
+    "runtime": {
+      "metric": "runtime",
+      "scope": "local headless Chrome, 40 frames, 10 s clip, same page session",
+      "coldStartSec": 38.1,
+      "runSec": 33.2,
+      "perFrameSec": 0.8300000000000001,
+      "targetSec": 60,
+      "breakdownMs": {
+        "modelLoadMs": 0,
+        "decodeMs": 3788,
+        "detectMs": 11330,
+        "scaleMs": 14,
+        "trackMs": 2,
+        "classifyMs": 11439,
+        "segmentMs": 6487,
+        "measureMs": 12,
+        "aggregateMs": 0
+      },
+      "note": "First analysis loads models; the second analysis in the same page session is the hot-run number."
+    }
+  },
+  "frameSelection": {
+    "status": "blocked_single_frame_per_individual",
+    "maxFramesPerIndividual": 1
+  },
+  "candidates": {
+    "temperature": {
+      "selectedT": 1.420000000000001,
+      "val": {
+        "before": {
+          "T": 1.0,
+          "nll": 0.868499377723751,
+          "ece": 0.10503977670143005,
+          "top1": 0.692090395480226,
+          "accepted": 86,
+          "precision": 0.9767441860465116,
+          "coverage": 0.24293785310734464
+        },
+        "after": {
+          "T": 1.420000000000001,
+          "nll": 0.8175897860504893,
+          "ece": 0.06536227845982237,
+          "top1": 0.692090395480226,
+          "accepted": 53,
+          "precision": 0.9811320754716981,
+          "coverage": 0.1497175141242938
+        }
+      },
+      "test": {
+        "before": {
+          "T": 1.0,
+          "nll": 0.3735447983114446,
+          "ece": 0.027898630271589762,
+          "top1": 0.875,
+          "accepted": 213,
+          "precision": 0.9671361502347418,
+          "coverage": 0.5546875
+        },
+        "after": {
+          "T": 1.420000000000001,
+          "nll": 0.3823836117395074,
+          "ece": 0.04952429441391533,
+          "top1": 0.875,
+          "accepted": 195,
+          "precision": 0.9794871794871794,
+          "coverage": 0.5078125
+        }
+      }
+    },
+    "codTwoWay": {
+      "selected": {
+        "codThreshold": 0.348476,
+        "haddockThreshold": 0.032057,
+        "middleRule": "keep for review when haddockThreshold < p < codThreshold"
+      },
+      "test": {
+        "nCod": 57,
+        "nHaddock": 218,
+        "codAccepted": 52,
+        "codPrecision": 1.0,
+        "codRecall": 0.9122807017543859,
+        "haddockAccepted": 199,
+        "haddockPrecision": 1.0,
+        "haddockRecall": 0.9128440366972477,
+        "middle": 16,
+        "acceptedTotal": 251,
+        "acceptedPrecision": 1.0
+      },
+      "selectedForDeployment": false,
+      "rejectionReason": "Lowering the cod threshold to the val-selected value would accept a Haddock on the 13-object regression clip and create a wrong-species weight; the deployed 0.9 threshold is kept. The two-way thresholds remain a candidate pending frame-matched validation."
+    }
+  },
+  "entities": [
+    {
+      "entityId": "E1",
+      "officialObject": "22",
+      "officialMatch": "unmatched_no_full_frame",
+      "truthSpecies": "Melanogrammus aeglefinus",
+      "predictedSpecies": null,
+      "speciesAccepted": false,
+      "speciesSource": "none",
+      "speciesReason": "fishvis_head_missing",
+      "identityStatus": "confirmed",
+      "detectionValid": false,
+      "lengthMm": null,
+      "weightG": null,
+      "weightStatus": "blocked",
+      "intervalMethod": null,
+      "bestFrameTime": null,
+      "validFrames": 0,
+      "measurementFrames": 0,
+      "rejectedFrames": 27,
+      "reasons": [
+        "geometry_blocked"
+      ],
+      "trackletIds": [
+        "T18"
+      ]
+    },
+    {
+      "entityId": "E2",
+      "officialObject": "23",
+      "officialMatch": "matched",
+      "truthSpecies": "Gadus morhua",
+      "predictedSpecies": "Gadus morhua",
+      "speciesAccepted": true,
+      "speciesSource": "fishvis_head+cod_rechecker",
+      "speciesReason": "accepted_cod_rechecker",
+      "identityStatus": "confirmed",
+      "detectionValid": true,
+      "lengthMm": 295.68056754776086,
+      "weightG": 229.12942648058686,
+      "weightStatus": "valid",
+      "intervalMethod": "gaussian_log",
+      "bestFrameTime": 1.625,
+      "validFrames": 13,
+      "measurementFrames": 1,
+      "rejectedFrames": 21,
+      "reasons": [],
+      "trackletIds": [
+        "T19",
+        "T33"
+      ]
+    },
+    {
+      "entityId": "E3",
+      "officialObject": "25",
+      "officialMatch": "matched",
+      "truthSpecies": "Melanogrammus aeglefinus",
+      "predictedSpecies": "Melanogrammus aeglefinus",
+      "speciesAccepted": true,
+      "speciesSource": "fishvis_head+cod_rechecker",
+      "speciesReason": "accepted_fishvis_head",
+      "identityStatus": "confirmed",
+      "detectionValid": true,
+      "lengthMm": 338.6125208728511,
+      "weightG": 340.16273871528216,
+      "weightStatus": "valid",
+      "intervalMethod": "gaussian_log",
+      "bestFrameTime": 7.875,
+      "validFrames": 40,
+      "measurementFrames": 1,
+      "rejectedFrames": 0,
+      "reasons": [],
+      "trackletIds": [
+        "T20"
+      ]
+    },
+    {
+      "entityId": "E4",
+      "officialObject": "29",
+      "officialMatch": "matched",
+      "truthSpecies": "Gadus morhua",
+      "predictedSpecies": "Gadus morhua",
+      "speciesAccepted": true,
+      "speciesSource": "fishvis_head+cod_rechecker",
+      "speciesReason": "accepted_cod_rechecker",
+      "identityStatus": "confirmed",
+      "detectionValid": true,
+      "lengthMm": 341.5555126696652,
+      "weightG": 357.2790059986815,
+      "weightStatus": "valid",
+      "intervalMethod": "gaussian_log",
+      "bestFrameTime": 1.375,
+      "validFrames": 40,
+      "measurementFrames": 1,
+      "rejectedFrames": 0,
+      "reasons": [],
+      "trackletIds": [
+        "T21"
+      ]
+    },
+    {
+      "entityId": "E5",
+      "officialObject": "27",
+      "officialMatch": "matched",
+      "truthSpecies": "Gadus morhua",
+      "predictedSpecies": "Gadus morhua",
+      "speciesAccepted": true,
+      "speciesSource": "fishvis_head+cod_rechecker",
+      "speciesReason": "accepted_cod_rechecker",
+      "identityStatus": "confirmed",
+      "detectionValid": true,
+      "lengthMm": 279.17486391821194,
+      "weightG": 191.97547036486034,
+      "weightStatus": "valid",
+      "intervalMethod": "gaussian_log",
+      "bestFrameTime": 1.375,
+      "validFrames": 40,
+      "measurementFrames": 1,
+      "rejectedFrames": 0,
+      "reasons": [],
+      "trackletIds": [
+        "T22"
+      ]
+    },
+    {
+      "entityId": "E6",
+      "officialObject": "26",
+      "officialMatch": "matched",
+      "truthSpecies": "Melanogrammus aeglefinus",
+      "predictedSpecies": "Gadus morhua",
+      "speciesAccepted": false,
+      "speciesSource": "fishvis_head+cod_rechecker",
+      "speciesReason": "rejected_cod_rechecker",
+      "identityStatus": "confirmed",
+      "detectionValid": true,
+      "lengthMm": 328.32690088053675,
+      "weightG": null,
+      "weightStatus": "unavailable",
+      "intervalMethod": null,
+      "bestFrameTime": 2.875,
+      "validFrames": 40,
+      "measurementFrames": 1,
+      "rejectedFrames": 0,
+      "reasons": [
+        "species_not_accepted"
+      ],
+      "trackletIds": [
+        "T23"
+      ]
+    },
+    {
+      "entityId": "E7",
+      "officialObject": "21",
+      "officialMatch": "unmatched_no_full_frame",
+      "truthSpecies": "Melanogrammus aeglefinus",
+      "predictedSpecies": null,
+      "speciesAccepted": false,
+      "speciesSource": "none",
+      "speciesReason": "fishvis_head_missing",
+      "identityStatus": "confirmed",
+      "detectionValid": false,
+      "lengthMm": null,
+      "weightG": null,
+      "weightStatus": "blocked",
+      "intervalMethod": null,
+      "bestFrameTime": null,
+      "validFrames": 0,
+      "measurementFrames": 0,
+      "rejectedFrames": 18,
+      "reasons": [
+        "geometry_blocked"
+      ],
+      "trackletIds": [
+        "T24"
+      ]
+    },
+    {
+      "entityId": "E8",
+      "officialObject": "30",
+      "officialMatch": "matched",
+      "truthSpecies": "Melanogrammus aeglefinus",
+      "predictedSpecies": "Melanogrammus aeglefinus",
+      "speciesAccepted": true,
+      "speciesSource": "fishvis_head+cod_rechecker",
+      "speciesReason": "accepted_fishvis_head",
+      "identityStatus": "confirmed",
+      "detectionValid": true,
+      "lengthMm": 244.27008261902904,
+      "weightG": 124.40616992394094,
+      "weightStatus": "valid",
+      "intervalMethod": "gaussian_log",
+      "bestFrameTime": 8.875,
+      "validFrames": 15,
+      "measurementFrames": 1,
+      "rejectedFrames": 25,
+      "reasons": [],
+      "trackletIds": [
+        "T25"
+      ]
+    },
+    {
+      "entityId": "E9",
+      "officialObject": "28",
+      "officialMatch": "matched",
+      "truthSpecies": "Melanogrammus aeglefinus",
+      "predictedSpecies": "Melanogrammus aeglefinus",
+      "speciesAccepted": true,
+      "speciesSource": "fishvis_head+cod_rechecker",
+      "speciesReason": "accepted_fishvis_head",
+      "identityStatus": "confirmed",
+      "detectionValid": true,
+      "lengthMm": 332.20128676574546,
+      "weightG": 320.71368755255486,
+      "weightStatus": "valid",
+      "intervalMethod": "gaussian_log",
+      "bestFrameTime": 8.125,
+      "validFrames": 40,
+      "measurementFrames": 1,
+      "rejectedFrames": 0,
+      "reasons": [],
+      "trackletIds": [
+        "T26"
+      ]
+    },
+    {
+      "entityId": "E11",
+      "officialObject": "24",
+      "officialMatch": "matched",
+      "truthSpecies": "Gadus morhua",
+      "predictedSpecies": "Gadus morhua",
+      "speciesAccepted": true,
+      "speciesSource": "fishvis_head+cod_rechecker",
+      "speciesReason": "accepted_cod_rechecker",
+      "identityStatus": "confirmed",
+      "detectionValid": true,
+      "lengthMm": 418.71496540194016,
+      "weightG": 669.0454550761478,
+      "weightStatus": "valid",
+      "intervalMethod": "gaussian_log",
+      "bestFrameTime": 4.875,
+      "validFrames": 32,
+      "measurementFrames": 1,
+      "rejectedFrames": 9,
+      "reasons": [],
+      "trackletIds": [
+        "T28",
+        "T27"
+      ]
+    },
+    {
+      "entityId": "E12",
+      "officialObject": "35",
+      "officialMatch": "unmatched_no_full_frame",
+      "truthSpecies": "Gadus morhua",
+      "predictedSpecies": null,
+      "speciesAccepted": false,
+      "speciesSource": "none",
+      "speciesReason": "fishvis_head_missing",
+      "identityStatus": "confirmed",
+      "detectionValid": false,
+      "lengthMm": null,
+      "weightG": null,
+      "weightStatus": "blocked",
+      "intervalMethod": null,
+      "bestFrameTime": null,
+      "validFrames": 0,
+      "measurementFrames": 0,
+      "rejectedFrames": 35,
+      "reasons": [
+        "geometry_blocked"
+      ],
+      "trackletIds": [
+        "T29",
+        "T32"
+      ]
+    },
+    {
+      "entityId": "E13",
+      "officialObject": "31",
+      "officialMatch": "unmatched_no_full_frame",
+      "truthSpecies": "Melanogrammus aeglefinus",
+      "predictedSpecies": null,
+      "speciesAccepted": false,
+      "speciesSource": "none",
+      "speciesReason": "fishvis_head_missing",
+      "identityStatus": "confirmed",
+      "detectionValid": false,
+      "lengthMm": null,
+      "weightG": null,
+      "weightStatus": "blocked",
+      "intervalMethod": null,
+      "bestFrameTime": null,
+      "validFrames": 0,
+      "measurementFrames": 0,
+      "rejectedFrames": 35,
+      "reasons": [
+        "geometry_blocked"
+      ],
+      "trackletIds": [
+        "T30",
+        "T31"
+      ]
+    },
+    {
+      "entityId": "E14",
+      "officialObject": "32",
+      "officialMatch": "unmatched_no_full_frame",
+      "truthSpecies": "Melanogrammus aeglefinus",
+      "predictedSpecies": null,
+      "speciesAccepted": false,
+      "speciesSource": "none",
+      "speciesReason": "fishvis_head_missing",
+      "identityStatus": "tentative",
+      "detectionValid": false,
+      "lengthMm": null,
+      "weightG": null,
+      "weightStatus": "blocked",
+      "intervalMethod": null,
+      "bestFrameTime": null,
+      "validFrames": 0,
+      "measurementFrames": 0,
+      "rejectedFrames": 2,
+      "reasons": [
+        "geometry_blocked"
+      ],
+      "trackletIds": [
+        "T34"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "C01_unit_regressions",
+      "status": "pass",
+      "detail": "26 regression cases",
+      "evidence": {
+        "allPassed": true
+      }
+    },
+    {
+      "id": "C02_unified_species_decision",
+      "status": "pass",
+      "detail": "FishVIS accepted=true + general accepted=false resolves to accepted through one entry",
+      "evidence": null
+    },
+    {
+      "id": "C03_ledger_semantics",
+      "status": "pass",
+      "detail": "tentative/experimental/pending/merged/departed/zero semantics",
+      "evidence": null
+    },
+    {
+      "id": "C04_resolution_invariance",
+      "status": "pass",
+      "detail": "exact geometry invariance at 1x/2x plus full-image re-inference residual",
+      "evidence": {
+        "matchRate": 0.9906976744186047,
+        "medianRelativeDiff": 0.002297261831860809,
+        "p90RelativeDiff": 0.01543678657149501
+      }
+    },
+    {
+      "id": "C05_prediction_intervals",
+      "status": "pass",
+      "detail": "method-selected formulas and metadata; independent coverage evaluated",
+      "evidence": {
+        "dataset": "Killifish formal 17 (independent true weights)",
+        "split": "5-fold grouped by individual; pilot excluded",
+        "method": "gaussian_log",
+        "nominalCoverage": 0.9,
+        "calibrationSplit": "train LWR residual sigma + scale/model terms",
+        "modelVersion": "LWR killifish W=0.01917*TL^2.401",
+        "calibrationVersion": "stage2-r1",
+        "n": 17,
+        "coverage": 1.0,
+        "meanRelativeWidth": 0.7581544236436253,
+        "sigmaLog": 0.2252721130100217,
+        "z": 1.6448536269514722,
+        "details": [
+          {
+            "individual": "amhp13",
+            "pred": 0.29179711496417166,
+            "true": 0.304,
+            "lo": 0.2014455450299057,
+            "hi": 0.4226728185464399,
+            "covered": true
+          },
+          {
+            "individual": "amhp15",
+            "pred": 0.3392733848929296,
+            "true": 0.316,
+            "lo": 0.234221342257921,
+            "hi": 0.49144295983904185,
+            "covered": true
+          },
+          {
+            "individual": "amhp16",
+            "pred": 0.32407477312671334,
+            "true": 0.403,
+            "lo": 0.22372880318220292,
+            "hi": 0.46942752601952487,
+            "covered": true
+          },
+          {
+            "individual": "amhp6",
+            "pred": 0.31315941757466936,
+            "true": 0.291,
+            "lo": 0.21619326004070652,
+            "hi": 0.45361645778060333,
+            "covered": true
+          },
+          {
+            "individual": "amko10",
+            "pred": 0.3091224802870886,
+            "true": 0.294,
+            "lo": 0.2134063132532165,
+            "hi": 0.44776888913056206,
+            "covered": true
+          },
+          {
+            "individual": "amko12",
+            "pred": 0.29735828643027096,
+            "true": 0.38,
+            "lo": 0.2052847646778816,
+            "hi": 0.43072826494207966,
+            "covered": true
+          },
+          {
+            "individual": "amko3",
+            "pred": 0.2858625946356679,
+            "true": 0.364,
+            "lo": 0.19734857963594254,
+            "hi": 0.4140765703132186,
+            "covered": true
+          },
+          {
+            "individual": "amko5",
+            "pred": 0.2870973859081224,
+            "true": 0.341,
+            "lo": 0.198201032206998,
+            "hi": 0.41586518534976197,
+            "covered": true
+          },
+          {
+            "individual": "aphp1",
+            "pred": 0.3596351284079454,
+            "true": 0.317,
+            "lo": 0.24827830961568653,
+            "hi": 0.5209372731158135,
+            "covered": true
+          },
+          {
+            "individual": "aphp10",
+            "pred": 0.3003491960069993,
+            "true": 0.25,
+            "lo": 0.2073495740228718,
+            "hi": 0.43506064561338453,
+            "covered": true
+          },
+          {
+            "individual": "aphp11",
+            "pred": 0.2983017248117081,
+            "true": 0.306,
+            "lo": 0.20593607837909508,
+            "hi": 0.4320948506256149,
+            "covered": true
+          },
+          {
+            "individual": "aphp9",
+            "pred": 0.2921124603917704,
+            "true": 0.233,
+            "lo": 0.20166324742748806,
+            "hi": 0.42312960147493206,
+            "covered": true
+          },
+          {
+            "individual": "apko1",
+            "pred": 0.2834607125718046,
+            "true": 0.32,
+            "lo": 0.19569041231132078,
+            "hi": 0.41059740547680856,
+            "covered": true
+          },
+          {
+            "individual": "apko15",
+            "pred": 0.3045881857154322,
+            "true": 0.252,
+            "lo": 0.2102760100580474,
+            "hi": 0.44120089044778843,
+            "covered": true
+          },
+          {
+            "individual": "apko2",
+            "pred": 0.33002391692740846,
+            "true": 0.367,
+            "lo": 0.22783586406092157,
+            "hi": 0.4780449565876326,
+            "covered": true
+          },
+          {
+            "individual": "apko6",
+            "pred": 0.29572562352638465,
+            "true": 0.358,
+            "lo": 0.204157636780939,
+            "hi": 0.42836332644223685,
+            "covered": true
+          },
+          {
+            "individual": "apko8",
+            "pred": 0.3075778903224223,
+            "true": 0.291,
+            "lo": 0.21233998753811087,
+            "hi": 0.44553152570102905,
+            "covered": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "C06_evidence_times",
+      "status": "pass",
+      "detail": "best/valid/rejected frame times, source offset, analysis range",
+      "evidence": null
+    },
+    {
+      "id": "C07_upload_evidence_fields",
+      "status": "pass",
+      "detail": "every measured entity has a real best time and >=1 measurement frame",
+      "evidence": {
+        "measured": 7,
+        "entities": 13
+      }
+    },
+    {
+      "id": "C08_page_export_status_consistent",
+      "status": "pass",
+      "detail": "entity export species equals the canonical decision; no page errors",
+      "evidence": {
+        "pageErrors": []
+      }
+    },
+    {
+      "id": "C09_ledger_counts_consistent",
+      "status": "pass",
+      "detail": "counts, weights and total agree",
+      "evidence": {
+        "frames": 40,
+        "entities": 13,
+        "observedEntityCount": 13,
+        "confirmedIdentityCount": 12,
+        "tentativeEntityCount": 1,
+        "validWeightCount": 7,
+        "experimentalWeightCount": 0,
+        "pendingEntityCount": 5,
+        "pendingWeightCount": 5,
+        "confirmedEntityCount": 12,
+        "weighedEntityCount": 7,
+        "weighed": 7,
+        "pending": 5,
+        "excludedTrackletCount": 0,
+        "duplicateEntityCount": 0,
+        "duplicateEntityIds": [],
+        "validSubtotalG": 2232.7119541120546,
+        "experimentalSubtotalG": null,
+        "tentativeEstimates": [],
+        "tentativeEstimateCount": 0,
+        "subtotal": 2232.7119541120546,
+        "estimatedSubtotalG": 2232.7119541120546,
+        "completeTotalG": null,
+        "complete": null,
+        "estimatedTotalG": null,
+        "observedWeightCoverage": 0.5384615384615384,
+        "confirmedWeightCoverage": 0.5833333333333334,
+        "completeReasons": [
+          "tentative_identities_present",
+          "pending_weights_present",
+          "confirmed_identity_without_valid_weight"
+        ],
+        "status": "partial",
+        "pendingReasons": {
+          "geometry_blocked": 5,
+          "species_not_accepted": 1
+        },
+        "experimentalReasons": {},
+        "countSemantics": "individuals_seen_in_range",
+        "oncePerIdentity": true
+      }
+    },
+    {
+      "id": "C10_capture_profile_fields",
+      "status": "pass",
+      "detail": "profile carries all required fields",
+      "evidence": {
+        "profileId": "fishvis-v102-rectified",
+        "label": "FishVIS v1.02 矩形校正俯拍（2MP rectified）",
+        "referenceWidth": 678,
+        "referenceHeight": 542,
+        "rectificationId": "fishvis-v102-2mp-rectified",
+        "viewDefinition": "俯拍校正托盘，固定机位；鱼体完整入画时测量鱼体端点",
+        "cropDefinition": null,
+        "calibrationSource": "fixed_view_ratio_model",
+        "modelVersion": "fishvis-length-l0-2026-12-10",
+        "speciesScope": [
+          "Pleuronectes platessa",
+          "Merlangius merlangus",
+          "Gadus morhua",
+          "Limanda limanda",
+          "Melanogrammus aeglefinus",
+          "Platichthys flesus",
+          "Hippoglossoides platessoides",
+          "Nephrops norvegicus",
+          "Merluccius merluccius",
+          "Clupea harengus"
+        ],
+        "lengthModel": "fishvis-length-l0-2026-12-10",
+        "directWeight": null,
+        "validated": true,
+        "autoAccept": true
+      }
+    },
+    {
+      "id": "C11_analysis_range_complete",
+      "status": "pass",
+      "detail": "full range decoded and processed",
+      "evidence": {
+        "frames": [
+          40,
+          40
+        ]
+      }
+    },
+    {
+      "id": "C12_model_class_support_consistency",
+      "status": "pass",
+      "detail": "head dims/order/sci, support matrix generated from head, JS/Python parity",
+      "evidence": {
+        "parityMaxProbDiff": 5.10702591327572e-15,
+        "parityMaxCodDiff": 2.220446049250313e-16
+      }
+    },
+    {
+      "id": "C13_interval_metadata_on_weights",
+      "status": "pass",
+      "detail": "all valid weights carry method/coverage/split/model/calibration",
+      "evidence": {
+        "valid": 7
+      }
+    },
+    {
+      "id": "C14_accepted_precision_point",
+      "status": "pass",
+      "detail": "point estimate 1.0; n=7",
+      "evidence": {
+        "metric": "accepted_precision",
+        "statisticalUnit": "individual output",
+        "scope": "automatic accepted outputs on the 13-object clip",
+        "numerator": 7,
+        "denominator": 7,
+        "sampleSize": 7,
+        "split": "dev_demo",
+        "runVersion": "phase1-core-2026-12-10",
+        "value": 1.0,
+        "correctEntities": [
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E8",
+          "E9",
+          "E11"
+        ],
+        "wrongSpecies": [],
+        "unmatchedOutputs": [],
+        "duplicateOutputs": 0,
+        "confidence": {
+          "wilson95": {
+            "low": 0.6456611570247934,
+            "high": 1.0,
+            "method": "wilson95"
+          },
+          "oneSidedExactLower95": 0.6518363448688391
+        }
+      }
+    },
+    {
+      "id": "C15_accepted_precision_ci",
+      "status": "warn",
+      "detail": "one-sided exact 95% lower bound 0.6518363448688391; 7 accepted individuals cannot prove 95%",
+      "evidence": {
+        "lower": 0.6518363448688391,
+        "n": 7
+      }
+    },
+    {
+      "id": "C16_coverage_target",
+      "status": "warn",
+      "detail": "correct acceptance coverage 0.5384615384615384 vs target 0.80",
+      "evidence": {
+        "metric": "correct_acceptance_coverage",
+        "statisticalUnit": "individual",
+        "scope": "13 official objects",
+        "numerator": 7,
+        "denominator": 13,
+        "sampleSize": 13,
+        "split": "dev_demo",
+        "runVersion": "phase1-core-2026-12-10",
+        "value": 0.5384615384615384,
+        "confidence": {
+          "wilson95": {
+            "low": 0.2914343243183205,
+            "high": 0.7679424569851186,
+            "method": "wilson95"
+          }
+        }
+      }
+    },
+    {
+      "id": "C17_weight_coverage_target",
+      "status": "warn",
+      "detail": "ground-truth weight coverage 0.5384615384615384 vs target 0.80",
+      "evidence": {
+        "metric": "ground_truth_weight_coverage",
+        "statisticalUnit": "official individual",
+        "scope": "13 official objects",
+        "numerator": 7,
+        "denominator": 13,
+        "sampleSize": 13,
+        "split": "dev_demo",
+        "runVersion": "phase1-core-2026-12-10",
+        "value": 0.5384615384615384,
+        "definition": "valid weight on the correctly identified official object"
+      }
+    },
+    {
+      "id": "C18_runtime_target",
+      "status": "pass",
+      "detail": "hot browser run 33.2 s vs 60 s target (same page session)",
+      "evidence": {
+        "metric": "runtime",
+        "scope": "local headless Chrome, 40 frames, 10 s clip, same page session",
+        "coldStartSec": 38.1,
+        "runSec": 33.2,
+        "perFrameSec": 0.8300000000000001,
+        "targetSec": 60,
+        "breakdownMs": {
+          "modelLoadMs": 0,
+          "decodeMs": 3788,
+          "detectMs": 11330,
+          "scaleMs": 14,
+          "trackMs": 2,
+          "classifyMs": 11439,
+          "segmentMs": 6487,
+          "measureMs": 12,
+          "aggregateMs": 0
+        },
+        "note": "First analysis loads models; the second analysis in the same page session is the hot-run number."
+      }
+    },
+    {
+      "id": "C19_data_manifest",
+      "status": "pass",
+      "detail": "capture manifest, ground truth and weight dataset checked",
+      "evidence": {
+        "ok": true,
+        "checkedAt": "2026-12-11T04:22:34.491245+00:00",
+        "manifestEntries": [
+          {
+            "videoId": "fishvis-b02-840-10s",
+            "file": "D:\\fishfish\\claude-track\\site\\assets\\demo-videos\\fishvis-b02-840-10s.mp4",
+            "hashMatches": true,
+            "manifestHash": "sha256:0671e1ef18e6545db967d3ad9fe0729ee14bb9ecd51a4ccfcea03d4f0d7f0e79"
+          },
+          {
+            "videoId": "fishvis-multispecies-10s",
+            "file": "D:\\fishfish\\claude-track\\site\\assets\\demo-videos\\fishvis-multispecies-10s.mp4",
+            "hashMatches": true,
+            "manifestHash": "sha256:975c9382f5ce0d84134ee3391d2a75581bae75b39a8a59db1ff6633e8fbe6656"
+          },
+          {
+            "videoId": "fishvis-upload-test-840-919",
+            "file": "D:\\fishfish\\claude-track\\site\\assets\\demo-videos\\fishvis-upload-test-840-919.mp4",
+            "hashMatches": null,
+            "note": "not a bundled file"
+          },
+          {
+            "videoId": "griidc-mahi-15s",
+            "file": "D:\\fishfish\\claude-track\\site\\assets\\demo-videos\\griidc-mahi-15s.mp4",
+            "hashMatches": true,
+            "manifestHash": "sha256:cfba31877b15337b6f8ab5865df038a0746cd772976fb6dfecd1e93e1caae7da"
+          }
+        ],
+        "groundTruthObjects": 13,
+        "analysisData": {
+          "fishvisLogits": {
+            "path": "D:\\fishfish\\validation-data\\fishvis\\fishvis-logits-full.npz",
+            "exists": true,
+            "bytes": 3506511
+          },
+          "codValMultiframe": {
+            "path": "D:\\fishfish\\runs\\stage2_r1\\cod-val-multiframe.json",
+            "exists": true,
+            "bytes": 4553
+          },
+          "codTestMultiframe": {
+            "path": "D:\\fishfish\\runs\\stage2_r1\\cod-test-multiframe.json",
+            "exists": true,
+            "bytes": 57477
+          }
+        },
+        "groundTruthMapping": 8,
+        "killifishFormal": 17,
+        "uploadTest": "D:\\fishfish\\runs\\stage2_r1\\fishvis\\upload-test.mp4",
+        "splits": {
+          "regression": "dev_demo",
+          "killifish": "5-fold grouped by individual"
+        }
+      }
+    },
+    {
+      "id": "C20_no_truth_in_inference",
+      "status": "pass",
+      "detail": "inference files do not read the evaluation truth file",
+      "evidence": null
+    },
+    {
+      "id": "C22_frame_selection_comparison",
+      "status": "warn",
+      "detail": "cached independent logits have one frame per individual; multi-frame selection cannot be compared yet",
+      "evidence": {
+        "status": "blocked_single_frame_per_individual",
+        "maxFramesPerIndividual": 1
+      }
+    },
+    {
+      "id": "C23_temperature_candidate",
+      "status": "pass",
+      "detail": "global T=1.420000000000001 candidate evaluated; deployed T stays 1 unless it improves test NLL/ECE",
+      "evidence": {
+        "val": {
+          "before": {
+            "T": 1.0,
+            "nll": 0.868499377723751,
+            "ece": 0.10503977670143005,
+            "top1": 0.692090395480226,
+            "accepted": 86,
+            "precision": 0.9767441860465116,
+            "coverage": 0.24293785310734464
+          },
+          "after": {
+            "T": 1.420000000000001,
+            "nll": 0.8175897860504893,
+            "ece": 0.06536227845982237,
+            "top1": 0.692090395480226,
+            "accepted": 53,
+            "precision": 0.9811320754716981,
+            "coverage": 0.1497175141242938
+          }
+        },
+        "test": {
+          "before": {
+            "T": 1.0,
+            "nll": 0.3735447983114446,
+            "ece": 0.027898630271589762,
+            "top1": 0.875,
+            "accepted": 213,
+            "precision": 0.9671361502347418,
+            "coverage": 0.5546875
+          },
+          "after": {
+            "T": 1.420000000000001,
+            "nll": 0.3823836117395074,
+            "ece": 0.04952429441391533,
+            "top1": 0.875,
+            "accepted": 195,
+            "precision": 0.9794871794871794,
+            "coverage": 0.5078125
+          }
+        }
+      }
+    },
+    {
+      "id": "C24_cod_two_way_candidate",
+      "status": "pass",
+      "detail": "Lowering the cod threshold to the val-selected value would accept a Haddock on the 13-object regression clip and create a wrong-species weight; the deployed 0.9 threshold is kept. The two-way thresholds remain a candidate pending frame-matched validation.",
+      "evidence": {
+        "selected": {
+          "codThreshold": 0.348476,
+          "haddockThreshold": 0.032057,
+          "middleRule": "keep for review when haddockThreshold < p < codThreshold"
+        },
+        "test": {
+          "nCod": 57,
+          "nHaddock": 218,
+          "codAccepted": 52,
+          "codPrecision": 1.0,
+          "codRecall": 0.9122807017543859,
+          "haddockAccepted": 199,
+          "haddockPrecision": 1.0,
+          "haddockRecall": 0.9128440366972477,
+          "middle": 16,
+          "acceptedTotal": 251,
+          "acceptedPrecision": 1.0
+        },
+        "candidateRegressionFailures": [
+          {
+            "entity": "E6",
+            "codProbability": 0.6140331635483549,
+            "predicted": "Gadus morhua"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C25_precomputed_scene_current",
+      "status": "pass",
+      "detail": "experiments scene regenerated with the deployed head and cod rechecker",
+      "evidence": {
+        "sceneHead": "fishvis-head-stage2-2026-12-10",
+        "deployedHead": "fishvis-head-stage2-2026-12-10",
+        "tracks": 16
+      }
+    },
+    {
+      "id": "C26_data_manifest_fields",
+      "status": "pass",
+      "detail": "clips, individuals, truth fields, splits and licences recorded",
+      "evidence": {
+        "clips": 3,
+        "weightIndividuals": 17
+      }
+    },
+    {
+      "id": "C21_browser_sample_suite",
+      "status": "pass",
+      "detail": "homepage sample end-to-end checks",
+      "evidence": {
+        "checks": 11
+      }
+    }
+  ],
+  "checksSummary": {
+    "pass": 22,
+    "warn": 4,
+    "fail": 0
+  }
+}

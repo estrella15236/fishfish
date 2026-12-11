@@ -1,0 +1,46 @@
+{
+  "elapsedSec": 33.2,
+  "summary": {
+    "frames": 40,
+    "entities": 13,
+    "observedEntityCount": 13,
+    "confirmedIdentityCount": 12,
+    "tentativeEntityCount": 1,
+    "validWeightCount": 7,
+    "experimentalWeightCount": 0,
+    "pendingEntityCount": 5,
+    "pendingWeightCount": 5,
+    "confirmedEntityCount": 12,
+    "weighedEntityCount": 7,
+    "weighed": 7,
+    "pending": 5,
+    "excludedTrackletCount": 0,
+    "duplicateEntityCount": 0,
+    "duplicateEntityIds": [],
+    "validSubtotalG": 2232.7119541120546,
+    "experimentalSubtotalG": null,
+    "tentativeEstimates": [],
+    "tentativeEstimateCount": 0,
+    "subtotal": 2232.7119541120546,
+    "estimatedSubtotalG": 2232.7119541120546,
+    "completeTotalG": null,
+    "complete": null,
+    "estimatedTotalG": null,
+    "observedWeightCoverage": 0.5384615384615384,
+    "confirmedWeightCoverage": 0.5833333333333334,
+    "completeReasons": [
+      "tentative_identities_present",
+      "pending_weights_present",
+      "confirmed_identity_without_valid_weight"
+    ],
+    "status": "partial",
+    "pendingReasons": {
+      "geometry_blocked": 5,
+      "species_not_accepted": 1
+    },
+    "experimentalReasons": {},
+    "countSemantics": "individuals_seen_in_range",
+    "oncePerIdentity": true
+  },
+  "speciesStatus": "FishVIS 目标域头：7/13 自动接受，1 候选，5 未知（fishvis_head+cod_rechecker×7）；当前帧状态条、逐鱼详情与导出读取同一决定。"
+}

@@ -1,0 +1,13 @@
+{
+ "selected": 7,
+ "bestExecutable": "cod-threshold-0.9",
+ "killifish": {
+  "globalMean": 0.12893414093698846,
+  "foldMean": 0.12756059986201268
+ },
+ "blocked": [
+  "two-frame-object-31",
+  "long-30s-extension",
+  "local-visible-length"
+ ]
+}

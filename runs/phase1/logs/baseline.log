@@ -1,0 +1,2 @@
+{"observedEntities": 13, "confirmedIdentities": 12, "accepted": 7, "acceptedCorrect": 7, "validWeights": 7, "validWeightsCorrectSpecies": 7, "duplicates": 0, "tentative": 1}
+{"acceptedPrecision": 1.0, "acceptedCoverage": 0.5384615384615384, "correctAcceptanceCoverage": 0.5384615384615384, "observedWeightCoverage": 0.5384615384615384, "groundTruthWeightCoverage": 0.5384615384615384, "subtotalG": 2234.073809448179, "completeTotalG": null, "runtimeSec": 182.262}

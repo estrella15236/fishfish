@@ -1,0 +1,988 @@
+{
+  "schemaVersion": "phase2-handoff-v1",
+  "generatedAt": "2026-12-11T04:42:25.837154+00:00",
+  "codeVersion": {
+    "branch": "phase2a/coverage",
+    "commit": "bc8d87bf6977b4043d41d12d6d5abb3bcfa45cd2",
+    "dirty": true,
+    "dirtyFiles": [
+      "tools/push_branch_via_github_api.py",
+      "validation/phase2/demo-check.json"
+    ],
+    "digest": "5c673b680751c1cc6b326ca087a4355dd94b98c3d9c07fa3c8071a1ea1cbd559"
+  },
+  "baseCommit": "bc8d87bf6977b4043d41d12d6d5abb3bcfa45cd2",
+  "commitNote": "The delivery commit is the commit containing handoff/phase2.json.",
+  "entrypoint": "python tools/run_demo_workflow.py --phase coverage --resume",
+  "input": {
+    "schemaVersion": "phase2-input-v1",
+    "datasetVersion": "FishVIS v1.02",
+    "batchId": "batch_04",
+    "runId": "run_01",
+    "representation": "2mp rectified",
+    "video": {
+      "path": "D:\\fishfish\\validation-data\\fishvis\\phase2\\fishvis-b04-760-1087.webm",
+      "sha256": "6a3d9072139eb76fe821d1189db284f05b45ecbdd7963f2bcf9b055a8c2af10f",
+      "byteSize": 15201570,
+      "width": 678,
+      "height": 542,
+      "fps": 8.0,
+      "sourceFrameStart": 760,
+      "sourceFrameEnd": 1087,
+      "frames": 328,
+      "durationSec": 41.0,
+      "timeToSourceFrame": "sourceFrame = 760 + round(t * 8.0)"
+    },
+    "originalTenSecond": {
+      "sourceFrameStart": 840,
+      "sourceFrameEnd": 919,
+      "frames": 80,
+      "videoPath": "runs/stage2_r1/fishvis/upload-test.mp4",
+      "officialObjects": 13
+    },
+    "annotations": {
+      "path": "D:\\fishfish\\validation-data\\fishvis\\phase2\\annotations-760-1087.json",
+      "sha256": "291cb80fd519d1f72b384b98be1124d2fc617cea4a234362acd61763ac4e4da1",
+      "member": "rectified/20231213-batch_04-run_01-no_occlusion/annotations.xml",
+      "memberSha256": "b6cb3d48b764aae7faa7da362d30e3b88f9d3fdf9047100aa922f7af25e9c247",
+      "lengthMeaning": "Total length (mm)",
+      "weightInformation": "No"
+    },
+    "evaluationSets": {
+      "A_original10s": {
+        "frameRange": [
+          840,
+          919
+        ],
+        "objects": 13
+      },
+      "B_original13_in_41s": {
+        "frameRange": [
+          760,
+          1087
+        ],
+        "objects": 13,
+        "objectIds": [
+          "21",
+          "22",
+          "23",
+          "24",
+          "25",
+          "26",
+          "27",
+          "28",
+          "29",
+          "30",
+          "31",
+          "32",
+          "35"
+        ]
+      },
+      "C_all_individuals_in_41s": {
+        "frameRange": [
+          760,
+          1087
+        ],
+        "objects": 21,
+        "objectIds": [
+          "17",
+          "18",
+          "19",
+          "20",
+          "21",
+          "22",
+          "23",
+          "24",
+          "25",
+          "26",
+          "27",
+          "28",
+          "29",
+          "30",
+          "31",
+          "32",
+          "33",
+          "34",
+          "35",
+          "36",
+          "37"
+        ]
+      }
+    },
+    "original13": [
+      {
+        "objectId": "21",
+        "species": "Haddock",
+        "lengthMm": 309.0,
+        "fullRange10px": [
+          760,
+          805
+        ],
+        "fullFrames10px": 46,
+        "firstFrame": 760,
+        "lastFrame": 885
+      },
+      {
+        "objectId": "22",
+        "species": "Haddock",
+        "lengthMm": 296.0,
+        "fullRange10px": [
+          760,
+          826
+        ],
+        "fullFrames10px": 67,
+        "firstFrame": 760,
+        "lastFrame": 898
+      },
+      {
+        "objectId": "23",
+        "species": "Atlantic cod",
+        "lengthMm": 298.0,
+        "fullRange10px": [
+          760,
+          866
+        ],
+        "fullFrames10px": 107,
+        "firstFrame": 760,
+        "lastFrame": 911
+      },
+      {
+        "objectId": "24",
+        "species": "Atlantic cod",
+        "lengthMm": 422.0,
+        "fullRange10px": [
+          760,
+          907
+        ],
+        "fullFrames10px": 148,
+        "firstFrame": 760,
+        "lastFrame": 944
+      },
+      {
+        "objectId": "25",
+        "species": "Haddock",
+        "lengthMm": 356.0,
+        "fullRange10px": [
+          760,
+          959
+        ],
+        "fullFrames10px": 200,
+        "firstFrame": 760,
+        "lastFrame": 1008
+      },
+      {
+        "objectId": "26",
+        "species": "Haddock",
+        "lengthMm": 326.0,
+        "fullRange10px": [
+          760,
+          1009
+        ],
+        "fullFrames10px": 250,
+        "firstFrame": 760,
+        "lastFrame": 1053
+      },
+      {
+        "objectId": "27",
+        "species": "Atlantic cod",
+        "lengthMm": 278.0,
+        "fullRange10px": [
+          762,
+          1054
+        ],
+        "fullFrames10px": 293,
+        "firstFrame": 760,
+        "lastFrame": 1078
+      },
+      {
+        "objectId": "28",
+        "species": "Haddock",
+        "lengthMm": 334.0,
+        "fullRange10px": [
+          806,
+          1087
+        ],
+        "fullFrames10px": 282,
+        "firstFrame": 776,
+        "lastFrame": 1087
+      },
+      {
+        "objectId": "29",
+        "species": "Atlantic cod",
+        "lengthMm": 345.0,
+        "fullRange10px": [
+          836,
+          1087
+        ],
+        "fullFrames10px": 252,
+        "firstFrame": 784,
+        "lastFrame": 1087
+      },
+      {
+        "objectId": "30",
+        "species": "Haddock",
+        "lengthMm": 249.0,
+        "fullRange10px": [
+          892,
+          1087
+        ],
+        "fullFrames10px": 196,
+        "firstFrame": 826,
+        "lastFrame": 1087
+      },
+      {
+        "objectId": "31",
+        "species": "Haddock",
+        "lengthMm": 285.0,
+        "fullRange10px": [
+          923,
+          1087
+        ],
+        "fullFrames10px": 165,
+        "firstFrame": 846,
+        "lastFrame": 1087
+      },
+      {
+        "objectId": "32",
+        "species": "Haddock",
+        "lengthMm": 285.0,
+        "fullRange10px": [
+          953,
+          1087
+        ],
+        "fullFrames10px": 135,
+        "firstFrame": 874,
+        "lastFrame": 1087
+      },
+      {
+        "objectId": "35",
+        "species": "Atlantic cod",
+        "lengthMm": 648.0,
+        "fullRange10px": [
+          1042,
+          1087
+        ],
+        "fullFrames10px": 46,
+        "firstFrame": 842,
+        "lastFrame": 1087
+      }
+    ],
+    "sourceZips": {
+      "annotations": {
+        "path": "D:\\fishfish\\validation-data\\fishvis\\annotations-2mp-rectified.zip.part",
+        "member": "rectified/20231213-batch_04-run_01-no_occlusion/annotations.xml"
+      },
+      "images": {
+        "path": "D:\\fishfish\\validation-data\\fishvis\\images-2mp-rectified.zip.part",
+        "memberPattern": "rectified/20231213-batch_04-run_01-no_occlusion/{frame:06d}.jpg"
+      },
+      "record": "https://zenodo.org/records/21682300"
+    }
+  },
+  "selectedConfig": "configs/selected-pipeline.json",
+  "results": {
+    "A_old": {
+      "set": "A_old_10s_committed",
+      "objects": 13,
+      "matchedObjects": 13,
+      "correctAccepted": 7,
+      "coverage": 0.5384615384615384,
+      "wrongSpeciesWeights": 0,
+      "duplicates": 0,
+      "identityConflicts": 0,
+      "validWeights": 7,
+      "subtotalG": 2232.398460002479,
+      "missing": 6
+    },
+    "A_new": {
+      "set": "A_new_10s",
+      "objects": 13,
+      "matchedObjects": 8,
+      "correctAccepted": 7,
+      "coverage": 0.5384615384615384,
+      "wrongSpeciesWeights": 0,
+      "duplicates": 0,
+      "identityConflicts": 0,
+      "validWeights": 7,
+      "subtotalG": 2232.7119541120546,
+      "missing": 6
+    },
+    "B": {
+      "set": "B_original13_in_41s",
+      "objects": 13,
+      "matchedObjects": 13,
+      "correctAccepted": 11,
+      "coverage": 0.8461538461538461,
+      "wrongSpeciesWeights": 0,
+      "duplicates": 0,
+      "identityConflicts": 0,
+      "validWeights": 11,
+      "subtotalG": 3254.204456091612,
+      "missing": 2
+    },
+    "C": {
+      "set": "C_all_individuals_in_41s",
+      "objects": 21,
+      "matchedObjects": 18,
+      "correctAccepted": 14,
+      "coverage": 0.6666666666666666,
+      "wrongSpeciesWeights": 0,
+      "duplicates": 0,
+      "identityConflicts": 0,
+      "validWeights": 14,
+      "subtotalG": 3896.3772682901485,
+      "missing": 7
+    }
+  },
+  "recoveredObjects": [
+    "21",
+    "22",
+    "31",
+    "32"
+  ],
+  "engineeringChecks": [
+    {
+      "id": "P2C01_input_manifest",
+      "status": "pass",
+      "kind": "engineering",
+      "detail": "video/annotation hashes, batch/run, frame range, fps and resolution recorded"
+    },
+    {
+      "id": "P2C02_fixed_sets",
+      "status": "pass",
+      "kind": "engineering",
+      "detail": "A_old=A_new=13, B=13, C=21; denominators fixed and not merged"
+    },
+    {
+      "id": "P2C03_regression_10s",
+      "status": "pass",
+      "kind": "engineering",
+      "detail": "A_old=7/13, A_new=7/13, 0 wrong species"
+    },
+    {
+      "id": "P2C04_recovered_objects",
+      "status": "pass",
+      "kind": "engineering",
+      "detail": "recovered ['21', '22', '31', '32']"
+    },
+    {
+      "id": "P2C05_zero_wrong_and_duplicate",
+      "status": "pass",
+      "kind": "engineering",
+      "detail": "B zero wrong-species weights, zero duplicates, zero identity conflicts"
+    },
+    {
+      "id": "P2C06_length_full_frames",
+      "status": "pass",
+      "kind": "engineering",
+      "detail": "all selected measurement frames are full-body frames (10 px margin)"
+    },
+    {
+      "id": "P2C07_b_length_error",
+      "status": "pass",
+      "kind": "engineering",
+      "detail": "B length MAPE 2.6% over n=11"
+    },
+    {
+      "id": "P2C08_measurement_frame_comparison",
+      "status": "pass",
+      "kind": "engineering",
+      "detail": "1/3/5-frame candidates recorded"
+    },
+    {
+      "id": "P2C09_runtime_10s",
+      "status": "pass",
+      "kind": "engineering",
+      "detail": "10 s hot run 33.2 s"
+    },
+    {
+      "id": "P2C10_phase1_invariants",
+      "status": "pass",
+      "kind": "engineering",
+      "detail": "phase-1 correctness checks {'pass': 22, 'warn': 4, 'fail': 0}"
+    },
+    {
+      "id": "P2C11_coverage_target",
+      "status": "pass",
+      "kind": "capability",
+      "detail": "B coverage 84.6% (target 80%)"
+    },
+    {
+      "id": "P2C12_c_coverage",
+      "status": "pass",
+      "kind": "capability",
+      "detail": "C coverage 66.7% (14/21)"
+    },
+    {
+      "id": "P2C13_interactive_demo",
+      "status": "pass",
+      "kind": "engineering",
+      "detail": "demo checks 17/17"
+    }
+  ],
+  "capabilityAcceptance": {
+    "B_coverage": 0.8461538461538461,
+    "target": 0.8,
+    "met": true,
+    "C_coverage": 0.6666666666666666,
+    "A_old_regression": true,
+    "A_new_regression": true
+  },
+  "length": {
+    "maeMm": 7.785190210331587,
+    "mape": 0.025557685179593625,
+    "n": 11,
+    "details": [
+      {
+        "objectId": "21",
+        "truthMm": 309.0,
+        "predMm": 314.40456563620563,
+        "ape": 0.01749050367704088,
+        "measurementSourceFrames": [
+          774
+        ],
+        "measurementFramesFull10px": 1,
+        "measurementFramesTruncated": 0,
+        "singleFrameLengthsMm": []
+      },
+      {
+        "objectId": "22",
+        "truthMm": 296.0,
+        "predMm": 298.57378454188444,
+        "ape": 0.008695218046906877,
+        "measurementSourceFrames": [
+          786
+        ],
+        "measurementFramesFull10px": 1,
+        "measurementFramesTruncated": 0,
+        "singleFrameLengthsMm": []
+      },
+      {
+        "objectId": "23",
+        "truthMm": 298.0,
+        "predMm": 295.68056754776086,
+        "ape": 0.007783330376641413,
+        "measurementSourceFrames": [
+          826
+        ],
+        "measurementFramesFull10px": 1,
+        "measurementFramesTruncated": 0,
+        "singleFrameLengthsMm": []
+      },
+      {
+        "objectId": "24",
+        "truthMm": 422.0,
+        "predMm": 417.3994037941673,
+        "ape": 0.010901886743679354,
+        "measurementSourceFrames": [
+          762
+        ],
+        "measurementFramesFull10px": 1,
+        "measurementFramesTruncated": 0,
+        "singleFrameLengthsMm": []
+      },
+      {
+        "objectId": "25",
+        "truthMm": 356.0,
+        "predMm": 342.424796398355,
+        "ape": 0.03813259438664326,
+        "measurementSourceFrames": [
+          782
+        ],
+        "measurementFramesFull10px": 1,
+        "measurementFramesTruncated": 0,
+        "singleFrameLengthsMm": []
+      },
+      {
+        "objectId": "27",
+        "truthMm": 278.0,
+        "predMm": 280.02989196475386,
+        "ape": 0.00730176965738798,
+        "measurementSourceFrames": [
+          834
+        ],
+        "measurementFramesFull10px": 1,
+        "measurementFramesTruncated": 0,
+        "singleFrameLengthsMm": []
+      },
+      {
+        "objectId": "28",
+        "truthMm": 334.0,
+        "predMm": 331.1668139247674,
+        "ape": 0.008482593039618616,
+        "measurementSourceFrames": [
+          1082
+        ],
+        "measurementFramesFull10px": 1,
+        "measurementFramesTruncated": 0,
+        "singleFrameLengthsMm": []
+      },
+      {
+        "objectId": "29",
+        "truthMm": 345.0,
+        "predMm": 340.9238959706557,
+        "ape": 0.011814794287954556,
+        "measurementSourceFrames": [
+          850
+        ],
+        "measurementFramesFull10px": 1,
+        "measurementFramesTruncated": 0,
+        "singleFrameLengthsMm": []
+      },
+      {
+        "objectId": "30",
+        "truthMm": 249.0,
+        "predMm": 246.3906977367188,
+        "ape": 0.01047912555534616,
+        "measurementSourceFrames": [
+          1086
+        ],
+        "measurementFramesFull10px": 1,
+        "measurementFramesTruncated": 0,
+        "singleFrameLengthsMm": []
+      },
+      {
+        "objectId": "31",
+        "truthMm": 285.0,
+        "predMm": 328.3533090330584,
+        "ape": 0.1521168738002049,
+        "measurementSourceFrames": [
+          1062
+        ],
+        "measurementFramesFull10px": 1,
+        "measurementFramesTruncated": 0,
+        "singleFrameLengthsMm": []
+      },
+      {
+        "objectId": "32",
+        "truthMm": 285.0,
+        "predMm": 287.2617165101702,
+        "ape": 0.007935847404105875,
+        "measurementSourceFrames": [
+          1042
+        ],
+        "measurementFramesFull10px": 1,
+        "measurementFramesTruncated": 0,
+        "singleFrameLengthsMm": []
+      }
+    ]
+  },
+  "weight": {
+    "fishvis": "no paired weights in FishVIS; only length and valid-output coverage",
+    "killifish": {
+      "currentLwrMape": 0.1351015939122136,
+      "foldMeanBaselineMape": 0.1276,
+      "currentLwrMaeG": 0.043006824158647365,
+      "n": 17
+    }
+  },
+  "candidates": {
+    "measure1": {
+      "B": 11,
+      "C": 14,
+      "Bcoverage": 0.8461538461538461,
+      "Ccoverage": 0.6666666666666666,
+      "lengthMaeMm": 7.785190210331587,
+      "lengthMape": 0.025557685179593625,
+      "runtimeSec": 71.6,
+      "wrongSpeciesWeights": 0,
+      "duplicates": 0,
+      "source": "validation/phase2/candidates/measure1/evaluation.json"
+    },
+    "measure3": {
+      "B": 11,
+      "C": 14,
+      "Bcoverage": 0.8461538461538461,
+      "Ccoverage": 0.6666666666666666,
+      "lengthMaeMm": 7.763320016621355,
+      "lengthMape": 0.025341048958290403,
+      "runtimeSec": 92.2,
+      "wrongSpeciesWeights": 0,
+      "duplicates": 0,
+      "source": "validation/phase2/candidates/measure3/evaluation.json"
+    },
+    "measure5": {
+      "B": 11,
+      "C": 14,
+      "Bcoverage": 0.8461538461538461,
+      "Ccoverage": 0.6666666666666666,
+      "lengthMaeMm": 8.15730304856404,
+      "lengthMape": 0.02681603942444478,
+      "runtimeSec": 117.5,
+      "wrongSpeciesWeights": 0,
+      "duplicates": 0,
+      "source": "validation/phase2/candidates/measure5/evaluation.json"
+    }
+  },
+  "diagnostic": {
+    "26": {
+      "truthSpecies": "Haddock",
+      "truthLengthMm": 326.0,
+      "frames": 5,
+      "headTop1": [
+        "Atlantic cod",
+        "Atlantic cod",
+        "Atlantic cod",
+        "Haddock",
+        "Haddock"
+      ],
+      "codProb": [
+        0.581,
+        0.85,
+        0.643,
+        0.148,
+        0.234
+      ],
+      "acceptedFrames": 0,
+      "auto": {
+        "entity": "E5",
+        "predicted": "Gadus morhua",
+        "accepted": false,
+        "weightG": null,
+        "weightStatus": "unavailable",
+        "bestSourceFrame": 814,
+        "reasons": [
+          "species_not_accepted"
+        ],
+        "autoLengthMm": 325.6334311266578
+      },
+      "lengthsMm": [
+        327.2,
+        327.9,
+        328.7,
+        329.1,
+        329.4
+      ],
+      "lengthErrorsMm": [
+        1.2,
+        1.9,
+        2.7,
+        3.1,
+        3.4
+      ]
+    },
+    "27": {
+      "truthSpecies": "Atlantic cod",
+      "truthLengthMm": 278.0,
+      "frames": 5,
+      "headTop1": [
+        "Haddock",
+        "Haddock",
+        "Haddock",
+        "Haddock",
+        "Atlantic cod"
+      ],
+      "codProb": [
+        0.001,
+        0.622,
+        0.032,
+        0.597,
+        0.999
+      ],
+      "acceptedFrames": 3,
+      "auto": {
+        "entity": "E8",
+        "predicted": "Gadus morhua",
+        "accepted": true,
+        "weightG": 193.79217006022063,
+        "weightStatus": "valid",
+        "bestSourceFrame": 834,
+        "reasons": [],
+        "autoLengthMm": 280.02989196475386
+      },
+      "lengthsMm": [
+        279.8,
+        278.2,
+        278.0,
+        278.8,
+        277.6
+      ],
+      "lengthErrorsMm": [
+        1.8,
+        0.2,
+        0.0,
+        0.8,
+        -0.4
+      ]
+    },
+    "31": {
+      "truthSpecies": "Haddock",
+      "truthLengthMm": 285.0,
+      "frames": 10,
+      "headTop1": [
+        "Haddock",
+        "Haddock",
+        "Haddock",
+        "Haddock",
+        "Haddock",
+        "Haddock",
+        "Haddock",
+        "Haddock",
+        "Haddock",
+        "Haddock"
+      ],
+      "codProb": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "acceptedFrames": 10,
+      "auto": {
+        "entity": "E18",
+        "predicted": "Melanogrammus aeglefinus",
+        "accepted": true,
+        "weightG": 309.40901499302316,
+        "weightStatus": "valid",
+        "bestSourceFrame": 1062,
+        "reasons": [],
+        "autoLengthMm": 328.3533090330584
+      },
+      "lengthsMm": [
+        293.4,
+        296.0,
+        306.5,
+        276.7,
+        307.8,
+        277.4,
+        316.7,
+        323.7,
+        271.1,
+        322.9
+      ],
+      "lengthErrorsMm": [
+        8.4,
+        11.0,
+        21.5,
+        -8.3,
+        22.8,
+        -7.6,
+        31.7,
+        38.7,
+        -13.9,
+        37.9
+      ]
+    }
+  },
+  "codHeadCandidate": {
+    "trainN": 199,
+    "valN": 22,
+    "testN": 275,
+    "selected": {
+      "C": 0.3,
+      "threshold": 0.8736231155778895,
+      "val": {
+        "threshold": 0.8736231155778895,
+        "codAccepted": 4,
+        "codRecall": 0.6666666666666666,
+        "precision": 1.0,
+        "haddockAccepted": 16,
+        "falseCod": 0
+      }
+    },
+    "testOnce": {
+      "threshold": 0.8736231155778895,
+      "codAccepted": 51,
+      "codRecall": 0.8947368421052632,
+      "precision": 0.9444444444444444,
+      "haddockAccepted": 215,
+      "falseCod": 3
+    },
+    "deployedRecheckerTest": {
+      "threshold": 0.9,
+      "codAccepted": 52,
+      "codRecall": 0.9122807017543859,
+      "precision": 0.9454545454545454,
+      "haddockAccepted": 215,
+      "falseCod": 3
+    },
+    "changed": false,
+    "note": "Candidates selected on val only; test reported once. This head is not deployed in phase 2A."
+  },
+  "demo": {
+    "page": "phase2-demo.html",
+    "data": "validation/phase2/demo-data.json",
+    "checks": [
+      {
+        "id": "D01_data_loaded",
+        "pass": true,
+        "detail": {
+          "kpis": "B · 原 13 尾\n11/13\n84.6% · 错种 0 · 重复 0\nC · 全部个体\n14/21\n66.7% · 错种 0\n长度误差\n7.8 mm\nMAPE 2.6% · n=11\n热运行\n— s\n10 秒 · 41 秒 74.0 s",
+          "timeline": 13,
+          "timeline10": 13,
+          "chips": "code 3a0f5bc7\nbundle phase1-core-2026-12-10\ninput 2139eb76\nframes 760–1087\nconfig phase2A",
+          "recovered": 4
+        }
+      },
+      {
+        "id": "D02_timeline_rows",
+        "pass": true,
+        "detail": {
+          "kpis": "B · 原 13 尾\n11/13\n84.6% · 错种 0 · 重复 0\nC · 全部个体\n14/21\n66.7% · 错种 0\n长度误差\n7.8 mm\nMAPE 2.6% · n=11\n热运行\n— s\n10 秒 · 41 秒 74.0 s",
+          "timeline": 13,
+          "timeline10": 13,
+          "chips": "code 3a0f5bc7\nbundle phase1-core-2026-12-10\ninput 2139eb76\nframes 760–1087\nconfig phase2A",
+          "recovered": 4
+        }
+      },
+      {
+        "id": "D03_recovered_cards",
+        "pass": true,
+        "detail": 4
+      },
+      {
+        "id": "D04_evidence_detail",
+        "pass": true,
+        "detail": "AUTO / VALID"
+      },
+      {
+        "id": "D05_evidence_reasons",
+        "pass": true,
+        "detail": "无待确认原因"
+      },
+      {
+        "id": "D06_compare_same_video",
+        "pass": true,
+        "detail": "旧方法 10S\n7/13\n53.8%\n新方法 10S\n7/13\n53.8%\n新增正确个体\n0\n无\n错种 / 重复\n0 / 0\n长度 MAPE 2.6%"
+      },
+      {
+        "id": "D07_compare_time",
+        "pass": true,
+        "detail": "新方法 10S\n7/13\n53.8%\n新方法 41S\n11/13\n84.6%\n新增正确个体\n4\n21, 22, 31, 32\n错种 / 重复\n0 / 0\n长度 "
+      },
+      {
+        "id": "D08_param_threshold_recompute",
+        "pass": true,
+        "detail": "B 正确覆盖 11/13 84.6% 错种计重 1 目标 0 状态/重量变化 1 与自动结果比较 当前测量帧数 1 手动配置"
+      },
+      {
+        "id": "D09_param_restore",
+        "pass": true,
+        "detail": {
+          "state": "推荐配置",
+          "frames": "1",
+          "cod": "0.9"
+        }
+      },
+      {
+        "id": "D10_param_frames_candidate",
+        "pass": true,
+        "detail": "该候选来自实际重新推理：B 11/13，C 14/21，长度 MAPE 2.5%，耗时 92.2 s。"
+      },
+      {
+        "id": "D11_charts",
+        "pass": true,
+        "detail": {
+          "frames": 13,
+          "scatter": 11,
+          "weight": 17,
+          "timing": 8,
+          "threshold": 2
+        }
+      },
+      {
+        "id": "D12_export_json_csv",
+        "pass": true,
+        "detail": {
+          "id": "E18",
+          "csvLen": 526
+        }
+      },
+      {
+        "id": "D13_quality_guidance",
+        "pass": true,
+        "detail": 21
+      },
+      {
+        "id": "D14_selfcheck",
+        "pass": true,
+        "detail": "检查\t状态\t细节 | data_loaded\tPASS\tdemo-data / evaluation / run loaded | report_loaded\tPASS\tphase2 report loaded | B_count\tPASS\t11 == 11"
+      },
+      {
+        "id": "D15_version_display",
+        "pass": true,
+        "detail": "代码\n3a0f5bc76cab\nBundle\nphase1-core-2026-12-10\n视频哈希\n6a3d9072139eb76fe821d118…\n标注哈希\n291cb80fd519d1f72b384b98…\n输入窗口\n760–108"
+      },
+      {
+        "id": "D16_no_page_errors",
+        "pass": true,
+        "detail": []
+      },
+      {
+        "id": "D17_full_analysis_from_page",
+        "pass": true,
+        "detail": {
+          "frames": 82,
+          "entities": 22,
+          "observedEntityCount": 22,
+          "confirmedIdentityCount": 22,
+          "tentativeEntityCount": 0,
+          "validWeightCount": 15,
+          "experimentalWeightCount": 0,
+          "pendingEntityCount": 7,
+          "pendingWeightCount": 7,
+          "confirmedEntityCount": 22,
+          "weighedEntityCount": 15,
+          "weighed": 15,
+          "pending": 7,
+          "excludedTrackletCount": 0,
+          "duplicateEntityCount": 0,
+          "duplicateEntityIds": [],
+          "validSubtotalG": 4178.312702440112,
+          "experimentalSubtotalG": null,
+          "tentativeEstimates": [],
+          "tentativeEstimateCount": 0,
+          "subtotal": 4178.312702440112,
+          "estimatedSubtotalG": 4178.312702440112,
+          "completeTotalG": null,
+          "complete": null,
+          "estimatedTotalG": null,
+          "observedWeightCoverage": 0.6818181818181818,
+          "confirmedWeightCoverage": 0.6818181818181818,
+          "completeReasons": [
+            "pending_weights_present",
+            "confirmed_identity_without_valid_weight"
+          ],
+          "status": "partial",
+          "pendingReasons": {
+            "species_not_accepted": 4,
+            "geometry_blocked": 3
+          },
+          "experimentalReasons": {},
+          "countSemantics": "individuals_seen_in_range",
+          "oncePerIdentity": true,
+          "tracksFound": 22,
+          "stableEntities": 22,
+          "acceptedSpecies": 15,
+          "eligibleEntities": 22,
+          "weighedEntities": 15,
+          "experimentalEntities": 0,
+          "subtotalG": 4178.312702440112,
+          "unresolvedIds": 7
+        }
+      }
+    ],
+    "allPassed": true
+  },
+  "artifacts": [
+    "reports/phase2-coverage.json",
+    "reports/phase2-coverage.md",
+    "validation/phase2/input-manifest.json",
+    "validation/phase2/run-41s.json",
+    "validation/phase2/evaluation.json",
+    "validation/phase2/diagnostic/diagnostic.json",
+    "D:/fishfish/validation-data/fishvis/phase2/annotations-760-1087.json"
+  ],
+  "nextTasks": [
+    "Object 26: independent cod/Haddock refinement head or richer features; keep zero wrong-species constraint.",
+    "Object 31: length outlier; diagnose mask contamination/pose and cap measurement confidence.",
+    "C extra objects: acquire model support for Saithe/Gray gurnard/other classes or keep review.",
+    "Weight accuracy: paired FishVIS weights remain unavailable; Killifish protocol must beat fold-mean baseline."
+  ]
+}

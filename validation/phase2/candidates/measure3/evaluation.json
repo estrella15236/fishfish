@@ -1,0 +1,1816 @@
+{
+  "schemaVersion": "phase2-evaluation-v1",
+  "inputManifest": "validation/phase2/input-manifest.json",
+  "mapping": {
+    "method": "per-frame IoU>=0.3 votes, >=3 frames and mean IoU>=0.35; greedy primary, extra entities flagged as duplicates",
+    "objectMap": {
+      "22": {
+        "entity": "E1",
+        "matchedFrames": 17,
+        "meanIoU": 0.9530645572820641
+      },
+      "21": {
+        "entity": "E2",
+        "matchedFrames": 12,
+        "meanIoU": 0.9534366296039636
+      },
+      "25": {
+        "entity": "E3",
+        "matchedFrames": 51,
+        "meanIoU": 0.9475270859778494
+      },
+      "23": {
+        "entity": "E4",
+        "matchedFrames": 27,
+        "meanIoU": 0.9199397618604308
+      },
+      "26": {
+        "entity": "E5",
+        "matchedFrames": 63,
+        "meanIoU": 0.9481358736321238
+      },
+      "19": {
+        "entity": "E6",
+        "matchedFrames": 5,
+        "meanIoU": 0.9368699821902444
+      },
+      "27": {
+        "entity": "E8",
+        "matchedFrames": 75,
+        "meanIoU": 0.9370586052671257
+      },
+      "20": {
+        "entity": "E9",
+        "matchedFrames": 10,
+        "meanIoU": 0.8361058125462811
+      },
+      "24": {
+        "entity": "E10",
+        "matchedFrames": 36,
+        "meanIoU": 0.8205233773881144
+      },
+      "29": {
+        "entity": "E11",
+        "matchedFrames": 64,
+        "meanIoU": 0.9172973164188882
+      },
+      "28": {
+        "entity": "E13",
+        "matchedFrames": 69,
+        "meanIoU": 0.80192628041913
+      },
+      "30": {
+        "entity": "E14",
+        "matchedFrames": 49,
+        "meanIoU": 0.965334693145592
+      },
+      "35": {
+        "entity": "E15",
+        "matchedFrames": 19,
+        "meanIoU": 0.6689064827469614
+      },
+      "31": {
+        "entity": "E18",
+        "matchedFrames": 38,
+        "meanIoU": 0.7908085539808125
+      },
+      "32": {
+        "entity": "E19",
+        "matchedFrames": 35,
+        "meanIoU": 0.8170540659583299
+      },
+      "33": {
+        "entity": "E21",
+        "matchedFrames": 27,
+        "meanIoU": 0.9216338053295722
+      },
+      "34": {
+        "entity": "E23",
+        "matchedFrames": 17,
+        "meanIoU": 0.9320535339698535
+      },
+      "36": {
+        "entity": "E24",
+        "matchedFrames": 6,
+        "meanIoU": 0.9473244620855149
+      }
+    },
+    "entityMap": {
+      "E1": {
+        "objectId": "22",
+        "matchedFrames": 17,
+        "meanIoU": 0.9530645572820641,
+        "secondObjectVotes": 0,
+        "identityConflict": false
+      },
+      "E2": {
+        "objectId": "21",
+        "matchedFrames": 12,
+        "meanIoU": 0.9534366296039636,
+        "secondObjectVotes": 0,
+        "identityConflict": false
+      },
+      "E3": {
+        "objectId": "25",
+        "matchedFrames": 51,
+        "meanIoU": 0.9475270859778494,
+        "secondObjectVotes": 0,
+        "identityConflict": false
+      },
+      "E4": {
+        "objectId": "23",
+        "matchedFrames": 27,
+        "meanIoU": 0.9199397618604308,
+        "secondObjectVotes": 0,
+        "identityConflict": false
+      },
+      "E5": {
+        "objectId": "26",
+        "matchedFrames": 63,
+        "meanIoU": 0.9481358736321238,
+        "secondObjectVotes": 0,
+        "identityConflict": false
+      },
+      "E6": {
+        "objectId": "19",
+        "matchedFrames": 5,
+        "meanIoU": 0.9368699821902444,
+        "secondObjectVotes": 0,
+        "identityConflict": false
+      },
+      "E7": null,
+      "E8": {
+        "objectId": "27",
+        "matchedFrames": 75,
+        "meanIoU": 0.9370586052671257,
+        "secondObjectVotes": 0,
+        "identityConflict": false
+      },
+      "E9": {
+        "objectId": "20",
+        "matchedFrames": 10,
+        "meanIoU": 0.8361058125462811,
+        "secondObjectVotes": 2,
+        "identityConflict": false
+      },
+      "E10": {
+        "objectId": "24",
+        "matchedFrames": 36,
+        "meanIoU": 0.8205233773881144,
+        "secondObjectVotes": 0,
+        "identityConflict": false
+      },
+      "E11": {
+        "objectId": "29",
+        "matchedFrames": 64,
+        "meanIoU": 0.9172973164188882,
+        "secondObjectVotes": 0,
+        "identityConflict": false
+      },
+      "E13": {
+        "objectId": "28",
+        "matchedFrames": 69,
+        "meanIoU": 0.80192628041913,
+        "secondObjectVotes": 0,
+        "identityConflict": false
+      },
+      "E14": {
+        "objectId": "30",
+        "matchedFrames": 49,
+        "meanIoU": 0.965334693145592,
+        "secondObjectVotes": 0,
+        "identityConflict": false
+      },
+      "E15": {
+        "objectId": "35",
+        "matchedFrames": 19,
+        "meanIoU": 0.6689064827469614,
+        "secondObjectVotes": 0,
+        "identityConflict": false
+      },
+      "E16": null,
+      "E18": {
+        "objectId": "31",
+        "matchedFrames": 38,
+        "meanIoU": 0.7908085539808125,
+        "secondObjectVotes": 0,
+        "identityConflict": false
+      },
+      "E19": {
+        "objectId": "32",
+        "matchedFrames": 35,
+        "meanIoU": 0.8170540659583299,
+        "secondObjectVotes": 0,
+        "identityConflict": false
+      },
+      "E21": {
+        "objectId": "33",
+        "matchedFrames": 27,
+        "meanIoU": 0.9216338053295722,
+        "secondObjectVotes": 0,
+        "identityConflict": false
+      },
+      "E22": null,
+      "E23": {
+        "objectId": "34",
+        "matchedFrames": 17,
+        "meanIoU": 0.9320535339698535,
+        "secondObjectVotes": 0,
+        "identityConflict": false
+      },
+      "E24": {
+        "objectId": "36",
+        "matchedFrames": 6,
+        "meanIoU": 0.9473244620855149,
+        "secondObjectVotes": 1,
+        "identityConflict": false
+      },
+      "E25": null
+    },
+    "duplicates": [],
+    "identityConflicts": []
+  },
+  "A": {
+    "set": "A_original10s",
+    "objects": 13,
+    "correctAccepted": 7,
+    "coverage": 0.5384615384615384,
+    "accepted": 7,
+    "acceptedPrecision": 1.0,
+    "validWeights": 7,
+    "subtotalG": 2232.3984600024787,
+    "wrongSpeciesWeights": 0,
+    "duplicates": 0
+  },
+  "B": {
+    "set": "B_original13_in_41s",
+    "objects": 13,
+    "matchedObjects": 13,
+    "correctAccepted": 11,
+    "coverage": 0.8461538461538461,
+    "wrongSpeciesWeights": 0,
+    "duplicates": 0,
+    "identityConflicts": 0,
+    "validWeights": 11,
+    "subtotalG": 3242.968963380745,
+    "missing": 2,
+    "missingReasons": {
+      "no_matched_entity": 0,
+      "geometry_blocked": 0,
+      "species_not_accepted": 2,
+      "species_unknown": 0
+    }
+  },
+  "C": {
+    "set": "C_all_individuals_in_41s",
+    "objects": 21,
+    "matchedObjects": 18,
+    "correctAccepted": 14,
+    "coverage": 0.6666666666666666,
+    "wrongSpeciesWeights": 0,
+    "duplicates": 0,
+    "identityConflicts": 0,
+    "validWeights": 14,
+    "subtotalG": 3887.9881828243188,
+    "missing": 7,
+    "missingReasons": {
+      "no_matched_entity": 3,
+      "geometry_blocked": 0,
+      "species_not_accepted": 4,
+      "species_unknown": 0
+    }
+  },
+  "rowsB": [
+    {
+      "objectId": "21",
+      "truthSpecies": "Haddock",
+      "truthScientificName": "Melanogrammus aeglefinus",
+      "lengthMm": 309.0,
+      "entity": "E2",
+      "predictedSpecies": "Melanogrammus aeglefinus",
+      "speciesAccepted": true,
+      "speciesSource": "fishvis_head+cod_rechecker",
+      "speciesReason": "accepted_fishvis_head",
+      "correctSpecies": true,
+      "weightG": 270.68681316929576,
+      "weightStatus": "valid",
+      "validWeight": true,
+      "acceptedCorrect": true,
+      "reasons": [],
+      "bestFrameTime": 1.75,
+      "bestSourceFrame": 774,
+      "measurementFrameTimes": [
+        1.75,
+        2.75,
+        5.25
+      ],
+      "matchedFrames": 12,
+      "meanIoU": 0.9534366296039636,
+      "identityConflict": false
+    },
+    {
+      "objectId": "22",
+      "truthSpecies": "Haddock",
+      "truthScientificName": "Melanogrammus aeglefinus",
+      "lengthMm": 296.0,
+      "entity": "E1",
+      "predictedSpecies": "Melanogrammus aeglefinus",
+      "speciesAccepted": true,
+      "speciesSource": "fishvis_head+cod_rechecker",
+      "speciesReason": "accepted_fishvis_head",
+      "correctSpecies": true,
+      "weightG": 230.86633702204824,
+      "weightStatus": "valid",
+      "validWeight": true,
+      "acceptedCorrect": true,
+      "reasons": [],
+      "bestFrameTime": 3.25,
+      "bestSourceFrame": 786,
+      "measurementFrameTimes": [
+        2.25,
+        3.25,
+        8.25
+      ],
+      "matchedFrames": 17,
+      "meanIoU": 0.9530645572820641,
+      "identityConflict": false
+    },
+    {
+      "objectId": "23",
+      "truthSpecies": "Atlantic cod",
+      "truthScientificName": "Gadus morhua",
+      "lengthMm": 298.0,
+      "entity": "E4",
+      "predictedSpecies": "Gadus morhua",
+      "speciesAccepted": true,
+      "speciesSource": "fishvis_head+cod_rechecker",
+      "speciesReason": "accepted_cod_rechecker",
+      "correctSpecies": true,
+      "weightG": 229.12942648058686,
+      "weightStatus": "valid",
+      "validWeight": true,
+      "acceptedCorrect": true,
+      "reasons": [],
+      "bestFrameTime": 8.25,
+      "bestSourceFrame": 826,
+      "measurementFrameTimes": [
+        4.25,
+        8.25,
+        9.25
+      ],
+      "matchedFrames": 27,
+      "meanIoU": 0.9199397618604308,
+      "identityConflict": false
+    },
+    {
+      "objectId": "24",
+      "truthSpecies": "Atlantic cod",
+      "truthScientificName": "Gadus morhua",
+      "lengthMm": 422.0,
+      "entity": "E10",
+      "predictedSpecies": "Gadus morhua",
+      "speciesAccepted": true,
+      "speciesSource": "fishvis_head+cod_rechecker",
+      "speciesReason": "accepted_cod_rechecker",
+      "correctSpecies": true,
+      "weightG": 665.6852780794094,
+      "weightStatus": "valid",
+      "validWeight": true,
+      "acceptedCorrect": true,
+      "reasons": [],
+      "bestFrameTime": 0.25,
+      "bestSourceFrame": 762,
+      "measurementFrameTimes": [
+        0.25,
+        11.75,
+        12.75
+      ],
+      "matchedFrames": 36,
+      "meanIoU": 0.8205233773881144,
+      "identityConflict": false
+    },
+    {
+      "objectId": "25",
+      "truthSpecies": "Haddock",
+      "truthScientificName": "Melanogrammus aeglefinus",
+      "lengthMm": 356.0,
+      "entity": "E3",
+      "predictedSpecies": "Melanogrammus aeglefinus",
+      "speciesAccepted": true,
+      "speciesSource": "fishvis_head+cod_rechecker",
+      "speciesReason": "accepted_fishvis_head",
+      "correctSpecies": true,
+      "weightG": 340.16273871528216,
+      "weightStatus": "valid",
+      "validWeight": true,
+      "acceptedCorrect": true,
+      "reasons": [],
+      "bestFrameTime": 2.75,
+      "bestSourceFrame": 782,
+      "measurementFrameTimes": [
+        2.75,
+        12.75,
+        17.75
+      ],
+      "matchedFrames": 51,
+      "meanIoU": 0.9475270859778494,
+      "identityConflict": false
+    },
+    {
+      "objectId": "26",
+      "truthSpecies": "Haddock",
+      "truthScientificName": "Melanogrammus aeglefinus",
+      "lengthMm": 326.0,
+      "entity": "E5",
+      "predictedSpecies": "Gadus morhua",
+      "speciesAccepted": false,
+      "speciesSource": "fishvis_head+cod_rechecker",
+      "speciesReason": "rejected_cod_rechecker",
+      "correctSpecies": false,
+      "weightG": null,
+      "weightStatus": "unavailable",
+      "validWeight": false,
+      "acceptedCorrect": false,
+      "reasons": [
+        "species_not_accepted"
+      ],
+      "bestFrameTime": 6.75,
+      "bestSourceFrame": 814,
+      "measurementFrameTimes": [
+        6.75
+      ],
+      "matchedFrames": 63,
+      "meanIoU": 0.9481358736321238,
+      "identityConflict": false
+    },
+    {
+      "objectId": "27",
+      "truthSpecies": "Atlantic cod",
+      "truthScientificName": "Gadus morhua",
+      "lengthMm": 278.0,
+      "entity": "E8",
+      "predictedSpecies": "Gadus morhua",
+      "speciesAccepted": true,
+      "speciesSource": "fishvis_head+cod_rechecker",
+      "speciesReason": "accepted_cod_rechecker",
+      "correctSpecies": true,
+      "weightG": 191.57153129303856,
+      "weightStatus": "valid",
+      "validWeight": true,
+      "acceptedCorrect": true,
+      "reasons": [],
+      "bestFrameTime": 9.25,
+      "bestSourceFrame": 834,
+      "measurementFrameTimes": [
+        9.25,
+        14.75,
+        29.25
+      ],
+      "matchedFrames": 75,
+      "meanIoU": 0.9370586052671257,
+      "identityConflict": false
+    },
+    {
+      "objectId": "28",
+      "truthSpecies": "Haddock",
+      "truthScientificName": "Melanogrammus aeglefinus",
+      "lengthMm": 334.0,
+      "entity": "E13",
+      "predictedSpecies": "Melanogrammus aeglefinus",
+      "speciesAccepted": true,
+      "speciesSource": "fishvis_head+cod_rechecker",
+      "speciesReason": "accepted_fishvis_head",
+      "correctSpecies": true,
+      "weightG": 320.5363064440744,
+      "weightStatus": "valid",
+      "validWeight": true,
+      "acceptedCorrect": true,
+      "reasons": [],
+      "bestFrameTime": 40.25,
+      "bestSourceFrame": 1082,
+      "measurementFrameTimes": [
+        17.75,
+        26.25,
+        40.25
+      ],
+      "matchedFrames": 69,
+      "meanIoU": 0.80192628041913,
+      "identityConflict": false
+    },
+    {
+      "objectId": "29",
+      "truthSpecies": "Atlantic cod",
+      "truthScientificName": "Gadus morhua",
+      "lengthMm": 345.0,
+      "entity": "E11",
+      "predictedSpecies": "Gadus morhua",
+      "speciesAccepted": true,
+      "speciesSource": "fishvis_head+cod_rechecker",
+      "speciesReason": "accepted_cod_rechecker",
+      "correctSpecies": true,
+      "weightG": 355.24798209949796,
+      "weightStatus": "valid",
+      "validWeight": true,
+      "acceptedCorrect": true,
+      "reasons": [],
+      "bestFrameTime": 11.25,
+      "bestSourceFrame": 850,
+      "measurementFrameTimes": [
+        11.25,
+        28.25,
+        34.25
+      ],
+      "matchedFrames": 64,
+      "meanIoU": 0.9172973164188882,
+      "identityConflict": false
+    },
+    {
+      "objectId": "30",
+      "truthSpecies": "Haddock",
+      "truthScientificName": "Melanogrammus aeglefinus",
+      "lengthMm": 249.0,
+      "entity": "E14",
+      "predictedSpecies": "Melanogrammus aeglefinus",
+      "speciesAccepted": true,
+      "speciesSource": "fishvis_head+cod_rechecker",
+      "speciesReason": "accepted_fishvis_head",
+      "correctSpecies": true,
+      "weightG": 127.76277211262703,
+      "weightStatus": "valid",
+      "validWeight": true,
+      "acceptedCorrect": true,
+      "reasons": [],
+      "bestFrameTime": 40.75,
+      "bestSourceFrame": 1086,
+      "measurementFrameTimes": [
+        22.75,
+        29.25,
+        40.75
+      ],
+      "matchedFrames": 49,
+      "meanIoU": 0.965334693145592,
+      "identityConflict": false
+    },
+    {
+      "objectId": "31",
+      "truthSpecies": "Haddock",
+      "truthScientificName": "Melanogrammus aeglefinus",
+      "lengthMm": 285.0,
+      "entity": "E18",
+      "predictedSpecies": "Melanogrammus aeglefinus",
+      "speciesAccepted": true,
+      "speciesSource": "fishvis_head+cod_rechecker",
+      "speciesReason": "accepted_fishvis_head",
+      "correctSpecies": true,
+      "weightG": 309.40901499302316,
+      "weightStatus": "valid",
+      "validWeight": true,
+      "acceptedCorrect": true,
+      "reasons": [],
+      "bestFrameTime": 37.75,
+      "bestSourceFrame": 1062,
+      "measurementFrameTimes": [
+        26.75,
+        34.25,
+        37.75
+      ],
+      "matchedFrames": 38,
+      "meanIoU": 0.7908085539808125,
+      "identityConflict": false
+    },
+    {
+      "objectId": "32",
+      "truthSpecies": "Haddock",
+      "truthScientificName": "Melanogrammus aeglefinus",
+      "lengthMm": 285.0,
+      "entity": "E19",
+      "predictedSpecies": "Melanogrammus aeglefinus",
+      "speciesAccepted": true,
+      "speciesSource": "fishvis_head+cod_rechecker",
+      "speciesReason": "accepted_fishvis_head",
+      "correctSpecies": true,
+      "weightG": 201.91076297186183,
+      "weightStatus": "valid",
+      "validWeight": true,
+      "acceptedCorrect": true,
+      "reasons": [],
+      "bestFrameTime": 35.25,
+      "bestSourceFrame": 1042,
+      "measurementFrameTimes": [
+        27.25,
+        33.75,
+        35.25
+      ],
+      "matchedFrames": 35,
+      "meanIoU": 0.8170540659583299,
+      "identityConflict": false
+    },
+    {
+      "objectId": "35",
+      "truthSpecies": "Atlantic cod",
+      "truthScientificName": "Gadus morhua",
+      "lengthMm": 648.0,
+      "entity": "E15",
+      "predictedSpecies": "Melanogrammus aeglefinus",
+      "speciesAccepted": false,
+      "speciesSource": "fishvis_head+cod_rechecker",
+      "speciesReason": "rechecker_middle_region",
+      "correctSpecies": false,
+      "weightG": null,
+      "weightStatus": "unavailable",
+      "validWeight": false,
+      "acceptedCorrect": false,
+      "reasons": [
+        "species_not_accepted"
+      ],
+      "bestFrameTime": 36.25,
+      "bestSourceFrame": 1050,
+      "measurementFrameTimes": [
+        32.25
+      ],
+      "matchedFrames": 19,
+      "meanIoU": 0.6689064827469614,
+      "identityConflict": false
+    }
+  ],
+  "rowsC": [
+    {
+      "objectId": "17",
+      "truthSpecies": "Haddock",
+      "lengthMm": 295.0,
+      "status": "missed",
+      "entity": null,
+      "weightG": null,
+      "reasons": [
+        "no_matched_entity"
+      ],
+      "correctSpecies": null,
+      "validWeight": false,
+      "acceptedCorrect": false,
+      "identityConflict": false
+    },
+    {
+      "objectId": "18",
+      "truthSpecies": "Atlantic cod",
+      "lengthMm": 316.0,
+      "status": "missed",
+      "entity": null,
+      "weightG": null,
+      "reasons": [
+        "no_matched_entity"
+      ],
+      "correctSpecies": null,
+      "validWeight": false,
+      "acceptedCorrect": false,
+      "identityConflict": false
+    },
+    {
+      "objectId": "19",
+      "truthSpecies": "Haddock",
+      "truthScientificName": "Melanogrammus aeglefinus",
+      "lengthMm": 296.0,
+      "entity": "E6",
+      "predictedSpecies": "Melanogrammus aeglefinus",
+      "speciesAccepted": true,
+      "speciesSource": "fishvis_head+cod_rechecker",
+      "speciesReason": "accepted_fishvis_head",
+      "correctSpecies": true,
+      "weightG": 174.9710097354974,
+      "weightStatus": "valid",
+      "validWeight": true,
+      "acceptedCorrect": true,
+      "reasons": [],
+      "bestFrameTime": 0.75,
+      "bestSourceFrame": 766,
+      "measurementFrameTimes": [
+        0.75,
+        1.25,
+        1.75
+      ],
+      "matchedFrames": 5,
+      "meanIoU": 0.9368699821902444,
+      "identityConflict": false
+    },
+    {
+      "objectId": "20",
+      "truthSpecies": "Haddock",
+      "truthScientificName": "Melanogrammus aeglefinus",
+      "lengthMm": 287.0,
+      "entity": "E9",
+      "predictedSpecies": "Melanogrammus aeglefinus",
+      "speciesAccepted": true,
+      "speciesSource": "fishvis_head+cod_rechecker",
+      "speciesReason": "accepted_fishvis_head",
+      "correctSpecies": true,
+      "weightG": 217.72185109184272,
+      "weightStatus": "valid",
+      "validWeight": true,
+      "acceptedCorrect": true,
+      "reasons": [],
+      "bestFrameTime": 1.25,
+      "bestSourceFrame": 770,
+      "measurementFrameTimes": [
+        1.25,
+        1.75,
+        4.75
+      ],
+      "matchedFrames": 10,
+      "meanIoU": 0.8361058125462811,
+      "identityConflict": false
+    },
+    {
+      "objectId": "21",
+      "truthSpecies": "Haddock",
+      "truthScientificName": "Melanogrammus aeglefinus",
+      "lengthMm": 309.0,
+      "entity": "E2",
+      "predictedSpecies": "Melanogrammus aeglefinus",
+      "speciesAccepted": true,
+      "speciesSource": "fishvis_head+cod_rechecker",
+      "speciesReason": "accepted_fishvis_head",
+      "correctSpecies": true,
+      "weightG": 270.68681316929576,
+      "weightStatus": "valid",
+      "validWeight": true,
+      "acceptedCorrect": true,
+      "reasons": [],
+      "bestFrameTime": 1.75,
+      "bestSourceFrame": 774,
+      "measurementFrameTimes": [
+        1.75,
+        2.75,
+        5.25
+      ],
+      "matchedFrames": 12,
+      "meanIoU": 0.9534366296039636,
+      "identityConflict": false
+    },
+    {
+      "objectId": "22",
+      "truthSpecies": "Haddock",
+      "truthScientificName": "Melanogrammus aeglefinus",
+      "lengthMm": 296.0,
+      "entity": "E1",
+      "predictedSpecies": "Melanogrammus aeglefinus",
+      "speciesAccepted": true,
+      "speciesSource": "fishvis_head+cod_rechecker",
+      "speciesReason": "accepted_fishvis_head",
+      "correctSpecies": true,
+      "weightG": 230.86633702204824,
+      "weightStatus": "valid",
+      "validWeight": true,
+      "acceptedCorrect": true,
+      "reasons": [],
+      "bestFrameTime": 3.25,
+      "bestSourceFrame": 786,
+      "measurementFrameTimes": [
+        2.25,
+        3.25,
+        8.25
+      ],
+      "matchedFrames": 17,
+      "meanIoU": 0.9530645572820641,
+      "identityConflict": false
+    },
+    {
+      "objectId": "23",
+      "truthSpecies": "Atlantic cod",
+      "truthScientificName": "Gadus morhua",
+      "lengthMm": 298.0,
+      "entity": "E4",
+      "predictedSpecies": "Gadus morhua",
+      "speciesAccepted": true,
+      "speciesSource": "fishvis_head+cod_rechecker",
+      "speciesReason": "accepted_cod_rechecker",
+      "correctSpecies": true,
+      "weightG": 229.12942648058686,
+      "weightStatus": "valid",
+      "validWeight": true,
+      "acceptedCorrect": true,
+      "reasons": [],
+      "bestFrameTime": 8.25,
+      "bestSourceFrame": 826,
+      "measurementFrameTimes": [
+        4.25,
+        8.25,
+        9.25
+      ],
+      "matchedFrames": 27,
+      "meanIoU": 0.9199397618604308,
+      "identityConflict": false
+    },
+    {
+      "objectId": "24",
+      "truthSpecies": "Atlantic cod",
+      "truthScientificName": "Gadus morhua",
+      "lengthMm": 422.0,
+      "entity": "E10",
+      "predictedSpecies": "Gadus morhua",
+      "speciesAccepted": true,
+      "speciesSource": "fishvis_head+cod_rechecker",
+      "speciesReason": "accepted_cod_rechecker",
+      "correctSpecies": true,
+      "weightG": 665.6852780794094,
+      "weightStatus": "valid",
+      "validWeight": true,
+      "acceptedCorrect": true,
+      "reasons": [],
+      "bestFrameTime": 0.25,
+      "bestSourceFrame": 762,
+      "measurementFrameTimes": [
+        0.25,
+        11.75,
+        12.75
+      ],
+      "matchedFrames": 36,
+      "meanIoU": 0.8205233773881144,
+      "identityConflict": false
+    },
+    {
+      "objectId": "25",
+      "truthSpecies": "Haddock",
+      "truthScientificName": "Melanogrammus aeglefinus",
+      "lengthMm": 356.0,
+      "entity": "E3",
+      "predictedSpecies": "Melanogrammus aeglefinus",
+      "speciesAccepted": true,
+      "speciesSource": "fishvis_head+cod_rechecker",
+      "speciesReason": "accepted_fishvis_head",
+      "correctSpecies": true,
+      "weightG": 340.16273871528216,
+      "weightStatus": "valid",
+      "validWeight": true,
+      "acceptedCorrect": true,
+      "reasons": [],
+      "bestFrameTime": 2.75,
+      "bestSourceFrame": 782,
+      "measurementFrameTimes": [
+        2.75,
+        12.75,
+        17.75
+      ],
+      "matchedFrames": 51,
+      "meanIoU": 0.9475270859778494,
+      "identityConflict": false
+    },
+    {
+      "objectId": "26",
+      "truthSpecies": "Haddock",
+      "truthScientificName": "Melanogrammus aeglefinus",
+      "lengthMm": 326.0,
+      "entity": "E5",
+      "predictedSpecies": "Gadus morhua",
+      "speciesAccepted": false,
+      "speciesSource": "fishvis_head+cod_rechecker",
+      "speciesReason": "rejected_cod_rechecker",
+      "correctSpecies": false,
+      "weightG": null,
+      "weightStatus": "unavailable",
+      "validWeight": false,
+      "acceptedCorrect": false,
+      "reasons": [
+        "species_not_accepted"
+      ],
+      "bestFrameTime": 6.75,
+      "bestSourceFrame": 814,
+      "measurementFrameTimes": [
+        6.75
+      ],
+      "matchedFrames": 63,
+      "meanIoU": 0.9481358736321238,
+      "identityConflict": false
+    },
+    {
+      "objectId": "27",
+      "truthSpecies": "Atlantic cod",
+      "truthScientificName": "Gadus morhua",
+      "lengthMm": 278.0,
+      "entity": "E8",
+      "predictedSpecies": "Gadus morhua",
+      "speciesAccepted": true,
+      "speciesSource": "fishvis_head+cod_rechecker",
+      "speciesReason": "accepted_cod_rechecker",
+      "correctSpecies": true,
+      "weightG": 191.57153129303856,
+      "weightStatus": "valid",
+      "validWeight": true,
+      "acceptedCorrect": true,
+      "reasons": [],
+      "bestFrameTime": 9.25,
+      "bestSourceFrame": 834,
+      "measurementFrameTimes": [
+        9.25,
+        14.75,
+        29.25
+      ],
+      "matchedFrames": 75,
+      "meanIoU": 0.9370586052671257,
+      "identityConflict": false
+    },
+    {
+      "objectId": "28",
+      "truthSpecies": "Haddock",
+      "truthScientificName": "Melanogrammus aeglefinus",
+      "lengthMm": 334.0,
+      "entity": "E13",
+      "predictedSpecies": "Melanogrammus aeglefinus",
+      "speciesAccepted": true,
+      "speciesSource": "fishvis_head+cod_rechecker",
+      "speciesReason": "accepted_fishvis_head",
+      "correctSpecies": true,
+      "weightG": 320.5363064440744,
+      "weightStatus": "valid",
+      "validWeight": true,
+      "acceptedCorrect": true,
+      "reasons": [],
+      "bestFrameTime": 40.25,
+      "bestSourceFrame": 1082,
+      "measurementFrameTimes": [
+        17.75,
+        26.25,
+        40.25
+      ],
+      "matchedFrames": 69,
+      "meanIoU": 0.80192628041913,
+      "identityConflict": false
+    },
+    {
+      "objectId": "29",
+      "truthSpecies": "Atlantic cod",
+      "truthScientificName": "Gadus morhua",
+      "lengthMm": 345.0,
+      "entity": "E11",
+      "predictedSpecies": "Gadus morhua",
+      "speciesAccepted": true,
+      "speciesSource": "fishvis_head+cod_rechecker",
+      "speciesReason": "accepted_cod_rechecker",
+      "correctSpecies": true,
+      "weightG": 355.24798209949796,
+      "weightStatus": "valid",
+      "validWeight": true,
+      "acceptedCorrect": true,
+      "reasons": [],
+      "bestFrameTime": 11.25,
+      "bestSourceFrame": 850,
+      "measurementFrameTimes": [
+        11.25,
+        28.25,
+        34.25
+      ],
+      "matchedFrames": 64,
+      "meanIoU": 0.9172973164188882,
+      "identityConflict": false
+    },
+    {
+      "objectId": "30",
+      "truthSpecies": "Haddock",
+      "truthScientificName": "Melanogrammus aeglefinus",
+      "lengthMm": 249.0,
+      "entity": "E14",
+      "predictedSpecies": "Melanogrammus aeglefinus",
+      "speciesAccepted": true,
+      "speciesSource": "fishvis_head+cod_rechecker",
+      "speciesReason": "accepted_fishvis_head",
+      "correctSpecies": true,
+      "weightG": 127.76277211262703,
+      "weightStatus": "valid",
+      "validWeight": true,
+      "acceptedCorrect": true,
+      "reasons": [],
+      "bestFrameTime": 40.75,
+      "bestSourceFrame": 1086,
+      "measurementFrameTimes": [
+        22.75,
+        29.25,
+        40.75
+      ],
+      "matchedFrames": 49,
+      "meanIoU": 0.965334693145592,
+      "identityConflict": false
+    },
+    {
+      "objectId": "31",
+      "truthSpecies": "Haddock",
+      "truthScientificName": "Melanogrammus aeglefinus",
+      "lengthMm": 285.0,
+      "entity": "E18",
+      "predictedSpecies": "Melanogrammus aeglefinus",
+      "speciesAccepted": true,
+      "speciesSource": "fishvis_head+cod_rechecker",
+      "speciesReason": "accepted_fishvis_head",
+      "correctSpecies": true,
+      "weightG": 309.40901499302316,
+      "weightStatus": "valid",
+      "validWeight": true,
+      "acceptedCorrect": true,
+      "reasons": [],
+      "bestFrameTime": 37.75,
+      "bestSourceFrame": 1062,
+      "measurementFrameTimes": [
+        26.75,
+        34.25,
+        37.75
+      ],
+      "matchedFrames": 38,
+      "meanIoU": 0.7908085539808125,
+      "identityConflict": false
+    },
+    {
+      "objectId": "32",
+      "truthSpecies": "Haddock",
+      "truthScientificName": "Melanogrammus aeglefinus",
+      "lengthMm": 285.0,
+      "entity": "E19",
+      "predictedSpecies": "Melanogrammus aeglefinus",
+      "speciesAccepted": true,
+      "speciesSource": "fishvis_head+cod_rechecker",
+      "speciesReason": "accepted_fishvis_head",
+      "correctSpecies": true,
+      "weightG": 201.91076297186183,
+      "weightStatus": "valid",
+      "validWeight": true,
+      "acceptedCorrect": true,
+      "reasons": [],
+      "bestFrameTime": 35.25,
+      "bestSourceFrame": 1042,
+      "measurementFrameTimes": [
+        27.25,
+        33.75,
+        35.25
+      ],
+      "matchedFrames": 35,
+      "meanIoU": 0.8170540659583299,
+      "identityConflict": false
+    },
+    {
+      "objectId": "33",
+      "truthSpecies": "Haddock",
+      "truthScientificName": "Melanogrammus aeglefinus",
+      "lengthMm": 308.0,
+      "entity": "E21",
+      "predictedSpecies": "Melanogrammus aeglefinus",
+      "speciesAccepted": true,
+      "speciesSource": "fishvis_head+cod_rechecker",
+      "speciesReason": "accepted_fishvis_head",
+      "correctSpecies": true,
+      "weightG": 252.32635861623314,
+      "weightStatus": "valid",
+      "validWeight": true,
+      "acceptedCorrect": true,
+      "reasons": [],
+      "bestFrameTime": 40.25,
+      "bestSourceFrame": 1082,
+      "measurementFrameTimes": [
+        28.25,
+        36.25,
+        40.25
+      ],
+      "matchedFrames": 27,
+      "meanIoU": 0.9216338053295722,
+      "identityConflict": false
+    },
+    {
+      "objectId": "34",
+      "truthSpecies": "Atlantic herring",
+      "truthScientificName": "Clupea harengus",
+      "lengthMm": 276.0,
+      "entity": "E23",
+      "predictedSpecies": "Clupea harengus",
+      "speciesAccepted": false,
+      "speciesSource": "fishvis_head",
+      "speciesReason": "fishvis_below_threshold",
+      "correctSpecies": true,
+      "weightG": null,
+      "weightStatus": "unavailable",
+      "validWeight": false,
+      "acceptedCorrect": false,
+      "reasons": [
+        "species_not_accepted"
+      ],
+      "bestFrameTime": 34.75,
+      "bestSourceFrame": 1038,
+      "measurementFrameTimes": [
+        34.75
+      ],
+      "matchedFrames": 17,
+      "meanIoU": 0.9320535339698535,
+      "identityConflict": false
+    },
+    {
+      "objectId": "35",
+      "truthSpecies": "Atlantic cod",
+      "truthScientificName": "Gadus morhua",
+      "lengthMm": 648.0,
+      "entity": "E15",
+      "predictedSpecies": "Melanogrammus aeglefinus",
+      "speciesAccepted": false,
+      "speciesSource": "fishvis_head+cod_rechecker",
+      "speciesReason": "rechecker_middle_region",
+      "correctSpecies": false,
+      "weightG": null,
+      "weightStatus": "unavailable",
+      "validWeight": false,
+      "acceptedCorrect": false,
+      "reasons": [
+        "species_not_accepted"
+      ],
+      "bestFrameTime": 36.25,
+      "bestSourceFrame": 1050,
+      "measurementFrameTimes": [
+        32.25
+      ],
+      "matchedFrames": 19,
+      "meanIoU": 0.6689064827469614,
+      "identityConflict": false
+    },
+    {
+      "objectId": "36",
+      "truthSpecies": "Lemon sole",
+      "truthScientificName": "Lemon sole",
+      "lengthMm": 202.0,
+      "entity": "E24",
+      "predictedSpecies": "Hippoglossoides platessoides",
+      "speciesAccepted": false,
+      "speciesSource": "fishvis_head",
+      "speciesReason": "fishvis_below_threshold",
+      "correctSpecies": false,
+      "weightG": null,
+      "weightStatus": "unavailable",
+      "validWeight": false,
+      "acceptedCorrect": false,
+      "reasons": [
+        "species_not_accepted"
+      ],
+      "bestFrameTime": 39.75,
+      "bestSourceFrame": 1078,
+      "measurementFrameTimes": [
+        38.75
+      ],
+      "matchedFrames": 6,
+      "meanIoU": 0.9473244620855149,
+      "identityConflict": false
+    },
+    {
+      "objectId": "37",
+      "truthSpecies": "Haddock",
+      "lengthMm": 320.0,
+      "status": "missed",
+      "entity": null,
+      "weightG": null,
+      "reasons": [
+        "no_matched_entity"
+      ],
+      "correctSpecies": null,
+      "validWeight": false,
+      "acceptedCorrect": false,
+      "identityConflict": false
+    }
+  ],
+  "beforeAfter": [
+    {
+      "objectId": "21",
+      "truthSpecies": "Haddock",
+      "lengthMm": 309.0,
+      "before10s": {
+        "entity": "E1",
+        "predicted": null,
+        "accepted": false,
+        "weightG": null,
+        "status": "blocked",
+        "correct": false,
+        "reasons": [
+          "geometry_blocked"
+        ]
+      },
+      "after41s": {
+        "entity": "E2",
+        "predicted": "Melanogrammus aeglefinus",
+        "accepted": true,
+        "weightG": 270.68681316929576,
+        "status": "valid",
+        "correct": true,
+        "evidenceSourceFrame": 774,
+        "measurementFrames": [
+          1.75,
+          2.75,
+          5.25
+        ],
+        "reasons": []
+      },
+      "newlyRecovered": true,
+      "regressed": false
+    },
+    {
+      "objectId": "22",
+      "truthSpecies": "Haddock",
+      "lengthMm": 296.0,
+      "before10s": {
+        "entity": "E7",
+        "predicted": null,
+        "accepted": false,
+        "weightG": null,
+        "status": "blocked",
+        "correct": false,
+        "reasons": [
+          "geometry_blocked"
+        ]
+      },
+      "after41s": {
+        "entity": "E1",
+        "predicted": "Melanogrammus aeglefinus",
+        "accepted": true,
+        "weightG": 230.86633702204824,
+        "status": "valid",
+        "correct": true,
+        "evidenceSourceFrame": 786,
+        "measurementFrames": [
+          2.25,
+          3.25,
+          8.25
+        ],
+        "reasons": []
+      },
+      "newlyRecovered": true,
+      "regressed": false
+    },
+    {
+      "objectId": "23",
+      "truthSpecies": "Atlantic cod",
+      "lengthMm": 298.0,
+      "before10s": {
+        "entity": "E2",
+        "predicted": "Gadus morhua",
+        "accepted": true,
+        "weightG": 229.12942648058686,
+        "status": "valid",
+        "correct": true,
+        "reasons": []
+      },
+      "after41s": {
+        "entity": "E4",
+        "predicted": "Gadus morhua",
+        "accepted": true,
+        "weightG": 229.12942648058686,
+        "status": "valid",
+        "correct": true,
+        "evidenceSourceFrame": 826,
+        "measurementFrames": [
+          4.25,
+          8.25,
+          9.25
+        ],
+        "reasons": []
+      },
+      "newlyRecovered": false,
+      "regressed": false
+    },
+    {
+      "objectId": "24",
+      "truthSpecies": "Atlantic cod",
+      "lengthMm": 422.0,
+      "before10s": {
+        "entity": "E11",
+        "predicted": "Gadus morhua",
+        "accepted": true,
+        "weightG": 669.0454550761478,
+        "status": "valid",
+        "correct": true,
+        "reasons": []
+      },
+      "after41s": {
+        "entity": "E10",
+        "predicted": "Gadus morhua",
+        "accepted": true,
+        "weightG": 665.6852780794094,
+        "status": "valid",
+        "correct": true,
+        "evidenceSourceFrame": 762,
+        "measurementFrames": [
+          0.25,
+          11.75,
+          12.75
+        ],
+        "reasons": []
+      },
+      "newlyRecovered": false,
+      "regressed": false
+    },
+    {
+      "objectId": "25",
+      "truthSpecies": "Haddock",
+      "lengthMm": 356.0,
+      "before10s": {
+        "entity": "E3",
+        "predicted": "Melanogrammus aeglefinus",
+        "accepted": true,
+        "weightG": 340.16273871528216,
+        "status": "valid",
+        "correct": true,
+        "reasons": []
+      },
+      "after41s": {
+        "entity": "E3",
+        "predicted": "Melanogrammus aeglefinus",
+        "accepted": true,
+        "weightG": 340.16273871528216,
+        "status": "valid",
+        "correct": true,
+        "evidenceSourceFrame": 782,
+        "measurementFrames": [
+          2.75,
+          12.75,
+          17.75
+        ],
+        "reasons": []
+      },
+      "newlyRecovered": false,
+      "regressed": false
+    },
+    {
+      "objectId": "26",
+      "truthSpecies": "Haddock",
+      "lengthMm": 326.0,
+      "before10s": {
+        "entity": "E6",
+        "predicted": "Gadus morhua",
+        "accepted": false,
+        "weightG": null,
+        "status": "unavailable",
+        "correct": false,
+        "reasons": [
+          "species_not_accepted"
+        ]
+      },
+      "after41s": {
+        "entity": "E5",
+        "predicted": "Gadus morhua",
+        "accepted": false,
+        "weightG": null,
+        "status": "unavailable",
+        "correct": false,
+        "evidenceSourceFrame": 814,
+        "measurementFrames": [
+          6.75
+        ],
+        "reasons": [
+          "species_not_accepted"
+        ]
+      },
+      "newlyRecovered": false,
+      "regressed": false
+    },
+    {
+      "objectId": "27",
+      "truthSpecies": "Atlantic cod",
+      "lengthMm": 278.0,
+      "before10s": {
+        "entity": "E5",
+        "predicted": "Gadus morhua",
+        "accepted": true,
+        "weightG": 191.97547036486034,
+        "status": "valid",
+        "correct": true,
+        "reasons": []
+      },
+      "after41s": {
+        "entity": "E8",
+        "predicted": "Gadus morhua",
+        "accepted": true,
+        "weightG": 191.57153129303856,
+        "status": "valid",
+        "correct": true,
+        "evidenceSourceFrame": 834,
+        "measurementFrames": [
+          9.25,
+          14.75,
+          29.25
+        ],
+        "reasons": []
+      },
+      "newlyRecovered": false,
+      "regressed": false
+    },
+    {
+      "objectId": "28",
+      "truthSpecies": "Haddock",
+      "lengthMm": 334.0,
+      "before10s": {
+        "entity": "E9",
+        "predicted": "Melanogrammus aeglefinus",
+        "accepted": true,
+        "weightG": 320.71368755255486,
+        "status": "valid",
+        "correct": true,
+        "reasons": []
+      },
+      "after41s": {
+        "entity": "E13",
+        "predicted": "Melanogrammus aeglefinus",
+        "accepted": true,
+        "weightG": 320.5363064440744,
+        "status": "valid",
+        "correct": true,
+        "evidenceSourceFrame": 1082,
+        "measurementFrames": [
+          17.75,
+          26.25,
+          40.25
+        ],
+        "reasons": []
+      },
+      "newlyRecovered": false,
+      "regressed": false
+    },
+    {
+      "objectId": "29",
+      "truthSpecies": "Atlantic cod",
+      "lengthMm": 345.0,
+      "before10s": {
+        "entity": "E4",
+        "predicted": "Gadus morhua",
+        "accepted": true,
+        "weightG": 357.2790059986815,
+        "status": "valid",
+        "correct": true,
+        "reasons": []
+      },
+      "after41s": {
+        "entity": "E11",
+        "predicted": "Gadus morhua",
+        "accepted": true,
+        "weightG": 355.24798209949796,
+        "status": "valid",
+        "correct": true,
+        "evidenceSourceFrame": 850,
+        "measurementFrames": [
+          11.25,
+          28.25,
+          34.25
+        ],
+        "reasons": []
+      },
+      "newlyRecovered": false,
+      "regressed": false
+    },
+    {
+      "objectId": "30",
+      "truthSpecies": "Haddock",
+      "lengthMm": 249.0,
+      "before10s": {
+        "entity": "E8",
+        "predicted": "Melanogrammus aeglefinus",
+        "accepted": true,
+        "weightG": 124.40616992394094,
+        "status": "valid",
+        "correct": true,
+        "reasons": []
+      },
+      "after41s": {
+        "entity": "E14",
+        "predicted": "Melanogrammus aeglefinus",
+        "accepted": true,
+        "weightG": 127.76277211262703,
+        "status": "valid",
+        "correct": true,
+        "evidenceSourceFrame": 1086,
+        "measurementFrames": [
+          22.75,
+          29.25,
+          40.75
+        ],
+        "reasons": []
+      },
+      "newlyRecovered": false,
+      "regressed": false
+    },
+    {
+      "objectId": "31",
+      "truthSpecies": "Haddock",
+      "lengthMm": 285.0,
+      "before10s": {
+        "entity": "E12",
+        "predicted": null,
+        "accepted": false,
+        "weightG": null,
+        "status": "blocked",
+        "correct": false,
+        "reasons": [
+          "geometry_blocked"
+        ]
+      },
+      "after41s": {
+        "entity": "E18",
+        "predicted": "Melanogrammus aeglefinus",
+        "accepted": true,
+        "weightG": 309.40901499302316,
+        "status": "valid",
+        "correct": true,
+        "evidenceSourceFrame": 1062,
+        "measurementFrames": [
+          26.75,
+          34.25,
+          37.75
+        ],
+        "reasons": []
+      },
+      "newlyRecovered": true,
+      "regressed": false
+    },
+    {
+      "objectId": "32",
+      "truthSpecies": "Haddock",
+      "lengthMm": 285.0,
+      "before10s": {
+        "entity": "E13",
+        "predicted": null,
+        "accepted": false,
+        "weightG": null,
+        "status": "blocked",
+        "correct": false,
+        "reasons": [
+          "geometry_blocked"
+        ]
+      },
+      "after41s": {
+        "entity": "E19",
+        "predicted": "Melanogrammus aeglefinus",
+        "accepted": true,
+        "weightG": 201.91076297186183,
+        "status": "valid",
+        "correct": true,
+        "evidenceSourceFrame": 1042,
+        "measurementFrames": [
+          27.25,
+          33.75,
+          35.25
+        ],
+        "reasons": []
+      },
+      "newlyRecovered": true,
+      "regressed": false
+    },
+    {
+      "objectId": "35",
+      "truthSpecies": "Atlantic cod",
+      "lengthMm": 648.0,
+      "before10s": {
+        "entity": "E14",
+        "predicted": null,
+        "accepted": false,
+        "weightG": null,
+        "status": "blocked",
+        "correct": false,
+        "reasons": [
+          "geometry_blocked"
+        ]
+      },
+      "after41s": {
+        "entity": "E15",
+        "predicted": "Melanogrammus aeglefinus",
+        "accepted": false,
+        "weightG": null,
+        "status": "unavailable",
+        "correct": false,
+        "evidenceSourceFrame": 1050,
+        "measurementFrames": [
+          32.25
+        ],
+        "reasons": [
+          "species_not_accepted"
+        ]
+      },
+      "newlyRecovered": false,
+      "regressed": false
+    }
+  ],
+  "recoveredObjects": [
+    "21",
+    "22",
+    "31",
+    "32"
+  ],
+  "regressedObjects": [],
+  "length": {
+    "n": 11,
+    "maeMm": 7.763320016621355,
+    "mape": 0.025341048958290403,
+    "biasMm": 1.9051996714337813,
+    "details": [
+      {
+        "objectId": "21",
+        "truthMm": 309.0,
+        "predMm": 314.40456563620563,
+        "ape": 0.01749050367704088,
+        "measurementSourceFrames": [
+          774,
+          782,
+          802
+        ],
+        "measurementFramesFull10px": 3,
+        "measurementFramesTruncated": 0,
+        "singleFrameLengthsMm": []
+      },
+      {
+        "objectId": "22",
+        "truthMm": 296.0,
+        "predMm": 298.57378454188444,
+        "ape": 0.008695218046906877,
+        "measurementSourceFrames": [
+          778,
+          786,
+          826
+        ],
+        "measurementFramesFull10px": 3,
+        "measurementFramesTruncated": 0,
+        "singleFrameLengthsMm": []
+      },
+      {
+        "objectId": "23",
+        "truthMm": 298.0,
+        "predMm": 295.68056754776086,
+        "ape": 0.007783330376641413,
+        "measurementSourceFrames": [
+          794,
+          826,
+          834
+        ],
+        "measurementFramesFull10px": 3,
+        "measurementFramesTruncated": 0,
+        "singleFrameLengthsMm": []
+      },
+      {
+        "objectId": "24",
+        "truthMm": 422.0,
+        "predMm": 418.03103447457585,
+        "ape": 0.009405131576834485,
+        "measurementSourceFrames": [
+          762,
+          854,
+          862
+        ],
+        "measurementFramesFull10px": 3,
+        "measurementFramesTruncated": 0,
+        "singleFrameLengthsMm": []
+      },
+      {
+        "objectId": "25",
+        "truthMm": 356.0,
+        "predMm": 338.6125208728511,
+        "ape": 0.04884123350322719,
+        "measurementSourceFrames": [
+          782,
+          862,
+          902
+        ],
+        "measurementFramesFull10px": 3,
+        "measurementFramesTruncated": 0,
+        "singleFrameLengthsMm": []
+      },
+      {
+        "objectId": "27",
+        "truthMm": 278.0,
+        "predMm": 278.9840084836374,
+        "ape": 0.0035395988620050734,
+        "measurementSourceFrames": [
+          834,
+          878,
+          994
+        ],
+        "measurementFramesFull10px": 3,
+        "measurementFramesTruncated": 0,
+        "singleFrameLengthsMm": []
+      },
+      {
+        "objectId": "28",
+        "truthMm": 334.0,
+        "predMm": 332.14162149890603,
+        "ape": 0.005564007488305289,
+        "measurementSourceFrames": [
+          902,
+          970,
+          1082
+        ],
+        "measurementFramesFull10px": 3,
+        "measurementFramesTruncated": 0,
+        "singleFrameLengthsMm": []
+      },
+      {
+        "objectId": "29",
+        "truthMm": 345.0,
+        "predMm": 340.9238959706557,
+        "ape": 0.011814794287954556,
+        "measurementSourceFrames": [
+          850,
+          986,
+          1034
+        ],
+        "measurementFramesFull10px": 3,
+        "measurementFramesTruncated": 0,
+        "singleFrameLengthsMm": []
+      },
+      {
+        "objectId": "30",
+        "truthMm": 249.0,
+        "predMm": 246.3906977367188,
+        "ape": 0.01047912555534616,
+        "measurementSourceFrames": [
+          942,
+          994,
+          1086
+        ],
+        "measurementFramesFull10px": 3,
+        "measurementFramesTruncated": 0,
+        "singleFrameLengthsMm": []
+      },
+      {
+        "objectId": "31",
+        "truthMm": 285.0,
+        "predMm": 328.3533090330584,
+        "ape": 0.1521168738002049,
+        "measurementSourceFrames": [
+          974,
+          1034,
+          1062
+        ],
+        "measurementFramesFull10px": 3,
+        "measurementFramesTruncated": 0,
+        "singleFrameLengthsMm": []
+      },
+      {
+        "objectId": "32",
+        "truthMm": 285.0,
+        "predMm": 285.8611905895174,
+        "ape": 0.003021721366727641,
+        "measurementSourceFrames": [
+          978,
+          1030,
+          1042
+        ],
+        "measurementFramesFull10px": 3,
+        "measurementFramesTruncated": 0,
+        "singleFrameLengthsMm": []
+      }
+    ]
+  },
+  "run": {
+    "elapsedSec": 92.2,
+    "summary": {
+      "frames": 82,
+      "entities": 22,
+      "observedEntityCount": 22,
+      "confirmedIdentityCount": 22,
+      "tentativeEntityCount": 0,
+      "validWeightCount": 15,
+      "experimentalWeightCount": 0,
+      "pendingEntityCount": 7,
+      "pendingWeightCount": 7,
+      "confirmedEntityCount": 22,
+      "weighedEntityCount": 15,
+      "weighed": 15,
+      "pending": 7,
+      "excludedTrackletCount": 0,
+      "duplicateEntityCount": 0,
+      "duplicateEntityIds": [],
+      "validSubtotalG": 4169.923616974282,
+      "experimentalSubtotalG": null,
+      "tentativeEstimates": [],
+      "tentativeEstimateCount": 0,
+      "subtotal": 4169.923616974282,
+      "estimatedSubtotalG": 4169.923616974282,
+      "completeTotalG": null,
+      "complete": null,
+      "estimatedTotalG": null,
+      "observedWeightCoverage": 0.6818181818181818,
+      "confirmedWeightCoverage": 0.6818181818181818,
+      "completeReasons": [
+        "pending_weights_present",
+        "confirmed_identity_without_valid_weight"
+      ],
+      "status": "partial",
+      "pendingReasons": {
+        "species_not_accepted": 4,
+        "geometry_blocked": 3
+      },
+      "experimentalReasons": {},
+      "countSemantics": "individuals_seen_in_range",
+      "oncePerIdentity": true
+    },
+    "timing": {
+      "modelLoadMs": 3269,
+      "decodeMs": 3988,
+      "detectMs": 23745,
+      "scaleMs": 13,
+      "trackMs": 9,
+      "classifyMs": 25500,
+      "segmentMs": 35581,
+      "measureMs": 67,
+      "aggregateMs": 0
+    },
+    "entities": 22
+  },
+  "notes": [
+    "A uses the phase-1 10 s run with its audited mapping; B and C are recomputed from the 41 s automatic run.",
+    "The 41 s clip is an explicit profile override (not content-hash bound) and is recorded in the run capture block.",
+    "Denominators are fixed per set and are never merged."
+  ]
+}

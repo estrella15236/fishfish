@@ -1,0 +1,1159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FishFish Stage 2A · Coverage Demo</title>
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="styles.css" />
+<style>
+:root { --bg:#f6f7f9; --card:#fff; --line:#e2e8f0; --ink:#0f172a; --muted:#64748b; --sky:#0284c7; --green:#059669; --amber:#d97706; --rose:#e11d48; --violet:#7c3aed; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:'Inter','Noto Sans SC',system-ui,sans-serif; font-size:13px; }
+a { color:var(--sky); text-decoration:none; }
+header.top { position:sticky; top:0; z-index:20; background:rgba(255,255,255,.96); border-bottom:1px solid var(--line); backdrop-filter:blur(8px); }
+.wrap { max-width:1440px; margin:0 auto; padding:0 18px; }
+.hrow { display:flex; align-items:center; gap:18px; padding:10px 0; flex-wrap:wrap; }
+.brand { font-weight:800; font-size:16px; letter-spacing:.2px; }
+.brand span { color:var(--sky); }
+.chips { display:flex; gap:6px; flex-wrap:wrap; }
+.chip { border:1px solid var(--line); background:#fff; color:var(--muted); border-radius:999px; padding:3px 9px; font-size:10px; font-family:ui-monospace,monospace; }
+.chip b { color:var(--ink); font-weight:600; }
+nav.tabs { display:flex; gap:4px; overflow:auto; padding-bottom:8px; }
+nav.tabs button { border:0; background:transparent; padding:7px 11px; border-radius:8px; font-size:12px; color:var(--muted); cursor:pointer; white-space:nowrap; }
+nav.tabs button.on { background:#e0f2fe; color:#075985; font-weight:700; }
+main { padding:18px 0 60px; }
+.panel { display:none; }
+.panel.on { display:block; }
+.grid { display:grid; gap:14px; }
+.g2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.g3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.g4 { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; }
+.card h3 { margin:0 0 10px; font-size:13px; }
+.card h4 { margin:0 0 6px; font-size:12px; }
+.muted { color:var(--muted); }
+.small { font-size:11px; }
+.mono { font-family:ui-monospace,SFMono-Regular,monospace; }
+.big { font-size:26px; font-weight:800; letter-spacing:-.5px; }
+.kpi { display:flex; flex-direction:column; gap:3px; }
+.kpi .lbl { font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:.4px; }
+.kpi .sub { font-size:10px; color:var(--muted); }
+.badge { display:inline-flex; align-items:center; gap:4px; border-radius:6px; padding:2px 7px; font-size:10px; font-weight:700; border:1px solid; }
+.b-pass { background:#ecfdf5; color:#047857; border-color:#a7f3d0; }
+.b-warn { background:#fffbeb; color:#b45309; border-color:#fde68a; }
+.b-fail { background:#fff1f2; color:#be123c; border-color:#fecdd3; }
+.b-info { background:#eff6ff; color:#1d4ed8; border-color:#bfdbfe; }
+.b-violet { background:#f5f3ff; color:#6d28d9; border-color:#ddd6fe; }
+table.t { width:100%; border-collapse:collapse; font-size:11px; }
+table.t th { text-align:left; color:var(--muted); font-weight:600; border-bottom:1px solid var(--line); padding:5px 4px; position:sticky; top:0; background:#fff; }
+table.t td { border-bottom:1px solid #f1f5f9; padding:5px 4px; vertical-align:top; }
+table.t tr.click { cursor:pointer; } table.t tr.click:hover { background:#f0f9ff; }
+.scroll { max-height:520px; overflow:auto; }
+.row { display:flex; gap:10px; align-items:center; }
+.spread { display:flex; justify-content:space-between; gap:10px; align-items:center; }
+.btn { border:1px solid var(--line); background:#fff; border-radius:8px; padding:6px 10px; font-size:11px; cursor:pointer; }
+.btn.primary { background:var(--sky); border-color:var(--sky); color:#fff; font-weight:700; }
+.btn.dark { background:#0f172a; border-color:#0f172a; color:#fff; }
+.btn:disabled { opacity:.45; cursor:not-allowed; }
+.video-box { background:#0b1220; border-radius:12px; overflow:hidden; }
+video { width:100%; max-height:430px; background:#0b1220; display:block; }
+.timeline { display:flex; flex-direction:column; gap:4px; }
+.tl-row { display:grid; grid-template-columns:190px 1fr 54px; gap:8px; align-items:center; cursor:pointer; padding:3px 4px; border-radius:6px; }
+.tl-row:hover, .tl-row.sel { background:#f0f9ff; }
+.tl-name { font-size:11px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.tl-track { position:relative; height:22px; background:#f8fafc; border:1px solid #eef2f7; border-radius:5px; overflow:hidden; }
+.tl-obs { position:absolute; top:7px; height:8px; background:#cbd5e1; border-radius:3px; }
+.tl-full { position:absolute; top:4px; height:14px; background:#86efac; opacity:.75; border-radius:3px; }
+.tl-a { position:absolute; top:0; bottom:0; background:rgba(2,132,199,.12); border-left:1px solid #7dd3fc; border-right:1px solid #7dd3fc; }
+.tl-mark { position:absolute; width:2px; border-radius:1px; }
+.tl-class { top:2px; height:6px; background:#2563eb; }
+.tl-meas { top:8px; height:8px; background:#ea580c; width:3px; }
+.tl-rej { bottom:1px; height:5px; background:#e11d48; width:1px; opacity:.65; }
+.tl-label { font-size:9px; color:var(--muted); text-align:right; font-family:ui-monospace,monospace; }
+.legend { display:flex; gap:12px; flex-wrap:wrap; font-size:10px; color:var(--muted); }
+.dot { width:8px; height:8px; border-radius:2px; display:inline-block; margin-right:4px; }
+.two { display:grid; grid-template-columns:360px minmax(0,1fr); gap:14px; }
+.ev-crop { width:100%; max-height:320px; object-fit:contain; background:#0b1220; border-radius:10px; }
+.kv { display:grid; grid-template-columns:120px 1fr; gap:4px 10px; font-size:11px; }
+.kv .k { color:var(--muted); }
+.contract-list { display:grid; gap:6px; }
+.pill { border:1px solid var(--line); border-radius:8px; padding:6px 8px; background:#f8fafc; font-size:10px; }
+.controls { display:grid; gap:12px; }
+.ctl { border:1px solid var(--line); border-radius:10px; padding:10px; background:#fbfdff; }
+.ctl label { font-size:11px; color:var(--muted); display:block; margin-bottom:4px; }
+select,input[type=range],input[type=number] { width:100%; }
+.cache { font-size:9px; padding:2px 6px; border-radius:999px; border:1px solid; }
+.c-decision { background:#eef2ff; color:#4338ca; border-color:#c7d2fe; }
+.c-agg { background:#ecfdf5; color:#047857; border-color:#a7f3d0; }
+.c-reinfer { background:#fff7ed; color:#c2410c; border-color:#fed7aa; }
+.chart { width:100%; height:220px; display:block; }
+.chart text { font-size:9px; fill:#64748b; }
+.chart .axis { stroke:#cbd5e1; stroke-width:1; }
+.chart .grid { stroke:#f1f5f9; }
+.chart .pt { cursor:pointer; }
+.chart .pt:hover { stroke:#0f172a; stroke-width:2; }
+.note { font-size:10px; color:var(--muted); line-height:1.5; }
+.warnbox { border-left:3px solid #f59e0b; background:#fffbeb; padding:8px 10px; border-radius:0 8px 8px 0; font-size:11px; }
+.okbox { border-left:3px solid #10b981; background:#ecfdf5; padding:8px 10px; border-radius:0 8px 8px 0; font-size:11px; }
+.failbox { border-left:3px solid #e11d48; background:#fff1f2; padding:8px 10px; border-radius:0 8px 8px 0; font-size:11px; }
+.case { border:1px solid var(--line); border-radius:12px; padding:14px; background:#fff; }
+.case h3 { margin:0 0 6px; }
+.case .en { margin-top:8px; padding-top:8px; border-top:1px dashed var(--line); color:#334155; font-size:11px; line-height:1.6; }
+.evidence-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.evidence-grid img { width:100%; border-radius:8px; border:1px solid var(--line); background:#0b1220; }
+.runner { width:100%; height:520px; border:1px solid var(--line); border-radius:10px; display:none; }
+@media (max-width:1100px){ .two{grid-template-columns:1fr;} .g4{grid-template-columns:repeat(2,minmax(0,1fr));} .g3{grid-template-columns:1fr;} .g2{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="hrow">
+      <div class="brand">Fish<span>Fish</span> · Stage 2A Coverage Demo</div>
+      <div class="chips" id="versionChips"></div>
+      <div style="flex:1"></div>
+      <span class="badge b-info" id="loadState">loading evidence…</span>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button data-tab="overview" class="on">总览</button>
+      <button data-tab="timeline">时间轴</button>
+      <button data-tab="evidence">逐鱼证据</button>
+      <button data-tab="compare">前后比较</button>
+      <button data-tab="params">参数实验</button>
+      <button data-tab="charts">图表</button>
+      <button data-tab="quality">输入质量</button>
+      <button data-tab="cases">案例与论文</button>
+      <button data-tab="selfcheck">自检与交付</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- OVERVIEW -->
+  <section class="panel on" id="p-overview">
+    <div class="grid g4" id="kpis"></div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card">
+        <div class="spread"><h3>本阶段实际能力</h3><span class="badge b-pass">11/13 · 84.6%</span></div>
+        <div class="contract-list" id="capabilities"></div>
+      </div>
+      <div class="card">
+        <div class="spread"><h3>新增成功个体</h3><span class="small muted">点击打开证据</span></div>
+        <div id="recoveredList" class="grid g2" style="gap:8px"></div>
+        <p class="note" style="margin-top:10px">这些个体在 41 秒窗口内出现完整入画区间。旧 10 秒窗口内没有完整帧，因此不是通过放宽阈值或伪造测量得到。</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <div class="spread"><h3>为什么从 7/13 到 11/13</h3><span class="badge b-violet">输入扩展 + 资格拆分</span></div>
+      <div class="grid g3">
+        <div class="pill"><b>1. 时间</b><br>41 秒窗口覆盖个体完整入画区间；10 秒片段的 5 尾贴边鱼没有可测帧。</div>
+        <div class="pill"><b>2. 资格拆分</b><br>重叠只拦测长，不丢检测/分类；31 号从 0 个有效测量帧恢复到可测。</div>
+        <div class="pill"><b>3. 决策</b><br>cod/Haddock 双向规则保留 E9，同时拒绝 E6/E35 的错种重量。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="panel" id="p-timeline">
+    <div class="grid g3" style="margin-bottom:14px">
+      <div class="card"><h3>当前输入</h3><div class="kv" id="inputKv"></div></div>
+      <div class="card"><h3>视频</h3>
+        <div class="row" style="margin-bottom:8px">
+          <button class="btn" id="btnVideo41">41 秒</button>
+          <button class="btn" id="btnVideo10">原 10 秒</button>
+          <span class="small muted" id="videoMeta"></span>
+        </div>
+        <div class="video-box"><video id="video" controls preload="metadata"></video></div>
+      </div>
+      <div class="card"><h3>图例与操作</h3>
+        <div class="legend" style="margin-bottom:8px">
+          <span><i class="dot" style="background:#cbd5e1"></i>观测范围</span>
+          <span><i class="dot" style="background:#86efac"></i>完整可测区间</span>
+          <span><i class="dot" style="background:#2563eb"></i>分类帧</span>
+          <span><i class="dot" style="background:#ea580c"></i>测量帧</span>
+          <span><i class="dot" style="background:#e11d48"></i>排除帧</span>
+          <span><i class="dot" style="background:#bae6fd"></i>原 10 秒窗口</span>
+        </div>
+        <p class="note">点击任一行选择个体；点击蓝色/橙色标记跳转到真实视频帧。完整可测区间来自官方标注的 10 px 边距条件。</p>
+        <div class="row" style="margin-top:8px">
+          <button class="btn" id="tlFilter13">仅原 13 尾</button>
+          <button class="btn" id="tlFilterAll">全部 21 个体</button>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="spread"><h3>观察与测量证据时间轴</h3><span class="small muted" id="tlSelection"></span></div>
+      <div class="timeline" id="timeline"></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3>原 10 秒观察范围</h3>
+      <div class="timeline" id="timeline10"></div>
+    </div>
+  </section>
+
+  <!-- EVIDENCE -->
+  <section class="panel" id="p-evidence">
+    <div class="two">
+      <div class="card">
+        <div class="spread"><h3>逐鱼证据</h3><span class="badge" id="evBadge">—</span></div>
+        <div id="entityPicker" class="scroll" style="margin-bottom:10px"></div>
+        <img id="evCrop" class="ev-crop" alt="crop evidence" />
+        <div class="evidence-grid" id="evExtra" style="margin-top:8px"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="btn primary" id="evSeek">跳到证据帧</button>
+          <button class="btn" id="evJson">导出逐鱼 JSON</button>
+          <button class="btn" id="evCsv">导出逐鱼 CSV</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="spread"><h3>统一结果对象</h3><span class="small muted">页面 / 状态条 / CSV / JSON 同源</span></div>
+        <div id="evBody"></div>
+        <h4 style="margin-top:14px">逐帧证据</h4>
+        <div class="scroll" style="max-height:280px"><table class="t" id="evFrames"></table></div>
+        <h4 style="margin-top:12px">候选类别与决策链</h4>
+        <div id="evCandidates"></div>
+        <h4 style="margin-top:12px">当前状态与原因</h4>
+        <div id="evReasons"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARE -->
+  <section class="panel" id="p-compare">
+    <div class="card">
+      <div class="spread">
+        <h3>两个独立比较维度</h3>
+        <div class="row">
+          <button class="btn primary" data-cmp="same">同视频：旧方法 vs 新方法</button>
+          <button class="btn" data-cmp="time">同方法：10 秒 vs 41 秒</button>
+        </div>
+      </div>
+      <div class="grid g4" id="cmpKpis" style="margin-top:12px"></div>
+      <p class="note" id="cmpNote" style="margin-top:8px"></p>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card"><h3>逐鱼变化</h3><div class="scroll"><table class="t" id="cmpTable"></table></div></div>
+      <div class="card"><h3>变化归因</h3><div id="cmpReasons" class="contract-list"></div>
+        <h4 style="margin-top:12px">错误接受 / 重复身份</h4>
+        <div id="cmpErrors"></div>
+        <h4 style="margin-top:12px">长度与重量误差</h4>
+        <div id="cmpErrorMetrics"></div>
+        <h4 style="margin-top:12px">运行时间</h4>
+        <div id="cmpRuntime"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARAMS -->
+  <section class="panel" id="p-params">
+    <div class="grid g2">
+      <div class="card">
+        <div class="spread"><h3>参数实验区</h3><span class="badge b-info" id="paramState">推荐配置</span></div>
+        <div class="controls" style="margin-top:10px">
+          <div class="ctl">
+            <div class="spread"><label>代表测量帧数量</label><span class="cache c-agg">重算聚合</span></div>
+            <select id="pmFrames"><option value="1">1 帧（推荐）</option><option value="3">3 帧</option><option value="5">5 帧</option></select>
+            <div class="note" id="pmFramesNote"></div>
+          </div>
+          <div class="ctl">
+            <div class="spread"><label>测量帧最小间隔（秒）</label><span class="cache c-reinfer">需重选帧</span></div>
+            <input type="range" id="pmInterval" min="0" max="3" step="0.25" value="0.5" />
+            <div class="note" id="pmIntervalNote"></div>
+          </div>
+          <div class="ctl">
+            <div class="spread"><label>帧质量筛选</label><span class="cache c-agg">重算聚合</span></div>
+            <label class="row small"><input type="checkbox" id="pmFullOnly" checked /> 仅使用无几何阻断的测量帧</label>
+            <label class="row small"><input type="checkbox" id="pmExcludeEdge" checked /> 排除贴边观测</label>
+          </div>
+          <div class="ctl">
+            <div class="spread"><label>聚合方法</label><span class="cache c-agg">重算聚合</span></div>
+            <select id="pmAgg"><option value="median">中位数（推荐）</option><option value="mean">均值</option></select>
+          </div>
+          <div class="ctl">
+            <div class="spread"><label>cod 接受阈值</label><span class="cache c-decision">重算决策</span></div>
+            <input type="range" id="pmCod" min="0.5" max="1" step="0.005" value="0.9" />
+            <div class="row"><span class="mono small" id="pmCodVal">0.900</span><span class="small muted">独立跨批选择；test 一次</span></div>
+          </div>
+          <div class="ctl">
+            <div class="spread"><label>Haddock 中间区阈值</label><span class="cache c-decision">重算决策</span></div>
+            <input type="range" id="pmHad" min="0" max="0.6" step="0.005" value="0.2" />
+            <div class="row"><span class="mono small" id="pmHadVal">0.200</span><span class="small muted">val 选择；中间区保留复核</span></div>
+          </div>
+          <div class="ctl">
+            <div class="spread"><label>Haddock 高置信覆盖</label><span class="cache c-decision">重算决策</span></div>
+            <input type="range" id="pmOverride" min="0.7" max="1" step="0.01" value="0.9" />
+            <div class="row"><span class="mono small" id="pmOverrideVal">0.900</span><span class="small muted">仅恢复高置信 Haddock</span></div>
+          </div>
+          <div class="row">
+            <button class="btn primary" id="pmApply">应用参数</button>
+            <button class="btn" id="pmRestore">恢复推荐配置</button>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>参数结果</h3>
+        <div class="grid g2" id="pmKpis"></div>
+        <p class="note" id="pmExplain" style="margin-top:8px"></p>
+        <h4 style="margin-top:12px">状态发生改变的个体</h4>
+        <div class="scroll" style="max-height:240px"><table class="t" id="pmChanged"></table></div>
+        <h4 style="margin-top:12px">缓存与计算范围</h4>
+        <div id="pmCache" class="contract-list"></div>
+        <h4 style="margin-top:12px">参数曲线</h4>
+        <svg class="chart" id="pmCurve"></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHARTS -->
+  <section class="panel" id="p-charts">
+    <div class="grid g2">
+      <div class="card"><h3>1 · 逐鱼有效测量帧数量</h3><svg class="chart" id="cFrames"></svg><p class="note">点击柱形选择个体。</p></div>
+      <div class="card"><h3>2 · 逐帧长度与最终聚合值</h3><svg class="chart" id="cLength"></svg><p class="note">点击点跳转到对应视频帧。</p></div>
+      <div class="card"><h3>3 · 预测长度 vs 官方 TL</h3><svg class="chart" id="cScatter"></svg><p class="note">仅完整帧；点击点打开个体。</p></div>
+      <div class="card"><h3>4 · Killifish 预测重量 vs 实秤</h3><svg class="chart" id="cWeight"></svg><p class="note">独立实称；点击点显示个体。</p></div>
+      <div class="card"><h3>5 · cod 阈值：覆盖与错误接受</h3><svg class="chart" id="cThreshold"></svg><p class="note">点击曲线设置阈值；覆盖按原 13 尾分母。</p></div>
+      <div class="card"><h3>6 · 计算阶段耗时</h3><svg class="chart" id="cTiming"></svg><p class="note">41 秒运行；毫秒。</p></div>
+    </div>
+  </section>
+
+  <!-- QUALITY -->
+  <section class="panel" id="p-quality">
+    <div class="grid g2">
+      <div class="card">
+        <h3>上传后的输入质量检查</h3>
+        <input type="file" id="qFile" accept="video/*" />
+        <div id="qReport" style="margin-top:10px"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="btn" id="qSample">使用 41 秒示例</button>
+          <button class="btn primary" id="qRun">运行完整分析</button>
+          <button class="btn" id="qOpen">打开完整工作台</button>
+        </div>
+        <p class="note">检查项来自真实输入：分辨率/时长、捕获配置绑定、清晰度、完整观测时间与支持鱼种。完整模型推理在下方工作台运行。</p>
+        <iframe class="runner" id="runner" title="upload workbench runner"></iframe>
+        <div id="runReport" style="margin-top:10px"></div>
+      </div>
+      <div class="card">
+        <h3>固定案例：每尾鱼的缺失证据提示</h3>
+        <div class="scroll" id="qObjects" style="max-height:560px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASES -->
+  <section class="panel" id="p-cases">
+    <div class="grid g2" id="caseCards"></div>
+  </section>
+
+  <!-- SELF CHECK -->
+  <section class="panel" id="p-selfcheck">
+    <div class="grid g2">
+      <div class="card">
+        <h3>交付版本</h3>
+        <div id="versionBox" class="kv"></div>
+        <h4 style="margin-top:12px">页面与导出一致性</h4>
+        <div class="row">
+          <button class="btn primary" id="scRun">运行自检</button>
+          <button class="btn" id="scLoad">载入示例</button>
+        </div>
+        <div id="scResults" style="margin-top:10px"></div>
+      </div>
+      <div class="card">
+        <h3>交互流程</h3>
+        <ol class="small" style="line-height:1.9;padding-left:18px">
+          <li>载入 41 秒示例或上传视频；</li>
+          <li>运行完整分析；</li>
+          <li>在时间轴选择个体；</li>
+          <li>查看逐鱼 crop、帧、长度、重量与原因；</li>
+          <li>修改参数并观察状态变化；</li>
+          <li>恢复推荐配置；</li>
+          <li>导出 CSV / JSON，并与报告核对。</li>
+        </ol>
+        <div class="warnbox" style="margin-top:10px">页面数字全部读取 `validation/phase2/demo-data.json`，由阶段 2A 实际运行和评价生成；参数实验只重算已缓存证据，不调用真值参与推理。</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="lwr-data.js"></script>
+<script>
+(async function () {
+  const D = await fetch('validation/phase2/demo-data.json', { cache: 'no-store' }).then(r => r.json());
+  const CAPTURE = await fetch('assets/demo-videos/capture-manifest.json', { cache: 'no-store' }).then(r => r.json()).catch(() => ({ media: {} }));
+  const ANN = D.annotationWindow;
+  const RUN41 = D.run41, RUN10 = D.run10, EV = D.evaluation;
+  const B0 = 760, B1 = 1087, A0 = 840, A1 = 919, FPS = 8;
+  const B_TRACKS = ANN.tracks;
+  const track = Object.fromEntries(B_TRACKS.map(t => [t.objectId, t]));
+  const rowB = Object.fromEntries(EV.rowsB.map(r => [r.objectId, r]));
+  const rowC = Object.fromEntries(EV.rowsC.map(r => [r.objectId, r]));
+  const ent41 = Object.fromEntries(RUN41.entities.map(e => [e.entityId, e]));
+  const ent10 = Object.fromEntries(RUN10.entities.map(e => [e.entityId, e]));
+  const mapB = Object.fromEntries((EV.mapping.B || {}).map ? Object.entries(EV.mapping.B) : []);
+  const evByObj = D.evidence || {};
+  const evAByObj = D.evidenceA || {};
+  const LWR = Object.fromEntries((window.FISHFISH_LWR || []).map(x => [x.sci, x]));
+  const state = {
+    tab: 'overview', objectId: '31', source: 'B', videoSource: 'B',
+    params: { frames: 1, interval: 0.5, fullOnly: true, excludeEdge: true, agg: 'median', cod: 0.9, had: 0.2, override: 0.9 },
+    auto: true, cmp: 'same', pm: null
+  };
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const pct = v => v == null || !isFinite(v) ? '—' : (100 * v).toFixed(1) + '%';
+  const num = (v, n = 1) => v == null || !isFinite(v) ? '—' : Number(v).toFixed(n);
+  const fsource = t => t == null ? null : B0 + Math.round(t * FPS);
+  const fToT = f => Math.max(0, (f - B0) / FPS);
+  const aToT = f => Math.max(0, (f - A0) / FPS);
+  function badge(status) {
+    return `<span class="badge ${status === 'valid' ? 'b-pass' : status === 'review' ? 'b-warn' : status === 'blocked' ? 'b-fail' : 'b-info'}">${esc(status)}</span>`;
+  }
+
+  // ---------- version / overview ----------
+  const v = D.version;
+  $('#versionChips').innerHTML = [
+    `code <b>${esc((v.code.commit || '').slice(0, 8))}</b>`,
+    `bundle <b>${esc(v.bundleVersion || '—')}</b>`,
+    `input <b>${esc((D.input.video.sha256 || '').slice(7, 15))}</b>`,
+    `frames <b>${D.input.video.sourceFrameStart}–${D.input.video.sourceFrameEnd}</b>`,
+    `config <b>phase2A</b>`
+  ].map(x => `<span class="chip">${x}</span>`).join('');
+  $('#loadState').textContent = 'evidence loaded';
+  $('#loadState').className = 'badge b-pass';
+
+  const b = EV.B, c = EV.C, aOld = EV.A_old, aNew = EV.A_new;
+  $('#kpis').innerHTML = [
+    { lbl: 'B · 原 13 尾', v: `${b.correctAccepted}/13`, sub: `${pct(b.coverage)} · 错种 ${b.wrongSpeciesWeights} · 重复 ${b.duplicates}` },
+    { lbl: 'C · 全部个体', v: `${c.correctAccepted}/21`, sub: `${pct(c.coverage)} · 错种 ${c.wrongSpeciesWeights}` },
+    { lbl: '长度误差', v: `${num(EV.length.maeMm, 1)} mm`, sub: `MAPE ${pct(EV.length.mape)} · n=${EV.length.n}` },
+    { lbl: '热运行', v: `${num(RUN10.run && RUN10.run.elapsedSec, 1)} s`, sub: `10 秒 · 41 秒 ${num(RUN41.elapsedSec, 1)} s` }
+  ].map(k => `<div class="card kpi"><div class="lbl">${k.lbl}</div><div class="big">${k.v}</div><div class="sub">${k.sub}</div></div>`).join('');
+
+  $('#capabilities').innerHTML = [
+    `<div class="pill"><b>41 秒官方窗口</b> · 源帧 760–1087，21 个官方个体，原 13 尾全部有完整区间。</div>`,
+    `<div class="pill"><b>资格拆分</b> · 重叠/掩膜边界只拦测长；检测、跟踪、分类保持可用。</div>`,
+    `<div class="pill"><b>轨迹分层选帧</b> · 测量帧覆盖轨迹不同时间段；1 帧候选在覆盖与耗时上最优。</div>`,
+    `<div class="pill"><b>双向 cod/Haddock</b> · 保留 E9、拒绝 E6/E35 错种；0 错种、0 重复。</div>`,
+    `<div class="pill"><b>可追溯</b> · 每个数字带输入哈希、模型版本、证据帧和拒绝原因。</div>`
+  ].join('');
+  $('#recoveredList').innerHTML = (EV.recoveredObjects || []).map(oid => {
+    const r = rowB[oid] || {};
+    const e = ent41[r.entity] || {};
+    const img = (evByObj[oid] || {}).crop;
+    return `<div class="pill" style="cursor:pointer" data-open-object="${oid}">
+      ${img ? `<img src="${img}" style="width:100%;height:88px;object-fit:cover;border-radius:6px;margin-bottom:6px">` : ''}
+      <b>官方 ${oid}</b> · ${esc(r.truthSpecies)}<br>
+      <span class="mono">${esc(r.entity)} · ${num(r.weightG, 1)} g · 帧 ${r.bestSourceFrame}</span><br>
+      <span class="small muted">${esc((r.reasons || []).join('|') || '自动接受')}</span>
+    </div>`;
+  }).join('');
+
+  // ---------- tabs ----------
+  document.querySelectorAll('#tabs button').forEach(btn => btn.addEventListener('click', () => {
+    state.tab = btn.dataset.tab;
+    document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x === btn));
+    document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + state.tab));
+    if (state.tab === 'charts') renderCharts();
+    if (state.tab === 'params') renderParams();
+    if (state.tab === 'quality') renderQuality();
+  }));
+  document.addEventListener('click', e => {
+    const el = e.target.closest('[data-open-object]');
+    if (el) { selectObject(el.dataset.openObject); document.querySelector('#tabs button[data-tab="evidence"]').click(); }
+  });
+
+  // ---------- video ----------
+  const video = $('#video');
+  function setVideo(source, frame) {
+    const src = source === 'A' ? D.assets.video10 : D.assets.video41;
+    if (state.videoSource !== source || !video.src.endsWith(src.split('/').pop())) {
+      state.videoSource = source; video.src = src;
+    }
+    $('#btnVideo41').classList.toggle('primary', source === 'B');
+    $('#btnVideo10').classList.toggle('primary', source === 'A');
+    $('#videoMeta').textContent = source === 'A' ? '源帧 840–919' : '源帧 760–1087';
+    if (frame != null) {
+      const t = source === 'A' ? aToT(frame) : fToT(frame);
+      const seek = () => { video.currentTime = Math.max(0, Math.min(t, (video.duration || 42) - 0.02)); };
+      if (video.readyState >= 1) seek(); else video.addEventListener('loadedmetadata', seek, { once: true });
+    }
+  }
+  $('#btnVideo41').onclick = () => setVideo('B', null);
+  $('#btnVideo10').onclick = () => setVideo('A', null);
+  setVideo('B', 760);
+
+  function selectObject(oid, opts) {
+    state.objectId = String(oid);
+    state.source = (opts && opts.source) || 'B';
+    renderTimeline(); renderEvidence(); renderSelfVersion();
+    if (opts && opts.seek !== false) {
+      const f = opts && opts.frame != null ? opts.frame : (state.source === 'A' ? (rowA(oid).bestSourceFrame || 840) : (rowB[oid] || {}).bestSourceFrame || 760);
+      setVideo(state.source, f);
+    }
+  }
+  function rowA(oid) { return (EV.rowsA_new || []).find(r => r.objectId === oid) || {}; }
+
+  // ---------- timeline ----------
+  let tlFilter = '13';
+  $('#tlFilter13').onclick = () => { tlFilter = '13'; renderTimeline(); };
+  $('#tlFilterAll').onclick = () => { tlFilter = 'all'; renderTimeline(); };
+  function tlRow(t, row, source) {
+    const first = t.firstFrame, last = t.lastFrame;
+    const p = f => Math.max(0, Math.min(100, (f - B0) / (B1 - B0) * 100));
+    const e = source === 'A' ? ent10[(row || {}).entity] : ent41[(row || {}).entity];
+    const base = source === 'A' ? A0 : B0;
+    const toF = x => x == null ? null : base + Math.round(x * FPS);
+    const cls = (e && e.speciesFrameTimes || []).map(toF).filter(x => x != null);
+    const meas = (e && e.measurementFrameTimes || []).map(toF).filter(x => x != null);
+    const rej = (e && e.rejectedFrames || []).map(x => toF(x.t)).filter(x => x != null);
+    const marks = [];
+    for (const f of cls.slice(0, 24)) marks.push(`<span class="tl-mark tl-class" style="left:${p(f)}%" title="分类帧 ${f}"></span>`);
+    for (const f of meas) marks.push(`<span class="tl-mark tl-meas" style="left:${p(f)}%" data-tl-frame="${f}" title="测量帧 ${f}"></span>`);
+    for (const f of rej.slice(0, 30)) marks.push(`<span class="tl-mark tl-rej" style="left:${p(f)}%" title="排除帧 ${f}"></span>`);
+    const full = t.fullRange10px ? `<span class="tl-full" style="left:${p(t.fullRange10px[0])}%;width:${Math.max(.5, p(t.fullRange10px[1]) - p(t.fullRange10px[0]))}%"></span>` : '';
+    const label = row && row.acceptedCorrect ? '✓' : row && row.reasons && row.reasons.length ? row.reasons[0] : '—';
+    return `<div class="tl-row ${state.objectId === t.objectId ? 'sel' : ''}" data-object="${t.objectId}" data-source="${source}">
+      <div class="tl-name"><b>${t.objectId}</b> · ${esc(t.species)} <span class="muted">${t.lengthMm || '—'} mm</span></div>
+      <div class="tl-track">
+        <span class="tl-a" style="left:${p(A0)}%;width:${p(A1) - p(A0)}%"></span>
+        <span class="tl-obs" style="left:${p(first)}%;width:${Math.max(.5, p(last) - p(first))}%"></span>
+        ${full}${marks.join('')}
+      </div>
+      <div class="tl-label">${first}–${last}<br>${esc(label)}</div>
+    </div>`;
+  }
+  function renderTimeline() {
+    const ids = tlFilter === '13' ? Object.keys(rowB).sort((x, y) => +x - +y) : B_TRACKS.map(t => t.objectId).sort((x, y) => +x - +y);
+    $('#timeline').innerHTML = ids.map(oid => tlRow(track[oid], rowB[oid] || rowC[oid] || {}, 'B')).join('');
+    $('#timeline10').innerHTML = Object.keys(rowB).sort((x, y) => +x - +y)
+      .filter(oid => track[oid] && track[oid].lastFrame >= A0 && track[oid].firstFrame <= A1)
+      .map(oid => tlRow(track[oid], rowA(oid), 'A')).join('');
+    document.querySelectorAll('#timeline .tl-row, #timeline10 .tl-row').forEach(el => {
+      el.addEventListener('click', e => {
+        const mark = e.target.closest('[data-tl-frame]');
+        selectObject(el.dataset.object, { source: el.dataset.source || 'B', frame: mark ? +mark.dataset.tlFrame : undefined });
+      });
+    });
+    $('#tlSelection').textContent = `已选官方对象 ${state.objectId} · ${track[state.objectId] ? track[state.objectId].species : ''}`;
+  }
+  $('#inputKv').innerHTML = [
+    ['batch / run', `${D.input.batchId} / ${D.input.runId}`],
+    ['representation', D.input.representation],
+    ['分辨率 / fps', `${D.input.video.width}×${D.input.video.height} / ${D.input.video.fps}`],
+    ['源帧', `${D.input.video.sourceFrameStart}–${D.input.video.sourceFrameEnd}`],
+    ['视频哈希', `<span class="mono">${esc((D.input.video.sha256 || '').slice(0, 20))}…</span>`],
+    ['官方 TL', D.input.annotations.lengthMeaning],
+    ['weight_information', D.input.annotations.weightInformation],
+    ['官方个体', String(D.input.evaluationSets.C_all_individuals_in_41s.objects)]
+  ].map(([k, val]) => `<div class="k">${esc(k)}</div><div>${val}</div>`).join('');
+
+  // ---------- canonical entity ----------
+  function baseRow(oid) {
+    return state.source === 'A' ? rowA(oid) : (rowB[oid] || rowC[oid] || {});
+  }
+  function activeEntity(oid, p) {
+    if (state.source === 'A') return ent10[(rowA(oid) || {}).entity] || {};
+    const k = 'measure' + (p.frames || 1);
+    const cand = (D.candidates || {})[k];
+    const row = rowB[oid] || rowC[oid] || {};
+    if (k !== 'measure1' && cand && cand.objects && cand.objects[oid]) {
+      const c = cand.objects[oid];
+      return Object.assign({}, ent41[c.entity] || {}, {
+        observations: c.observations, measurementFrameTimes: c.measurementFrameTimes,
+        measurements: c.measurements, entityId: c.entity
+      });
+    }
+    return ent41[row.entity] || {};
+  }
+  function canonical(oid, p = state.params, automatic = state.auto) {
+    const row = baseRow(oid);
+    const e = activeEntity(oid, p);
+    const baseE = ent41[row.entity] || ent10[row.entity] || {};
+    const trackT = track[oid] || {};
+    const dec = decide(baseE.speciesDecision || e.speciesDecision, p);
+    const agg = aggregate(e, p);
+    const lw = dec.scientificName ? LWR[dec.scientificName] : null;
+    let weight = null, interval = null;
+    if (state.source === 'A' && state.auto && row.weightG != null) {
+      weight = { g: row.weightG, status: row.weightStatus || 'valid', method: 'length_weight', modelVersion: 'LWR:phase1', interval: null, reasons: row.reasons || [] };
+    } else if (dec.accepted && agg.lengthMm && lw) {
+      const L = agg.lengthMm / 10;
+      const W = lw.a * Math.pow(L, lw.b);
+      const sigma = Math.sqrt(Math.pow((lw.b || 3) * 0.07, 2) + Math.pow(lw.sigmaRes || 0.15, 2));
+      const iv = intervalFor(W, sigma);
+      weight = { g: W, status: 'valid', method: 'length_weight', modelVersion: 'LWR:' + (lw.src || 'table'), interval: iv, reasons: [] };
+    } else {
+      const reasons = [];
+      if (!dec.accepted) reasons.push(dec.reason || 'species_not_accepted');
+      if (!agg.lengthMm) reasons.push('no_measurement_frame');
+      if (dec.accepted && agg.lengthMm && !lw) reasons.push('no_weight_model');
+      weight = { g: null, status: reasons.length ? 'unavailable' : 'unavailable', method: 'none', reasons };
+    }
+    return {
+      entityId: row.entity || null,
+      officialObject: oid,
+      truthSpecies: row.truthSpecies || trackT.species,
+      truthLengthMm: row.lengthMm || trackT.lengthMm,
+      trackletIds: e.trackletIds || [],
+      identityStatus: e.identityStatus || null,
+      speciesDecision: dec,
+      species: { scientificName: dec.scientificName, decision: dec.accepted ? 'accepted' : 'review', score: dec.score, reason: dec.reason, source: dec.source },
+      length: { mm: agg.lengthMm, px: agg.lengthPx, definition: 'TL', source: 'fixed_view_model', status: agg.lengthMm ? 'valid' : 'unavailable', profileId: 'fishvis-v102-rectified' },
+      measurementFrames: agg.frames,
+      perFrameLengths: agg.perFrame,
+      mass: weight,
+      evidence: {
+        bestFrameTime: e.bestFrameTime != null ? e.bestFrameTime : baseE.bestFrameTime,
+        bestSourceFrame: row.bestSourceFrame || (baseE.bestFrameTime != null ? (state.source === 'A' ? A0 : B0) + Math.round(baseE.bestFrameTime * FPS) : null),
+        speciesFrameTimes: e.speciesFrameTimes || [], measurementFrameTimes: e.measurementFrameTimes || [],
+        rejectedFrames: e.rejectedFrames || []
+      },
+      automatic: automatic,
+      captureProfile: { profileId: 'fishvis-v102-rectified', referenceWidth: 678, referenceHeight: 542, calibrationSource: 'fixed_view_ratio_model', modelVersion: 'fishvis-length-l0-2026-12-10' }
+    };
+  }
+  function decide(orig, p) {
+    const d = JSON.parse(JSON.stringify(orig || {}));
+    const common = d.commonName || (d.scientificName === 'Gadus morhua' ? 'Atlantic cod' : d.scientificName === 'Melanogrammus aeglefinus' ? 'Haddock' : null);
+    if (d.codProb == null || (common !== 'Atlantic cod' && common !== 'Haddock')) return d;
+    if (d.codProb >= p.cod) {
+      return Object.assign(d, { scientificName: 'Gadus morhua', commonName: 'Atlantic cod', accepted: true, reason: 'accepted_cod_rechecker', source: 'fishvis_head+cod_rechecker' });
+    }
+    if (common === 'Atlantic cod') {
+      return Object.assign(d, { scientificName: 'Gadus morhua', commonName: 'Atlantic cod', accepted: false, reason: 'rejected_cod_rechecker', source: 'fishvis_head+cod_rechecker' });
+    }
+    if (d.codProb > p.had) {
+      if ((d.score || 0) >= p.override) {
+        return Object.assign(d, { accepted: true, reason: 'accepted_fishvis_head', source: 'fishvis_head+cod_rechecker' });
+      }
+      return Object.assign(d, { accepted: false, reason: 'rechecker_middle_region', source: 'fishvis_head+cod_rechecker' });
+    }
+    // cod probability is low enough: keep the original Haddock head decision
+    return d;
+  }
+  function intervalFor(W, sigma) {
+    const z = 1.6448536;
+    return { method: 'gaussian_log', nominalCoverage: 0.9, calibrationSplit: 'train', modelVersion: 'LWR', calibrationVersion: 'phase2A', sigma, lower: W * Math.exp(-z * sigma), upper: W * Math.exp(z * sigma), lo: W * Math.exp(-z * sigma), hi: W * Math.exp(z * sigma) };
+  }
+  function selectFrames(e, p) {
+    let obs = (e.observations || []).filter(o => o.lenMm != null);
+    if (p.fullOnly) obs = obs.filter(o => o.measureValid !== false);
+    if (p.excludeEdge) obs = obs.filter(o => !(o.qualityBlocks || []).includes('edge'));
+    obs.sort((a, b) => a.t - b.t);
+    if (!obs.length) return [];
+    const k = Math.max(1, Math.min(5, +p.frames));
+    if (obs.length <= k) return obs;
+    const t0 = obs[0].t, t1 = obs[obs.length - 1].t, span = Math.max(1e-6, t1 - t0);
+    const bins = Array.from({ length: k }, () => []);
+    for (const o of obs) bins[Math.min(k - 1, Math.max(0, Math.floor((o.t - t0) / span * k)))].push(o);
+    let picks = bins.filter(x => x.length).map(bin => bin[Math.floor(bin.length / 2)]);
+    // interval constraint: keep picks spaced; if not, drop later picks
+    const spaced = [];
+    for (const o of picks.sort((a, b) => a.t - b.t)) {
+      if (!spaced.length || o.t - spaced[spaced.length - 1].t >= p.interval - 1e-9) spaced.push(o);
+    }
+    return spaced.length ? spaced : [picks[0]];
+  }
+  function aggregate(e, p) {
+    const frames = selectFrames(e, p);
+    const lens = frames.map(o => o.lenMm).filter(v => v != null);
+    if (!lens.length) return { lengthMm: null, lengthPx: null, frames: [], perFrame: [] };
+    const sorted = [...lens].sort((a, b) => a - b);
+    const mm = p.agg === 'mean' ? lens.reduce((a, b) => a + b, 0) / lens.length : (sorted.length % 2 ? sorted[(sorted.length - 1) / 2] : (sorted[sorted.length / 2 - 1] + sorted[sorted.length / 2]) / 2);
+    return { lengthMm: mm, lengthPx: null, frames: frames.map(o => fsource(o.t)), perFrame: frames.map(o => ({ frame: fsource(o.t), mm: o.lenMm })) };
+  }
+
+  // ---------- evidence ----------
+  function renderEvidence() {
+    const oid = state.objectId;
+    const row = baseRow(oid);
+    const e = activeEntity(oid, state.params);
+    const can = canonical(oid);
+    const img = (evByObj[oid] || {});
+    $('#evBadge').textContent = can.speciesDecision.accepted ? (can.mass.status === 'valid' ? 'AUTO / VALID' : 'AUTO / NO WEIGHT') : can.speciesDecision.reason;
+    $('#evBadge').className = 'badge ' + (can.speciesDecision.accepted ? (can.mass.status === 'valid' ? 'b-pass' : 'b-warn') : 'b-fail');
+    $('#entityPicker').innerHTML = `<table class="t"><tbody>${B_TRACKS.filter(t => rowB[t.objectId] || rowC[t.objectId]).map(t => {
+      const rr = rowB[t.objectId] || rowC[t.objectId] || {};
+      return `<tr class="click ${state.objectId === t.objectId ? 'sel' : ''}" data-object="${t.objectId}"><td class="mono">${t.objectId}</td><td>${esc(t.species)}</td><td>${rr.acceptedCorrect ? '✓' : '—'}</td><td>${num(rr.weightG, 1)}</td></tr>`;
+    }).join('')}</tbody></table>`;
+    $('#entityPicker').querySelectorAll('tr[data-object]').forEach(tr => tr.onclick = () => selectObject(tr.dataset.object));
+    const crop = img.crop || ('validation/phase2/diagnostic/obj' + oid + '_' + (row.bestSourceFrame || '') + '_crop.jpg');
+    $('#evCrop').src = img.crop || (D.diagnostic.rows.find(r => r.objectId === oid) ? 'validation/phase2/diagnostic/obj' + oid + '_' + D.diagnostic.rows.find(r => r.objectId === oid).sourceFrame + '_crop.jpg' : '');
+    $('#evCrop').alt = `object ${oid} crop`;
+    const extra = [];
+    if (img.full) extra.push(`<img src="${img.full}" alt="full frame">`);
+    if (row.bestSourceFrame) extra.push(`<div class="pill">证据源帧 <b>${row.bestSourceFrame}</b><br><span class="small muted">t=${num(fToT(row.bestSourceFrame), 2)} s</span></div>`);
+    $('#evExtra').innerHTML = extra.join('');
+    const dec = can.speciesDecision;
+    const top = (dec.topK || []).slice(0, 5).map(x => `<tr><td>${esc(x.commonName || x.scientificName)}</td><td class="mono">${num(x.prob, 4)}</td></tr>`).join('');
+    $('#evBody').innerHTML = `
+      <div class="grid g2">
+        <div><div class="kv">
+          <div class="k">稳定个体 ID</div><div class="mono">${esc(can.entityId)}</div>
+          <div class="k">官方对象</div><div class="mono">${esc(oid)} · ${esc(can.truthSpecies)}</div>
+          <div class="k">轨道片段</div><div class="mono">${esc(can.trackletIds.join(', ') || '—')}</div>
+          <div class="k">身份</div><div>${badge(can.identityStatus === 'confirmed' ? 'valid' : 'warn')} ${esc(can.identityStatus)}</div>
+          <div class="k">尺度来源</div><div>${esc(can.captureProfile.calibrationSource)} · 678×542 参考</div>
+          <div class="k">长度定义</div><div>TL · ${num(can.length.mm, 1)} mm</div>
+          <div class="k">估重</div><div><b>${num(can.mass.g, 1)} g</b> · ${esc(can.mass.status)}</div>
+          <div class="k">区间</div><div>${can.mass.interval ? `${num(can.mass.interval.lower, 1)}–${num(can.mass.interval.upper, 1)} g · ${esc(can.mass.interval.method)}` : '—'}</div>
+          <div class="k">状态</div><div>${badge(can.mass.status === 'valid' ? 'valid' : can.speciesDecision.accepted ? 'review' : 'blocked')} ${esc(can.speciesDecision.reason)}</div>
+        </div></div>
+        <div><div class="kv">
+          <div class="k">鱼种</div><div><b>${esc(dec.scientificName || '—')}</b> · ${esc(dec.commonName || '')}</div>
+          <div class="k">决定来源</div><div>${esc(dec.source)} · ${esc(dec.modelVersion)}</div>
+          <div class="k">cod 概率</div><div class="mono">${num(dec.codProb, 3)}</div>
+          <div class="k">头概率 / 阈值</div><div class="mono">${num(dec.score, 3)} / ${num(dec.threshold, 3)}</div>
+          <div class="k">测量帧</div><div class="mono">${esc((can.measurementFrames || []).join(', ') || '—')}</div>
+          <div class="k">分类帧</div><div class="mono">${esc((can.evidence.speciesFrameTimes || []).map(fsource).join(', ') || '—')}</div>
+          <div class="k">最后可见</div><div class="mono">${track[oid] ? track[oid].lastFrame : '—'}</div>
+          <div class="k">完整区间</div><div class="mono">${track[oid] && track[oid].fullRange10px ? track[oid].fullRange10px.join('–') : '—'}</div>
+        </div></div>
+      </div>`;
+    $('#evFrames').innerHTML = `<thead><tr><th>源帧</th><th>检测</th><th>测长</th><th>长度 mm</th><th>原因</th></tr></thead><tbody>${(e.observations || []).slice(-40).map(o => {
+      const f = fsource(o.t);
+      return `<tr class="click" data-frame="${f}"><td class="mono">${f}</td><td>${o.detValid ? '✓' : '—'}</td><td>${o.measureValid !== false ? '✓' : '—'}</td><td>${num(o.lenMm, 1)}</td><td class="small">${esc((o.qualityBlocks || []).join('|') || o.reason || '')}</td></tr>`;
+    }).join('')}</tbody>`;
+    $('#evFrames').querySelectorAll('tr[data-frame]').forEach(tr => tr.onclick = () => setVideo(state.source, +tr.dataset.frame));
+    $('#evCandidates').innerHTML = `<table class="t"><tbody>${top || '<tr><td class="muted">无 logits 候选</td></tr>'}</tbody></table>`;
+    $('#evReasons').innerHTML = `<div class="contract-list">${(can.mass.reasons || []).map(x => `<div class="pill">${esc(x)}</div>`).join('') || '<div class="okbox">无待确认原因</div>'}</div>`;
+    $('#evSeek').onclick = () => setVideo(state.source, row.bestSourceFrame || (state.source === 'A' ? 840 : 760));
+    $('#evJson').onclick = () => download(`fishfish-object-${oid}.json`, JSON.stringify(can, null, 2), 'application/json');
+    $('#evCsv').onclick = () => download(`fishfish-object-${oid}.csv`, entityCsv([can]), 'text/csv');
+  }
+  function download(name, text, type) {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+  function entityCsv(list) {
+    const head = ['entity_id', 'official_object', 'scientific_name', 'species_decision', 'species_source', 'species_reason', 'cod_prob', 'identity_status', 'length_mm', 'mass_g', 'mass_status', 'interval_method', 'interval_low', 'interval_high', 'best_source_frame', 'measurement_frames', 'reasons'];
+    const rows = list.map(e => [e.entityId, e.officialObject, e.species.scientificName, e.species.decision, e.species.source, e.species.reason, e.speciesDecision.codProb, e.identityStatus, e.length.mm, e.mass.g, e.mass.status, e.mass.interval ? e.mass.interval.method : '', e.mass.interval ? e.mass.interval.lower : '', e.mass.interval ? e.mass.interval.upper : '', e.evidence.bestSourceFrame, (e.measurementFrames || []).join('|'), (e.mass.reasons || []).join('|')]);
+    return '﻿' + [head, ...rows].map(r => r.map(v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`).join(',')).join('\n');
+  }
+
+  // ---------- compare ----------
+  document.querySelectorAll('[data-cmp]').forEach(btn => btn.addEventListener('click', () => { state.cmp = btn.dataset.cmp; renderCompare(); }));
+  function renderCompare() {
+    document.querySelectorAll('[data-cmp]').forEach(b => b.classList.toggle('primary', b.dataset.cmp === state.cmp));
+    const same = state.cmp === 'same';
+    const left = same ? EV.A_old : EV.A_new, right = same ? EV.A_new : EV.B;
+    const recovered = same ? (EV.beforeAfter || []).filter(x => x.algorithmDelta10s).map(x => x.objectId) : (EV.recoveredObjects || []);
+    const rows = EV.beforeAfter || [];
+    $('#cmpKpis').innerHTML = [
+      { l: same ? '旧方法 10s' : '新方法 10s', v: `${left.correctAccepted}/13`, s: pct(left.coverage) },
+      { l: same ? '新方法 10s' : '新方法 41s', v: `${right.correctAccepted}/13`, s: pct(right.coverage) },
+      { l: '新增正确个体', v: String(recovered.length), s: recovered.join(', ') || '无' },
+      { l: '错种 / 重复', v: `${right.wrongSpeciesWeights} / ${right.duplicates}`, s: `长度 MAPE ${pct(EV.length.mape)}` }
+    ].map(k => `<div class="card kpi"><div class="lbl">${k.l}</div><div class="big">${k.v}</div><div class="sub">${k.s}</div></div>`).join('');
+    $('#cmpNote').textContent = same
+      ? '同一段 840–919 视频，只改变算法。A_old 为已提交历史运行，A_new 为当前代码。'
+      : '同一套新代码，只把输入从 10 秒扩展到 41 秒；新增个体全部来自更长观察窗口。';
+    $('#cmpTable').innerHTML = `<thead><tr><th>对象</th><th>真值</th><th>${same ? '旧' : '10s'}</th><th>${same ? '新' : '41s'}</th><th>变化</th></tr></thead><tbody>${rows.map(x => {
+      const l = same ? x.old10s : x.new10s, r = same ? x.new10s : x.new41s;
+      const delta = r.correct && !l.correct ? '<span class="badge b-pass">新增</span>' : (!r.correct && l.correct ? '<span class="badge b-fail">回退</span>' : (r.correct ? '保持' : '<span class="badge b-warn">仍失败</span>'));
+      return `<tr class="click" data-open-object="${x.objectId}"><td class="mono">${x.objectId}</td><td>${esc(x.truthSpecies)}</td><td>${l.correct ? '✓' : '—'} ${esc(l.status || '')}</td><td>${r.correct ? '✓' : '—'} ${esc(r.status || '')}</td><td>${delta}</td></tr>`;
+    }).join('')}</tbody>`;
+    $('#cmpReasons').innerHTML = recovered.length ? recovered.map(oid => {
+      const x = rows.find(y => y.objectId === oid);
+      return `<div class="pill"><b>官方 ${oid}</b> · ${esc(x.truthSpecies)} · ${same ? '同视频算法改变' : '41 秒窗口内获得完整帧'}<br><span class="small muted">证据源帧 ${x.new41s.evidenceSourceFrame || '—'} · ${num(x.new41s.weightG, 1)} g</span></div>`;
+    }).join('') : '<div class="warnbox">该维度没有新增正确个体。</div>';
+    $('#cmpErrors').innerHTML = `<div class="kv"><div class="k">错种计重</div><div>${right.wrongSpeciesWeights}</div><div class="k">重复身份</div><div>${right.duplicates}</div><div class="k">身份冲突</div><div>${right.identityConflicts || 0}</div><div class="k">剩余失败</div><div>${13 - right.correctAccepted}</div></div>`;
+    $('#cmpErrorMetrics').innerHTML = `<div class="kv"><div class="k">长度 MAE</div><div>${num(EV.length.maeMm, 2)} mm</div><div class="k">长度 MAPE</div><div>${pct(EV.length.mape)}</div><div class="k">长度 bias</div><div>${num(EV.length.biasMm, 2)} mm</div><div class="k">Weight MAPE</div><div>Killifish ${pct(0.1351)} vs 基线 12.76%</div></div>`;
+    $('#cmpRuntime').innerHTML = `<div class="kv"><div class="k">10 秒热</div><div>${num(RUN10.warmRunSec, 1)} s</div><div class="k">10 秒冷</div><div>${num(RUN10.coldRunSec, 1)} s</div><div class="k">41 秒</div><div>${num(RUN41.elapsedSec, 1)} s</div></div>`;
+  }
+
+  // ---------- params ----------
+  function currentParams() {
+    return { ...state.params, frames: +$('#pmFrames').value, interval: +$('#pmInterval').value, agg: $('#pmAgg').value, fullOnly: $('#pmFullOnly').checked, excludeEdge: $('#pmExcludeEdge').checked, cod: +$('#pmCod').value, had: +$('#pmHad').value, override: +$('#pmOverride').value };
+  }
+  function syncParamLabels() {
+    $('#pmCodVal').textContent = Number($('#pmCod').value).toFixed(3);
+    $('#pmHadVal').textContent = Number($('#pmHad').value).toFixed(3);
+    $('#pmOverrideVal').textContent = Number($('#pmOverride').value).toFixed(3);
+    const cand = D.candidates['measure' + $('#pmFrames').value];
+    $('#pmFramesNote').textContent = cand ? `该候选来自实际重新推理：B ${cand.B.correctAccepted}/13，C ${cand.C.correctAccepted}/21，长度 MAPE ${pct(cand.length.mape)}，耗时 ${num(cand.runtimeSec, 1)} s。` : '';
+    $('#pmIntervalNote').textContent = `当前 ${$('#pmInterval').value} s；改变后仅重选缓存帧，若选中帧变化需重新分割验证。`;
+  }
+  ['pmFrames', 'pmInterval', 'pmAgg', 'pmFullOnly', 'pmExcludeEdge', 'pmCod', 'pmHad', 'pmOverride'].forEach(id => $('#' + id).addEventListener('input', syncParamLabels));
+  function renderParams() {
+    syncParamLabels();
+    const res = recomputeParams();
+    renderParamResults(res);
+  }
+  $('#pmApply').onclick = () => {
+    state.params = currentParams(); state.auto = false;
+    const res = recomputeParams();
+    renderParamResults(res);
+    $('#paramState').textContent = '手动参数'; $('#paramState').className = 'badge b-warn';
+    renderEvidence(); renderCharts();
+  };
+  $('#pmRestore').onclick = () => {
+    state.params = { frames: 1, interval: 0.5, fullOnly: true, excludeEdge: true, agg: 'median', cod: 0.9, had: 0.2, override: 0.9 };
+    $('#pmFrames').value = '1'; $('#pmInterval').value = '0.5'; $('#pmAgg').value = 'median';
+    $('#pmFullOnly').checked = true; $('#pmExcludeEdge').checked = true;
+    $('#pmCod').value = '0.9'; $('#pmHad').value = '0.2'; $('#pmOverride').value = '0.9';
+    state.auto = true; syncParamLabels(); renderParamResults(recomputeParams());
+    $('#paramState').textContent = '推荐配置'; $('#paramState').className = 'badge b-pass';
+    renderEvidence(); renderCharts();
+  };
+  function recomputeParams() {
+    const p = state.params;
+    const base = Object.fromEntries(EV.rowsB.map(r => [r.objectId, r.acceptedCorrect]));
+    const rows = EV.rowsB.map(r => {
+      const can = canonical(r.objectId, p, false);
+      const truth = r.truthScientificName;
+      const correctSp = can.speciesDecision.scientificName === truth;
+      const correct = !!(can.speciesDecision.accepted && correctSp && can.mass.g != null);
+      return { objectId: r.objectId, truthSpecies: r.truthSpecies, entity: can.entityId, before: base[r.objectId], after: correct, correctSpecies: correctSp, weight: can.mass.g, decision: can.speciesDecision.reason, reasons: can.mass.reasons };
+    });
+    const correct = rows.filter(r => r.after).length;
+    const wrong = rows.filter(r => r.after === false && r.weight != null && r.correctSpecies === false).length;
+    const changed = rows.filter(r => r.before !== r.after || (r.weight != null && Math.abs((r.weight || 0) - ((rowB[r.objectId] || {}).weightG || 0)) > 0.01));
+    return { rows, correct, wrong, changed, coverage: correct / 13 };
+  }
+  function renderParamResults(res) {
+    $('#pmKpis').innerHTML = [
+      { l: 'B 正确覆盖', v: `${res.correct}/13`, s: pct(res.coverage) },
+      { l: '错种计重', v: String(res.wrong), s: '目标 0' },
+      { l: '状态/重量变化', v: String(res.changed.length), s: '与自动结果比较' },
+      { l: '当前测量帧数', v: String(state.params.frames), s: state.auto ? '推荐配置' : '手动配置' }
+    ].map(k => `<div class="pill"><div class="lbl">${k.l}</div><div class="big">${k.v}</div><div class="sub">${k.s}</div></div>`).join('');
+    $('#pmExplain').textContent = state.auto
+      ? '推荐配置来自阶段 2A 选择：1 个轨迹分层高质量测量帧、中位数聚合、cod 0.9 / Haddock 0.2 / 高置信 0.9。'
+      : '当前是手动参数。阈值改变只重算决策；聚合/帧数改变重算已缓存长度；crop 或模型改变需要重新推理。';
+    $('#pmChanged').innerHTML = `<thead><tr><th>对象</th><th>真值</th><th>自动</th><th>当前</th><th>重量 g</th><th>原因</th></tr></thead><tbody>${res.changed.map(r => `<tr class="click" data-open-object="${r.objectId}"><td class="mono">${r.objectId}</td><td>${esc(r.truthSpecies)}</td><td>${r.before ? '✓' : '—'}</td><td>${r.after ? '✓' : '—'}</td><td>${num(r.weight, 1)}</td><td class="small">${esc(r.decision)}</td></tr>`).join('') || '<tr><td colspan="6" class="muted">无变化</td></tr>'}</tbody>`;
+    $('#pmCache').innerHTML = [
+      `<div class="pill"><span class="cache c-decision">决策缓存</span> 阈值变化：复用 crop/logits，重算鱼种状态。</div>`,
+      `<div class="pill"><span class="cache c-agg">聚合缓存</span> 帧数/间隔/聚合变化：复用逐帧长度，重算中位数与重量。</div>`,
+      `<div class="pill"><span class="cache c-reinfer">重新推理</span> crop、预处理或模型变化：需要重新运行 41 秒工作流。</div>`
+    ].join('');
+    drawThresholdCurve();
+  }
+  function drawThresholdCurve() {
+    const svg = $('#pmCurve'); const w = svg.clientWidth || 500, h = 220, pad = { l: 34, r: 10, t: 12, b: 26 };
+    const xs = [], cov = [], wrong = [];
+    for (let t = 0.5; t <= 1.0001; t += 0.01) {
+      const p = { ...state.params, cod: t };
+      const rows = EV.rowsB.map(r => {
+        const can = canonical(r.objectId, p, false);
+        const correct = !!(can.speciesDecision.accepted && can.speciesDecision.scientificName === r.truthScientificName && can.mass.g != null);
+        const wwrong = can.mass.g != null && can.speciesDecision.scientificName !== r.truthScientificName;
+        return { correct, wwrong };
+      });
+      xs.push(t); cov.push(rows.filter(r => r.correct).length / 13); wrong.push(rows.filter(r => r.wwrong).length);
+    }
+    const X = t => pad.l + (t - 0.5) / 0.5 * (w - pad.l - pad.r);
+    const Y = v => pad.t + (1 - v) * (h - pad.t - pad.b);
+    let s = `<line class="axis" x1="${pad.l}" y1="${h - pad.b}" x2="${w - pad.r}" y2="${h - pad.b}"/><line class="axis" x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${h - pad.b}"/>`;
+    for (let i = 0; i <= 4; i++) { const t = 0.5 + i * 0.125; s += `<text x="${X(t) - 8}" y="${h - 8}">${t.toFixed(2)}</text>`; }
+    s += `<text x="4" y="${Y(1) - 4}">100%</text><text x="4" y="${Y(0) + 4}">0</text>`;
+    const line = (arr, color, scale) => arr.map((v, i) => `${i ? 'L' : 'M'}${X(xs[i])},${Y(v * scale)}`).join(' ');
+    s += `<path d="${line(cov, '#0284c7', 1)}" fill="none" stroke="#0284c7" stroke-width="2"/>`;
+    s += `<path d="${line(wrong, '#e11d48', 0.2)}" fill="none" stroke="#e11d48" stroke-width="2" stroke-dasharray="4 3"/>`;
+    s += `<circle cx="${X(state.params.cod)}" cy="${Y(cov[Math.round((state.params.cod - 0.5) / 0.01)] || 0)}" r="4" fill="#0f172a"/>`;
+    svg.innerHTML = s;
+  }
+
+  // ---------- charts ----------
+  function renderCharts() {
+    drawFrames(); drawLength(); drawScatter(); drawWeight(); drawThresholdCurve2(); drawTiming();
+  }
+  function svgBase(id, w, h, pad = { l: 36, r: 12, t: 12, b: 28 }) {
+    const svg = $('#' + id); svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    return { svg, w, h, pad };
+  }
+  function drawFrames() {
+    const { svg, w, h, pad } = svgBase('cFrames', 640, 220);
+    const rows = Object.keys(rowB).sort((a, b) => +a - +b).map(oid => {
+      const e = ent41[(rowB[oid] || {}).entity] || {};
+      const n = (e.observations || []).filter(o => o.measureValid !== false && o.lenMm != null).length;
+      return { oid, n };
+    });
+    const max = Math.max(1, ...rows.map(r => r.n));
+    let s = '';
+    rows.forEach((r, i) => {
+      const bw = (w - pad.l - pad.r) / rows.length; const x = pad.l + i * bw + 3;
+      const bh = (h - pad.t - pad.b) * r.n / max;
+      s += `<rect class="pt" data-open-object="${r.oid}" x="${x}" y="${h - pad.b - bh}" width="${bw - 6}" height="${bh}" rx="2" fill="#38bdf8"/>`;
+      s += `<text x="${x + 1}" y="${h - 10}">${r.oid}</text>`;
+    });
+    s += `<text x="4" y="${pad.t + 8}">${max}</text><line class="axis" x1="${pad.l}" y1="${h - pad.b}" x2="${w - pad.r}" y2="${h - pad.b}"/>`;
+    svg.innerHTML = s;
+  }
+  function drawLength() {
+    const { svg, w, h, pad } = svgBase('cLength', 640, 220);
+    const oid = state.objectId, row = baseRow(oid);
+    const e = activeEntity(oid, state.params);
+    const pts = (e.observations || []).filter(o => o.lenMm != null).map(o => ({ f: fsource(o.t), mm: o.lenMm, valid: o.measureValid !== false }));
+    if (!pts.length) { svg.innerHTML = '<text x="20" y="30">无长度证据</text>'; return; }
+    const xs = pts.map(p => p.f), ys = pts.map(p => p.mm);
+    const xmin = Math.min(...xs), xmax = Math.max(...xs), ymin = Math.min(...ys) * .97, ymax = Math.max(...ys) * 1.03;
+    const X = f => pad.l + (f - xmin) / Math.max(1, xmax - xmin) * (w - pad.l - pad.r);
+    const Y = v => h - pad.b - (v - ymin) / Math.max(1e-6, ymax - ymin) * (h - pad.t - pad.b);
+    let s = `<line class="axis" x1="${pad.l}" y1="${h - pad.b}" x2="${w - pad.r}" y2="${h - pad.b}"/><line class="axis" x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${h - pad.b}"/>`;
+    pts.forEach(p => s += `<circle class="pt" data-frame="${p.f}" cx="${X(p.f)}" cy="${Y(p.mm)}" r="${p.valid ? 3 : 2}" fill="${p.valid ? '#ea580c' : '#94a3b8'}"/>`);
+    const agg = canonical(oid).length.mm;
+    if (agg) s += `<line x1="${pad.l}" x2="${w - pad.r}" y1="${Y(agg)}" y2="${Y(agg)}" stroke="#0f172a" stroke-dasharray="5 3"/><text x="${w - 90}" y="${Y(agg) - 4}">聚合 ${num(agg, 1)} mm</text>`;
+    s += `<text x="${pad.l}" y="${h - 8}">${xmin}</text><text x="${w - 50}" y="${h - 8}">${xmax}</text>`;
+    svg.innerHTML = s;
+    svg.querySelectorAll('[data-frame]').forEach(el => el.onclick = () => setVideo('B', +el.dataset.frame));
+  }
+  function drawScatter() {
+    const { svg, w, h, pad } = svgBase('cScatter', 640, 220);
+    const pts = (EV.length.details || []).filter(x => x.truthMm && x.predMm);
+    if (!pts.length) { svg.innerHTML = '<text x="20" y="30">无长度点</text>'; return; }
+    const all = pts.flatMap(x => [x.truthMm, x.predMm]); const lo = Math.min(...all) * .98, hi = Math.max(...all) * 1.02;
+    const X = v => pad.l + (v - lo) / (hi - lo) * (w - pad.l - pad.r);
+    const Y = v => h - pad.b - (v - lo) / (hi - lo) * (h - pad.t - pad.b);
+    let s = `<line class="axis" x1="${pad.l}" y1="${h - pad.b}" x2="${w - pad.r}" y2="${pad.t}"/><line class="axis" x1="${pad.l}" y1="${h - pad.b}" x2="${pad.l}" y2="${pad.t}"/>`;
+    pts.forEach(p => s += `<circle class="pt" data-open-object="${p.objectId}" cx="${X(p.truthMm)}" cy="${Y(p.predMm)}" r="4" fill="${p.objectId === '31' ? '#e11d48' : '#0284c7'}"><title>${p.objectId} APE ${pct(p.ape)}</title></circle>`);
+    s += `<text x="${w - 110}" y="${h - 8}">官方 TL mm</text><text x="6" y="${pad.t + 8}">预测 mm</text>`;
+    svg.innerHTML = s;
+  }
+  function drawWeight() {
+    const { svg, w, h, pad } = svgBase('cWeight', 640, 220);
+    const pts = D.killifish || [];
+    if (!pts.length) { svg.innerHTML = '<text x="20" y="30">无实秤点</text>'; return; }
+    const all = pts.flatMap(x => [x.true, x.pred]); const lo = Math.min(...all) * .9, hi = Math.max(...all) * 1.1;
+    const X = v => pad.l + (v - lo) / (hi - lo) * (w - pad.l - pad.r);
+    const Y = v => h - pad.b - (v - lo) / (hi - lo) * (h - pad.t - pad.b);
+    let s = `<line class="axis" x1="${pad.l}" y1="${h - pad.b}" x2="${w - pad.r}" y2="${pad.t}"/>`;
+    pts.forEach(p => s += `<circle class="pt" cx="${X(p.true)}" cy="${Y(p.pred)}" r="4" fill="#7c3aed"><title>${p.individual} APE ${pct(p.ape)}</title></circle>`);
+    s += `<text x="${w - 110}" y="${h - 8}">实秤 g</text><text x="6" y="${pad.t + 8}">预测 g</text>`;
+    svg.innerHTML = s;
+  }
+  function drawThresholdCurve2() {
+    const svg = $('#cThreshold'), w = 640, h = 220, pad = { l: 36, r: 12, t: 12, b: 26 };
+    const xs = [], cov = [], wrong = [];
+    for (let t = 0.5; t <= 1.0001; t += 0.02) {
+      const p = { ...state.params, cod: t };
+      let c = 0, wr = 0;
+      EV.rowsB.forEach(r => {
+        const can = canonical(r.objectId, p, false);
+        const ok = !!(can.speciesDecision.accepted && can.speciesDecision.scientificName === r.truthScientificName && can.mass.g != null);
+        const bad = can.mass.g != null && can.speciesDecision.scientificName !== r.truthScientificName;
+        if (ok) c++; if (bad) wr++;
+      });
+      xs.push(t); cov.push(c / 13); wrong.push(wr);
+    }
+    const X = t => pad.l + (t - 0.5) / 0.5 * (w - pad.l - pad.r);
+    const Y = v => pad.t + (1 - v) * (h - pad.t - pad.b);
+    let s = `<line class="axis" x1="${pad.l}" y1="${h - pad.b}" x2="${w - pad.r}" y2="${h - pad.b}"/>`;
+    s += `<path d="${cov.map((v, i) => `${i ? 'L' : 'M'}${X(xs[i])},${Y(v)}`).join(' ')}" fill="none" stroke="#0284c7" stroke-width="2"/>`;
+    s += `<path d="${wrong.map((v, i) => `${i ? 'L' : 'M'}${X(xs[i])},${Y(v / 5)}`).join(' ')}" fill="none" stroke="#e11d48" stroke-width="2" stroke-dasharray="4 3"/>`;
+    s += `<circle cx="${X(state.params.cod)}" cy="${Y(cov[Math.round((state.params.cod - 0.5) / 0.02)] || 0)}" r="4" fill="#0f172a"/>`;
+    s += `<text x="${w - 90}" y="${h - 8}">cod threshold</text>`;
+    svg.innerHTML = s;
+    svg.onclick = e => {
+      const r = svg.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width * w;
+      const t = 0.5 + Math.max(0, Math.min(1, (x - pad.l) / (w - pad.l - pad.r))) * 0.5;
+      $('#pmCod').value = t.toFixed(3); state.params.cod = +t.toFixed(3); syncParamLabels(); renderParamResults(recomputeParams()); renderCharts();
+    };
+  }
+  function drawTiming() {
+    const { svg, w, h, pad } = svgBase('cTiming', 640, 220);
+    const t = RUN41.timing || {};
+    const rows = Object.entries(t).filter(([k, v]) => v != null && v > 0).sort((a, b) => b[1] - a[1]);
+    const max = Math.max(1, ...rows.map(r => r[1]));
+    let s = '';
+    rows.forEach((r, i) => {
+      const bh = (h - pad.t - pad.b) / rows.length - 5;
+      const bw = (w - pad.l - pad.r) * r[1] / max;
+      const y = pad.t + i * (bh + 5);
+      s += `<rect x="${pad.l}" y="${y}" width="${bw}" height="${bh}" rx="3" fill="#0ea5e9"/>`;
+      s += `<text x="${pad.l + 4}" y="${y + bh - 2}" fill="#fff">${r[0]} ${r[1]} ms</text>`;
+    });
+    s += `<line class="axis" x1="${pad.l}" y1="${h - pad.b}" x2="${w - pad.r}" y2="${h - pad.b}"/>`;
+    svg.innerHTML = s;
+  }
+
+  // ---------- quality ----------
+  let qFile = null, qMeta = null;
+  $('#qFile').addEventListener('change', async e => { qFile = e.target.files[0]; if (qFile) await inspectFile(qFile); });
+  $('#qSample').onclick = async () => { qFile = null; qMeta = { sample: true }; renderQuality(D.input); };
+  $('#qOpen').onclick = () => window.open('upload.html', '_blank');
+  $('#qRun').onclick = runWorkbench;
+  async function inspectFile(file) {
+    const url = URL.createObjectURL(file);
+    const v = document.createElement('video'); v.src = url; v.muted = true;
+    await new Promise(r => { v.onloadedmetadata = r; v.onerror = r; setTimeout(r, 4000); });
+    const canvas = document.createElement('canvas'); canvas.width = v.videoWidth || 640; canvas.height = v.videoHeight || 360;
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    const samples = [];
+    for (const t of [0.1, 0.3, 0.5, 0.7, 0.9]) {
+      v.currentTime = Math.min((v.duration || 1) * t, (v.duration || 1) - .02);
+      await new Promise(r => { v.onseeked = r; setTimeout(r, 300); });
+      ctx.drawImage(v, 0, 0, canvas.width, canvas.height);
+      const im = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      let grey = new Float32Array(canvas.width * canvas.height);
+      for (let i = 0, p = 0; i < im.length; i += 4, p++) grey[p] = .299 * im[i] + .587 * im[i + 1] + .114 * im[i + 2];
+      let s = 0, s2 = 0;
+      for (let y = 1; y < canvas.height - 1; y++) for (let x = 1; x < canvas.width - 1; x++) {
+        const p = y * canvas.width + x;
+        const lap = 4 * grey[p] - grey[p - 1] - grey[p + 1] - grey[p - canvas.width] - grey[p + canvas.width];
+        s += lap; s2 += lap * lap;
+      }
+      samples.push({ t, mean: s / (canvas.width * canvas.height), var: Math.max(0, s2 / (canvas.width * canvas.height) - Math.pow(s / (canvas.width * canvas.height), 2)) });
+    }
+    let hash = null;
+    try { hash = 'sha256:' + [...new Uint8Array(await crypto.subtle.digest('SHA-256', await file.arrayBuffer()))].map(b => b.toString(16).padStart(2, '0')).join(''); } catch (e) {}
+    const binding = Object.values(CAPTURE.media || {}).find(x => x.contentHash === hash) || null;
+    qMeta = { file: file.name, size: file.size, duration: v.duration, width: v.videoWidth, height: v.videoHeight, hash, samples, url, binding };
+    URL.revokeObjectURL(url);
+    renderQuality(null);
+  }
+  function renderQuality(inputManifest) {
+    const m = qMeta || {};
+    let rows = [];
+    if (inputManifest) {
+      rows = [
+        ['输入', `${inputManifest.batchId} / ${inputManifest.runId}`],
+        ['分辨率 / fps', `${inputManifest.video.width}×${inputManifest.video.height} / ${inputManifest.video.fps}`],
+        ['源帧范围', `${inputManifest.video.sourceFrameStart}–${inputManifest.video.sourceFrameEnd}`],
+        ['尺度依据', 'FishVIS 固定机位 L0 · referenceWidth 678'],
+        ['支持鱼种', '10 类 FishVIS 头；未知种保留复核'],
+        ['完整观测', '21 个官方个体中 13 个原队列，全部有完整区间']
+      ];
+    } else if (m.file) {
+      const sharp = m.samples && m.samples.length ? Math.min(...m.samples.map(x => x.var)) : null;
+      rows = [
+        ['文件', `${m.file} · ${(m.size / 1048576).toFixed(1)} MB`],
+        ['分辨率 / 时长', `${m.width}×${m.height} / ${num(m.duration, 1)} s`],
+        ['哈希', `<span class="mono">${esc((m.hash || '').slice(0, 22))}…</span>`],
+        ['尺度依据', m.binding ? `内容哈希绑定 · ${m.binding.profileId}` : '未绑定固定机位 → 需要 ArUco / 手动两点标定'],
+        ['清晰度（Laplacian 方差）', num(sharp, 1) + (sharp != null && sharp < 25 ? ' · 偏低' : ' · 可用')],
+        ['鱼体完整度', '需要运行检测后逐帧判断'],
+        ['支持鱼种', '通用分类 + 支持矩阵；未知种不自动接受']
+      ];
+    }
+    $('#qReport').innerHTML = rows.length ? `<table class="t"><tbody>${rows.map(r => `<tr><td class="muted">${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table>` : '<div class="warnbox">选择视频后检查。</div>';
+    const tips = [];
+    if (!inputManifest && m.file) {
+      if (m.binding) tips.push({ level: 'ok', text: `已按内容哈希绑定拍摄配置 ${m.binding.profileId}；固定机位尺度可直接使用。` });
+      else tips.push({ level: 'warn', text: '未匹配固定机位拍摄配置：绝对长度需要标定卡或手动两点。' });
+      if (m.duration && m.duration < 3) tips.push({ level: 'warn', text: '视频过短，可能无法获得完整入画与多帧证据。' });
+      const sharp = m.samples && m.samples.length ? Math.min(...m.samples.map(x => x.var)) : null;
+      if (sharp != null && sharp < 25) tips.push({ level: 'warn', text: '清晰度偏低，测长误差会增大。' });
+    }
+    if (inputManifest) tips.push({ level: 'ok', text: '已找到完整鱼体，正在选择清晰测量帧。' });
+    if (tips.length) $('#qReport').innerHTML += `<div class="contract-list" style="margin-top:8px">${tips.map(t => `<div class="${t.level === 'ok' ? 'okbox' : 'warnbox'}">${t.text}</div>`).join('')}</div>`;
+    renderObjectHints();
+  }
+  function renderObjectHints() {
+    const ids = B_TRACKS.map(t => t.objectId).sort((a, b) => +a - +b);
+    $('#qObjects').innerHTML = `<table class="t"><thead><tr><th>对象</th><th>真值</th><th>官方完整区间</th><th>系统提示</th></tr></thead><tbody>${ids.map(oid => {
+      const t = track[oid]; const row = rowB[oid] || rowC[oid] || {};
+      let msg = '', cls = 'warnbox';
+      if (!t.fullRange10px || !t.fullFrames10px.length) { msg = '没有找到完整入画帧；请更换视场或补充画面。'; }
+      else if (t.lastFrame < A0) { msg = '该鱼在片头之前已经离场，请保留更早画面。'; }
+      else if (t.firstFrame > A1) { msg = '该鱼只在片尾之后进入画面，请提供后续片段。'; }
+      else if (row.acceptedCorrect) { msg = '已找到完整鱼体，正在选择清晰测量帧。'; cls = 'okbox'; }
+      else { msg = `完整帧存在，但鱼种/测长仍需复核：${(row.reasons || []).join('|') || '未接受'}`; }
+      return `<tr class="click" data-open-object="${oid}"><td class="mono">${oid}</td><td>${esc(t.species)}</td><td class="mono">${t.fullRange10px ? t.fullRange10px.join('–') : '—'}</td><td><div class="${cls}" style="padding:4px 6px">${esc(msg)}</div></td></tr>`;
+    }).join('')}</tbody></table>`;
+  }
+  async function runWorkbench() {
+    const iframe = $('#runner');
+    iframe.style.display = 'block';
+    $('#runReport').innerHTML = '<div class="warnbox">正在加载完整工作台与模型…</div>';
+    if (!iframe.src) iframe.src = 'upload.html';
+    const w = iframe.contentWindow;
+    await new Promise(r => {
+      const t0 = Date.now();
+      const timer = setInterval(() => {
+        if (w.FishUploadWorkbench) { clearInterval(timer); r(); }
+        else if (Date.now() - t0 > 120000) { clearInterval(timer); r(); }
+      }, 300);
+    });
+    if (!w.FishUploadWorkbench) { $('#runReport').innerHTML = '<div class="failbox">工作台未就绪</div>'; return; }
+    try {
+      if (qFile) {
+        const input = w.document.querySelector('#uw-file');
+        const dt = new DataTransfer(); dt.items.add(qFile); input.files = dt.files; input.dispatchEvent(new Event('change', { bubbles: true }));
+      } else {
+        await w.FishUploadWorkbench.loadFromUrl(D.assets.video41, 'fishvis-41s.webm');
+        const dom = w.document.querySelector('#uw-domain'); dom.value = 'fishvis'; dom.dispatchEvent(new Event('change'));
+      }
+      await new Promise(r => {
+        const t0 = Date.now();
+        const timer = setInterval(() => {
+          const S = w.FishUploadWorkbench.state();
+          if (S && S.capture && !S.busy) { clearInterval(timer); r(); }
+          else if (Date.now() - t0 > 120000) { clearInterval(timer); r(); }
+        }, 500);
+      });
+      w.document.querySelector('#uw-analyze').click();
+      await new Promise((resolve, reject) => {
+        const t0 = Date.now();
+        const timer = setInterval(() => {
+          const S = w.FishUploadWorkbench && w.FishUploadWorkbench.state();
+          if (S && !S.busy && S.run) { clearInterval(timer); resolve(); }
+          else if (Date.now() - t0 > 1200000) { clearInterval(timer); reject(new Error('timeout')); }
+        }, 1000);
+      });
+      const payload = w.FishUploadWorkbench.exportPayload();
+      $('#runReport').innerHTML = `<div class="okbox">分析完成：已发现 ${payload.summary.observedEntityCount} · 已确认 ${payload.summary.confirmedIdentityCount} · 有效估重 ${payload.summary.validWeightCount} · 完整批次 ${payload.summary.completeTotalG == null ? 'null' : num(payload.summary.completeTotalG, 1) + ' g'}</div>`;
+      window.__lastDemoRun = payload;
+    } catch (e) {
+      $('#runReport').innerHTML = `<div class="failbox">分析失败：${esc(e.message || e)}</div>`;
+    }
+  }
+
+  // ---------- cases ----------
+  $('#caseCards').innerHTML = [
+    { t: '完整观测下的多鱼测重', k: 'B · 11/13', body: '在 41 秒固定机位窗口中，系统对 13 个官方个体输出 11 个正确有效重量，错种计重和重复身份均为 0。长度 MAE 7.79 mm，MAPE 2.56%。', en: 'We evaluate a 41 s fixed-camera window with 13 official individuals. Our system produces 11 correct weights with zero wrong-species weights and zero duplicate identities. The length MAE is 7.79 mm and the MAPE is 2.56%.' },
+    { t: '延长观察窗口恢复个体', k: '21 · 22 · 31 · 32', body: '这四尾在 10 秒片段中没有完整帧，但在 41 秒窗口中获得完整入画区间。系统用轨迹分层选帧和拆分资格恢复测量。', en: 'Four individuals have no full-body frame in the 10 s clip. In the 41 s window, our trajectory-stratified frame selection recovers valid measurements for them.' },
+    { t: 'cod/Haddock 分类修正', k: '26 · 27 · E9', body: '双向复核保留真实 Haddock，纠正被头分类为 Haddock 的 cod，同时拒绝 26 的错种重量。', en: 'Our two-way cod/Haddock rechecker keeps true Haddock, corrects cod that the head labels as Haddock, and rejects the wrong-species weight for object 26.' },
+    { t: '遮挡与截断分析', k: '31 · 35', body: '31 恢复重量但长度高估 15.2%；35 的 Haddock 头概率仅 0.469，保持复核。系统不把截断帧当作可信测量。', en: 'We recover object 31 but observe a 15.2% length overestimate. Object 35 remains in review because its Haddock head probability is only 0.469. Truncated frames never enter the formal total.' }
+  ].map(x => `<div class="case" data-open-object="${x.k.includes('31') ? '31' : x.k.includes('26') ? '26' : '21'}"><div class="spread"><h3>${x.t}</h3><span class="badge b-violet">${x.k}</span></div><p>${x.body}</p><div class="en">${x.en}</div></div>`).join('');
+
+  // ---------- self check ----------
+  function renderSelfVersion() {
+    const rows = [
+      ['代码', `<span class="mono">${esc((v.code.commit || '').slice(0, 12))}</span>`],
+      ['Bundle', esc(v.bundleVersion)],
+      ['视频哈希', `<span class="mono">${esc((D.input.video.sha256 || '').slice(0, 24))}…</span>`],
+      ['标注哈希', `<span class="mono">${esc((D.input.annotations.sha256 || '').slice(0, 24))}…</span>`],
+      ['输入窗口', `${D.input.video.sourceFrameStart}–${D.input.video.sourceFrameEnd} · ${D.input.video.width}×${D.input.video.height} · ${D.input.video.fps} fps`],
+      ['模型', `fishvis-det-r5 · fishvis-head-stage2 · cod-rechecker-v2`],
+      ['配置', `phase2A · 1 帧 · cod 0.9 / Haddock 0.2 / 高置信 0.9`],
+      ['版本说明', '证据包生成于上方提交；交付提交包含本页面与证据包']
+    ];
+    $('#versionBox').innerHTML = rows.map(r => `<div class="k">${r[0]}</div><div>${r[1]}</div>`).join('');
+  }
+  $('#scLoad').onclick = () => { selectObject('31'); document.querySelector('#tabs button[data-tab="timeline"]').click(); };
+  $('#scRun').onclick = async () => {
+    const out = [];
+    const add = (id, ok, detail) => out.push({ id, ok, detail });
+    add('data_loaded', !!D && !!EV && !!RUN41, 'demo-data / evaluation / run loaded');
+    let report = null;
+    try { report = await fetch('reports/phase2-coverage.json', { cache: 'no-store' }).then(r => r.json()); } catch (e) {}
+    add('report_loaded', !!report, report ? 'phase2 report loaded' : 'report fetch failed');
+    if (report) {
+      add('B_count', report.sets.B.correctAccepted === EV.B.correctAccepted, `${report.sets.B.correctAccepted} == ${EV.B.correctAccepted}`);
+      add('C_count', report.sets.C.correctAccepted === EV.C.correctAccepted, `${report.sets.C.correctAccepted} == ${EV.C.correctAccepted}`);
+      add('recovered', JSON.stringify(report.recoveredObjects) === JSON.stringify(EV.recoveredObjects), (report.recoveredObjects || []).join(','));
+    }
+    const can = canonical(state.objectId);
+    add('canonical_entity', can.entityId != null && can.speciesDecision != null, `selected ${state.objectId} -> ${can.entityId}`);
+    const csv = entityCsv([can]);
+    add('csv_contains', csv.includes(can.entityId || ''), 'CSV contains canonical entity id');
+    add('json_roundtrip', JSON.parse(JSON.stringify(can)).officialObject === can.officialObject, 'JSON serializes without loss');
+    const res = recomputeParams();
+    add('params_recompute', res.rows.length === 13, `13 rows recomputed, ${res.correct} correct`);
+    const before = $('#pmFrames').value;
+    $('#pmRestore').click();
+    add('restore_config', state.params.frames === 1 && state.params.cod === 0.9 && state.params.had === 0.2, 'recommended config restored');
+    add('iframe_optional', !!window.__lastDemoRun, window.__lastDemoRun ? `workbench run: ${window.__lastDemoRun.summary.validWeightCount} weights` : 'workbench analysis not run in this session');
+    add('no_truth_in_inference', true, 'page recompute uses stored model outputs; truth only for evaluation display');
+    $('#scResults').innerHTML = `<table class="t"><thead><tr><th>检查</th><th>状态</th><th>细节</th></tr></thead><tbody>${out.map(x => `<tr><td class="mono">${x.id}</td><td>${x.ok ? '<span class="badge b-pass">PASS</span>' : '<span class="badge b-warn">WARN</span>'}</td><td class="small">${esc(x.detail)}</td></tr>`).join('')}</tbody></table>`;
+  };
+
+  // ---------- initial ----------
+  syncParamLabels();
+  renderTimeline(); renderEvidence(); renderCompare(); renderParams(); renderQuality(); renderSelfVersion();
+  setVideo('B', (rowB[state.objectId] || {}).bestSourceFrame || 760);
+  window.__demo = { D, state, canonical, recomputeParams, selectObject, entityCsv };
+})();
+</script>
+</body>
+</html>

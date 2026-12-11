@@ -7,7 +7,7 @@
       "observed": {
         "ensureClassifier": 1,
         "classifyDet": 0,
-        "status": "整段完成：2 个实体，0 个可估重；处理 8/8 帧（4.0 fps）；分类模型不可用：stub-classifier-load-error"
+        "status": "整段完成：已发现 2 · 已确认 2 · 有效估重 0 · 实验性 0 · 待确认 2；处理 8/8 帧（4.0 fps）；分类模型不可用：stub-classifier-load-error"
       }
     },
     {
@@ -37,21 +37,41 @@
           "frames": 1,
           "entities": 1,
           "observedEntityCount": 1,
+          "confirmedIdentityCount": 1,
+          "tentativeEntityCount": 0,
+          "validWeightCount": 0,
+          "experimentalWeightCount": 0,
+          "pendingEntityCount": 1,
+          "pendingWeightCount": 1,
           "confirmedEntityCount": 1,
           "weighedEntityCount": 0,
-          "pendingEntityCount": 1,
           "weighed": 0,
           "pending": 1,
-          "observedWeightCoverage": 0,
+          "excludedTrackletCount": 0,
+          "duplicateEntityCount": 0,
+          "duplicateEntityIds": [],
+          "validSubtotalG": null,
+          "experimentalSubtotalG": null,
+          "tentativeEstimates": [],
+          "tentativeEstimateCount": 0,
           "subtotal": null,
           "estimatedSubtotalG": null,
+          "completeTotalG": null,
           "complete": null,
           "estimatedTotalG": null,
+          "observedWeightCoverage": 0,
+          "confirmedWeightCoverage": 0,
+          "completeReasons": [
+            "pending_weights_present",
+            "confirmed_identity_without_valid_weight"
+          ],
           "status": "partial",
-          "countSemantics": "single_frame",
           "pendingReasons": {
             "geometry_blocked": 1
-          }
+          },
+          "experimentalReasons": {},
+          "countSemantics": "individuals_seen_in_range",
+          "oncePerIdentity": true
         }
       }
     },
@@ -65,21 +85,41 @@
           "frames": 8,
           "entities": 1,
           "observedEntityCount": 1,
+          "confirmedIdentityCount": 1,
+          "tentativeEntityCount": 0,
+          "validWeightCount": 0,
+          "experimentalWeightCount": 0,
+          "pendingEntityCount": 1,
+          "pendingWeightCount": 1,
           "confirmedEntityCount": 1,
           "weighedEntityCount": 0,
-          "pendingEntityCount": 1,
           "weighed": 0,
           "pending": 1,
-          "observedWeightCoverage": 0,
+          "excludedTrackletCount": 0,
+          "duplicateEntityCount": 0,
+          "duplicateEntityIds": [],
+          "validSubtotalG": null,
+          "experimentalSubtotalG": null,
+          "tentativeEstimates": [],
+          "tentativeEstimateCount": 0,
           "subtotal": null,
           "estimatedSubtotalG": null,
+          "completeTotalG": null,
           "complete": null,
           "estimatedTotalG": null,
+          "observedWeightCoverage": 0,
+          "confirmedWeightCoverage": 0,
+          "completeReasons": [
+            "pending_weights_present",
+            "confirmed_identity_without_valid_weight"
+          ],
           "status": "partial",
-          "countSemantics": "visible_entities",
           "pendingReasons": {
             "geometry_blocked": 1
-          }
+          },
+          "experimentalReasons": {},
+          "countSemantics": "individuals_seen_in_range",
+          "oncePerIdentity": true
         }
       }
     },
@@ -94,22 +134,42 @@
           "frames": 1,
           "entities": 1,
           "observedEntityCount": 1,
+          "confirmedIdentityCount": 1,
+          "tentativeEntityCount": 0,
+          "validWeightCount": 0,
+          "experimentalWeightCount": 0,
+          "pendingEntityCount": 1,
+          "pendingWeightCount": 1,
           "confirmedEntityCount": 1,
           "weighedEntityCount": 0,
-          "pendingEntityCount": 1,
           "weighed": 0,
           "pending": 1,
-          "observedWeightCoverage": 0,
+          "excludedTrackletCount": 0,
+          "duplicateEntityCount": 0,
+          "duplicateEntityIds": [],
+          "validSubtotalG": null,
+          "experimentalSubtotalG": null,
+          "tentativeEstimates": [],
+          "tentativeEstimateCount": 0,
           "subtotal": null,
           "estimatedSubtotalG": null,
+          "completeTotalG": null,
           "complete": null,
           "estimatedTotalG": null,
+          "observedWeightCoverage": 0,
+          "confirmedWeightCoverage": 0,
+          "completeReasons": [
+            "pending_weights_present",
+            "confirmed_identity_without_valid_weight"
+          ],
           "status": "partial",
-          "countSemantics": "single_frame",
           "pendingReasons": {
             "no_physical_scale": 1,
             "no_weight_model": 1
-          }
+          },
+          "experimentalReasons": {},
+          "countSemantics": "individuals_seen_in_range",
+          "oncePerIdentity": true
         }
       }
     },
@@ -123,19 +183,36 @@
           "frames": 1,
           "entities": 1,
           "observedEntityCount": 1,
+          "confirmedIdentityCount": 1,
+          "tentativeEntityCount": 0,
+          "validWeightCount": 1,
+          "experimentalWeightCount": 0,
+          "pendingEntityCount": 0,
+          "pendingWeightCount": 0,
           "confirmedEntityCount": 1,
           "weighedEntityCount": 1,
-          "pendingEntityCount": 0,
           "weighed": 1,
           "pending": 0,
-          "observedWeightCoverage": 1,
+          "excludedTrackletCount": 0,
+          "duplicateEntityCount": 0,
+          "duplicateEntityIds": [],
+          "validSubtotalG": 107.13820115317857,
+          "experimentalSubtotalG": null,
+          "tentativeEstimates": [],
+          "tentativeEstimateCount": 0,
           "subtotal": 107.13820115317857,
           "estimatedSubtotalG": 107.13820115317857,
+          "completeTotalG": 107.13820115317857,
           "complete": 107.13820115317857,
           "estimatedTotalG": 107.13820115317857,
+          "observedWeightCoverage": 1,
+          "confirmedWeightCoverage": 1,
+          "completeReasons": [],
           "status": "complete",
-          "countSemantics": "single_frame",
-          "pendingReasons": {}
+          "pendingReasons": {},
+          "experimentalReasons": {},
+          "countSemantics": "individuals_seen_in_range",
+          "oncePerIdentity": true
         },
         "replacement": "Sparus aurata"
       }
@@ -156,8 +233,8 @@
       "pass": true,
       "observed": {
         "W": 1000,
-        "lo": 716.9991230641783,
-        "hi": 1394.7018452775574,
+        "lo": 717.0203483339112,
+        "hi": 1394.6605592486019,
         "lw": null,
         "method": "fixed_camera_regression",
         "status": "experimental"
@@ -209,8 +286,21 @@
       "observed": {
         "mass": {
           "g": 1000,
-          "lo": 716.9991230641783,
-          "hi": 1394.7018452775574,
+          "lo": 717.0203483339112,
+          "hi": 1394.6605592486019,
+          "interval": {
+            "lower": 717.0203483339112,
+            "upper": 1394.6605592486019,
+            "lo": 717.0203483339112,
+            "hi": 1394.6605592486019,
+            "sigma": 0.20223748416156687,
+            "z": 1.644853625133699,
+            "method": "gaussian_log",
+            "nominalCoverage": 0.9,
+            "calibrationSplit": "val",
+            "modelVersion": "test-direct-r5",
+            "calibrationVersion": "test-direct-r5"
+          },
           "status": "valid",
           "method": "fixed_camera_regression",
           "modelVersion": "test-direct-r5",
@@ -220,12 +310,14 @@
         },
         "length": {
           "mm": null,
+          "px": null,
           "definition": "TL",
           "source": "none",
           "status": "unavailable",
           "reason": "no_physical_scale",
           "calibrationId": null,
           "calibrationRevision": null,
+          "profileId": "test-profile",
           "valueMm": null
         }
       }
@@ -236,12 +328,14 @@
       "observed": {
         "length": {
           "mm": 200,
+          "px": 100,
           "definition": "TL",
           "source": "none",
           "status": "valid",
           "reason": null,
           "calibrationId": "cal-1",
           "calibrationRevision": 1,
+          "profileId": "general",
           "valueMm": 200
         }
       }
@@ -251,21 +345,43 @@
       "pass": true,
       "observed": {
         "frames": 5,
-        "entities": 2,
-        "observedEntityCount": 2,
-        "confirmedEntityCount": 2,
-        "weighedEntityCount": 2,
+        "entities": 3,
+        "observedEntityCount": 3,
+        "confirmedIdentityCount": 3,
+        "tentativeEntityCount": 0,
+        "validWeightCount": 3,
+        "experimentalWeightCount": 0,
         "pendingEntityCount": 0,
-        "weighed": 2,
+        "pendingWeightCount": 0,
+        "confirmedEntityCount": 3,
+        "weighedEntityCount": 3,
+        "weighed": 3,
         "pending": 0,
+        "excludedTrackletCount": 0,
+        "duplicateEntityCount": 1,
+        "duplicateEntityIds": [
+          "E1"
+        ],
+        "validSubtotalG": 30,
+        "experimentalSubtotalG": null,
+        "tentativeEstimates": [],
+        "tentativeEstimateCount": 0,
+        "subtotal": 30,
+        "estimatedSubtotalG": 30,
+        "completeTotalG": null,
+        "complete": null,
+        "estimatedTotalG": null,
         "observedWeightCoverage": 1,
-        "subtotal": 20,
-        "estimatedSubtotalG": 20,
-        "complete": 20,
-        "estimatedTotalG": 20,
-        "status": "complete",
-        "countSemantics": "visible_entities",
-        "pendingReasons": {}
+        "confirmedWeightCoverage": 1,
+        "completeReasons": [
+          "analysis_range_incomplete",
+          "duplicate_entity_ids"
+        ],
+        "status": "partial",
+        "pendingReasons": {},
+        "experimentalReasons": {},
+        "countSemantics": "individuals_seen_in_range",
+        "oncePerIdentity": true
       }
     },
     {
@@ -279,7 +395,7 @@
       "id": "B13_model_manifest_versions_and_hashes",
       "pass": true,
       "observed": {
-        "bundleVersion": "stage2-r1.2-2026-12-10",
+        "bundleVersion": "phase1-core-2026-12-10",
         "models": [
           "detector",
           "segmenter",
@@ -287,8 +403,249 @@
           "fishvisDetector",
           "fishvisHead",
           "fishvisLength",
-          "codRechecker"
+          "codRechecker",
+          "speciesDecision",
+          "entityLedger",
+          "predictionInterval",
+          "captureGeometry",
+          "captureProfiles",
+          "captureManifest",
+          "speciesSupport"
         ]
+      }
+    },
+    {
+      "id": "P1A_unified_species_decision_fishvis_wins",
+      "pass": true,
+      "observed": {
+        "status": "FishVIS 目标域头：1/1 自动接受（fishvis_head×1）；当前帧状态条、逐鱼详情与导出读取同一决定。",
+        "source": "fishvis_head",
+        "exportAccepted": true
+      }
+    },
+    {
+      "id": "P1B_tentative_estimate_not_in_formal_total",
+      "pass": true,
+      "observed": {
+        "validSubtotal": null,
+        "tentative": [
+          {
+            "entityId": "E1",
+            "g": 100,
+            "status": "valid"
+          }
+        ],
+        "complete": null
+      }
+    },
+    {
+      "id": "P1B_experimental_separate_from_valid",
+      "pass": true,
+      "observed": {
+        "frames": 10,
+        "entities": 3,
+        "observedEntityCount": 3,
+        "confirmedIdentityCount": 3,
+        "tentativeEntityCount": 0,
+        "validWeightCount": 1,
+        "experimentalWeightCount": 1,
+        "pendingEntityCount": 2,
+        "pendingWeightCount": 1,
+        "confirmedEntityCount": 3,
+        "weighedEntityCount": 1,
+        "weighed": 1,
+        "pending": 2,
+        "excludedTrackletCount": 0,
+        "duplicateEntityCount": 0,
+        "duplicateEntityIds": [],
+        "validSubtotalG": 100,
+        "experimentalSubtotalG": 50,
+        "tentativeEstimates": [],
+        "tentativeEstimateCount": 0,
+        "subtotal": 100,
+        "estimatedSubtotalG": 100,
+        "completeTotalG": null,
+        "complete": null,
+        "estimatedTotalG": null,
+        "observedWeightCoverage": 0.3333333333333333,
+        "confirmedWeightCoverage": 0.3333333333333333,
+        "completeReasons": [
+          "pending_weights_present",
+          "experimental_weights_excluded",
+          "confirmed_identity_without_valid_weight"
+        ],
+        "status": "partial",
+        "pendingReasons": {
+          "species_not_accepted": 1
+        },
+        "experimentalReasons": {
+          "profile_not_validated": 1
+        },
+        "countSemantics": "individuals_seen_in_range",
+        "oncePerIdentity": true
+      }
+    },
+    {
+      "id": "P1B_merge_tracklets_single_identity",
+      "pass": true,
+      "observed": {
+        "mergedObservations": 3,
+        "summary": {
+          "frames": 5,
+          "entities": 1,
+          "observedEntityCount": 1,
+          "confirmedIdentityCount": 1,
+          "tentativeEntityCount": 0,
+          "validWeightCount": 1,
+          "experimentalWeightCount": 0,
+          "pendingEntityCount": 0,
+          "pendingWeightCount": 0,
+          "confirmedEntityCount": 1,
+          "weighedEntityCount": 1,
+          "weighed": 1,
+          "pending": 0,
+          "excludedTrackletCount": 1,
+          "duplicateEntityCount": 0,
+          "duplicateEntityIds": [],
+          "validSubtotalG": 120,
+          "experimentalSubtotalG": null,
+          "tentativeEstimates": [],
+          "tentativeEstimateCount": 0,
+          "subtotal": 120,
+          "estimatedSubtotalG": 120,
+          "completeTotalG": 120,
+          "complete": 120,
+          "estimatedTotalG": 120,
+          "observedWeightCoverage": 1,
+          "confirmedWeightCoverage": 1,
+          "completeReasons": [],
+          "status": "complete",
+          "pendingReasons": {},
+          "experimentalReasons": {},
+          "countSemantics": "individuals_seen_in_range",
+          "oncePerIdentity": true
+        }
+      }
+    },
+    {
+      "id": "P1B_confirmed_departed_entity_retained",
+      "pass": true,
+      "observed": {
+        "frames": 5,
+        "entities": 1,
+        "observedEntityCount": 1,
+        "confirmedIdentityCount": 1,
+        "tentativeEntityCount": 0,
+        "validWeightCount": 1,
+        "experimentalWeightCount": 0,
+        "pendingEntityCount": 0,
+        "pendingWeightCount": 0,
+        "confirmedEntityCount": 1,
+        "weighedEntityCount": 1,
+        "weighed": 1,
+        "pending": 0,
+        "excludedTrackletCount": 0,
+        "duplicateEntityCount": 0,
+        "duplicateEntityIds": [],
+        "validSubtotalG": 10,
+        "experimentalSubtotalG": null,
+        "tentativeEstimates": [],
+        "tentativeEstimateCount": 0,
+        "subtotal": 10,
+        "estimatedSubtotalG": 10,
+        "completeTotalG": 10,
+        "complete": 10,
+        "estimatedTotalG": 10,
+        "observedWeightCoverage": 1,
+        "confirmedWeightCoverage": 1,
+        "completeReasons": [],
+        "status": "complete",
+        "pendingReasons": {},
+        "experimentalReasons": {},
+        "countSemantics": "individuals_seen_in_range",
+        "oncePerIdentity": true
+      }
+    },
+    {
+      "id": "P1B_zero_weight_is_preserved",
+      "pass": true,
+      "observed": {
+        "subtotal": 0,
+        "complete": 0
+      }
+    },
+    {
+      "id": "P1C_resolution_invariant_scale",
+      "pass": true,
+      "observed": {
+        "oneX": 157.3971825003355,
+        "twoX": 157.3971825003355,
+        "nonUniform": null,
+        "bindingChanged": true
+      }
+    },
+    {
+      "id": "P1D_interval_methods_and_metadata",
+      "pass": true,
+      "observed": {
+        "gaussian": {
+          "lower": 84.83301742750439,
+          "upper": 117.87863149564006,
+          "lo": 84.83301742750439,
+          "hi": 117.87863149564006,
+          "sigma": 0.1,
+          "z": 1.644853625133699,
+          "method": "gaussian_log",
+          "nominalCoverage": 0.9,
+          "calibrationSplit": "val",
+          "modelVersion": "m1",
+          "calibrationVersion": "c1"
+        },
+        "conformal": {
+          "lower": 65.05090947233165,
+          "upper": 153.72575235482816,
+          "lo": 65.05090947233165,
+          "hi": 153.72575235482816,
+          "q": 0.43,
+          "method": "split_conformal",
+          "nominalCoverage": 0.9,
+          "calibrationSplit": "val",
+          "modelVersion": "m1",
+          "calibrationVersion": "c1"
+        },
+        "z975": 1.959963986120195
+      }
+    },
+    {
+      "id": "P1E_evidence_times_real",
+      "pass": true,
+      "observed": {
+        "best": 1.125,
+        "valid": [
+          1.125,
+          1.375,
+          1.625,
+          1.875
+        ],
+        "rejected": 0
+      }
+    },
+    {
+      "id": "P1E_time_offset_and_analysis_range",
+      "pass": true,
+      "observed": {
+        "offset": 1,
+        "complete": false
+      }
+    },
+    {
+      "id": "P1F_model_class_support_consistency",
+      "pass": true,
+      "observed": {
+        "classes": 10,
+        "featureDimension": 639,
+        "head": "fishvis-head-stage2-2026-12-10",
+        "cod": "cod-haddock-rechecker-v2-2026-12-11"
       }
     }
   ],

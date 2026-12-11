@@ -1,0 +1,6573 @@
+{
+  "target": "http://127.0.0.1:8010/",
+  "file": "upload-test.mp4",
+  "elapsedSec": 33.2,
+  "coldRunSec": 38.1,
+  "warmRunSec": 33.2,
+  "binding": {
+    "capture": {
+      "source": "content_hash_manifest",
+      "videoId": "fishvis-upload-test-840-919",
+      "contentHash": "sha256:31eb2e0c4d3e5641d89fc226e94affbca92c6c08778a075ec75435304aab8e61",
+      "profileId": "fishvis-v102-rectified",
+      "split": "dev_demo",
+      "captureSession": "fishvis-v102-run01-batch04-840-919",
+      "annotationSource": "FishVIS official annotations: 13 objects (8 Haddock, 5 Atlantic cod)",
+      "matched": true
+    },
+    "domain": "fishvis",
+    "dimensions": [
+      678,
+      542
+    ]
+  },
+  "status": "整段完成：已发现 13 · 已确认 12 · 有效估重 7 · 实验性 0 · 待确认 5；处理 40/40 帧（4.0 fps）",
+  "speciesStatus": "FishVIS 目标域头：7/13 自动接受，1 候选，5 未知（fishvis_head+cod_rechecker×7）；当前帧状态条、逐鱼详情与导出读取同一决定。",
+  "summary": {
+    "frames": 40,
+    "entities": 13,
+    "observedEntityCount": 13,
+    "confirmedIdentityCount": 12,
+    "tentativeEntityCount": 1,
+    "validWeightCount": 7,
+    "experimentalWeightCount": 0,
+    "pendingEntityCount": 5,
+    "pendingWeightCount": 5,
+    "confirmedEntityCount": 12,
+    "weighedEntityCount": 7,
+    "weighed": 7,
+    "pending": 5,
+    "excludedTrackletCount": 0,
+    "duplicateEntityCount": 0,
+    "duplicateEntityIds": [],
+    "validSubtotalG": 2232.7119541120546,
+    "experimentalSubtotalG": null,
+    "tentativeEstimates": [],
+    "tentativeEstimateCount": 0,
+    "subtotal": 2232.7119541120546,
+    "estimatedSubtotalG": 2232.7119541120546,
+    "completeTotalG": null,
+    "complete": null,
+    "estimatedTotalG": null,
+    "observedWeightCoverage": 0.5384615384615384,
+    "confirmedWeightCoverage": 0.5833333333333334,
+    "completeReasons": [
+      "tentative_identities_present",
+      "pending_weights_present",
+      "confirmed_identity_without_valid_weight"
+    ],
+    "status": "partial",
+    "pendingReasons": {
+      "geometry_blocked": 5,
+      "species_not_accepted": 1
+    },
+    "experimentalReasons": {},
+    "countSemantics": "individuals_seen_in_range",
+    "oncePerIdentity": true
+  },
+  "run": {
+    "runId": "run-mxihh3iy",
+    "sourceKey": "upload-test.mp4|3113806|1796891769864",
+    "pipelineVersion": "phase1-core-v1",
+    "policyVersion": "r5-time-v1",
+    "captureProfileId": "fishvis-v102-rectified",
+    "captureProfile": {
+      "profileId": "fishvis-v102-rectified",
+      "label": "FishVIS v1.02 矩形校正俯拍（2MP rectified）",
+      "referenceWidth": 678,
+      "referenceHeight": 542,
+      "rectificationId": "fishvis-v102-2mp-rectified",
+      "viewDefinition": "俯拍校正托盘，固定机位；鱼体完整入画时测量鱼体端点",
+      "cropDefinition": null,
+      "calibrationSource": "fixed_view_ratio_model",
+      "modelVersion": "fishvis-length-l0-2026-12-10",
+      "speciesScope": [
+        "Pleuronectes platessa",
+        "Merlangius merlangus",
+        "Gadus morhua",
+        "Limanda limanda",
+        "Melanogrammus aeglefinus",
+        "Platichthys flesus",
+        "Hippoglossoides platessoides",
+        "Nephrops norvegicus",
+        "Merluccius merluccius",
+        "Clupea harengus"
+      ],
+      "lengthModel": "fishvis-length-l0-2026-12-10",
+      "directWeight": null,
+      "validated": true,
+      "autoAccept": true
+    },
+    "captureBinding": {
+      "source": "content_hash_manifest",
+      "videoId": "fishvis-upload-test-840-919",
+      "contentHash": "sha256:31eb2e0c4d3e5641d89fc226e94affbca92c6c08778a075ec75435304aab8e61",
+      "profileId": "fishvis-v102-rectified",
+      "split": "dev_demo",
+      "captureSession": "fishvis-v102-run01-batch04-840-919",
+      "annotationSource": "FishVIS official annotations: 13 objects (8 Haddock, 5 Atlantic cod)",
+      "matched": true
+    },
+    "modelDomain": "fishvis",
+    "originalFps": null,
+    "trackingFps": 4,
+    "samplingPolicy": "range:0.0-10.0;dur<=20s:4fps;long:2fps;cap=240",
+    "rangeSec": [
+      0,
+      10
+    ],
+    "timeOffsetSec": 0,
+    "fullVideoDurationSec": 10,
+    "analysisComplete": true,
+    "framesPlanned": 40,
+    "framesProcessed": 40,
+    "rejectedFrames": [],
+    "inputSha256": "sha256:31eb2e0c4d3e5641d89fc226e94affbca92c6c08778a075ec75435304aab8e61",
+    "configSource": {
+      "captureProfiles": "capture-profiles.js@fishvis-v102-rectified",
+      "captureBinding": "content_hash_manifest",
+      "speciesHead": "fishvis-head-stage2-2026-12-10",
+      "codRechecker": "cod-haddock-rechecker-v2-2026-12-11",
+      "lengthModel": "fishvis-length-l0-2026-12-10",
+      "decisionModule": "species-decision.js",
+      "ledgerModule": "entity-ledger.js"
+    },
+    "startedAt": "2026-12-11T04:26:09.562Z",
+    "finishedAt": "2026-12-11T04:26:42.650Z",
+    "modelBundleVersion": "phase1-core-2026-12-10",
+    "modelHashes": {
+      "detector": "bac50ca077f3c3ad9e63d7a18748a7cd4f09cbee85cac2732a1f05c8c0f0057c",
+      "segmenter": "7bdbdd6c9c7c77a2394f0392cf8be096a2210a8dbf716e59063bbbfa9c095050",
+      "classifier": "3d5d0340cf1334cd1a8d3f1d5c4ee10cd368d7d354f513270bfac180bd094e49",
+      "fishvisDetector": "3213bfe205867840d367e028ed9d13f079a057a20d22ab0f64393a89e2f63851",
+      "fishvisHead": "cb4d502e2c54d16b214e3cfa1927f5608b6c9934b3b7abe8b270a92a9ba7adf9",
+      "fishvisLength": "52648679d511078c54b5522c91cdf3695ef7f46e77effa811dc3173c2673dab4",
+      "codRechecker": "019ecf88dfcd2321e467ed9987259eb401b5da15ef0451628792988c8b25fa67",
+      "speciesDecision": "7c51e70294f9419feb76f95050a6f98d84d7ca8a3703e6dae0309bf3a9e5d6c2",
+      "entityLedger": "6bc3e0f2d36e69fb804ddec6ff20c65c05e1a777feb55a6dc21c284fcb682460",
+      "predictionInterval": "bdc4a197279c8a13354701c34ff2cef100695d9565be851e929b08543ec4c0e3",
+      "captureGeometry": "05a607c721567864df75dce5d38544878975bcf441b463344b9051adffa130ef",
+      "captureProfiles": "f373321068851e64d804a818522d85def5b561da76e6dae743ef9976be9ef319",
+      "captureManifest": "bd38516cf435bcd10a6bd506bcac3607ce1ea59ce1733633e6859b84d052a1a2",
+      "speciesSupport": "e10a8495f3c28010afd8a355e9f6948b660622830e433efbbb8857dada2e7109"
+    },
+    "executionProvider": "wasm/webgpu",
+    "timing": {
+      "modelLoadMs": 0,
+      "decodeMs": 3788,
+      "detectMs": 11330,
+      "scaleMs": 14,
+      "trackMs": 2,
+      "classifyMs": 11439,
+      "segmentMs": 6487,
+      "measureMs": 12,
+      "aggregateMs": 0
+    }
+  },
+  "capture": {
+    "source": "content_hash_manifest",
+    "videoId": "fishvis-upload-test-840-919",
+    "contentHash": "sha256:31eb2e0c4d3e5641d89fc226e94affbca92c6c08778a075ec75435304aab8e61",
+    "profileId": "fishvis-v102-rectified",
+    "split": "dev_demo",
+    "captureSession": "fishvis-v102-run01-batch04-840-919",
+    "annotationSource": "FishVIS official annotations: 13 objects (8 Haddock, 5 Atlantic cod)",
+    "matched": true
+  },
+  "entities": [
+    {
+      "entityId": "E1",
+      "species": null,
+      "speciesDecision": {
+        "scientificName": null,
+        "commonName": null,
+        "accepted": false,
+        "decision": "unknown",
+        "score": null,
+        "threshold": null,
+        "scoreMeaning": "none",
+        "source": "none",
+        "modelVersion": "unknown",
+        "reason": "fishvis_head_missing",
+        "codProb": null,
+        "topK": [],
+        "domain": "fishvis",
+        "generalCandidate": null,
+        "fishvisCandidate": null
+      },
+      "identityStatus": "confirmed",
+      "detectionValid": false,
+      "bestFrameTime": null,
+      "validFrameTimes": [],
+      "measurementFrameTimes": [],
+      "speciesFrameTimes": [],
+      "rejectedFrames": [
+        {
+          "t": 0.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 0.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 0.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 0.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 1.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 1.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 1.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 1.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 2.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 2.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 2.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 2.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 3.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 3.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 3.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 3.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 4.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 4.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 4.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 4.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 5.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 5.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 5.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 5.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 6.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 6.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 6.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        }
+      ],
+      "lengthMm": null,
+      "weightG": null,
+      "weightStatus": "blocked",
+      "interval": null,
+      "reasons": [
+        "geometry_blocked"
+      ],
+      "trackletIds": [
+        "T18"
+      ],
+      "mergedFrom": [],
+      "observations": [
+        {
+          "t": 0.125,
+          "x1": 568.8355250358582,
+          "y1": 265.95889348983764,
+          "x2": 678,
+          "y2": 403.2755930900574,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 0.375,
+          "x1": 573.4899470329285,
+          "y1": 267.72508964538576,
+          "x2": 677.7397793769836,
+          "y2": 403.85083293914795,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 0.625,
+          "x1": 576.1869758605957,
+          "y1": 266.7303575992584,
+          "x2": 677.8124885559082,
+          "y2": 403.10914435386655,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 0.875,
+          "x1": 580.1336714744568,
+          "y1": 268.0679931163788,
+          "x2": 677.9018151283265,
+          "y2": 403.97134137153625,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 1.125,
+          "x1": 584.174737071991,
+          "y1": 268.07182416915896,
+          "x2": 677.8882367134095,
+          "y2": 403.48321352005007,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 1.375,
+          "x1": 588.3507785797119,
+          "y1": 269.46930170059204,
+          "x2": 678,
+          "y2": 403.4070450782776,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 1.625,
+          "x1": 592.8793416023254,
+          "y1": 268.15143570899966,
+          "x2": 678,
+          "y2": 403.3642892360687,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 1.875,
+          "x1": 595.7672764778138,
+          "y1": 270.35626316070557,
+          "x2": 678,
+          "y2": 403.4114095687866,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 2.125,
+          "x1": 600.3996497154236,
+          "y1": 274.50180172920227,
+          "x2": 678,
+          "y2": 403.5494082927704,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 2.375,
+          "x1": 602.611605834961,
+          "y1": 279.17153177261355,
+          "x2": 677.9264179229737,
+          "y2": 403.5630675315857,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 2.625,
+          "x1": 608.168378162384,
+          "y1": 285.7889237880707,
+          "x2": 677.8381258964539,
+          "y2": 403.3065809726715,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 2.875,
+          "x1": 611.4126817703248,
+          "y1": 290.1036267757416,
+          "x2": 678,
+          "y2": 402.6802927494049,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 3.125,
+          "x1": 615.4529391288758,
+          "y1": 289.48239812850954,
+          "x2": 677.9637585639954,
+          "y2": 403.61938562393186,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 3.375,
+          "x1": 619.7369613647461,
+          "y1": 290.96268782615664,
+          "x2": 677.9591354370117,
+          "y2": 403.0435476779938,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 3.625,
+          "x1": 624.1652380943299,
+          "y1": 290.3781370639801,
+          "x2": 677.9993210792542,
+          "y2": 403.27092146873474,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 3.875,
+          "x1": 628.2730319023133,
+          "y1": 298.718177318573,
+          "x2": 677.9099621772766,
+          "y2": 402.44782705307006,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 4.125,
+          "x1": 630.506034564972,
+          "y1": 296.79712257385256,
+          "x2": 677.9027850151062,
+          "y2": 402.95491619110106,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 4.375,
+          "x1": 633.3526845932007,
+          "y1": 301.36480436325076,
+          "x2": 677.8768243789673,
+          "y2": 404.05932626724245,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 4.625,
+          "x1": 637.6588849067688,
+          "y1": 290.3352195739746,
+          "x2": 677.9190791130065,
+          "y2": 403.46714572906495,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 4.875,
+          "x1": 642.9075888633728,
+          "y1": 330.90380544662474,
+          "x2": 677.9325928688049,
+          "y2": 404.02835454940794,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 5.125,
+          "x1": 645.7477083206177,
+          "y1": 332.0018304347992,
+          "x2": 677.9041105270386,
+          "y2": 403.5679331302643,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 5.375,
+          "x1": 650.4597092628479,
+          "y1": 353.36922826766965,
+          "x2": 677.8367033958435,
+          "y2": 405.95079946517944,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 5.625,
+          "x1": 653.6249994277954,
+          "y1": 363.0653965473175,
+          "x2": 677.8810918807983,
+          "y2": 404.2724265575409,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 5.875,
+          "x1": 659.760373878479,
+          "y1": 359.5492983341217,
+          "x2": 677.8830316543579,
+          "y2": 393.29595923423767,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 6.125,
+          "x1": 661.6843706130982,
+          "y1": 356.067356300354,
+          "x2": 677.8150102615357,
+          "y2": 393.1085609436035,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 6.375,
+          "x1": 665.7650722503662,
+          "y1": 340.3876655101776,
+          "x2": 677.8002033233643,
+          "y2": 392.7807877063751,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 6.625,
+          "x1": 669.8445776939392,
+          "y1": 358.89271731376647,
+          "x2": 677.9832856178284,
+          "y2": 393.37267727851867,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        }
+      ]
+    },
+    {
+      "entityId": "E2",
+      "species": "Gadus morhua",
+      "speciesDecision": {
+        "scientificName": "Gadus morhua",
+        "commonName": "Atlantic cod",
+        "accepted": true,
+        "decision": "accepted",
+        "score": 0.9999467668182885,
+        "threshold": 0.9,
+        "scoreMeaning": "binary_rechecker_probability",
+        "source": "fishvis_head+cod_rechecker",
+        "modelVersion": "cod-haddock-rechecker-v2-2026-12-11",
+        "reason": "accepted_cod_rechecker",
+        "codProb": 0.9999467668182885,
+        "topK": [
+          {
+            "scientificName": "Ictalurus furcatus",
+            "commonName": null,
+            "prob": 0.028005970021088917
+          },
+          {
+            "scientificName": "Pogonias cromis",
+            "commonName": null,
+            "prob": 0.025232888137300808
+          },
+          {
+            "scientificName": "Ameiurus catus",
+            "commonName": null,
+            "prob": 0.01699745748192072
+          },
+          {
+            "scientificName": "Merlangius merlangus",
+            "commonName": null,
+            "prob": 0.010532994754612446
+          },
+          {
+            "scientificName": "Lates calcarifer",
+            "commonName": null,
+            "prob": 0.006107307970523834
+          }
+        ],
+        "domain": "fishvis",
+        "generalCandidate": {
+          "scientificName": "Ictalurus furcatus",
+          "accepted": false,
+          "score": 0.028005970021088917
+        },
+        "fishvisCandidate": {
+          "scientificName": "Gadus morhua",
+          "accepted": true,
+          "score": 0.9999467668182885,
+          "codProb": 0.9999467668182885,
+          "rechecker": "cod"
+        }
+      },
+      "identityStatus": "confirmed",
+      "detectionValid": true,
+      "bestFrameTime": 1.625,
+      "validFrameTimes": [
+        0.125,
+        0.375,
+        0.625,
+        0.875,
+        1.125,
+        1.375,
+        1.625,
+        1.875,
+        2.125,
+        2.375,
+        2.625,
+        2.875,
+        3.125
+      ],
+      "measurementFrameTimes": [
+        1.625
+      ],
+      "speciesFrameTimes": [
+        0.125,
+        0.875,
+        1.625
+      ],
+      "rejectedFrames": [
+        {
+          "t": 3.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 3.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 3.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 4.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 4.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 4.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 4.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 5.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 5.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 5.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 5.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 6.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 6.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 6.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 6.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 7.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 7.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 7.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 7.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 9.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 9.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        }
+      ],
+      "lengthMm": 295.68056754776086,
+      "weightG": 229.12942648058686,
+      "weightStatus": "valid",
+      "interval": {
+        "lower": 148.75065178379083,
+        "upper": 352.9416069761622,
+        "lo": 148.75065178379083,
+        "hi": 352.9416069761622,
+        "sigma": 0.26264683512275566,
+        "z": 1.644853625133699,
+        "method": "gaussian_log",
+        "nominalCoverage": 0.9,
+        "calibrationSplit": "train",
+        "modelVersion": "LWR:FishBase Bayesian Ref 93245 (2026-12-10)",
+        "calibrationVersion": "FishBase Bayesian Ref 93245 (2026-12-10)"
+      },
+      "reasons": [],
+      "trackletIds": [
+        "T19",
+        "T33"
+      ],
+      "mergedFrom": [],
+      "observations": [
+        {
+          "t": 0.125,
+          "x1": 542.997579574585,
+          "y1": 147.51331329345703,
+          "x2": 623.7281101226806,
+          "y2": 330.1951738357544,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 0.375,
+          "x1": 549.6899600028992,
+          "y1": 147.47657074928284,
+          "x2": 627.8459584236145,
+          "y2": 330.404620885849,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 0.625,
+          "x1": 551.9925682067872,
+          "y1": 147.63104138374328,
+          "x2": 630.7868167877198,
+          "y2": 330.1362208843231,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 0.875,
+          "x1": 556.1131321907044,
+          "y1": 147.6783233642578,
+          "x2": 635.5575282096863,
+          "y2": 329.68986282348635,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 1.125,
+          "x1": 559.0590339660645,
+          "y1": 147.4067873954773,
+          "x2": 638.8007972717285,
+          "y2": 329.4368193626404,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 1.375,
+          "x1": 562.4139693260192,
+          "y1": 147.71648840904237,
+          "x2": 642.930801486969,
+          "y2": 330.061377954483,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 1.625,
+          "x1": 567.7263625144958,
+          "y1": 148.29041891098024,
+          "x2": 646.7244812965394,
+          "y2": 329.4384358406067,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": 295.68056754776086
+        },
+        {
+          "t": 1.875,
+          "x1": 571.3706474304199,
+          "y1": 148.54389073848725,
+          "x2": 651.8512058258057,
+          "y2": 329.73314402103426,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 2.125,
+          "x1": 576.760308265686,
+          "y1": 146.77254610061647,
+          "x2": 655.61494846344,
+          "y2": 327.57127447128295,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 2.375,
+          "x1": 578.5917131423951,
+          "y1": 147.49993693828583,
+          "x2": 659.2128404617309,
+          "y2": 329.570170712471,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 2.625,
+          "x1": 585.5366844177246,
+          "y1": 146.9267904281616,
+          "x2": 663.272333908081,
+          "y2": 329.4850227355957,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 2.875,
+          "x1": 588.4905069351196,
+          "y1": 147.96019670963287,
+          "x2": 669.3312166213989,
+          "y2": 329.97854154109956,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 3.125,
+          "x1": 592.0915349006652,
+          "y1": 148.00502972602845,
+          "x2": 674.3196352958679,
+          "y2": 328.9960219860077,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 3.375,
+          "x1": 594.1968358039856,
+          "y1": 147.31287002563477,
+          "x2": 675.9531832695008,
+          "y2": 327.5377487182617,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 3.625,
+          "x1": 599.4914154052734,
+          "y1": 147.1033098220825,
+          "x2": 677.5662666320801,
+          "y2": 328.2565641403198,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 3.875,
+          "x1": 604.7459063529968,
+          "y1": 146.0298876285553,
+          "x2": 677.6497738838195,
+          "y2": 328.3077256679535,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 4.125,
+          "x1": 605.5687906265259,
+          "y1": 147.1101717710495,
+          "x2": 677.5690469741821,
+          "y2": 329.13934700489045,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 4.375,
+          "x1": 608.9164841651916,
+          "y1": 146.31680438518524,
+          "x2": 677.5847914695739,
+          "y2": 328.75805218219756,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 4.625,
+          "x1": 611.7341345787048,
+          "y1": 147.40593874454498,
+          "x2": 677.9320755958557,
+          "y2": 328.9880931615829,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 4.875,
+          "x1": 617.2763909339905,
+          "y1": 146.4956434249878,
+          "x2": 677.8519629478454,
+          "y2": 328.9971050262451,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 5.125,
+          "x1": 620.351093673706,
+          "y1": 145.3858181476593,
+          "x2": 677.8384815216065,
+          "y2": 329.4451442241669,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 5.375,
+          "x1": 625.071791267395,
+          "y1": 146.64806113243102,
+          "x2": 677.8927305221557,
+          "y2": 328.9986406803131,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 5.625,
+          "x1": 629.1404986381531,
+          "y1": 157.24161715507506,
+          "x2": 677.9681553840637,
+          "y2": 329.61865696907046,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 5.875,
+          "x1": 633.3545273780823,
+          "y1": 158.3553462266922,
+          "x2": 677.9742980003357,
+          "y2": 328.89495170116425,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 6.125,
+          "x1": 636.1975564956665,
+          "y1": 164.97575297355652,
+          "x2": 677.936957359314,
+          "y2": 328.9835751056671,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 6.375,
+          "x1": 639.1151699066162,
+          "y1": 172.7992153644562,
+          "x2": 677.9701274871826,
+          "y2": 328.7732066631317,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 6.625,
+          "x1": 645.681723690033,
+          "y1": 183.4828092098236,
+          "x2": 677.9900101661682,
+          "y2": 328.7400042057037,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 6.875,
+          "x1": 650.7219019889832,
+          "y1": 192.94982557296754,
+          "x2": 678,
+          "y2": 329.0694909095764,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 7.125,
+          "x1": 651.9982729911804,
+          "y1": 217.22476615905762,
+          "x2": 678,
+          "y2": 330.6404811859131,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 7.375,
+          "x1": 652.6965591430665,
+          "y1": 261.1711928844452,
+          "x2": 677.9305561065673,
+          "y2": 330.45457005500793,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 7.625,
+          "x1": 659.3147755622864,
+          "y1": 273.11987471580505,
+          "x2": 677.8469195365906,
+          "y2": 328.3417040348053,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 7.875,
+          "x1": 661.336148929596,
+          "y1": 283.2017508029938,
+          "x2": 677.7971320152283,
+          "y2": 326.87022414207456,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 9.625,
+          "x1": 642.8248251914978,
+          "y1": 327.0983576774597,
+          "x2": 677.3951462745666,
+          "y2": 398.48241262435914,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 9.875,
+          "x1": 645.6308046340943,
+          "y1": 334.4077800750732,
+          "x2": 677.5067155838012,
+          "y2": 399.8334325790405,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        }
+      ]
+    },
+    {
+      "entityId": "E3",
+      "species": "Melanogrammus aeglefinus",
+      "speciesDecision": {
+        "scientificName": "Melanogrammus aeglefinus",
+        "commonName": "Haddock",
+        "accepted": true,
+        "decision": "accepted",
+        "score": 0.9411117228937156,
+        "threshold": 0.7319765886287626,
+        "scoreMeaning": "binary_rechecker_probability",
+        "source": "fishvis_head+cod_rechecker",
+        "modelVersion": "cod-haddock-rechecker-v2-2026-12-11",
+        "reason": "accepted_fishvis_head",
+        "codProb": 0.05705878231681506,
+        "topK": [
+          {
+            "scientificName": "Merlangius merlangus",
+            "commonName": null,
+            "prob": 0.06529382119576137
+          },
+          {
+            "scientificName": "Melanogrammus aeglefinus",
+            "commonName": null,
+            "prob": 0.022479582577943802
+          },
+          {
+            "scientificName": "Cynoscion regalis",
+            "commonName": null,
+            "prob": 0.017128659412264824
+          },
+          {
+            "scientificName": "Pomatomus saltatrix",
+            "commonName": null,
+            "prob": 0.014062936417758465
+          },
+          {
+            "scientificName": "Ictalurus furcatus",
+            "commonName": null,
+            "prob": 0.01109349261969328
+          }
+        ],
+        "domain": "fishvis",
+        "generalCandidate": {
+          "scientificName": "Merlangius merlangus",
+          "accepted": false,
+          "score": 0.06529382119576137
+        },
+        "fishvisCandidate": {
+          "scientificName": "Melanogrammus aeglefinus",
+          "accepted": true,
+          "score": 0.9411117228937156,
+          "codProb": 0.05705878231681506,
+          "rechecker": "haddock"
+        }
+      },
+      "identityStatus": "confirmed",
+      "detectionValid": true,
+      "bestFrameTime": 7.875,
+      "validFrameTimes": [
+        0.125,
+        0.375,
+        0.625,
+        0.875,
+        1.125,
+        1.375,
+        1.625,
+        1.875,
+        2.125,
+        2.375,
+        2.625,
+        2.875,
+        3.125,
+        3.375,
+        3.625,
+        3.875,
+        4.125,
+        4.375,
+        4.625,
+        4.875,
+        5.125,
+        5.375,
+        5.625,
+        5.875,
+        6.125,
+        6.375,
+        6.625,
+        6.875,
+        7.125,
+        7.375,
+        7.625,
+        7.875,
+        8.125,
+        8.375,
+        8.625,
+        8.875,
+        9.125,
+        9.375,
+        9.625,
+        9.875
+      ],
+      "measurementFrameTimes": [
+        7.875
+      ],
+      "speciesFrameTimes": [
+        0.625,
+        2.625,
+        5.875
+      ],
+      "rejectedFrames": [],
+      "lengthMm": 338.6125208728511,
+      "weightG": 340.16273871528216,
+      "weightStatus": "valid",
+      "interval": {
+        "lower": 220.8333947920244,
+        "upper": 523.9727846381879,
+        "lo": 220.8333947920244,
+        "hi": 523.9727846381879,
+        "sigma": 0.26264683512275566,
+        "z": 1.644853625133699,
+        "method": "gaussian_log",
+        "nominalCoverage": 0.9,
+        "calibrationSplit": "train",
+        "modelVersion": "LWR:FishBase Bayesian Ref 93245 (2026-12-10)",
+        "calibrationVersion": "FishBase Bayesian Ref 93245 (2026-12-10)"
+      },
+      "reasons": [],
+      "trackletIds": [
+        "T20"
+      ],
+      "mergedFrom": [],
+      "observations": [
+        {
+          "t": 0.125,
+          "x1": 336.06292419433595,
+          "y1": 130.05694348812102,
+          "x2": 426.97998161315917,
+          "y2": 339.6322611093521,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 0.375,
+          "x1": 339.221134185791,
+          "y1": 130.75249779224396,
+          "x2": 430.45721969604494,
+          "y2": 340.7623570203781,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 0.625,
+          "x1": 342.5885164260864,
+          "y1": 130.34557371139528,
+          "x2": 434.5854457855225,
+          "y2": 340.2330170631409,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 0.875,
+          "x1": 345.4954610824585,
+          "y1": 129.5216387271881,
+          "x2": 440.4936727523804,
+          "y2": 340.8381455898285,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 1.125,
+          "x1": 351.94915237426756,
+          "y1": 129.9377848148346,
+          "x2": 443.10370273590087,
+          "y2": 341.3292962551117,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 1.375,
+          "x1": 355.2933704853058,
+          "y1": 129.7455855846405,
+          "x2": 446.32607073783873,
+          "y2": 340.4180229663849,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 1.625,
+          "x1": 358.7913964748383,
+          "y1": 128.98910622596742,
+          "x2": 449.4571562290192,
+          "y2": 340.69641280174255,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 1.875,
+          "x1": 360.81721515655516,
+          "y1": 128.26002616882323,
+          "x2": 454.18912067413333,
+          "y2": 340.2835481643677,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 2.125,
+          "x1": 365.6245074748993,
+          "y1": 128.49776158332824,
+          "x2": 458.63635869026183,
+          "y2": 341.171334028244,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 2.375,
+          "x1": 370.96488189697266,
+          "y1": 130.26284236907958,
+          "x2": 461.18911685943607,
+          "y2": 339.76349487304685,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 2.625,
+          "x1": 374.17420492172243,
+          "y1": 130.08985497951508,
+          "x2": 466.0492518424988,
+          "y2": 340.1168812036514,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 2.875,
+          "x1": 376.9291036605835,
+          "y1": 129.00682282447815,
+          "x2": 470.1780275344849,
+          "y2": 339.33391585350034,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 3.125,
+          "x1": 380.70847764015195,
+          "y1": 129.88815894126893,
+          "x2": 474.8973187923431,
+          "y2": 340.8531141757965,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 3.375,
+          "x1": 387.1809524059296,
+          "y1": 130.74489226341248,
+          "x2": 477.7139023303986,
+          "y2": 339.7853334903717,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 3.625,
+          "x1": 390.548334646225,
+          "y1": 131.34366803169252,
+          "x2": 480.8654524326325,
+          "y2": 339.1116824626923,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 3.875,
+          "x1": 392.9355816364288,
+          "y1": 130.6806615114212,
+          "x2": 484.3941268444061,
+          "y2": 339.92489211559297,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 4.125,
+          "x1": 394.64602546691896,
+          "y1": 128.79879827499389,
+          "x2": 490.0015434265137,
+          "y2": 340.6964289665222,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 4.375,
+          "x1": 401.2878101348877,
+          "y1": 128.2826649427414,
+          "x2": 492.6928499221802,
+          "y2": 342.1406146287918,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 4.625,
+          "x1": 406.36128787994386,
+          "y1": 128.75195274353027,
+          "x2": 496.41521072387695,
+          "y2": 340.86619148254397,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 4.875,
+          "x1": 408.65051164627073,
+          "y1": 129.5223499774933,
+          "x2": 500.2719655036926,
+          "y2": 342.05005145072937,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 5.125,
+          "x1": 411.3225012302399,
+          "y1": 128.36055493354797,
+          "x2": 504.6358579158783,
+          "y2": 340.2767104625702,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 5.375,
+          "x1": 417.1582938194275,
+          "y1": 129.8262478351593,
+          "x2": 509.7673510551453,
+          "y2": 341.0526198863983,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 5.625,
+          "x1": 423.30949358940126,
+          "y1": 130.07000463008882,
+          "x2": 513.7573521137238,
+          "y2": 340.8594911813736,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 5.875,
+          "x1": 425.59731101989746,
+          "y1": 129.55907635688783,
+          "x2": 517.1639986038208,
+          "y2": 342.1710933208466,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 6.125,
+          "x1": 427.5593111515045,
+          "y1": 128.63270516395568,
+          "x2": 521.2227323055267,
+          "y2": 341.01440634727476,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 6.375,
+          "x1": 430.78819355964663,
+          "y1": 130.68197894096375,
+          "x2": 525.5113776683808,
+          "y2": 341.3350185871124,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 6.625,
+          "x1": 438.79042224884034,
+          "y1": 130.91564891338348,
+          "x2": 528.584609413147,
+          "y2": 340.05218975543977,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 6.875,
+          "x1": 441.8675497055054,
+          "y1": 131.1637378692627,
+          "x2": 532.6432622909546,
+          "y2": 340.92638912200925,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 7.125,
+          "x1": 444.4493236541748,
+          "y1": 130.6142970085144,
+          "x2": 536.2670179367066,
+          "y2": 339.14383420944216,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 7.375,
+          "x1": 447.6831039905548,
+          "y1": 130.51359043121337,
+          "x2": 542.534054517746,
+          "y2": 339.4792533874512,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 7.625,
+          "x1": 455.95774154663087,
+          "y1": 130.60215725898743,
+          "x2": 545.2281251907349,
+          "y2": 340.1912311077118,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 7.875,
+          "x1": 458.7986207485199,
+          "y1": 130.51658899784087,
+          "x2": 549.8525938510895,
+          "y2": 339.60531442165376,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": 338.6125208728511
+        },
+        {
+          "t": 8.125,
+          "x1": 461.1696544647217,
+          "y1": 129.01137320995332,
+          "x2": 553.099015045166,
+          "y2": 340.0416503190994,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 8.375,
+          "x1": 463.1911409854889,
+          "y1": 128.55521121025086,
+          "x2": 558.4070275783539,
+          "y2": 339.7838463306427,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 8.625,
+          "x1": 471.28912982940676,
+          "y1": 129.51040420532226,
+          "x2": 561.2117946624755,
+          "y2": 339.2162847518921,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 8.875,
+          "x1": 475.4560705661774,
+          "y1": 129.51467978954315,
+          "x2": 565.3320191860199,
+          "y2": 339.9996218919754,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 9.125,
+          "x1": 478.25466270446776,
+          "y1": 129.23345303535461,
+          "x2": 568.8329710006714,
+          "y2": 339.73719477653503,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 9.375,
+          "x1": 481.26368794441225,
+          "y1": 129.25265679359435,
+          "x2": 575.0766009807587,
+          "y2": 339.8072206020355,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 9.625,
+          "x1": 489.0647621154785,
+          "y1": 130.03550090789795,
+          "x2": 578.6377504348754,
+          "y2": 339.78282794952395,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 9.875,
+          "x1": 492.7325991153717,
+          "y1": 130.28923945426942,
+          "x2": 582.7052777767182,
+          "y2": 340.20749287605287,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        }
+      ]
+    },
+    {
+      "entityId": "E4",
+      "species": "Gadus morhua",
+      "speciesDecision": {
+        "scientificName": "Gadus morhua",
+        "commonName": "Atlantic cod",
+        "accepted": true,
+        "decision": "accepted",
+        "score": 0.9998793622937415,
+        "threshold": 0.9,
+        "scoreMeaning": "binary_rechecker_probability",
+        "source": "fishvis_head+cod_rechecker",
+        "modelVersion": "cod-haddock-rechecker-v2-2026-12-11",
+        "reason": "accepted_cod_rechecker",
+        "codProb": 0.9998793622937415,
+        "topK": [
+          {
+            "scientificName": "Merlangius merlangus",
+            "commonName": null,
+            "prob": 0.07049339761336644
+          },
+          {
+            "scientificName": "Cynoscion regalis",
+            "commonName": null,
+            "prob": 0.016777051612734795
+          },
+          {
+            "scientificName": "Pomatomus saltatrix",
+            "commonName": null,
+            "prob": 0.013399712120493254
+          },
+          {
+            "scientificName": "Cynoscion nebulosus",
+            "commonName": null,
+            "prob": 0.012164028050998846
+          },
+          {
+            "scientificName": "Chitala ornata",
+            "commonName": null,
+            "prob": 0.007632610698541005
+          }
+        ],
+        "domain": "fishvis",
+        "generalCandidate": {
+          "scientificName": "Merlangius merlangus",
+          "accepted": false,
+          "score": 0.07049339761336644
+        },
+        "fishvisCandidate": {
+          "scientificName": "Gadus morhua",
+          "accepted": true,
+          "score": 0.9998793622937415,
+          "codProb": 0.9998793622937415,
+          "rechecker": "cod"
+        }
+      },
+      "identityStatus": "confirmed",
+      "detectionValid": true,
+      "bestFrameTime": 1.375,
+      "validFrameTimes": [
+        0.125,
+        0.375,
+        0.625,
+        0.875,
+        1.125,
+        1.375,
+        1.625,
+        1.875,
+        2.125,
+        2.375,
+        2.625,
+        2.875,
+        3.125,
+        3.375,
+        3.625,
+        3.875,
+        4.125,
+        4.375,
+        4.625,
+        4.875,
+        5.125,
+        5.375,
+        5.625,
+        5.875,
+        6.125,
+        6.375,
+        6.625,
+        6.875,
+        7.125,
+        7.375,
+        7.625,
+        7.875,
+        8.125,
+        8.375,
+        8.625,
+        8.875,
+        9.125,
+        9.375,
+        9.625,
+        9.875
+      ],
+      "measurementFrameTimes": [
+        1.375
+      ],
+      "speciesFrameTimes": [
+        1.375,
+        2.375,
+        4.125
+      ],
+      "rejectedFrames": [],
+      "lengthMm": 341.5555126696652,
+      "weightG": 357.2790059986815,
+      "weightStatus": "valid",
+      "interval": {
+        "lower": 231.9452626721936,
+        "upper": 550.3379834396972,
+        "lo": 231.9452626721936,
+        "hi": 550.3379834396972,
+        "sigma": 0.26264683512275566,
+        "z": 1.644853625133699,
+        "method": "gaussian_log",
+        "nominalCoverage": 0.9,
+        "calibrationSplit": "train",
+        "modelVersion": "LWR:FishBase Bayesian Ref 93245 (2026-12-10)",
+        "calibrationVersion": "FishBase Bayesian Ref 93245 (2026-12-10)"
+      },
+      "reasons": [],
+      "trackletIds": [
+        "T21"
+      ],
+      "mergedFrom": [],
+      "observations": [
+        {
+          "t": 0.125,
+          "x1": 23.257141399383546,
+          "y1": 223.07698216438294,
+          "x2": 123.66457328796388,
+          "y2": 404.25587382316587,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 0.375,
+          "x1": 27.123029279708863,
+          "y1": 222.69841918945312,
+          "x2": 107.00311460494996,
+          "y2": 400.77499866485596,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 0.625,
+          "x1": 30.828982830047607,
+          "y1": 223.73770136833193,
+          "x2": 156.6091863155365,
+          "y2": 407.8542507648468,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 0.875,
+          "x1": 34.9530707359314,
+          "y1": 223.35676217079163,
+          "x2": 154.32801260948182,
+          "y2": 408.38636298179625,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 1.125,
+          "x1": 36.90794219970703,
+          "y1": 221.40995693206787,
+          "x2": 147.0380687713623,
+          "y2": 410.0334732055664,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 1.375,
+          "x1": 38.88216290473938,
+          "y1": 219.64885268211364,
+          "x2": 156.8458225250244,
+          "y2": 407.05370621681215,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": 341.5555126696652
+        },
+        {
+          "t": 1.625,
+          "x1": 39.8865291595459,
+          "y1": 219.26089797019958,
+          "x2": 136.775147151947,
+          "y2": 373.3160006046295,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 1.875,
+          "x1": 45.54518405199051,
+          "y1": 217.82113337516785,
+          "x2": 146.3191765666008,
+          "y2": 406.86263852119447,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 2.125,
+          "x1": 47.04747805595398,
+          "y1": 217.84971270561218,
+          "x2": 155.49606342315673,
+          "y2": 369.7969280719757,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 2.375,
+          "x1": 49.80806275606155,
+          "y1": 215.69966769218445,
+          "x2": 155.96195257902144,
+          "y2": 411.94381070137024,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 2.625,
+          "x1": 53.78117566108704,
+          "y1": 214.29234580993653,
+          "x2": 162.9268994808197,
+          "y2": 377.33419303894044,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 2.875,
+          "x1": 57.000569343566895,
+          "y1": 213.44167428016664,
+          "x2": 160.79261512756347,
+          "y2": 408.1614785671234,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 3.125,
+          "x1": 62.127293872833256,
+          "y1": 212.72122621536255,
+          "x2": 165.76774635314942,
+          "y2": 408.7767262458801,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 3.375,
+          "x1": 64.43034256696701,
+          "y1": 212.1245680332184,
+          "x2": 165.04952498674393,
+          "y2": 408.7679811000824,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 3.625,
+          "x1": 66.71222348213196,
+          "y1": 211.60480570793152,
+          "x2": 165.80342202186586,
+          "y2": 412.2956856250763,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 3.875,
+          "x1": 73.00625524520873,
+          "y1": 211.01173610687258,
+          "x2": 170.62518181800843,
+          "y2": 409.770569229126,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 4.125,
+          "x1": 78.51292887926101,
+          "y1": 211.94623818397523,
+          "x2": 176.4420818209648,
+          "y2": 411.65966620445255,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 4.375,
+          "x1": 81.81681990623474,
+          "y1": 209.36663031578064,
+          "x2": 187.57385630607604,
+          "y2": 405.12117447853086,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 4.625,
+          "x1": 83.34358738660812,
+          "y1": 210.36199278831484,
+          "x2": 183.95830832719804,
+          "y2": 416.0554193973541,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 4.875,
+          "x1": 84.8441153883934,
+          "y1": 210.51205043792726,
+          "x2": 183.70007597208024,
+          "y2": 414.6884771347046,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 5.125,
+          "x1": 90.66965546607972,
+          "y1": 211.17297978401186,
+          "x2": 190.82019667625428,
+          "y2": 414.7519885540009,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 5.375,
+          "x1": 95.66116161346436,
+          "y1": 210.2500355243683,
+          "x2": 200.06953811645508,
+          "y2": 416.55934023857117,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 5.625,
+          "x1": 99.36312246322632,
+          "y1": 209.54012689590454,
+          "x2": 198.63320045471193,
+          "y2": 413.50169134140015,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 5.875,
+          "x1": 101.52725508213044,
+          "y1": 210.84464077949525,
+          "x2": 198.6052434682846,
+          "y2": 412.6394458293915,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 6.125,
+          "x1": 108.3756983757019,
+          "y1": 211.21664085388184,
+          "x2": 204.02250566482545,
+          "y2": 413.6156530380249,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 6.375,
+          "x1": 110.36290748119355,
+          "y1": 210.7853645324707,
+          "x2": 209.59142582416536,
+          "y2": 413.2216850280762,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 6.625,
+          "x1": 114.89262628555298,
+          "y1": 211.14189491271972,
+          "x2": 214.36502265930176,
+          "y2": 413.69899864196776,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 6.875,
+          "x1": 116.31784257888795,
+          "y1": 210.64374489784242,
+          "x2": 214.76112442016603,
+          "y2": 410.89617133140564,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 7.125,
+          "x1": 123.61772775650024,
+          "y1": 211.27147178649903,
+          "x2": 218.42325525283815,
+          "y2": 412.3204662322998,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 7.375,
+          "x1": 127.54169569015504,
+          "y1": 211.2868121623993,
+          "x2": 225.07302532196044,
+          "y2": 410.64791264534,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 7.625,
+          "x1": 131.01366405487062,
+          "y1": 210.46992502212524,
+          "x2": 229.79094257354737,
+          "y2": 414.3288754463196,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 7.875,
+          "x1": 134.4497668147087,
+          "y1": 211.25955834388733,
+          "x2": 231.141328060627,
+          "y2": 411.8464017391205,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 8.125,
+          "x1": 139.22871015071868,
+          "y1": 211.17016711235047,
+          "x2": 234.13321459293365,
+          "y2": 412.7704128742218,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 8.375,
+          "x1": 143.66900539398193,
+          "y1": 211.3367774963379,
+          "x2": 242.8324604988098,
+          "y2": 411.8380445480347,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 8.625,
+          "x1": 148.24670934677124,
+          "y1": 211.1607430458069,
+          "x2": 248.59277973175048,
+          "y2": 413.67303800582886,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 8.875,
+          "x1": 152.42382581233977,
+          "y1": 212.08276591300964,
+          "x2": 248.0091261148453,
+          "y2": 413.1509964466095,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 9.125,
+          "x1": 155.74448375701905,
+          "y1": 211.23624873161316,
+          "x2": 251.00589036941528,
+          "y2": 411.8496670246124,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 9.375,
+          "x1": 160.29132914543152,
+          "y1": 211.4793993473053,
+          "x2": 258.03745636940005,
+          "y2": 412.20939803123474,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 9.625,
+          "x1": 165.33558905124664,
+          "y1": 211.51381416320802,
+          "x2": 264.2462108373642,
+          "y2": 414.7781593322754,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 9.875,
+          "x1": 167.8814206123352,
+          "y1": 212.04946646690368,
+          "x2": 266.2783095359802,
+          "y2": 413.3149073123932,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        }
+      ]
+    },
+    {
+      "entityId": "E5",
+      "species": "Gadus morhua",
+      "speciesDecision": {
+        "scientificName": "Gadus morhua",
+        "commonName": "Atlantic cod",
+        "accepted": true,
+        "decision": "accepted",
+        "score": 0.9901310463550611,
+        "threshold": 0.9,
+        "scoreMeaning": "binary_rechecker_probability",
+        "source": "fishvis_head+cod_rechecker",
+        "modelVersion": "cod-haddock-rechecker-v2-2026-12-11",
+        "reason": "accepted_cod_rechecker",
+        "codProb": 0.9901310463550611,
+        "topK": [
+          {
+            "scientificName": "Pomatomus saltatrix",
+            "commonName": null,
+            "prob": 0.0578287939230601
+          },
+          {
+            "scientificName": "Arripis trutta",
+            "commonName": null,
+            "prob": 0.04987335639695326
+          },
+          {
+            "scientificName": "Scomberomorus cavalla",
+            "commonName": null,
+            "prob": 0.02208572222540776
+          },
+          {
+            "scientificName": "Merlangius merlangus",
+            "commonName": null,
+            "prob": 0.015690720950563748
+          },
+          {
+            "scientificName": "Cynoscion nebulosus",
+            "commonName": null,
+            "prob": 0.0065137917796770734
+          }
+        ],
+        "domain": "fishvis",
+        "generalCandidate": {
+          "scientificName": "Pomatomus saltatrix",
+          "accepted": false,
+          "score": 0.0578287939230601
+        },
+        "fishvisCandidate": {
+          "scientificName": "Gadus morhua",
+          "accepted": true,
+          "score": 0.9901310463550611,
+          "codProb": 0.9901310463550611,
+          "rechecker": "cod"
+        }
+      },
+      "identityStatus": "confirmed",
+      "detectionValid": true,
+      "bestFrameTime": 1.375,
+      "validFrameTimes": [
+        0.125,
+        0.375,
+        0.625,
+        0.875,
+        1.125,
+        1.375,
+        1.625,
+        1.875,
+        2.125,
+        2.375,
+        2.625,
+        2.875,
+        3.125,
+        3.375,
+        3.625,
+        3.875,
+        4.125,
+        4.375,
+        4.625,
+        4.875,
+        5.125,
+        5.375,
+        5.625,
+        5.875,
+        6.125,
+        6.375,
+        6.625,
+        6.875,
+        7.125,
+        7.375,
+        7.625,
+        7.875,
+        8.125,
+        8.375,
+        8.625,
+        8.875,
+        9.125,
+        9.375,
+        9.625,
+        9.875
+      ],
+      "measurementFrameTimes": [
+        1.375
+      ],
+      "speciesFrameTimes": [
+        1.375,
+        3.625,
+        5.125
+      ],
+      "rejectedFrames": [],
+      "lengthMm": 279.17486391821194,
+      "weightG": 191.97547036486034,
+      "weightStatus": "valid",
+      "interval": {
+        "lower": 124.6303313454689,
+        "upper": 295.71117098012326,
+        "lo": 124.6303313454689,
+        "hi": 295.71117098012326,
+        "sigma": 0.26264683512275566,
+        "z": 1.644853625133699,
+        "method": "gaussian_log",
+        "nominalCoverage": 0.9,
+        "calibrationSplit": "train",
+        "modelVersion": "LWR:FishBase Bayesian Ref 93245 (2026-12-10)",
+        "calibrationVersion": "FishBase Bayesian Ref 93245 (2026-12-10)"
+      },
+      "reasons": [],
+      "trackletIds": [
+        "T22"
+      ],
+      "mergedFrom": [],
+      "observations": [
+        {
+          "t": 0.125,
+          "x1": 188.22395524978637,
+          "y1": 153.70924100875854,
+          "x2": 228.97623767852784,
+          "y2": 329.6139853477478,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 0.375,
+          "x1": 189.66335613727568,
+          "y1": 155.54114699363708,
+          "x2": 232.55868422985077,
+          "y2": 330.0086161136627,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 0.625,
+          "x1": 193.89166646003724,
+          "y1": 155.39228553771972,
+          "x2": 235.65896773338318,
+          "y2": 329.29382572174075,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 0.875,
+          "x1": 198.97190916538239,
+          "y1": 154.64898047447204,
+          "x2": 239.76749703884124,
+          "y2": 329.75812668800353,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 1.125,
+          "x1": 204.34432218074798,
+          "y1": 153.34789352416993,
+          "x2": 243.54357340335847,
+          "y2": 329.86799869537356,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 1.375,
+          "x1": 206.67517833709718,
+          "y1": 154.1567952632904,
+          "x2": 248.32897052764892,
+          "y2": 329.92145562171936,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": 279.17486391821194
+        },
+        {
+          "t": 1.625,
+          "x1": 209.633664393425,
+          "y1": 155.89850177764893,
+          "x2": 251.82792599201204,
+          "y2": 329.8497648239136,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 1.875,
+          "x1": 214.26034762859345,
+          "y1": 153.73953380584717,
+          "x2": 255.80717747211457,
+          "y2": 329.0825843811035,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 2.125,
+          "x1": 219.014506316185,
+          "y1": 153.63172280788422,
+          "x2": 259.1683847665787,
+          "y2": 329.755322098732,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 2.375,
+          "x1": 222.76700634956362,
+          "y1": 153.88848416805268,
+          "x2": 263.3270248889923,
+          "y2": 329.7176258325577,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 2.625,
+          "x1": 224.90930843353271,
+          "y1": 155.0864640712738,
+          "x2": 267.2698247909546,
+          "y2": 329.86610741615294,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 2.875,
+          "x1": 229.42263615131378,
+          "y1": 156.15961146354675,
+          "x2": 270.7025208234787,
+          "y2": 329.42700734138486,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 3.125,
+          "x1": 234.0573775291443,
+          "y1": 153.90068049430846,
+          "x2": 274.19378185272217,
+          "y2": 328.80511593818665,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 3.375,
+          "x1": 239.01311101913453,
+          "y1": 153.088707447052,
+          "x2": 278.0321411132812,
+          "y2": 329.26346826553345,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 3.625,
+          "x1": 240.9839532852173,
+          "y1": 154.80520498752594,
+          "x2": 282.6557530403137,
+          "y2": 329.7305738210678,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 3.875,
+          "x1": 242.88354120254516,
+          "y1": 155.05737555027008,
+          "x2": 285.8253430366516,
+          "y2": 329.7157022237778,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 4.125,
+          "x1": 248.04162540435792,
+          "y1": 154.98061709403993,
+          "x2": 290.1465442657471,
+          "y2": 329.58878445625305,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 4.375,
+          "x1": 252.5513968706131,
+          "y1": 152.54924833774567,
+          "x2": 292.8577738523483,
+          "y2": 329.69526994228363,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 4.625,
+          "x1": 256.6456930875778,
+          "y1": 152.637370634079,
+          "x2": 297.486510014534,
+          "y2": 329.6784019947052,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 4.875,
+          "x1": 258.49419221878054,
+          "y1": 154.39382750988005,
+          "x2": 300.63363904953,
+          "y2": 330.11621696949004,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 5.125,
+          "x1": 263.08366413116454,
+          "y1": 154.985458445549,
+          "x2": 304.65126571655276,
+          "y2": 329.62073414325715,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 5.375,
+          "x1": 269.1788691043854,
+          "y1": 153.3960888147354,
+          "x2": 308.76838660240173,
+          "y2": 329.77939145565034,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 5.625,
+          "x1": 273.7488139629364,
+          "y1": 152.5405920982361,
+          "x2": 313.74536061286926,
+          "y2": 329.59943704605104,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 5.875,
+          "x1": 275.6423400878906,
+          "y1": 154.16860363483428,
+          "x2": 317.83526000976565,
+          "y2": 330.1145519971848,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 6.125,
+          "x1": 280.0184530735016,
+          "y1": 154.41194014549257,
+          "x2": 321.49575819969175,
+          "y2": 329.68997597694397,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 6.375,
+          "x1": 284.34131927490233,
+          "y1": 154.59494161605835,
+          "x2": 324.58166313171387,
+          "y2": 329.537881565094,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 6.625,
+          "x1": 290.19279170036316,
+          "y1": 153.84069299697876,
+          "x2": 330.25296292304995,
+          "y2": 329.58055658340453,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 6.875,
+          "x1": 292.07537426948545,
+          "y1": 155.4276621580124,
+          "x2": 333.85838770866394,
+          "y2": 330.03616898059846,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 7.125,
+          "x1": 295.38443398475647,
+          "y1": 155.240562915802,
+          "x2": 337.10369353294374,
+          "y2": 329.6855629920959,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 7.375,
+          "x1": 300.3215294837952,
+          "y1": 152.9040086746216,
+          "x2": 341.144322681427,
+          "y2": 329.27261753082274,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 7.625,
+          "x1": 306.7480154514313,
+          "y1": 153.17442927360534,
+          "x2": 346.14226241111754,
+          "y2": 329.68861813545226,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 7.875,
+          "x1": 309.2318308353424,
+          "y1": 154.25691182613372,
+          "x2": 350.20324301719666,
+          "y2": 329.89543840885165,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 8.125,
+          "x1": 311.64812593460084,
+          "y1": 155.4679205417633,
+          "x2": 353.3795090675354,
+          "y2": 330.0460214138031,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 8.375,
+          "x1": 316.02714858055117,
+          "y1": 154.63089208602906,
+          "x2": 356.90991311073304,
+          "y2": 329.74692449569704,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 8.625,
+          "x1": 322.35142464637755,
+          "y1": 152.280646276474,
+          "x2": 361.56643652915955,
+          "y2": 329.87632355690005,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 8.875,
+          "x1": 325.39694995880126,
+          "y1": 154.41223919391632,
+          "x2": 365.9369888305664,
+          "y2": 329.7673325300217,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 9.125,
+          "x1": 328.2457983970642,
+          "y1": 154.91638634204864,
+          "x2": 370.28993768692015,
+          "y2": 330.01510627269744,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 9.375,
+          "x1": 333.02895669937135,
+          "y1": 154.7325523853302,
+          "x2": 373.79291009902954,
+          "y2": 329.53101153373717,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 9.625,
+          "x1": 339.61668634414673,
+          "y1": 152.74169812202453,
+          "x2": 378.55207986831664,
+          "y2": 329.9430194377899,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 9.875,
+          "x1": 342.6991481781006,
+          "y1": 153.83828444480895,
+          "x2": 383.37425994873047,
+          "y2": 330.0587915897369,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        }
+      ]
+    },
+    {
+      "entityId": "E6",
+      "species": "Gadus morhua",
+      "speciesDecision": {
+        "scientificName": "Gadus morhua",
+        "commonName": "Atlantic cod",
+        "accepted": false,
+        "decision": "review",
+        "score": 0.6140331635483549,
+        "threshold": 0.9,
+        "scoreMeaning": "binary_rechecker_probability",
+        "source": "fishvis_head+cod_rechecker",
+        "modelVersion": "cod-haddock-rechecker-v2-2026-12-11",
+        "reason": "rejected_cod_rechecker",
+        "codProb": 0.6140331635483549,
+        "topK": [
+          {
+            "scientificName": "Merlangius merlangus",
+            "commonName": null,
+            "prob": 0.052805685251951215
+          },
+          {
+            "scientificName": "Pogonias cromis",
+            "commonName": null,
+            "prob": 0.025370459258556365
+          },
+          {
+            "scientificName": "Ictalurus furcatus",
+            "commonName": null,
+            "prob": 0.023261551558971406
+          },
+          {
+            "scientificName": "Ameiurus catus",
+            "commonName": null,
+            "prob": 0.007287824153900146
+          },
+          {
+            "scientificName": "Sciaenops ocellatus",
+            "commonName": null,
+            "prob": 0.007028232514858246
+          }
+        ],
+        "domain": "fishvis",
+        "generalCandidate": {
+          "scientificName": "Merlangius merlangus",
+          "accepted": false,
+          "score": 0.052805685251951215
+        },
+        "fishvisCandidate": {
+          "scientificName": "Gadus morhua",
+          "accepted": false,
+          "score": 0.6140331635483549,
+          "codProb": 0.6140331635483549,
+          "rechecker": "cod_rejected"
+        }
+      },
+      "identityStatus": "confirmed",
+      "detectionValid": true,
+      "bestFrameTime": 2.875,
+      "validFrameTimes": [
+        0.125,
+        0.375,
+        0.625,
+        0.875,
+        1.125,
+        1.375,
+        1.625,
+        1.875,
+        2.125,
+        2.375,
+        2.625,
+        2.875,
+        3.125,
+        3.375,
+        3.625,
+        3.875,
+        4.125,
+        4.375,
+        4.625,
+        4.875,
+        5.125,
+        5.375,
+        5.625,
+        5.875,
+        6.125,
+        6.375,
+        6.625,
+        6.875,
+        7.125,
+        7.375,
+        7.625,
+        7.875,
+        8.125,
+        8.375,
+        8.625,
+        8.875,
+        9.125,
+        9.375,
+        9.625,
+        9.875
+      ],
+      "measurementFrameTimes": [
+        2.875
+      ],
+      "speciesFrameTimes": [
+        1.875,
+        2.875,
+        5.125,
+        6.125,
+        8.375
+      ],
+      "rejectedFrames": [],
+      "lengthMm": 328.32690088053675,
+      "weightG": null,
+      "weightStatus": "unavailable",
+      "interval": null,
+      "reasons": [
+        "species_not_accepted"
+      ],
+      "trackletIds": [
+        "T23"
+      ],
+      "mergedFrom": [],
+      "observations": [
+        {
+          "t": 0.125,
+          "x1": 246.0591606616974,
+          "y1": 184.91526732444763,
+          "x2": 323.79458384513856,
+          "y2": 382.44767861366273,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 0.375,
+          "x1": 251.22569904327392,
+          "y1": 184.731538438797,
+          "x2": 327.4863447189331,
+          "y2": 384.4043605327606,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 0.625,
+          "x1": 253.69214537143708,
+          "y1": 184.23970885276793,
+          "x2": 330.77986199855803,
+          "y2": 382.63286232948303,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 0.875,
+          "x1": 256.8727355003357,
+          "y1": 183.55085484981538,
+          "x2": 334.5340270042419,
+          "y2": 383.75823004245757,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 1.125,
+          "x1": 261.54671688079833,
+          "y1": 184.808256483078,
+          "x2": 339.9457042694092,
+          "y2": 382.8450088977814,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 1.375,
+          "x1": 265.2612296819687,
+          "y1": 184.73549880981446,
+          "x2": 343.53864176273345,
+          "y2": 384.2485805511475,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 1.625,
+          "x1": 269.69089658260344,
+          "y1": 184.6374270915985,
+          "x2": 347.75583879947663,
+          "y2": 382.5038673877716,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 1.875,
+          "x1": 272.825142288208,
+          "y1": 183.25120024681092,
+          "x2": 350.93141784667966,
+          "y2": 383.3354483127594,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 2.125,
+          "x1": 277.3710824489593,
+          "y1": 184.38983116149902,
+          "x2": 353.6729483127594,
+          "y2": 382.88013496398924,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 2.375,
+          "x1": 279.81217432022095,
+          "y1": 184.66805934906006,
+          "x2": 360.54134702682495,
+          "y2": 384.90519390106203,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 2.625,
+          "x1": 285.90681352615354,
+          "y1": 184.28113918304444,
+          "x2": 362.82762880325316,
+          "y2": 383.08510437011716,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 2.875,
+          "x1": 288.11296648979186,
+          "y1": 183.8875752925873,
+          "x2": 366.5293148517609,
+          "y2": 382.62484459877015,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": 328.32690088053675
+        },
+        {
+          "t": 3.125,
+          "x1": 292.357562828064,
+          "y1": 183.62380650043488,
+          "x2": 369.09196586608886,
+          "y2": 382.14192988872526,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 3.375,
+          "x1": 295.8803855895996,
+          "y1": 184.70536766052246,
+          "x2": 375.2693687438965,
+          "y2": 383.92347450256347,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 3.625,
+          "x1": 301.4673860549927,
+          "y1": 184.93324255943298,
+          "x2": 378.5881273269653,
+          "y2": 383.0894850254059,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 3.875,
+          "x1": 304.3558220386505,
+          "y1": 184.23548984527588,
+          "x2": 381.98921313285825,
+          "y2": 382.6665012359619,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 4.125,
+          "x1": 306.78736052513125,
+          "y1": 183.4759149312973,
+          "x2": 385.54653153419497,
+          "y2": 383.04419939517976,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 4.375,
+          "x1": 311.5565362930298,
+          "y1": 184.0322500705719,
+          "x2": 389.01460418701174,
+          "y2": 382.3114095211029,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 4.625,
+          "x1": 314.9441891670227,
+          "y1": 184.84310774803163,
+          "x2": 393.7270577430725,
+          "y2": 383.0495256900787,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 4.875,
+          "x1": 318.68161554336547,
+          "y1": 184.459929728508,
+          "x2": 396.2283310890198,
+          "y2": 383.4156983613968,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 5.125,
+          "x1": 322.14891228675845,
+          "y1": 183.86051545143127,
+          "x2": 400.455792760849,
+          "y2": 383.18805785179137,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 5.375,
+          "x1": 326.4498267173767,
+          "y1": 184.22756910324097,
+          "x2": 403.8291398048401,
+          "y2": 383.1095778465271,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 5.625,
+          "x1": 332.2899676322937,
+          "y1": 184.84891090393066,
+          "x2": 410.44215116500857,
+          "y2": 384.04548625946046,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 5.875,
+          "x1": 336.18938126564024,
+          "y1": 184.64584085941314,
+          "x2": 413.79755530357363,
+          "y2": 383.506463599205,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 6.125,
+          "x1": 339.3725496768951,
+          "y1": 184.45204939842225,
+          "x2": 417.4090257167816,
+          "y2": 383.0932352542877,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 6.375,
+          "x1": 343.41894965171815,
+          "y1": 184.65118331909179,
+          "x2": 419.9109133243561,
+          "y2": 382.78650856018066,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 6.625,
+          "x1": 347.53978843688964,
+          "y1": 185.27503066062928,
+          "x2": 425.65485763549805,
+          "y2": 383.9228117465973,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 6.875,
+          "x1": 352.16372365951537,
+          "y1": 184.9994292497635,
+          "x2": 430.0187985420227,
+          "y2": 383.57348277568815,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 7.125,
+          "x1": 355.12457785606387,
+          "y1": 184.57174150943757,
+          "x2": 433.7032206058502,
+          "y2": 382.8649804830551,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 7.375,
+          "x1": 358.1881592273712,
+          "y1": 184.34785931110383,
+          "x2": 437.3597907543182,
+          "y2": 382.3447655439377,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 7.625,
+          "x1": 363.9469751358032,
+          "y1": 184.83525166511535,
+          "x2": 443.1613786697388,
+          "y2": 382.6839107036591,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 7.875,
+          "x1": 368.71754107475283,
+          "y1": 184.91174340248108,
+          "x2": 447.304589509964,
+          "y2": 384.3661469936371,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 8.125,
+          "x1": 371.7365561485291,
+          "y1": 184.4481456041336,
+          "x2": 450.4958888053894,
+          "y2": 382.7426777601242,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 8.375,
+          "x1": 374.27099962234496,
+          "y1": 184.30663912296296,
+          "x2": 454.9378409385681,
+          "y2": 382.53657681941985,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 8.625,
+          "x1": 380.23512439727784,
+          "y1": 185.2244591474533,
+          "x2": 458.6830587387085,
+          "y2": 382.650328373909,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 8.875,
+          "x1": 384.0922832965851,
+          "y1": 185.45707840919493,
+          "x2": 463.4264678478241,
+          "y2": 382.8625638484955,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 9.125,
+          "x1": 387.93709230422974,
+          "y1": 184.06054651737213,
+          "x2": 467.24596281051635,
+          "y2": 383.3105464696884,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 9.375,
+          "x1": 390.32666702270507,
+          "y1": 183.69784927368164,
+          "x2": 471.69182682037354,
+          "y2": 382.9947755813599,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 9.625,
+          "x1": 397.3711163520813,
+          "y1": 184.40264983177184,
+          "x2": 476.14131174087527,
+          "y2": 382.6866587162018,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 9.875,
+          "x1": 402.19206790924073,
+          "y1": 184.53620324134826,
+          "x2": 479.7711776733399,
+          "y2": 383.5739434719086,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        }
+      ]
+    },
+    {
+      "entityId": "E7",
+      "species": null,
+      "speciesDecision": {
+        "scientificName": null,
+        "commonName": null,
+        "accepted": false,
+        "decision": "unknown",
+        "score": null,
+        "threshold": null,
+        "scoreMeaning": "none",
+        "source": "none",
+        "modelVersion": "unknown",
+        "reason": "fishvis_head_missing",
+        "codProb": null,
+        "topK": [],
+        "domain": "fishvis",
+        "generalCandidate": null,
+        "fishvisCandidate": null
+      },
+      "identityStatus": "confirmed",
+      "detectionValid": false,
+      "bestFrameTime": null,
+      "validFrameTimes": [],
+      "measurementFrameTimes": [],
+      "speciesFrameTimes": [],
+      "rejectedFrames": [
+        {
+          "t": 0.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 0.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 0.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 0.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 1.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 1.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 1.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 1.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 2.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 2.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 2.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 2.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 3.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 3.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 3.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 3.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 4.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 4.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        }
+      ],
+      "lengthMm": null,
+      "weightG": null,
+      "weightStatus": "blocked",
+      "interval": null,
+      "reasons": [
+        "geometry_blocked"
+      ],
+      "trackletIds": [
+        "T24"
+      ],
+      "mergedFrom": [],
+      "observations": [
+        {
+          "t": 0.125,
+          "x1": 595.9984004974365,
+          "y1": 164.4775787115097,
+          "x2": 678,
+          "y2": 273.74591238498687,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 0.375,
+          "x1": 600.3723635673523,
+          "y1": 158.17115664482117,
+          "x2": 677.8853917121887,
+          "y2": 273.58066792488097,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 0.625,
+          "x1": 604.1715717315674,
+          "y1": 161.82074360847474,
+          "x2": 677.7114910125732,
+          "y2": 273.75864214897155,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 0.875,
+          "x1": 610.1363754272461,
+          "y1": 168.53129324913024,
+          "x2": 677.6331241607666,
+          "y2": 273.5930178165436,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 1.125,
+          "x1": 610.8048860549927,
+          "y1": 163.5620055913925,
+          "x2": 677.4286073684692,
+          "y2": 274.49039747714994,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 1.375,
+          "x1": 617.0475946426392,
+          "y1": 177.2497348308563,
+          "x2": 677.762119102478,
+          "y2": 274.10466542243955,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 1.625,
+          "x1": 620.9720475196839,
+          "y1": 194.09081654548646,
+          "x2": 677.8980002403259,
+          "y2": 274.85073466300963,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 1.875,
+          "x1": 627.8930625915527,
+          "y1": 194.8668391227722,
+          "x2": 677.9343063354493,
+          "y2": 273.5453478813171,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 2.125,
+          "x1": 626.8205941200256,
+          "y1": 199.1439994096756,
+          "x2": 678,
+          "y2": 274.8834440946579,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 2.375,
+          "x1": 628.8788555145263,
+          "y1": 210.9530417919159,
+          "x2": 678,
+          "y2": 275.2305099964142,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 2.625,
+          "x1": 632.6144067764283,
+          "y1": 209.681019115448,
+          "x2": 677.942518043518,
+          "y2": 275.01259260177613,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 2.875,
+          "x1": 637.8136465072632,
+          "y1": 219.53982124328613,
+          "x2": 677.956484413147,
+          "y2": 274.81172904968264,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 3.125,
+          "x1": 647.4987095832824,
+          "y1": 215.13826489448547,
+          "x2": 678,
+          "y2": 274.28587260246275,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 3.375,
+          "x1": 643.6579902648925,
+          "y1": 216.71937432289124,
+          "x2": 677.8508960723877,
+          "y2": 276.1940278530121,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 3.625,
+          "x1": 649.6816660881043,
+          "y1": 233.16744174957276,
+          "x2": 677.8709080696106,
+          "y2": 276.9119218826294,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 3.875,
+          "x1": 655.193403339386,
+          "y1": 232.41118869781494,
+          "x2": 677.9389941215516,
+          "y2": 274.6112857818604,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 4.125,
+          "x1": 659.8620180130005,
+          "y1": 237.8104190826416,
+          "x2": 677.9754941940307,
+          "y2": 276.28951320648196,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 4.375,
+          "x1": 659.4928791046143,
+          "y1": 246.43769130706787,
+          "x2": 677.9121929168701,
+          "y2": 277.80596351623535,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        }
+      ]
+    },
+    {
+      "entityId": "E8",
+      "species": "Melanogrammus aeglefinus",
+      "speciesDecision": {
+        "scientificName": "Melanogrammus aeglefinus",
+        "commonName": "Haddock",
+        "accepted": true,
+        "decision": "accepted",
+        "score": 0.9738714316716046,
+        "threshold": 0.7319765886287626,
+        "scoreMeaning": "binary_rechecker_probability",
+        "source": "fishvis_head+cod_rechecker",
+        "modelVersion": "cod-haddock-rechecker-v2-2026-12-11",
+        "reason": "accepted_fishvis_head",
+        "codProb": 0.00009481809635869858,
+        "topK": [
+          {
+            "scientificName": "Caranx crysos",
+            "commonName": null,
+            "prob": 0.02997941089173158
+          },
+          {
+            "scientificName": "Seriola dumerili",
+            "commonName": null,
+            "prob": 0.02709777404864629
+          },
+          {
+            "scientificName": "Pomatomus saltatrix",
+            "commonName": null,
+            "prob": 0.02547853874663512
+          },
+          {
+            "scientificName": "Merlangius merlangus",
+            "commonName": null,
+            "prob": 0.019773780989150207
+          },
+          {
+            "scientificName": "Pollachius virens",
+            "commonName": null,
+            "prob": 0.014238541945815086
+          }
+        ],
+        "domain": "fishvis",
+        "generalCandidate": {
+          "scientificName": "Caranx crysos",
+          "accepted": false,
+          "score": 0.02997941089173158
+        },
+        "fishvisCandidate": {
+          "scientificName": "Melanogrammus aeglefinus",
+          "accepted": true,
+          "score": 0.9738714316716046,
+          "codProb": 0.00009481809635869858,
+          "rechecker": "haddock"
+        }
+      },
+      "identityStatus": "confirmed",
+      "detectionValid": true,
+      "bestFrameTime": 8.875,
+      "validFrameTimes": [
+        6.375,
+        6.625,
+        6.875,
+        7.125,
+        7.375,
+        7.625,
+        7.875,
+        8.125,
+        8.375,
+        8.625,
+        8.875,
+        9.125,
+        9.375,
+        9.625,
+        9.875
+      ],
+      "measurementFrameTimes": [
+        8.875
+      ],
+      "speciesFrameTimes": [
+        6.875,
+        7.625,
+        7.875
+      ],
+      "rejectedFrames": [
+        {
+          "t": 0.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 0.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 0.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 0.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 1.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 1.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 1.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 1.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 2.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 2.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 2.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 2.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 3.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 3.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 3.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 3.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 4.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 4.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 4.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 4.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 5.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 5.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 5.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 5.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 6.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        }
+      ],
+      "lengthMm": 244.27008261902904,
+      "weightG": 124.40616992394094,
+      "weightStatus": "valid",
+      "interval": {
+        "lower": 80.76439218809436,
+        "upper": 191.6301812697347,
+        "lo": 80.76439218809436,
+        "hi": 191.6301812697347,
+        "sigma": 0.26264683512275566,
+        "z": 1.644853625133699,
+        "method": "gaussian_log",
+        "nominalCoverage": 0.9,
+        "calibrationSplit": "train",
+        "modelVersion": "LWR:FishBase Bayesian Ref 93245 (2026-12-10)",
+        "calibrationVersion": "FishBase Bayesian Ref 93245 (2026-12-10)"
+      },
+      "reasons": [],
+      "trackletIds": [
+        "T25"
+      ],
+      "mergedFrom": [],
+      "observations": [
+        {
+          "t": 0.125,
+          "x1": 0,
+          "y1": 168.62144422531128,
+          "x2": 46.28441559076309,
+          "y2": 218.16620292663575,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 0.375,
+          "x1": 0.15972822904586792,
+          "y1": 168.22915735244752,
+          "x2": 49.14684648513794,
+          "y2": 218.6639488220215,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 0.625,
+          "x1": 0.08830415010452271,
+          "y1": 168.68974850177764,
+          "x2": 54.91324771642685,
+          "y2": 222.77627685070038,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 0.875,
+          "x1": 0,
+          "y1": 168.61497831344604,
+          "x2": 56.82083719968796,
+          "y2": 221.81197500228882,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 1.125,
+          "x1": 0.2948698282241821,
+          "y1": 168.6108158826828,
+          "x2": 63.54270622730255,
+          "y2": 225.92309067249298,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 1.375,
+          "x1": 0.18096874952316283,
+          "y1": 168.75027751922607,
+          "x2": 65.71128416061401,
+          "y2": 223.109845161438,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 1.625,
+          "x1": 0.3204667568206787,
+          "y1": 168.74303569793702,
+          "x2": 72.00399849414825,
+          "y2": 222.65037746429445,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 1.875,
+          "x1": 0.040177559852600096,
+          "y1": 169.32180755138398,
+          "x2": 73.10634756088257,
+          "y2": 223.2268700838089,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 2.125,
+          "x1": 0.11280591487884521,
+          "y1": 168.16023881435393,
+          "x2": 79.47270863056183,
+          "y2": 223.92560884952545,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 2.375,
+          "x1": 0.6793733596801758,
+          "y1": 167.84213211536408,
+          "x2": 82.57009863853455,
+          "y2": 228.37905414104463,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 2.625,
+          "x1": 0.7565440177917481,
+          "y1": 168.31460437774658,
+          "x2": 85.81779685020447,
+          "y2": 229.44802293777465,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 2.875,
+          "x1": 0.5203200101852417,
+          "y1": 168.07168006896973,
+          "x2": 88.60060408115388,
+          "y2": 231.39309854507448,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 3.125,
+          "x1": 0.08720090389251708,
+          "y1": 167.91397647857667,
+          "x2": 90.73778192996978,
+          "y2": 237.01149101257326,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 3.375,
+          "x1": 0.1267399549484253,
+          "y1": 168.12036838531495,
+          "x2": 97.27204656600952,
+          "y2": 240.61481437683105,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 3.625,
+          "x1": 0.07620885372161865,
+          "y1": 168.2006911754608,
+          "x2": 99.96959266662597,
+          "y2": 241.47392392158508,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 3.875,
+          "x1": 0.47960093021392824,
+          "y1": 167.9788376569748,
+          "x2": 104.19325561523438,
+          "y2": 240.2704964876175,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 4.125,
+          "x1": 0.3315234661102295,
+          "y1": 168.56747810840608,
+          "x2": 104.98426294326782,
+          "y2": 248.91808784008026,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 4.375,
+          "x1": 0.16737012863159179,
+          "y1": 168.87162652015687,
+          "x2": 110.1042548418045,
+          "y2": 250.73230147361755,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 4.625,
+          "x1": 0.12817862033843994,
+          "y1": 168.7991759777069,
+          "x2": 114.67589700222015,
+          "y2": 253.28054966926575,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 4.875,
+          "x1": 0.1500657320022583,
+          "y1": 168.60501272678374,
+          "x2": 118.62168738842011,
+          "y2": 253.2439445257187,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 5.125,
+          "x1": 0.13760268688201904,
+          "y1": 168.66845140457153,
+          "x2": 121.01167430877686,
+          "y2": 252.9284646034241,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 5.375,
+          "x1": 0.7442991971969605,
+          "y1": 169.09493486881257,
+          "x2": 124.8020807504654,
+          "y2": 252.345764708519,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 5.625,
+          "x1": 0.8070912837982178,
+          "y1": 168.87495646476745,
+          "x2": 130.3955713748932,
+          "y2": 253.68609166145325,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 5.875,
+          "x1": 0.8430821657180786,
+          "y1": 168.56447145938873,
+          "x2": 134.71290922164917,
+          "y2": 252.71102406978608,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 6.125,
+          "x1": 1.9919049739837646,
+          "y1": 169.22489161491393,
+          "x2": 136.7967432975769,
+          "y2": 251.64674305915833,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 6.375,
+          "x1": 4.021231412887573,
+          "y1": 169.05905714035035,
+          "x2": 140.27831354141236,
+          "y2": 251.3300265312195,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 6.625,
+          "x1": 8.347738730907441,
+          "y1": 169.48022239208223,
+          "x2": 143.68851224184036,
+          "y2": 251.68884422779084,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 6.875,
+          "x1": 16.55846074819565,
+          "y1": 167.6474030971527,
+          "x2": 149.16476780176163,
+          "y2": 252.21451478004457,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 7.125,
+          "x1": 18.84910297393799,
+          "y1": 168.66107218265535,
+          "x2": 152.86440496444703,
+          "y2": 251.4269586324692,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 7.375,
+          "x1": 23.948201894760132,
+          "y1": 168.72451894283296,
+          "x2": 156.20537395477294,
+          "y2": 251.4347015619278,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 7.625,
+          "x1": 30.652657413482668,
+          "y1": 168.3420198440552,
+          "x2": 161.8669102191925,
+          "y2": 252.12116317749025,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 7.875,
+          "x1": 35.01068201065063,
+          "y1": 167.95327305793762,
+          "x2": 165.31398482322692,
+          "y2": 252.5173457622528,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 8.125,
+          "x1": 36.54143815040588,
+          "y1": 168.4787738800049,
+          "x2": 168.85796728134156,
+          "y2": 251.89239921569825,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 8.375,
+          "x1": 39.41214137077331,
+          "y1": 168.4035753250122,
+          "x2": 171.8559681415558,
+          "y2": 251.26675758361816,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 8.625,
+          "x1": 46.57903890609741,
+          "y1": 168.70996255874633,
+          "x2": 176.81934757232665,
+          "y2": 251.52005968093872,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 8.875,
+          "x1": 50.874182510375974,
+          "y1": 167.91239233016967,
+          "x2": 181.399831867218,
+          "y2": 251.6725905418396,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": 244.27008261902904
+        },
+        {
+          "t": 9.125,
+          "x1": 54.474660873413086,
+          "y1": 168.48845658302307,
+          "x2": 185.18914718627929,
+          "y2": 251.6221402645111,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 9.375,
+          "x1": 57.94672622680664,
+          "y1": 168.87811667919158,
+          "x2": 188.93727464675902,
+          "y2": 250.99265949726106,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 9.625,
+          "x1": 65.46705050468445,
+          "y1": 168.4659147977829,
+          "x2": 193.6099305152893,
+          "y2": 252.7177647829056,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 9.875,
+          "x1": 68.58559212684631,
+          "y1": 168.1813904285431,
+          "x2": 198.01858320236207,
+          "y2": 251.88885912895202,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        }
+      ]
+    },
+    {
+      "entityId": "E9",
+      "species": "Melanogrammus aeglefinus",
+      "speciesDecision": {
+        "scientificName": "Melanogrammus aeglefinus",
+        "commonName": "Haddock",
+        "accepted": true,
+        "decision": "accepted",
+        "score": 0.9540200374428437,
+        "threshold": 0.7319765886287626,
+        "scoreMeaning": "binary_rechecker_probability",
+        "source": "fishvis_head+cod_rechecker",
+        "modelVersion": "cod-haddock-rechecker-v2-2026-12-11",
+        "reason": "accepted_fishvis_head",
+        "codProb": 0.28395254578284984,
+        "topK": [
+          {
+            "scientificName": "Pogonias cromis",
+            "commonName": null,
+            "prob": 0.04552946984767914
+          },
+          {
+            "scientificName": "Scomberomorus cavalla",
+            "commonName": null,
+            "prob": 0.041669184962908425
+          },
+          {
+            "scientificName": "Ictalurus furcatus",
+            "commonName": null,
+            "prob": 0.032413977508743606
+          },
+          {
+            "scientificName": "Merlangius merlangus",
+            "commonName": null,
+            "prob": 0.027486010765035946
+          },
+          {
+            "scientificName": "Menticirrhus littoralis",
+            "commonName": null,
+            "prob": 0.011149877061446508
+          }
+        ],
+        "domain": "fishvis",
+        "generalCandidate": {
+          "scientificName": "Pogonias cromis",
+          "accepted": false,
+          "score": 0.04552946984767914
+        },
+        "fishvisCandidate": {
+          "scientificName": "Melanogrammus aeglefinus",
+          "accepted": true,
+          "score": 0.9540200374428437,
+          "codProb": 0.28395254578284984,
+          "rechecker": "haddock"
+        }
+      },
+      "identityStatus": "confirmed",
+      "detectionValid": true,
+      "bestFrameTime": 8.125,
+      "validFrameTimes": [
+        0.125,
+        0.375,
+        0.625,
+        0.875,
+        1.125,
+        1.375,
+        1.625,
+        1.875,
+        2.125,
+        2.375,
+        2.625,
+        2.875,
+        3.125,
+        3.375,
+        3.625,
+        3.875,
+        4.125,
+        4.375,
+        4.625,
+        4.875,
+        5.125,
+        5.375,
+        5.625,
+        5.875,
+        6.125,
+        6.375,
+        6.625,
+        6.875,
+        7.125,
+        7.375,
+        7.625,
+        7.875,
+        8.125,
+        8.375,
+        8.625,
+        8.875,
+        9.125,
+        9.375,
+        9.625,
+        9.875
+      ],
+      "measurementFrameTimes": [
+        8.125
+      ],
+      "speciesFrameTimes": [
+        1.375,
+        3.625,
+        5.875
+      ],
+      "rejectedFrames": [],
+      "lengthMm": 332.20128676574546,
+      "weightG": 320.71368755255486,
+      "weightStatus": "valid",
+      "interval": {
+        "lower": 208.20708536739403,
+        "upper": 494.01426085985446,
+        "lo": 208.20708536739403,
+        "hi": 494.01426085985446,
+        "sigma": 0.26264683512275566,
+        "z": 1.644853625133699,
+        "method": "gaussian_log",
+        "nominalCoverage": 0.9,
+        "calibrationSplit": "train",
+        "modelVersion": "LWR:FishBase Bayesian Ref 93245 (2026-12-10)",
+        "calibrationVersion": "FishBase Bayesian Ref 93245 (2026-12-10)"
+      },
+      "reasons": [],
+      "trackletIds": [
+        "T26"
+      ],
+      "mergedFrom": [],
+      "observations": [
+        {
+          "t": 0.125,
+          "x1": 107.40617126226425,
+          "y1": 166.89467396736146,
+          "x2": 150.69001175165175,
+          "y2": 350.89619479179385,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 0.375,
+          "x1": 110.04330554008484,
+          "y1": 167.02781517505645,
+          "x2": 155.2942946434021,
+          "y2": 333.1093037366867,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 0.625,
+          "x1": 112.47843260765076,
+          "y1": 166.90312814712524,
+          "x2": 157.31227340698243,
+          "y2": 344.21116933822634,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 0.875,
+          "x1": 117.39718512296677,
+          "y1": 166.8755187034607,
+          "x2": 161.90295363664626,
+          "y2": 351.1714001655579,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 1.125,
+          "x1": 120.4178611278534,
+          "y1": 167.1065134048462,
+          "x2": 165.83762669563293,
+          "y2": 363.6834892272949,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 1.375,
+          "x1": 124.85680661201478,
+          "y1": 167.24597504138947,
+          "x2": 169.3347797870636,
+          "y2": 358.0844702482224,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 1.625,
+          "x1": 131.63684459924698,
+          "y1": 167.32927215099335,
+          "x2": 173.9301882147789,
+          "y2": 367.5095551729202,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 1.875,
+          "x1": 134.07756872177123,
+          "y1": 166.6767323255539,
+          "x2": 176.96783723831177,
+          "y2": 326.09551899433137,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 2.125,
+          "x1": 137.35641646385193,
+          "y1": 167.0245175600052,
+          "x2": 181.07231726646424,
+          "y2": 369.2022824048996,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 2.375,
+          "x1": 139.75467166900634,
+          "y1": 167.78901464939116,
+          "x2": 184.5931517601013,
+          "y2": 372.00800321102145,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 2.625,
+          "x1": 142.47380583286287,
+          "y1": 168.28551585674285,
+          "x2": 189.70038964748383,
+          "y2": 371.997803235054,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 2.875,
+          "x1": 142.83769118785858,
+          "y1": 167.66061780452728,
+          "x2": 191.73154270648956,
+          "y2": 377.75482485294344,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 3.125,
+          "x1": 141.10194139480592,
+          "y1": 167.91351578235626,
+          "x2": 196.29144115447997,
+          "y2": 371.957407450676,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 3.375,
+          "x1": 153.88035328388213,
+          "y1": 166.64696488380432,
+          "x2": 199.39735000133516,
+          "y2": 371.0684819698334,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 3.625,
+          "x1": 151.85271606445312,
+          "y1": 168.12452273368837,
+          "x2": 204.24289627075194,
+          "y2": 376.47647366523745,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 3.875,
+          "x1": 157.46851408481598,
+          "y1": 166.7433069705963,
+          "x2": 207.38401200771332,
+          "y2": 375.83269515037534,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 4.125,
+          "x1": 155.39857363700867,
+          "y1": 167.14343376159667,
+          "x2": 211.74207701683045,
+          "y2": 373.9129497528076,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 4.375,
+          "x1": 153.85069899559022,
+          "y1": 166.21798396110535,
+          "x2": 214.29414010047913,
+          "y2": 371.4939713001251,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 4.625,
+          "x1": 167.1627102613449,
+          "y1": 166.77773795127868,
+          "x2": 218.7866637468338,
+          "y2": 371.29954133033755,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 4.875,
+          "x1": 165.97079215049743,
+          "y1": 166.86822838783263,
+          "x2": 223.07281165122987,
+          "y2": 374.9323815822601,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 5.125,
+          "x1": 167.91653051376343,
+          "y1": 166.1016460418701,
+          "x2": 226.26061935424806,
+          "y2": 333.58447551727295,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 5.375,
+          "x1": 170.41111972332,
+          "y1": 167.0921671628952,
+          "x2": 230.7937974214554,
+          "y2": 374.1681512117386,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 5.625,
+          "x1": 186.58535578250886,
+          "y1": 166.8878201007843,
+          "x2": 235.08119809627533,
+          "y2": 372.10593752861024,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 5.875,
+          "x1": 191.08032031059264,
+          "y1": 167.63988647460937,
+          "x2": 240.14285130500795,
+          "y2": 377.08616065979004,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 6.125,
+          "x1": 194.01197283267976,
+          "y1": 167.71172275543213,
+          "x2": 243.49742295742035,
+          "y2": 376.34141693115237,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 6.375,
+          "x1": 189.89210393428803,
+          "y1": 167.77193655967713,
+          "x2": 247.2456312417984,
+          "y2": 374.83432602882385,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 6.625,
+          "x1": 194.91821079254152,
+          "y1": 166.98596456050873,
+          "x2": 251.50538206100464,
+          "y2": 371.83282549381255,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 6.875,
+          "x1": 206.09847557544708,
+          "y1": 168.1292266845703,
+          "x2": 255.45331428050994,
+          "y2": 377.46764945983887,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 7.125,
+          "x1": 205.75960521698,
+          "y1": 167.18728880882264,
+          "x2": 259.3640836715698,
+          "y2": 376.87044167518616,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 7.375,
+          "x1": 205.85087156295776,
+          "y1": 167.28523120880126,
+          "x2": 263.24705772399903,
+          "y2": 375.20057144165037,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 7.625,
+          "x1": 209.89357788562776,
+          "y1": 166.69324464797972,
+          "x2": 268.05660502910615,
+          "y2": 372.1646641731262,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 7.875,
+          "x1": 216.09122714996337,
+          "y1": 166.61405339241028,
+          "x2": 271.0546139717102,
+          "y2": 374.1994704723358,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 8.125,
+          "x1": 227.02754924297332,
+          "y1": 166.445228433609,
+          "x2": 274.7892842531204,
+          "y2": 375.6936780452728,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": 332.20128676574546
+        },
+        {
+          "t": 8.375,
+          "x1": 225.28623876571655,
+          "y1": 167.34308495521546,
+          "x2": 279.1674259185791,
+          "y2": 373.8506345272064,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 8.625,
+          "x1": 227.4836385011673,
+          "y1": 165.8150444984436,
+          "x2": 283.7785990476608,
+          "y2": 371.7364914894104,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 8.875,
+          "x1": 238.22294425964355,
+          "y1": 166.75971422195434,
+          "x2": 287.32517595291137,
+          "y2": 371.71075716018674,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 9.125,
+          "x1": 243.0370096206665,
+          "y1": 166.72534790039063,
+          "x2": 290.9599236488342,
+          "y2": 375.7225645065308,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 9.375,
+          "x1": 247.69492321014405,
+          "y1": 167.3981098651886,
+          "x2": 295.90243434906006,
+          "y2": 374.9284373760223,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 9.625,
+          "x1": 252.61318674087525,
+          "y1": 166.0825231075287,
+          "x2": 301.0088559150696,
+          "y2": 371.67857308387755,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 9.875,
+          "x1": 255.30543887615204,
+          "y1": 166.8984241962433,
+          "x2": 304.57864544391634,
+          "y2": 372.15055232048036,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        }
+      ]
+    },
+    {
+      "entityId": "E11",
+      "species": "Gadus morhua",
+      "speciesDecision": {
+        "scientificName": "Gadus morhua",
+        "commonName": "Atlantic cod",
+        "accepted": true,
+        "decision": "accepted",
+        "score": 0.9999250584490263,
+        "threshold": 0.9,
+        "scoreMeaning": "binary_rechecker_probability",
+        "source": "fishvis_head+cod_rechecker",
+        "modelVersion": "cod-haddock-rechecker-v2-2026-12-11",
+        "reason": "accepted_cod_rechecker",
+        "codProb": 0.9999250584490263,
+        "topK": [
+          {
+            "scientificName": "Merlangius merlangus",
+            "commonName": null,
+            "prob": 0.12761962413787842
+          },
+          {
+            "scientificName": "Trichiurus lepturus",
+            "commonName": null,
+            "prob": 0.052602374305327736
+          },
+          {
+            "scientificName": "Ictalurus furcatus",
+            "commonName": null,
+            "prob": 0.042936623096466064
+          },
+          {
+            "scientificName": "Gadus morhua",
+            "commonName": null,
+            "prob": 0.027966126799583435
+          },
+          {
+            "scientificName": "Menidia menidia",
+            "commonName": null,
+            "prob": 0.0068877047548691435
+          }
+        ],
+        "domain": "fishvis",
+        "generalCandidate": {
+          "scientificName": "Merlangius merlangus",
+          "accepted": false,
+          "score": 0.12761962413787842
+        },
+        "fishvisCandidate": {
+          "scientificName": "Gadus morhua",
+          "accepted": true,
+          "score": 0.9999250584490263,
+          "codProb": 0.9999250584490263,
+          "rechecker": "cod"
+        }
+      },
+      "identityStatus": "confirmed",
+      "detectionValid": true,
+      "bestFrameTime": 4.875,
+      "validFrameTimes": [
+        0.125,
+        0.375,
+        0.625,
+        0.875,
+        1.125,
+        1.375,
+        1.625,
+        1.875,
+        2.125,
+        2.375,
+        2.625,
+        2.875,
+        3.125,
+        3.375,
+        3.625,
+        3.875,
+        4.125,
+        4.375,
+        4.625,
+        4.875,
+        5.125,
+        5.375,
+        5.625,
+        5.875,
+        6.125,
+        6.375,
+        6.625,
+        6.875,
+        7.125,
+        7.375,
+        7.625,
+        7.875
+      ],
+      "measurementFrameTimes": [
+        4.875
+      ],
+      "speciesFrameTimes": [
+        1.625,
+        2.875,
+        4.125
+      ],
+      "rejectedFrames": [
+        {
+          "t": 0.125,
+          "reason": "measurement_blocked",
+          "detail": "overlap"
+        },
+        {
+          "t": 8.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 8.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 8.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 8.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 9.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 9.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 9.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 9.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        }
+      ],
+      "lengthMm": 418.71496540194016,
+      "weightG": 669.0454550761478,
+      "weightStatus": "valid",
+      "interval": {
+        "lower": 434.3438075335641,
+        "upper": 1030.570283711158,
+        "lo": 434.3438075335641,
+        "hi": 1030.570283711158,
+        "sigma": 0.26264683512275566,
+        "z": 1.644853625133699,
+        "method": "gaussian_log",
+        "nominalCoverage": 0.9,
+        "calibrationSplit": "train",
+        "modelVersion": "LWR:FishBase Bayesian Ref 93245 (2026-12-10)",
+        "calibrationVersion": "FishBase Bayesian Ref 93245 (2026-12-10)"
+      },
+      "reasons": [],
+      "trackletIds": [
+        "T28",
+        "T27"
+      ],
+      "mergedFrom": [
+        10
+      ],
+      "observations": [
+        {
+          "t": 0.125,
+          "x1": 476.18914332389835,
+          "y1": 138.66077678203584,
+          "x2": 542.8999927997589,
+          "y2": 364.2637967348099,
+          "detValid": true,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 0.375,
+          "x1": 480.905104637146,
+          "y1": 165.0403959274292,
+          "x2": 549.7025362014771,
+          "y2": 403.53264541625975,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 0.625,
+          "x1": 485.27780685424807,
+          "y1": 163.52787365913392,
+          "x2": 554.5114288330078,
+          "y2": 403.9083957195282,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 0.875,
+          "x1": 487.0954231739044,
+          "y1": 166.0398400068283,
+          "x2": 558.9762217998505,
+          "y2": 406.36981480121614,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 1.125,
+          "x1": 491.9064495563507,
+          "y1": 164.701194190979,
+          "x2": 561.3538669109345,
+          "y2": 403.63739318847655,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 1.375,
+          "x1": 496.46320395469667,
+          "y1": 164.5061176300049,
+          "x2": 565.1236551761627,
+          "y2": 402.82424011230466,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 1.625,
+          "x1": 498.26801776885986,
+          "y1": 164.3665751695633,
+          "x2": 571.1408489227294,
+          "y2": 404.0547758817673,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 1.875,
+          "x1": 505.12063965797427,
+          "y1": 171.20135114192962,
+          "x2": 574.7740609645844,
+          "y2": 404.8586342096329,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 2.125,
+          "x1": 507.61979541778567,
+          "y1": 164.81699867248534,
+          "x2": 577.4790590286254,
+          "y2": 404.60275382995604,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 2.375,
+          "x1": 511.35623574256897,
+          "y1": 164.84811587333678,
+          "x2": 580.3597035884857,
+          "y2": 402.6259144306183,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 2.625,
+          "x1": 515.9092237472535,
+          "y1": 165.35921387672425,
+          "x2": 584.6241502761841,
+          "y2": 402.7758912563324,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 2.875,
+          "x1": 520.0015640258789,
+          "y1": 165.87201726436615,
+          "x2": 589.8658710479737,
+          "y2": 404.00959532260896,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 3.125,
+          "x1": 524.1725459575653,
+          "y1": 167.43387444019316,
+          "x2": 593.2027180194855,
+          "y2": 404.57347133159635,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 3.375,
+          "x1": 527.65463347435,
+          "y1": 165.8476326942444,
+          "x2": 596.0105402469635,
+          "y2": 402.7784291267395,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 3.625,
+          "x1": 530.6237640380859,
+          "y1": 164.3464419364929,
+          "x2": 599.9976963043213,
+          "y2": 402.54649686813354,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 3.875,
+          "x1": 534.2578328132629,
+          "y1": 163.46854083538057,
+          "x2": 606.1109896659851,
+          "y2": 404.21168739795684,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 4.125,
+          "x1": 537.5210330486298,
+          "y1": 171.9778101682663,
+          "x2": 609.9158070087433,
+          "y2": 405.81484558582304,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 4.375,
+          "x1": 543.2905500411987,
+          "y1": 166.78433318138121,
+          "x2": 612.1707452774048,
+          "y2": 403.17338318824767,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 4.625,
+          "x1": 546.1846598625183,
+          "y1": 166.9564638376236,
+          "x2": 616.2205075263977,
+          "y2": 402.66024034023286,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 4.875,
+          "x1": 549.356900882721,
+          "y1": 166.67341046333314,
+          "x2": 621.1285872459412,
+          "y2": 403.5911780834198,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": 418.71496540194016
+        },
+        {
+          "t": 5.125,
+          "x1": 552.7754284858704,
+          "y1": 167.62060997486114,
+          "x2": 626.4899920463562,
+          "y2": 405.1922590970993,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 5.375,
+          "x1": 558.5354890823364,
+          "y1": 166.78128612041473,
+          "x2": 628.2977640151978,
+          "y2": 403.4909322023392,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 5.625,
+          "x1": 562.4971856117248,
+          "y1": 166.6559848308563,
+          "x2": 633.2632933616638,
+          "y2": 402.30817952156065,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 5.875,
+          "x1": 566.2369720458985,
+          "y1": 164.2108921766281,
+          "x2": 638.4022384643555,
+          "y2": 403.1085381746292,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 6.125,
+          "x1": 569.6372657775879,
+          "y1": 167.29919757843018,
+          "x2": 643.5386295318604,
+          "y2": 404.937170791626,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 6.375,
+          "x1": 575.1060370445251,
+          "y1": 168.81481540203094,
+          "x2": 645.0503273963928,
+          "y2": 403.434420132637,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 6.625,
+          "x1": 578.577035522461,
+          "y1": 167.42934021949767,
+          "x2": 649.5255466461182,
+          "y2": 402.9500829219818,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 6.875,
+          "x1": 581.5348345756531,
+          "y1": 166.44496171474458,
+          "x2": 654.7658772468567,
+          "y2": 402.10790598392487,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 7.125,
+          "x1": 586.5514769554138,
+          "y1": 165.38810842037202,
+          "x2": 660.2909989356995,
+          "y2": 404.4990648508072,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 7.375,
+          "x1": 589.8810982704163,
+          "y1": 166.50619390010834,
+          "x2": 662.0544470787048,
+          "y2": 403.07274935245516,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 7.625,
+          "x1": 594.9956992149353,
+          "y1": 164.91342158317565,
+          "x2": 664.8065331459045,
+          "y2": 401.2243633747101,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 7.875,
+          "x1": 597.8539878845215,
+          "y1": 164.19460616111755,
+          "x2": 669.2973999023437,
+          "y2": 401.1458025455475,
+          "detValid": true,
+          "measureValid": true,
+          "lenMm": null
+        },
+        {
+          "t": 8.125,
+          "x1": 602.1022536277771,
+          "y1": 163.13615255355836,
+          "x2": 675.6351250648498,
+          "y2": 402.7713812828064,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 8.375,
+          "x1": 605.4341380119324,
+          "y1": 165.54919044971467,
+          "x2": 677.7780575752258,
+          "y2": 403.00846202373504,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 8.625,
+          "x1": 608.7466893196106,
+          "y1": 148.95723223686218,
+          "x2": 676.81444272995,
+          "y2": 404.1251007556915,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 8.875,
+          "x1": 611.6169722557067,
+          "y1": 150.14746112823485,
+          "x2": 677.0783165931701,
+          "y2": 403.6905429840088,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 9.125,
+          "x1": 615.7589707374573,
+          "y1": 150.99549779891967,
+          "x2": 677.1676108360291,
+          "y2": 404.26461896896365,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 9.375,
+          "x1": 622.0187816619873,
+          "y1": 172.82262196540833,
+          "x2": 677.5087200164795,
+          "y2": 402.0728526592255,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 9.625,
+          "x1": 627.625373840332,
+          "y1": 138.57299394607543,
+          "x2": 676.6662117004395,
+          "y2": 373.0694392204285,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 9.875,
+          "x1": 630.4895464897156,
+          "y1": 139.85599250793456,
+          "x2": 676.6692830085755,
+          "y2": 373.5900421142578,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        }
+      ]
+    },
+    {
+      "entityId": "E12",
+      "species": null,
+      "speciesDecision": {
+        "scientificName": null,
+        "commonName": null,
+        "accepted": false,
+        "decision": "unknown",
+        "score": null,
+        "threshold": null,
+        "scoreMeaning": "none",
+        "source": "none",
+        "modelVersion": "unknown",
+        "reason": "fishvis_head_missing",
+        "codProb": null,
+        "topK": [],
+        "domain": "fishvis",
+        "generalCandidate": null,
+        "fishvisCandidate": null
+      },
+      "identityStatus": "confirmed",
+      "detectionValid": false,
+      "bestFrameTime": null,
+      "validFrameTimes": [],
+      "measurementFrameTimes": [],
+      "speciesFrameTimes": [],
+      "rejectedFrames": [
+        {
+          "t": 0.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 0.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 1.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 1.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 1.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 1.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 2.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 2.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 2.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 2.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 3.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 3.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 3.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 3.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 4.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 4.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 4.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 4.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 5.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 5.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 5.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 5.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 6.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 6.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 7.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 7.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 7.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 8.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 8.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 8.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 8.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 9.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 9.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 9.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 9.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        }
+      ],
+      "lengthMm": null,
+      "weightG": null,
+      "weightStatus": "blocked",
+      "interval": null,
+      "reasons": [
+        "geometry_blocked"
+      ],
+      "trackletIds": [
+        "T29",
+        "T32"
+      ],
+      "mergedFrom": [],
+      "observations": [
+        {
+          "t": 0.625,
+          "x1": 0,
+          "y1": 362.94231791496276,
+          "x2": 25.964527809619906,
+          "y2": 397.19506573677063,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 0.875,
+          "x1": 0.017490291595458986,
+          "y1": 359.474245262146,
+          "x2": 40.8676262140274,
+          "y2": 398.9274290084839,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 1.125,
+          "x1": 0,
+          "y1": 356.38260183334353,
+          "x2": 46.016569232940675,
+          "y2": 400.87874422073367,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 1.375,
+          "x1": 0.07147257328033448,
+          "y1": 354.5309424877167,
+          "x2": 50.88953096866608,
+          "y2": 404.8191517353058,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 1.625,
+          "x1": 0.4053560972213745,
+          "y1": 355.0241460800171,
+          "x2": 53.958547747135164,
+          "y2": 407.06458511352537,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 1.875,
+          "x1": 0.3420103669166565,
+          "y1": 354.91757168769834,
+          "x2": 57.217658293247226,
+          "y2": 405.01691164970396,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 2.125,
+          "x1": 0.2649003267288208,
+          "y1": 355.01876320838926,
+          "x2": 59.706820178031926,
+          "y2": 401.63698554039,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 2.375,
+          "x1": 0.5073720216751099,
+          "y1": 355.6840570449829,
+          "x2": 59.5901508808136,
+          "y2": 404.0384737014771,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 2.625,
+          "x1": 0,
+          "y1": 356.78062720298766,
+          "x2": 58.503505897521975,
+          "y2": 399.2225817203522,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 2.875,
+          "x1": 0,
+          "y1": 355.9005519390106,
+          "x2": 59.66705886125565,
+          "y2": 399.93790555000305,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 3.125,
+          "x1": 0.053020477294921875,
+          "y1": 354.78814029693604,
+          "x2": 59.983003520965575,
+          "y2": 401.39785995483396,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 3.375,
+          "x1": 0.017975234985351564,
+          "y1": 355.12441620826723,
+          "x2": 63.408845686912535,
+          "y2": 399.4615941524506,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 3.625,
+          "x1": 0,
+          "y1": 354.5865008354187,
+          "x2": 62.92950743436813,
+          "y2": 400.0747727394104,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 3.875,
+          "x1": 0.04031091928482056,
+          "y1": 352.8481727600098,
+          "x2": 53.13846402168274,
+          "y2": 403.93314399719236,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 4.125,
+          "x1": 0.4743635416030884,
+          "y1": 351.5884353160858,
+          "x2": 56.641751646995544,
+          "y2": 401.89992184638976,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 4.375,
+          "x1": 0.038128674030303955,
+          "y1": 350.47434253692626,
+          "x2": 59.48612244129181,
+          "y2": 403.2763366699219,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 4.625,
+          "x1": 0.47190245389938357,
+          "y1": 350.3301042079926,
+          "x2": 65.45223952531815,
+          "y2": 404.0642565250397,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 4.875,
+          "x1": 0.5324031829833984,
+          "y1": 350.5755017280579,
+          "x2": 68.73699145317077,
+          "y2": 399.38654108047484,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 5.125,
+          "x1": 1.2445748805999757,
+          "y1": 353.47686953544616,
+          "x2": 73.86607604026794,
+          "y2": 399.34472279548646,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 5.375,
+          "x1": 2.5614224910736083,
+          "y1": 353.5697361946106,
+          "x2": 78.42110080718994,
+          "y2": 398.02701845169065,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 5.625,
+          "x1": 0.13989808559417724,
+          "y1": 346.44732413291933,
+          "x2": 83.430339717865,
+          "y2": 400.39782586097715,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 5.875,
+          "x1": 0.44692382812500003,
+          "y1": 344.51348304748535,
+          "x2": 86.10316987037659,
+          "y2": 398.5157444000244,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 6.125,
+          "x1": 0.2446216106414795,
+          "y1": 343.21079578399656,
+          "x2": 90.00797445774079,
+          "y2": 398.7345508575439,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 6.375,
+          "x1": 0.17230846881866455,
+          "y1": 341.6742203235626,
+          "x2": 94.70790839195251,
+          "y2": 399.737882566452,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 7.375,
+          "x1": 0.32568798065185545,
+          "y1": 336.1481449127197,
+          "x2": 111.63761351108552,
+          "y2": 425.22093029022216,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 7.625,
+          "x1": 0.3326388359069824,
+          "y1": 333.81558337211607,
+          "x2": 116.85711579322815,
+          "y2": 423.1127682209015,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 7.875,
+          "x1": 0.33176593780517577,
+          "y1": 332.8785919189453,
+          "x2": 120.35769581794739,
+          "y2": 420.3618621826172,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 8.125,
+          "x1": 0.9947239637374878,
+          "y1": 329.4359464645386,
+          "x2": 123.82907416820527,
+          "y2": 417.8511486053467,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 8.375,
+          "x1": 1.1958865642547607,
+          "y1": 328.17242646217346,
+          "x2": 126.92366766929626,
+          "y2": 415.24423842430116,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 8.625,
+          "x1": 1.3390176057815553,
+          "y1": 326.13802428245543,
+          "x2": 132.83132886886597,
+          "y2": 417.0740591526032,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 8.875,
+          "x1": 0.36513004302978513,
+          "y1": 318.6263643264771,
+          "x2": 136.219983959198,
+          "y2": 418.92552452087403,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 9.125,
+          "x1": 1.3521353244781493,
+          "y1": 324.1139029026032,
+          "x2": 140.65553483963012,
+          "y2": 415.7854352474213,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 9.375,
+          "x1": 1.3962166786193848,
+          "y1": 323.3632266998291,
+          "x2": 143.9593571662903,
+          "y2": 415.57475967407225,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 9.625,
+          "x1": 0.8740296363830566,
+          "y1": 322.60459742546084,
+          "x2": 148.12112517356871,
+          "y2": 428.93183026313784,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 9.875,
+          "x1": 0.8019508838653565,
+          "y1": 321.44019985198975,
+          "x2": 152.1193217754364,
+          "y2": 449.98524341583254,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        }
+      ]
+    },
+    {
+      "entityId": "E13",
+      "species": null,
+      "speciesDecision": {
+        "scientificName": null,
+        "commonName": null,
+        "accepted": false,
+        "decision": "unknown",
+        "score": null,
+        "threshold": null,
+        "scoreMeaning": "none",
+        "source": "none",
+        "modelVersion": "unknown",
+        "reason": "fishvis_head_missing",
+        "codProb": null,
+        "topK": [],
+        "domain": "fishvis",
+        "generalCandidate": null,
+        "fishvisCandidate": null
+      },
+      "identityStatus": "confirmed",
+      "detectionValid": false,
+      "bestFrameTime": null,
+      "validFrameTimes": [],
+      "measurementFrameTimes": [],
+      "speciesFrameTimes": [],
+      "rejectedFrames": [
+        {
+          "t": 1.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 1.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 1.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 2.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 2.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 2.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 2.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 3.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 3.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 3.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 3.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 4.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 4.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 4.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 4.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 5.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 5.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 5.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 5.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 6.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 6.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 6.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 6.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 7.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 7.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 7.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 7.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 8.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 8.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 8.625,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 8.875,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 9.125,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 9.375,
+          "reason": "geometry_blocked",
+          "detail": "鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 9.625,
+          "reason": "geometry_blocked",
+          "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放; 鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 9.875,
+          "reason": "geometry_blocked",
+          "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放; 鱼体贴到画面边缘，可能不完整"
+        }
+      ],
+      "lengthMm": null,
+      "weightG": null,
+      "weightStatus": "blocked",
+      "interval": null,
+      "reasons": [
+        "geometry_blocked"
+      ],
+      "trackletIds": [
+        "T30",
+        "T31"
+      ],
+      "mergedFrom": [],
+      "observations": [
+        {
+          "t": 1.125,
+          "x1": 0.12214107513427734,
+          "y1": 301.9472698688507,
+          "x2": 16.577504879236223,
+          "y2": 353.79344058036804,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 1.375,
+          "x1": 0.008769392967224121,
+          "y1": 298.73881974220274,
+          "x2": 19.729408586025237,
+          "y2": 354.5714837551117,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 1.625,
+          "x1": 0,
+          "y1": 300.44021129608154,
+          "x2": 24.871178483963014,
+          "y2": 354.4438304901123,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 2.125,
+          "x1": 0,
+          "y1": 233.15759739875793,
+          "x2": 33.78115249872208,
+          "y2": 352.9616656780243,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 2.375,
+          "x1": 0,
+          "y1": 208.57757892608643,
+          "x2": 36.466833651065826,
+          "y2": 352.8505004882812,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 2.625,
+          "x1": 0,
+          "y1": 190.7938884973526,
+          "x2": 39.46685106754303,
+          "y2": 353.57892587184904,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 2.875,
+          "x1": 0,
+          "y1": 249.752117729187,
+          "x2": 43.9736967086792,
+          "y2": 353.23101940155027,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 3.125,
+          "x1": 0,
+          "y1": 265.335870552063,
+          "x2": 48.01009472608566,
+          "y2": 354.22955017089845,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 3.375,
+          "x1": 0,
+          "y1": 272.38358516693114,
+          "x2": 50.82076599597931,
+          "y2": 353.76684951782227,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 3.625,
+          "x1": 0.2068970561027527,
+          "y1": 259.7812804698944,
+          "x2": 54.328199887275694,
+          "y2": 353.1501793384552,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 3.875,
+          "x1": 0.06388320922851562,
+          "y1": 262.8070039272308,
+          "x2": 58.8857382774353,
+          "y2": 353.7540308475494,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 4.125,
+          "x1": 0.07529958486557006,
+          "y1": 265.3451976299286,
+          "x2": 63.48142150640488,
+          "y2": 353.29708485603334,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 4.375,
+          "x1": 0,
+          "y1": 279.4369412899017,
+          "x2": 66.6828965306282,
+          "y2": 353.545440530777,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 4.625,
+          "x1": 0,
+          "y1": 248.4476523399353,
+          "x2": 69.27216689586639,
+          "y2": 353.57607278823855,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 4.875,
+          "x1": 0.21998648643493654,
+          "y1": 270.07540011405945,
+          "x2": 74.10497531890869,
+          "y2": 353.80284848213194,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 5.125,
+          "x1": 0.22536127567291261,
+          "y1": 276.2195197105408,
+          "x2": 78.33511226177215,
+          "y2": 353.9682950019836,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 5.375,
+          "x1": 0,
+          "y1": 282.2352909564972,
+          "x2": 82.63609943389892,
+          "y2": 354.4679645061493,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 5.625,
+          "x1": 0,
+          "y1": 274.09142646789553,
+          "x2": 87.28596296310425,
+          "y2": 354.1174959182739,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 5.875,
+          "x1": 0,
+          "y1": 278.49181895256044,
+          "x2": 91.69734749794006,
+          "y2": 354.3396484851837,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 6.125,
+          "x1": 0,
+          "y1": 274.0121220588684,
+          "x2": 95.83895802497864,
+          "y2": 353.9778645515442,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 6.375,
+          "x1": 0,
+          "y1": 259.856963968277,
+          "x2": 99.04042496681214,
+          "y2": 354.08472990989685,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 6.625,
+          "x1": 0,
+          "y1": 253.6457443714142,
+          "x2": 102.44113898277283,
+          "y2": 353.59778208732604,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 6.875,
+          "x1": 0.051266598701477054,
+          "y1": 254.847482585907,
+          "x2": 106.22156367301942,
+          "y2": 353.8593443870544,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 7.125,
+          "x1": 0,
+          "y1": 251.59440150260926,
+          "x2": 111.34881355762482,
+          "y2": 353.9209160327911,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 7.375,
+          "x1": 0,
+          "y1": 216.70582823753358,
+          "x2": 116.21457388401032,
+          "y2": 354.83099312782286,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 7.625,
+          "x1": 0,
+          "y1": 240.42303543090821,
+          "x2": 120.23726012706757,
+          "y2": 354.35182056427004,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 7.875,
+          "x1": 0,
+          "y1": 244.17507476806642,
+          "x2": 122.63747935295105,
+          "y2": 354.2878080368042,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 8.125,
+          "x1": 0.5498611450195312,
+          "y1": 248.92852220535278,
+          "x2": 128.19753313064575,
+          "y2": 353.96001863479614,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 8.375,
+          "x1": 0.9464559316635132,
+          "y1": 257.86577024459837,
+          "x2": 132.35701382160187,
+          "y2": 353.8098801612854,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 8.625,
+          "x1": 0.9813354849815369,
+          "y1": 231.96670575141908,
+          "x2": 136.2415114045143,
+          "y2": 353.73731646537783,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 8.875,
+          "x1": 0.9166238307952881,
+          "y1": 225.55869612693786,
+          "x2": 139.34803047180176,
+          "y2": 354.17586693763735,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 9.125,
+          "x1": 0.8690508842468262,
+          "y1": 223.28764157295228,
+          "x2": 143.42271881103517,
+          "y2": 354.80367465019225,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 9.375,
+          "x1": 0.2855831623077393,
+          "y1": 227.890611076355,
+          "x2": 149.33485765457152,
+          "y2": 354.1709690093994,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 9.625,
+          "x1": 0.19908542633056642,
+          "y1": 227.35191979408265,
+          "x2": 153.4522533416748,
+          "y2": 353.9083398342133,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 9.875,
+          "x1": 0.2909337043762207,
+          "y1": 224.57333965301515,
+          "x2": 156.88681640625,
+          "y2": 354.3968879699707,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        }
+      ]
+    },
+    {
+      "entityId": "E14",
+      "species": null,
+      "speciesDecision": {
+        "scientificName": null,
+        "commonName": null,
+        "accepted": false,
+        "decision": "unknown",
+        "score": null,
+        "threshold": null,
+        "scoreMeaning": "none",
+        "source": "none",
+        "modelVersion": "unknown",
+        "reason": "fishvis_head_missing",
+        "codProb": null,
+        "topK": [],
+        "domain": "fishvis",
+        "generalCandidate": null,
+        "fishvisCandidate": null
+      },
+      "identityStatus": "tentative",
+      "detectionValid": false,
+      "bestFrameTime": null,
+      "validFrameTimes": [],
+      "measurementFrameTimes": [],
+      "speciesFrameTimes": [],
+      "rejectedFrames": [
+        {
+          "t": 9.625,
+          "reason": "geometry_blocked",
+          "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放; 鱼体贴到画面边缘，可能不完整"
+        },
+        {
+          "t": 9.875,
+          "reason": "geometry_blocked",
+          "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放; 鱼体贴到画面边缘，可能不完整"
+        }
+      ],
+      "lengthMm": null,
+      "weightG": null,
+      "weightStatus": "blocked",
+      "interval": null,
+      "reasons": [
+        "geometry_blocked"
+      ],
+      "trackletIds": [
+        "T34"
+      ],
+      "mergedFrom": [],
+      "observations": [
+        {
+          "t": 9.625,
+          "x1": 0.40144422054290774,
+          "y1": 220.86294078826904,
+          "x2": 99.7654314994812,
+          "y2": 302.6608640670776,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        },
+        {
+          "t": 9.875,
+          "x1": 0.3762514114379883,
+          "y1": 221.4805000305176,
+          "x2": 103.53666651248932,
+          "y2": 310.38976249694826,
+          "detValid": false,
+          "measureValid": false,
+          "lenMm": null
+        }
+      ]
+    }
+  ],
+  "pageErrors": []
+}

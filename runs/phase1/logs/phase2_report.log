@@ -1,0 +1,16 @@
+{
+ "B": "11/13",
+ "C": "14/21",
+ "lengthMape": 0.025557685179593625,
+ "engineering": {
+  "fail": 0
+ },
+ "capability": {
+  "B_coverage": 0.8461538461538461,
+  "target": 0.8,
+  "met": true,
+  "C_coverage": 0.6666666666666666,
+  "A_old_regression": true,
+  "A_new_regression": true
+ }
+}

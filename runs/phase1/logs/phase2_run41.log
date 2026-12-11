@@ -1,0 +1,46 @@
+{
+  "elapsedSec": 74,
+  "entities": 22,
+  "summary": {
+    "frames": 82,
+    "entities": 22,
+    "observedEntityCount": 22,
+    "confirmedIdentityCount": 22,
+    "tentativeEntityCount": 0,
+    "validWeightCount": 15,
+    "experimentalWeightCount": 0,
+    "pendingEntityCount": 7,
+    "pendingWeightCount": 7,
+    "confirmedEntityCount": 22,
+    "weighedEntityCount": 15,
+    "weighed": 15,
+    "pending": 7,
+    "excludedTrackletCount": 0,
+    "duplicateEntityCount": 0,
+    "duplicateEntityIds": [],
+    "validSubtotalG": 4178.312702440112,
+    "experimentalSubtotalG": null,
+    "tentativeEstimates": [],
+    "tentativeEstimateCount": 0,
+    "subtotal": 4178.312702440112,
+    "estimatedSubtotalG": 4178.312702440112,
+    "completeTotalG": null,
+    "complete": null,
+    "estimatedTotalG": null,
+    "observedWeightCoverage": 0.6818181818181818,
+    "confirmedWeightCoverage": 0.6818181818181818,
+    "completeReasons": [
+      "pending_weights_present",
+      "confirmed_identity_without_valid_weight"
+    ],
+    "status": "partial",
+    "pendingReasons": {
+      "species_not_accepted": 4,
+      "geometry_blocked": 3
+    },
+    "experimentalReasons": {},
+    "countSemantics": "individuals_seen_in_range",
+    "oncePerIdentity": true
+  },
+  "errors": 0
+}

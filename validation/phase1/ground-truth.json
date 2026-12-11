@@ -1,0 +1,102 @@
+{
+  "videoId": "fishvis-upload-test-840-919",
+  "source": "FishVIS v1.02 run_01 batch_04, window 840-919 (10 s, 678x542, 8 fps)",
+  "annotationSource": "FishVIS official per-object annotations; entity mapping audited in validation/stage2_r1/upload-test/identity-audit-after-fix.csv",
+  "split": "dev_demo",
+  "statisticalUnit": "individual",
+  "objects": [
+    {
+      "objectId": "21",
+      "species": "Haddock",
+      "scientificName": "Melanogrammus aeglefinus"
+    },
+    {
+      "objectId": "22",
+      "species": "Haddock",
+      "scientificName": "Melanogrammus aeglefinus"
+    },
+    {
+      "objectId": "23",
+      "species": "Atlantic cod",
+      "scientificName": "Gadus morhua"
+    },
+    {
+      "objectId": "24",
+      "species": "Atlantic cod",
+      "scientificName": "Gadus morhua"
+    },
+    {
+      "objectId": "25",
+      "species": "Haddock",
+      "scientificName": "Melanogrammus aeglefinus"
+    },
+    {
+      "objectId": "26",
+      "species": "Haddock",
+      "scientificName": "Melanogrammus aeglefinus"
+    },
+    {
+      "objectId": "27",
+      "species": "Atlantic cod",
+      "scientificName": "Gadus morhua"
+    },
+    {
+      "objectId": "28",
+      "species": "Haddock",
+      "scientificName": "Melanogrammus aeglefinus"
+    },
+    {
+      "objectId": "29",
+      "species": "Atlantic cod",
+      "scientificName": "Gadus morhua"
+    },
+    {
+      "objectId": "30",
+      "species": "Haddock",
+      "scientificName": "Melanogrammus aeglefinus"
+    },
+    {
+      "objectId": "31",
+      "species": "Haddock",
+      "scientificName": "Melanogrammus aeglefinus"
+    },
+    {
+      "objectId": "32",
+      "species": "Haddock",
+      "scientificName": "Melanogrammus aeglefinus"
+    },
+    {
+      "objectId": "35",
+      "species": "Atlantic cod",
+      "scientificName": "Gadus morhua"
+    }
+  ],
+  "entityToObject": {
+    "E2": "23",
+    "E3": "25",
+    "E4": "29",
+    "E5": "27",
+    "E6": "26",
+    "E8": "30",
+    "E9": "28",
+    "E11": "24"
+  },
+  "unmatchedEntityToObject": {
+    "E1": "22",
+    "E7": "21",
+    "E12": "35",
+    "E13": "31",
+    "E14": "32"
+  },
+  "expectedMissedObjects": [
+    "21",
+    "22",
+    "31",
+    "32",
+    "35"
+  ],
+  "hasPerFishWeightTruth": false,
+  "hasBatchWeightTruth": false,
+  "notes": "No per-individual weights exist for this clip. Weight accuracy is reported separately from the Killifish independent-weight dataset. Entity-to-object mapping is an evaluation annotation produced before this phase and is not used by inference.",
+  "mappingNote": "Verified against official boxes at each old entity best frame (E1->22, E7->21, E12->35, E13->31, E14->32). Previous phase-1 file had 21/22 and 31/32/35 swapped."
+}

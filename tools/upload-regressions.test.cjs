@@ -22,7 +22,7 @@ const qualitySource = between(core, '  function qualityChecksFor(', '  function 
 const iouSource = between(core, '  function boxIoU(', '  function quantile(');
 const decisionSource = between(core, '  function speciesDecision(', '  async function analyzeVideo(');
 const exposed = frontend.replace(/\r\n/g, '\n').replace('  initSpecies();\n})();',
-  '  globalThis.__audit = { S, analyzeVideo, weightFor, speciesFor, renderSelected, renderSummary, renderGate, recomputeSummary, loadFile, planFrameTimes, computeSummaryFromResults, recomputeEntity, associate };\n  initSpecies();\n})();');
+  '  globalThis.__audit = { S, analyzeVideo, weightFor, speciesFor, decisionFor, speciesStatusFor, exportPayload, massFor, renderSelected, renderSummary, renderGate, recomputeSummary, loadFile, planFrameTimes, computeSummaryFromResults, recomputeEntity, associate, mergeTrackFragments };\n  initSpecies();\n})();');
 assert(exposed.includes('globalThis.__audit'), 'instrumentation anchor must match exactly');
 
 function makeCtx() {
@@ -69,6 +69,9 @@ function harness({ classifierLoaded = true, ensureClassifierResult = true, detFa
   vm.createContext(context);
   vm.runInContext(lwr, context, { filename: 'lwr-data.js' });
   context.LWR = context.FISHFISH_LWR;
+  for (const f of ['species-decision.js', 'entity-ledger.js', 'prediction-interval.js', 'capture-geometry.js']) {
+    vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), context, { filename: f });
+  }
   vm.runInContext(iouSource + qualitySource + decisionSource, context, { filename: 'core-exact-functions.js' });
   const target = context.FISHFISH_LWR[0].sci;
   context.FishCore = {
@@ -253,8 +256,10 @@ function harness({ classifierLoaded = true, ensureClassifierResult = true, detFa
     const h = harness();
     const mk = (id, active) => ({ entityId: id, active, identityStatus: 'confirmed', mass: { g: 10, status: 'valid' } });
     const s = h.computeSummaryFromResults([mk('E1', true), mk('E1', true), mk('E2', true), mk('E3', false)], 5);
-    assert.equal(s.entities, 2, 'duplicate ids and inactive entities are filtered');
-    assert.equal(s.subtotal, 20);
+    // Phase 1 semantics: a confirmed fish that has left the frame stays in the
+    // historical individual set. Duplicate ids still count once.
+    assert.equal(s.entities, 3, 'duplicate ids are filtered; confirmed departed entities are kept');
+    assert.equal(s.subtotal, 30);
     assert.equal(s.observedWeightCoverage, 1);
     cases.push({ id: 'B11_summary_unique_active_entities', pass: true, observed: s });
   }
@@ -279,6 +284,189 @@ function harness({ classifierLoaded = true, ensureClassifierResult = true, detFa
     }
     cases.push({ id: 'B13_model_manifest_versions_and_hashes', pass: true, observed: { bundleVersion: manifest.bundleVersion, models: Object.keys(manifest.models) } });
   }
+  // ---------------------------------------------------------------------
+  // Phase 1 checks: one species decision entry (A)
+  // ---------------------------------------------------------------------
+  {
+    const h = harness();
+    const d = fish(); d._m = { lenPx: 100, lenMm: 200 }; d._domain = 'fishvis';
+    d._fishvis = { name: 'Gadus morhua', commonName: 'Atlantic cod', prob: 0.99, accepted: true, threshold: 0.9, modelVersion: 'fishvis-test' };
+    d._sp = { name: 'Unsupported general class', prob: 0.91, accepted: false, top: [{ name: 'Unsupported general class', prob: 0.91 }] };
+    h.get('#uw-domain').value = 'fishvis';
+    h.S.kind = 'image'; h.S.dets = [d]; h.S.selected = 0; h.S.scale = { mmPerPx: 2, source: 'manual' };
+    h.recomputeSummary(); h.renderSelected();
+    const sp = h.speciesFor(d);
+    const out = h.exportPayload();
+    const status = h.speciesStatusFor([d], 'FishVIS 目标域头');
+    const detail = h.get('#uw-entity').innerHTML;
+    const expEnt = out.entities[0];
+    assert.equal(sp.name, 'Gadus morhua', 'FishVIS accepted result must win over a rejected general result');
+    assert.equal(sp.accepted, true);
+    assert.equal(expEnt.speciesDecision.accepted, true, 'export must use the same decision');
+    assert.equal(out.summary.acceptedSpecies, 1);
+    assert.match(status, /1\/1 自动接受/, 'status bar must count the accepted FishVIS entity');
+    assert.match(detail, /fishvis_head/, 'detail panel must name the FishVIS source');
+    cases.push({ id: 'P1A_unified_species_decision_fishvis_wins', pass: true, observed: { status, source: sp.decision.source, exportAccepted: expEnt.speciesDecision.accepted } });
+  }
+  // ---------------------------------------------------------------------
+  // Phase 1 checks: identity / weight ledger semantics (B)
+  // ---------------------------------------------------------------------
+  {
+    const h = harness();
+    const tent = h.computeSummaryFromResults([{ entityId: 'E1', identityStatus: 'tentative', mass: { g: 100, status: 'valid', reasons: [] } }], 5);
+    assert.equal(tent.tentativeEstimateCount, 1);
+    assert.equal(tent.validWeightCount, 0);
+    assert.equal(tent.validSubtotalG, null, 'tentative estimate must not enter the formal subtotal');
+    assert.equal(tent.completeTotalG, null, 'tentative estimate must not create a complete batch total');
+    cases.push({ id: 'P1B_tentative_estimate_not_in_formal_total', pass: true, observed: { validSubtotal: tent.validSubtotalG, tentative: tent.tentativeEstimates, complete: tent.completeTotalG } });
+  }
+  {
+    const h = harness();
+    const s = h.computeSummaryFromResults([
+      { entityId: 'E1', identityStatus: 'confirmed', mass: { g: 100, status: 'valid', reasons: [] } },
+      { entityId: 'E2', identityStatus: 'confirmed', mass: { g: 50, status: 'experimental', reasons: ['profile_not_validated'] } },
+      { entityId: 'E3', identityStatus: 'confirmed', mass: { g: null, status: 'unavailable', reasons: ['species_not_accepted'] } }
+    ], 10, false, { analysisComplete: true });
+    assert.equal(s.validWeightCount, 1);
+    assert.equal(s.experimentalWeightCount, 1);
+    assert.equal(s.pendingWeightCount, 1);
+    assert.equal(s.validSubtotalG, 100);
+    assert.equal(s.experimentalSubtotalG, 50);
+    assert.equal(s.completeTotalG, null, 'experimental and pending entities block a complete total');
+    assert(s.completeReasons.includes('experimental_weights_excluded'));
+    cases.push({ id: 'P1B_experimental_separate_from_valid', pass: true, observed: s });
+  }
+  {
+    const h = harness();
+    const led = h.context.FishEntityLedger;
+    const target = { id: 1, observations: [{ t: 1.0 }, { t: 1.5 }], trackletIds: ['T1'], hits: 2 };
+    const frag = { id: 2, observations: [{ t: 1.0 }, { t: 2.0 }], trackletIds: ['T2'], hits: 2 };
+    led.mergeObservations(target, frag);
+    assert.equal(target.observations.length, 3, 'duplicate time is merged once, new observation is appended');
+    assert.deepEqual(target.trackletIds.sort(), ['T1', 'T2']);
+    const s = h.computeSummaryFromResults([
+      { entityId: 'E1', identityStatus: 'confirmed', mass: { g: 120, status: 'valid' } },
+      { entityId: 'E2', identityStatus: 'confirmed', superseded: true, supersededBy: 'E1', mass: { g: 300, status: 'valid' } }
+    ], 5, false, { analysisComplete: true });
+    assert.equal(s.observedEntityCount, 1, 'superseded tracklet is not a second individual');
+    assert.equal(s.excludedTrackletCount, 1);
+    assert.equal(s.validSubtotalG, 120, 'only the merged identity weight is summed');
+    cases.push({ id: 'P1B_merge_tracklets_single_identity', pass: true, observed: { mergedObservations: target.observations.length, summary: s } });
+  }
+  {
+    const h = harness();
+    const s = h.computeSummaryFromResults([
+      { entityId: 'E1', identityStatus: 'confirmed', active: false, mass: { g: 10, status: 'valid' } }
+    ], 5, false, { analysisComplete: true });
+    assert.equal(s.observedEntityCount, 1, 'a confirmed fish that left the frame stays in the historical set');
+    assert.equal(s.validSubtotalG, 10);
+    cases.push({ id: 'P1B_confirmed_departed_entity_retained', pass: true, observed: s });
+  }
+  {
+    const h = harness();
+    const s = h.computeSummaryFromResults([{ entityId: 'E1', identityStatus: 'confirmed', mass: { g: 0, status: 'valid' } }], 5, false, { analysisComplete: true });
+    assert.equal(s.validSubtotalG, 0, 'numeric zero is a real weight, not missing');
+    assert.equal(s.completeTotalG, 0);
+    cases.push({ id: 'P1B_zero_weight_is_preserved', pass: true, observed: { subtotal: s.validSubtotalG, complete: s.completeTotalG } });
+  }
+  // ---------------------------------------------------------------------
+  // Phase 1 checks: capture geometry and resolution-invariant scale (C)
+  // ---------------------------------------------------------------------
+  {
+    const h = harness();
+    const G = h.context.FishCaptureGeometry;
+    const prof = { profileId: 'test-profile', referenceWidth: 678, referenceHeight: 542 };
+    const lm = { mm_per_feret_px: 1.573971825003355, modelVersion: 'test-length' };
+    const a = G.lengthMm(prof, lm, 100, 678, 542);
+    const b = G.lengthMm(prof, lm, 200, 1356, 1084);
+    assert(Math.abs(a - b) < 1e-9, 'same field at 1x and 2x resolution must give the same millimetres');
+    const nonUniform = G.lengthMm(prof, lm, 200, 1356, 542);
+    assert.equal(nonUniform, null, 'non-uniform rescaling requires an explicit rectification');
+    const p2 = { profileId: 'crop', referenceWidth: null, referenceHeight: null, cropDefinition: { x: 10, y: 20 } };
+    const mp = G.mapPoint(p2, 110, 120, null); assert(Math.abs(mp[0] - 100) < 1e-9 && Math.abs(mp[1] - 100) < 1e-9);
+    const k1 = G.bindingKey(prof, { id: 'cal-1', revision: 1, source: 'aruco' }, 'len-v1');
+    const k2 = G.bindingKey(prof, { id: 'cal-1', revision: 2, source: 'aruco' }, 'len-v1');
+    assert.notEqual(k1, k2, 'a calibration revision invalidates derived values');
+    cases.push({ id: 'P1C_resolution_invariant_scale', pass: true, observed: { oneX: a, twoX: b, nonUniform, bindingChanged: true } });
+  }
+  // ---------------------------------------------------------------------
+  // Phase 1 checks: prediction intervals follow the declared method (D)
+  // ---------------------------------------------------------------------
+  {
+    const h = harness();
+    const I = h.context.FishPredictionInterval;
+    const g = I.build(100, { method: 'gaussian_log', sigma: 0.1, nominalCoverage: 0.9, calibrationSplit: 'val', modelVersion: 'm1', calibrationVersion: 'c1' });
+    const sc = I.build(100, { method: 'split_conformal', q: 0.43, nominalCoverage: 0.9, calibrationSplit: 'val', modelVersion: 'm1', calibrationVersion: 'c1' });
+    assert(Math.abs(g.lower - 100 * Math.exp(-1.6448536 * 0.1)) < 0.01);
+    assert(Math.abs(sc.lower - 100 * Math.exp(-0.43)) < 1e-9);
+    assert.equal(sc.method, 'split_conformal');
+    assert.equal(sc.calibrationSplit, 'val');
+    assert.equal(sc.modelVersion, 'm1');
+    assert(Math.abs(I.zFor(0.975) - 1.959964) < 1e-4);
+    assert.equal(I.build(100, { method: 'none' }), null);
+    cases.push({ id: 'P1D_interval_methods_and_metadata', pass: true, observed: { gaussian: g, conformal: sc, z975: I.zFor(0.975) } });
+  }
+  // ---------------------------------------------------------------------
+  // Phase 1 checks: evidence times come from the observations used (E)
+  // ---------------------------------------------------------------------
+  {
+    const h = harness({ detFactory: t => [t < 1 ? fish(1, 100) : fish(100, 100)] });
+    await h.analyzeVideo();
+    const e = h.S.entities.map(t => t.result).find(r => r.detectionValid);
+    const ev = e.evidence;
+    assert(h.S.entities.map(t => t.result).some(r => (r.evidence.rejectedFrames || []).length > 0), 'edge-blocked frames are recorded with a reason');
+    assert(ev.validFrameTimes.length > 0);
+    assert(ev.bestFrameTime != null);
+    assert(ev.validFrameTimes.includes(ev.bestFrameTime), 'bestFrameTime must be a real analysed frame time');
+    assert.notEqual(ev.bestFrameTime, e.lastSeenSec, 'bestFrameTime must not be replaced by lastSeenSec');
+    const out = h.exportPayload();
+    const expE = out.entities.find(x => x.entityId === e.entityId);
+    assert.equal(expE.bestFrameTime, ev.bestFrameTime);
+    assert.equal(JSON.stringify(expE.validFrameTimes), JSON.stringify(ev.validFrameTimes));
+    assert(out.entities.some(x => x.rejectedFrames.length > 0));
+    cases.push({ id: 'P1E_evidence_times_real', pass: true, observed: { best: ev.bestFrameTime, valid: ev.validFrameTimes, rejected: ev.rejectedFrames.length } });
+  }
+  {
+    const h = harness();
+    await h.analyzeVideo(1.0, 2.0);
+    const e = h.S.entities[0].result;
+    assert(h.S.run.timeOffsetSec === 1);
+    assert(e.evidence.timeOffsetSec === 1);
+    assert(e.evidence.bestFrameTime >= 1, 'evidence time keeps the source-video offset');
+    assert(h.S.run.analysisComplete === false, 'a sub-range is not a complete-batch analysis');
+    assert.equal(h.S.summary.completeTotalG, null);
+    cases.push({ id: 'P1E_time_offset_and_analysis_range', pass: true, observed: { offset: e.evidence.timeOffsetSec, complete: h.S.run.analysisComplete } });
+  }
+  // ---------------------------------------------------------------------
+  // Phase 1 checks: model / class / support matrix versions (F)
+  // ---------------------------------------------------------------------
+  {
+    const mctx = {}; mctx.window = mctx; vm.createContext(mctx);
+    for (const f of ['lwr-data.js', 'direct-weight-data.js', 'fdwe-heads.js', 'fishvis-heads.js', 'fishvis-length.js', 'fishvis-cod-rechecker.js', 'species-support.js']) {
+      vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), mctx, { filename: f });
+    }
+    const H = mctx.FISHFISH_FISHVIS_HEAD, C = mctx.FISHFISH_COD_RECHECKER, S = mctx.FISHFISH_SPECIES_SUPPORT;
+    assert.equal(H.classes.length, H.coef.length);
+    assert.equal(H.classes.length, H.bias.length);
+    assert.equal(H.classes.length, H.classThresholds.length);
+    assert(H.coef.every(row => row.length === H.featureDimension));
+    assert.equal(JSON.stringify(Object.keys(H.sci).sort()), JSON.stringify(H.classes.slice().sort()));
+    assert.equal(C.coef.length, H.featureDimension);
+    assert.equal(C.mean.length, H.featureDimension);
+    assert.equal(C.scale.length, H.featureDimension);
+    assert.equal(JSON.stringify(S.fishvisDomain.classes), JSON.stringify(H.classes), 'UI species list must equal the deployed head class order');
+    assert.equal(JSON.stringify(S.fishvisDomain.scientificNames), JSON.stringify(H.classes.map(c => H.sci[c])));
+    assert.equal(S.fishvisDomain.model, H.modelVersion);
+    assert.equal(S.generatedFrom.classCount, H.classes.length);
+    const z = new Array(H.classes.length);
+    for (let k = 0; k < z.length; k++) { let v = H.bias[k]; for (let j = 0; j < H.featureDimension; j++) v += H.coef[k][j] * 0.01; z[k] = v; }
+    const mx = Math.max(...z), ex = z.map(v => Math.exp(v - mx)), sum = ex.reduce((a, b) => a + b, 0);
+    assert(Math.abs(sum / sum - 1) < 1e-12);
+    const txt = fs.readFileSync(path.join(root, 'species-support.js'), 'utf8');
+    assert(txt.includes('欧洲') || txt.includes('鱼'), 'UTF-8 labels must survive generation');
+    cases.push({ id: 'P1F_model_class_support_consistency', pass: true, observed: { classes: H.classes.length, featureDimension: H.featureDimension, head: H.modelVersion, cod: C.modelVersion } });
+  }
+
   const out = { commit: 'working-tree', cases, allPassed: cases.every(c => c.pass) };
   const outPath = path.join(__dirname, 'upload-regressions-results.json');
   fs.writeFileSync(outPath, JSON.stringify(out, null, 2));

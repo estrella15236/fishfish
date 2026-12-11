@@ -1,0 +1,1 @@
+{"selected": "reports/phase1-selected.json", "config": "configs/selected-pipeline.json", "handoff": ["handoff/phase1.json", "handoff/phase1.md"], "checks": {"pass": 22, "warn": 4, "fail": 0}}

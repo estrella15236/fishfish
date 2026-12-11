@@ -1,0 +1,59 @@
+P1_B01_sample_bound_by_content_hash PASS 
+P1_B02_analysis_completes PASS 整段完成：已发现 18 · 已确认 16 · 有效估重 5 · 实验性 0 · 待确认 11；处理 39/40 帧（4.0 fps）
+P1_B03_status_and_export_same_species_decision PASS 
+P1_B04_capture_profile_fields PASS 
+P1_B05_resolution_invariant_length PASS 
+P1_B06_evidence_times_are_real PASS 
+P1_B07_prediction_interval_metadata PASS 
+P1_B08_ledger_counts_consistent PASS 
+P1_B09_input_hash_and_model_hashes PASS 
+P1_B10_no_page_errors PASS 
+P1_B11_current_frame_same_decision PASS 
+{
+  "allPassed": true,
+  "elapsedSec": 141.3,
+  "summary": {
+    "frames": 39,
+    "entities": 18,
+    "observedEntityCount": 18,
+    "confirmedIdentityCount": 16,
+    "tentativeEntityCount": 2,
+    "validWeightCount": 5,
+    "experimentalWeightCount": 0,
+    "pendingEntityCount": 11,
+    "pendingWeightCount": 11,
+    "confirmedEntityCount": 16,
+    "weighedEntityCount": 5,
+    "weighed": 5,
+    "pending": 11,
+    "excludedTrackletCount": 0,
+    "duplicateEntityCount": 0,
+    "duplicateEntityIds": [],
+    "validSubtotalG": 906.9783197441218,
+    "experimentalSubtotalG": null,
+    "tentativeEstimates": [],
+    "tentativeEstimateCount": 0,
+    "subtotal": 906.9783197441218,
+    "estimatedSubtotalG": 906.9783197441218,
+    "completeTotalG": null,
+    "complete": null,
+    "estimatedTotalG": null,
+    "observedWeightCoverage": 0.2777777777777778,
+    "confirmedWeightCoverage": 0.3125,
+    "completeReasons": [
+      "analysis_range_incomplete",
+      "tentative_identities_present",
+      "pending_weights_present",
+      "confirmed_identity_without_valid_weight"
+    ],
+    "status": "partial",
+    "pendingReasons": {
+      "species_not_accepted": 7,
+      "geometry_blocked": 5,
+      "species_unknown": 1
+    },
+    "experimentalReasons": {},
+    "countSemantics": "individuals_seen_in_range",
+    "oncePerIdentity": true
+  }
+}

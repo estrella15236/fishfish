@@ -1,0 +1,610 @@
+{
+  "schemaVersion": "phase1-handoff-v1",
+  "phase": 1,
+  "generatedAt": "2026-12-11T04:26:46.257970+00:00",
+  "currentVersion": {
+    "branch": "phase2a/coverage",
+    "commit": "43ba4684f090dc55fc292d2ec871d46ebe34d339",
+    "workingTreeDirty": true,
+    "dirtyFiles": [
+      "index.html",
+      "reports/phase1-checks.json",
+      "runs/phase1/logs/browser_sample.log",
+      "runs/phase1/logs/browser_upload.log",
+      "runs/phase1/logs/metrics.log",
+      "runs/phase1/logs/report.log",
+      "runs/phase1/state.json",
+      "tools/phase2_report.py",
+      "tools/push_branch_via_github_api.py",
+      "tools/run_demo_workflow.py",
+      "validation/phase1/browser-check.json",
+      "validation/phase1/browser-export.json",
+      "validation/phase1/data-check.json",
+      "validation/phase1/metrics.json",
+      "validation/phase1/upload-check.json",
+      "validation/phase1/upload-export.json",
+      "assets/phase2/",
+      "phase2-demo.html",
+      "tools/build_phase2_demo.py",
+      "tools/phase2-demo.test.cjs",
+      "validation/phase2/demo-check.json",
+      "validation/phase2/demo-data.json",
+      "validation/phase2/evidence/"
+    ],
+    "workingTreeDigest": "0d6639cbdc1844d3b022b0092aa55654e703ed082c417280dab269de566d7e02"
+  },
+  "baseCommit": "43ba4684f090dc55fc292d2ec871d46ebe34d339",
+  "commitNote": "Handoff was generated on baseCommit; the delivery commit is the commit that contains handoff/phase1.json.",
+  "bundleVersion": "phase1-core-2026-12-10",
+  "captureProfileVersion": "phase1-2026-12-10",
+  "startup": {
+    "serve": "cd D:/fishfish/claude-track/site && py -3 -m http.server 8010 --bind 127.0.0.1",
+    "page": "http://127.0.0.1:8010/index.html",
+    "workflow": "python tools/run_demo_workflow.py --phase core --resume"
+  },
+  "verify": {
+    "unit": "node tools/upload-regressions.test.cjs .",
+    "parity": "python tools/phase1_parity_check.py",
+    "browserSample": "node tools/phase1-browser-check.cjs http://127.0.0.1:8010/",
+    "browserUpload": "node tools/phase1-upload-check.cjs D:/fishfish/runs/stage2_r1/fishvis/upload-test.mp4",
+    "metrics": "python tools/phase1_metrics.py && python tools/phase1_checks.py"
+  },
+  "capabilities": {
+    "working": [
+      "Content-hash capture binding and resolution-invariant fixed-view length",
+      "One species decision entry across current frame, detail, status, CSV/JSON",
+      "Tentative/experimental/pending/excluded ledger with one weight per identity",
+      "Evidence times and provenance (input hash, model hashes, config source)",
+      "Method-selected prediction intervals with calibration metadata"
+    ],
+    "notWorking": [
+      "Automatic detection/measurement of fish that never fully enter the frame",
+      "Per-fish weight accuracy on FishVIS (no weights)",
+      "95% accepted precision proof at n=7",
+      "Extended-window selection without audited mapping"
+    ]
+  },
+  "models": {
+    "detector": {
+      "id": "fishvis-det-r5",
+      "path": "models/fishvis-det-r5.onnx",
+      "sha256": "3213bfe205867840d367e028ed9d13f079a057a20d22ab0f64393a89e2f63851",
+      "preprocessing": "letterbox 640, RGB, /255"
+    },
+    "classifier": {
+      "id": "fishial-cls-v9.2-fc",
+      "path": "models/fishial-cls-v9.2-fp16.onnx",
+      "sha256": "3d5d0340cf1334cd1a8d3f1d5c4ee10cd368d7d354f513270bfac180bd094e49",
+      "preprocessing": "resize 224, RGB, ImageNet mean/std"
+    },
+    "fishvisHead": {
+      "id": "fishvis-head-stage2-2026-12-10",
+      "path": "fishvis-heads.js",
+      "featureDimension": 639,
+      "classCount": 10,
+      "formula": "z = bias + coef @ raw_logits; no re-standardization"
+    },
+    "codRechecker": {
+      "id": "cod-haddock-rechecker-v1-2026-12-10",
+      "path": "fishvis-cod-rechecker.js",
+      "threshold": 0.9,
+      "formula": "sigmoid(bias + coef @ ((logits-mean)/scale))"
+    },
+    "length": {
+      "id": "fishvis-length-l0-2026-12-10",
+      "path": "fishvis-length.js",
+      "mmPerFeretPx": 1.573971825003355,
+      "referenceResolution": [
+        678,
+        542
+      ]
+    },
+    "weight": {
+      "LWR": "lwr-data.js",
+      "direct": "direct-weight-data.js (FDWE only)"
+    }
+  },
+  "parameterRegistry": {
+    "schemaVersion": "fishfish-selected-pipeline-v1",
+    "phase": 1,
+    "frozenAt": "2026-12-11T04:26:46.257970+00:00",
+    "codeVersion": {
+      "branch": "phase2a/coverage",
+      "commit": "43ba4684f090dc55fc292d2ec871d46ebe34d339",
+      "workingTreeDirty": true,
+      "dirtyFiles": [
+        "index.html",
+        "reports/phase1-checks.json",
+        "runs/phase1/logs/browser_sample.log",
+        "runs/phase1/logs/browser_upload.log",
+        "runs/phase1/logs/metrics.log",
+        "runs/phase1/logs/report.log",
+        "runs/phase1/state.json",
+        "tools/phase2_report.py",
+        "tools/push_branch_via_github_api.py",
+        "tools/run_demo_workflow.py",
+        "validation/phase1/browser-check.json",
+        "validation/phase1/browser-export.json",
+        "validation/phase1/data-check.json",
+        "validation/phase1/metrics.json",
+        "validation/phase1/upload-check.json",
+        "validation/phase1/upload-export.json",
+        "assets/phase2/",
+        "phase2-demo.html",
+        "tools/build_phase2_demo.py",
+        "tools/phase2-demo.test.cjs",
+        "validation/phase2/demo-check.json",
+        "validation/phase2/demo-data.json",
+        "validation/phase2/evidence/"
+      ],
+      "workingTreeDigest": "0d6639cbdc1844d3b022b0092aa55654e703ed082c417280dab269de566d7e02"
+    },
+    "bundleVersion": "phase1-core-2026-12-10",
+    "capture": {
+      "binding": "content_hash_manifest",
+      "manifest": "assets/demo-videos/capture-manifest.json",
+      "profile": "fishvis-v102-rectified",
+      "referenceWidth": 678,
+      "referenceHeight": 542,
+      "lengthScale": "feret_px * (referenceWidth / frameWidth) * mm_per_feret_px",
+      "mmPerFeretPx": 1.573971825003355,
+      "invalidation": "profileId + rectificationId + reference resolution + calibration revision + length model version"
+    },
+    "detection": {
+      "native": "fishvis-det-r5",
+      "input": 640,
+      "confidence": 0.25,
+      "nmsIoU": 0.45,
+      "fallback": "fishial-det-fp16",
+      "segmentation": "fishial-seg-fp16 (416)"
+    },
+    "tracking": {
+      "sampling": "<=20 s: 4 fps; >20 s: 2 fps; cap 240 frames",
+      "association": "motion prediction + global one-to-one",
+      "confirmHits": 3,
+      "lostToleranceSec": 3.0,
+      "matchIoU": 0.05,
+      "merge": {
+        "fragmentConfirmHits": 3,
+        "sameFrameIoU": 0.55,
+        "maxTimeGapSec": 0.75
+      }
+    },
+    "species": {
+      "decisionOrder": [
+        "human_override",
+        "fishvis_head(+cod_rechecker)",
+        "fdwe_head",
+        "general_classifier"
+      ],
+      "head": "fishvis-head-stage2-2026-12-10",
+      "headFormula": "z = bias + coef @ raw_logits; softmax; no re-standardization",
+      "classThresholds": "per class from fishvis-heads.js (val precision >= 0.95)",
+      "codRechecker": {
+        "model": "cod-haddock-rechecker-v1-2026-12-10",
+        "threshold": 0.9,
+        "formula": "sigmoid(bias + coef @ ((logits-mean)/scale))"
+      },
+      "aggregation": {
+        "frames": 5,
+        "minSpacingSec": 0.5,
+        "method": "logit_mean"
+      },
+      "statusText": "derived from the same decisions as detail and export"
+    },
+    "measurement": {
+      "frames": 3,
+      "minSpacingSec": 0.5,
+      "selection": "highest detection score with time spread",
+      "aggregation": "median of valid feret lengths",
+      "qualityGate": "mask boundary/edge/overlap blocks length; detection/tracking/classification remain separate",
+      "validation": "3 vs 5 vs 1 frame comparison blocked by one-frame-per-individual cached logits; current 3-frame choice is a deployment policy pending independent per-frame data"
+    },
+    "weights": {
+      "routeFixedView": "length_weight (LWR) from fixed-view length",
+      "routeDirect": "fixed-camera direct regression (FDWE only, profile validated)",
+      "intervals": {
+        "method": "gaussian_log for LWR/direct",
+        "splitConformal": "FDWE where interval.method=split_conformal",
+        "nominalCoverage": 0.9,
+        "metadata": [
+          "method",
+          "nominalCoverage",
+          "calibrationSplit",
+          "modelVersion",
+          "calibrationVersion"
+        ]
+      }
+    },
+    "ledger": {
+      "observed": "unique non-superseded entities, including confirmed departed fish",
+      "tentative": "visible but excluded from formal subtotal and complete total",
+      "validSubtotal": "valid weights on confirmed identities only",
+      "experimental": "reported separately, excluded from complete total",
+      "completeRequires": [
+        "analysisComplete",
+        "no tentative",
+        "no pending",
+        "valid weight for every confirmed identity",
+        "frames>1"
+      ],
+      "nullVsZero": "null = not established; 0 is a real weight"
+    },
+    "targets": {
+      "acceptedPrecision": 0.95,
+      "correctAcceptanceCoverage": 0.8,
+      "observedWeightCoverage": 0.8,
+      "hotRuntimeSec": 60,
+      "cacheUpdateMs": 500
+    },
+    "achieved": {
+      "acceptedPrecision": 1.0,
+      "acceptedPrecisionCiLower": 0.6518363448688391,
+      "correctAcceptanceCoverage": 0.5384615384615384,
+      "groundTruthWeightCoverage": 0.5384615384615384,
+      "runtimeSec": 33.2
+    },
+    "knownLimits": [
+      "5 of 13 official objects never have a full fish body inside this 10 s clip; they remain geometry-blocked, not measured.",
+      "The extended 30 s clip yields 12 valid weights but contains additional individuals and has no audited per-object mapping; it is a candidate, not the selected pipeline.",
+      "Accepted precision point estimate is 7/7, but n=7 gives a one-sided 95% exact lower bound of about 0.65; the 95% target is not proven.",
+      "Weight accuracy for this clip cannot be computed (no per-fish weights). Killifish 17 independent weights are reported separately.",
+      "The direct camera regression and partial-visible branch were not selected without independent validation."
+    ]
+  },
+  "resultSchema": {
+    "entity": [
+      "entityId",
+      "trackletIds",
+      "mergedFrom",
+      "superseded",
+      "supersededBy",
+      "detectionValid",
+      "identityStatus",
+      "identityEvidence",
+      "speciesDecision{source,accepted,reason,score,threshold,modelVersion,topK}",
+      "length{mm,px,definition,status,reason,calibrationId,calibrationRevision,profileId}",
+      "mass{g,lo,hi,status,method,modelVersion,interval{method,nominalCoverage,calibrationSplit,modelVersion,calibrationVersion},reasons}",
+      "evidence{bestFrameTime,bestAvailableFrameTime,validFrameTimes,measurementFrameTimes,speciesFrameTimes,rejectedFrames,timeOffsetSec}"
+    ],
+    "summary": [
+      "observedEntityCount",
+      "confirmedIdentityCount",
+      "tentativeEntityCount",
+      "validWeightCount",
+      "experimentalWeightCount",
+      "pendingWeightCount",
+      "excludedTrackletCount",
+      "validSubtotalG",
+      "experimentalSubtotalG",
+      "completeTotalG",
+      "completeReasons",
+      "observedWeightCoverage"
+    ],
+    "run": [
+      "runId",
+      "inputSha256",
+      "captureProfile",
+      "captureBinding",
+      "analysisComplete",
+      "rangeSec",
+      "timeOffsetSec",
+      "framesPlanned",
+      "framesProcessed",
+      "modelBundleVersion",
+      "modelHashes",
+      "configSource"
+    ]
+  },
+  "samples": {
+    "homepage": "assets/demo-videos/fishvis-b02-840-10s.mp4 (manifest-bound)",
+    "regression13": "D:/fishfish/runs/stage2_r1/fishvis/upload-test.mp4 (hash in manifest)",
+    "extended30": "D:/fishfish/runs/stage2_r1/fishvis/upload-test-30s.mp4 (unselected candidate)",
+    "groundTruth": "validation/phase1/ground-truth.json",
+    "dataManifest": "validation/phase1/data-manifest.json"
+  },
+  "metricDefinitions": {
+    "detectionRecall": {
+      "metric": "detection_recall",
+      "statisticalUnit": "individual",
+      "scope": "all 13 official objects in the 10 s clip",
+      "numerator": 8,
+      "denominator": 13,
+      "sampleSize": 13,
+      "split": "dev_demo",
+      "runVersion": "phase1-core-2026-12-10",
+      "value": 0.6153846153846154,
+      "definition": "official individual with at least one matched observed entity",
+      "missedObjects": [
+        "21",
+        "22",
+        "31",
+        "32",
+        "35"
+      ]
+    },
+    "identityQuality": {
+      "metric": "identity_quality",
+      "statisticalUnit": "individual trajectory",
+      "scope": "same 13 official objects",
+      "split": "dev_demo",
+      "runVersion": "phase1-core-2026-12-10",
+      "idf1": 0.6153846153846154,
+      "idf1Formula": "2*IDTP/(2*IDTP+IDFP+IDFN) with audited one-to-one mapping",
+      "idtp": 8,
+      "idfp": 5,
+      "idfn": 5,
+      "idSwitchesAudited": 0,
+      "trackletFragments": 4,
+      "duplicateIndividuals": 0,
+      "uniqueCountPredicted": 13,
+      "uniqueCountTrue": 13,
+      "uniqueCountError": 0,
+      "note": "Fragments are recovery tracklets inside one entity; they do not create a second individual."
+    },
+    "acceptedPrecision": {
+      "metric": "accepted_precision",
+      "statisticalUnit": "individual output",
+      "scope": "automatic accepted outputs on the 13-object clip",
+      "numerator": 7,
+      "denominator": 7,
+      "sampleSize": 7,
+      "split": "dev_demo",
+      "runVersion": "phase1-core-2026-12-10",
+      "value": 1.0,
+      "correctEntities": [
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E8",
+        "E9",
+        "E11"
+      ],
+      "wrongSpecies": [],
+      "unmatchedOutputs": [],
+      "duplicateOutputs": 0,
+      "confidence": {
+        "wilson95": {
+          "low": 0.6456611570247934,
+          "high": 1.0,
+          "method": "wilson95"
+        },
+        "oneSidedExactLower95": 0.6518363448688391
+      }
+    },
+    "acceptedCoverage": {
+      "metric": "accepted_coverage",
+      "statisticalUnit": "individual",
+      "scope": "13 official objects",
+      "numerator": 7,
+      "denominator": 13,
+      "sampleSize": 13,
+      "split": "dev_demo",
+      "runVersion": "phase1-core-2026-12-10",
+      "value": 0.5384615384615384,
+      "acceptedEntities": [
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E8",
+        "E9",
+        "E11"
+      ],
+      "confidence": {
+        "wilson95": {
+          "low": 0.2914343243183205,
+          "high": 0.7679424569851186,
+          "method": "wilson95"
+        }
+      }
+    },
+    "correctAcceptanceCoverage": {
+      "metric": "correct_acceptance_coverage",
+      "statisticalUnit": "individual",
+      "scope": "13 official objects",
+      "numerator": 7,
+      "denominator": 13,
+      "sampleSize": 13,
+      "split": "dev_demo",
+      "runVersion": "phase1-core-2026-12-10",
+      "value": 0.5384615384615384,
+      "confidence": {
+        "wilson95": {
+          "low": 0.2914343243183205,
+          "high": 0.7679424569851186,
+          "method": "wilson95"
+        }
+      }
+    },
+    "observedWeightCoverage": {
+      "metric": "observed_weight_coverage",
+      "statisticalUnit": "observed individual",
+      "scope": "all observed entities (13)",
+      "numerator": 7,
+      "denominator": 13,
+      "sampleSize": 13,
+      "split": "dev_demo",
+      "runVersion": "phase1-core-2026-12-10",
+      "value": 0.5384615384615384,
+      "experimentalCount": 0,
+      "tentativeExcluded": 1
+    },
+    "groundTruthWeightCoverage": {
+      "metric": "ground_truth_weight_coverage",
+      "statisticalUnit": "official individual",
+      "scope": "13 official objects",
+      "numerator": 7,
+      "denominator": 13,
+      "sampleSize": 13,
+      "split": "dev_demo",
+      "runVersion": "phase1-core-2026-12-10",
+      "value": 0.5384615384615384,
+      "definition": "valid weight on the correctly identified official object"
+    },
+    "weightAccuracy": {
+      "metric": "weight_accuracy",
+      "statisticalUnit": "individual (17 Killifish; independent labels)",
+      "scope": "Killifish pre/post videos, own species model/pipeline; not the FishVIS 13-object clip",
+      "split": "5-fold grouped by individual; pilot 3 excluded",
+      "runVersion": "stage2-r1 killifish-eval.json",
+      "n": 17,
+      "coverage": 1.0,
+      "maeG": 0.043006824158647365,
+      "mape": 0.1351015939122136,
+      "biasG": -0.009851748441087695,
+      "p90_ape": null,
+      "totalApe": 0.0310896089657493,
+      "constantBaseline": {
+        "n": 17,
+        "output": 17,
+        "coverage": 1.0,
+        "mae_g": 0.038771538190321884,
+        "mape": 0.1262461214955754,
+        "bias_g": -0.0033126521555069074,
+        "sum_pred_g": 5.330684913356383,
+        "sum_true_g": 5.3870000000000005,
+        "total_ape": 0.010453886512644752
+      },
+      "note": "Upload-test has no per-fish weight truth, so its weight accuracy is not estimated."
+    },
+    "totalWeightError": {
+      "metric": "total_weight_error",
+      "statisticalUnit": "batch",
+      "scope": "13-object FishVIS clip",
+      "value": null,
+      "reason": "no batch ground-truth weight for this clip",
+      "independentKillifishBatchApe": 0.0310896089657493
+    },
+    "runtime": {
+      "metric": "runtime",
+      "scope": "local headless Chrome, 40 frames, 10 s clip, same page session",
+      "coldStartSec": 38.1,
+      "runSec": 33.2,
+      "perFrameSec": 0.8300000000000001,
+      "targetSec": 60,
+      "breakdownMs": {
+        "modelLoadMs": 0,
+        "decodeMs": 3788,
+        "detectMs": 11330,
+        "scaleMs": 14,
+        "trackMs": 2,
+        "classifyMs": 11439,
+        "segmentMs": 6487,
+        "measureMs": 12,
+        "aggregateMs": 0
+      },
+      "note": "First analysis loads models; the second analysis in the same page session is the hot-run number."
+    }
+  },
+  "selectedConfig": "configs/selected-pipeline.json",
+  "dataManifest": "validation/phase1/data-manifest.json",
+  "reports": [
+    "reports/phase1-baseline.json",
+    "reports/phase1-selected.json",
+    "reports/phase1-comparison.md",
+    "reports/phase1-checks.json"
+  ],
+  "stage2": {
+    "workflow": "python tools/run_demo_workflow.py --phase coverage --resume",
+    "report": "reports/phase2-coverage.json",
+    "status": "started; no executable candidate adds a correct object without a wrong-species weight",
+    "blockedBranches": [
+      "two-frame-object-31",
+      "long-30s-extension",
+      "local-visible-length"
+    ],
+    "nextData": [
+      "audited extended-window object mapping",
+      "reviewed frames for object 31",
+      "independent truncated-individual length truth"
+    ]
+  },
+  "checks": {
+    "summary": {
+      "pass": 22,
+      "warn": 4,
+      "fail": 0
+    },
+    "openGaps": [
+      "C15_accepted_precision_ci",
+      "C16_coverage_target",
+      "C17_weight_coverage_target",
+      "C22_frame_selection_comparison"
+    ]
+  },
+  "dataCollectionTasks": [
+    {
+      "priority": 1,
+      "need": "Per-fish weights for a multi-species clip with full-body frames",
+      "fields": [
+        "videoId",
+        "individualId",
+        "species",
+        "weightG",
+        "captureProfile",
+        "scaleOrProfile",
+        "split"
+      ]
+    },
+    {
+      "priority": 1,
+      "need": "Official per-object mapping for the 30 s extended window",
+      "fields": [
+        "objectId",
+        "species",
+        "frame range",
+        "box",
+        "entity mapping"
+      ]
+    },
+    {
+      "priority": 2,
+      "need": "New recordings where every fish fully enters frame for at least 3 frames",
+      "fields": [
+        "profileId",
+        "reference resolution",
+        "fish fully-visible timestamps"
+      ]
+    },
+    {
+      "priority": 2,
+      "need": "Per-frame crops/logits for >=5 frames per individual",
+      "fields": [
+        "individualId",
+        "frameIndex",
+        "crop",
+        "639 logits",
+        "split by individual"
+      ]
+    },
+    {
+      "priority": 2,
+      "need": "Additional Haddock/cod individuals for the cod rechecker two-way thresholds",
+      "fields": [
+        "species",
+        "individualId",
+        "crop/logits",
+        "split by capture session"
+      ]
+    },
+    {
+      "priority": 3,
+      "need": "Unknown-species acceptance set",
+      "fields": [
+        "species outside head",
+        "video",
+        "individualId",
+        "annotation"
+      ]
+    }
+  ],
+  "nextPhaseProducts": [
+    "reports/phase1-selected.json per-entity records",
+    "validation/phase1/upload-export.json (schema v4)",
+    "validation/phase1/browser-export.json",
+    "configs/selected-pipeline.json",
+    "validation/phase1/metrics.json"
+  ]
+}
