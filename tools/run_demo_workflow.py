@@ -436,11 +436,28 @@ class Runner:
                            [npz, SITE / "fishvis-cod-rechecker.js", SITE / "tools/phase2_cod_head.py"],
                            [SITE / "validation/phase2/cod-head.json"])
 
+    def job_demo_build(self):
+        return self.run_py("demo_build", "build_phase2_demo.py", 300,
+                           [SITE / "validation/phase2/evaluation.json", SITE / "validation/phase2/run-41s.json",
+                            SITE / "validation/phase2/run-10s-new.json", SITE / "validation/phase2/demo-data.json" if False else SITE / "validation/phase2/input-manifest.json",
+                            SITE / "configs/selected-pipeline.json", SITE / "models/model-manifest.json",
+                            Path("D:/fishfish/validation-data/fishvis/phase2/fishvis-b04-760-1087.webm"),
+                            SITE / "tools/build_phase2_demo.py"],
+                           [SITE / "validation/phase2/demo-data.json"])
+
+    def job_demo_check(self):
+        return self.run_node("demo_check", "phase2-demo.test.cjs", 300,
+                             [SITE / "phase2-demo.html", SITE / "validation/phase2/demo-data.json",
+                              SITE / "assets/phase2/fishvis-b04-760-1087.webm",
+                              SITE / "tools/phase2-demo.test.cjs"],
+                             [SITE / "validation/phase2/demo-check.json"])
+
     def job_phase2_report(self):
         return self.run_py("phase2_report", "phase2_report.py", 300,
                            [SITE / "validation/phase2/evaluation.json",
                             SITE / "validation/phase2/diagnostic/diagnostic.json",
                             SITE / "validation/phase2/cod-head.json",
+                            SITE / "validation/phase2/demo-check.json",
                             SITE / "validation/phase2/input-manifest.json",
                             SITE / "reports/phase1-checks.json", V / "metrics.json",
                             SITE / "validation/stage2_r1/killifish-eval.json",
@@ -488,6 +505,8 @@ class Runner:
                 ("phase2_diagnostic", ["phase2_evaluate"], self.job_phase2_diagnostic),
                 ("phase2_cod_head", ["data"], self.job_phase2_cod_head),
                 ("phase2_report", ["phase2_evaluate", "phase2_diagnostic", "phase2_cod_head", "report"], self.job_phase2_report),
+                ("demo_build", ["phase2_report"], self.job_demo_build),
+                ("demo_check", ["demo_build"], self.job_demo_check),
             ]
         done, failed = set(), []
         try:

@@ -1,6 +1,6 @@
 {
   "target": "http://127.0.0.1:8010/",
-  "elapsedSec": 56.7,
+  "elapsedSec": 141.3,
   "loaded": {
     "title": "fishvis-multispecies-10s.mp4",
     "domain": "fishvis",
@@ -19,10 +19,10 @@
       542
     ]
   },
-  "status": "整段完成：已发现 18 · 已确认 16 · 有效估重 5 · 实验性 0 · 待确认 11；处理 40/40 帧（4.0 fps）",
+  "status": "整段完成：已发现 18 · 已确认 16 · 有效估重 5 · 实验性 0 · 待确认 11；处理 39/40 帧（4.0 fps）",
   "speciesStatus": "FishVIS 目标域头：5/18 自动接受，7 候选，6 未知（fishvis_head+cod_rechecker×3, fishvis_head×2）；当前帧状态条、逐鱼详情与导出读取同一决定。",
   "summary": {
-    "frames": 40,
+    "frames": 39,
     "entities": 18,
     "observedEntityCount": 18,
     "confirmedIdentityCount": 16,
@@ -50,6 +50,7 @@
     "observedWeightCoverage": 0.2777777777777778,
     "confirmedWeightCoverage": 0.3125,
     "completeReasons": [
+      "analysis_range_incomplete",
       "tentative_identities_present",
       "pending_weights_present",
       "confirmed_identity_without_valid_weight"
@@ -65,8 +66,8 @@
     "oncePerIdentity": true
   },
   "run": {
-    "runId": "run-mxiell0a",
-    "sourceKey": "fishvis-multispecies-10s.mp4|3082838|1796958335647",
+    "runId": "run-mxihcswu",
+    "sourceKey": "fishvis-multispecies-10s.mp4|3082838|1796962959331",
     "pipelineVersion": "phase1-core-v1",
     "policyVersion": "r5-time-v1",
     "captureProfileId": "fishvis-v102-rectified",
@@ -117,10 +118,16 @@
     ],
     "timeOffsetSec": 0,
     "fullVideoDurationSec": 10,
-    "analysisComplete": true,
+    "analysisComplete": false,
     "framesPlanned": 40,
-    "framesProcessed": 40,
-    "rejectedFrames": [],
+    "framesProcessed": 39,
+    "rejectedFrames": [
+      {
+        "tRequested": 5.625,
+        "tActual": 5.625,
+        "reason": "decode_incomplete"
+      }
+    ],
     "inputSha256": "sha256:0671e1ef18e6545db967d3ad9fe0729ee14bb9ecd51a4ccfcea03d4f0d7f0e79",
     "configSource": {
       "captureProfiles": "capture-profiles.js@fishvis-v102-rectified",
@@ -131,8 +138,8 @@
       "decisionModule": "species-decision.js",
       "ledgerModule": "entity-ledger.js"
     },
-    "startedAt": "2026-12-11T03:05:39.994Z",
-    "finishedAt": "2026-12-11T03:06:30.168Z",
+    "startedAt": "2026-12-11T04:22:49.178Z",
+    "finishedAt": "2026-12-11T04:24:58.032Z",
     "modelBundleVersion": "phase1-core-2026-12-10",
     "modelHashes": {
       "detector": "bac50ca077f3c3ad9e63d7a18748a7cd4f09cbee85cac2732a1f05c8c0f0057c",
@@ -152,14 +159,14 @@
     },
     "executionProvider": "wasm/webgpu",
     "timing": {
-      "modelLoadMs": 3208,
-      "decodeMs": 4437,
-      "detectMs": 10440,
-      "scaleMs": 8,
-      "trackMs": 7,
-      "classifyMs": 23471,
-      "segmentMs": 11767,
-      "measureMs": 21,
+      "modelLoadMs": 8177,
+      "decodeMs": 17754,
+      "detectMs": 32459,
+      "scaleMs": 35,
+      "trackMs": 10,
+      "classifyMs": 56293,
+      "segmentMs": 22192,
+      "measureMs": 39,
       "aggregateMs": 0
     }
   },
@@ -285,7 +292,6 @@
         4.875,
         5.125,
         5.375,
-        5.625,
         5.875,
         6.125,
         6.375,
@@ -518,11 +524,6 @@
           "detail": "鱼体贴到画面边缘，可能不完整"
         },
         {
-          "t": 5.625,
-          "reason": "geometry_blocked",
-          "detail": "鱼体贴到画面边缘，可能不完整"
-        },
-        {
           "t": 5.875,
           "reason": "geometry_blocked",
           "detail": "鱼体贴到画面边缘，可能不完整"
@@ -614,7 +615,7 @@
         "commonName": "European plaice",
         "accepted": false,
         "decision": "review",
-        "score": 0.6770864866454452,
+        "score": 0.5700148754322172,
         "threshold": 0.9973311036789299,
         "scoreMeaning": "raw_softmax",
         "source": "fishvis_head",
@@ -623,14 +624,19 @@
         "codProb": null,
         "topK": [
           {
-            "scientificName": "Aluterus monoceros",
-            "commonName": null,
-            "prob": 0.016324101388454436
-          },
-          {
             "scientificName": "Pogonias cromis",
             "commonName": null,
-            "prob": 0.012529035098850727
+            "prob": 0.01811793725937605
+          },
+          {
+            "scientificName": "Sparus aurata",
+            "commonName": null,
+            "prob": 0.014589500799775123
+          },
+          {
+            "scientificName": "Aluterus monoceros",
+            "commonName": null,
+            "prob": 0.013445180468261242
           },
           {
             "scientificName": "Pachymetopon blochii",
@@ -638,26 +644,21 @@
             "prob": 0.012065156921744346
           },
           {
-            "scientificName": "Sparus aurata",
+            "scientificName": "Parapercis colias",
             "commonName": null,
-            "prob": 0.00969165824353695
-          },
-          {
-            "scientificName": "Balistes capriscus",
-            "commonName": null,
-            "prob": 0.008765458501875401
+            "prob": 0.010158430598676205
           }
         ],
         "domain": "fishvis",
         "generalCandidate": {
-          "scientificName": "Aluterus monoceros",
+          "scientificName": "Pogonias cromis",
           "accepted": false,
-          "score": 0.016324101388454436
+          "score": 0.01811793725937605
         },
         "fishvisCandidate": {
           "scientificName": "Pleuronectes platessa",
           "accepted": false,
-          "score": 0.6770864866454452,
+          "score": 0.5700148754322172,
           "codProb": null,
           "rechecker": null
         }
@@ -688,7 +689,6 @@
         4.875,
         5.125,
         5.375,
-        5.625,
         5.875,
         6.125,
         6.375,
@@ -862,11 +862,6 @@
           "detail": "鱼体贴到画面边缘，可能不完整"
         },
         {
-          "t": 5.625,
-          "reason": "geometry_blocked",
-          "detail": "鱼体贴到画面边缘，可能不完整"
-        },
-        {
           "t": 5.875,
           "reason": "geometry_blocked",
           "detail": "鱼体贴到画面边缘，可能不完整"
@@ -928,7 +923,7 @@
         "commonName": "American plaice",
         "accepted": true,
         "decision": "accepted",
-        "score": 0.9940452807394533,
+        "score": 0.9966689849066158,
         "threshold": 0.9689598662207358,
         "scoreMeaning": "raw_softmax",
         "source": "fishvis_head",
@@ -939,7 +934,7 @@
           {
             "scientificName": "Seriola dumerili",
             "commonName": null,
-            "prob": 0.020062506819764774
+            "prob": 0.028783644859989483
           },
           {
             "scientificName": "Oligoplites saurus",
@@ -947,31 +942,31 @@
             "prob": 0.013938494647542635
           },
           {
+            "scientificName": "Pomatomus saltatrix",
+            "commonName": null,
+            "prob": 0.013141913649936518
+          },
+          {
             "scientificName": "Caranx crysos",
             "commonName": null,
             "prob": 0.010132530083258947
           },
           {
-            "scientificName": "Pomatomus saltatrix",
+            "scientificName": "Aluterus schoepfii",
             "commonName": null,
-            "prob": 0.009247794126470884
-          },
-          {
-            "scientificName": "Pogonias cromis",
-            "commonName": null,
-            "prob": 0.007631910343964894
+            "prob": 0.005431776245435079
           }
         ],
         "domain": "fishvis",
         "generalCandidate": {
           "scientificName": "Seriola dumerili",
           "accepted": false,
-          "score": 0.020062506819764774
+          "score": 0.028783644859989483
         },
         "fishvisCandidate": {
           "scientificName": "Hippoglossoides platessoides",
           "accepted": true,
-          "score": 0.9940452807394533,
+          "score": 0.9966689849066158,
           "codProb": null,
           "rechecker": null
         }
@@ -1002,7 +997,6 @@
         4.875,
         5.125,
         5.375,
-        5.625,
         5.875,
         6.125,
         6.375,
@@ -1122,7 +1116,6 @@
         4.875,
         5.125,
         5.375,
-        5.625,
         5.875,
         6.125,
         6.375,
@@ -1237,7 +1230,6 @@
         4.875,
         5.125,
         5.375,
-        5.625,
         5.875,
         6.125,
         6.375,
@@ -1516,11 +1508,6 @@
           "detail": "鱼体贴到画面边缘，可能不完整"
         },
         {
-          "t": 5.625,
-          "reason": "geometry_blocked",
-          "detail": "鱼体贴到画面边缘，可能不完整"
-        },
-        {
           "t": 5.875,
           "reason": "geometry_blocked",
           "detail": "鱼体贴到画面边缘，可能不完整"
@@ -1610,7 +1597,6 @@
         4.875,
         5.125,
         5.375,
-        5.625,
         5.875,
         6.125,
         6.375,
@@ -1712,7 +1698,6 @@
         4.875,
         5.125,
         5.375,
-        5.625,
         5.875,
         6.125,
         6.375,
@@ -1858,7 +1843,6 @@
         4.875,
         5.125,
         5.375,
-        5.625,
         5.875,
         6.125,
         6.375,
@@ -2065,11 +2049,6 @@
           "t": 5.375,
           "reason": "geometry_blocked",
           "detail": "鱼体贴到画面边缘，可能不完整"
-        },
-        {
-          "t": 5.625,
-          "reason": "geometry_blocked",
-          "detail": "鱼体贴到画面边缘，可能不完整"
         }
       ],
       "lengthMm": 214.43019469651546,
@@ -2169,11 +2148,6 @@
         },
         {
           "t": 5.375,
-          "reason": "geometry_blocked",
-          "detail": "鱼体贴到画面边缘，可能不完整"
-        },
-        {
-          "t": 5.625,
           "reason": "geometry_blocked",
           "detail": "鱼体贴到画面边缘，可能不完整"
         },
@@ -2409,7 +2383,7 @@
     {
       "id": "P1_B02_analysis_completes",
       "pass": true,
-      "detail": "整段完成：已发现 18 · 已确认 16 · 有效估重 5 · 实验性 0 · 待确认 11；处理 40/40 帧（4.0 fps）"
+      "detail": "整段完成：已发现 18 · 已确认 16 · 有效估重 5 · 实验性 0 · 待确认 11；处理 39/40 帧（4.0 fps）"
     },
     {
       "id": "P1_B03_status_and_export_same_species_decision",
@@ -2465,7 +2439,7 @@
         "entities": 18,
         "withBest": 13,
         "bestInValid": 13,
-        "rejectedFrames": 142
+        "rejectedFrames": 137
       }
     },
     {
@@ -2480,7 +2454,7 @@
       "pass": true,
       "detail": {
         "summary": {
-          "frames": 40,
+          "frames": 39,
           "entities": 18,
           "observedEntityCount": 18,
           "confirmedIdentityCount": 16,
@@ -2508,6 +2482,7 @@
           "observedWeightCoverage": 0.2777777777777778,
           "confirmedWeightCoverage": 0.3125,
           "completeReasons": [
+            "analysis_range_incomplete",
             "tentative_identities_present",
             "pending_weights_present",
             "confirmed_identity_without_valid_weight"
@@ -2530,7 +2505,7 @@
       "detail": {
         "inputSha256": "sha256:0671e1ef18e6545db967d3ad9fe0729ee14bb9ecd51a4ccfcea03d4f0d7f0e79",
         "bundle": "phase1-core-2026-12-10",
-        "analysisComplete": true
+        "analysisComplete": false
       }
     },
     {

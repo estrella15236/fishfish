@@ -1,6 +1,6 @@
 # FishFish 阶段 2A 交接
 
-版本：`phase2a/coverage@09477bbb13bfd08090b9df8e09ab01637830db18`（dirty=True）
+版本：`phase2a/coverage@43ba4684f090dc55fc292d2ec871d46ebe34d339`（dirty=True）
 入口：`python tools/run_demo_workflow.py --phase coverage --resume`
 
 ## 结果
@@ -9,7 +9,7 @@
 - B 41 秒原 13 尾：11/13（84.6%），错种 0，重复 0，新增 21, 22, 31, 32。
 - C 41 秒全部 21 个体：14/21（66.7%），错种 0。
 - 长度：MAE 7.79 mm，MAPE 2.6%（n=11，全部完整帧）。
-- 10 秒热运行 35.3 s；41 秒 72.7 s。
+- 10 秒热运行 33.2 s；41 秒 74 s。
 
 ## 关键修改
 

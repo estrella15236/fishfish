@@ -1,6 +1,6 @@
 {
   "schemaVersion": "4",
-  "exported": "2026-12-11T03:06:30.246Z",
+  "exported": "2026-12-11T04:24:58.178Z",
   "file": "fishvis-multispecies-10s.mp4",
   "kind": "video",
   "calibration": {
@@ -41,8 +41,8 @@
     "status": ""
   },
   "run": {
-    "runId": "run-mxiell0a",
-    "sourceKey": "fishvis-multispecies-10s.mp4|3082838|1796958335647",
+    "runId": "run-mxihcswu",
+    "sourceKey": "fishvis-multispecies-10s.mp4|3082838|1796962959331",
     "pipelineVersion": "phase1-core-v1",
     "policyVersion": "r5-time-v1",
     "captureProfileId": "fishvis-v102-rectified",
@@ -93,10 +93,16 @@
     ],
     "timeOffsetSec": 0,
     "fullVideoDurationSec": 10,
-    "analysisComplete": true,
+    "analysisComplete": false,
     "framesPlanned": 40,
-    "framesProcessed": 40,
-    "rejectedFrames": [],
+    "framesProcessed": 39,
+    "rejectedFrames": [
+      {
+        "tRequested": 5.625,
+        "tActual": 5.625,
+        "reason": "decode_incomplete"
+      }
+    ],
     "inputSha256": "sha256:0671e1ef18e6545db967d3ad9fe0729ee14bb9ecd51a4ccfcea03d4f0d7f0e79",
     "configSource": {
       "captureProfiles": "capture-profiles.js@fishvis-v102-rectified",
@@ -107,8 +113,8 @@
       "decisionModule": "species-decision.js",
       "ledgerModule": "entity-ledger.js"
     },
-    "startedAt": "2026-12-11T03:05:39.994Z",
-    "finishedAt": "2026-12-11T03:06:30.168Z",
+    "startedAt": "2026-12-11T04:22:49.178Z",
+    "finishedAt": "2026-12-11T04:24:58.032Z",
     "modelBundleVersion": "phase1-core-2026-12-10",
     "modelHashes": {
       "detector": "bac50ca077f3c3ad9e63d7a18748a7cd4f09cbee85cac2732a1f05c8c0f0057c",
@@ -128,14 +134,14 @@
     },
     "executionProvider": "wasm/webgpu",
     "timing": {
-      "modelLoadMs": 3208,
-      "decodeMs": 4437,
-      "detectMs": 10440,
-      "scaleMs": 8,
-      "trackMs": 7,
-      "classifyMs": 23471,
-      "segmentMs": 11767,
-      "measureMs": 21,
+      "modelLoadMs": 8177,
+      "decodeMs": 17754,
+      "detectMs": 32459,
+      "scaleMs": 35,
+      "trackMs": 10,
+      "classifyMs": 56293,
+      "segmentMs": 22192,
+      "measureMs": 39,
       "aggregateMs": 0
     },
     "sourceType": "video",
@@ -162,7 +168,7 @@
   },
   "entities": [
     {
-      "runId": "run-mxiell0a",
+      "runId": "run-mxihcswu",
       "entityId": "E1",
       "trackletIds": [
         "T1"
@@ -170,13 +176,13 @@
       "mergedFrom": [],
       "superseded": false,
       "supersededBy": null,
-      "frames": 40,
+      "frames": 39,
       "firstSeenSec": 0.125,
       "lastSeenSec": 9.875,
       "detectionValid": true,
       "identityStatus": "confirmed",
       "identityEvidence": {
-        "hits": 40,
+        "hits": 39,
         "tracklets": 1,
         "missedFrames": 0,
         "mergedFrom": 0,
@@ -358,7 +364,7 @@
       "measurements": [
         209.28499126404083
       ],
-      "observations": 40,
+      "observations": 39,
       "blockedFrames": 0,
       "active": true,
       "captureProfile": {
@@ -416,7 +422,6 @@
           4.875,
           5.125,
           5.375,
-          5.625,
           5.875,
           6.125,
           6.375,
@@ -447,7 +452,7 @@
         ],
         "rejectedFrames": [],
         "timeOffsetSec": 0,
-        "framesProcessed": 40,
+        "framesProcessed": 39,
         "framesPlanned": 40
       },
       "trackIds": [
@@ -478,7 +483,6 @@
         4.875,
         5.125,
         5.375,
-        5.625,
         5.875,
         6.125,
         6.375,
@@ -557,7 +561,7 @@
       }
     },
     {
-      "runId": "run-mxiell0a",
+      "runId": "run-mxihcswu",
       "entityId": "E2",
       "trackletIds": [
         "T2"
@@ -573,7 +577,7 @@
       "identityEvidence": {
         "hits": 14,
         "tracklets": 1,
-        "missedFrames": 26,
+        "missedFrames": 25,
         "mergedFrom": 0,
         "confirmHits": 3
       },
@@ -764,7 +768,7 @@
           }
         ],
         "timeOffsetSec": 0,
-        "framesProcessed": 40,
+        "framesProcessed": 39,
         "framesPlanned": 40
       },
       "trackIds": [
@@ -870,7 +874,7 @@
       }
     },
     {
-      "runId": "run-mxiell0a",
+      "runId": "run-mxihcswu",
       "entityId": "E3",
       "trackletIds": [
         "T3"
@@ -878,13 +882,13 @@
       "mergedFrom": [],
       "superseded": false,
       "supersededBy": null,
-      "frames": 36,
+      "frames": 35,
       "firstSeenSec": 0.125,
       "lastSeenSec": 8.875,
       "detectionValid": true,
       "identityStatus": "confirmed",
       "identityEvidence": {
-        "hits": 36,
+        "hits": 35,
         "tracklets": 1,
         "missedFrames": 4,
         "mergedFrom": 0,
@@ -1001,8 +1005,8 @@
       "measurements": [
         293.2702765352854
       ],
-      "observations": 36,
-      "blockedFrames": 18,
+      "observations": 35,
+      "blockedFrames": 17,
       "active": true,
       "captureProfile": {
         "profileId": "fishvis-v102-rectified",
@@ -1086,11 +1090,6 @@
             "detail": "鱼体贴到画面边缘，可能不完整"
           },
           {
-            "t": 5.625,
-            "reason": "geometry_blocked",
-            "detail": "鱼体贴到画面边缘，可能不完整"
-          },
-          {
             "t": 5.875,
             "reason": "geometry_blocked",
             "detail": "鱼体贴到画面边缘，可能不完整"
@@ -1157,7 +1156,7 @@
           }
         ],
         "timeOffsetSec": 0,
-        "framesProcessed": 40,
+        "framesProcessed": 39,
         "framesPlanned": 40
       },
       "trackIds": [
@@ -1211,11 +1210,6 @@
         },
         {
           "t": 5.375,
-          "reason": "geometry_blocked",
-          "detail": "鱼体贴到画面边缘，可能不完整"
-        },
-        {
-          "t": 5.625,
           "reason": "geometry_blocked",
           "detail": "鱼体贴到画面边缘，可能不完整"
         },
@@ -1344,7 +1338,7 @@
       }
     },
     {
-      "runId": "run-mxiell0a",
+      "runId": "run-mxihcswu",
       "entityId": "E4",
       "trackletIds": [
         "T4"
@@ -1352,13 +1346,13 @@
       "mergedFrom": [],
       "superseded": false,
       "supersededBy": null,
-      "frames": 40,
+      "frames": 39,
       "firstSeenSec": 0.125,
       "lastSeenSec": 9.875,
       "detectionValid": true,
       "identityStatus": "confirmed",
       "identityEvidence": {
-        "hits": 40,
+        "hits": 39,
         "tracklets": 1,
         "missedFrames": 0,
         "mergedFrom": 0,
@@ -1368,7 +1362,7 @@
         "scientificName": "Pleuronectes platessa",
         "source": "fishvis_head",
         "decision": "review",
-        "score": 0.6770864866454452,
+        "score": 0.5700148754322172,
         "scoreMeaning": "raw_softmax",
         "modelVersion": "fishvis-head-stage2-2026-12-10",
         "reason": "fishvis_below_threshold"
@@ -1378,7 +1372,7 @@
         "commonName": "European plaice",
         "accepted": false,
         "decision": "review",
-        "score": 0.6770864866454452,
+        "score": 0.5700148754322172,
         "threshold": 0.9973311036789299,
         "scoreMeaning": "raw_softmax",
         "source": "fishvis_head",
@@ -1387,14 +1381,19 @@
         "codProb": null,
         "topK": [
           {
-            "scientificName": "Aluterus monoceros",
-            "commonName": null,
-            "prob": 0.016324101388454436
-          },
-          {
             "scientificName": "Pogonias cromis",
             "commonName": null,
-            "prob": 0.012529035098850727
+            "prob": 0.01811793725937605
+          },
+          {
+            "scientificName": "Sparus aurata",
+            "commonName": null,
+            "prob": 0.014589500799775123
+          },
+          {
+            "scientificName": "Aluterus monoceros",
+            "commonName": null,
+            "prob": 0.013445180468261242
           },
           {
             "scientificName": "Pachymetopon blochii",
@@ -1402,26 +1401,21 @@
             "prob": 0.012065156921744346
           },
           {
-            "scientificName": "Sparus aurata",
+            "scientificName": "Parapercis colias",
             "commonName": null,
-            "prob": 0.00969165824353695
-          },
-          {
-            "scientificName": "Balistes capriscus",
-            "commonName": null,
-            "prob": 0.008765458501875401
+            "prob": 0.010158430598676205
           }
         ],
         "domain": "fishvis",
         "generalCandidate": {
-          "scientificName": "Aluterus monoceros",
+          "scientificName": "Pogonias cromis",
           "accepted": false,
-          "score": 0.016324101388454436
+          "score": 0.01811793725937605
         },
         "fishvisCandidate": {
           "scientificName": "Pleuronectes platessa",
           "accepted": false,
-          "score": 0.6770864866454452,
+          "score": 0.5700148754322172,
           "codProb": null,
           "rechecker": null
         }
@@ -1447,19 +1441,24 @@
         ],
         "species": {
           "name": "Pleuronectes platessa",
-          "prob": 0.6770864866454452,
+          "prob": 0.5700148754322172,
           "accepted": false,
           "manual": false,
           "top": [
             {
-              "scientificName": "Aluterus monoceros",
-              "commonName": null,
-              "prob": 0.016324101388454436
-            },
-            {
               "scientificName": "Pogonias cromis",
               "commonName": null,
-              "prob": 0.012529035098850727
+              "prob": 0.01811793725937605
+            },
+            {
+              "scientificName": "Sparus aurata",
+              "commonName": null,
+              "prob": 0.014589500799775123
+            },
+            {
+              "scientificName": "Aluterus monoceros",
+              "commonName": null,
+              "prob": 0.013445180468261242
             },
             {
               "scientificName": "Pachymetopon blochii",
@@ -1467,14 +1466,9 @@
               "prob": 0.012065156921744346
             },
             {
-              "scientificName": "Sparus aurata",
+              "scientificName": "Parapercis colias",
               "commonName": null,
-              "prob": 0.00969165824353695
-            },
-            {
-              "scientificName": "Balistes capriscus",
-              "commonName": null,
-              "prob": 0.008765458501875401
+              "prob": 0.010158430598676205
             }
           ],
           "scoreMeaning": "raw_softmax",
@@ -1485,7 +1479,7 @@
             "commonName": "European plaice",
             "accepted": false,
             "decision": "review",
-            "score": 0.6770864866454452,
+            "score": 0.5700148754322172,
             "threshold": 0.9973311036789299,
             "scoreMeaning": "raw_softmax",
             "source": "fishvis_head",
@@ -1494,14 +1488,19 @@
             "codProb": null,
             "topK": [
               {
-                "scientificName": "Aluterus monoceros",
-                "commonName": null,
-                "prob": 0.016324101388454436
-              },
-              {
                 "scientificName": "Pogonias cromis",
                 "commonName": null,
-                "prob": 0.012529035098850727
+                "prob": 0.01811793725937605
+              },
+              {
+                "scientificName": "Sparus aurata",
+                "commonName": null,
+                "prob": 0.014589500799775123
+              },
+              {
+                "scientificName": "Aluterus monoceros",
+                "commonName": null,
+                "prob": 0.013445180468261242
               },
               {
                 "scientificName": "Pachymetopon blochii",
@@ -1509,26 +1508,21 @@
                 "prob": 0.012065156921744346
               },
               {
-                "scientificName": "Sparus aurata",
+                "scientificName": "Parapercis colias",
                 "commonName": null,
-                "prob": 0.00969165824353695
-              },
-              {
-                "scientificName": "Balistes capriscus",
-                "commonName": null,
-                "prob": 0.008765458501875401
+                "prob": 0.010158430598676205
               }
             ],
             "domain": "fishvis",
             "generalCandidate": {
-              "scientificName": "Aluterus monoceros",
+              "scientificName": "Pogonias cromis",
               "accepted": false,
-              "score": 0.016324101388454436
+              "score": 0.01811793725937605
             },
             "fishvisCandidate": {
               "scientificName": "Pleuronectes platessa",
               "accepted": false,
-              "score": 0.6770864866454452,
+              "score": 0.5700148754322172,
               "codProb": null,
               "rechecker": null
             }
@@ -1540,7 +1534,7 @@
       "measurements": [
         245.32258318861594
       ],
-      "observations": 40,
+      "observations": 39,
       "blockedFrames": 8,
       "active": true,
       "captureProfile": {
@@ -1598,7 +1592,6 @@
           4.875,
           5.125,
           5.375,
-          5.625,
           5.875,
           6.125,
           6.375,
@@ -1616,7 +1609,7 @@
           0.125,
           2.625,
           4.625,
-          5.625,
+          6.125,
           6.625
         ],
         "rejectedFrames": [
@@ -1662,7 +1655,7 @@
           }
         ],
         "timeOffsetSec": 0,
-        "framesProcessed": 40,
+        "framesProcessed": 39,
         "framesPlanned": 40
       },
       "trackIds": [
@@ -1693,7 +1686,6 @@
         4.875,
         5.125,
         5.375,
-        5.625,
         5.875,
         6.125,
         6.375,
@@ -1711,7 +1703,7 @@
         0.125,
         2.625,
         4.625,
-        5.625,
+        6.125,
         6.625
       ],
       "rejectedFrames": [
@@ -1759,14 +1751,19 @@
       "timeOffsetSec": 0,
       "speciesTopK": [
         {
-          "scientificName": "Aluterus monoceros",
-          "commonName": null,
-          "prob": 0.016324101388454436
-        },
-        {
           "scientificName": "Pogonias cromis",
           "commonName": null,
-          "prob": 0.012529035098850727
+          "prob": 0.01811793725937605
+        },
+        {
+          "scientificName": "Sparus aurata",
+          "commonName": null,
+          "prob": 0.014589500799775123
+        },
+        {
+          "scientificName": "Aluterus monoceros",
+          "commonName": null,
+          "prob": 0.013445180468261242
         },
         {
           "scientificName": "Pachymetopon blochii",
@@ -1774,14 +1771,9 @@
           "prob": 0.012065156921744346
         },
         {
-          "scientificName": "Sparus aurata",
+          "scientificName": "Parapercis colias",
           "commonName": null,
-          "prob": 0.00969165824353695
-        },
-        {
-          "scientificName": "Balistes capriscus",
-          "commonName": null,
-          "prob": 0.008765458501875401
+          "prob": 0.010158430598676205
         }
       ],
       "scientificName": "Pleuronectes platessa",
@@ -1805,7 +1797,7 @@
       }
     },
     {
-      "runId": "run-mxiell0a",
+      "runId": "run-mxihcswu",
       "entityId": "E5",
       "trackletIds": [
         "T5"
@@ -1813,13 +1805,13 @@
       "mergedFrom": [],
       "superseded": false,
       "supersededBy": null,
-      "frames": 30,
+      "frames": 29,
       "firstSeenSec": 0.125,
       "lastSeenSec": 7.375,
       "detectionValid": true,
       "identityStatus": "confirmed",
       "identityEvidence": {
-        "hits": 30,
+        "hits": 29,
         "tracklets": 1,
         "missedFrames": 10,
         "mergedFrom": 0,
@@ -1936,8 +1928,8 @@
       "measurements": [
         241.0695987093877
       ],
-      "observations": 30,
-      "blockedFrames": 15,
+      "observations": 29,
+      "blockedFrames": 14,
       "active": true,
       "captureProfile": {
         "profileId": "fishvis-v102-rectified",
@@ -2035,11 +2027,6 @@
             "detail": "鱼体贴到画面边缘，可能不完整"
           },
           {
-            "t": 5.625,
-            "reason": "geometry_blocked",
-            "detail": "鱼体贴到画面边缘，可能不完整"
-          },
-          {
             "t": 5.875,
             "reason": "geometry_blocked",
             "detail": "鱼体贴到画面边缘，可能不完整"
@@ -2076,7 +2063,7 @@
           }
         ],
         "timeOffsetSec": 0,
-        "framesProcessed": 40,
+        "framesProcessed": 39,
         "framesPlanned": 40
       },
       "trackIds": [
@@ -2144,11 +2131,6 @@
         },
         {
           "t": 5.375,
-          "reason": "geometry_blocked",
-          "detail": "鱼体贴到画面边缘，可能不完整"
-        },
-        {
-          "t": 5.625,
           "reason": "geometry_blocked",
           "detail": "鱼体贴到画面边缘，可能不完整"
         },
@@ -2247,7 +2229,7 @@
       }
     },
     {
-      "runId": "run-mxiell0a",
+      "runId": "run-mxihcswu",
       "entityId": "E6",
       "trackletIds": [
         "T6"
@@ -2255,13 +2237,13 @@
       "mergedFrom": [],
       "superseded": false,
       "supersededBy": null,
-      "frames": 40,
+      "frames": 39,
       "firstSeenSec": 0.125,
       "lastSeenSec": 9.875,
       "detectionValid": true,
       "identityStatus": "confirmed",
       "identityEvidence": {
-        "hits": 40,
+        "hits": 39,
         "tracklets": 1,
         "missedFrames": 0,
         "mergedFrom": 0,
@@ -2271,7 +2253,7 @@
         "scientificName": "Hippoglossoides platessoides",
         "source": "fishvis_head",
         "decision": "accepted",
-        "score": 0.9940452807394533,
+        "score": 0.9966689849066158,
         "scoreMeaning": "raw_softmax",
         "modelVersion": "fishvis-head-stage2-2026-12-10",
         "reason": "accepted_fishvis_head"
@@ -2281,7 +2263,7 @@
         "commonName": "American plaice",
         "accepted": true,
         "decision": "accepted",
-        "score": 0.9940452807394533,
+        "score": 0.9966689849066158,
         "threshold": 0.9689598662207358,
         "scoreMeaning": "raw_softmax",
         "source": "fishvis_head",
@@ -2292,7 +2274,7 @@
           {
             "scientificName": "Seriola dumerili",
             "commonName": null,
-            "prob": 0.020062506819764774
+            "prob": 0.028783644859989483
           },
           {
             "scientificName": "Oligoplites saurus",
@@ -2300,31 +2282,31 @@
             "prob": 0.013938494647542635
           },
           {
+            "scientificName": "Pomatomus saltatrix",
+            "commonName": null,
+            "prob": 0.013141913649936518
+          },
+          {
             "scientificName": "Caranx crysos",
             "commonName": null,
             "prob": 0.010132530083258947
           },
           {
-            "scientificName": "Pomatomus saltatrix",
+            "scientificName": "Aluterus schoepfii",
             "commonName": null,
-            "prob": 0.009247794126470884
-          },
-          {
-            "scientificName": "Pogonias cromis",
-            "commonName": null,
-            "prob": 0.007631910343964894
+            "prob": 0.005431776245435079
           }
         ],
         "domain": "fishvis",
         "generalCandidate": {
           "scientificName": "Seriola dumerili",
           "accepted": false,
-          "score": 0.020062506819764774
+          "score": 0.028783644859989483
         },
         "fishvisCandidate": {
           "scientificName": "Hippoglossoides platessoides",
           "accepted": true,
-          "score": 0.9940452807394533,
+          "score": 0.9966689849066158,
           "codProb": null,
           "rechecker": null
         }
@@ -2378,7 +2360,7 @@
       "measurements": [
         217.57847786149952
       ],
-      "observations": 40,
+      "observations": 39,
       "blockedFrames": 0,
       "active": true,
       "captureProfile": {
@@ -2436,7 +2418,6 @@
           4.875,
           5.125,
           5.375,
-          5.625,
           5.875,
           6.125,
           6.375,
@@ -2461,11 +2442,11 @@
         "speciesFrameTimes": [
           1.125,
           2.125,
-          5.625
+          5.875
         ],
         "rejectedFrames": [],
         "timeOffsetSec": 0,
-        "framesProcessed": 40,
+        "framesProcessed": 39,
         "framesPlanned": 40
       },
       "trackIds": [
@@ -2496,7 +2477,6 @@
         4.875,
         5.125,
         5.375,
-        5.625,
         5.875,
         6.125,
         6.375,
@@ -2521,7 +2501,7 @@
       "speciesFrameTimes": [
         1.125,
         2.125,
-        5.625
+        5.875
       ],
       "rejectedFrames": [],
       "timeOffsetSec": 0,
@@ -2529,7 +2509,7 @@
         {
           "scientificName": "Seriola dumerili",
           "commonName": null,
-          "prob": 0.020062506819764774
+          "prob": 0.028783644859989483
         },
         {
           "scientificName": "Oligoplites saurus",
@@ -2537,19 +2517,19 @@
           "prob": 0.013938494647542635
         },
         {
+          "scientificName": "Pomatomus saltatrix",
+          "commonName": null,
+          "prob": 0.013141913649936518
+        },
+        {
           "scientificName": "Caranx crysos",
           "commonName": null,
           "prob": 0.010132530083258947
         },
         {
-          "scientificName": "Pomatomus saltatrix",
+          "scientificName": "Aluterus schoepfii",
           "commonName": null,
-          "prob": 0.009247794126470884
-        },
-        {
-          "scientificName": "Pogonias cromis",
-          "commonName": null,
-          "prob": 0.007631910343964894
+          "prob": 0.005431776245435079
         }
       ],
       "scientificName": "Hippoglossoides platessoides",
@@ -2583,7 +2563,7 @@
       }
     },
     {
-      "runId": "run-mxiell0a",
+      "runId": "run-mxihcswu",
       "entityId": "E7",
       "trackletIds": [
         "T7"
@@ -2591,13 +2571,13 @@
       "mergedFrom": [],
       "superseded": false,
       "supersededBy": null,
-      "frames": 40,
+      "frames": 39,
       "firstSeenSec": 0.125,
       "lastSeenSec": 9.875,
       "detectionValid": true,
       "identityStatus": "confirmed",
       "identityEvidence": {
-        "hits": 40,
+        "hits": 39,
         "tracklets": 1,
         "missedFrames": 0,
         "mergedFrom": 0,
@@ -2779,7 +2759,7 @@
       "measurements": [
         214.82841553596424
       ],
-      "observations": 40,
+      "observations": 39,
       "blockedFrames": 1,
       "active": true,
       "captureProfile": {
@@ -2837,7 +2817,6 @@
           4.875,
           5.125,
           5.375,
-          5.625,
           5.875,
           6.125,
           6.375,
@@ -2873,7 +2852,7 @@
           }
         ],
         "timeOffsetSec": 0,
-        "framesProcessed": 40,
+        "framesProcessed": 39,
         "framesPlanned": 40
       },
       "trackIds": [
@@ -2904,7 +2883,6 @@
         4.875,
         5.125,
         5.375,
-        5.625,
         5.875,
         6.125,
         6.375,
@@ -2988,7 +2966,7 @@
       }
     },
     {
-      "runId": "run-mxiell0a",
+      "runId": "run-mxihcswu",
       "entityId": "E8",
       "trackletIds": [
         "T8"
@@ -2996,13 +2974,13 @@
       "mergedFrom": [],
       "superseded": false,
       "supersededBy": null,
-      "frames": 40,
+      "frames": 39,
       "firstSeenSec": 0.125,
       "lastSeenSec": 9.875,
       "detectionValid": true,
       "identityStatus": "confirmed",
       "identityEvidence": {
-        "hits": 40,
+        "hits": 39,
         "tracklets": 1,
         "missedFrames": 0,
         "mergedFrom": 0,
@@ -3184,7 +3162,7 @@
       "measurements": [
         165.4543131207027
       ],
-      "observations": 40,
+      "observations": 39,
       "blockedFrames": 0,
       "active": true,
       "captureProfile": {
@@ -3242,7 +3220,6 @@
           4.875,
           5.125,
           5.375,
-          5.625,
           5.875,
           6.125,
           6.375,
@@ -3273,7 +3250,7 @@
         ],
         "rejectedFrames": [],
         "timeOffsetSec": 0,
-        "framesProcessed": 40,
+        "framesProcessed": 39,
         "framesPlanned": 40
       },
       "trackIds": [
@@ -3304,7 +3281,6 @@
         4.875,
         5.125,
         5.375,
-        5.625,
         5.875,
         6.125,
         6.375,
@@ -3383,7 +3359,7 @@
       }
     },
     {
-      "runId": "run-mxiell0a",
+      "runId": "run-mxihcswu",
       "entityId": "E9",
       "trackletIds": [
         "T9"
@@ -3399,7 +3375,7 @@
       "identityEvidence": {
         "hits": 12,
         "tracklets": 1,
-        "missedFrames": 28,
+        "missedFrames": 27,
         "mergedFrom": 0,
         "confirmHits": 3
       },
@@ -3580,7 +3556,7 @@
           }
         ],
         "timeOffsetSec": 0,
-        "framesProcessed": 40,
+        "framesProcessed": 39,
         "framesPlanned": 40
       },
       "trackIds": [
@@ -3676,7 +3652,7 @@
       }
     },
     {
-      "runId": "run-mxiell0a",
+      "runId": "run-mxihcswu",
       "entityId": "E10",
       "trackletIds": [
         "T10"
@@ -3684,13 +3660,13 @@
       "mergedFrom": [],
       "superseded": false,
       "supersededBy": null,
-      "frames": 28,
+      "frames": 27,
       "firstSeenSec": 0.125,
       "lastSeenSec": 6.875,
       "detectionValid": true,
       "identityStatus": "confirmed",
       "identityEvidence": {
-        "hits": 28,
+        "hits": 27,
         "tracklets": 1,
         "missedFrames": 12,
         "mergedFrom": 0,
@@ -3807,8 +3783,8 @@
       "measurements": [
         341.9034913779101
       ],
-      "observations": 28,
-      "blockedFrames": 24,
+      "observations": 27,
+      "blockedFrames": 23,
       "active": true,
       "captureProfile": {
         "profileId": "fishvis-v102-rectified",
@@ -3948,11 +3924,6 @@
             "detail": "鱼体贴到画面边缘，可能不完整"
           },
           {
-            "t": 5.625,
-            "reason": "geometry_blocked",
-            "detail": "鱼体贴到画面边缘，可能不完整"
-          },
-          {
             "t": 5.875,
             "reason": "geometry_blocked",
             "detail": "鱼体贴到画面边缘，可能不完整"
@@ -3979,7 +3950,7 @@
           }
         ],
         "timeOffsetSec": 0,
-        "framesProcessed": 40,
+        "framesProcessed": 39,
         "framesPlanned": 40
       },
       "trackIds": [
@@ -4093,11 +4064,6 @@
           "detail": "鱼体贴到画面边缘，可能不完整"
         },
         {
-          "t": 5.625,
-          "reason": "geometry_blocked",
-          "detail": "鱼体贴到画面边缘，可能不完整"
-        },
-        {
           "t": 5.875,
           "reason": "geometry_blocked",
           "detail": "鱼体贴到画面边缘，可能不完整"
@@ -4182,7 +4148,7 @@
       }
     },
     {
-      "runId": "run-mxiell0a",
+      "runId": "run-mxihcswu",
       "entityId": "E11",
       "trackletIds": [
         "T11"
@@ -4190,13 +4156,13 @@
       "mergedFrom": [],
       "superseded": false,
       "supersededBy": null,
-      "frames": 40,
+      "frames": 39,
       "firstSeenSec": 0.125,
       "lastSeenSec": 9.875,
       "detectionValid": true,
       "identityStatus": "confirmed",
       "identityEvidence": {
-        "hits": 40,
+        "hits": 39,
         "tracklets": 1,
         "missedFrames": 0,
         "mergedFrom": 0,
@@ -4280,7 +4246,7 @@
       "measurements": [
         241.33151094398414
       ],
-      "observations": 40,
+      "observations": 39,
       "blockedFrames": 0,
       "active": true,
       "captureProfile": {
@@ -4338,7 +4304,6 @@
           4.875,
           5.125,
           5.375,
-          5.625,
           5.875,
           6.125,
           6.375,
@@ -4383,7 +4348,6 @@
           4.875,
           5.125,
           5.375,
-          5.625,
           5.875,
           6.125,
           6.375,
@@ -4404,7 +4368,7 @@
         ],
         "rejectedFrames": [],
         "timeOffsetSec": 0,
-        "framesProcessed": 40,
+        "framesProcessed": 39,
         "framesPlanned": 40
       },
       "trackIds": [
@@ -4435,7 +4399,6 @@
         4.875,
         5.125,
         5.375,
-        5.625,
         5.875,
         6.125,
         6.375,
@@ -4480,7 +4443,6 @@
         4.875,
         5.125,
         5.375,
-        5.625,
         5.875,
         6.125,
         6.375,
@@ -4523,7 +4485,7 @@
       }
     },
     {
-      "runId": "run-mxiell0a",
+      "runId": "run-mxihcswu",
       "entityId": "E12",
       "trackletIds": [
         "T12"
@@ -4531,13 +4493,13 @@
       "mergedFrom": [],
       "superseded": false,
       "supersededBy": null,
-      "frames": 40,
+      "frames": 39,
       "firstSeenSec": 0.125,
       "lastSeenSec": 9.875,
       "detectionValid": true,
       "identityStatus": "confirmed",
       "identityEvidence": {
-        "hits": 40,
+        "hits": 39,
         "tracklets": 1,
         "missedFrames": 0,
         "mergedFrom": 0,
@@ -4654,7 +4616,7 @@
       "measurements": [
         233.17105698473338
       ],
-      "observations": 40,
+      "observations": 39,
       "blockedFrames": 8,
       "active": true,
       "captureProfile": {
@@ -4704,7 +4666,6 @@
           4.875,
           5.125,
           5.375,
-          5.625,
           5.875,
           6.125,
           6.375,
@@ -4776,7 +4737,7 @@
           }
         ],
         "timeOffsetSec": 0,
-        "framesProcessed": 40,
+        "framesProcessed": 39,
         "framesPlanned": 40
       },
       "trackIds": [
@@ -4799,7 +4760,6 @@
         4.875,
         5.125,
         5.375,
-        5.625,
         5.875,
         6.125,
         6.375,
@@ -4929,7 +4889,7 @@
       }
     },
     {
-      "runId": "run-mxiell0a",
+      "runId": "run-mxihcswu",
       "entityId": "E13",
       "trackletIds": [
         "T13"
@@ -4937,13 +4897,13 @@
       "mergedFrom": [],
       "superseded": false,
       "supersededBy": null,
-      "frames": 35,
+      "frames": 34,
       "firstSeenSec": 1.375,
       "lastSeenSec": 9.875,
       "detectionValid": true,
       "identityStatus": "confirmed",
       "identityEvidence": {
-        "hits": 35,
+        "hits": 34,
         "tracklets": 1,
         "missedFrames": 0,
         "mergedFrom": 0,
@@ -5125,7 +5085,7 @@
       "measurements": [
         223.22671943779702
       ],
-      "observations": 35,
+      "observations": 34,
       "blockedFrames": 10,
       "active": true,
       "captureProfile": {
@@ -5168,7 +5128,6 @@
           4.875,
           5.125,
           5.375,
-          5.625,
           5.875,
           6.125,
           6.375,
@@ -5250,7 +5209,7 @@
           }
         ],
         "timeOffsetSec": 0,
-        "framesProcessed": 40,
+        "framesProcessed": 39,
         "framesPlanned": 40
       },
       "trackIds": [
@@ -5266,7 +5225,6 @@
         4.875,
         5.125,
         5.375,
-        5.625,
         5.875,
         6.125,
         6.375,
@@ -5396,7 +5354,7 @@
       }
     },
     {
-      "runId": "run-mxiell0a",
+      "runId": "run-mxihcswu",
       "entityId": "E14",
       "trackletIds": [
         "T14"
@@ -5404,13 +5362,13 @@
       "mergedFrom": [],
       "superseded": false,
       "supersededBy": null,
-      "frames": 28,
+      "frames": 27,
       "firstSeenSec": 3.125,
       "lastSeenSec": 9.875,
       "detectionValid": true,
       "identityStatus": "confirmed",
       "identityEvidence": {
-        "hits": 28,
+        "hits": 27,
         "tracklets": 1,
         "missedFrames": 0,
         "mergedFrom": 0,
@@ -5592,8 +5550,8 @@
       "measurements": [
         214.43019469651546
       ],
-      "observations": 28,
-      "blockedFrames": 11,
+      "observations": 27,
+      "blockedFrames": 10,
       "active": true,
       "captureProfile": {
         "profileId": "fishvis-v102-rectified",
@@ -5706,15 +5664,10 @@
             "t": 5.375,
             "reason": "geometry_blocked",
             "detail": "鱼体贴到画面边缘，可能不完整"
-          },
-          {
-            "t": 5.625,
-            "reason": "geometry_blocked",
-            "detail": "鱼体贴到画面边缘，可能不完整"
           }
         ],
         "timeOffsetSec": 0,
-        "framesProcessed": 40,
+        "framesProcessed": 39,
         "framesPlanned": 40
       },
       "trackIds": [
@@ -5801,11 +5754,6 @@
           "t": 5.375,
           "reason": "geometry_blocked",
           "detail": "鱼体贴到画面边缘，可能不完整"
-        },
-        {
-          "t": 5.625,
-          "reason": "geometry_blocked",
-          "detail": "鱼体贴到画面边缘，可能不完整"
         }
       ],
       "timeOffsetSec": 0,
@@ -5857,7 +5805,7 @@
       }
     },
     {
-      "runId": "run-mxiell0a",
+      "runId": "run-mxihcswu",
       "entityId": "E15",
       "trackletIds": [
         "T15"
@@ -5865,13 +5813,13 @@
       "mergedFrom": [],
       "superseded": false,
       "supersededBy": null,
-      "frames": 22,
+      "frames": 21,
       "firstSeenSec": 4.625,
       "lastSeenSec": 9.875,
       "detectionValid": true,
       "identityStatus": "confirmed",
       "identityEvidence": {
-        "hits": 22,
+        "hits": 21,
         "tracklets": 1,
         "missedFrames": 0,
         "mergedFrom": 0,
@@ -6053,8 +6001,8 @@
       "measurements": [
         270.672818726799
       ],
-      "observations": 22,
-      "blockedFrames": 12,
+      "observations": 21,
+      "blockedFrames": 11,
       "active": true,
       "captureProfile": {
         "profileId": "fishvis-v102-rectified",
@@ -6132,11 +6080,6 @@
             "detail": "鱼体贴到画面边缘，可能不完整"
           },
           {
-            "t": 5.625,
-            "reason": "geometry_blocked",
-            "detail": "鱼体贴到画面边缘，可能不完整"
-          },
-          {
             "t": 5.875,
             "reason": "geometry_blocked",
             "detail": "鱼体贴到画面边缘，可能不完整"
@@ -6173,7 +6116,7 @@
           }
         ],
         "timeOffsetSec": 0,
-        "framesProcessed": 40,
+        "framesProcessed": 39,
         "framesPlanned": 40
       },
       "trackIds": [
@@ -6221,11 +6164,6 @@
         },
         {
           "t": 5.375,
-          "reason": "geometry_blocked",
-          "detail": "鱼体贴到画面边缘，可能不完整"
-        },
-        {
-          "t": 5.625,
           "reason": "geometry_blocked",
           "detail": "鱼体贴到画面边缘，可能不完整"
         },
@@ -6314,7 +6252,7 @@
       }
     },
     {
-      "runId": "run-mxiell0a",
+      "runId": "run-mxihcswu",
       "entityId": "E16",
       "trackletIds": [
         "T16"
@@ -6456,7 +6394,7 @@
           }
         ],
         "timeOffsetSec": 0,
-        "framesProcessed": 40,
+        "framesProcessed": 39,
         "framesPlanned": 40
       },
       "trackIds": [
@@ -6497,7 +6435,7 @@
       }
     },
     {
-      "runId": "run-mxiell0a",
+      "runId": "run-mxihcswu",
       "entityId": "E17",
       "trackletIds": [
         "T17"
@@ -6664,7 +6602,7 @@
           }
         ],
         "timeOffsetSec": 0,
-        "framesProcessed": 40,
+        "framesProcessed": 39,
         "framesPlanned": 40
       },
       "trackIds": [
@@ -6730,7 +6668,7 @@
       }
     },
     {
-      "runId": "run-mxiell0a",
+      "runId": "run-mxihcswu",
       "entityId": "E18",
       "trackletIds": [
         "T18"
@@ -6877,7 +6815,7 @@
           }
         ],
         "timeOffsetSec": 0,
-        "framesProcessed": 40,
+        "framesProcessed": 39,
         "framesPlanned": 40
       },
       "trackIds": [
@@ -6924,7 +6862,7 @@
     }
   ],
   "summary": {
-    "frames": 40,
+    "frames": 39,
     "entities": 18,
     "observedEntityCount": 18,
     "confirmedIdentityCount": 16,
@@ -6952,6 +6890,7 @@
     "observedWeightCoverage": 0.2777777777777778,
     "confirmedWeightCoverage": 0.3125,
     "completeReasons": [
+      "analysis_range_incomplete",
       "tentative_identities_present",
       "pending_weights_present",
       "confirmed_identity_without_valid_weight"
@@ -6975,7 +6914,7 @@
     "unresolvedIds": 11
   },
   "summaryLegacy": {
-    "frames": 40,
+    "frames": 39,
     "entities": 18,
     "observedEntityCount": 18,
     "confirmedIdentityCount": 16,
@@ -7003,6 +6942,7 @@
     "observedWeightCoverage": 0.2777777777777778,
     "confirmedWeightCoverage": 0.3125,
     "completeReasons": [
+      "analysis_range_incomplete",
       "tentative_identities_present",
       "pending_weights_present",
       "confirmed_identity_without_valid_weight"
@@ -7129,11 +7069,6 @@
       "valid": 8
     },
     {
-      "t": 5.625,
-      "n": 13,
-      "valid": 8
-    },
-    {
       "t": 5.875,
       "n": 13,
       "valid": 9
@@ -7220,7 +7155,7 @@
     }
   ],
   "selected": {
-    "runId": "run-mxiell0a",
+    "runId": "run-mxihcswu",
     "entityId": "E13",
     "trackletIds": [
       "T13"
@@ -7228,13 +7163,13 @@
     "mergedFrom": [],
     "superseded": false,
     "supersededBy": null,
-    "frames": 35,
+    "frames": 34,
     "firstSeenSec": 1.375,
     "lastSeenSec": 9.875,
     "detectionValid": true,
     "identityStatus": "confirmed",
     "identityEvidence": {
-      "hits": 35,
+      "hits": 34,
       "tracklets": 1,
       "missedFrames": 0,
       "mergedFrom": 0,
@@ -7416,7 +7351,7 @@
     "measurements": [
       223.22671943779702
     ],
-    "observations": 35,
+    "observations": 34,
     "blockedFrames": 10,
     "active": true,
     "captureProfile": {
@@ -7459,7 +7394,6 @@
         4.875,
         5.125,
         5.375,
-        5.625,
         5.875,
         6.125,
         6.375,
@@ -7541,7 +7475,7 @@
         }
       ],
       "timeOffsetSec": 0,
-      "framesProcessed": 40,
+      "framesProcessed": 39,
       "framesPlanned": 40
     }
   }

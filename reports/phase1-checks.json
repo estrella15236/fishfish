@@ -408,23 +408,23 @@
     {
       "id": "C18_runtime_target",
       "status": "pass",
-      "detail": "hot browser run 35.3 s vs 60 s target (same page session)",
+      "detail": "hot browser run 33.2 s vs 60 s target (same page session)",
       "evidence": {
         "metric": "runtime",
         "scope": "local headless Chrome, 40 frames, 10 s clip, same page session",
-        "coldStartSec": 44.9,
-        "runSec": 35.3,
-        "perFrameSec": 0.8825,
+        "coldStartSec": 38.1,
+        "runSec": 33.2,
+        "perFrameSec": 0.8300000000000001,
         "targetSec": 60,
         "breakdownMs": {
           "modelLoadMs": 0,
-          "decodeMs": 5423,
-          "detectMs": 11973,
-          "scaleMs": 11,
-          "trackMs": 4,
-          "classifyMs": 11304,
-          "segmentMs": 6219,
-          "measureMs": 16,
+          "decodeMs": 3788,
+          "detectMs": 11330,
+          "scaleMs": 14,
+          "trackMs": 2,
+          "classifyMs": 11439,
+          "segmentMs": 6487,
+          "measureMs": 12,
           "aggregateMs": 0
         },
         "note": "First analysis loads models; the second analysis in the same page session is the hot-run number."
@@ -436,7 +436,7 @@
       "detail": "capture manifest, ground truth and weight dataset checked",
       "evidence": {
         "ok": true,
-        "checkedAt": "2026-12-11T03:36:13.930380+00:00",
+        "checkedAt": "2026-12-11T04:22:34.491245+00:00",
         "manifestEntries": [
           {
             "videoId": "fishvis-b02-840-10s",

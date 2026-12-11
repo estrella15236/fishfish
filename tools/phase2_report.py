@@ -54,6 +54,7 @@ def main():
     kill = load(SITE / "validation/stage2_r1/killifish-eval.json", {})
     phase1_checks = load(REPORTS / "phase1-checks.json", {})
     cod_head = load(V2 / "cod-head.json", {})
+    demo_check = load(V2 / "demo-check.json", {})
     upload10 = load(V1 / "upload-check.json", {})
     candidates = {}
     for k in ["measure1", "measure3", "measure5"]:
@@ -104,6 +105,8 @@ def main():
         f"phase-1 correctness checks {phase1_checks.get('summary')}")
     add("P2C11_coverage_target", b["coverage"] >= 0.8, f"B coverage {pct(b['coverage'])} (target 80%)", capability=True)
     add("P2C12_c_coverage", c["coverage"] is not None, f"C coverage {pct(c['coverage'])} ({c['correctAccepted']}/21)", capability=True)
+    add("P2C13_interactive_demo", bool(demo_check.get("allPassed")),
+        f"demo checks {sum(1 for x in demo_check.get('checks', []) if x.get('pass'))}/{len(demo_check.get('checks', []))}")
 
     out = {
         "schemaVersion": "phase2-coverage-v2",
@@ -119,6 +122,8 @@ def main():
         "length": ev["length"],
         "diagnostic": diag.get("summary"),
         "codHeadCandidate": cod_head,
+        "demo": {"page": "phase2-demo.html", "data": "validation/phase2/demo-data.json",
+                 "checks": demo_check.get("checks"), "allPassed": demo_check.get("allPassed")},
         "candidates": candidates,
         "selectedCandidate": "measure1",
         "weightAccuracy": {"fishvis": "no paired weights in FishVIS; only length and valid-output coverage",
@@ -240,6 +245,14 @@ B 长度 MAE {ev['length']['maeMm']:.2f} mm，MAPE {pct(ev['length']['mape'])}�
 
 FishVIS 无实称，只能报告长度与有效输出覆盖。Killifish 17 尾独立实称：当前 LWR MAPE {pct(kill.get('formal17_lwr', {}).get('mape'))}、MAE {kill.get('formal17_lwr', {}).get('mae_g'):.4f} g；fold 均值基线 12.76%。当前方法未优于同协议基线。
 
+## 交互 Demo
+
+- 页面：`phase2-demo.html`；入口也已加入首页导航。
+- 证据包：`validation/phase2/demo-data.json`；41 秒视频与 10 秒视频在 `assets/phase2/`。
+- 自检：{sum(1 for x in demo_check.get('checks', []) if x.get('pass'))}/{len(demo_check.get('checks', []))} 通过（`validation/phase2/demo-check.json`）。
+- 模块：时间轴、逐鱼证据、双维度比较、参数实验、六类图表、输入质量提示、四类案例、页面内完整分析。
+- 页面、状态条、CSV、JSON 共用 `canonical()` 结果对象；参数实验只重算缓存证据，真值只用于评价展示。
+
 ## 版本与复现
 
 ```bash
@@ -274,6 +287,8 @@ python tools/run_demo_workflow.py --phase coverage --resume
         "candidates": candidates,
         "diagnostic": diag.get("summary"),
         "codHeadCandidate": cod_head,
+        "demo": {"page": "phase2-demo.html", "data": "validation/phase2/demo-data.json",
+                 "checks": demo_check.get("checks"), "allPassed": demo_check.get("allPassed")},
         "artifacts": ["reports/phase2-coverage.json", "reports/phase2-coverage.md",
                       "validation/phase2/input-manifest.json", "validation/phase2/run-41s.json",
                       "validation/phase2/evaluation.json", "validation/phase2/diagnostic/diagnostic.json",

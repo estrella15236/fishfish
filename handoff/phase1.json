@@ -1,22 +1,39 @@
 {
   "schemaVersion": "phase1-handoff-v1",
   "phase": 1,
-  "generatedAt": "2026-12-11T03:36:14.342421+00:00",
+  "generatedAt": "2026-12-11T04:26:46.257970+00:00",
   "currentVersion": {
     "branch": "phase2a/coverage",
-    "commit": "09477bbb13bfd08090b9df8e09ab01637830db18",
+    "commit": "43ba4684f090dc55fc292d2ec871d46ebe34d339",
     "workingTreeDirty": true,
     "dirtyFiles": [
+      "index.html",
       "reports/phase1-checks.json",
+      "runs/phase1/logs/browser_sample.log",
+      "runs/phase1/logs/browser_upload.log",
+      "runs/phase1/logs/metrics.log",
       "runs/phase1/logs/report.log",
       "runs/phase1/state.json",
+      "tools/phase2_report.py",
       "tools/push_branch_via_github_api.py",
+      "tools/run_demo_workflow.py",
+      "validation/phase1/browser-check.json",
+      "validation/phase1/browser-export.json",
       "validation/phase1/data-check.json",
-      "validation/phase1/env.json"
+      "validation/phase1/metrics.json",
+      "validation/phase1/upload-check.json",
+      "validation/phase1/upload-export.json",
+      "assets/phase2/",
+      "phase2-demo.html",
+      "tools/build_phase2_demo.py",
+      "tools/phase2-demo.test.cjs",
+      "validation/phase2/demo-check.json",
+      "validation/phase2/demo-data.json",
+      "validation/phase2/evidence/"
     ],
-    "workingTreeDigest": "669e6fc6fb65f585a1d45944c6e532ae630c71fa6839daf8bdc51751a8e467b0"
+    "workingTreeDigest": "0d6639cbdc1844d3b022b0092aa55654e703ed082c417280dab269de566d7e02"
   },
-  "baseCommit": "09477bbb13bfd08090b9df8e09ab01637830db18",
+  "baseCommit": "43ba4684f090dc55fc292d2ec871d46ebe34d339",
   "commitNote": "Handoff was generated on baseCommit; the delivery commit is the commit that contains handoff/phase1.json.",
   "bundleVersion": "phase1-core-2026-12-10",
   "captureProfileVersion": "phase1-2026-12-10",
@@ -90,20 +107,37 @@
   "parameterRegistry": {
     "schemaVersion": "fishfish-selected-pipeline-v1",
     "phase": 1,
-    "frozenAt": "2026-12-11T03:36:14.342421+00:00",
+    "frozenAt": "2026-12-11T04:26:46.257970+00:00",
     "codeVersion": {
       "branch": "phase2a/coverage",
-      "commit": "09477bbb13bfd08090b9df8e09ab01637830db18",
+      "commit": "43ba4684f090dc55fc292d2ec871d46ebe34d339",
       "workingTreeDirty": true,
       "dirtyFiles": [
+        "index.html",
         "reports/phase1-checks.json",
+        "runs/phase1/logs/browser_sample.log",
+        "runs/phase1/logs/browser_upload.log",
+        "runs/phase1/logs/metrics.log",
         "runs/phase1/logs/report.log",
         "runs/phase1/state.json",
+        "tools/phase2_report.py",
         "tools/push_branch_via_github_api.py",
+        "tools/run_demo_workflow.py",
+        "validation/phase1/browser-check.json",
+        "validation/phase1/browser-export.json",
         "validation/phase1/data-check.json",
-        "validation/phase1/env.json"
+        "validation/phase1/metrics.json",
+        "validation/phase1/upload-check.json",
+        "validation/phase1/upload-export.json",
+        "assets/phase2/",
+        "phase2-demo.html",
+        "tools/build_phase2_demo.py",
+        "tools/phase2-demo.test.cjs",
+        "validation/phase2/demo-check.json",
+        "validation/phase2/demo-data.json",
+        "validation/phase2/evidence/"
       ],
-      "workingTreeDigest": "669e6fc6fb65f585a1d45944c6e532ae630c71fa6839daf8bdc51751a8e467b0"
+      "workingTreeDigest": "0d6639cbdc1844d3b022b0092aa55654e703ed082c417280dab269de566d7e02"
     },
     "bundleVersion": "phase1-core-2026-12-10",
     "capture": {
@@ -208,7 +242,7 @@
       "acceptedPrecisionCiLower": 0.6518363448688391,
       "correctAcceptanceCoverage": 0.5384615384615384,
       "groundTruthWeightCoverage": 0.5384615384615384,
-      "runtimeSec": 35.3
+      "runtimeSec": 33.2
     },
     "knownLimits": [
       "5 of 13 official objects never have a full fish body inside this 10 s clip; they remain geometry-blocked, not measured.",
@@ -446,19 +480,19 @@
     "runtime": {
       "metric": "runtime",
       "scope": "local headless Chrome, 40 frames, 10 s clip, same page session",
-      "coldStartSec": 44.9,
-      "runSec": 35.3,
-      "perFrameSec": 0.8825,
+      "coldStartSec": 38.1,
+      "runSec": 33.2,
+      "perFrameSec": 0.8300000000000001,
       "targetSec": 60,
       "breakdownMs": {
         "modelLoadMs": 0,
-        "decodeMs": 5423,
-        "detectMs": 11973,
-        "scaleMs": 11,
-        "trackMs": 4,
-        "classifyMs": 11304,
-        "segmentMs": 6219,
-        "measureMs": 16,
+        "decodeMs": 3788,
+        "detectMs": 11330,
+        "scaleMs": 14,
+        "trackMs": 2,
+        "classifyMs": 11439,
+        "segmentMs": 6487,
+        "measureMs": 12,
         "aggregateMs": 0
       },
       "note": "First analysis loads models; the second analysis in the same page session is the hot-run number."

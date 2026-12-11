@@ -1,7 +1,7 @@
 # FishFish 阶段 2A 报告
 
-生成：2026-12-11T03:37:40.794627+00:00
-版本：`phase2a/coverage@09477bbb13bfd08090b9df8e09ab01637830db18`（dirty=True）
+生成：2026-12-11T04:34:05.010216+00:00
+版本：`phase2a/coverage@43ba4684f090dc55fc292d2ec871d46ebe34d339`（dirty=True）
 输入：FishVIS v1.02 / batch_04 / run_01 / 2mp rectified / 源帧 760–1087 / 678×542 / 8 fps
 视频哈希：`6a3d9072139eb76fe821d1189db284f05b45ecbdd7963f2bcf9b055a8c2af10f`
 标注哈希：`291cb80fd519d1f72b384b98be1124d2fc617cea4a234362acd61763ac4e4da1`
@@ -15,11 +15,11 @@
 | B 41 秒原 13 尾 | 帧 760–1087 | 13 | 11 | 84.6% | 0 | 0 |
 | C 41 秒全部个体 | 帧 760–1087 | 21 | 14 | 66.7% | 0 | 0 |
 
-**工程检查：10/10 通过；能力验收：B 覆盖率 84.6%（目标 80%，达成）。**
+**工程检查：11/11 通过；能力验收：B 覆盖率 84.6%（目标 80%，达成）。**
 
 A_old 与 A_new 使用同一 10 秒输入，差异只来自算法；A_new 与 B 使用同一新代码，差异只来自输入时间从 10 秒扩展到 41 秒。本阶段新增的 4 尾全部来自输入扩展，算法修改没有在 10 秒内新增错误或新增个体。
 
-41 秒热运行 72.7 s；分解（ms）：modelLoadMs=3489, decodeMs=3366, detectMs=23775, scaleMs=15, trackMs=5, classifyMs=26732, segmentMs=15161, measureMs=29, aggregateMs=0。
+41 秒热运行 74 s；分解（ms）：modelLoadMs=3746, decodeMs=3053, detectMs=24548, scaleMs=16, trackMs=6, classifyMs=27185, segmentMs=15281, measureMs=32, aggregateMs=0。
 
 ## 原 13 尾逐鱼前后
 
@@ -73,7 +73,7 @@ B 长度 MAE 7.79 mm，MAPE 2.6%，bias 2.33 mm。
 | measure3 | 11 | 84.6% | 14 | 66.7% | 7.76 | 2.5% | 92.2 | 0 |
 | measure5 | 11 | 84.6% | 14 | 66.7% | 8.16 | 2.7% | 117.5 | 0 |
 
-选择 **measure1**：B/C 覆盖与 3 帧相同，长度差 0.02 个百分点，耗时最低（10 秒热运行 35.3 s，41 秒 72.7 s）。
+选择 **measure1**：B/C 覆盖与 3 帧相同，长度差 0.02 个百分点，耗时最低（10 秒热运行 33.2 s，41 秒 74 s）。
 
 ## 26 / 31 / 27 诊断
 
@@ -97,6 +97,14 @@ B 长度 MAE 7.79 mm，MAPE 2.6%，bias 2.33 mm。
 ## 体重误差
 
 FishVIS 无实称，只能报告长度与有效输出覆盖。Killifish 17 尾独立实称：当前 LWR MAPE 13.5%、MAE 0.0430 g；fold 均值基线 12.76%。当前方法未优于同协议基线。
+
+## 交互 Demo
+
+- 页面：`phase2-demo.html`；入口也已加入首页导航。
+- 证据包：`validation/phase2/demo-data.json`；41 秒视频与 10 秒视频在 `assets/phase2/`。
+- 自检：17/17 通过（`validation/phase2/demo-check.json`）。
+- 模块：时间轴、逐鱼证据、双维度比较、参数实验、六类图表、输入质量提示、四类案例、页面内完整分析。
+- 页面、状态条、CSV、JSON 共用 `canonical()` 结果对象；参数实验只重算缓存证据，真值只用于评价展示。
 
 ## 版本与复现
 

@@ -1,0 +1,8 @@
+{
+ "demo": "D:\\fishfish\\claude-track\\site\\validation\\phase2\\demo-data.json",
+ "bytes": 758787,
+ "evidence": 18,
+ "video": "D:\\fishfish\\claude-track\\site\\assets\\phase2\\fishvis-b04-760-1087.webm",
+ "objects": 21,
+ "commit": "43ba4684"
+}

@@ -1,7 +1,7 @@
 # 阶段一 基线 vs 保留配置
 
-生成时间：2026-12-11T03:36:14.342421+00:00  
-代码：`phase2a/coverage@09477bbb13bfd08090b9df8e09ab01637830db18`（dirty=True）  
+生成时间：2026-12-11T04:26:46.257970+00:00  
+代码：`phase2a/coverage@43ba4684f090dc55fc292d2ec871d46ebe34d339`（dirty=True）  
 Bundle：`phase1-core-2026-12-10`
 
 ## 汇总
@@ -22,7 +22,7 @@ Bundle：`phase1-core-2026-12-10`
 | 证据 bestFrameTime | lastSeenSec（错误） | 真实有效帧 |
 | 分辨率尺度 | 固定 mm/px | 参考分辨率换算 |
 | 鱼种决定入口 | 各页面分别读取 | 单一 decision entry |
-| 运行耗时（热） | 182.262 s（基线未分离冷热） | 35.3 s |
+| 运行耗时（热） | 182.262 s（基线未分离冷热） | 33.2 s |
 
 
 ## 正确性修复
@@ -56,7 +56,7 @@ Bundle：`phase1-core-2026-12-10`
 - 多帧选择/聚合比较被数据限制：缓存独立 logits 每个体仅 1 帧；当前 3/5 帧策略仍是部署选择，尚无独立验证。需按个体导出 >=5 帧 crop/logits 后重跑比较。
 - 温度校准候选 T=1.420000000000001：val NLL 0.8685→0.8176，但 test NLL 0.3735→0.3824、ECE 0.0279→0.0495，未通过独立集，保留 T=1。
 - cod/haddock 双向门槛候选：val 选的 cod=0.348476, haddock=0.032057，test cod recall 91.2%、haddock recall 91.3%；但回归片段 E6（真值 Haddock，cod p=0.6140331635483549）会被低门槛接受为 cod，产生错误鱼种重量，因此不启用，保留 0.9。
-- 运行耗时：首次 44.9 s，同会话热运行 35.3 s，目标 60 s。热运行分解（ms）：modelLoadMs=0，decodeMs=5423，detectMs=11973，scaleMs=11，trackMs=4，classifyMs=11304，segmentMs=6219，measureMs=16，aggregateMs=0；分割占最大头，下一轮优化分割缓存/批处理。
+- 运行耗时：首次 38.1 s，同会话热运行 33.2 s，目标 60 s。热运行分解（ms）：modelLoadMs=0，decodeMs=3788，detectMs=11330，scaleMs=14，trackMs=2，classifyMs=11439，segmentMs=6487，measureMs=12，aggregateMs=0；分割占最大头，下一轮优化分割缓存/批处理。
 
 ## 逐鱼 13 对象
 

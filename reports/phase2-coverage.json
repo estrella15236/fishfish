@@ -1,28 +1,53 @@
 {
   "schemaVersion": "phase2-coverage-v2",
-  "generatedAt": "2026-12-11T03:37:40.794627+00:00",
+  "generatedAt": "2026-12-11T04:34:05.010216+00:00",
   "codeVersion": {
     "branch": "phase2a/coverage",
-    "commit": "09477bbb13bfd08090b9df8e09ab01637830db18",
+    "commit": "43ba4684f090dc55fc292d2ec871d46ebe34d339",
     "dirty": true,
     "dirtyFiles": [
       "configs/selected-pipeline.json",
       "handoff/phase1.json",
       "handoff/phase1.md",
+      "handoff/phase2.json",
+      "handoff/phase2.md",
+      "index.html",
       "reports/phase1-checks.json",
       "reports/phase1-comparison.md",
       "reports/phase1-selected.json",
+      "reports/phase2-coverage.json",
+      "reports/phase2-coverage.md",
+      "runs/phase1/last-run.json",
+      "runs/phase1/logs/browser_sample.log",
+      "runs/phase1/logs/browser_upload.log",
+      "runs/phase1/logs/metrics.log",
       "runs/phase1/logs/phase2_report.log",
       "runs/phase1/logs/phase2_run41.log",
       "runs/phase1/state.json",
+      "tools/phase2_report.py",
       "tools/push_branch_via_github_api.py",
+      "tools/run_demo_workflow.py",
+      "validation/phase1/browser-check.json",
+      "validation/phase1/browser-export.json",
       "validation/phase1/data-check.json",
-      "validation/phase1/env.json",
+      "validation/phase1/metrics.json",
+      "validation/phase1/upload-check.json",
+      "validation/phase1/upload-export.json",
       "validation/phase2/evaluation.json",
+      "validation/phase2/run-10s-new.json",
       "validation/phase2/run-41s-export.json",
-      "validation/phase2/run-41s.json"
+      "validation/phase2/run-41s.json",
+      "assets/phase2/",
+      "phase2-demo.html",
+      "runs/phase1/logs/demo_build.log",
+      "runs/phase1/logs/demo_check.log",
+      "tools/build_phase2_demo.py",
+      "tools/phase2-demo.test.cjs",
+      "validation/phase2/demo-check.json",
+      "validation/phase2/demo-data.json",
+      "validation/phase2/evidence/"
     ],
-    "digest": "ca78e5032b6e7d06e7e2364ecdac2222e70cb9a61fd97e01c47694deb8073c26"
+    "digest": "b9dc300bd18c8eadcddf811176344a952c7542cbd1f65109d36c7466607c9a99"
   },
   "input": {
     "schemaVersion": "phase2-input-v1",
@@ -1190,6 +1215,171 @@
     "changed": false,
     "note": "Candidates selected on val only; test reported once. This head is not deployed in phase 2A."
   },
+  "demo": {
+    "page": "phase2-demo.html",
+    "data": "validation/phase2/demo-data.json",
+    "checks": [
+      {
+        "id": "D01_data_loaded",
+        "pass": true,
+        "detail": {
+          "kpis": "B · 原 13 尾\n11/13\n84.6% · 错种 0 · 重复 0\nC · 全部个体\n14/21\n66.7% · 错种 0\n长度误差\n7.8 mm\nMAPE 2.6% · n=11\n热运行\n— s\n10 秒 · 41 秒 74.0 s",
+          "timeline": 13,
+          "timeline10": 13,
+          "chips": "code 43ba4684\nbundle phase1-core-2026-12-10\ninput 2139eb76\nframes 760–1087\nconfig phase2A",
+          "recovered": 4
+        }
+      },
+      {
+        "id": "D02_timeline_rows",
+        "pass": true,
+        "detail": {
+          "kpis": "B · 原 13 尾\n11/13\n84.6% · 错种 0 · 重复 0\nC · 全部个体\n14/21\n66.7% · 错种 0\n长度误差\n7.8 mm\nMAPE 2.6% · n=11\n热运行\n— s\n10 秒 · 41 秒 74.0 s",
+          "timeline": 13,
+          "timeline10": 13,
+          "chips": "code 43ba4684\nbundle phase1-core-2026-12-10\ninput 2139eb76\nframes 760–1087\nconfig phase2A",
+          "recovered": 4
+        }
+      },
+      {
+        "id": "D03_recovered_cards",
+        "pass": true,
+        "detail": 4
+      },
+      {
+        "id": "D04_evidence_detail",
+        "pass": true,
+        "detail": "AUTO / VALID"
+      },
+      {
+        "id": "D05_evidence_reasons",
+        "pass": true,
+        "detail": "无待确认原因"
+      },
+      {
+        "id": "D06_compare_same_video",
+        "pass": true,
+        "detail": "旧方法 10S\n7/13\n53.8%\n新方法 10S\n7/13\n53.8%\n新增正确个体\n0\n无\n错种 / 重复\n0 / 0\n长度 MAPE 2.6%"
+      },
+      {
+        "id": "D07_compare_time",
+        "pass": true,
+        "detail": "新方法 10S\n7/13\n53.8%\n新方法 41S\n11/13\n84.6%\n新增正确个体\n4\n21, 22, 31, 32\n错种 / 重复\n0 / 0\n长度 "
+      },
+      {
+        "id": "D08_param_threshold_recompute",
+        "pass": true,
+        "detail": "B 正确覆盖 11/13 84.6% 错种计重 1 目标 0 状态/重量变化 1 与自动结果比较 当前测量帧数 1 手动配置"
+      },
+      {
+        "id": "D09_param_restore",
+        "pass": true,
+        "detail": {
+          "state": "推荐配置",
+          "frames": "1",
+          "cod": "0.9"
+        }
+      },
+      {
+        "id": "D10_param_frames_candidate",
+        "pass": true,
+        "detail": "该候选来自实际重新推理：B 11/13，C 14/21，长度 MAPE 2.5%，耗时 92.2 s。"
+      },
+      {
+        "id": "D11_charts",
+        "pass": true,
+        "detail": {
+          "frames": 13,
+          "scatter": 11,
+          "weight": 17,
+          "timing": 8,
+          "threshold": 2
+        }
+      },
+      {
+        "id": "D12_export_json_csv",
+        "pass": true,
+        "detail": {
+          "id": "E18",
+          "csvLen": 526
+        }
+      },
+      {
+        "id": "D13_quality_guidance",
+        "pass": true,
+        "detail": 21
+      },
+      {
+        "id": "D14_selfcheck",
+        "pass": true,
+        "detail": "检查\t状态\t细节 | data_loaded\tPASS\tdemo-data / evaluation / run loaded | report_loaded\tPASS\tphase2 report loaded | B_count\tPASS\t11 == 11"
+      },
+      {
+        "id": "D15_version_display",
+        "pass": true,
+        "detail": "代码\n43ba4684f090\nBundle\nphase1-core-2026-12-10\n视频哈希\n6a3d9072139eb76fe821d118…\n标注哈希\n291cb80fd519d1f72b384b98…\n输入窗口\n760–108"
+      },
+      {
+        "id": "D16_no_page_errors",
+        "pass": true,
+        "detail": []
+      },
+      {
+        "id": "D17_full_analysis_from_page",
+        "pass": true,
+        "detail": {
+          "frames": 82,
+          "entities": 22,
+          "observedEntityCount": 22,
+          "confirmedIdentityCount": 22,
+          "tentativeEntityCount": 0,
+          "validWeightCount": 15,
+          "experimentalWeightCount": 0,
+          "pendingEntityCount": 7,
+          "pendingWeightCount": 7,
+          "confirmedEntityCount": 22,
+          "weighedEntityCount": 15,
+          "weighed": 15,
+          "pending": 7,
+          "excludedTrackletCount": 0,
+          "duplicateEntityCount": 0,
+          "duplicateEntityIds": [],
+          "validSubtotalG": 4178.312702440112,
+          "experimentalSubtotalG": null,
+          "tentativeEstimates": [],
+          "tentativeEstimateCount": 0,
+          "subtotal": 4178.312702440112,
+          "estimatedSubtotalG": 4178.312702440112,
+          "completeTotalG": null,
+          "complete": null,
+          "estimatedTotalG": null,
+          "observedWeightCoverage": 0.6818181818181818,
+          "confirmedWeightCoverage": 0.6818181818181818,
+          "completeReasons": [
+            "pending_weights_present",
+            "confirmed_identity_without_valid_weight"
+          ],
+          "status": "partial",
+          "pendingReasons": {
+            "species_not_accepted": 4,
+            "geometry_blocked": 3
+          },
+          "experimentalReasons": {},
+          "countSemantics": "individuals_seen_in_range",
+          "oncePerIdentity": true,
+          "tracksFound": 22,
+          "stableEntities": 22,
+          "acceptedSpecies": 15,
+          "eligibleEntities": 22,
+          "weighedEntities": 15,
+          "experimentalEntities": 0,
+          "subtotalG": 4178.312702440112,
+          "unresolvedIds": 7
+        }
+      }
+    ],
+    "allPassed": true
+  },
   "candidates": {
     "measure1": {
       "B": 11,
@@ -1239,18 +1429,18 @@
     }
   },
   "runtime": {
-    "A_hotSec": 35.3,
-    "A_coldSec": 44.9,
-    "B_41sSec": 72.7,
+    "A_hotSec": 33.2,
+    "A_coldSec": 38.1,
+    "B_41sSec": 74,
     "B_41sBreakdownMs": {
-      "modelLoadMs": 3489,
-      "decodeMs": 3366,
-      "detectMs": 23775,
-      "scaleMs": 15,
-      "trackMs": 5,
-      "classifyMs": 26732,
-      "segmentMs": 15161,
-      "measureMs": 29,
+      "modelLoadMs": 3746,
+      "decodeMs": 3053,
+      "detectMs": 24548,
+      "scaleMs": 16,
+      "trackMs": 6,
+      "classifyMs": 27185,
+      "segmentMs": 15281,
+      "measureMs": 32,
       "aggregateMs": 0
     }
   },
@@ -1307,7 +1497,7 @@
       "id": "P2C09_runtime_10s",
       "status": "pass",
       "kind": "engineering",
-      "detail": "10 s hot run 35.3 s"
+      "detail": "10 s hot run 33.2 s"
     },
     {
       "id": "P2C10_phase1_invariants",
@@ -1326,6 +1516,12 @@
       "status": "pass",
       "kind": "capability",
       "detail": "C coverage 66.7% (14/21)"
+    },
+    {
+      "id": "P2C13_interactive_demo",
+      "status": "pass",
+      "kind": "engineering",
+      "detail": "demo checks 17/17"
     }
   ],
   "engineeringChecks": {

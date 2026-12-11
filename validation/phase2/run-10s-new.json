@@ -1,9 +1,9 @@
 {
   "target": "http://127.0.0.1:8010/",
   "file": "upload-test.mp4",
-  "elapsedSec": 35.3,
-  "coldRunSec": 44.9,
-  "warmRunSec": 35.3,
+  "elapsedSec": 33.2,
+  "coldRunSec": 38.1,
+  "warmRunSec": 33.2,
   "binding": {
     "capture": {
       "source": "content_hash_manifest",
@@ -66,7 +66,7 @@
     "oncePerIdentity": true
   },
   "run": {
-    "runId": "run-mxieo53f",
+    "runId": "run-mxihh3iy",
     "sourceKey": "upload-test.mp4|3113806|1796891769864",
     "pipelineVersion": "phase1-core-v1",
     "policyVersion": "r5-time-v1",
@@ -132,8 +132,8 @@
       "decisionModule": "species-decision.js",
       "ledgerModule": "entity-ledger.js"
     },
-    "startedAt": "2026-12-11T03:07:39.339Z",
-    "finishedAt": "2026-12-11T03:08:14.306Z",
+    "startedAt": "2026-12-11T04:26:09.562Z",
+    "finishedAt": "2026-12-11T04:26:42.650Z",
     "modelBundleVersion": "phase1-core-2026-12-10",
     "modelHashes": {
       "detector": "bac50ca077f3c3ad9e63d7a18748a7cd4f09cbee85cac2732a1f05c8c0f0057c",
@@ -154,13 +154,13 @@
     "executionProvider": "wasm/webgpu",
     "timing": {
       "modelLoadMs": 0,
-      "decodeMs": 5423,
-      "detectMs": 11973,
-      "scaleMs": 11,
-      "trackMs": 4,
-      "classifyMs": 11304,
-      "segmentMs": 6219,
-      "measureMs": 16,
+      "decodeMs": 3788,
+      "detectMs": 11330,
+      "scaleMs": 14,
+      "trackMs": 2,
+      "classifyMs": 11439,
+      "segmentMs": 6487,
+      "measureMs": 12,
       "aggregateMs": 0
     }
   },

@@ -2089,19 +2089,19 @@
     ]
   },
   "run": {
-    "B_elapsedSec": 72.7,
-    "A_elapsedSec": 35.3,
-    "A_coldSec": 44.9,
-    "A_warmSec": 35.3,
+    "B_elapsedSec": 74,
+    "A_elapsedSec": 33.2,
+    "A_coldSec": 38.1,
+    "A_warmSec": 33.2,
     "B_timing": {
-      "modelLoadMs": 3489,
-      "decodeMs": 3366,
-      "detectMs": 23775,
-      "scaleMs": 15,
-      "trackMs": 5,
-      "classifyMs": 26732,
-      "segmentMs": 15161,
-      "measureMs": 29,
+      "modelLoadMs": 3746,
+      "decodeMs": 3053,
+      "detectMs": 24548,
+      "scaleMs": 16,
+      "trackMs": 6,
+      "classifyMs": 27185,
+      "segmentMs": 15281,
+      "measureMs": 32,
       "aggregateMs": 0
     },
     "entities": 22
