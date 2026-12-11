@@ -146,7 +146,7 @@
     "The direct camera regression and partial-visible branch were not selected without independent validation."
   ],
   "phase2": {
-    "frozenAt": "2026-12-11T04:42:25.837154+00:00",
+    "frozenAt": "2026-12-11T08:00:03.647767+00:00",
     "input": {
       "video": {
         "path": "D:\\fishfish\\validation-data\\fishvis\\phase2\\fishvis-b04-760-1087.webm",

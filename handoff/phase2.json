@@ -1,19 +1,26 @@
 {
   "schemaVersion": "phase2-handoff-v1",
-  "generatedAt": "2026-12-11T07:19:11.782384+00:00",
+  "generatedAt": "2026-12-11T08:00:03.647767+00:00",
   "codeVersion": {
     "branch": "phase2a/coverage",
-    "commit": "38332e2bc5630bce8386d3187fb337c2650e1aa3",
+    "commit": "dc3f8a696e17fb6e5d90a433ff4e8a2d43836501",
     "dirty": true,
     "dirtyFiles": [
-      "phase2-demo.html",
+      "README.md",
+      "configs/selected-pipeline.json",
+      "index.html",
+      "tools/phase2_report.py",
       "tools/push_branch_via_github_api.py",
-      "validation/phase2/demo-check.json",
-      "tools/publish_main_snapshot.py"
+      "tools/run_demo_workflow.py",
+      "docs/underwater-dataset-shortlist.md",
+      "tools/home-underwater.test.cjs",
+      "tools/publish_main_snapshot.py",
+      "validation/phase2/underwater-home-check.json",
+      "validation/phase2/underwater-homepage.png"
     ],
-    "digest": "c2fbf11df139023ecd149c4a2eedd40fe0d16a9167cb3ea3c4f781a2fc797968"
+    "digest": "72eb19c43bb0715d822e56f9547447bd36c5f181e724f3c06c310237703213ef"
   },
-  "baseCommit": "38332e2bc5630bce8386d3187fb337c2650e1aa3",
+  "baseCommit": "dc3f8a696e17fb6e5d90a433ff4e8a2d43836501",
   "commitNote": "The delivery commit is the commit containing handoff/phase2.json.",
   "entrypoint": "python tools/run_demo_workflow.py --phase coverage --resume",
   "input": {
@@ -420,6 +427,12 @@
       "status": "pass",
       "kind": "engineering",
       "detail": "demo checks 17/17"
+    },
+    {
+      "id": "P2C14_underwater_showcase",
+      "status": "pass",
+      "kind": "engineering",
+      "detail": "homepage underwater detection/count showcase loads, plays and overlays boxes, explicitly marked non-weight"
     }
   ],
   "capabilityAcceptance": {
@@ -971,6 +984,21 @@
       }
     ],
     "allPassed": true
+  },
+  "underwaterShowcase": {
+    "page": "index.html#underwater-showcase",
+    "check": "validation/phase2/underwater-home-check.json",
+    "pass": true,
+    "detail": {
+      "count": "t=1.4s · 检出 13",
+      "canvas": [
+        1186,
+        667
+      ],
+      "text": "水下多鱼 · 检测/计数\nt=1.4s · 检出 13\n暂停\n显示检测框\n水下多鱼检测与计数\n\nGRIIDC 封闭水池 · 真实水下视频 · 16 尾参考个体\n\n非测重场景\n参考个体\n16\n同批参考\n中位检出\n12/16\n15 个分析帧\n稳定轨迹\n30\n含断轨/重复\n\n系统在真实水下视频中完成检测、跟踪与计数。该场景存在反光、遮挡和断轨；没有逐鱼实称，也没有可靠的逐鱼尺度与测长，因此不输出逐鱼重量。5473.6 g 是同一批实称组均值重建的参考总量，不是模型结果。\n\n能力边界：这一块展示“水下能看见、能跟踪、能计数”；真正的逐鱼有效测重请看 41 秒固定机位验证 Demo。\n打开 41 秒验证测重 Demo\n更多水下/实验场景",
+      "section": true,
+      "videoTime": 1.4107
+    }
   },
   "artifacts": [
     "reports/phase2-coverage.json",

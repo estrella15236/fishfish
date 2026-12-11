@@ -35,6 +35,47 @@
   </div>
 </header>
 
+<section id="underwater-showcase" class="max-w-[1680px] w-full mx-auto px-3 sm:px-4 pt-3">
+  <div class="rounded-xl border border-cyan-200 bg-gradient-to-br from-cyan-50 via-white to-sky-50 overflow-hidden">
+    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.45fr)_380px] gap-0">
+      <div class="relative bg-slate-950 aspect-video overflow-hidden">
+        <video id="uw-demo-video" class="absolute inset-0 w-full h-full object-contain" src="assets/demo-videos/griidc-mahi-15s.mp4" muted loop playsinline preload="metadata"></video>
+        <canvas id="uw-demo-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+        <div class="absolute left-3 top-3 flex items-center gap-2">
+          <span class="px-2 py-1 rounded-md bg-cyan-500/90 text-white text-[10px] font-bold tracking-wide">水下多鱼 · 检测/计数</span>
+          <span id="uw-demo-count" class="px-2 py-1 rounded-md bg-slate-950/70 text-cyan-100 text-[10px] font-mono">—</span>
+        </div>
+        <div class="absolute left-3 bottom-3 flex items-center gap-2">
+          <button id="uw-demo-play" type="button" class="px-3 py-1.5 rounded-lg bg-white/90 text-slate-900 text-xs font-semibold">播放</button>
+          <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg bg-slate-950/60 text-cyan-100 text-[10px]"><input id="uw-demo-boxes" type="checkbox" checked class="rounded border-slate-500" /> 显示检测框</label>
+        </div>
+      </div>
+      <div class="p-4 sm:p-5 flex flex-col gap-3">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">水下多鱼检测与计数</h2>
+            <p class="text-[11px] text-slate-500 mt-1">GRIIDC 封闭水池 · 真实水下视频 · 16 尾参考个体</p>
+          </div>
+          <span class="px-2 py-1 rounded-md bg-amber-50 border border-amber-200 text-amber-800 text-[10px] font-bold shrink-0">非测重场景</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div class="rounded-lg border border-slate-200 bg-white p-2.5"><div class="text-[9px] uppercase tracking-wide text-slate-400">参考个体</div><div class="text-xl font-extrabold">16</div><div class="text-[9px] text-slate-400">同批参考</div></div>
+          <div class="rounded-lg border border-slate-200 bg-white p-2.5"><div class="text-[9px] uppercase tracking-wide text-slate-400">中位检出</div><div class="text-xl font-extrabold text-cyan-700">12/16</div><div class="text-[9px] text-slate-400">15 个分析帧</div></div>
+          <div class="rounded-lg border border-slate-200 bg-white p-2.5"><div class="text-[9px] uppercase tracking-wide text-slate-400">稳定轨迹</div><div class="text-xl font-extrabold">30</div><div class="text-[9px] text-slate-400">含断轨/重复</div></div>
+        </div>
+        <p class="text-[11px] leading-relaxed text-slate-600">系统在真实水下视频中完成检测、跟踪与计数。该场景存在反光、遮挡和断轨；<b>没有逐鱼实称，也没有可靠的逐鱼尺度与测长</b>，因此不输出逐鱼重量。5473.6 g 是同一批实称组均值重建的参考总量，不是模型结果。</p>
+        <div class="rounded-lg bg-slate-50 border border-slate-200 p-2.5 text-[10px] text-slate-500 leading-snug">
+          <b class="text-slate-700">能力边界：</b>这一块展示“水下能看见、能跟踪、能计数”；真正的逐鱼有效测重请看 41 秒固定机位验证 Demo。
+        </div>
+        <div class="flex flex-wrap gap-2 mt-auto">
+          <a href="phase2-demo.html" class="px-3 py-2 rounded-lg bg-slate-900 text-white text-xs font-semibold">打开 41 秒验证测重 Demo</a>
+          <a href="experiments.html" class="px-3 py-2 rounded-lg bg-white border border-slate-200 text-slate-700 text-xs font-medium">更多水下/实验场景</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <main class="flex-1 max-w-[1680px] w-full mx-auto p-3 sm:p-4 grid grid-cols-1 lg:grid-cols-[310px_minmax(0,1fr)_360px] gap-4 items-start">
   <div class="lg:col-span-3 rounded-xl border border-sky-200 bg-sky-50/80 p-3.5 flex flex-wrap items-center justify-between gap-3">
     <div><div class="text-sm font-bold text-sky-950">真实连续视频 · 一次点击自动分析</div>
@@ -203,6 +244,40 @@ window.addEventListener('load', () => {
     }
   }, 400);
 });
+</script>
+<script>
+(function(){
+  const video=document.querySelector('#uw-demo-video'), canvas=document.querySelector('#uw-demo-canvas'), ctx=canvas.getContext('2d');
+  const countEl=document.querySelector('#uw-demo-count'), playBtn=document.querySelector('#uw-demo-play'), boxesEl=document.querySelector('#uw-demo-boxes');
+  let scene=null, last=0;
+  function fit(){ const r=canvas.getBoundingClientRect(); const dpr=window.devicePixelRatio||1; canvas.width=Math.max(1,Math.round(r.width*dpr)); canvas.height=Math.max(1,Math.round(r.height*dpr)); ctx.setTransform(dpr,0,0,dpr,0,0); }
+  function draw(){
+    if(!scene) return;
+    const t=video.currentTime||0; const frames=scene.frames||[];
+    let f=frames[0]; for(const x of frames){ if(Math.abs(x.t-t)<Math.abs(f.t-t)) f=x; }
+    const W=canvas.clientWidth, H=canvas.clientHeight; ctx.clearRect(0,0,W,H);
+    const fishes=(f&&f.fishes)||[];
+    countEl.textContent=`t=${t.toFixed(1)}s · 检出 ${fishes.length}`;
+    if(!boxesEl.checked) return;
+    fishes.forEach(x=>{ const b=x.bbox; const x1=b[0]*W,y1=b[1]*H,x2=b[2]*W,y2=b[3]*H; const s=x.score||0;
+      ctx.strokeStyle=s>=0.5?'rgba(34,211,238,.95)':'rgba(251,191,36,.9)'; ctx.lineWidth=Math.max(1.2,W/700);
+      ctx.strokeRect(x1,y1,x2-x1,y2-y1);
+      const label=`#${x.trackId??''} ${(s*100).toFixed(0)}%`;
+      ctx.font=`600 ${Math.max(10,W/70)}px ui-monospace,monospace`; const tw=ctx.measureText(label).width+6;
+      ctx.fillStyle=s>=0.5?'rgba(8,145,178,.9)':'rgba(180,83,9,.9)'; ctx.fillRect(x1,Math.max(0,y1-14),tw,14);
+      ctx.fillStyle='#fff'; ctx.fillText(label,x1+3,Math.max(10,y1-4));
+    });
+  }
+  function loop(){ if(!video.paused){ draw(); requestAnimationFrame(loop); } }
+  fetch('assets/demo-videos/griidc-scene.json').then(r=>r.ok?r.json():null).then(d=>{ scene=d; fit(); draw(); }).catch(()=>{});
+  playBtn.addEventListener('click',()=>{ if(video.paused){ video.play().then(()=>{playBtn.textContent='暂停';loop();}).catch(()=>{}); } else { video.pause(); playBtn.textContent='播放'; } });
+  video.addEventListener('pause',()=>{ playBtn.textContent='播放'; draw(); });
+  video.addEventListener('play',()=>{ playBtn.textContent='暂停'; loop(); });
+  video.addEventListener('seeked',draw); video.addEventListener('timeupdate',draw);
+  boxesEl.addEventListener('change',draw);
+  window.addEventListener('resize',()=>{ fit(); draw(); });
+  fit(); draw();
+})();
 </script>
 </body>
 </html>

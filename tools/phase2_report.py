@@ -55,6 +55,7 @@ def main():
     phase1_checks = load(REPORTS / "phase1-checks.json", {})
     cod_head = load(V2 / "cod-head.json", {})
     demo_check = load(V2 / "demo-check.json", {})
+    home_check = load(V2 / "underwater-home-check.json", {})
     upload10 = load(V1 / "upload-check.json", {})
     candidates = {}
     for k in ["measure1", "measure3", "measure5"]:
@@ -107,6 +108,8 @@ def main():
     add("P2C12_c_coverage", c["coverage"] is not None, f"C coverage {pct(c['coverage'])} ({c['correctAccepted']}/21)", capability=True)
     add("P2C13_interactive_demo", bool(demo_check.get("allPassed")),
         f"demo checks {sum(1 for x in demo_check.get('checks', []) if x.get('pass'))}/{len(demo_check.get('checks', []))}")
+    add("P2C14_underwater_showcase", bool(home_check.get("pass")),
+        "homepage underwater detection/count showcase loads, plays and overlays boxes, explicitly marked non-weight")
 
     out = {
         "schemaVersion": "phase2-coverage-v2",
@@ -124,6 +127,8 @@ def main():
         "codHeadCandidate": cod_head,
         "demo": {"page": "phase2-demo.html", "data": "validation/phase2/demo-data.json",
                  "checks": demo_check.get("checks"), "allPassed": demo_check.get("allPassed")},
+        "underwaterShowcase": {"page": "index.html#underwater-showcase", "check": "validation/phase2/underwater-home-check.json",
+                              "pass": home_check.get("pass"), "detail": home_check.get("after")},
         "candidates": candidates,
         "selectedCandidate": "measure1",
         "weightAccuracy": {"fishvis": "no paired weights in FishVIS; only length and valid-output coverage",
@@ -250,6 +255,7 @@ FishVIS 无实称，只能报告长度与有效输出覆盖。Killifish 17 尾�
 - 页面：`phase2-demo.html`；入口也已加入首页导航。
 - 证据包：`validation/phase2/demo-data.json`；41 秒视频与 10 秒视频在 `assets/phase2/`。
 - 自检：{sum(1 for x in demo_check.get('checks', []) if x.get('pass'))}/{len(demo_check.get('checks', []))} 通过（`validation/phase2/demo-check.json`）。
+- 首页水下检测/计数展示：{'通过' if home_check.get('pass') else '未通过'}（`validation/phase2/underwater-home-check.json`）；明确标注非测重。
 - 模块：时间轴、逐鱼证据、双维度比较、参数实验、六类图表、输入质量提示、四类案例、页面内完整分析。
 - 页面、状态条、CSV、JSON 共用 `canonical()` 结果对象；参数实验只重算缓存证据，真值只用于评价展示。
 
@@ -289,6 +295,8 @@ python tools/run_demo_workflow.py --phase coverage --resume
         "codHeadCandidate": cod_head,
         "demo": {"page": "phase2-demo.html", "data": "validation/phase2/demo-data.json",
                  "checks": demo_check.get("checks"), "allPassed": demo_check.get("allPassed")},
+        "underwaterShowcase": {"page": "index.html#underwater-showcase", "check": "validation/phase2/underwater-home-check.json",
+                              "pass": home_check.get("pass"), "detail": home_check.get("after")},
         "artifacts": ["reports/phase2-coverage.json", "reports/phase2-coverage.md",
                       "validation/phase2/input-manifest.json", "validation/phase2/run-41s.json",
                       "validation/phase2/evaluation.json", "validation/phase2/diagnostic/diagnostic.json",

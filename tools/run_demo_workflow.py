@@ -445,6 +445,13 @@ class Runner:
                             SITE / "tools/build_phase2_demo.py"],
                            [SITE / "validation/phase2/demo-data.json"])
 
+    def job_home_underwater(self):
+        return self.run_node("home_underwater", "home-underwater.test.cjs", 300,
+                             [SITE / "index.html", SITE / "assets/demo-videos/griidc-scene.json",
+                              SITE / "assets/demo-videos/griidc-mahi-15s.mp4",
+                              SITE / "tools/home-underwater.test.cjs"],
+                             [SITE / "validation/phase2/underwater-home-check.json"])
+
     def job_demo_check(self):
         return self.run_node("demo_check", "phase2-demo.test.cjs", 300,
                              [SITE / "phase2-demo.html", SITE / "validation/phase2/demo-data.json",
@@ -507,6 +514,7 @@ class Runner:
                 ("phase2_report", ["phase2_evaluate", "phase2_diagnostic", "phase2_cod_head", "report"], self.job_phase2_report),
                 ("demo_build", ["phase2_report"], self.job_demo_build),
                 ("demo_check", ["demo_build"], self.job_demo_check),
+                ("home_underwater", ["demo_check"], self.job_home_underwater),
             ]
         done, failed = set(), []
         try:
