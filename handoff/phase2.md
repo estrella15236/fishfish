@@ -1,6 +1,6 @@
 # FishFish 阶段 2A 交接
 
-版本：`phase2a/coverage@38332e2bc5630bce8386d3187fb337c2650e1aa3`（dirty=True）
+版本：`phase2a/coverage@dc3f8a696e17fb6e5d90a433ff4e8a2d43836501`（dirty=True）
 入口：`python tools/run_demo_workflow.py --phase coverage --resume`
 
 ## 结果
