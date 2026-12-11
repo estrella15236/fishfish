@@ -1935,36 +1935,36 @@
   // ---------- 可信度检查 ----------
   function qualityChecksFor(d, idx, dets, W, H) {
     const out = [];
-    if (d.score < 0.5) out.push({ level: "warn", text: `检测置信度较低（${(d.score * 100).toFixed(0)}%）` });
+    if (d.score < 0.5) out.push({ level: "warn", kind: "score", text: `检测置信度较低（${(d.score * 100).toFixed(0)}%）` });
     // 掩膜触碰裁切边界 → 鱼体可能被截断或连到画面外
     if (d.mask && d.bw && d.bh) {
       let touch = 0;
       for (let x = 0; x < d.bw; x++) { if (d.mask[x]) touch++; if (d.mask[(d.bh - 1) * d.bw + x]) touch++; }
       for (let y = 0; y < d.bh; y++) { if (d.mask[y * d.bw]) touch++; if (d.mask[y * d.bw + d.bw - 1]) touch++; }
-      if (touch > 0.05 * (d.bw + d.bh)) out.push({ level: "block", text: "鱼体掩膜触到裁切边界：可能被画面截断或与其他物体粘连" });
+      if (touch > 0.05 * (d.bw + d.bh)) out.push({ level: "block", kind: "boundary", text: "鱼体掩膜触到裁切边界：可能被画面截断或与其他物体粘连" });
     }
     // 与其他检测框重叠
     for (let j = 0; j < dets.length; j++) {
-      if (j !== idx && dets[j] !== d && boxIoU(d, dets[j]) > 0.15) { out.push({ level: "block", text: "与其他鱼重叠，长度不可信，请让鱼分开摆放" }); break; }
+      if (j !== idx && dets[j] !== d && boxIoU(d, dets[j]) > 0.30) { out.push({ level: "block", kind: "overlap", text: "与其他鱼重叠，长度不可信，请让鱼分开摆放" }); break; }
     }
     // 鱼体贴着画面边缘
     const m = 3;
-    if (d.x1 <= m || d.y1 <= m || d.x2 >= W - m || d.y2 >= H - m) out.push({ level: "block", text: "鱼体贴到画面边缘，可能不完整" });
-    if (d.pxPerProto != null && d.pxPerProto !== 1) out.push({ level: "warn", text: "使用旧模型（fallback），掩膜分辨率较低" });
+    if (d.x1 <= m || d.y1 <= m || d.x2 >= W - m || d.y2 >= H - m) out.push({ level: "block", kind: "edge", text: "鱼体贴到画面边缘，可能不完整" });
+    if (d.pxPerProto != null && d.pxPerProto !== 1) out.push({ level: "warn", kind: "fallback", text: "使用旧模型（fallback），掩膜分辨率较低" });
     if (lastQuality) {
-      if (lastQuality.sharp < 30) out.push({ level: "warn", text: "画面模糊或水体浑浊，体长误差会增大" });
-      if (lastQuality.contrast < 20) out.push({ level: "warn", text: "画面对比度过低" });
+      if (lastQuality.sharp < 30) out.push({ level: "warn", kind: "blur", text: "画面模糊或水体浑浊，体长误差会增大" });
+      if (lastQuality.contrast < 20) out.push({ level: "warn", kind: "contrast", text: "画面对比度过低" });
     }
     const cx = (d.x1 + d.x2) / 2, cy = (d.y1 + d.y2) / 2;
     const diag = Math.hypot(W, H);
     if (Math.hypot(cx - W / 2, cy - H / 2) > 0.35 * diag) {
-      out.push({ level: "warn", text: "鱼体靠近画面边缘，镜头畸变可能使体长偏差增大" });
+      out.push({ level: "warn", kind: "center", text: "鱼体靠近画面边缘，镜头畸变可能使体长偏差增大" });
     }
     if (refCenter) {
       const refDist = Math.hypot(cx - refCenter.x, cy - refCenter.y);
       const lenPx = detLengthPx(d);
       if (lenPx > 0 && refDist > 2 * lenPx) {
-        out.push({ level: "warn", text: "参照物离鱼较远，比例尺可能不适用于鱼所在位置" });
+        out.push({ level: "warn", kind: "scale", text: "参照物离鱼较远，比例尺可能不适用于鱼所在位置" });
       }
     }
     return out;

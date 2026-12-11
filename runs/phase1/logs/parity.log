@@ -1,8 +1,8 @@
-{"rows":20,"head":"fishvis-head-stage2-2026-12-10","cod":"cod-haddock-rechecker-v1-2026-12-10"}
+{"rows":20,"head":"fishvis-head-stage2-2026-12-10","cod":"cod-haddock-rechecker-v2-2026-12-11"}
 {
   "n": 20,
   "headModelVersion": "fishvis-head-stage2-2026-12-10",
-  "codModelVersion": "cod-haddock-rechecker-v1-2026-12-10",
+  "codModelVersion": "cod-haddock-rechecker-v2-2026-12-11",
   "featureDimension": 639,
   "classCount": 10,
   "classesMatch": true,

@@ -1,597 +1,1380 @@
 {
-  "schemaVersion": "phase2-coverage-v1",
-  "metric": "official FishVIS individuals with one-to-one match + correct species + valid grams / 13",
-  "baselineHistorical": {
-    "correct": 7,
-    "subtotalG": 2234.073809448179,
-    "note": "historical fixed-run baseline before the cod rechecker; reproduced from the recorded artifact, not re-run"
-  },
-  "selected": {
-    "id": "phase1-selected",
-    "objects": 13,
-    "correctWeightObjects": 7,
-    "wrongSpeciesWeightObjects": 0,
-    "duplicates": 0,
-    "weights": 7,
-    "coverage": 0.5384615384615384,
-    "subtotalG": 2232.3984600024787,
-    "runtimeSec": 86.9,
-    "status": "selected",
-    "missing": {
-      "geometry_blocked": 5,
-      "species_not_accepted": 1
-    }
-  },
-  "candidates": [
-    {
-      "id": "cod-threshold-0.99",
-      "codThreshold": 0.99,
-      "objects": 13,
-      "correctWeightObjects": 6,
-      "wrongSpeciesWeightObjects": 0,
-      "duplicates": 0,
-      "accepted": [
-        "E2",
-        "E3",
-        "E4",
-        "E8",
-        "E9",
-        "E11"
-      ],
-      "wrong": [],
-      "status": "candidate"
-    },
-    {
-      "id": "cod-threshold-0.9",
-      "codThreshold": 0.9,
-      "objects": 13,
-      "correctWeightObjects": 7,
-      "wrongSpeciesWeightObjects": 0,
-      "duplicates": 0,
-      "accepted": [
-        "E2",
-        "E3",
-        "E4",
-        "E5",
-        "E8",
-        "E9",
-        "E11"
-      ],
-      "wrong": [],
-      "status": "candidate"
-    },
-    {
-      "id": "cod-threshold-0.75",
-      "codThreshold": 0.75,
-      "objects": 13,
-      "correctWeightObjects": 7,
-      "wrongSpeciesWeightObjects": 0,
-      "duplicates": 0,
-      "accepted": [
-        "E2",
-        "E3",
-        "E4",
-        "E5",
-        "E8",
-        "E9",
-        "E11"
-      ],
-      "wrong": [],
-      "status": "candidate"
-    },
-    {
-      "id": "cod-threshold-0.6",
-      "codThreshold": 0.6,
-      "objects": 13,
-      "correctWeightObjects": 7,
-      "wrongSpeciesWeightObjects": 1,
-      "duplicates": 0,
-      "accepted": [
-        "E2",
-        "E3",
-        "E4",
-        "E5",
-        "E6",
-        "E8",
-        "E9",
-        "E11"
-      ],
-      "wrong": [
-        {
-          "entity": "E6",
-          "object": "26",
-          "pred": "Gadus morhua",
-          "truth": "Melanogrammus aeglefinus",
-          "codProbability": 0.738781850834023,
-          "reason": "rejected_cod_rechecker"
-        }
-      ],
-      "status": "rejected_wrong_species_weight"
-    },
-    {
-      "id": "cod-threshold-0.348476",
-      "codThreshold": 0.348476,
-      "objects": 13,
-      "correctWeightObjects": 7,
-      "wrongSpeciesWeightObjects": 1,
-      "duplicates": 0,
-      "accepted": [
-        "E2",
-        "E3",
-        "E4",
-        "E5",
-        "E6",
-        "E8",
-        "E9",
-        "E11"
-      ],
-      "wrong": [
-        {
-          "entity": "E6",
-          "object": "26",
-          "pred": "Gadus morhua",
-          "truth": "Melanogrammus aeglefinus",
-          "codProbability": 0.738781850834023,
-          "reason": "rejected_cod_rechecker"
-        }
-      ],
-      "status": "rejected_wrong_species_weight"
-    }
-  ],
-  "bestExecutable": {
-    "id": "cod-threshold-0.9",
-    "codThreshold": 0.9,
-    "objects": 13,
-    "correctWeightObjects": 7,
-    "wrongSpeciesWeightObjects": 0,
-    "duplicates": 0,
-    "accepted": [
-      "E2",
-      "E3",
-      "E4",
-      "E5",
-      "E8",
-      "E9",
-      "E11"
+  "schemaVersion": "phase2-coverage-v2",
+  "generatedAt": "2026-12-11T03:11:06.260036+00:00",
+  "codeVersion": {
+    "branch": "phase1/core",
+    "commit": "e1e2b375038e82d281e7bff68dd24f06afbc2049",
+    "dirty": true,
+    "dirtyFiles": [
+      "configs/selected-pipeline.json",
+      "fishvis-cod-rechecker.js",
+      "handoff/phase1.json",
+      "handoff/phase1.md",
+      "models/model-manifest.json",
+      "reports/phase1-checks.json",
+      "reports/phase1-comparison.md",
+      "reports/phase1-selected.json",
+      "reports/phase2-coverage.json",
+      "reports/phase2-coverage.md",
+      "runs/phase1/last-run.json",
+      "runs/phase1/logs/browser_sample.log",
+      "runs/phase1/logs/browser_upload.log",
+      "runs/phase1/logs/checks.log",
+      "runs/phase1/logs/cod_twoway.log",
+      "runs/phase1/logs/gen_species_support.log",
+      "runs/phase1/logs/metrics.log",
+      "runs/phase1/logs/parity.log",
+      "runs/phase1/logs/report.log",
+      "runs/phase1/state.json",
+      "species-decision.js",
+      "species-support.js",
+      "tools/phase1-upload-check.cjs",
+      "tools/push_branch_via_github_api.py",
+      "tools/run_demo_workflow.py",
+      "tools/upload-regressions-results.json",
+      "upload-infer.js",
+      "upload-workbench.js",
+      "validation/phase1/browser-check.json",
+      "validation/phase1/browser-export.json",
+      "validation/phase1/cod-twoway.json",
+      "validation/phase1/data-check.json",
+      "validation/phase1/data-manifest.json",
+      "validation/phase1/ground-truth.json",
+      "validation/phase1/metrics.json",
+      "validation/phase1/parity-js.json",
+      "validation/phase1/parity.json",
+      "validation/phase1/upload-check.json",
+      "validation/phase1/upload-export.json",
+      "handoff/phase2.json",
+      "handoff/phase2.md",
+      "runs/phase1/logs/phase2_cod_head.log",
+      "runs/phase1/logs/phase2_diagnostic.log",
+      "runs/phase1/logs/phase2_evaluate.log",
+      "runs/phase1/logs/phase2_report.log",
+      "runs/phase1/logs/phase2_run41.log",
+      "tools/phase2-run-41s.cjs",
+      "tools/phase2_cod_head.py",
+      "tools/phase2_evaluate.py",
+      "tools/phase2_object_diagnostic.py",
+      "tools/phase2_prepare_extended.py",
+      "tools/phase2_report.py",
+      "validation/phase2/"
     ],
-    "wrong": [],
-    "status": "candidate"
+    "digest": "f49366e930cd800b3dcb413c2641347a330ec700ba382ed881eb39e2a4569c7e"
   },
-  "blocked": [
-    {
-      "id": "two-frame-object-31",
+  "input": {
+    "schemaVersion": "phase2-input-v1",
+    "datasetVersion": "FishVIS v1.02",
+    "batchId": "batch_04",
+    "runId": "run_01",
+    "representation": "2mp rectified",
+    "video": {
+      "path": "D:\\fishfish\\validation-data\\fishvis\\phase2\\fishvis-b04-760-1087.webm",
+      "sha256": "6a3d9072139eb76fe821d1189db284f05b45ecbdd7963f2bcf9b055a8c2af10f",
+      "byteSize": 15201570,
+      "width": 678,
+      "height": 542,
+      "fps": 8.0,
+      "sourceFrameStart": 760,
+      "sourceFrameEnd": 1087,
+      "frames": 328,
+      "durationSec": 41.0,
+      "timeToSourceFrame": "sourceFrame = 760 + round(t * 8.0)"
+    },
+    "originalTenSecond": {
+      "sourceFrameStart": 840,
+      "sourceFrameEnd": 919,
+      "frames": 80,
+      "videoPath": "runs/stage2_r1/fishvis/upload-test.mp4",
+      "officialObjects": 13
+    },
+    "annotations": {
+      "path": "D:\\fishfish\\validation-data\\fishvis\\phase2\\annotations-760-1087.json",
+      "sha256": "291cb80fd519d1f72b384b98be1124d2fc617cea4a234362acd61763ac4e4da1",
+      "member": "rectified/20231213-batch_04-run_01-no_occlusion/annotations.xml",
+      "memberSha256": "b6cb3d48b764aae7faa7da362d30e3b88f9d3fdf9047100aa922f7af25e9c247",
+      "lengthMeaning": "Total length (mm)",
+      "weightInformation": "No"
+    },
+    "evaluationSets": {
+      "A_original10s": {
+        "frameRange": [
+          840,
+          919
+        ],
+        "objects": 13
+      },
+      "B_original13_in_41s": {
+        "frameRange": [
+          760,
+          1087
+        ],
+        "objects": 13,
+        "objectIds": [
+          "21",
+          "22",
+          "23",
+          "24",
+          "25",
+          "26",
+          "27",
+          "28",
+          "29",
+          "30",
+          "31",
+          "32",
+          "35"
+        ]
+      },
+      "C_all_individuals_in_41s": {
+        "frameRange": [
+          760,
+          1087
+        ],
+        "objects": 21,
+        "objectIds": [
+          "17",
+          "18",
+          "19",
+          "20",
+          "21",
+          "22",
+          "23",
+          "24",
+          "25",
+          "26",
+          "27",
+          "28",
+          "29",
+          "30",
+          "31",
+          "32",
+          "33",
+          "34",
+          "35",
+          "36",
+          "37"
+        ]
+      }
+    },
+    "original13": [
+      {
+        "objectId": "21",
+        "species": "Haddock",
+        "lengthMm": 309.0,
+        "fullRange10px": [
+          760,
+          805
+        ],
+        "fullFrames10px": 46,
+        "firstFrame": 760,
+        "lastFrame": 885
+      },
+      {
+        "objectId": "22",
+        "species": "Haddock",
+        "lengthMm": 296.0,
+        "fullRange10px": [
+          760,
+          826
+        ],
+        "fullFrames10px": 67,
+        "firstFrame": 760,
+        "lastFrame": 898
+      },
+      {
+        "objectId": "23",
+        "species": "Atlantic cod",
+        "lengthMm": 298.0,
+        "fullRange10px": [
+          760,
+          866
+        ],
+        "fullFrames10px": 107,
+        "firstFrame": 760,
+        "lastFrame": 911
+      },
+      {
+        "objectId": "24",
+        "species": "Atlantic cod",
+        "lengthMm": 422.0,
+        "fullRange10px": [
+          760,
+          907
+        ],
+        "fullFrames10px": 148,
+        "firstFrame": 760,
+        "lastFrame": 944
+      },
+      {
+        "objectId": "25",
+        "species": "Haddock",
+        "lengthMm": 356.0,
+        "fullRange10px": [
+          760,
+          959
+        ],
+        "fullFrames10px": 200,
+        "firstFrame": 760,
+        "lastFrame": 1008
+      },
+      {
+        "objectId": "26",
+        "species": "Haddock",
+        "lengthMm": 326.0,
+        "fullRange10px": [
+          760,
+          1009
+        ],
+        "fullFrames10px": 250,
+        "firstFrame": 760,
+        "lastFrame": 1053
+      },
+      {
+        "objectId": "27",
+        "species": "Atlantic cod",
+        "lengthMm": 278.0,
+        "fullRange10px": [
+          762,
+          1054
+        ],
+        "fullFrames10px": 293,
+        "firstFrame": 760,
+        "lastFrame": 1078
+      },
+      {
+        "objectId": "28",
+        "species": "Haddock",
+        "lengthMm": 334.0,
+        "fullRange10px": [
+          806,
+          1087
+        ],
+        "fullFrames10px": 282,
+        "firstFrame": 776,
+        "lastFrame": 1087
+      },
+      {
+        "objectId": "29",
+        "species": "Atlantic cod",
+        "lengthMm": 345.0,
+        "fullRange10px": [
+          836,
+          1087
+        ],
+        "fullFrames10px": 252,
+        "firstFrame": 784,
+        "lastFrame": 1087
+      },
+      {
+        "objectId": "30",
+        "species": "Haddock",
+        "lengthMm": 249.0,
+        "fullRange10px": [
+          892,
+          1087
+        ],
+        "fullFrames10px": 196,
+        "firstFrame": 826,
+        "lastFrame": 1087
+      },
+      {
+        "objectId": "31",
+        "species": "Haddock",
+        "lengthMm": 285.0,
+        "fullRange10px": [
+          923,
+          1087
+        ],
+        "fullFrames10px": 165,
+        "firstFrame": 846,
+        "lastFrame": 1087
+      },
+      {
+        "objectId": "32",
+        "species": "Haddock",
+        "lengthMm": 285.0,
+        "fullRange10px": [
+          953,
+          1087
+        ],
+        "fullFrames10px": 135,
+        "firstFrame": 874,
+        "lastFrame": 1087
+      },
+      {
+        "objectId": "35",
+        "species": "Atlantic cod",
+        "lengthMm": 648.0,
+        "fullRange10px": [
+          1042,
+          1087
+        ],
+        "fullFrames10px": 46,
+        "firstFrame": 842,
+        "lastFrame": 1087
+      }
+    ],
+    "sourceZips": {
+      "annotations": {
+        "path": "D:\\fishfish\\validation-data\\fishvis\\annotations-2mp-rectified.zip.part",
+        "member": "rectified/20231213-batch_04-run_01-no_occlusion/annotations.xml"
+      },
+      "images": {
+        "path": "D:\\fishfish\\validation-data\\fishvis\\images-2mp-rectified.zip.part",
+        "memberPattern": "rectified/20231213-batch_04-run_01-no_occlusion/{frame:06d}.jpg"
+      },
+      "record": "https://zenodo.org/records/21682300"
+    }
+  },
+  "sets": {
+    "A_old": {
+      "set": "A_old_10s_committed",
       "objects": 13,
-      "correctWeightObjects": null,
-      "status": "blocked",
-      "reason": "object 31 has 2 full-inside frames in the audit; both frames must be checked for clarity, visible head/tail and consistent scale before a 2-frame rule can be scored.",
-      "evidence": "validation/stage2_r1/upload-test/unmatched-trace.csv"
+      "matchedObjects": 13,
+      "correctAccepted": 7,
+      "coverage": 0.5384615384615384,
+      "wrongSpeciesWeights": 0,
+      "duplicates": 0,
+      "identityConflicts": 0,
+      "validWeights": 7,
+      "subtotalG": 2232.398460002479,
+      "missing": 6
+    },
+    "A_new": {
+      "set": "A_new_10s",
+      "objects": 13,
+      "matchedObjects": 8,
+      "correctAccepted": 7,
+      "coverage": 0.5384615384615384,
+      "wrongSpeciesWeights": 0,
+      "duplicates": 0,
+      "identityConflicts": 0,
+      "validWeights": 7,
+      "subtotalG": 2232.7119541120546,
+      "missing": 6
+    },
+    "B": {
+      "set": "B_original13_in_41s",
+      "objects": 13,
+      "matchedObjects": 13,
+      "correctAccepted": 11,
+      "coverage": 0.8461538461538461,
+      "wrongSpeciesWeights": 0,
+      "duplicates": 0,
+      "identityConflicts": 0,
+      "validWeights": 11,
+      "subtotalG": 3254.204456091612,
+      "missing": 2
+    },
+    "C": {
+      "set": "C_all_individuals_in_41s",
+      "objects": 21,
+      "matchedObjects": 18,
+      "correctAccepted": 14,
+      "coverage": 0.6666666666666666,
+      "wrongSpeciesWeights": 0,
+      "duplicates": 0,
+      "identityConflicts": 0,
+      "validWeights": 14,
+      "subtotalG": 3896.3772682901485,
+      "missing": 7
+    }
+  },
+  "beforeAfter": [
+    {
+      "objectId": "21",
+      "truthSpecies": "Haddock",
+      "lengthMm": 309.0,
+      "old10s": {
+        "entity": "E7",
+        "correct": false,
+        "status": "blocked",
+        "weightG": null,
+        "reasons": [
+          "geometry_blocked"
+        ]
+      },
+      "new10s": {
+        "entity": null,
+        "correct": false,
+        "status": null,
+        "weightG": null,
+        "reasons": [
+          "no_matched_entity"
+        ]
+      },
+      "new41s": {
+        "entity": "E2",
+        "correct": true,
+        "status": "valid",
+        "weightG": 270.68681316929576,
+        "evidenceSourceFrame": 774,
+        "reasons": []
+      },
+      "recoveredVsOld": true,
+      "regressedVsOld": false,
+      "algorithmDelta10s": false
     },
     {
-      "id": "long-30s-extension",
-      "objects": 13,
-      "correctWeightObjects": null,
-      "status": "blocked",
-      "reason": "30 s candidate produced 12 valid weights on 19 observed entities, but the extended window contains additional individuals and has no audited per-object mapping; scoring against 13 would change the denominator.",
-      "evidence": "runs/phase1/logs/browser_upload.log; validation/phase1/upload-check.json (10 s selected)"
+      "objectId": "22",
+      "truthSpecies": "Haddock",
+      "lengthMm": 296.0,
+      "old10s": {
+        "entity": "E1",
+        "correct": false,
+        "status": "blocked",
+        "weightG": null,
+        "reasons": [
+          "geometry_blocked"
+        ]
+      },
+      "new10s": {
+        "entity": null,
+        "correct": false,
+        "status": null,
+        "weightG": null,
+        "reasons": [
+          "no_matched_entity"
+        ]
+      },
+      "new41s": {
+        "entity": "E1",
+        "correct": true,
+        "status": "valid",
+        "weightG": 230.86633702204824,
+        "evidenceSourceFrame": 786,
+        "reasons": []
+      },
+      "recoveredVsOld": true,
+      "regressedVsOld": false,
+      "algorithmDelta10s": false
     },
     {
-      "id": "local-visible-length",
-      "objects": 13,
-      "correctWeightObjects": null,
-      "status": "blocked",
-      "reason": "no independent truncated-individual length truth; synthetic truncation cannot establish the validity range.",
-      "evidence": "validation/stage2_r1/coverage-optimization.json"
+      "objectId": "23",
+      "truthSpecies": "Atlantic cod",
+      "lengthMm": 298.0,
+      "old10s": {
+        "entity": "E2",
+        "correct": true,
+        "status": "valid",
+        "weightG": 227.88076654799596,
+        "reasons": []
+      },
+      "new10s": {
+        "entity": "E2",
+        "correct": true,
+        "status": "valid",
+        "weightG": 229.12942648058686,
+        "reasons": []
+      },
+      "new41s": {
+        "entity": "E4",
+        "correct": true,
+        "status": "valid",
+        "weightG": 229.12942648058686,
+        "evidenceSourceFrame": 826,
+        "reasons": []
+      },
+      "recoveredVsOld": false,
+      "regressedVsOld": false,
+      "algorithmDelta10s": false
+    },
+    {
+      "objectId": "24",
+      "truthSpecies": "Atlantic cod",
+      "lengthMm": 422.0,
+      "old10s": {
+        "entity": "E11",
+        "correct": true,
+        "status": "valid",
+        "weightG": 669.0454550761478,
+        "reasons": []
+      },
+      "new10s": {
+        "entity": "E11",
+        "correct": true,
+        "status": "valid",
+        "weightG": 669.0454550761478,
+        "reasons": []
+      },
+      "new41s": {
+        "entity": "E10",
+        "correct": true,
+        "status": "valid",
+        "weightG": 662.5921938707912,
+        "evidenceSourceFrame": 762,
+        "reasons": []
+      },
+      "recoveredVsOld": false,
+      "regressedVsOld": false,
+      "algorithmDelta10s": false
+    },
+    {
+      "objectId": "25",
+      "truthSpecies": "Haddock",
+      "lengthMm": 356.0,
+      "old10s": {
+        "entity": "E3",
+        "correct": true,
+        "status": "valid",
+        "weightG": 340.16273871528216,
+        "reasons": []
+      },
+      "new10s": {
+        "entity": "E3",
+        "correct": true,
+        "status": "valid",
+        "weightG": 340.16273871528216,
+        "reasons": []
+      },
+      "new41s": {
+        "entity": "E3",
+        "correct": true,
+        "status": "valid",
+        "weightG": 352.0969755728906,
+        "evidenceSourceFrame": 782,
+        "reasons": []
+      },
+      "recoveredVsOld": false,
+      "regressedVsOld": false,
+      "algorithmDelta10s": false
+    },
+    {
+      "objectId": "26",
+      "truthSpecies": "Haddock",
+      "lengthMm": 326.0,
+      "old10s": {
+        "entity": "E6",
+        "correct": false,
+        "status": "unavailable",
+        "weightG": null,
+        "reasons": [
+          "species_not_accepted"
+        ]
+      },
+      "new10s": {
+        "entity": "E6",
+        "correct": false,
+        "status": "unavailable",
+        "weightG": null,
+        "reasons": [
+          "species_not_accepted"
+        ]
+      },
+      "new41s": {
+        "entity": "E5",
+        "correct": false,
+        "status": "unavailable",
+        "weightG": null,
+        "evidenceSourceFrame": 814,
+        "reasons": [
+          "species_not_accepted"
+        ]
+      },
+      "recoveredVsOld": false,
+      "regressedVsOld": false,
+      "algorithmDelta10s": false
+    },
+    {
+      "objectId": "27",
+      "truthSpecies": "Atlantic cod",
+      "lengthMm": 278.0,
+      "old10s": {
+        "entity": "E5",
+        "correct": true,
+        "status": "valid",
+        "weightG": 191.97547036486034,
+        "reasons": []
+      },
+      "new10s": {
+        "entity": "E5",
+        "correct": true,
+        "status": "valid",
+        "weightG": 191.97547036486034,
+        "reasons": []
+      },
+      "new41s": {
+        "entity": "E8",
+        "correct": true,
+        "status": "valid",
+        "weightG": 193.79217006022063,
+        "evidenceSourceFrame": 834,
+        "reasons": []
+      },
+      "recoveredVsOld": false,
+      "regressedVsOld": false,
+      "algorithmDelta10s": false
+    },
+    {
+      "objectId": "28",
+      "truthSpecies": "Haddock",
+      "lengthMm": 334.0,
+      "old10s": {
+        "entity": "E9",
+        "correct": true,
+        "status": "valid",
+        "weightG": 320.71368755255486,
+        "reasons": []
+      },
+      "new10s": {
+        "entity": "E9",
+        "correct": true,
+        "status": "valid",
+        "weightG": 320.71368755255486,
+        "reasons": []
+      },
+      "new41s": {
+        "entity": "E13",
+        "correct": true,
+        "status": "valid",
+        "weightG": 317.647640552583,
+        "evidenceSourceFrame": 1082,
+        "reasons": []
+      },
+      "recoveredVsOld": false,
+      "regressedVsOld": false,
+      "algorithmDelta10s": false
+    },
+    {
+      "objectId": "29",
+      "truthSpecies": "Atlantic cod",
+      "lengthMm": 345.0,
+      "old10s": {
+        "entity": "E4",
+        "correct": true,
+        "status": "valid",
+        "weightG": 358.214171821697,
+        "reasons": []
+      },
+      "new10s": {
+        "entity": "E4",
+        "correct": true,
+        "status": "valid",
+        "weightG": 357.2790059986815,
+        "reasons": []
+      },
+      "new41s": {
+        "entity": "E11",
+        "correct": true,
+        "status": "valid",
+        "weightG": 355.24798209949796,
+        "evidenceSourceFrame": 850,
+        "reasons": []
+      },
+      "recoveredVsOld": false,
+      "regressedVsOld": false,
+      "algorithmDelta10s": false
+    },
+    {
+      "objectId": "30",
+      "truthSpecies": "Haddock",
+      "lengthMm": 249.0,
+      "old10s": {
+        "entity": "E8",
+        "correct": true,
+        "status": "valid",
+        "weightG": 124.40616992394094,
+        "reasons": []
+      },
+      "new10s": {
+        "entity": "E8",
+        "correct": true,
+        "status": "valid",
+        "weightG": 124.40616992394094,
+        "reasons": []
+      },
+      "new41s": {
+        "entity": "E14",
+        "correct": true,
+        "status": "valid",
+        "weightG": 127.76277211262703,
+        "evidenceSourceFrame": 1086,
+        "reasons": []
+      },
+      "recoveredVsOld": false,
+      "regressedVsOld": false,
+      "algorithmDelta10s": false
+    },
+    {
+      "objectId": "31",
+      "truthSpecies": "Haddock",
+      "lengthMm": 285.0,
+      "old10s": {
+        "entity": "E13",
+        "correct": false,
+        "status": "blocked",
+        "weightG": null,
+        "reasons": [
+          "geometry_blocked"
+        ]
+      },
+      "new10s": {
+        "entity": null,
+        "correct": false,
+        "status": null,
+        "weightG": null,
+        "reasons": [
+          "no_matched_entity"
+        ]
+      },
+      "new41s": {
+        "entity": "E18",
+        "correct": true,
+        "status": "valid",
+        "weightG": 309.40901499302316,
+        "evidenceSourceFrame": 1062,
+        "reasons": []
+      },
+      "recoveredVsOld": true,
+      "regressedVsOld": false,
+      "algorithmDelta10s": false
+    },
+    {
+      "objectId": "32",
+      "truthSpecies": "Haddock",
+      "lengthMm": 285.0,
+      "old10s": {
+        "entity": "E14",
+        "correct": false,
+        "status": "blocked",
+        "weightG": null,
+        "reasons": [
+          "geometry_blocked"
+        ]
+      },
+      "new10s": {
+        "entity": null,
+        "correct": false,
+        "status": null,
+        "weightG": null,
+        "reasons": [
+          "no_matched_entity"
+        ]
+      },
+      "new41s": {
+        "entity": "E19",
+        "correct": true,
+        "status": "valid",
+        "weightG": 204.97313015804733,
+        "evidenceSourceFrame": 1042,
+        "reasons": []
+      },
+      "recoveredVsOld": true,
+      "regressedVsOld": false,
+      "algorithmDelta10s": false
+    },
+    {
+      "objectId": "35",
+      "truthSpecies": "Atlantic cod",
+      "lengthMm": 648.0,
+      "old10s": {
+        "entity": "E12",
+        "correct": false,
+        "status": "blocked",
+        "weightG": null,
+        "reasons": [
+          "geometry_blocked"
+        ]
+      },
+      "new10s": {
+        "entity": null,
+        "correct": false,
+        "status": null,
+        "weightG": null,
+        "reasons": [
+          "no_matched_entity"
+        ]
+      },
+      "new41s": {
+        "entity": "E15",
+        "correct": false,
+        "status": "unavailable",
+        "weightG": null,
+        "evidenceSourceFrame": 1050,
+        "reasons": [
+          "species_not_accepted"
+        ]
+      },
+      "recoveredVsOld": false,
+      "regressedVsOld": false,
+      "algorithmDelta10s": false
     }
   ],
-  "decision": "keep phase1-selected 7/13: no executable candidate adds a correct object without a wrong-species weight; 0.6 and 0.348 accept the Haddock E6 as cod. The next gains require the 31 two-frame check or an audited extended-window mapping.",
-  "killifish": {
-    "globalMean": {
-      "mape": 0.12893414093698846,
-      "n": 17,
-      "predictions": [
-        {
-          "individual": "amhp13",
-          "pred": 0.3176875,
-          "true": 0.304
-        },
-        {
-          "individual": "amhp15",
-          "pred": 0.3169375,
-          "true": 0.316
-        },
-        {
-          "individual": "amhp16",
-          "pred": 0.3115,
-          "true": 0.403
-        },
-        {
-          "individual": "amhp6",
-          "pred": 0.3185,
-          "true": 0.291
-        },
-        {
-          "individual": "amko10",
-          "pred": 0.3183125,
-          "true": 0.294
-        },
-        {
-          "individual": "amko12",
-          "pred": 0.3129375,
-          "true": 0.38
-        },
-        {
-          "individual": "amko3",
-          "pred": 0.3139375,
-          "true": 0.364
-        },
-        {
-          "individual": "amko5",
-          "pred": 0.315375,
-          "true": 0.341
-        },
-        {
-          "individual": "aphp1",
-          "pred": 0.316875,
-          "true": 0.317
-        },
-        {
-          "individual": "aphp10",
-          "pred": 0.3210625,
-          "true": 0.25
-        },
-        {
-          "individual": "aphp11",
-          "pred": 0.3175625,
-          "true": 0.306
-        },
-        {
-          "individual": "aphp9",
-          "pred": 0.322125,
-          "true": 0.233
-        },
-        {
-          "individual": "apko1",
-          "pred": 0.3166875,
-          "true": 0.32
-        },
-        {
-          "individual": "apko15",
-          "pred": 0.3209375,
-          "true": 0.252
-        },
-        {
-          "individual": "apko2",
-          "pred": 0.31375,
-          "true": 0.367
-        },
-        {
-          "individual": "apko6",
-          "pred": 0.3143125,
-          "true": 0.358
-        },
-        {
-          "individual": "apko8",
-          "pred": 0.3185,
-          "true": 0.291
-        }
+  "recoveredObjects": [
+    "21",
+    "22",
+    "31",
+    "32"
+  ],
+  "regressedObjects": [],
+  "failuresB": [
+    {
+      "objectId": "26",
+      "truthSpecies": "Haddock",
+      "entity": "E5",
+      "predicted": "Gadus morhua",
+      "reason": "rejected_cod_rechecker",
+      "reasons": [
+        "species_not_accepted"
+      ],
+      "codProb": null
+    },
+    {
+      "objectId": "35",
+      "truthSpecies": "Atlantic cod",
+      "entity": "E15",
+      "predicted": "Melanogrammus aeglefinus",
+      "reason": "rechecker_middle_region",
+      "reasons": [
+        "species_not_accepted"
+      ],
+      "codProb": null
+    }
+  ],
+  "failuresC": [
+    {
+      "objectId": "17",
+      "truthSpecies": "Haddock",
+      "entity": null,
+      "predicted": null,
+      "reasons": [
+        "no_matched_entity"
       ]
     },
-    "globalMedian": {
-      "mape": 0.12274552091752504,
-      "n": 17,
-      "predictions": [
-        {
-          "individual": "amhp13",
-          "pred": 0.317,
-          "true": 0.304
-        },
-        {
-          "individual": "amhp15",
-          "pred": 0.317,
-          "true": 0.316
-        },
-        {
-          "individual": "amhp16",
-          "pred": 0.316,
-          "true": 0.403
-        },
-        {
-          "individual": "amhp6",
-          "pred": 0.317,
-          "true": 0.291
-        },
-        {
-          "individual": "amko10",
-          "pred": 0.317,
-          "true": 0.294
-        },
-        {
-          "individual": "amko12",
-          "pred": 0.316,
-          "true": 0.38
-        },
-        {
-          "individual": "amko3",
-          "pred": 0.316,
-          "true": 0.364
-        },
-        {
-          "individual": "amko5",
-          "pred": 0.316,
-          "true": 0.341
-        },
-        {
-          "individual": "aphp1",
-          "pred": 0.316,
-          "true": 0.317
-        },
-        {
-          "individual": "aphp10",
-          "pred": 0.317,
-          "true": 0.25
-        },
-        {
-          "individual": "aphp11",
-          "pred": 0.317,
-          "true": 0.306
-        },
-        {
-          "individual": "aphp9",
-          "pred": 0.317,
-          "true": 0.233
-        },
-        {
-          "individual": "apko1",
-          "pred": 0.316,
-          "true": 0.32
-        },
-        {
-          "individual": "apko15",
-          "pred": 0.317,
-          "true": 0.252
-        },
-        {
-          "individual": "apko2",
-          "pred": 0.316,
-          "true": 0.367
-        },
-        {
-          "individual": "apko6",
-          "pred": 0.316,
-          "true": 0.358
-        },
-        {
-          "individual": "apko8",
-          "pred": 0.317,
-          "true": 0.291
-        }
+    {
+      "objectId": "18",
+      "truthSpecies": "Atlantic cod",
+      "entity": null,
+      "predicted": null,
+      "reasons": [
+        "no_matched_entity"
       ]
     },
-    "foldMean": {
-      "mape": 0.12756059986201268,
-      "n": 17,
-      "predictions": [
-        {
-          "individual": "amhp13",
-          "fold": 0,
-          "pred": 0.3099230769230769,
-          "true": 0.304
-        },
-        {
-          "individual": "amhp15",
-          "fold": 0,
-          "pred": 0.3099230769230769,
-          "true": 0.316
-        },
-        {
-          "individual": "amko12",
-          "fold": 0,
-          "pred": 0.3099230769230769,
-          "true": 0.38
-        },
-        {
-          "individual": "apko6",
-          "fold": 0,
-          "pred": 0.3099230769230769,
-          "true": 0.358
-        },
-        {
-          "individual": "aphp1",
-          "fold": 1,
-          "pred": 0.32446153846153847,
-          "true": 0.317
-        },
-        {
-          "individual": "aphp9",
-          "fold": 1,
-          "pred": 0.32446153846153847,
-          "true": 0.233
-        },
-        {
-          "individual": "apko15",
-          "fold": 1,
-          "pred": 0.32446153846153847,
-          "true": 0.252
-        },
-        {
-          "individual": "apko2",
-          "fold": 1,
-          "pred": 0.32446153846153847,
-          "true": 0.367
-        },
-        {
-          "individual": "amhp16",
-          "fold": 2,
-          "pred": 0.31735714285714284,
-          "true": 0.403
-        },
-        {
-          "individual": "aphp10",
-          "fold": 2,
-          "pred": 0.31735714285714284,
-          "true": 0.25
-        },
-        {
-          "individual": "apko8",
-          "fold": 2,
-          "pred": 0.31735714285714284,
-          "true": 0.291
-        },
-        {
-          "individual": "amko10",
-          "fold": 3,
-          "pred": 0.31757142857142856,
-          "true": 0.294
-        },
-        {
-          "individual": "amko5",
-          "fold": 3,
-          "pred": 0.31757142857142856,
-          "true": 0.341
-        },
-        {
-          "individual": "aphp11",
-          "fold": 3,
-          "pred": 0.31757142857142856,
-          "true": 0.306
-        },
-        {
-          "individual": "amhp6",
-          "fold": 4,
-          "pred": 0.3151428571428571,
-          "true": 0.291
-        },
-        {
-          "individual": "amko3",
-          "fold": 4,
-          "pred": 0.3151428571428571,
-          "true": 0.364
-        },
-        {
-          "individual": "apko1",
-          "fold": 4,
-          "pred": 0.3151428571428571,
-          "true": 0.32
-        }
+    {
+      "objectId": "26",
+      "truthSpecies": "Haddock",
+      "entity": "E5",
+      "predicted": "Gadus morhua",
+      "reasons": [
+        "species_not_accepted"
       ]
     },
-    "foldMedian": {
-      "mape": 0.1244769965659359,
-      "n": 17,
-      "predictions": [
-        {
-          "individual": "amhp13",
-          "fold": 0,
-          "pred": 0.306,
-          "true": 0.304
-        },
-        {
-          "individual": "amhp15",
-          "fold": 0,
-          "pred": 0.306,
-          "true": 0.316
-        },
-        {
-          "individual": "amko12",
-          "fold": 0,
-          "pred": 0.306,
-          "true": 0.38
-        },
-        {
-          "individual": "apko6",
-          "fold": 0,
-          "pred": 0.306,
-          "true": 0.358
-        },
-        {
-          "individual": "aphp1",
-          "fold": 1,
-          "pred": 0.316,
-          "true": 0.317
-        },
-        {
-          "individual": "aphp9",
-          "fold": 1,
-          "pred": 0.316,
-          "true": 0.233
-        },
-        {
-          "individual": "apko15",
-          "fold": 1,
-          "pred": 0.316,
-          "true": 0.252
-        },
-        {
-          "individual": "apko2",
-          "fold": 1,
-          "pred": 0.316,
-          "true": 0.367
-        },
-        {
-          "individual": "amhp16",
-          "fold": 2,
-          "pred": 0.317,
-          "true": 0.403
-        },
-        {
-          "individual": "aphp10",
-          "fold": 2,
-          "pred": 0.317,
-          "true": 0.25
-        },
-        {
-          "individual": "apko8",
-          "fold": 2,
-          "pred": 0.317,
-          "true": 0.291
-        },
-        {
-          "individual": "amko10",
-          "fold": 3,
-          "pred": 0.317,
-          "true": 0.294
-        },
-        {
-          "individual": "amko5",
-          "fold": 3,
-          "pred": 0.317,
-          "true": 0.341
-        },
-        {
-          "individual": "aphp11",
-          "fold": 3,
-          "pred": 0.317,
-          "true": 0.306
-        },
-        {
-          "individual": "amhp6",
-          "fold": 4,
-          "pred": 0.316,
-          "true": 0.291
-        },
-        {
-          "individual": "amko3",
-          "fold": 4,
-          "pred": 0.316,
-          "true": 0.364
-        },
-        {
-          "individual": "apko1",
-          "fold": 4,
-          "pred": 0.316,
-          "true": 0.32
-        }
+    {
+      "objectId": "34",
+      "truthSpecies": "Atlantic herring",
+      "entity": "E23",
+      "predicted": "Clupea harengus",
+      "reasons": [
+        "species_not_accepted"
       ]
     },
-    "published": {
-      "mape_all17": 0.1262,
-      "mape_fold_recomputed": 0.1276,
-      "note": "Published JSON and fold recomputation differ; this manifest recomputes both."
+    {
+      "objectId": "35",
+      "truthSpecies": "Atlantic cod",
+      "entity": "E15",
+      "predicted": "Melanogrammus aeglefinus",
+      "reasons": [
+        "species_not_accepted"
+      ]
+    },
+    {
+      "objectId": "36",
+      "truthSpecies": "Lemon sole",
+      "entity": "E24",
+      "predicted": "Hippoglossoides platessoides",
+      "reasons": [
+        "species_not_accepted"
+      ]
+    },
+    {
+      "objectId": "37",
+      "truthSpecies": "Haddock",
+      "entity": null,
+      "predicted": null,
+      "reasons": [
+        "no_matched_entity"
+      ]
+    }
+  ],
+  "length": {
+    "n": 11,
+    "maeMm": 7.785190210331587,
+    "mape": 0.025557685179593625,
+    "biasMm": 2.3281311871361394,
+    "details": [
+      {
+        "objectId": "21",
+        "truthMm": 309.0,
+        "predMm": 314.40456563620563,
+        "ape": 0.01749050367704088,
+        "measurementSourceFrames": [
+          774
+        ],
+        "measurementFramesFull10px": 1,
+        "measurementFramesTruncated": 0,
+        "singleFrameLengthsMm": []
+      },
+      {
+        "objectId": "22",
+        "truthMm": 296.0,
+        "predMm": 298.57378454188444,
+        "ape": 0.008695218046906877,
+        "measurementSourceFrames": [
+          786
+        ],
+        "measurementFramesFull10px": 1,
+        "measurementFramesTruncated": 0,
+        "singleFrameLengthsMm": []
+      },
+      {
+        "objectId": "23",
+        "truthMm": 298.0,
+        "predMm": 295.68056754776086,
+        "ape": 0.007783330376641413,
+        "measurementSourceFrames": [
+          826
+        ],
+        "measurementFramesFull10px": 1,
+        "measurementFramesTruncated": 0,
+        "singleFrameLengthsMm": []
+      },
+      {
+        "objectId": "24",
+        "truthMm": 422.0,
+        "predMm": 417.3994037941673,
+        "ape": 0.010901886743679354,
+        "measurementSourceFrames": [
+          762
+        ],
+        "measurementFramesFull10px": 1,
+        "measurementFramesTruncated": 0,
+        "singleFrameLengthsMm": []
+      },
+      {
+        "objectId": "25",
+        "truthMm": 356.0,
+        "predMm": 342.424796398355,
+        "ape": 0.03813259438664326,
+        "measurementSourceFrames": [
+          782
+        ],
+        "measurementFramesFull10px": 1,
+        "measurementFramesTruncated": 0,
+        "singleFrameLengthsMm": []
+      },
+      {
+        "objectId": "27",
+        "truthMm": 278.0,
+        "predMm": 280.02989196475386,
+        "ape": 0.00730176965738798,
+        "measurementSourceFrames": [
+          834
+        ],
+        "measurementFramesFull10px": 1,
+        "measurementFramesTruncated": 0,
+        "singleFrameLengthsMm": []
+      },
+      {
+        "objectId": "28",
+        "truthMm": 334.0,
+        "predMm": 331.1668139247674,
+        "ape": 0.008482593039618616,
+        "measurementSourceFrames": [
+          1082
+        ],
+        "measurementFramesFull10px": 1,
+        "measurementFramesTruncated": 0,
+        "singleFrameLengthsMm": []
+      },
+      {
+        "objectId": "29",
+        "truthMm": 345.0,
+        "predMm": 340.9238959706557,
+        "ape": 0.011814794287954556,
+        "measurementSourceFrames": [
+          850
+        ],
+        "measurementFramesFull10px": 1,
+        "measurementFramesTruncated": 0,
+        "singleFrameLengthsMm": []
+      },
+      {
+        "objectId": "30",
+        "truthMm": 249.0,
+        "predMm": 246.3906977367188,
+        "ape": 0.01047912555534616,
+        "measurementSourceFrames": [
+          1086
+        ],
+        "measurementFramesFull10px": 1,
+        "measurementFramesTruncated": 0,
+        "singleFrameLengthsMm": []
+      },
+      {
+        "objectId": "31",
+        "truthMm": 285.0,
+        "predMm": 328.3533090330584,
+        "ape": 0.1521168738002049,
+        "measurementSourceFrames": [
+          1062
+        ],
+        "measurementFramesFull10px": 1,
+        "measurementFramesTruncated": 0,
+        "singleFrameLengthsMm": []
+      },
+      {
+        "objectId": "32",
+        "truthMm": 285.0,
+        "predMm": 287.2617165101702,
+        "ape": 0.007935847404105875,
+        "measurementSourceFrames": [
+          1042
+        ],
+        "measurementFramesFull10px": 1,
+        "measurementFramesTruncated": 0,
+        "singleFrameLengthsMm": []
+      }
+    ]
+  },
+  "diagnostic": {
+    "26": {
+      "truthSpecies": "Haddock",
+      "truthLengthMm": 326.0,
+      "frames": 5,
+      "headTop1": [
+        "Atlantic cod",
+        "Atlantic cod",
+        "Atlantic cod",
+        "Haddock",
+        "Haddock"
+      ],
+      "codProb": [
+        0.581,
+        0.85,
+        0.643,
+        0.148,
+        0.234
+      ],
+      "acceptedFrames": 0,
+      "auto": {
+        "entity": "E5",
+        "predicted": "Gadus morhua",
+        "accepted": false,
+        "weightG": null,
+        "weightStatus": "unavailable",
+        "bestSourceFrame": 814,
+        "reasons": [
+          "species_not_accepted"
+        ],
+        "autoLengthMm": 325.6334311266578
+      },
+      "lengthsMm": [
+        327.2,
+        327.9,
+        328.7,
+        329.1,
+        329.4
+      ],
+      "lengthErrorsMm": [
+        1.2,
+        1.9,
+        2.7,
+        3.1,
+        3.4
+      ]
+    },
+    "27": {
+      "truthSpecies": "Atlantic cod",
+      "truthLengthMm": 278.0,
+      "frames": 5,
+      "headTop1": [
+        "Haddock",
+        "Haddock",
+        "Haddock",
+        "Haddock",
+        "Atlantic cod"
+      ],
+      "codProb": [
+        0.001,
+        0.622,
+        0.032,
+        0.597,
+        0.999
+      ],
+      "acceptedFrames": 3,
+      "auto": {
+        "entity": "E8",
+        "predicted": "Gadus morhua",
+        "accepted": true,
+        "weightG": 193.79217006022063,
+        "weightStatus": "valid",
+        "bestSourceFrame": 834,
+        "reasons": [],
+        "autoLengthMm": 280.02989196475386
+      },
+      "lengthsMm": [
+        279.8,
+        278.2,
+        278.0,
+        278.8,
+        277.6
+      ],
+      "lengthErrorsMm": [
+        1.8,
+        0.2,
+        0.0,
+        0.8,
+        -0.4
+      ]
+    },
+    "31": {
+      "truthSpecies": "Haddock",
+      "truthLengthMm": 285.0,
+      "frames": 10,
+      "headTop1": [
+        "Haddock",
+        "Haddock",
+        "Haddock",
+        "Haddock",
+        "Haddock",
+        "Haddock",
+        "Haddock",
+        "Haddock",
+        "Haddock",
+        "Haddock"
+      ],
+      "codProb": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "acceptedFrames": 10,
+      "auto": {
+        "entity": "E18",
+        "predicted": "Melanogrammus aeglefinus",
+        "accepted": true,
+        "weightG": 309.40901499302316,
+        "weightStatus": "valid",
+        "bestSourceFrame": 1062,
+        "reasons": [],
+        "autoLengthMm": 328.3533090330584
+      },
+      "lengthsMm": [
+        293.4,
+        296.0,
+        306.5,
+        276.7,
+        307.8,
+        277.4,
+        316.7,
+        323.7,
+        271.1,
+        322.9
+      ],
+      "lengthErrorsMm": [
+        8.4,
+        11.0,
+        21.5,
+        -8.3,
+        22.8,
+        -7.6,
+        31.7,
+        38.7,
+        -13.9,
+        37.9
+      ]
     }
   },
-  "nextData": [
-    "Audited official mapping for the 30 s extended window (objectId, species, frame range).",
-    "Reviewed frames for object 31 (full visibility, head/tail, scale) to score a 2-frame rule.",
-    "Independent truncated-individual length truth for the partial-visible branch."
-  ]
+  "codHeadCandidate": {
+    "trainN": 199,
+    "valN": 22,
+    "testN": 275,
+    "selected": {
+      "C": 0.3,
+      "threshold": 0.8736231155778895,
+      "val": {
+        "threshold": 0.8736231155778895,
+        "codAccepted": 4,
+        "codRecall": 0.6666666666666666,
+        "precision": 1.0,
+        "haddockAccepted": 16,
+        "falseCod": 0
+      }
+    },
+    "testOnce": {
+      "threshold": 0.8736231155778895,
+      "codAccepted": 51,
+      "codRecall": 0.8947368421052632,
+      "precision": 0.9444444444444444,
+      "haddockAccepted": 215,
+      "falseCod": 3
+    },
+    "deployedRecheckerTest": {
+      "threshold": 0.9,
+      "codAccepted": 52,
+      "codRecall": 0.9122807017543859,
+      "precision": 0.9454545454545454,
+      "haddockAccepted": 215,
+      "falseCod": 3
+    },
+    "changed": false,
+    "note": "Candidates selected on val only; test reported once. This head is not deployed in phase 2A."
+  },
+  "candidates": {
+    "measure1": {
+      "B": 11,
+      "C": 14,
+      "Bcoverage": 0.8461538461538461,
+      "Ccoverage": 0.6666666666666666,
+      "lengthMaeMm": 7.785190210331587,
+      "lengthMape": 0.025557685179593625,
+      "runtimeSec": 71.6,
+      "wrongSpeciesWeights": 0,
+      "duplicates": 0,
+      "source": "validation/phase2/candidates/measure1/evaluation.json"
+    },
+    "measure3": {
+      "B": 11,
+      "C": 14,
+      "Bcoverage": 0.8461538461538461,
+      "Ccoverage": 0.6666666666666666,
+      "lengthMaeMm": 7.763320016621355,
+      "lengthMape": 0.025341048958290403,
+      "runtimeSec": 92.2,
+      "wrongSpeciesWeights": 0,
+      "duplicates": 0,
+      "source": "validation/phase2/candidates/measure3/evaluation.json"
+    },
+    "measure5": {
+      "B": 11,
+      "C": 14,
+      "Bcoverage": 0.8461538461538461,
+      "Ccoverage": 0.6666666666666666,
+      "lengthMaeMm": 8.15730304856404,
+      "lengthMape": 0.02681603942444478,
+      "runtimeSec": 117.5,
+      "wrongSpeciesWeights": 0,
+      "duplicates": 0,
+      "source": "validation/phase2/candidates/measure5/evaluation.json"
+    }
+  },
+  "selectedCandidate": "measure1",
+  "weightAccuracy": {
+    "fishvis": "no paired weights in FishVIS; only length and valid-output coverage",
+    "killifish": {
+      "currentLwrMape": 0.1351015939122136,
+      "foldMeanBaselineMape": 0.1276,
+      "currentLwrMaeG": 0.043006824158647365,
+      "n": 17
+    }
+  },
+  "runtime": {
+    "A_hotSec": 35.3,
+    "A_coldSec": 44.9,
+    "B_41sSec": 78.2,
+    "B_41sBreakdownMs": {
+      "modelLoadMs": 3493,
+      "decodeMs": 4382,
+      "detectMs": 25166,
+      "scaleMs": 14,
+      "trackMs": 9,
+      "classifyMs": 29994,
+      "segmentMs": 15005,
+      "measureMs": 32,
+      "aggregateMs": 0
+    }
+  },
+  "checks": [
+    {
+      "id": "P2C01_input_manifest",
+      "status": "pass",
+      "kind": "engineering",
+      "detail": "video/annotation hashes, batch/run, frame range, fps and resolution recorded"
+    },
+    {
+      "id": "P2C02_fixed_sets",
+      "status": "pass",
+      "kind": "engineering",
+      "detail": "A_old=A_new=13, B=13, C=21; denominators fixed and not merged"
+    },
+    {
+      "id": "P2C03_regression_10s",
+      "status": "pass",
+      "kind": "engineering",
+      "detail": "A_old=7/13, A_new=7/13, 0 wrong species"
+    },
+    {
+      "id": "P2C04_recovered_objects",
+      "status": "pass",
+      "kind": "engineering",
+      "detail": "recovered ['21', '22', '31', '32']"
+    },
+    {
+      "id": "P2C05_zero_wrong_and_duplicate",
+      "status": "pass",
+      "kind": "engineering",
+      "detail": "B zero wrong-species weights, zero duplicates, zero identity conflicts"
+    },
+    {
+      "id": "P2C06_length_full_frames",
+      "status": "pass",
+      "kind": "engineering",
+      "detail": "all selected measurement frames are full-body frames (10 px margin)"
+    },
+    {
+      "id": "P2C07_b_length_error",
+      "status": "pass",
+      "kind": "engineering",
+      "detail": "B length MAPE 2.6% over n=11"
+    },
+    {
+      "id": "P2C08_measurement_frame_comparison",
+      "status": "pass",
+      "kind": "engineering",
+      "detail": "1/3/5-frame candidates recorded"
+    },
+    {
+      "id": "P2C09_runtime_10s",
+      "status": "pass",
+      "kind": "engineering",
+      "detail": "10 s hot run 35.3 s"
+    },
+    {
+      "id": "P2C10_phase1_invariants",
+      "status": "pass",
+      "kind": "engineering",
+      "detail": "phase-1 correctness checks {'pass': 22, 'warn': 4, 'fail': 0}"
+    },
+    {
+      "id": "P2C11_coverage_target",
+      "status": "pass",
+      "kind": "capability",
+      "detail": "B coverage 84.6% (target 80%)"
+    },
+    {
+      "id": "P2C12_c_coverage",
+      "status": "pass",
+      "kind": "capability",
+      "detail": "C coverage 66.7% (14/21)"
+    }
+  ],
+  "engineeringChecks": {
+    "fail": 0
+  },
+  "capabilityAcceptance": {
+    "B_coverage": 0.8461538461538461,
+    "target": 0.8,
+    "met": true,
+    "C_coverage": 0.6666666666666666,
+    "A_old_regression": true,
+    "A_new_regression": true
+  }
 }

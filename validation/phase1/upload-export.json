@@ -1,6 +1,6 @@
 {
   "schemaVersion": "4",
-  "exported": "2026-12-10T16:29:04.527Z",
+  "exported": "2026-12-11T03:08:14.317Z",
   "file": "upload-test.mp4",
   "kind": "video",
   "calibration": {
@@ -41,7 +41,7 @@
     "status": ""
   },
   "run": {
-    "runId": "run-mxhrt2f8",
+    "runId": "run-mxieo53f",
     "sourceKey": "upload-test.mp4|3113806|1796891769864",
     "pipelineVersion": "phase1-core-v1",
     "policyVersion": "r5-time-v1",
@@ -102,13 +102,13 @@
       "captureProfiles": "capture-profiles.js@fishvis-v102-rectified",
       "captureBinding": "content_hash_manifest",
       "speciesHead": "fishvis-head-stage2-2026-12-10",
-      "codRechecker": "cod-haddock-rechecker-v1-2026-12-10",
+      "codRechecker": "cod-haddock-rechecker-v2-2026-12-11",
       "lengthModel": "fishvis-length-l0-2026-12-10",
       "decisionModule": "species-decision.js",
       "ledgerModule": "entity-ledger.js"
     },
-    "startedAt": "2026-12-10T16:27:37.988Z",
-    "finishedAt": "2026-12-10T16:29:04.508Z",
+    "startedAt": "2026-12-11T03:07:39.339Z",
+    "finishedAt": "2026-12-11T03:08:14.306Z",
     "modelBundleVersion": "phase1-core-2026-12-10",
     "modelHashes": {
       "detector": "bac50ca077f3c3ad9e63d7a18748a7cd4f09cbee85cac2732a1f05c8c0f0057c",
@@ -117,25 +117,25 @@
       "fishvisDetector": "3213bfe205867840d367e028ed9d13f079a057a20d22ab0f64393a89e2f63851",
       "fishvisHead": "cb4d502e2c54d16b214e3cfa1927f5608b6c9934b3b7abe8b270a92a9ba7adf9",
       "fishvisLength": "52648679d511078c54b5522c91cdf3695ef7f46e77effa811dc3173c2673dab4",
-      "codRechecker": "48ce9136b6dde394d52450487462001cc9c5784ef39e00f01dd8b68dac2a3c02",
-      "speciesDecision": "d3816dc358a8833ddd17a28f6de5442f80dc7187d53ae5a3ee12c2cf85738277",
+      "codRechecker": "019ecf88dfcd2321e467ed9987259eb401b5da15ef0451628792988c8b25fa67",
+      "speciesDecision": "7c51e70294f9419feb76f95050a6f98d84d7ca8a3703e6dae0309bf3a9e5d6c2",
       "entityLedger": "6bc3e0f2d36e69fb804ddec6ff20c65c05e1a777feb55a6dc21c284fcb682460",
       "predictionInterval": "bdc4a197279c8a13354701c34ff2cef100695d9565be851e929b08543ec4c0e3",
       "captureGeometry": "05a607c721567864df75dce5d38544878975bcf441b463344b9051adffa130ef",
       "captureProfiles": "f373321068851e64d804a818522d85def5b561da76e6dae743ef9976be9ef319",
       "captureManifest": "bd38516cf435bcd10a6bd506bcac3607ce1ea59ce1733633e6859b84d052a1a2",
-      "speciesSupport": "ac406b9084424a6c6b6d44b26dd65ac99403fd30fa939318ed910355306a1c68"
+      "speciesSupport": "e10a8495f3c28010afd8a355e9f6948b660622830e433efbbb8857dada2e7109"
     },
     "executionProvider": "wasm/webgpu",
     "timing": {
       "modelLoadMs": 0,
-      "decodeMs": 15728,
-      "detectMs": 19227,
-      "scaleMs": 29,
-      "trackMs": 5,
-      "classifyMs": 19273,
-      "segmentMs": 32184,
-      "measureMs": 58,
+      "decodeMs": 5423,
+      "detectMs": 11973,
+      "scaleMs": 11,
+      "trackMs": 4,
+      "classifyMs": 11304,
+      "segmentMs": 6219,
+      "measureMs": 16,
       "aggregateMs": 0
     },
     "sourceType": "video",
@@ -154,7 +154,7 @@
       "detector": "fishvis",
       "classifier": "fishial-cls-v9.2-fc",
       "fishvisHead": "fishvis-head-stage2-2026-12-10",
-      "codRechecker": "cod-haddock-rechecker-v1-2026-12-10",
+      "codRechecker": "cod-haddock-rechecker-v2-2026-12-11",
       "length": "fishvis-length-l0-2026-12-10"
     },
     "cacheStatus": null,
@@ -162,7 +162,7 @@
   },
   "entities": [
     {
-      "runId": "run-mxhrt2f8",
+      "runId": "run-mxieo53f",
       "entityId": "E1",
       "trackletIds": [
         "T18"
@@ -202,6 +202,7 @@
         "source": "none",
         "modelVersion": "unknown",
         "reason": "fishvis_head_missing",
+        "codProb": null,
         "topK": [],
         "domain": "fishvis",
         "generalCandidate": null,
@@ -246,6 +247,7 @@
             "source": "none",
             "modelVersion": "unknown",
             "reason": "fishvis_head_missing",
+            "codProb": null,
             "topK": [],
             "domain": "fishvis",
             "generalCandidate": null,
@@ -333,7 +335,7 @@
           {
             "t": 1.875,
             "reason": "geometry_blocked",
-            "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放; 鱼体贴到画面边缘，可能不完整"
+            "detail": "鱼体贴到画面边缘，可能不完整"
           },
           {
             "t": 2.125,
@@ -482,7 +484,7 @@
         {
           "t": 1.875,
           "reason": "geometry_blocked",
-          "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放; 鱼体贴到画面边缘，可能不完整"
+          "detail": "鱼体贴到画面边缘，可能不完整"
         },
         {
           "t": 2.125,
@@ -603,7 +605,7 @@
       }
     },
     {
-      "runId": "run-mxhrt2f8",
+      "runId": "run-mxieo53f",
       "entityId": "E2",
       "trackletIds": [
         "T19",
@@ -628,9 +630,9 @@
         "scientificName": "Gadus morhua",
         "source": "fishvis_head+cod_rechecker",
         "decision": "accepted",
-        "score": 0.9997656788100114,
+        "score": 0.9999467668182885,
         "scoreMeaning": "binary_rechecker_probability",
-        "modelVersion": "cod-haddock-rechecker-v1-2026-12-10",
+        "modelVersion": "cod-haddock-rechecker-v2-2026-12-11",
         "reason": "accepted_cod_rechecker"
       },
       "speciesDecision": {
@@ -638,55 +640,57 @@
         "commonName": "Atlantic cod",
         "accepted": true,
         "decision": "accepted",
-        "score": 0.9997656788100114,
+        "score": 0.9999467668182885,
         "threshold": 0.9,
         "scoreMeaning": "binary_rechecker_probability",
         "source": "fishvis_head+cod_rechecker",
-        "modelVersion": "cod-haddock-rechecker-v1-2026-12-10",
+        "modelVersion": "cod-haddock-rechecker-v2-2026-12-11",
         "reason": "accepted_cod_rechecker",
+        "codProb": 0.9999467668182885,
         "topK": [
           {
             "scientificName": "Ictalurus furcatus",
             "commonName": null,
-            "prob": 0.03508645544449488
+            "prob": 0.028005970021088917
           },
           {
             "scientificName": "Pogonias cromis",
             "commonName": null,
-            "prob": 0.021602431933085125
+            "prob": 0.025232888137300808
           },
           {
             "scientificName": "Ameiurus catus",
             "commonName": null,
-            "prob": 0.018529445864260197
-          },
-          {
-            "scientificName": "Arripis trutta",
-            "commonName": null,
-            "prob": 0.011568505316972733
+            "prob": 0.01699745748192072
           },
           {
             "scientificName": "Merlangius merlangus",
             "commonName": null,
-            "prob": 0.011174340732395649
+            "prob": 0.010532994754612446
+          },
+          {
+            "scientificName": "Lates calcarifer",
+            "commonName": null,
+            "prob": 0.006107307970523834
           }
         ],
         "domain": "fishvis",
         "generalCandidate": {
           "scientificName": "Ictalurus furcatus",
           "accepted": false,
-          "score": 0.03508645544449488
+          "score": 0.028005970021088917
         },
         "fishvisCandidate": {
           "scientificName": "Gadus morhua",
           "accepted": true,
-          "score": 0.9997656788100114,
+          "score": 0.9999467668182885,
+          "codProb": 0.9999467668182885,
           "rechecker": "cod"
         }
       },
       "length": {
-        "mm": 295.1564409124896,
-        "px": 187.52333188166213,
+        "mm": 295.68056754776086,
+        "px": 187.85632808079689,
         "definition": "TL",
         "source": "none",
         "status": "valid",
@@ -694,17 +698,17 @@
         "calibrationId": null,
         "calibrationRevision": null,
         "profileId": "fishvis-v102-rectified",
-        "valueMm": 295.1564409124896
+        "valueMm": 295.68056754776086
       },
       "mass": {
-        "g": 227.88076654799596,
-        "lo": 147.9400226922676,
-        "hi": 351.01822223268084,
+        "g": 229.12942648058686,
+        "lo": 148.75065178379083,
+        "hi": 352.9416069761622,
         "interval": {
-          "lower": 147.9400226922676,
-          "upper": 351.01822223268084,
-          "lo": 147.9400226922676,
-          "hi": 351.01822223268084,
+          "lower": 148.75065178379083,
+          "upper": 352.9416069761622,
+          "lo": 148.75065178379083,
+          "hi": 352.9416069761622,
           "sigma": 0.26264683512275566,
           "z": 1.644853625133699,
           "method": "gaussian_log",
@@ -731,12 +735,10 @@
         "reasons": []
       },
       "measurements": [
-        295.1564409124896,
-        295.68056754776086,
-        294.1643438758928
+        295.68056754776086
       ],
       "observations": 34,
-      "blockedFrames": 25,
+      "blockedFrames": 21,
       "active": true,
       "captureProfile": {
         "profileId": "fishvis-v102-rectified",
@@ -772,9 +774,13 @@
         "bestFrameIndex": 6,
         "validFrameTimes": [
           0.125,
+          0.375,
+          0.625,
           0.875,
+          1.125,
           1.375,
           1.625,
+          1.875,
           2.125,
           2.375,
           2.625,
@@ -782,36 +788,14 @@
           3.125
         ],
         "measurementFrameTimes": [
-          0.125,
-          1.625,
-          2.375
+          1.625
         ],
         "speciesFrameTimes": [
           0.125,
           0.875,
-          1.375
+          1.625
         ],
         "rejectedFrames": [
-          {
-            "t": 0.375,
-            "reason": "geometry_blocked",
-            "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放"
-          },
-          {
-            "t": 0.625,
-            "reason": "geometry_blocked",
-            "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放"
-          },
-          {
-            "t": 1.125,
-            "reason": "geometry_blocked",
-            "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放"
-          },
-          {
-            "t": 1.875,
-            "reason": "geometry_blocked",
-            "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放"
-          },
           {
             "t": 3.375,
             "reason": "geometry_blocked",
@@ -930,9 +914,13 @@
       "bestFrameTime": 1.625,
       "validFrameTimes": [
         0.125,
+        0.375,
+        0.625,
         0.875,
+        1.125,
         1.375,
         1.625,
+        1.875,
         2.125,
         2.375,
         2.625,
@@ -940,36 +928,14 @@
         3.125
       ],
       "measurementFrameTimes": [
-        0.125,
-        1.625,
-        2.375
+        1.625
       ],
       "speciesFrameTimes": [
         0.125,
         0.875,
-        1.375
+        1.625
       ],
       "rejectedFrames": [
-        {
-          "t": 0.375,
-          "reason": "geometry_blocked",
-          "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放"
-        },
-        {
-          "t": 0.625,
-          "reason": "geometry_blocked",
-          "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放"
-        },
-        {
-          "t": 1.125,
-          "reason": "geometry_blocked",
-          "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放"
-        },
-        {
-          "t": 1.875,
-          "reason": "geometry_blocked",
-          "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放"
-        },
         {
           "t": 3.375,
           "reason": "geometry_blocked",
@@ -1081,46 +1047,46 @@
         {
           "scientificName": "Ictalurus furcatus",
           "commonName": null,
-          "prob": 0.03508645544449488
+          "prob": 0.028005970021088917
         },
         {
           "scientificName": "Pogonias cromis",
           "commonName": null,
-          "prob": 0.021602431933085125
+          "prob": 0.025232888137300808
         },
         {
           "scientificName": "Ameiurus catus",
           "commonName": null,
-          "prob": 0.018529445864260197
-        },
-        {
-          "scientificName": "Arripis trutta",
-          "commonName": null,
-          "prob": 0.011568505316972733
+          "prob": 0.01699745748192072
         },
         {
           "scientificName": "Merlangius merlangus",
           "commonName": null,
-          "prob": 0.011174340732395649
+          "prob": 0.010532994754612446
+        },
+        {
+          "scientificName": "Lates calcarifer",
+          "commonName": null,
+          "prob": 0.006107307970523834
         }
       ],
       "scientificName": "Gadus morhua",
       "measurement": {
-        "lengthPx": 187.52333188166213,
-        "lengthMm": 295.1564409124896,
+        "lengthPx": 187.85632808079689,
+        "lengthMm": 295.68056754776086,
         "lengthType": "TL",
         "lengthSource": "none",
         "modelId": "LWR:FishBase Bayesian Ref 93245 (2026-12-10)",
         "scaleQuality": "valid",
-        "weightG": 227.88076654799596,
+        "weightG": 229.12942648058686,
         "weightMethod": "length_weight",
         "coefficientSource": "FishBase Bayesian Ref 93245 (2026-12-10)",
         "weightStatus": "valid",
         "interval": {
-          "lower": 147.9400226922676,
-          "upper": 351.01822223268084,
-          "lo": 147.9400226922676,
-          "hi": 351.01822223268084,
+          "lower": 148.75065178379083,
+          "upper": 352.9416069761622,
+          "lo": 148.75065178379083,
+          "hi": 352.9416069761622,
           "sigma": 0.26264683512275566,
           "z": 1.644853625133699,
           "method": "gaussian_log",
@@ -1135,7 +1101,7 @@
       }
     },
     {
-      "runId": "run-mxhrt2f8",
+      "runId": "run-mxieo53f",
       "entityId": "E3",
       "trackletIds": [
         "T20"
@@ -1157,11 +1123,11 @@
       },
       "species": {
         "scientificName": "Melanogrammus aeglefinus",
-        "source": "fishvis_head",
+        "source": "fishvis_head+cod_rechecker",
         "decision": "accepted",
-        "score": 0.9767678797660915,
-        "scoreMeaning": "raw_softmax",
-        "modelVersion": "fishvis-head-stage2-2026-12-10",
+        "score": 0.9411117228937156,
+        "scoreMeaning": "binary_rechecker_probability",
+        "modelVersion": "cod-haddock-rechecker-v2-2026-12-11",
         "reason": "accepted_fishvis_head"
       },
       "speciesDecision": {
@@ -1169,50 +1135,52 @@
         "commonName": "Haddock",
         "accepted": true,
         "decision": "accepted",
-        "score": 0.9767678797660915,
+        "score": 0.9411117228937156,
         "threshold": 0.7319765886287626,
-        "scoreMeaning": "raw_softmax",
-        "source": "fishvis_head",
-        "modelVersion": "fishvis-head-stage2-2026-12-10",
+        "scoreMeaning": "binary_rechecker_probability",
+        "source": "fishvis_head+cod_rechecker",
+        "modelVersion": "cod-haddock-rechecker-v2-2026-12-11",
         "reason": "accepted_fishvis_head",
+        "codProb": 0.05705878231681506,
         "topK": [
           {
             "scientificName": "Merlangius merlangus",
             "commonName": null,
-            "prob": 0.04782535135746002
+            "prob": 0.06529382119576137
           },
           {
             "scientificName": "Melanogrammus aeglefinus",
             "commonName": null,
-            "prob": 0.026390785972277325
-          },
-          {
-            "scientificName": "Pomatomus saltatrix",
-            "commonName": null,
-            "prob": 0.016165365775426228
+            "prob": 0.022479582577943802
           },
           {
             "scientificName": "Cynoscion regalis",
             "commonName": null,
-            "prob": 0.015576197144885858
+            "prob": 0.017128659412264824
+          },
+          {
+            "scientificName": "Pomatomus saltatrix",
+            "commonName": null,
+            "prob": 0.014062936417758465
           },
           {
             "scientificName": "Ictalurus furcatus",
             "commonName": null,
-            "prob": 0.01483367724965016
+            "prob": 0.01109349261969328
           }
         ],
         "domain": "fishvis",
         "generalCandidate": {
           "scientificName": "Merlangius merlangus",
           "accepted": false,
-          "score": 0.04782535135746002
+          "score": 0.06529382119576137
         },
         "fishvisCandidate": {
           "scientificName": "Melanogrammus aeglefinus",
           "accepted": true,
-          "score": 0.9767678797660915,
-          "rechecker": null
+          "score": 0.9411117228937156,
+          "codProb": 0.05705878231681506,
+          "rechecker": "haddock"
         }
       },
       "length": {
@@ -1262,8 +1230,6 @@
         "reasons": []
       },
       "measurements": [
-        338.9891003917017,
-        337.8800997849477,
         338.6125208728511
       ],
       "observations": 40,
@@ -1344,14 +1310,12 @@
           9.875
         ],
         "measurementFrameTimes": [
-          0.625,
-          5.875,
           7.875
         ],
         "speciesFrameTimes": [
-          0.125,
           0.625,
-          1.125
+          2.625,
+          5.875
         ],
         "rejectedFrames": [],
         "timeOffsetSec": 0,
@@ -1406,14 +1370,12 @@
         9.875
       ],
       "measurementFrameTimes": [
-        0.625,
-        5.875,
         7.875
       ],
       "speciesFrameTimes": [
-        0.125,
         0.625,
-        1.125
+        2.625,
+        5.875
       ],
       "rejectedFrames": [],
       "timeOffsetSec": 0,
@@ -1421,27 +1383,27 @@
         {
           "scientificName": "Merlangius merlangus",
           "commonName": null,
-          "prob": 0.04782535135746002
+          "prob": 0.06529382119576137
         },
         {
           "scientificName": "Melanogrammus aeglefinus",
           "commonName": null,
-          "prob": 0.026390785972277325
-        },
-        {
-          "scientificName": "Pomatomus saltatrix",
-          "commonName": null,
-          "prob": 0.016165365775426228
+          "prob": 0.022479582577943802
         },
         {
           "scientificName": "Cynoscion regalis",
           "commonName": null,
-          "prob": 0.015576197144885858
+          "prob": 0.017128659412264824
+        },
+        {
+          "scientificName": "Pomatomus saltatrix",
+          "commonName": null,
+          "prob": 0.014062936417758465
         },
         {
           "scientificName": "Ictalurus furcatus",
           "commonName": null,
-          "prob": 0.01483367724965016
+          "prob": 0.01109349261969328
         }
       ],
       "scientificName": "Melanogrammus aeglefinus",
@@ -1475,7 +1437,7 @@
       }
     },
     {
-      "runId": "run-mxhrt2f8",
+      "runId": "run-mxieo53f",
       "entityId": "E4",
       "trackletIds": [
         "T21"
@@ -1499,9 +1461,9 @@
         "scientificName": "Gadus morhua",
         "source": "fishvis_head+cod_rechecker",
         "decision": "accepted",
-        "score": 0.999887615496053,
+        "score": 0.9998793622937415,
         "scoreMeaning": "binary_rechecker_probability",
-        "modelVersion": "cod-haddock-rechecker-v1-2026-12-10",
+        "modelVersion": "cod-haddock-rechecker-v2-2026-12-11",
         "reason": "accepted_cod_rechecker"
       },
       "speciesDecision": {
@@ -1509,437 +1471,57 @@
         "commonName": "Atlantic cod",
         "accepted": true,
         "decision": "accepted",
-        "score": 0.999887615496053,
+        "score": 0.9998793622937415,
         "threshold": 0.9,
         "scoreMeaning": "binary_rechecker_probability",
         "source": "fishvis_head+cod_rechecker",
-        "modelVersion": "cod-haddock-rechecker-v1-2026-12-10",
+        "modelVersion": "cod-haddock-rechecker-v2-2026-12-11",
         "reason": "accepted_cod_rechecker",
+        "codProb": 0.9998793622937415,
         "topK": [
-          {
-            "scientificName": "Pomatomus saltatrix",
-            "commonName": null,
-            "prob": 0.0305020638431112
-          },
           {
             "scientificName": "Merlangius merlangus",
             "commonName": null,
-            "prob": 0.021565899563332398
+            "prob": 0.07049339761336644
           },
           {
             "scientificName": "Cynoscion regalis",
             "commonName": null,
-            "prob": 0.012289882327119509
+            "prob": 0.016777051612734795
           },
           {
-            "scientificName": "Sphyraena barracuda",
+            "scientificName": "Pomatomus saltatrix",
             "commonName": null,
-            "prob": 0.008258070796728134
+            "prob": 0.013399712120493254
           },
           {
             "scientificName": "Cynoscion nebulosus",
             "commonName": null,
-            "prob": 0.005425369367003441
+            "prob": 0.012164028050998846
+          },
+          {
+            "scientificName": "Chitala ornata",
+            "commonName": null,
+            "prob": 0.007632610698541005
           }
         ],
         "domain": "fishvis",
         "generalCandidate": {
-          "scientificName": "Pomatomus saltatrix",
-          "accepted": false,
-          "score": 0.0305020638431112
-        },
-        "fishvisCandidate": {
-          "scientificName": "Gadus morhua",
-          "accepted": true,
-          "score": 0.999887615496053,
-          "rechecker": "cod"
-        }
-      },
-      "length": {
-        "mm": 341.8455195252823,
-        "px": 217.18655575334307,
-        "definition": "TL",
-        "source": "none",
-        "status": "valid",
-        "reason": null,
-        "calibrationId": null,
-        "calibrationRevision": null,
-        "profileId": "fishvis-v102-rectified",
-        "valueMm": 341.8455195252823
-      },
-      "mass": {
-        "g": 358.214171821697,
-        "lo": 232.55237162295626,
-        "hi": 551.7784746652633,
-        "interval": {
-          "lower": 232.55237162295626,
-          "upper": 551.7784746652633,
-          "lo": 232.55237162295626,
-          "hi": 551.7784746652633,
-          "sigma": 0.26264683512275566,
-          "z": 1.644853625133699,
-          "method": "gaussian_log",
-          "nominalCoverage": 0.9,
-          "calibrationSplit": "train",
-          "modelVersion": "LWR:FishBase Bayesian Ref 93245 (2026-12-10)",
-          "calibrationVersion": "FishBase Bayesian Ref 93245 (2026-12-10)"
-        },
-        "status": "valid",
-        "method": "length_weight",
-        "modelVersion": "LWR:FishBase Bayesian Ref 93245 (2026-12-10)",
-        "lw": {
-          "sci": "Gadus morhua",
-          "zh": "大西洋鳕",
-          "a": 0.00676,
-          "b": 3.08,
-          "lengthType": "TL",
-          "minCm": 19,
-          "maxCm": 65.8,
-          "src": "FishBase Bayesian Ref 93245 (2026-12-10)",
-          "status": "已核"
-        },
-        "lengthDefinition": "TL",
-        "reasons": []
-      },
-      "measurements": [
-        340.01070369920484,
-        341.8455195252823,
-        349.8681277063345
-      ],
-      "observations": 40,
-      "blockedFrames": 5,
-      "active": true,
-      "captureProfile": {
-        "profileId": "fishvis-v102-rectified",
-        "label": "FishVIS v1.02 矩形校正俯拍（2MP rectified）",
-        "referenceWidth": 678,
-        "referenceHeight": 542,
-        "rectificationId": "fishvis-v102-2mp-rectified",
-        "viewDefinition": "俯拍校正托盘，固定机位；鱼体完整入画时测量鱼体端点",
-        "cropDefinition": null,
-        "calibrationSource": "fixed_view_ratio_model",
-        "modelVersion": "fishvis-length-l0-2026-12-10",
-        "speciesScope": [
-          "Pleuronectes platessa",
-          "Merlangius merlangus",
-          "Gadus morhua",
-          "Limanda limanda",
-          "Melanogrammus aeglefinus",
-          "Platichthys flesus",
-          "Hippoglossoides platessoides",
-          "Nephrops norvegicus",
-          "Merluccius merluccius",
-          "Clupea harengus"
-        ],
-        "lengthModel": "fishvis-length-l0-2026-12-10",
-        "directWeight": null,
-        "validated": true,
-        "autoAccept": true
-      },
-      "invalidated": null,
-      "evidence": {
-        "bestFrameTime": 2.375,
-        "bestAvailableFrameTime": 2.375,
-        "bestFrameIndex": 9,
-        "validFrameTimes": [
-          0.125,
-          0.375,
-          1.125,
-          1.625,
-          1.875,
-          2.125,
-          2.375,
-          2.625,
-          2.875,
-          3.125,
-          3.375,
-          3.625,
-          3.875,
-          4.125,
-          4.625,
-          4.875,
-          5.125,
-          5.625,
-          5.875,
-          6.125,
-          6.375,
-          6.625,
-          6.875,
-          7.125,
-          7.375,
-          7.625,
-          7.875,
-          8.125,
-          8.375,
-          8.625,
-          8.875,
-          9.125,
-          9.375,
-          9.625,
-          9.875
-        ],
-        "measurementFrameTimes": [
-          1.125,
-          2.375,
-          3.625
-        ],
-        "speciesFrameTimes": [
-          0.125,
-          1.125,
-          1.625
-        ],
-        "rejectedFrames": [
-          {
-            "t": 0.625,
-            "reason": "geometry_blocked",
-            "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放"
-          },
-          {
-            "t": 0.875,
-            "reason": "geometry_blocked",
-            "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放"
-          },
-          {
-            "t": 1.375,
-            "reason": "geometry_blocked",
-            "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放"
-          },
-          {
-            "t": 4.375,
-            "reason": "geometry_blocked",
-            "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放"
-          },
-          {
-            "t": 5.375,
-            "reason": "geometry_blocked",
-            "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放"
-          }
-        ],
-        "timeOffsetSec": 0,
-        "framesProcessed": 40,
-        "framesPlanned": 40
-      },
-      "trackIds": [
-        "T21"
-      ],
-      "countSemantics": "individuals_seen_in_range",
-      "bestFrameTime": 2.375,
-      "validFrameTimes": [
-        0.125,
-        0.375,
-        1.125,
-        1.625,
-        1.875,
-        2.125,
-        2.375,
-        2.625,
-        2.875,
-        3.125,
-        3.375,
-        3.625,
-        3.875,
-        4.125,
-        4.625,
-        4.875,
-        5.125,
-        5.625,
-        5.875,
-        6.125,
-        6.375,
-        6.625,
-        6.875,
-        7.125,
-        7.375,
-        7.625,
-        7.875,
-        8.125,
-        8.375,
-        8.625,
-        8.875,
-        9.125,
-        9.375,
-        9.625,
-        9.875
-      ],
-      "measurementFrameTimes": [
-        1.125,
-        2.375,
-        3.625
-      ],
-      "speciesFrameTimes": [
-        0.125,
-        1.125,
-        1.625
-      ],
-      "rejectedFrames": [
-        {
-          "t": 0.625,
-          "reason": "geometry_blocked",
-          "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放"
-        },
-        {
-          "t": 0.875,
-          "reason": "geometry_blocked",
-          "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放"
-        },
-        {
-          "t": 1.375,
-          "reason": "geometry_blocked",
-          "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放"
-        },
-        {
-          "t": 4.375,
-          "reason": "geometry_blocked",
-          "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放"
-        },
-        {
-          "t": 5.375,
-          "reason": "geometry_blocked",
-          "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放"
-        }
-      ],
-      "timeOffsetSec": 0,
-      "speciesTopK": [
-        {
-          "scientificName": "Pomatomus saltatrix",
-          "commonName": null,
-          "prob": 0.0305020638431112
-        },
-        {
           "scientificName": "Merlangius merlangus",
-          "commonName": null,
-          "prob": 0.021565899563332398
-        },
-        {
-          "scientificName": "Cynoscion regalis",
-          "commonName": null,
-          "prob": 0.012289882327119509
-        },
-        {
-          "scientificName": "Sphyraena barracuda",
-          "commonName": null,
-          "prob": 0.008258070796728134
-        },
-        {
-          "scientificName": "Cynoscion nebulosus",
-          "commonName": null,
-          "prob": 0.005425369367003441
-        }
-      ],
-      "scientificName": "Gadus morhua",
-      "measurement": {
-        "lengthPx": 217.18655575334307,
-        "lengthMm": 341.8455195252823,
-        "lengthType": "TL",
-        "lengthSource": "none",
-        "modelId": "LWR:FishBase Bayesian Ref 93245 (2026-12-10)",
-        "scaleQuality": "valid",
-        "weightG": 358.214171821697,
-        "weightMethod": "length_weight",
-        "coefficientSource": "FishBase Bayesian Ref 93245 (2026-12-10)",
-        "weightStatus": "valid",
-        "interval": {
-          "lower": 232.55237162295626,
-          "upper": 551.7784746652633,
-          "lo": 232.55237162295626,
-          "hi": 551.7784746652633,
-          "sigma": 0.26264683512275566,
-          "z": 1.644853625133699,
-          "method": "gaussian_log",
-          "nominalCoverage": 0.9,
-          "calibrationSplit": "train",
-          "modelVersion": "LWR:FishBase Bayesian Ref 93245 (2026-12-10)",
-          "calibrationVersion": "FishBase Bayesian Ref 93245 (2026-12-10)"
-        },
-        "includedInSubtotal": true,
-        "includedInExperimentalSubtotal": false,
-        "reasons": []
-      }
-    },
-    {
-      "runId": "run-mxhrt2f8",
-      "entityId": "E5",
-      "trackletIds": [
-        "T22"
-      ],
-      "mergedFrom": [],
-      "superseded": false,
-      "supersededBy": null,
-      "frames": 40,
-      "firstSeenSec": 0.125,
-      "lastSeenSec": 9.875,
-      "detectionValid": true,
-      "identityStatus": "confirmed",
-      "identityEvidence": {
-        "hits": 40,
-        "tracklets": 1,
-        "missedFrames": 0,
-        "mergedFrom": 0,
-        "confirmHits": 3
-      },
-      "species": {
-        "scientificName": "Gadus morhua",
-        "source": "fishvis_head+cod_rechecker",
-        "decision": "accepted",
-        "score": 0.934161308198401,
-        "scoreMeaning": "binary_rechecker_probability",
-        "modelVersion": "cod-haddock-rechecker-v1-2026-12-10",
-        "reason": "accepted_cod_rechecker"
-      },
-      "speciesDecision": {
-        "scientificName": "Gadus morhua",
-        "commonName": "Atlantic cod",
-        "accepted": true,
-        "decision": "accepted",
-        "score": 0.934161308198401,
-        "threshold": 0.9,
-        "scoreMeaning": "binary_rechecker_probability",
-        "source": "fishvis_head+cod_rechecker",
-        "modelVersion": "cod-haddock-rechecker-v1-2026-12-10",
-        "reason": "accepted_cod_rechecker",
-        "topK": [
-          {
-            "scientificName": "Pomatomus saltatrix",
-            "commonName": null,
-            "prob": 0.0334246481458346
-          },
-          {
-            "scientificName": "Scomberomorus cavalla",
-            "commonName": null,
-            "prob": 0.032136580596367516
-          },
-          {
-            "scientificName": "Arripis trutta",
-            "commonName": null,
-            "prob": 0.023931798214713734
-          },
-          {
-            "scientificName": "Merlangius merlangus",
-            "commonName": null,
-            "prob": 0.015160956730445227
-          },
-          {
-            "scientificName": "Sphyraena barracuda",
-            "commonName": null,
-            "prob": 0.014367012307047844
-          }
-        ],
-        "domain": "fishvis",
-        "generalCandidate": {
-          "scientificName": "Pomatomus saltatrix",
           "accepted": false,
-          "score": 0.0334246481458346
+          "score": 0.07049339761336644
         },
         "fishvisCandidate": {
           "scientificName": "Gadus morhua",
           "accepted": true,
-          "score": 0.934161308198401,
+          "score": 0.9998793622937415,
+          "codProb": 0.9998793622937415,
           "rechecker": "cod"
         }
       },
       "length": {
-        "mm": 279.17486391821194,
-        "px": 177.36967046256808,
+        "mm": 341.5555126696652,
+        "px": 217.00230413523263,
         "definition": "TL",
         "source": "none",
         "status": "valid",
@@ -1947,17 +1529,17 @@
         "calibrationId": null,
         "calibrationRevision": null,
         "profileId": "fishvis-v102-rectified",
-        "valueMm": 279.17486391821194
+        "valueMm": 341.5555126696652
       },
       "mass": {
-        "g": 191.97547036486034,
-        "lo": 124.6303313454689,
-        "hi": 295.71117098012326,
+        "g": 357.2790059986815,
+        "lo": 231.9452626721936,
+        "hi": 550.3379834396972,
         "interval": {
-          "lower": 124.6303313454689,
-          "upper": 295.71117098012326,
-          "lo": 124.6303313454689,
-          "hi": 295.71117098012326,
+          "lower": 231.9452626721936,
+          "upper": 550.3379834396972,
+          "lo": 231.9452626721936,
+          "hi": 550.3379834396972,
           "sigma": 0.26264683512275566,
           "z": 1.644853625133699,
           "method": "gaussian_log",
@@ -1984,9 +1566,7 @@
         "reasons": []
       },
       "measurements": [
-        279.17486391821194,
-        277.81382997998037,
-        280.54695633455464
+        341.5555126696652
       ],
       "observations": 40,
       "blockedFrames": 0,
@@ -2066,14 +1646,348 @@
           9.875
         ],
         "measurementFrameTimes": [
-          1.375,
-          3.625,
-          7.875
+          1.375
         ],
         "speciesFrameTimes": [
+          1.375,
+          2.375,
+          4.125
+        ],
+        "rejectedFrames": [],
+        "timeOffsetSec": 0,
+        "framesProcessed": 40,
+        "framesPlanned": 40
+      },
+      "trackIds": [
+        "T21"
+      ],
+      "countSemantics": "individuals_seen_in_range",
+      "bestFrameTime": 1.375,
+      "validFrameTimes": [
+        0.125,
+        0.375,
+        0.625,
+        0.875,
+        1.125,
+        1.375,
+        1.625,
+        1.875,
+        2.125,
+        2.375,
+        2.625,
+        2.875,
+        3.125,
+        3.375,
+        3.625,
+        3.875,
+        4.125,
+        4.375,
+        4.625,
+        4.875,
+        5.125,
+        5.375,
+        5.625,
+        5.875,
+        6.125,
+        6.375,
+        6.625,
+        6.875,
+        7.125,
+        7.375,
+        7.625,
+        7.875,
+        8.125,
+        8.375,
+        8.625,
+        8.875,
+        9.125,
+        9.375,
+        9.625,
+        9.875
+      ],
+      "measurementFrameTimes": [
+        1.375
+      ],
+      "speciesFrameTimes": [
+        1.375,
+        2.375,
+        4.125
+      ],
+      "rejectedFrames": [],
+      "timeOffsetSec": 0,
+      "speciesTopK": [
+        {
+          "scientificName": "Merlangius merlangus",
+          "commonName": null,
+          "prob": 0.07049339761336644
+        },
+        {
+          "scientificName": "Cynoscion regalis",
+          "commonName": null,
+          "prob": 0.016777051612734795
+        },
+        {
+          "scientificName": "Pomatomus saltatrix",
+          "commonName": null,
+          "prob": 0.013399712120493254
+        },
+        {
+          "scientificName": "Cynoscion nebulosus",
+          "commonName": null,
+          "prob": 0.012164028050998846
+        },
+        {
+          "scientificName": "Chitala ornata",
+          "commonName": null,
+          "prob": 0.007632610698541005
+        }
+      ],
+      "scientificName": "Gadus morhua",
+      "measurement": {
+        "lengthPx": 217.00230413523263,
+        "lengthMm": 341.5555126696652,
+        "lengthType": "TL",
+        "lengthSource": "none",
+        "modelId": "LWR:FishBase Bayesian Ref 93245 (2026-12-10)",
+        "scaleQuality": "valid",
+        "weightG": 357.2790059986815,
+        "weightMethod": "length_weight",
+        "coefficientSource": "FishBase Bayesian Ref 93245 (2026-12-10)",
+        "weightStatus": "valid",
+        "interval": {
+          "lower": 231.9452626721936,
+          "upper": 550.3379834396972,
+          "lo": 231.9452626721936,
+          "hi": 550.3379834396972,
+          "sigma": 0.26264683512275566,
+          "z": 1.644853625133699,
+          "method": "gaussian_log",
+          "nominalCoverage": 0.9,
+          "calibrationSplit": "train",
+          "modelVersion": "LWR:FishBase Bayesian Ref 93245 (2026-12-10)",
+          "calibrationVersion": "FishBase Bayesian Ref 93245 (2026-12-10)"
+        },
+        "includedInSubtotal": true,
+        "includedInExperimentalSubtotal": false,
+        "reasons": []
+      }
+    },
+    {
+      "runId": "run-mxieo53f",
+      "entityId": "E5",
+      "trackletIds": [
+        "T22"
+      ],
+      "mergedFrom": [],
+      "superseded": false,
+      "supersededBy": null,
+      "frames": 40,
+      "firstSeenSec": 0.125,
+      "lastSeenSec": 9.875,
+      "detectionValid": true,
+      "identityStatus": "confirmed",
+      "identityEvidence": {
+        "hits": 40,
+        "tracklets": 1,
+        "missedFrames": 0,
+        "mergedFrom": 0,
+        "confirmHits": 3
+      },
+      "species": {
+        "scientificName": "Gadus morhua",
+        "source": "fishvis_head+cod_rechecker",
+        "decision": "accepted",
+        "score": 0.9901310463550611,
+        "scoreMeaning": "binary_rechecker_probability",
+        "modelVersion": "cod-haddock-rechecker-v2-2026-12-11",
+        "reason": "accepted_cod_rechecker"
+      },
+      "speciesDecision": {
+        "scientificName": "Gadus morhua",
+        "commonName": "Atlantic cod",
+        "accepted": true,
+        "decision": "accepted",
+        "score": 0.9901310463550611,
+        "threshold": 0.9,
+        "scoreMeaning": "binary_rechecker_probability",
+        "source": "fishvis_head+cod_rechecker",
+        "modelVersion": "cod-haddock-rechecker-v2-2026-12-11",
+        "reason": "accepted_cod_rechecker",
+        "codProb": 0.9901310463550611,
+        "topK": [
+          {
+            "scientificName": "Pomatomus saltatrix",
+            "commonName": null,
+            "prob": 0.0578287939230601
+          },
+          {
+            "scientificName": "Arripis trutta",
+            "commonName": null,
+            "prob": 0.04987335639695326
+          },
+          {
+            "scientificName": "Scomberomorus cavalla",
+            "commonName": null,
+            "prob": 0.02208572222540776
+          },
+          {
+            "scientificName": "Merlangius merlangus",
+            "commonName": null,
+            "prob": 0.015690720950563748
+          },
+          {
+            "scientificName": "Cynoscion nebulosus",
+            "commonName": null,
+            "prob": 0.0065137917796770734
+          }
+        ],
+        "domain": "fishvis",
+        "generalCandidate": {
+          "scientificName": "Pomatomus saltatrix",
+          "accepted": false,
+          "score": 0.0578287939230601
+        },
+        "fishvisCandidate": {
+          "scientificName": "Gadus morhua",
+          "accepted": true,
+          "score": 0.9901310463550611,
+          "codProb": 0.9901310463550611,
+          "rechecker": "cod"
+        }
+      },
+      "length": {
+        "mm": 279.17486391821194,
+        "px": 177.36967046256808,
+        "definition": "TL",
+        "source": "none",
+        "status": "valid",
+        "reason": null,
+        "calibrationId": null,
+        "calibrationRevision": null,
+        "profileId": "fishvis-v102-rectified",
+        "valueMm": 279.17486391821194
+      },
+      "mass": {
+        "g": 191.97547036486034,
+        "lo": 124.6303313454689,
+        "hi": 295.71117098012326,
+        "interval": {
+          "lower": 124.6303313454689,
+          "upper": 295.71117098012326,
+          "lo": 124.6303313454689,
+          "hi": 295.71117098012326,
+          "sigma": 0.26264683512275566,
+          "z": 1.644853625133699,
+          "method": "gaussian_log",
+          "nominalCoverage": 0.9,
+          "calibrationSplit": "train",
+          "modelVersion": "LWR:FishBase Bayesian Ref 93245 (2026-12-10)",
+          "calibrationVersion": "FishBase Bayesian Ref 93245 (2026-12-10)"
+        },
+        "status": "valid",
+        "method": "length_weight",
+        "modelVersion": "LWR:FishBase Bayesian Ref 93245 (2026-12-10)",
+        "lw": {
+          "sci": "Gadus morhua",
+          "zh": "大西洋鳕",
+          "a": 0.00676,
+          "b": 3.08,
+          "lengthType": "TL",
+          "minCm": 19,
+          "maxCm": 65.8,
+          "src": "FishBase Bayesian Ref 93245 (2026-12-10)",
+          "status": "已核"
+        },
+        "lengthDefinition": "TL",
+        "reasons": []
+      },
+      "measurements": [
+        279.17486391821194
+      ],
+      "observations": 40,
+      "blockedFrames": 0,
+      "active": true,
+      "captureProfile": {
+        "profileId": "fishvis-v102-rectified",
+        "label": "FishVIS v1.02 矩形校正俯拍（2MP rectified）",
+        "referenceWidth": 678,
+        "referenceHeight": 542,
+        "rectificationId": "fishvis-v102-2mp-rectified",
+        "viewDefinition": "俯拍校正托盘，固定机位；鱼体完整入画时测量鱼体端点",
+        "cropDefinition": null,
+        "calibrationSource": "fixed_view_ratio_model",
+        "modelVersion": "fishvis-length-l0-2026-12-10",
+        "speciesScope": [
+          "Pleuronectes platessa",
+          "Merlangius merlangus",
+          "Gadus morhua",
+          "Limanda limanda",
+          "Melanogrammus aeglefinus",
+          "Platichthys flesus",
+          "Hippoglossoides platessoides",
+          "Nephrops norvegicus",
+          "Merluccius merluccius",
+          "Clupea harengus"
+        ],
+        "lengthModel": "fishvis-length-l0-2026-12-10",
+        "directWeight": null,
+        "validated": true,
+        "autoAccept": true
+      },
+      "invalidated": null,
+      "evidence": {
+        "bestFrameTime": 1.375,
+        "bestAvailableFrameTime": 1.375,
+        "bestFrameIndex": 5,
+        "validFrameTimes": [
           0.125,
+          0.375,
           0.625,
-          1.125
+          0.875,
+          1.125,
+          1.375,
+          1.625,
+          1.875,
+          2.125,
+          2.375,
+          2.625,
+          2.875,
+          3.125,
+          3.375,
+          3.625,
+          3.875,
+          4.125,
+          4.375,
+          4.625,
+          4.875,
+          5.125,
+          5.375,
+          5.625,
+          5.875,
+          6.125,
+          6.375,
+          6.625,
+          6.875,
+          7.125,
+          7.375,
+          7.625,
+          7.875,
+          8.125,
+          8.375,
+          8.625,
+          8.875,
+          9.125,
+          9.375,
+          9.625,
+          9.875
+        ],
+        "measurementFrameTimes": [
+          1.375
+        ],
+        "speciesFrameTimes": [
+          1.375,
+          3.625,
+          5.125
         ],
         "rejectedFrames": [],
         "timeOffsetSec": 0,
@@ -2128,14 +2042,12 @@
         9.875
       ],
       "measurementFrameTimes": [
-        1.375,
-        3.625,
-        7.875
+        1.375
       ],
       "speciesFrameTimes": [
-        0.125,
-        0.625,
-        1.125
+        1.375,
+        3.625,
+        5.125
       ],
       "rejectedFrames": [],
       "timeOffsetSec": 0,
@@ -2143,27 +2055,27 @@
         {
           "scientificName": "Pomatomus saltatrix",
           "commonName": null,
-          "prob": 0.0334246481458346
-        },
-        {
-          "scientificName": "Scomberomorus cavalla",
-          "commonName": null,
-          "prob": 0.032136580596367516
+          "prob": 0.0578287939230601
         },
         {
           "scientificName": "Arripis trutta",
           "commonName": null,
-          "prob": 0.023931798214713734
+          "prob": 0.04987335639695326
+        },
+        {
+          "scientificName": "Scomberomorus cavalla",
+          "commonName": null,
+          "prob": 0.02208572222540776
         },
         {
           "scientificName": "Merlangius merlangus",
           "commonName": null,
-          "prob": 0.015160956730445227
+          "prob": 0.015690720950563748
         },
         {
-          "scientificName": "Sphyraena barracuda",
+          "scientificName": "Cynoscion nebulosus",
           "commonName": null,
-          "prob": 0.014367012307047844
+          "prob": 0.0065137917796770734
         }
       ],
       "scientificName": "Gadus morhua",
@@ -2197,7 +2109,7 @@
       }
     },
     {
-      "runId": "run-mxhrt2f8",
+      "runId": "run-mxieo53f",
       "entityId": "E6",
       "trackletIds": [
         "T23"
@@ -2219,11 +2131,11 @@
       },
       "species": {
         "scientificName": "Gadus morhua",
-        "source": "fishvis_head",
+        "source": "fishvis_head+cod_rechecker",
         "decision": "review",
-        "score": 0.738781850834023,
+        "score": 0.6140331635483549,
         "scoreMeaning": "binary_rechecker_probability",
-        "modelVersion": "cod-haddock-rechecker-v1-2026-12-10",
+        "modelVersion": "cod-haddock-rechecker-v2-2026-12-11",
         "reason": "rejected_cod_rechecker"
       },
       "speciesDecision": {
@@ -2231,49 +2143,51 @@
         "commonName": "Atlantic cod",
         "accepted": false,
         "decision": "review",
-        "score": 0.738781850834023,
+        "score": 0.6140331635483549,
         "threshold": 0.9,
         "scoreMeaning": "binary_rechecker_probability",
-        "source": "fishvis_head",
-        "modelVersion": "cod-haddock-rechecker-v1-2026-12-10",
+        "source": "fishvis_head+cod_rechecker",
+        "modelVersion": "cod-haddock-rechecker-v2-2026-12-11",
         "reason": "rejected_cod_rechecker",
+        "codProb": 0.6140331635483549,
         "topK": [
           {
             "scientificName": "Merlangius merlangus",
             "commonName": null,
-            "prob": 0.039812492206692696
-          },
-          {
-            "scientificName": "Cynoscion regalis",
-            "commonName": null,
-            "prob": 0.026344581693410873
+            "prob": 0.052805685251951215
           },
           {
             "scientificName": "Pogonias cromis",
             "commonName": null,
-            "prob": 0.021319379657506944
-          },
-          {
-            "scientificName": "Pomatomus saltatrix",
-            "commonName": null,
-            "prob": 0.016614969447255136
+            "prob": 0.025370459258556365
           },
           {
             "scientificName": "Ictalurus furcatus",
             "commonName": null,
-            "prob": 0.010318919457495213
+            "prob": 0.023261551558971406
+          },
+          {
+            "scientificName": "Ameiurus catus",
+            "commonName": null,
+            "prob": 0.007287824153900146
+          },
+          {
+            "scientificName": "Sciaenops ocellatus",
+            "commonName": null,
+            "prob": 0.007028232514858246
           }
         ],
         "domain": "fishvis",
         "generalCandidate": {
           "scientificName": "Merlangius merlangus",
           "accepted": false,
-          "score": 0.039812492206692696
+          "score": 0.052805685251951215
         },
         "fishvisCandidate": {
           "scientificName": "Gadus morhua",
           "accepted": false,
-          "score": 0.738781850834023,
+          "score": 0.6140331635483549,
+          "codProb": 0.6140331635483549,
           "rechecker": "cod_rejected"
         }
       },
@@ -2298,87 +2212,89 @@
         ],
         "species": {
           "name": "Gadus morhua",
-          "prob": 0.738781850834023,
+          "prob": 0.6140331635483549,
           "accepted": false,
           "manual": false,
           "top": [
             {
               "scientificName": "Merlangius merlangus",
               "commonName": null,
-              "prob": 0.039812492206692696
-            },
-            {
-              "scientificName": "Cynoscion regalis",
-              "commonName": null,
-              "prob": 0.026344581693410873
+              "prob": 0.052805685251951215
             },
             {
               "scientificName": "Pogonias cromis",
               "commonName": null,
-              "prob": 0.021319379657506944
-            },
-            {
-              "scientificName": "Pomatomus saltatrix",
-              "commonName": null,
-              "prob": 0.016614969447255136
+              "prob": 0.025370459258556365
             },
             {
               "scientificName": "Ictalurus furcatus",
               "commonName": null,
-              "prob": 0.010318919457495213
+              "prob": 0.023261551558971406
+            },
+            {
+              "scientificName": "Ameiurus catus",
+              "commonName": null,
+              "prob": 0.007287824153900146
+            },
+            {
+              "scientificName": "Sciaenops ocellatus",
+              "commonName": null,
+              "prob": 0.007028232514858246
             }
           ],
           "scoreMeaning": "binary_rechecker_probability",
-          "modelVersion": "cod-haddock-rechecker-v1-2026-12-10",
+          "modelVersion": "cod-haddock-rechecker-v2-2026-12-11",
           "zh": "Atlantic cod",
           "decision": {
             "scientificName": "Gadus morhua",
             "commonName": "Atlantic cod",
             "accepted": false,
             "decision": "review",
-            "score": 0.738781850834023,
+            "score": 0.6140331635483549,
             "threshold": 0.9,
             "scoreMeaning": "binary_rechecker_probability",
-            "source": "fishvis_head",
-            "modelVersion": "cod-haddock-rechecker-v1-2026-12-10",
+            "source": "fishvis_head+cod_rechecker",
+            "modelVersion": "cod-haddock-rechecker-v2-2026-12-11",
             "reason": "rejected_cod_rechecker",
+            "codProb": 0.6140331635483549,
             "topK": [
               {
                 "scientificName": "Merlangius merlangus",
                 "commonName": null,
-                "prob": 0.039812492206692696
-              },
-              {
-                "scientificName": "Cynoscion regalis",
-                "commonName": null,
-                "prob": 0.026344581693410873
+                "prob": 0.052805685251951215
               },
               {
                 "scientificName": "Pogonias cromis",
                 "commonName": null,
-                "prob": 0.021319379657506944
-              },
-              {
-                "scientificName": "Pomatomus saltatrix",
-                "commonName": null,
-                "prob": 0.016614969447255136
+                "prob": 0.025370459258556365
               },
               {
                 "scientificName": "Ictalurus furcatus",
                 "commonName": null,
-                "prob": 0.010318919457495213
+                "prob": 0.023261551558971406
+              },
+              {
+                "scientificName": "Ameiurus catus",
+                "commonName": null,
+                "prob": 0.007287824153900146
+              },
+              {
+                "scientificName": "Sciaenops ocellatus",
+                "commonName": null,
+                "prob": 0.007028232514858246
               }
             ],
             "domain": "fishvis",
             "generalCandidate": {
               "scientificName": "Merlangius merlangus",
               "accepted": false,
-              "score": 0.039812492206692696
+              "score": 0.052805685251951215
             },
             "fishvisCandidate": {
               "scientificName": "Gadus morhua",
               "accepted": false,
-              "score": 0.738781850834023,
+              "score": 0.6140331635483549,
+              "codProb": 0.6140331635483549,
               "rechecker": "cod_rejected"
             }
           },
@@ -2470,11 +2386,11 @@
           2.875
         ],
         "speciesFrameTimes": [
-          0.125,
-          0.625,
-          1.125,
-          1.625,
-          2.125
+          1.875,
+          2.875,
+          5.125,
+          6.125,
+          8.375
         ],
         "rejectedFrames": [],
         "timeOffsetSec": 0,
@@ -2532,11 +2448,11 @@
         2.875
       ],
       "speciesFrameTimes": [
-        0.125,
-        0.625,
-        1.125,
-        1.625,
-        2.125
+        1.875,
+        2.875,
+        5.125,
+        6.125,
+        8.375
       ],
       "rejectedFrames": [],
       "timeOffsetSec": 0,
@@ -2544,27 +2460,27 @@
         {
           "scientificName": "Merlangius merlangus",
           "commonName": null,
-          "prob": 0.039812492206692696
-        },
-        {
-          "scientificName": "Cynoscion regalis",
-          "commonName": null,
-          "prob": 0.026344581693410873
+          "prob": 0.052805685251951215
         },
         {
           "scientificName": "Pogonias cromis",
           "commonName": null,
-          "prob": 0.021319379657506944
-        },
-        {
-          "scientificName": "Pomatomus saltatrix",
-          "commonName": null,
-          "prob": 0.016614969447255136
+          "prob": 0.025370459258556365
         },
         {
           "scientificName": "Ictalurus furcatus",
           "commonName": null,
-          "prob": 0.010318919457495213
+          "prob": 0.023261551558971406
+        },
+        {
+          "scientificName": "Ameiurus catus",
+          "commonName": null,
+          "prob": 0.007287824153900146
+        },
+        {
+          "scientificName": "Sciaenops ocellatus",
+          "commonName": null,
+          "prob": 0.007028232514858246
         }
       ],
       "scientificName": "Gadus morhua",
@@ -2588,7 +2504,7 @@
       }
     },
     {
-      "runId": "run-mxhrt2f8",
+      "runId": "run-mxieo53f",
       "entityId": "E7",
       "trackletIds": [
         "T24"
@@ -2628,6 +2544,7 @@
         "source": "none",
         "modelVersion": "unknown",
         "reason": "fishvis_head_missing",
+        "codProb": null,
         "topK": [],
         "domain": "fishvis",
         "generalCandidate": null,
@@ -2672,6 +2589,7 @@
             "source": "none",
             "modelVersion": "unknown",
             "reason": "fishvis_head_missing",
+            "codProb": null,
             "topK": [],
             "domain": "fishvis",
             "generalCandidate": null,
@@ -2729,12 +2647,12 @@
           {
             "t": 0.375,
             "reason": "geometry_blocked",
-            "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放; 鱼体贴到画面边缘，可能不完整"
+            "detail": "鱼体贴到画面边缘，可能不完整"
           },
           {
             "t": 0.625,
             "reason": "geometry_blocked",
-            "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放; 鱼体贴到画面边缘，可能不完整"
+            "detail": "鱼体贴到画面边缘，可能不完整"
           },
           {
             "t": 0.875,
@@ -2744,7 +2662,7 @@
           {
             "t": 1.125,
             "reason": "geometry_blocked",
-            "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放; 鱼体贴到画面边缘，可能不完整"
+            "detail": "鱼体贴到画面边缘，可能不完整"
           },
           {
             "t": 1.375,
@@ -2833,12 +2751,12 @@
         {
           "t": 0.375,
           "reason": "geometry_blocked",
-          "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放; 鱼体贴到画面边缘，可能不完整"
+          "detail": "鱼体贴到画面边缘，可能不完整"
         },
         {
           "t": 0.625,
           "reason": "geometry_blocked",
-          "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放; 鱼体贴到画面边缘，可能不完整"
+          "detail": "鱼体贴到画面边缘，可能不完整"
         },
         {
           "t": 0.875,
@@ -2848,7 +2766,7 @@
         {
           "t": 1.125,
           "reason": "geometry_blocked",
-          "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放; 鱼体贴到画面边缘，可能不完整"
+          "detail": "鱼体贴到画面边缘，可能不完整"
         },
         {
           "t": 1.375,
@@ -2939,7 +2857,7 @@
       }
     },
     {
-      "runId": "run-mxhrt2f8",
+      "runId": "run-mxieo53f",
       "entityId": "E8",
       "trackletIds": [
         "T25"
@@ -2961,11 +2879,11 @@
       },
       "species": {
         "scientificName": "Melanogrammus aeglefinus",
-        "source": "fishvis_head",
+        "source": "fishvis_head+cod_rechecker",
         "decision": "accepted",
-        "score": 0.9696828487108461,
-        "scoreMeaning": "raw_softmax",
-        "modelVersion": "fishvis-head-stage2-2026-12-10",
+        "score": 0.9738714316716046,
+        "scoreMeaning": "binary_rechecker_probability",
+        "modelVersion": "cod-haddock-rechecker-v2-2026-12-11",
         "reason": "accepted_fishvis_head"
       },
       "speciesDecision": {
@@ -2973,50 +2891,52 @@
         "commonName": "Haddock",
         "accepted": true,
         "decision": "accepted",
-        "score": 0.9696828487108461,
+        "score": 0.9738714316716046,
         "threshold": 0.7319765886287626,
-        "scoreMeaning": "raw_softmax",
-        "source": "fishvis_head",
-        "modelVersion": "fishvis-head-stage2-2026-12-10",
+        "scoreMeaning": "binary_rechecker_probability",
+        "source": "fishvis_head+cod_rechecker",
+        "modelVersion": "cod-haddock-rechecker-v2-2026-12-11",
         "reason": "accepted_fishvis_head",
+        "codProb": 0.00009481809635869858,
         "topK": [
           {
-            "scientificName": "Merlangius merlangus",
+            "scientificName": "Caranx crysos",
             "commonName": null,
-            "prob": 0.031120901306470234
-          },
-          {
-            "scientificName": "Pollachius virens",
-            "commonName": null,
-            "prob": 0.025595261404911678
+            "prob": 0.02997941089173158
           },
           {
             "scientificName": "Seriola dumerili",
             "commonName": null,
-            "prob": 0.023565410325924557
+            "prob": 0.02709777404864629
           },
           {
             "scientificName": "Pomatomus saltatrix",
             "commonName": null,
-            "prob": 0.022583058724800747
+            "prob": 0.02547853874663512
           },
           {
-            "scientificName": "Caranx crysos",
+            "scientificName": "Merlangius merlangus",
             "commonName": null,
-            "prob": 0.02042911822597186
+            "prob": 0.019773780989150207
+          },
+          {
+            "scientificName": "Pollachius virens",
+            "commonName": null,
+            "prob": 0.014238541945815086
           }
         ],
         "domain": "fishvis",
         "generalCandidate": {
-          "scientificName": "Merlangius merlangus",
+          "scientificName": "Caranx crysos",
           "accepted": false,
-          "score": 0.031120901306470234
+          "score": 0.02997941089173158
         },
         "fishvisCandidate": {
           "scientificName": "Melanogrammus aeglefinus",
           "accepted": true,
-          "score": 0.9696828487108461,
-          "rechecker": null
+          "score": 0.9738714316716046,
+          "codProb": 0.00009481809635869858,
+          "rechecker": "haddock"
         }
       },
       "length": {
@@ -3066,9 +2986,7 @@
         "reasons": []
       },
       "measurements": [
-        241.47518509998426,
-        244.27008261902904,
-        244.95876782901703
+        244.27008261902904
       ],
       "observations": 40,
       "blockedFrames": 25,
@@ -3123,14 +3041,12 @@
           9.875
         ],
         "measurementFrameTimes": [
-          6.875,
-          8.875,
-          9.875
+          8.875
         ],
         "speciesFrameTimes": [
-          6.375,
           6.875,
-          7.375
+          7.625,
+          7.875
         ],
         "rejectedFrames": [
           {
@@ -3286,14 +3202,12 @@
         9.875
       ],
       "measurementFrameTimes": [
-        6.875,
-        8.875,
-        9.875
+        8.875
       ],
       "speciesFrameTimes": [
-        6.375,
         6.875,
-        7.375
+        7.625,
+        7.875
       ],
       "rejectedFrames": [
         {
@@ -3425,29 +3339,29 @@
       "timeOffsetSec": 0,
       "speciesTopK": [
         {
-          "scientificName": "Merlangius merlangus",
+          "scientificName": "Caranx crysos",
           "commonName": null,
-          "prob": 0.031120901306470234
-        },
-        {
-          "scientificName": "Pollachius virens",
-          "commonName": null,
-          "prob": 0.025595261404911678
+          "prob": 0.02997941089173158
         },
         {
           "scientificName": "Seriola dumerili",
           "commonName": null,
-          "prob": 0.023565410325924557
+          "prob": 0.02709777404864629
         },
         {
           "scientificName": "Pomatomus saltatrix",
           "commonName": null,
-          "prob": 0.022583058724800747
+          "prob": 0.02547853874663512
         },
         {
-          "scientificName": "Caranx crysos",
+          "scientificName": "Merlangius merlangus",
           "commonName": null,
-          "prob": 0.02042911822597186
+          "prob": 0.019773780989150207
+        },
+        {
+          "scientificName": "Pollachius virens",
+          "commonName": null,
+          "prob": 0.014238541945815086
         }
       ],
       "scientificName": "Melanogrammus aeglefinus",
@@ -3481,7 +3395,7 @@
       }
     },
     {
-      "runId": "run-mxhrt2f8",
+      "runId": "run-mxieo53f",
       "entityId": "E9",
       "trackletIds": [
         "T26"
@@ -3503,11 +3417,11 @@
       },
       "species": {
         "scientificName": "Melanogrammus aeglefinus",
-        "source": "fishvis_head",
+        "source": "fishvis_head+cod_rechecker",
         "decision": "accepted",
-        "score": 0.9877840438596118,
-        "scoreMeaning": "raw_softmax",
-        "modelVersion": "fishvis-head-stage2-2026-12-10",
+        "score": 0.9540200374428437,
+        "scoreMeaning": "binary_rechecker_probability",
+        "modelVersion": "cod-haddock-rechecker-v2-2026-12-11",
         "reason": "accepted_fishvis_head"
       },
       "speciesDecision": {
@@ -3515,50 +3429,52 @@
         "commonName": "Haddock",
         "accepted": true,
         "decision": "accepted",
-        "score": 0.9877840438596118,
+        "score": 0.9540200374428437,
         "threshold": 0.7319765886287626,
-        "scoreMeaning": "raw_softmax",
-        "source": "fishvis_head",
-        "modelVersion": "fishvis-head-stage2-2026-12-10",
+        "scoreMeaning": "binary_rechecker_probability",
+        "source": "fishvis_head+cod_rechecker",
+        "modelVersion": "cod-haddock-rechecker-v2-2026-12-11",
         "reason": "accepted_fishvis_head",
+        "codProb": 0.28395254578284984,
         "topK": [
-          {
-            "scientificName": "Scomberomorus cavalla",
-            "commonName": null,
-            "prob": 0.11970763032635053
-          },
-          {
-            "scientificName": "Trichiurus lepturus",
-            "commonName": null,
-            "prob": 0.030505791306495667
-          },
-          {
-            "scientificName": "Thyrsites atun",
-            "commonName": null,
-            "prob": 0.0304149587949117
-          },
           {
             "scientificName": "Pogonias cromis",
             "commonName": null,
-            "prob": 0.02738760970532894
+            "prob": 0.04552946984767914
+          },
+          {
+            "scientificName": "Scomberomorus cavalla",
+            "commonName": null,
+            "prob": 0.041669184962908425
           },
           {
             "scientificName": "Ictalurus furcatus",
             "commonName": null,
-            "prob": 0.01951531320810318
+            "prob": 0.032413977508743606
+          },
+          {
+            "scientificName": "Merlangius merlangus",
+            "commonName": null,
+            "prob": 0.027486010765035946
+          },
+          {
+            "scientificName": "Menticirrhus littoralis",
+            "commonName": null,
+            "prob": 0.011149877061446508
           }
         ],
         "domain": "fishvis",
         "generalCandidate": {
-          "scientificName": "Scomberomorus cavalla",
+          "scientificName": "Pogonias cromis",
           "accepted": false,
-          "score": 0.11970763032635053
+          "score": 0.04552946984767914
         },
         "fishvisCandidate": {
           "scientificName": "Melanogrammus aeglefinus",
           "accepted": true,
-          "score": 0.9877840438596118,
-          "rechecker": null
+          "score": 0.9540200374428437,
+          "codProb": 0.28395254578284984,
+          "rechecker": "haddock"
         }
       },
       "length": {
@@ -3608,12 +3524,10 @@
         "reasons": []
       },
       "measurements": [
-        332.20128676574546,
-        330.6689675996165,
         332.20128676574546
       ],
       "observations": 40,
-      "blockedFrames": 5,
+      "blockedFrames": 0,
       "active": true,
       "captureProfile": {
         "profileId": "fishvis-v102-rectified",
@@ -3650,7 +3564,10 @@
         "validFrameTimes": [
           0.125,
           0.375,
+          0.625,
+          0.875,
           1.125,
+          1.375,
           1.625,
           1.875,
           2.125,
@@ -3662,9 +3579,11 @@
           3.625,
           3.875,
           4.125,
+          4.375,
           4.625,
           4.875,
           5.125,
+          5.375,
           5.625,
           5.875,
           6.125,
@@ -3685,42 +3604,14 @@
           9.875
         ],
         "measurementFrameTimes": [
-          8.125,
-          8.625,
-          9.125
+          8.125
         ],
         "speciesFrameTimes": [
-          0.125,
-          1.125,
-          1.625
+          1.375,
+          3.625,
+          5.875
         ],
-        "rejectedFrames": [
-          {
-            "t": 0.625,
-            "reason": "geometry_blocked",
-            "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放"
-          },
-          {
-            "t": 0.875,
-            "reason": "geometry_blocked",
-            "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放"
-          },
-          {
-            "t": 1.375,
-            "reason": "geometry_blocked",
-            "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放"
-          },
-          {
-            "t": 4.375,
-            "reason": "geometry_blocked",
-            "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放"
-          },
-          {
-            "t": 5.375,
-            "reason": "geometry_blocked",
-            "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放"
-          }
-        ],
+        "rejectedFrames": [],
         "timeOffsetSec": 0,
         "framesProcessed": 40,
         "framesPlanned": 40
@@ -3733,7 +3624,10 @@
       "validFrameTimes": [
         0.125,
         0.375,
+        0.625,
+        0.875,
         1.125,
+        1.375,
         1.625,
         1.875,
         2.125,
@@ -3745,9 +3639,11 @@
         3.625,
         3.875,
         4.125,
+        4.375,
         4.625,
         4.875,
         5.125,
+        5.375,
         5.625,
         5.875,
         6.125,
@@ -3768,68 +3664,40 @@
         9.875
       ],
       "measurementFrameTimes": [
-        8.125,
-        8.625,
-        9.125
+        8.125
       ],
       "speciesFrameTimes": [
-        0.125,
-        1.125,
-        1.625
+        1.375,
+        3.625,
+        5.875
       ],
-      "rejectedFrames": [
-        {
-          "t": 0.625,
-          "reason": "geometry_blocked",
-          "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放"
-        },
-        {
-          "t": 0.875,
-          "reason": "geometry_blocked",
-          "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放"
-        },
-        {
-          "t": 1.375,
-          "reason": "geometry_blocked",
-          "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放"
-        },
-        {
-          "t": 4.375,
-          "reason": "geometry_blocked",
-          "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放"
-        },
-        {
-          "t": 5.375,
-          "reason": "geometry_blocked",
-          "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放"
-        }
-      ],
+      "rejectedFrames": [],
       "timeOffsetSec": 0,
       "speciesTopK": [
         {
-          "scientificName": "Scomberomorus cavalla",
-          "commonName": null,
-          "prob": 0.11970763032635053
-        },
-        {
-          "scientificName": "Trichiurus lepturus",
-          "commonName": null,
-          "prob": 0.030505791306495667
-        },
-        {
-          "scientificName": "Thyrsites atun",
-          "commonName": null,
-          "prob": 0.0304149587949117
-        },
-        {
           "scientificName": "Pogonias cromis",
           "commonName": null,
-          "prob": 0.02738760970532894
+          "prob": 0.04552946984767914
+        },
+        {
+          "scientificName": "Scomberomorus cavalla",
+          "commonName": null,
+          "prob": 0.041669184962908425
         },
         {
           "scientificName": "Ictalurus furcatus",
           "commonName": null,
-          "prob": 0.01951531320810318
+          "prob": 0.032413977508743606
+        },
+        {
+          "scientificName": "Merlangius merlangus",
+          "commonName": null,
+          "prob": 0.027486010765035946
+        },
+        {
+          "scientificName": "Menticirrhus littoralis",
+          "commonName": null,
+          "prob": 0.011149877061446508
         }
       ],
       "scientificName": "Melanogrammus aeglefinus",
@@ -3863,7 +3731,7 @@
       }
     },
     {
-      "runId": "run-mxhrt2f8",
+      "runId": "run-mxieo53f",
       "entityId": "E11",
       "trackletIds": [
         "T28",
@@ -3890,9 +3758,9 @@
         "scientificName": "Gadus morhua",
         "source": "fishvis_head+cod_rechecker",
         "decision": "accepted",
-        "score": 0.9999091565448369,
+        "score": 0.9999250584490263,
         "scoreMeaning": "binary_rechecker_probability",
-        "modelVersion": "cod-haddock-rechecker-v1-2026-12-10",
+        "modelVersion": "cod-haddock-rechecker-v2-2026-12-11",
         "reason": "accepted_cod_rechecker"
       },
       "speciesDecision": {
@@ -3900,49 +3768,51 @@
         "commonName": "Atlantic cod",
         "accepted": true,
         "decision": "accepted",
-        "score": 0.9999091565448369,
+        "score": 0.9999250584490263,
         "threshold": 0.9,
         "scoreMeaning": "binary_rechecker_probability",
         "source": "fishvis_head+cod_rechecker",
-        "modelVersion": "cod-haddock-rechecker-v1-2026-12-10",
+        "modelVersion": "cod-haddock-rechecker-v2-2026-12-11",
         "reason": "accepted_cod_rechecker",
+        "codProb": 0.9999250584490263,
         "topK": [
           {
             "scientificName": "Merlangius merlangus",
             "commonName": null,
-            "prob": 0.09595216810703278
+            "prob": 0.12761962413787842
           },
           {
             "scientificName": "Trichiurus lepturus",
             "commonName": null,
-            "prob": 0.06550740574796994
+            "prob": 0.052602374305327736
           },
           {
             "scientificName": "Ictalurus furcatus",
             "commonName": null,
-            "prob": 0.037529291585087776
+            "prob": 0.042936623096466064
           },
           {
             "scientificName": "Gadus morhua",
             "commonName": null,
-            "prob": 0.011703140412767729
+            "prob": 0.027966126799583435
           },
           {
-            "scientificName": "Conger conger",
+            "scientificName": "Menidia menidia",
             "commonName": null,
-            "prob": 0.009699475020170212
+            "prob": 0.0068877047548691435
           }
         ],
         "domain": "fishvis",
         "generalCandidate": {
           "scientificName": "Merlangius merlangus",
           "accepted": false,
-          "score": 0.09595216810703278
+          "score": 0.12761962413787842
         },
         "fishvisCandidate": {
           "scientificName": "Gadus morhua",
           "accepted": true,
-          "score": 0.9999091565448369,
+          "score": 0.9999250584490263,
+          "codProb": 0.9999250584490263,
           "rechecker": "cod"
         }
       },
@@ -3993,12 +3863,10 @@
         "reasons": []
       },
       "measurements": [
-        413.49950385895676,
-        418.71496540194016,
-        419.3741523040787
+        418.71496540194016
       ],
       "observations": 40,
-      "blockedFrames": 9,
+      "blockedFrames": 8,
       "active": true,
       "captureProfile": {
         "profileId": "fishvis-v102-rectified",
@@ -4033,6 +3901,7 @@
         "bestAvailableFrameTime": 4.875,
         "bestFrameIndex": null,
         "validFrameTimes": [
+          0.125,
           0.375,
           0.625,
           0.875,
@@ -4066,20 +3935,18 @@
           7.875
         ],
         "measurementFrameTimes": [
-          4.125,
-          4.875,
-          6.125
+          4.875
         ],
         "speciesFrameTimes": [
-          0.375,
-          0.875,
-          1.375
+          1.625,
+          2.875,
+          4.125
         ],
         "rejectedFrames": [
           {
             "t": 0.125,
-            "reason": "geometry_blocked",
-            "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放"
+            "reason": "measurement_blocked",
+            "detail": "overlap"
           },
           {
             "t": 8.125,
@@ -4133,6 +4000,7 @@
       "countSemantics": "individuals_seen_in_range",
       "bestFrameTime": 4.875,
       "validFrameTimes": [
+        0.125,
         0.375,
         0.625,
         0.875,
@@ -4166,20 +4034,18 @@
         7.875
       ],
       "measurementFrameTimes": [
-        4.125,
-        4.875,
-        6.125
+        4.875
       ],
       "speciesFrameTimes": [
-        0.375,
-        0.875,
-        1.375
+        1.625,
+        2.875,
+        4.125
       ],
       "rejectedFrames": [
         {
           "t": 0.125,
-          "reason": "geometry_blocked",
-          "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放"
+          "reason": "measurement_blocked",
+          "detail": "overlap"
         },
         {
           "t": 8.125,
@@ -4227,27 +4093,27 @@
         {
           "scientificName": "Merlangius merlangus",
           "commonName": null,
-          "prob": 0.09595216810703278
+          "prob": 0.12761962413787842
         },
         {
           "scientificName": "Trichiurus lepturus",
           "commonName": null,
-          "prob": 0.06550740574796994
+          "prob": 0.052602374305327736
         },
         {
           "scientificName": "Ictalurus furcatus",
           "commonName": null,
-          "prob": 0.037529291585087776
+          "prob": 0.042936623096466064
         },
         {
           "scientificName": "Gadus morhua",
           "commonName": null,
-          "prob": 0.011703140412767729
+          "prob": 0.027966126799583435
         },
         {
-          "scientificName": "Conger conger",
+          "scientificName": "Menidia menidia",
           "commonName": null,
-          "prob": 0.009699475020170212
+          "prob": 0.0068877047548691435
         }
       ],
       "scientificName": "Gadus morhua",
@@ -4281,7 +4147,7 @@
       }
     },
     {
-      "runId": "run-mxhrt2f8",
+      "runId": "run-mxieo53f",
       "entityId": "E12",
       "trackletIds": [
         "T29",
@@ -4322,6 +4188,7 @@
         "source": "none",
         "modelVersion": "unknown",
         "reason": "fishvis_head_missing",
+        "codProb": null,
         "topK": [],
         "domain": "fishvis",
         "generalCandidate": null,
@@ -4366,6 +4233,7 @@
             "source": "none",
             "modelVersion": "unknown",
             "reason": "fishvis_head_missing",
+            "codProb": null,
             "topK": [],
             "domain": "fishvis",
             "generalCandidate": null,
@@ -4558,7 +4426,7 @@
           {
             "t": 8.375,
             "reason": "geometry_blocked",
-            "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放; 鱼体贴到画面边缘，可能不完整"
+            "detail": "鱼体贴到画面边缘，可能不完整"
           },
           {
             "t": 8.625,
@@ -4568,22 +4436,22 @@
           {
             "t": 8.875,
             "reason": "geometry_blocked",
-            "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放; 鱼体贴到画面边缘，可能不完整"
+            "detail": "鱼体贴到画面边缘，可能不完整"
           },
           {
             "t": 9.125,
             "reason": "geometry_blocked",
-            "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放; 鱼体贴到画面边缘，可能不完整"
+            "detail": "鱼体贴到画面边缘，可能不完整"
           },
           {
             "t": 9.375,
             "reason": "geometry_blocked",
-            "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放; 鱼体贴到画面边缘，可能不完整"
+            "detail": "鱼体贴到画面边缘，可能不完整"
           },
           {
             "t": 9.625,
             "reason": "geometry_blocked",
-            "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放; 鱼体贴到画面边缘，可能不完整"
+            "detail": "鱼体贴到画面边缘，可能不完整"
           },
           {
             "t": 9.875,
@@ -4748,7 +4616,7 @@
         {
           "t": 8.375,
           "reason": "geometry_blocked",
-          "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放; 鱼体贴到画面边缘，可能不完整"
+          "detail": "鱼体贴到画面边缘，可能不完整"
         },
         {
           "t": 8.625,
@@ -4758,22 +4626,22 @@
         {
           "t": 8.875,
           "reason": "geometry_blocked",
-          "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放; 鱼体贴到画面边缘，可能不完整"
+          "detail": "鱼体贴到画面边缘，可能不完整"
         },
         {
           "t": 9.125,
           "reason": "geometry_blocked",
-          "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放; 鱼体贴到画面边缘，可能不完整"
+          "detail": "鱼体贴到画面边缘，可能不完整"
         },
         {
           "t": 9.375,
           "reason": "geometry_blocked",
-          "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放; 鱼体贴到画面边缘，可能不完整"
+          "detail": "鱼体贴到画面边缘，可能不完整"
         },
         {
           "t": 9.625,
           "reason": "geometry_blocked",
-          "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放; 鱼体贴到画面边缘，可能不完整"
+          "detail": "鱼体贴到画面边缘，可能不完整"
         },
         {
           "t": 9.875,
@@ -4804,7 +4672,7 @@
       }
     },
     {
-      "runId": "run-mxhrt2f8",
+      "runId": "run-mxieo53f",
       "entityId": "E13",
       "trackletIds": [
         "T30",
@@ -4845,6 +4713,7 @@
         "source": "none",
         "modelVersion": "unknown",
         "reason": "fishvis_head_missing",
+        "codProb": null,
         "topK": [],
         "domain": "fishvis",
         "generalCandidate": null,
@@ -4889,6 +4758,7 @@
             "source": "none",
             "modelVersion": "unknown",
             "reason": "fishvis_head_missing",
+            "codProb": null,
             "topK": [],
             "domain": "fishvis",
             "generalCandidate": null,
@@ -5081,7 +4951,7 @@
           {
             "t": 8.375,
             "reason": "geometry_blocked",
-            "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放; 鱼体贴到画面边缘，可能不完整"
+            "detail": "鱼体贴到画面边缘，可能不完整"
           },
           {
             "t": 8.625,
@@ -5091,17 +4961,17 @@
           {
             "t": 8.875,
             "reason": "geometry_blocked",
-            "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放; 鱼体贴到画面边缘，可能不完整"
+            "detail": "鱼体贴到画面边缘，可能不完整"
           },
           {
             "t": 9.125,
             "reason": "geometry_blocked",
-            "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放; 鱼体贴到画面边缘，可能不完整"
+            "detail": "鱼体贴到画面边缘，可能不完整"
           },
           {
             "t": 9.375,
             "reason": "geometry_blocked",
-            "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放; 鱼体贴到画面边缘，可能不完整"
+            "detail": "鱼体贴到画面边缘，可能不完整"
           },
           {
             "t": 9.625,
@@ -5271,7 +5141,7 @@
         {
           "t": 8.375,
           "reason": "geometry_blocked",
-          "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放; 鱼体贴到画面边缘，可能不完整"
+          "detail": "鱼体贴到画面边缘，可能不完整"
         },
         {
           "t": 8.625,
@@ -5281,17 +5151,17 @@
         {
           "t": 8.875,
           "reason": "geometry_blocked",
-          "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放; 鱼体贴到画面边缘，可能不完整"
+          "detail": "鱼体贴到画面边缘，可能不完整"
         },
         {
           "t": 9.125,
           "reason": "geometry_blocked",
-          "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放; 鱼体贴到画面边缘，可能不完整"
+          "detail": "鱼体贴到画面边缘，可能不完整"
         },
         {
           "t": 9.375,
           "reason": "geometry_blocked",
-          "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放; 鱼体贴到画面边缘，可能不完整"
+          "detail": "鱼体贴到画面边缘，可能不完整"
         },
         {
           "t": 9.625,
@@ -5327,7 +5197,7 @@
       }
     },
     {
-      "runId": "run-mxhrt2f8",
+      "runId": "run-mxieo53f",
       "entityId": "E14",
       "trackletIds": [
         "T34"
@@ -5367,6 +5237,7 @@
         "source": "none",
         "modelVersion": "unknown",
         "reason": "fishvis_head_missing",
+        "codProb": null,
         "topK": [],
         "domain": "fishvis",
         "generalCandidate": null,
@@ -5411,6 +5282,7 @@
             "source": "none",
             "modelVersion": "unknown",
             "reason": "fishvis_head_missing",
+            "codProb": null,
             "topK": [],
             "domain": "fishvis",
             "generalCandidate": null,
@@ -5535,12 +5407,12 @@
     "excludedTrackletCount": 0,
     "duplicateEntityCount": 0,
     "duplicateEntityIds": [],
-    "validSubtotalG": 2232.3984600024787,
+    "validSubtotalG": 2232.7119541120546,
     "experimentalSubtotalG": null,
     "tentativeEstimates": [],
     "tentativeEstimateCount": 0,
-    "subtotal": 2232.3984600024787,
-    "estimatedSubtotalG": 2232.3984600024787,
+    "subtotal": 2232.7119541120546,
+    "estimatedSubtotalG": 2232.7119541120546,
     "completeTotalG": null,
     "complete": null,
     "estimatedTotalG": null,
@@ -5565,7 +5437,7 @@
     "eligibleEntities": 13,
     "weighedEntities": 7,
     "experimentalEntities": 0,
-    "subtotalG": 2232.3984600024787,
+    "subtotalG": 2232.7119541120546,
     "unresolvedIds": 5
   },
   "summaryLegacy": {
@@ -5585,12 +5457,12 @@
     "excludedTrackletCount": 0,
     "duplicateEntityCount": 0,
     "duplicateEntityIds": [],
-    "validSubtotalG": 2232.3984600024787,
+    "validSubtotalG": 2232.7119541120546,
     "experimentalSubtotalG": null,
     "tentativeEstimates": [],
     "tentativeEstimateCount": 0,
-    "subtotal": 2232.3984600024787,
-    "estimatedSubtotalG": 2232.3984600024787,
+    "subtotal": 2232.7119541120546,
+    "estimatedSubtotalG": 2232.7119541120546,
     "completeTotalG": null,
     "complete": null,
     "estimatedTotalG": null,
@@ -5619,27 +5491,27 @@
     {
       "t": 0.375,
       "n": 10,
-      "valid": 6
+      "valid": 7
     },
     {
       "t": 0.625,
       "n": 11,
-      "valid": 4
+      "valid": 7
     },
     {
       "t": 0.875,
       "n": 11,
-      "valid": 5
+      "valid": 7
     },
     {
       "t": 1.125,
       "n": 12,
-      "valid": 6
+      "valid": 7
     },
     {
       "t": 1.375,
       "n": 12,
-      "valid": 5
+      "valid": 7
     },
     {
       "t": 1.625,
@@ -5649,7 +5521,7 @@
     {
       "t": 1.875,
       "n": 11,
-      "valid": 6
+      "valid": 7
     },
     {
       "t": 2.125,
@@ -5699,7 +5571,7 @@
     {
       "t": 4.375,
       "n": 12,
-      "valid": 4
+      "valid": 6
     },
     {
       "t": 4.625,
@@ -5719,7 +5591,7 @@
     {
       "t": 5.375,
       "n": 11,
-      "valid": 4
+      "valid": 6
     },
     {
       "t": 5.625,
@@ -5813,7 +5685,7 @@
     }
   ],
   "selected": {
-    "runId": "run-mxhrt2f8",
+    "runId": "run-mxieo53f",
     "entityId": "E8",
     "trackletIds": [
       "T25"
@@ -5835,11 +5707,11 @@
     },
     "species": {
       "scientificName": "Melanogrammus aeglefinus",
-      "source": "fishvis_head",
+      "source": "fishvis_head+cod_rechecker",
       "decision": "accepted",
-      "score": 0.9696828487108461,
-      "scoreMeaning": "raw_softmax",
-      "modelVersion": "fishvis-head-stage2-2026-12-10",
+      "score": 0.9738714316716046,
+      "scoreMeaning": "binary_rechecker_probability",
+      "modelVersion": "cod-haddock-rechecker-v2-2026-12-11",
       "reason": "accepted_fishvis_head"
     },
     "speciesDecision": {
@@ -5847,50 +5719,52 @@
       "commonName": "Haddock",
       "accepted": true,
       "decision": "accepted",
-      "score": 0.9696828487108461,
+      "score": 0.9738714316716046,
       "threshold": 0.7319765886287626,
-      "scoreMeaning": "raw_softmax",
-      "source": "fishvis_head",
-      "modelVersion": "fishvis-head-stage2-2026-12-10",
+      "scoreMeaning": "binary_rechecker_probability",
+      "source": "fishvis_head+cod_rechecker",
+      "modelVersion": "cod-haddock-rechecker-v2-2026-12-11",
       "reason": "accepted_fishvis_head",
+      "codProb": 0.00009481809635869858,
       "topK": [
         {
-          "scientificName": "Merlangius merlangus",
+          "scientificName": "Caranx crysos",
           "commonName": null,
-          "prob": 0.031120901306470234
-        },
-        {
-          "scientificName": "Pollachius virens",
-          "commonName": null,
-          "prob": 0.025595261404911678
+          "prob": 0.02997941089173158
         },
         {
           "scientificName": "Seriola dumerili",
           "commonName": null,
-          "prob": 0.023565410325924557
+          "prob": 0.02709777404864629
         },
         {
           "scientificName": "Pomatomus saltatrix",
           "commonName": null,
-          "prob": 0.022583058724800747
+          "prob": 0.02547853874663512
         },
         {
-          "scientificName": "Caranx crysos",
+          "scientificName": "Merlangius merlangus",
           "commonName": null,
-          "prob": 0.02042911822597186
+          "prob": 0.019773780989150207
+        },
+        {
+          "scientificName": "Pollachius virens",
+          "commonName": null,
+          "prob": 0.014238541945815086
         }
       ],
       "domain": "fishvis",
       "generalCandidate": {
-        "scientificName": "Merlangius merlangus",
+        "scientificName": "Caranx crysos",
         "accepted": false,
-        "score": 0.031120901306470234
+        "score": 0.02997941089173158
       },
       "fishvisCandidate": {
         "scientificName": "Melanogrammus aeglefinus",
         "accepted": true,
-        "score": 0.9696828487108461,
-        "rechecker": null
+        "score": 0.9738714316716046,
+        "codProb": 0.00009481809635869858,
+        "rechecker": "haddock"
       }
     },
     "length": {
@@ -5940,9 +5814,7 @@
       "reasons": []
     },
     "measurements": [
-      241.47518509998426,
-      244.27008261902904,
-      244.95876782901703
+      244.27008261902904
     ],
     "observations": 40,
     "blockedFrames": 25,
@@ -5997,14 +5869,12 @@
         9.875
       ],
       "measurementFrameTimes": [
-        6.875,
-        8.875,
-        9.875
+        8.875
       ],
       "speciesFrameTimes": [
-        6.375,
         6.875,
-        7.375
+        7.625,
+        7.875
       ],
       "rejectedFrames": [
         {

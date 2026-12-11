@@ -1,7 +1,7 @@
 {
   "schemaVersion": "phase1-metrics-v1",
-  "generatedAt": "2026-12-10T16:29:04.508Z",
-  "runId": "run-mxhrt2f8",
+  "generatedAt": "2026-12-11T03:08:14.306Z",
+  "runId": "run-mxieo53f",
   "video": "fishvis-upload-test-840-919",
   "inputSha256": "sha256:31eb2e0c4d3e5641d89fc226e94affbca92c6c08778a075ec75435304aab8e61",
   "runVersion": "phase1-core-2026-12-10",
@@ -183,19 +183,19 @@
     "runtime": {
       "metric": "runtime",
       "scope": "local headless Chrome, 40 frames, 10 s clip, same page session",
-      "coldStartSec": 97.4,
-      "runSec": 86.9,
-      "perFrameSec": 2.1725000000000003,
+      "coldStartSec": 44.9,
+      "runSec": 35.3,
+      "perFrameSec": 0.8825,
       "targetSec": 60,
       "breakdownMs": {
         "modelLoadMs": 0,
-        "decodeMs": 15728,
-        "detectMs": 19227,
-        "scaleMs": 29,
-        "trackMs": 5,
-        "classifyMs": 19273,
-        "segmentMs": 32184,
-        "measureMs": 58,
+        "decodeMs": 5423,
+        "detectMs": 11973,
+        "scaleMs": 11,
+        "trackMs": 4,
+        "classifyMs": 11304,
+        "segmentMs": 6219,
+        "measureMs": 16,
         "aggregateMs": 0
       },
       "note": "First analysis loads models; the second analysis in the same page session is the hot-run number."
@@ -224,7 +224,7 @@
     "experimentalWeights": 0,
     "pendingWeights": 6,
     "supersededTracklets": 0,
-    "validSubtotalG": 2232.3984600024787,
+    "validSubtotalG": 2232.7119541120546,
     "completeTotalG": null,
     "completeReasons": [
       "tentative_identities_present",

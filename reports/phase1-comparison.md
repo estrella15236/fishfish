@@ -1,7 +1,7 @@
 # 阶段一 基线 vs 保留配置
 
-生成时间：2026-12-10T16:31:27.585167+00:00  
-代码：`phase1/core@78fe9d26dbd00ad8c9e00c2933ce501877ecb860`（dirty=True）  
+生成时间：2026-12-11T03:11:04.888165+00:00  
+代码：`phase1/core@e1e2b375038e82d281e7bff68dd24f06afbc2049`（dirty=True）  
 Bundle：`phase1-core-2026-12-10`
 
 ## 汇总
@@ -15,14 +15,14 @@ Bundle：`phase1-core-2026-12-10`
 | 自动接受覆盖率 | 53.8% | 53.8% |
 | 有效重量个体 | 7 | 7 |
 | 有效重量覆盖率 | 53.8% | 53.8% |
-| 有效重量小计 | 2234.1 g | 2232.4 g |
+| 有效重量小计 | 2234.1 g | 2232.7 g |
 | 完整批次总重 | null | null |
-| 逐鱼测量帧（中位） | 1 | 3 |
+| 逐鱼测量帧（中位） | 1 | 1 |
 | 区间元数据 | 无 | method/coverage/split/version |
 | 证据 bestFrameTime | lastSeenSec（错误） | 真实有效帧 |
 | 分辨率尺度 | 固定 mm/px | 参考分辨率换算 |
 | 鱼种决定入口 | 各页面分别读取 | 单一 decision entry |
-| 运行耗时（热） | 182.262 s（基线未分离冷热） | 86.9 s |
+| 运行耗时（热） | 182.262 s（基线未分离冷热） | 35.3 s |
 
 
 ## 正确性修复
@@ -55,23 +55,23 @@ Bundle：`phase1-core-2026-12-10`
 - 本片段无逐鱼实称，重量误差只能引用独立的 Killifish 17 尾评估；批次总重误差不可计算。
 - 多帧选择/聚合比较被数据限制：缓存独立 logits 每个体仅 1 帧；当前 3/5 帧策略仍是部署选择，尚无独立验证。需按个体导出 >=5 帧 crop/logits 后重跑比较。
 - 温度校准候选 T=1.420000000000001：val NLL 0.8685→0.8176，但 test NLL 0.3735→0.3824、ECE 0.0279→0.0495，未通过独立集，保留 T=1。
-- cod/haddock 双向门槛候选：val 选的 cod=0.348476, haddock=0.032057，test cod recall 91.2%、haddock recall 91.3%；但回归片段 E6（真值 Haddock，cod p=0.738781850834023）会被低门槛接受为 cod，产生错误鱼种重量，因此不启用，保留 0.9。
-- 运行耗时：首次 97.4 s，同会话热运行 86.9 s，目标 60 s。热运行分解（ms）：modelLoadMs=0，decodeMs=15728，detectMs=19227，scaleMs=29，trackMs=5，classifyMs=19273，segmentMs=32184，measureMs=58，aggregateMs=0；分割占最大头，下一轮优化分割缓存/批处理。
+- cod/haddock 双向门槛候选：val 选的 cod=0.348476, haddock=0.032057，test cod recall 91.2%、haddock recall 91.3%；但回归片段 E6（真值 Haddock，cod p=0.6140331635483549）会被低门槛接受为 cod，产生错误鱼种重量，因此不启用，保留 0.9。
+- 运行耗时：首次 44.9 s，同会话热运行 35.3 s，目标 60 s。热运行分解（ms）：modelLoadMs=0，decodeMs=5423，detectMs=11973，scaleMs=11，trackMs=4，classifyMs=11304，segmentMs=6219，measureMs=16，aggregateMs=0；分割占最大头，下一轮优化分割缓存/批处理。
 
 ## 逐鱼 13 对象
 
 | 实体 | 官方对象 | 真值鱼种 | 预测 | 接受 | 身份 | 长度mm | 重量g | 重量状态 | 原因 |
 |---|---|---|---|---|---|---|---|---|---|
-| E1 | 21 | Melanogrammus aeglefinus | — | 否 | confirmed | — | — | blocked | geometry_blocked |
-| E2 | 23 | Gadus morhua | Gadus morhua | 是 | confirmed | 295.2 | 227.9 | valid | — |
+| E1 | 22 | Melanogrammus aeglefinus | — | 否 | confirmed | — | — | blocked | geometry_blocked |
+| E2 | 23 | Gadus morhua | Gadus morhua | 是 | confirmed | 295.7 | 229.1 | valid | — |
 | E3 | 25 | Melanogrammus aeglefinus | Melanogrammus aeglefinus | 是 | confirmed | 338.6 | 340.2 | valid | — |
-| E4 | 29 | Gadus morhua | Gadus morhua | 是 | confirmed | 341.8 | 358.2 | valid | — |
+| E4 | 29 | Gadus morhua | Gadus morhua | 是 | confirmed | 341.6 | 357.3 | valid | — |
 | E5 | 27 | Gadus morhua | Gadus morhua | 是 | confirmed | 279.2 | 192.0 | valid | — |
 | E6 | 26 | Melanogrammus aeglefinus | Gadus morhua | 否 | confirmed | 328.3 | — | unavailable | species_not_accepted |
-| E7 | 22 | Melanogrammus aeglefinus | — | 否 | confirmed | — | — | blocked | geometry_blocked |
+| E7 | 21 | Melanogrammus aeglefinus | — | 否 | confirmed | — | — | blocked | geometry_blocked |
 | E8 | 30 | Melanogrammus aeglefinus | Melanogrammus aeglefinus | 是 | confirmed | 244.3 | 124.4 | valid | — |
 | E9 | 28 | Melanogrammus aeglefinus | Melanogrammus aeglefinus | 是 | confirmed | 332.2 | 320.7 | valid | — |
 | E11 | 24 | Gadus morhua | Gadus morhua | 是 | confirmed | 418.7 | 669.0 | valid | — |
-| E12 | 31 | Melanogrammus aeglefinus | — | 否 | confirmed | — | — | blocked | geometry_blocked |
-| E13 | 32 | Melanogrammus aeglefinus | — | 否 | confirmed | — | — | blocked | geometry_blocked |
-| E14 | 35 | Gadus morhua | — | 否 | tentative | — | — | blocked | geometry_blocked |
+| E12 | 35 | Gadus morhua | — | 否 | confirmed | — | — | blocked | geometry_blocked |
+| E13 | 31 | Melanogrammus aeglefinus | — | 否 | confirmed | — | — | blocked | geometry_blocked |
+| E14 | 32 | Melanogrammus aeglefinus | — | 否 | tentative | — | — | blocked | geometry_blocked |

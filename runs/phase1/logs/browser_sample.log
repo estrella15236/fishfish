@@ -11,7 +11,7 @@ P1_B10_no_page_errors PASS
 P1_B11_current_frame_same_decision PASS 
 {
   "allPassed": true,
-  "elapsedSec": 119.6,
+  "elapsedSec": 56.7,
   "summary": {
     "frames": 40,
     "entities": 18,
@@ -29,12 +29,12 @@ P1_B11_current_frame_same_decision PASS
     "excludedTrackletCount": 0,
     "duplicateEntityCount": 0,
     "duplicateEntityIds": [],
-    "validSubtotalG": 851.9058725370153,
+    "validSubtotalG": 906.9783197441218,
     "experimentalSubtotalG": null,
     "tentativeEstimates": [],
     "tentativeEstimateCount": 0,
-    "subtotal": 851.9058725370153,
-    "estimatedSubtotalG": 851.9058725370153,
+    "subtotal": 906.9783197441218,
+    "estimatedSubtotalG": 906.9783197441218,
     "completeTotalG": null,
     "complete": null,
     "estimatedTotalG": null,

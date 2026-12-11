@@ -1,0 +1,35 @@
+{
+  "trainN": 199,
+  "valN": 22,
+  "testN": 275,
+  "selected": {
+    "C": 0.3,
+    "threshold": 0.8736231155778895,
+    "val": {
+      "threshold": 0.8736231155778895,
+      "codAccepted": 4,
+      "codRecall": 0.6666666666666666,
+      "precision": 1.0,
+      "haddockAccepted": 16,
+      "falseCod": 0
+    }
+  },
+  "testOnce": {
+    "threshold": 0.8736231155778895,
+    "codAccepted": 51,
+    "codRecall": 0.8947368421052632,
+    "precision": 0.9444444444444444,
+    "haddockAccepted": 215,
+    "falseCod": 3
+  },
+  "deployedRecheckerTest": {
+    "threshold": 0.9,
+    "codAccepted": 52,
+    "codRecall": 0.9122807017543859,
+    "precision": 0.9454545454545454,
+    "haddockAccepted": 215,
+    "falseCod": 3
+  },
+  "changed": false,
+  "note": "Candidates selected on val only; test reported once. This head is not deployed in phase 2A."
+}

@@ -234,12 +234,12 @@
         "excludedTrackletCount": 0,
         "duplicateEntityCount": 0,
         "duplicateEntityIds": [],
-        "validSubtotalG": 2232.3984600024787,
+        "validSubtotalG": 2232.7119541120546,
         "experimentalSubtotalG": null,
         "tentativeEstimates": [],
         "tentativeEstimateCount": 0,
-        "subtotal": 2232.3984600024787,
-        "estimatedSubtotalG": 2232.3984600024787,
+        "subtotal": 2232.7119541120546,
+        "estimatedSubtotalG": 2232.7119541120546,
         "completeTotalG": null,
         "complete": null,
         "estimatedTotalG": null,
@@ -407,24 +407,24 @@
     },
     {
       "id": "C18_runtime_target",
-      "status": "warn",
-      "detail": "hot browser run 86.9 s vs 60 s target (same page session)",
+      "status": "pass",
+      "detail": "hot browser run 35.3 s vs 60 s target (same page session)",
       "evidence": {
         "metric": "runtime",
         "scope": "local headless Chrome, 40 frames, 10 s clip, same page session",
-        "coldStartSec": 97.4,
-        "runSec": 86.9,
-        "perFrameSec": 2.1725000000000003,
+        "coldStartSec": 44.9,
+        "runSec": 35.3,
+        "perFrameSec": 0.8825,
         "targetSec": 60,
         "breakdownMs": {
           "modelLoadMs": 0,
-          "decodeMs": 15728,
-          "detectMs": 19227,
-          "scaleMs": 29,
-          "trackMs": 5,
-          "classifyMs": 19273,
-          "segmentMs": 32184,
-          "measureMs": 58,
+          "decodeMs": 5423,
+          "detectMs": 11973,
+          "scaleMs": 11,
+          "trackMs": 4,
+          "classifyMs": 11304,
+          "segmentMs": 6219,
+          "measureMs": 16,
           "aggregateMs": 0
         },
         "note": "First analysis loads models; the second analysis in the same page session is the hot-run number."
@@ -436,7 +436,7 @@
       "detail": "capture manifest, ground truth and weight dataset checked",
       "evidence": {
         "ok": true,
-        "checkedAt": "2026-12-10T16:31:19.681110+00:00",
+        "checkedAt": "2026-12-11T03:11:04.490516+00:00",
         "manifestEntries": [
           {
             "videoId": "fishvis-b02-840-10s",
@@ -578,7 +578,7 @@
         "candidateRegressionFailures": [
           {
             "entity": "E6",
-            "codProbability": 0.738781850834023,
+            "codProbability": 0.6140331635483549,
             "predicted": "Gadus morhua"
           }
         ]
@@ -613,8 +613,8 @@
     }
   ],
   "summary": {
-    "pass": 21,
-    "warn": 5,
+    "pass": 22,
+    "warn": 4,
     "fail": 0
   },
   "allCorrectnessChecksPass": true,
@@ -622,7 +622,6 @@
     "C15_accepted_precision_ci",
     "C16_coverage_target",
     "C17_weight_coverage_target",
-    "C18_runtime_target",
     "C22_frame_selection_comparison"
   ]
 }

@@ -1,11 +1,11 @@
 {
   "phase": "coverage",
-  "finishedAt": "2026-12-10T16:31:20.403976+00:00",
+  "finishedAt": "2026-12-11T03:11:06.279509+00:00",
   "codeVersion": {
-    "commit": "78fe9d26dbd00ad8c9e00c2933ce501877ecb860",
+    "commit": "e1e2b375038e82d281e7bff68dd24f06afbc2049",
     "branch": "phase1/core",
     "dirty": true,
-    "digest": "ebf6eb654ac09de0b85ceab5a47809d7881eea5f5f0899cf87b7550fce2a8710"
+    "digest": "8943506f1e15af5ee5cf6553fe2157f1f6ede68861a944e2b51ad8411487d732"
   },
   "done": [
     "baseline",
@@ -22,7 +22,13 @@
     "metrics",
     "model_config",
     "parity",
-    "phase2_coverage",
+    "phase2_a_new",
+    "phase2_cod_head",
+    "phase2_diagnostic",
+    "phase2_evaluate",
+    "phase2_prepare",
+    "phase2_report",
+    "phase2_run41",
     "report",
     "resolution",
     "units"
@@ -33,13 +39,15 @@
     "browser_sample",
     "browser_upload",
     "calibration",
-    "cod_twoway",
     "data_manifest",
     "frame_selection",
     "gen_species_support",
     "interval",
     "metrics",
     "parity",
+    "phase2_diagnostic",
+    "phase2_evaluate",
+    "phase2_run41",
     "resolution",
     "units",
     "update_model_manifest"

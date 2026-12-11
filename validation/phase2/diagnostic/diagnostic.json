@@ -1,0 +1,1032 @@
+{
+  "method": "official-box diagnostic at 0% and 4% crop margin; deployed segmentation and length ratio",
+  "rows": [
+    {
+      "objectId": "31",
+      "truthSpecies": "Haddock",
+      "truthLengthMm": 285.0,
+      "sourceFrame": 918,
+      "box": [
+        4.65,
+        263.92,
+        153.05,
+        352.93
+      ],
+      "full10px": false,
+      "officialIoU": 1.0,
+      "diagnosticMargin0": {
+        "commonName": "Haddock",
+        "scientificName": "Melanogrammus aeglefinus",
+        "headProb": 0.9859108274479705,
+        "codProb": 4.4610569825958025e-06,
+        "accepted": true,
+        "reason": "accepted_fishvis_head"
+      },
+      "diagnosticMargin4": {
+        "commonName": "Haddock",
+        "scientificName": "Melanogrammus aeglefinus",
+        "headProb": 0.9879193969329071,
+        "codProb": 6.174353776496505e-05,
+        "accepted": true,
+        "reason": "accepted_fishvis_head"
+      },
+      "segFeretPx": 186.38937377929688,
+      "segLengthMm": 293.37162280863237,
+      "lengthErrorMm": 8.371622808632367,
+      "automatic": {
+        "entity": "E18",
+        "predicted": "Melanogrammus aeglefinus",
+        "accepted": true,
+        "weightG": 309.40901499302316,
+        "weightStatus": "valid",
+        "bestSourceFrame": 1062,
+        "reasons": [],
+        "autoLengthMm": 328.3533090330584
+      }
+    },
+    {
+      "objectId": "31",
+      "truthSpecies": "Haddock",
+      "truthLengthMm": 285.0,
+      "sourceFrame": 919,
+      "box": [
+        4.68,
+        263.92,
+        155.07,
+        352.93
+      ],
+      "full10px": false,
+      "officialIoU": 1.0,
+      "diagnosticMargin0": {
+        "commonName": "Haddock",
+        "scientificName": "Melanogrammus aeglefinus",
+        "headProb": 0.9905531001668532,
+        "codProb": 2.189656084540285e-06,
+        "accepted": true,
+        "reason": "accepted_fishvis_head"
+      },
+      "diagnosticMargin4": {
+        "commonName": "Haddock",
+        "scientificName": "Melanogrammus aeglefinus",
+        "headProb": 0.9876342844342363,
+        "codProb": 4.536508587108869e-05,
+        "accepted": true,
+        "reason": "accepted_fishvis_head"
+      },
+      "segFeretPx": 188.0452117919922,
+      "segLengthMm": 295.97786518738434,
+      "lengthErrorMm": 10.977865187384339,
+      "automatic": {
+        "entity": "E18",
+        "predicted": "Melanogrammus aeglefinus",
+        "accepted": true,
+        "weightG": 309.40901499302316,
+        "weightStatus": "valid",
+        "bestSourceFrame": 1062,
+        "reasons": [],
+        "autoLengthMm": 328.3533090330584
+      }
+    },
+    {
+      "objectId": "31",
+      "truthSpecies": "Haddock",
+      "truthLengthMm": 285.0,
+      "sourceFrame": 923,
+      "box": [
+        10.75,
+        263.92,
+        163.14,
+        352.93
+      ],
+      "full10px": true,
+      "officialIoU": 1.0,
+      "diagnosticMargin0": {
+        "commonName": "Haddock",
+        "scientificName": "Melanogrammus aeglefinus",
+        "headProb": 0.99643309449478,
+        "codProb": 7.177001567017786e-07,
+        "accepted": true,
+        "reason": "accepted_fishvis_head"
+      },
+      "diagnosticMargin4": {
+        "commonName": "Haddock",
+        "scientificName": "Melanogrammus aeglefinus",
+        "headProb": 0.9432080152106618,
+        "codProb": 0.0011668661048796713,
+        "accepted": true,
+        "reason": "accepted_fishvis_head"
+      },
+      "segFeretPx": 194.733154296875,
+      "segLengthMm": 306.50449825731226,
+      "lengthErrorMm": 21.504498257312264,
+      "automatic": {
+        "entity": "E18",
+        "predicted": "Melanogrammus aeglefinus",
+        "accepted": true,
+        "weightG": 309.40901499302316,
+        "weightStatus": "valid",
+        "bestSourceFrame": 1062,
+        "reasons": [],
+        "autoLengthMm": 328.3533090330584
+      }
+    },
+    {
+      "objectId": "31",
+      "truthSpecies": "Haddock",
+      "truthLengthMm": 285.0,
+      "sourceFrame": 927,
+      "box": [
+        17.83,
+        263.92,
+        172.21,
+        352.93
+      ],
+      "full10px": true,
+      "officialIoU": 1.0,
+      "diagnosticMargin0": {
+        "commonName": "Haddock",
+        "scientificName": "Melanogrammus aeglefinus",
+        "headProb": 0.998238432873255,
+        "codProb": 3.3630641158675057e-06,
+        "accepted": true,
+        "reason": "accepted_fishvis_head"
+      },
+      "diagnosticMargin4": {
+        "commonName": "Haddock",
+        "scientificName": "Melanogrammus aeglefinus",
+        "headProb": 0.9956585565629881,
+        "codProb": 0.00010602418305312782,
+        "accepted": true,
+        "reason": "accepted_fishvis_head"
+      },
+      "segFeretPx": 175.8237762451172,
+      "segLengthMm": 276.7416699755086,
+      "lengthErrorMm": -8.258330024491386,
+      "automatic": {
+        "entity": "E18",
+        "predicted": "Melanogrammus aeglefinus",
+        "accepted": true,
+        "weightG": 309.40901499302316,
+        "weightStatus": "valid",
+        "bestSourceFrame": 1062,
+        "reasons": [],
+        "autoLengthMm": 328.3533090330584
+      }
+    },
+    {
+      "objectId": "31",
+      "truthSpecies": "Haddock",
+      "truthLengthMm": 285.0,
+      "sourceFrame": 931,
+      "box": [
+        26.9,
+        263.92,
+        180.28,
+        352.93
+      ],
+      "full10px": true,
+      "officialIoU": 1.0,
+      "diagnosticMargin0": {
+        "commonName": "Haddock",
+        "scientificName": "Melanogrammus aeglefinus",
+        "headProb": 0.9985932052933688,
+        "codProb": 1.2746146006656224e-07,
+        "accepted": true,
+        "reason": "accepted_fishvis_head"
+      },
+      "diagnosticMargin4": {
+        "commonName": "Haddock",
+        "scientificName": "Melanogrammus aeglefinus",
+        "headProb": 0.9947359339942293,
+        "codProb": 0.00010058978413297357,
+        "accepted": true,
+        "reason": "accepted_fishvis_head"
+      },
+      "segFeretPx": 195.57606506347656,
+      "segLengthMm": 307.8312160549351,
+      "lengthErrorMm": 22.831216054935112,
+      "automatic": {
+        "entity": "E18",
+        "predicted": "Melanogrammus aeglefinus",
+        "accepted": true,
+        "weightG": 309.40901499302316,
+        "weightStatus": "valid",
+        "bestSourceFrame": 1062,
+        "reasons": [],
+        "autoLengthMm": 328.3533090330584
+      }
+    },
+    {
+      "objectId": "31",
+      "truthSpecies": "Haddock",
+      "truthLengthMm": 285.0,
+      "sourceFrame": 935,
+      "box": [
+        34.97,
+        263.92,
+        188.35,
+        352.93
+      ],
+      "full10px": true,
+      "officialIoU": 1.0,
+      "diagnosticMargin0": {
+        "commonName": "Haddock",
+        "scientificName": "Melanogrammus aeglefinus",
+        "headProb": 0.9985349399215948,
+        "codProb": 3.6352648550650594e-07,
+        "accepted": true,
+        "reason": "accepted_fishvis_head"
+      },
+      "diagnosticMargin4": {
+        "commonName": "Haddock",
+        "scientificName": "Melanogrammus aeglefinus",
+        "headProb": 0.9717413688502206,
+        "codProb": 0.00035167694309217476,
+        "accepted": true,
+        "reason": "accepted_fishvis_head"
+      },
+      "segFeretPx": 176.2384796142578,
+      "segLengthMm": 277.39440139426995,
+      "lengthErrorMm": -7.6055986057300515,
+      "automatic": {
+        "entity": "E18",
+        "predicted": "Melanogrammus aeglefinus",
+        "accepted": true,
+        "weightG": 309.40901499302316,
+        "weightStatus": "valid",
+        "bestSourceFrame": 1062,
+        "reasons": [],
+        "autoLengthMm": 328.3533090330584
+      }
+    },
+    {
+      "objectId": "31",
+      "truthSpecies": "Haddock",
+      "truthLengthMm": 285.0,
+      "sourceFrame": 939,
+      "box": [
+        44.04,
+        262.92,
+        197.42,
+        352.93
+      ],
+      "full10px": true,
+      "officialIoU": 1.0,
+      "diagnosticMargin0": {
+        "commonName": "Haddock",
+        "scientificName": "Melanogrammus aeglefinus",
+        "headProb": 0.9981688902755053,
+        "codProb": 1.2789972230629892e-07,
+        "accepted": true,
+        "reason": "accepted_fishvis_head"
+      },
+      "diagnosticMargin4": {
+        "commonName": "Haddock",
+        "scientificName": "Melanogrammus aeglefinus",
+        "headProb": 0.9265885036139981,
+        "codProb": 0.0014859180145245631,
+        "accepted": true,
+        "reason": "accepted_fishvis_head"
+      },
+      "segFeretPx": 201.18896484375,
+      "segLengthMm": 316.665762165653,
+      "lengthErrorMm": 31.665762165653007,
+      "automatic": {
+        "entity": "E18",
+        "predicted": "Melanogrammus aeglefinus",
+        "accepted": true,
+        "weightG": 309.40901499302316,
+        "weightStatus": "valid",
+        "bestSourceFrame": 1062,
+        "reasons": [],
+        "autoLengthMm": 328.3533090330584
+      }
+    },
+    {
+      "objectId": "31",
+      "truthSpecies": "Haddock",
+      "truthLengthMm": 285.0,
+      "sourceFrame": 1034,
+      "box": [
+        243.85,
+        262.92,
+        400.21,
+        353.92
+      ],
+      "full10px": true,
+      "officialIoU": 1.0,
+      "diagnosticMargin0": {
+        "commonName": "Haddock",
+        "scientificName": "Melanogrammus aeglefinus",
+        "headProb": 0.9847927598505669,
+        "codProb": 2.6046522848445597e-05,
+        "accepted": true,
+        "reason": "accepted_fishvis_head"
+      },
+      "diagnosticMargin4": {
+        "commonName": "Haddock",
+        "scientificName": "Melanogrammus aeglefinus",
+        "headProb": 0.9857276909948993,
+        "codProb": 0.00012106326400508776,
+        "accepted": true,
+        "reason": "accepted_fishvis_head"
+      },
+      "segFeretPx": 205.6428985595703,
+      "segLengthMm": 323.67612834478666,
+      "lengthErrorMm": 38.67612834478666,
+      "automatic": {
+        "entity": "E18",
+        "predicted": "Melanogrammus aeglefinus",
+        "accepted": true,
+        "weightG": 309.40901499302316,
+        "weightStatus": "valid",
+        "bestSourceFrame": 1062,
+        "reasons": [],
+        "autoLengthMm": 328.3533090330584
+      }
+    },
+    {
+      "objectId": "31",
+      "truthSpecies": "Haddock",
+      "truthLengthMm": 285.0,
+      "sourceFrame": 1062,
+      "box": [
+        302.61,
+        263.92,
+        458.98,
+        353.92
+      ],
+      "full10px": true,
+      "officialIoU": 1.0,
+      "diagnosticMargin0": {
+        "commonName": "Haddock",
+        "scientificName": "Melanogrammus aeglefinus",
+        "headProb": 0.9919245199406903,
+        "codProb": 4.566161121038575e-07,
+        "accepted": true,
+        "reason": "accepted_fishvis_head"
+      },
+      "diagnosticMargin4": {
+        "commonName": "Haddock",
+        "scientificName": "Melanogrammus aeglefinus",
+        "headProb": 0.9857442983600812,
+        "codProb": 1.9178295356211576e-05,
+        "accepted": true,
+        "reason": "accepted_fishvis_head"
+      },
+      "segFeretPx": 172.2353057861328,
+      "segLengthMm": 271.09351857821036,
+      "lengthErrorMm": -13.906481421789636,
+      "automatic": {
+        "entity": "E18",
+        "predicted": "Melanogrammus aeglefinus",
+        "accepted": true,
+        "weightG": 309.40901499302316,
+        "weightStatus": "valid",
+        "bestSourceFrame": 1062,
+        "reasons": [],
+        "autoLengthMm": 328.3533090330584
+      }
+    },
+    {
+      "objectId": "31",
+      "truthSpecies": "Haddock",
+      "truthLengthMm": 285.0,
+      "sourceFrame": 1082,
+      "box": [
+        347.43,
+        262.92,
+        504.79,
+        353.92
+      ],
+      "full10px": true,
+      "officialIoU": 1.0,
+      "diagnosticMargin0": {
+        "commonName": "Haddock",
+        "scientificName": "Melanogrammus aeglefinus",
+        "headProb": 0.9973151951456598,
+        "codProb": 7.093437359860448e-07,
+        "accepted": true,
+        "reason": "accepted_fishvis_head"
+      },
+      "diagnosticMargin4": {
+        "commonName": "Haddock",
+        "scientificName": "Melanogrammus aeglefinus",
+        "headProb": 0.9718684927647494,
+        "codProb": 4.4230598190310134e-05,
+        "accepted": true,
+        "reason": "accepted_fishvis_head"
+      },
+      "segFeretPx": 205.11947631835938,
+      "segLengthMm": 322.85227648454054,
+      "lengthErrorMm": 37.85227648454054,
+      "automatic": {
+        "entity": "E18",
+        "predicted": "Melanogrammus aeglefinus",
+        "accepted": true,
+        "weightG": 309.40901499302316,
+        "weightStatus": "valid",
+        "bestSourceFrame": 1062,
+        "reasons": [],
+        "autoLengthMm": 328.3533090330584
+      }
+    },
+    {
+      "objectId": "26",
+      "truthSpecies": "Haddock",
+      "truthLengthMm": 326.0,
+      "sourceFrame": 870,
+      "box": [
+        303.61,
+        183.92,
+        378.3,
+        384.92
+      ],
+      "full10px": true,
+      "officialIoU": 1.0,
+      "diagnosticMargin0": {
+        "commonName": "Atlantic cod",
+        "scientificName": "Gadus morhua",
+        "headProb": 0.49146260750567194,
+        "codProb": 0.5809698737996447,
+        "accepted": false,
+        "reason": "rejected_cod_rechecker"
+      },
+      "diagnosticMargin4": {
+        "commonName": "Atlantic cod",
+        "scientificName": "Gadus morhua",
+        "headProb": 0.9498258296521626,
+        "codProb": 0.9739938122810512,
+        "accepted": true,
+        "reason": "accepted_cod_rechecker"
+      },
+      "segFeretPx": 207.85812377929688,
+      "segLengthMm": 327.16283042667317,
+      "lengthErrorMm": 1.1628304266731675,
+      "automatic": {
+        "entity": "E5",
+        "predicted": "Gadus morhua",
+        "accepted": false,
+        "weightG": null,
+        "weightStatus": "unavailable",
+        "bestSourceFrame": 814,
+        "reasons": [
+          "species_not_accepted"
+        ],
+        "autoLengthMm": 325.6334311266578
+      }
+    },
+    {
+      "objectId": "26",
+      "truthSpecies": "Haddock",
+      "truthLengthMm": 326.0,
+      "sourceFrame": 880,
+      "box": [
+        320.54,
+        183.92,
+        397.23,
+        385.92
+      ],
+      "full10px": true,
+      "officialIoU": 1.0,
+      "diagnosticMargin0": {
+        "commonName": "Atlantic cod",
+        "scientificName": "Gadus morhua",
+        "headProb": 0.8014448790258321,
+        "codProb": 0.8495398110050679,
+        "accepted": false,
+        "reason": "rejected_cod_rechecker"
+      },
+      "diagnosticMargin4": {
+        "commonName": "Atlantic cod",
+        "scientificName": "Gadus morhua",
+        "headProb": 0.9546145056938831,
+        "codProb": 0.9406687198090964,
+        "accepted": true,
+        "reason": "accepted_cod_rechecker"
+      },
+      "segFeretPx": 208.3386688232422,
+      "segLengthMm": 327.9191947864881,
+      "lengthErrorMm": 1.9191947864881058,
+      "automatic": {
+        "entity": "E5",
+        "predicted": "Gadus morhua",
+        "accepted": false,
+        "weightG": null,
+        "weightStatus": "unavailable",
+        "bestSourceFrame": 814,
+        "reasons": [
+          "species_not_accepted"
+        ],
+        "autoLengthMm": 325.6334311266578
+      }
+    },
+    {
+      "objectId": "26",
+      "truthSpecies": "Haddock",
+      "truthLengthMm": 326.0,
+      "sourceFrame": 890,
+      "box": [
+        341.45,
+        182.93,
+        419.14,
+        385.92
+      ],
+      "full10px": true,
+      "officialIoU": 1.0,
+      "diagnosticMargin0": {
+        "commonName": "Atlantic cod",
+        "scientificName": "Gadus morhua",
+        "headProb": 0.7493944625515786,
+        "codProb": 0.642627944889841,
+        "accepted": false,
+        "reason": "rejected_cod_rechecker"
+      },
+      "diagnosticMargin4": {
+        "commonName": "Atlantic cod",
+        "scientificName": "Gadus morhua",
+        "headProb": 0.5430069314561493,
+        "codProb": 0.27406984581933047,
+        "accepted": false,
+        "reason": "rejected_cod_rechecker"
+      },
+      "segFeretPx": 208.830078125,
+      "segLengthMm": 328.69265918199943,
+      "lengthErrorMm": 2.6926591819994314,
+      "automatic": {
+        "entity": "E5",
+        "predicted": "Gadus morhua",
+        "accepted": false,
+        "weightG": null,
+        "weightStatus": "unavailable",
+        "bestSourceFrame": 814,
+        "reasons": [
+          "species_not_accepted"
+        ],
+        "autoLengthMm": 325.6334311266578
+      }
+    },
+    {
+      "objectId": "26",
+      "truthSpecies": "Haddock",
+      "truthLengthMm": 326.0,
+      "sourceFrame": 900,
+      "box": [
+        362.37,
+        182.93,
+        439.06,
+        385.92
+      ],
+      "full10px": true,
+      "officialIoU": 1.0,
+      "diagnosticMargin0": {
+        "commonName": "Haddock",
+        "scientificName": "Melanogrammus aeglefinus",
+        "headProb": 0.6292053767819978,
+        "codProb": 0.1480516991446372,
+        "accepted": false,
+        "reason": "fishvis_below_threshold"
+      },
+      "diagnosticMargin4": {
+        "commonName": "Atlantic cod",
+        "scientificName": "Gadus morhua",
+        "headProb": 0.5553914157055622,
+        "codProb": 0.1304507683832685,
+        "accepted": false,
+        "reason": "rejected_cod_rechecker"
+      },
+      "segFeretPx": 209.0669708251953,
+      "segLengthMm": 329.06552161765586,
+      "lengthErrorMm": 3.065521617655861,
+      "automatic": {
+        "entity": "E5",
+        "predicted": "Gadus morhua",
+        "accepted": false,
+        "weightG": null,
+        "weightStatus": "unavailable",
+        "bestSourceFrame": 814,
+        "reasons": [
+          "species_not_accepted"
+        ],
+        "autoLengthMm": 325.6334311266578
+      }
+    },
+    {
+      "objectId": "26",
+      "truthSpecies": "Haddock",
+      "truthLengthMm": 326.0,
+      "sourceFrame": 910,
+      "box": [
+        382.16,
+        182.93,
+        457.86,
+        385.92
+      ],
+      "full10px": true,
+      "officialIoU": 1.0,
+      "diagnosticMargin0": {
+        "commonName": "Haddock",
+        "scientificName": "Melanogrammus aeglefinus",
+        "headProb": 0.6973178662315724,
+        "codProb": 0.23355725044577835,
+        "accepted": false,
+        "reason": "rechecker_middle_region"
+      },
+      "diagnosticMargin4": {
+        "commonName": "Atlantic cod",
+        "scientificName": "Gadus morhua",
+        "headProb": 0.8513734870602763,
+        "codProb": 0.5685860282884704,
+        "accepted": false,
+        "reason": "rejected_cod_rechecker"
+      },
+      "segFeretPx": 209.30838012695312,
+      "segLengthMm": 329.44549305691635,
+      "lengthErrorMm": 3.445493056916348,
+      "automatic": {
+        "entity": "E5",
+        "predicted": "Gadus morhua",
+        "accepted": false,
+        "weightG": null,
+        "weightStatus": "unavailable",
+        "bestSourceFrame": 814,
+        "reasons": [
+          "species_not_accepted"
+        ],
+        "autoLengthMm": 325.6334311266578
+      }
+    },
+    {
+      "objectId": "27",
+      "truthSpecies": "Atlantic cod",
+      "truthLengthMm": 278.0,
+      "sourceFrame": 820,
+      "box": [
+        144.49,
+        152.92,
+        185.33,
+        328.92
+      ],
+      "full10px": true,
+      "officialIoU": 1.0,
+      "diagnosticMargin0": {
+        "commonName": "Haddock",
+        "scientificName": "Melanogrammus aeglefinus",
+        "headProb": 0.9909589793754214,
+        "codProb": 0.0009427615554688388,
+        "accepted": true,
+        "reason": "accepted_fishvis_head"
+      },
+      "diagnosticMargin4": {
+        "commonName": "Atlantic cod",
+        "scientificName": "Gadus morhua",
+        "headProb": 0.9448170270915477,
+        "codProb": 0.9976419697778558,
+        "accepted": true,
+        "reason": "accepted_cod_rechecker"
+      },
+      "segFeretPx": 177.76670837402344,
+      "segLengthMm": 279.79979040430084,
+      "lengthErrorMm": 1.7997904043008361,
+      "automatic": {
+        "entity": "E8",
+        "predicted": "Gadus morhua",
+        "accepted": true,
+        "weightG": 193.79217006022063,
+        "weightStatus": "valid",
+        "bestSourceFrame": 834,
+        "reasons": [],
+        "autoLengthMm": 280.02989196475386
+      }
+    },
+    {
+      "objectId": "27",
+      "truthSpecies": "Atlantic cod",
+      "truthLengthMm": 278.0,
+      "sourceFrame": 828,
+      "box": [
+        161.63,
+        152.92,
+        202.47,
+        329.92
+      ],
+      "full10px": true,
+      "officialIoU": 1.0,
+      "diagnosticMargin0": {
+        "commonName": "Haddock",
+        "scientificName": "Melanogrammus aeglefinus",
+        "headProb": 0.48223086869696025,
+        "codProb": 0.6221854811691971,
+        "accepted": false,
+        "reason": "rechecker_middle_region"
+      },
+      "diagnosticMargin4": {
+        "commonName": "Atlantic cod",
+        "scientificName": "Gadus morhua",
+        "headProb": 0.9380798187717325,
+        "codProb": 0.9999964905426486,
+        "accepted": true,
+        "reason": "accepted_cod_rechecker"
+      },
+      "segFeretPx": 176.77670288085938,
+      "segLengthMm": 278.2415496514621,
+      "lengthErrorMm": 0.24154965146209406,
+      "automatic": {
+        "entity": "E8",
+        "predicted": "Gadus morhua",
+        "accepted": true,
+        "weightG": 193.79217006022063,
+        "weightStatus": "valid",
+        "bestSourceFrame": 834,
+        "reasons": [],
+        "autoLengthMm": 280.02989196475386
+      }
+    },
+    {
+      "objectId": "27",
+      "truthSpecies": "Atlantic cod",
+      "truthLengthMm": 278.0,
+      "sourceFrame": 834,
+      "box": [
+        174.73,
+        152.92,
+        214.57,
+        328.92
+      ],
+      "full10px": true,
+      "officialIoU": 1.0,
+      "diagnosticMargin0": {
+        "commonName": "Haddock",
+        "scientificName": "Melanogrammus aeglefinus",
+        "headProb": 0.9235800791241237,
+        "codProb": 0.03167015949851394,
+        "accepted": true,
+        "reason": "accepted_fishvis_head"
+      },
+      "diagnosticMargin4": {
+        "commonName": "Atlantic cod",
+        "scientificName": "Gadus morhua",
+        "headProb": 0.5871397574992293,
+        "codProb": 0.9991317045163404,
+        "accepted": true,
+        "reason": "accepted_cod_rechecker"
+      },
+      "segFeretPx": 176.63804626464844,
+      "segLengthMm": 278.02330804419574,
+      "lengthErrorMm": 0.02330804419574406,
+      "automatic": {
+        "entity": "E8",
+        "predicted": "Gadus morhua",
+        "accepted": true,
+        "weightG": 193.79217006022063,
+        "weightStatus": "valid",
+        "bestSourceFrame": 834,
+        "reasons": [],
+        "autoLengthMm": 280.02989196475386
+      }
+    },
+    {
+      "objectId": "27",
+      "truthSpecies": "Atlantic cod",
+      "truthLengthMm": 278.0,
+      "sourceFrame": 842,
+      "box": [
+        190.85,
+        153.92,
+        229.7,
+        328.92
+      ],
+      "full10px": true,
+      "officialIoU": 1.0,
+      "diagnosticMargin0": {
+        "commonName": "Haddock",
+        "scientificName": "Melanogrammus aeglefinus",
+        "headProb": 0.6985395095266163,
+        "codProb": 0.5967526753132713,
+        "accepted": false,
+        "reason": "rechecker_middle_region"
+      },
+      "diagnosticMargin4": {
+        "commonName": "Atlantic cod",
+        "scientificName": "Gadus morhua",
+        "headProb": 0.9839760451180611,
+        "codProb": 0.999016221889848,
+        "accepted": true,
+        "reason": "accepted_cod_rechecker"
+      },
+      "segFeretPx": 177.13836669921875,
+      "segLengthMm": 278.81079831168284,
+      "lengthErrorMm": 0.810798311682845,
+      "automatic": {
+        "entity": "E8",
+        "predicted": "Gadus morhua",
+        "accepted": true,
+        "weightG": 193.79217006022063,
+        "weightStatus": "valid",
+        "bestSourceFrame": 834,
+        "reasons": [],
+        "autoLengthMm": 280.02989196475386
+      }
+    },
+    {
+      "objectId": "27",
+      "truthSpecies": "Atlantic cod",
+      "truthLengthMm": 278.0,
+      "sourceFrame": 850,
+      "box": [
+        206.0,
+        152.92,
+        246.84,
+        329.92
+      ],
+      "full10px": true,
+      "officialIoU": 1.0,
+      "diagnosticMargin0": {
+        "commonName": "Atlantic cod",
+        "scientificName": "Gadus morhua",
+        "headProb": 0.943839220061256,
+        "codProb": 0.9985392997473684,
+        "accepted": true,
+        "reason": "accepted_cod_rechecker"
+      },
+      "diagnosticMargin4": {
+        "commonName": "Atlantic cod",
+        "scientificName": "Gadus morhua",
+        "headProb": 0.9967268217031795,
+        "codProb": 0.9999929067063092,
+        "accepted": true,
+        "reason": "accepted_cod_rechecker"
+      },
+      "segFeretPx": 176.37744140625,
+      "segLengthMm": 277.61312333961763,
+      "lengthErrorMm": -0.3868766603823701,
+      "automatic": {
+        "entity": "E8",
+        "predicted": "Gadus morhua",
+        "accepted": true,
+        "weightG": 193.79217006022063,
+        "weightStatus": "valid",
+        "bestSourceFrame": 834,
+        "reasons": [],
+        "autoLengthMm": 280.02989196475386
+      }
+    }
+  ],
+  "summary": {
+    "26": {
+      "truthSpecies": "Haddock",
+      "truthLengthMm": 326.0,
+      "frames": 5,
+      "headTop1": [
+        "Atlantic cod",
+        "Atlantic cod",
+        "Atlantic cod",
+        "Haddock",
+        "Haddock"
+      ],
+      "codProb": [
+        0.581,
+        0.85,
+        0.643,
+        0.148,
+        0.234
+      ],
+      "acceptedFrames": 0,
+      "auto": {
+        "entity": "E5",
+        "predicted": "Gadus morhua",
+        "accepted": false,
+        "weightG": null,
+        "weightStatus": "unavailable",
+        "bestSourceFrame": 814,
+        "reasons": [
+          "species_not_accepted"
+        ],
+        "autoLengthMm": 325.6334311266578
+      },
+      "lengthsMm": [
+        327.2,
+        327.9,
+        328.7,
+        329.1,
+        329.4
+      ],
+      "lengthErrorsMm": [
+        1.2,
+        1.9,
+        2.7,
+        3.1,
+        3.4
+      ]
+    },
+    "27": {
+      "truthSpecies": "Atlantic cod",
+      "truthLengthMm": 278.0,
+      "frames": 5,
+      "headTop1": [
+        "Haddock",
+        "Haddock",
+        "Haddock",
+        "Haddock",
+        "Atlantic cod"
+      ],
+      "codProb": [
+        0.001,
+        0.622,
+        0.032,
+        0.597,
+        0.999
+      ],
+      "acceptedFrames": 3,
+      "auto": {
+        "entity": "E8",
+        "predicted": "Gadus morhua",
+        "accepted": true,
+        "weightG": 193.79217006022063,
+        "weightStatus": "valid",
+        "bestSourceFrame": 834,
+        "reasons": [],
+        "autoLengthMm": 280.02989196475386
+      },
+      "lengthsMm": [
+        279.8,
+        278.2,
+        278.0,
+        278.8,
+        277.6
+      ],
+      "lengthErrorsMm": [
+        1.8,
+        0.2,
+        0.0,
+        0.8,
+        -0.4
+      ]
+    },
+    "31": {
+      "truthSpecies": "Haddock",
+      "truthLengthMm": 285.0,
+      "frames": 10,
+      "headTop1": [
+        "Haddock",
+        "Haddock",
+        "Haddock",
+        "Haddock",
+        "Haddock",
+        "Haddock",
+        "Haddock",
+        "Haddock",
+        "Haddock",
+        "Haddock"
+      ],
+      "codProb": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "acceptedFrames": 10,
+      "auto": {
+        "entity": "E18",
+        "predicted": "Melanogrammus aeglefinus",
+        "accepted": true,
+        "weightG": 309.40901499302316,
+        "weightStatus": "valid",
+        "bestSourceFrame": 1062,
+        "reasons": [],
+        "autoLengthMm": 328.3533090330584
+      },
+      "lengthsMm": [
+        293.4,
+        296.0,
+        306.5,
+        276.7,
+        307.8,
+        277.4,
+        316.7,
+        323.7,
+        271.1,
+        322.9
+      ],
+      "lengthErrorsMm": [
+        8.4,
+        11.0,
+        21.5,
+        -8.3,
+        22.8,
+        -7.6,
+        31.7,
+        38.7,
+        -13.9,
+        37.9
+      ]
+    }
+  },
+  "note": "Diagnostic uses official labels/boxes for offline evaluation only; automatic rows come from the model's own detection/tracking/frame selection."
+}

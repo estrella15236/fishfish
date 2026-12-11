@@ -209,15 +209,25 @@
         pc = 1 / (1 + Math.exp(-z));
       }
       if (pc >= cr.threshold) {
-        return { name: "Gadus morhua", commonName: "Atlantic cod", prob: pc, accepted: true,
+        return { name: "Gadus morhua", commonName: "Atlantic cod", prob: pc, codProb: pc, accepted: true,
                  threshold: cr.threshold, modelVersion: cr.modelVersion, rechecker: "cod" };
       }
       if (common === "Atlantic cod") {
-        return { name: "Gadus morhua", commonName: "Atlantic cod", prob: pc, accepted: false,
+        return { name: "Gadus morhua", commonName: "Atlantic cod", prob: pc, codProb: pc, accepted: false,
                  threshold: cr.threshold, modelVersion: cr.modelVersion, rechecker: "cod_rejected" };
       }
-      // Haddock candidate that the binary says is not cod: fall through to
-      // the normal Haddock threshold, not an automatic accept.
+      // Haddock candidate.  Two-way rule: a Haddock candidate is only
+      // accepted when the binary cod probability is also low; the middle
+      // region stays in review instead of silently accepting Haddock.
+      const thad = cr.haddockThreshold != null ? cr.haddockThreshold : null;
+      const overrideHead = cr.haddockOverrideHeadProb != null ? cr.haddockOverrideHeadProb : 1.01;
+      if (thad != null && pc > thad && p[best] < overrideHead) {
+        return { name: sci || common, commonName: common, prob: p[best], codProb: pc, accepted: false,
+                 threshold: th, haddockThreshold: thad, modelVersion: cr.modelVersion, rechecker: "cod_review" };
+      }
+      const acceptedHaddock = p[best] >= th;
+      return { name: sci || common, commonName: common, prob: p[best], codProb: pc, accepted: acceptedHaddock,
+               threshold: th, haddockThreshold: thad, modelVersion: cr.modelVersion, rechecker: "haddock" };
     }
     const accepted = p[best] >= th;
     return { name: sci || common, commonName: common, prob: p[best], accepted, threshold: th, modelVersion: h.modelVersion };
@@ -490,6 +500,13 @@
   function measureDetection(d, idx, dets, scale) {
     d._q = qualityFor(d, idx, dets);
     d._blocked = d._q.some(x => x.level === "block");
+    // Split eligibility: an overlap or mask-boundary block invalidates the
+    // length, but the detection/track and classification crop remain usable.
+    // Only a fish touching the image edge is unusable for identity too.
+    d._edgeBlocked = d._q.some(x => x.level === "block" && x.kind === "edge");
+    d._detUsable = !d._edgeBlocked;
+    d._measureBlocked = d._blocked;
+    d._measureReasons = d._q.filter(x => x.level === "block").map(x => x.kind || x.text);
     d._cal = makeCalibration(scale);
     d._m = d.mask ? applyFixedViewLength(window.FishCore.measure(d, scale || null), { profile: rawProfile(), width: canvas.width, height: canvas.height }) : { lenPx: null, lenMm: null, method: "bbox-only", flags: [] };
     d._detIndex = idx;
@@ -605,7 +622,7 @@
     const lw = sp && sp.name ? ((window.FISHFISH_LWR || []).find(x => x.sci === sp.name) || null) : null;
     const lenDef = lengthDefinition(d);
     if (blocked) reasons.push("geometry_blocked");
-    if (lenMm == null) reasons.push("no_physical_scale");
+    if (lenMm == null) reasons.push(d._measureBlocked ? "measurement_blocked" : "no_physical_scale");
     if (lw && lenMm != null && !blocked) {
       const L = lenMm / 10;
       if (lw.lengthType && lenDef !== "unvalidated" && lw.lengthType !== lenDef) reasons.push("length_type_mismatch");
@@ -798,7 +815,7 @@
       // Each observation is measured with the calibration and capture profile
       // it was captured under, never with a later frame's state.
       const prof = o.profile || rawProfile();
-      const measured = (o.detValid && o.d && o.d.mask)
+      const measured = (o.detValid && o.measureValid !== false && o.d && o.d.mask)
         ? applyFixedViewLength(window.FishCore.measure(o.d, o.calibration || null), {
             profile: prof, width: o.frameWidth || canvas.width, height: o.frameHeight || canvas.height
           })
@@ -817,12 +834,20 @@
           detail: (o.d._q || []).filter(x => x.level === "block").map(x => x.text).join("; ") || null
         });
       }
+      if (o.detValid && o.measureValid === false) {
+        rejectedFrames.push({
+          t: o.t, reason: "measurement_blocked",
+          detail: o.measureReason || (o.d._q || []).filter(x => x.level === "block").map(x => x.text).join("; ") || null
+        });
+      }
       if (o.lenMm != null) { lens.push(o.lenMm); if (o.lenPx != null) lensPx.push(o.lenPx); }
     }
     const lenMm = median(lens);
     const lenPx = median(lensPx);
     tr.mms = lens;
     tr.blocked = obs.length - validObs;
+    tr.measurementBlockedCount = obs.filter(o => o.detValid && o.measureValid === false).length;
+    tr.measurementReasons = Array.from(new Set(obs.filter(o => o.detValid && o.measureValid === false).map(o => o.measureReason).filter(Boolean)));
     const detectionValid = validObs > 0;
     const bb = (bws.length && bhs.length)
       ? { w: median(bws), h: median(bhs), area: median(bws) * median(bhs) }
@@ -830,7 +855,8 @@
     const bestDet = tr.best ? tr.best.box : null;
     const pseudo = {
       _m: { lenMm, lenPx: lenPx != null ? lenPx : (bestDet ? (bestDet.x2 - bestDet.x1) : null) },
-      _blocked: !detectionValid,           // geometry only; missing scale is separate
+      _blocked: !detectionValid,           // identity/detection only; length has its own gate
+      _measureBlocked: (tr.measurementBlockedCount || 0) > 0,
       _sp: tr.sp,
       _fdwe: tr.fdwe,
       _fishvis: tr.fishvis,
@@ -890,7 +916,9 @@
         status: lenMm != null ? "valid" : (detectionValid ? "unavailable" : "blocked"),
         calibrationId: lastCalObs ? lastCalObs.calibration.id : null,
         calibrationRevision: lastCalObs ? lastCalObs.calibration.revision : null,
-        profileId: rec.profileId
+        profileId: rec.profileId,
+        reason: lenMm != null ? null : (!detectionValid ? "geometry_blocked" :
+          ((tr.measurementBlockedCount || 0) > 0 ? "measurement_blocked" : "no_physical_scale"))
       },
       mass: res.mass,
       measurements: lens,
@@ -1134,6 +1162,35 @@
     return tracks;
   }
 
+  /* Pick up to k frames that cover the trajectory: split the track's time
+   * span into k equal bins and take the best-quality frame in each.  This
+   * prevents five near-identical consecutive frames and gives measurement
+   * frames from different parts of the pass. */
+  function stratifiedPicks(cands, k, scoreFn) {
+    const rows = (cands || []).slice().sort((a, b) => a.t - b.t);
+    if (rows.length <= k) return rows;
+    const t0 = rows[0].t, t1 = rows[rows.length - 1].t;
+    const span = Math.max(1e-6, t1 - t0);
+    const bins = Array.from({ length: k }, () => []);
+    for (const r of rows) {
+      const b = Math.min(k - 1, Math.max(0, Math.floor((r.t - t0) / span * k)));
+      bins[b].push(r);
+    }
+    const picks = [];
+    for (const bin of bins) {
+      if (!bin.length) continue;
+      bin.sort((a, b) => scoreFn(b) - scoreFn(a));
+      picks.push(bin[0]);
+    }
+    // fill empty bins from the best remaining rows
+    if (picks.length < k) {
+      const used = new Set(picks);
+      const rest = rows.filter(r => !used.has(r)).sort((a, b) => scoreFn(b) - scoreFn(a));
+      for (const r of rest) { picks.push(r); if (picks.length >= k) break; }
+    }
+    return picks.sort((a, b) => a.t - b.t);
+  }
+
   async function analyzeVideo(rangeStart = null, rangeEnd = null) {
     if (S.busy || !S.file) return;
     if (S.kind !== "video") { await detectCurrent(); return; }
@@ -1198,8 +1255,8 @@
           tr.box = d; tr.lastT = t; tr.hits++; tr.misses = 0;
           if (tr.state === "lost") { tr.state = "tentative_recovered"; assignTracklet(tr); }
           d._tr = tr;
-          tr.observations.push({ t, d, canvas: snap, detValid: !d._blocked, calibration: cal, profile: rawProfile(), frameWidth: canvas.width, frameHeight: canvas.height, lenMm: d._m ? d._m.lenMm : null, lenPx: d._m ? d._m.lenPx : null });
-          if (!d._blocked && (!tr.best || (d.score || 0) > (tr.best.score || 0))) tr.best = { t, box: d, score: d.score, canvas: snap, frameIndex: k };
+          tr.observations.push({ t, d, canvas: snap, detValid: d._detUsable !== false, measureValid: !d._blocked, measureReason: (d._measureReasons || []).join("|") || null, calibration: cal, profile: rawProfile(), frameWidth: canvas.width, frameHeight: canvas.height, lenMm: d._m ? d._m.lenMm : null, lenPx: d._m ? d._m.lenPx : null });
+          if (d._detUsable !== false && (!tr.best || (d.score || 0) > (tr.best.score || 0))) tr.best = { t, box: d, score: d.score, canvas: snap, frameIndex: k };
         }
         for (let di = 0; di < dets.length; di++) {
           if (pairs.some(p => p.di === di)) continue;
@@ -1208,8 +1265,8 @@
           assignTracklet(tr);
           nextId++;
           d._tr = tr;
-          tr.observations.push({ t, d, canvas: snap, detValid: !d._blocked, calibration: cal, profile: rawProfile(), frameWidth: canvas.width, frameHeight: canvas.height, lenMm: d._m ? d._m.lenMm : null, lenPx: d._m ? d._m.lenPx : null });
-          if (!d._blocked) tr.best = { t, box: d, score: d.score, canvas: snap, frameIndex: k };
+          tr.observations.push({ t, d, canvas: snap, detValid: d._detUsable !== false, measureValid: !d._blocked, measureReason: (d._measureReasons || []).join("|") || null, calibration: cal, profile: rawProfile(), frameWidth: canvas.width, frameHeight: canvas.height, lenMm: d._m ? d._m.lenMm : null, lenPx: d._m ? d._m.lenPx : null });
+          if (d._detUsable !== false) tr.best = { t, box: d, score: d.score, canvas: snap, frameIndex: k };
           tracks.push(tr);
         }
         for (let ti = 0; ti < tracks.length; ti++) {
@@ -1245,9 +1302,12 @@
         if (tok !== S.task) return;
         if (!tr.best || !tr.best.canvas || S.classifierError) continue;
         try {
-          const cands = tr.observations.filter(o => o.canvas && o.detValid).sort((a, b) => a.t - b.t);
-          const picks = []; let last = -1e9;
-          for (const o of cands) { if (o.t - last >= 0.5) { picks.push(o); last = o.t; } if (picks.length >= 5) break; }
+          // Whole-track classification candidates: detUsable frames, ranked by
+          // measurement validity then detection score, then spread in time.
+          const cands = tr.observations.filter(o => o.canvas && o.detValid)
+            .sort((a, b) => ((b.measureValid !== false ? 1 : 0) + 0.2 * (b.d.score || 0)) -
+                            ((a.measureValid !== false ? 1 : 0) + 0.2 * (a.d.score || 0)));
+          const picks = stratifiedPicks(cands, 5, o => (o.measureValid !== false ? 1 : 0) + 0.2 * (o.d.score || 0));
           if (!picks.length && tr.best && tr.best.canvas) picks.push({ canvas: tr.best.canvas, d: tr.best.box, t: tr.best.t });
           const agg = { logitSum: null, logitN: 0, topAgg: new Map(), topN: 0, codPs: [], usedT: [] };
           async function addPicks(list) {
@@ -1302,15 +1362,12 @@
         for (const tr of tracks) {
           if (tok !== S.task) return;
           if (!tr.best || !tr.best.box) continue;
-          const cands = tr.observations.filter(o => o.canvas && o.detValid)
-            .sort((a, b) => (b.d.score || 0) - (a.d.score || 0));
-          const picks = [];
-          for (const o of cands) {
-            if (picks.every(p => Math.abs(p.t - o.t) >= 0.5)) picks.push(o);
-            if (picks.length >= 3) break;
-          }
+          const cands = tr.observations.filter(o => o.canvas && o.measureValid !== false)
+            .sort((a, b) => ((b.d.score || 0) + (b.d._detUsable ? 0.1 : 0)) - ((a.d.score || 0) + (a.d._detUsable ? 0.1 : 0)));
+          const measureFrames = Math.max(1, Math.min(5, Number(window.FISHFISH_MEASURE_FRAMES) || 1));
+          let picks = stratifiedPicks(cands, measureFrames, o => (o.d.score || 0) + (o.measureValid !== false ? 0.1 : 0));
           if (!picks.length) {
-            const bestObs = tr.observations.find(o => o.d === tr.best.box && o.detValid);
+            const bestObs = tr.observations.find(o => o.d === tr.best.box && o.measureValid !== false);
             if (bestObs) picks.push(bestObs);
           }
           picks.sort((a, b) => a.t - b.t);

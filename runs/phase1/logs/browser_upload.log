@@ -1,5 +1,5 @@
 {
-  "elapsedSec": 86.9,
+  "elapsedSec": 35.3,
   "summary": {
     "frames": 40,
     "entities": 13,
@@ -17,12 +17,12 @@
     "excludedTrackletCount": 0,
     "duplicateEntityCount": 0,
     "duplicateEntityIds": [],
-    "validSubtotalG": 2232.3984600024787,
+    "validSubtotalG": 2232.7119541120546,
     "experimentalSubtotalG": null,
     "tentativeEstimates": [],
     "tentativeEstimateCount": 0,
-    "subtotal": 2232.3984600024787,
-    "estimatedSubtotalG": 2232.3984600024787,
+    "subtotal": 2232.7119541120546,
+    "estimatedSubtotalG": 2232.7119541120546,
     "completeTotalG": null,
     "complete": null,
     "estimatedTotalG": null,
@@ -42,5 +42,5 @@
     "countSemantics": "individuals_seen_in_range",
     "oncePerIdentity": true
   },
-  "speciesStatus": "FishVIS 目标域头：7/13 自动接受，1 候选，5 未知（fishvis_head+cod_rechecker×4, fishvis_head×3）；当前帧状态条、逐鱼详情与导出读取同一决定。"
+  "speciesStatus": "FishVIS 目标域头：7/13 自动接受，1 候选，5 未知（fishvis_head+cod_rechecker×7）；当前帧状态条、逐鱼详情与导出读取同一决定。"
 }

@@ -66,6 +66,7 @@ window.FishSpeciesDecision = (function () {
     if (accepted && rechecker === "cod") reason = "accepted_cod_rechecker";
     else if (accepted) reason = "accepted_fishvis_head";
     else if (rechecker === "cod_rejected") reason = "rejected_cod_rechecker";
+    else if (rechecker === "cod_review") reason = "rechecker_middle_region";
     else reason = "fishvis_below_threshold";
     return Object.assign({
       scientificName: fv.name || null,
@@ -75,7 +76,9 @@ window.FishSpeciesDecision = (function () {
       score: fv.prob != null ? fv.prob : null,
       threshold: fv.threshold != null ? fv.threshold : null,
       scoreMeaning: rechecker ? "binary_rechecker_probability" : "raw_softmax",
-      source: rechecker === "cod" ? "fishvis_head+cod_rechecker" : "fishvis_head",
+      source: (rechecker === "cod" || rechecker === "cod_rejected" || rechecker === "cod_review" || rechecker === "haddock")
+        ? "fishvis_head+cod_rechecker" : "fishvis_head",
+      codProb: fv.codProb != null ? fv.codProb : null,
       modelVersion: fv.modelVersion || "unknown",
       reason,
       topK: fv.topK ? topK(fv.topK) : [],
@@ -155,6 +158,7 @@ window.FishSpeciesDecision = (function () {
       source: d.source,
       modelVersion: d.modelVersion,
       reason: d.reason,
+      codProb: d.codProb != null ? d.codProb : (x.fishvis && x.fishvis.codProb != null ? x.fishvis.codProb : null),
       topK: d.topK,
       domain: d.domain || x.domain || null,
       generalCandidate: x.general ? {
@@ -166,6 +170,7 @@ window.FishSpeciesDecision = (function () {
         scientificName: x.fishvis.name || null,
         accepted: !!x.fishvis.accepted,
         score: x.fishvis.prob != null ? x.fishvis.prob : null,
+        codProb: x.fishvis.codProb != null ? x.fishvis.codProb : null,
         rechecker: x.fishvis.rechecker || null
       } : null
     };

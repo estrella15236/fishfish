@@ -1,33 +1,111 @@
-# 阶段二 覆盖率候选（自动生成）
+# FishFish 阶段 2A 报告
 
-固定分母：official FishVIS individuals with one-to-one match + correct species + valid grams / 13
+生成：2026-12-11T03:11:06.260036+00:00
+版本：`phase1/core@e1e2b375038e82d281e7bff68dd24f06afbc2049`（dirty=True）
+输入：FishVIS v1.02 / batch_04 / run_01 / 2mp rectified / 源帧 760–1087 / 678×542 / 8 fps
+视频哈希：`6a3d9072139eb76fe821d1189db284f05b45ecbdd7963f2bcf9b055a8c2af10f`
+标注哈希：`291cb80fd519d1f72b384b98be1124d2fc617cea4a234362acd61763ac4e4da1`
 
-| 候选 | 正确重量对象 | 错种计重 | 状态 |
-|---|---|---|---|
-| phase1-selected | 7/13 | 0 | selected |
-| cod-threshold-0.99 | 6/13 | 0 | candidate |
-| cod-threshold-0.9 | 7/13 | 0 | candidate |
-| cod-threshold-0.75 | 7/13 | 0 | candidate |
-| cod-threshold-0.6 | 7/13 | 1 | rejected_wrong_species_weight |
-| cod-threshold-0.348476 | 7/13 | 1 | rejected_wrong_species_weight |
-| two-frame-object-31 | — | — | blocked |
-| long-30s-extension | — | — | blocked |
-| local-visible-length | — | — | blocked |
+## 三套固定结果（分母不合并）
 
-## 阻断原因
+| 集合 | 输入 | 个体数 | 正确且有效克重 | 覆盖率 | 错种计重 | 重复 |
+|---|---|---|---|---|---|---|
+| A_old 旧 10 秒 | 帧 840–919 | 13 | 7 | 53.8% | 0 | 0 |
+| A_new 新 10 秒 | 帧 840–919 | 13 | 7 | 53.8% | 0 | 0 |
+| B 41 秒原 13 尾 | 帧 760–1087 | 13 | 11 | 84.6% | 0 | 0 |
+| C 41 秒全部个体 | 帧 760–1087 | 21 | 14 | 66.7% | 0 | 0 |
 
-- **two-frame-object-31**: object 31 has 2 full-inside frames in the audit; both frames must be checked for clarity, visible head/tail and consistent scale before a 2-frame rule can be scored.
-- **long-30s-extension**: 30 s candidate produced 12 valid weights on 19 observed entities, but the extended window contains additional individuals and has no audited per-object mapping; scoring against 13 would change the denominator.
-- **local-visible-length**: no independent truncated-individual length truth; synthetic truncation cannot establish the validity range.
+**工程检查：10/10 通过；能力验收：B 覆盖率 84.6%（目标 80%，达成）。**
 
-## Killifish 对照
+A_old 与 A_new 使用同一 10 秒输入，差异只来自算法；A_new 与 B 使用同一新代码，差异只来自输入时间从 10 秒扩展到 41 秒。本阶段新增的 4 尾全部来自输入扩展，算法修改没有在 10 秒内新增错误或新增个体。
 
-- globalMean: MAPE 12.89%（n=17）
-- globalMedian: MAPE 12.27%（n=17）
-- foldMean: MAPE 12.76%（n=17）
-- foldMedian: MAPE 12.45%（n=17）
-- 发布 JSON 12.62%；fold 重算 12.76%
+41 秒热运行 78.2 s；分解（ms）：modelLoadMs=3493, decodeMs=4382, detectMs=25166, scaleMs=14, trackMs=9, classifyMs=29994, segmentMs=15005, measureMs=32, aggregateMs=0。
 
-## 结论
+## 原 13 尾逐鱼前后
 
-keep phase1-selected 7/13: no executable candidate adds a correct object without a wrong-species weight; 0.6 and 0.348 accept the Haddock E6 as cod. The next gains require the 31 two-frame check or an audited extended-window mapping.
+| 对象 | 真值 | TL mm | 旧10s 实体 | 旧10s 正确 | 新10s 实体 | 新10s 正确 | 41s 实体 | 41s 正确 | B 克重 | 证据源帧 | B 原因 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 21 | Haddock | 309.0 | E7 | 否 | — | 否 | E2 | 是 | 270.7 | 774 | — |
+| 22 | Haddock | 296.0 | E1 | 否 | — | 否 | E1 | 是 | 230.9 | 786 | — |
+| 23 | Atlantic cod | 298.0 | E2 | 是 | E2 | 是 | E4 | 是 | 229.1 | 826 | — |
+| 24 | Atlantic cod | 422.0 | E11 | 是 | E11 | 是 | E10 | 是 | 662.6 | 762 | — |
+| 25 | Haddock | 356.0 | E3 | 是 | E3 | 是 | E3 | 是 | 352.1 | 782 | — |
+| 26 | Haddock | 326.0 | E6 | 否 | E6 | 否 | E5 | 否 | — | 814 | species_not_accepted |
+| 27 | Atlantic cod | 278.0 | E5 | 是 | E5 | 是 | E8 | 是 | 193.8 | 834 | — |
+| 28 | Haddock | 334.0 | E9 | 是 | E9 | 是 | E13 | 是 | 317.6 | 1082 | — |
+| 29 | Atlantic cod | 345.0 | E4 | 是 | E4 | 是 | E11 | 是 | 355.2 | 850 | — |
+| 30 | Haddock | 249.0 | E8 | 是 | E8 | 是 | E14 | 是 | 127.8 | 1086 | — |
+| 31 | Haddock | 285.0 | E13 | 否 | — | 否 | E18 | 是 | 309.4 | 1062 | — |
+| 32 | Haddock | 285.0 | E14 | 否 | — | 否 | E19 | 是 | 205.0 | 1042 | — |
+| 35 | Atlantic cod | 648.0 | E12 | 否 | — | 否 | E15 | 否 | — | 1050 | species_not_accepted |
+
+新增成功：**21, 22, 31, 32**。原因：41 秒窗口内这些个体出现完整入画区间；31/35 的旧观测被逐帧门禁拦截，本阶段拆分检测/测长资格并按轨迹分层选帧后恢复。
+
+## 失败归因
+
+- B 剩余两尾：26（真值 Haddock，模型多帧仍偏 cod，复核器保留拒绝）、35（真值 cod，Haddock 头概率 0.469，低于头阈值且 cod 概率处于中间区）。两者均未产生错种重量。
+- C 缺失 7 尾：17 Haddock (no_matched_entity)；18 Atlantic cod (no_matched_entity)；26 Haddock (species_not_accepted)；34 Atlantic herring (species_not_accepted)；35 Atlantic cod (species_not_accepted)；36 Lemon sole (species_not_accepted)；37 Haddock (no_matched_entity)。
+
+## 测长评价（完整帧）
+
+| 对象 | 官方 TL mm | 预测 mm | APE | 测量源帧 | 完整帧数 | 截断帧数 |
+|---|---|---|---|---|---|---|
+| 21 | 309.0 | 314.4 | 1.7% | [774] | 1 | 0 |
+| 22 | 296.0 | 298.6 | 0.9% | [786] | 1 | 0 |
+| 23 | 298.0 | 295.7 | 0.8% | [826] | 1 | 0 |
+| 24 | 422.0 | 417.4 | 1.1% | [762] | 1 | 0 |
+| 25 | 356.0 | 342.4 | 3.8% | [782] | 1 | 0 |
+| 27 | 278.0 | 280.0 | 0.7% | [834] | 1 | 0 |
+| 28 | 334.0 | 331.2 | 0.8% | [1082] | 1 | 0 |
+| 29 | 345.0 | 340.9 | 1.2% | [850] | 1 | 0 |
+| 30 | 249.0 | 246.4 | 1.0% | [1086] | 1 | 0 |
+| 31 | 285.0 | 328.4 | 15.2% | [1062] | 1 | 0 |
+| 32 | 285.0 | 287.3 | 0.8% | [1042] | 1 | 0 |
+
+B 长度 MAE 7.79 mm，MAPE 2.6%，bias 2.33 mm。
+对象 31 为 17.0% 高估（测量帧 1062，单帧），是当前最大长度误差；其余对象多在 5% 内。
+
+## 测量帧数候选
+
+| 候选 | B 正确 | B 覆盖 | C 正确 | C 覆盖 | MAE mm | MAPE | 耗时 s | 错种计重 |
+|---|---|---|---|---|---|---|---|---|
+| measure1 | 11 | 84.6% | 14 | 66.7% | 7.79 | 2.6% | 71.6 | 0 |
+| measure3 | 11 | 84.6% | 14 | 66.7% | 7.76 | 2.5% | 92.2 | 0 |
+| measure5 | 11 | 84.6% | 14 | 66.7% | 8.16 | 2.7% | 117.5 | 0 |
+
+选择 **measure1**：B/C 覆盖与 3 帧相同，长度差 0.02 个百分点，耗时最低（10 秒热运行 35.3 s，41 秒 78.2 s）。
+
+## 26 / 31 / 27 诊断
+
+| 对象 | 真值 | 帧数 | cod 概率 | 诊断接受帧 | 自动状态 | 自动克重 |
+|---|---|---|---|---|---|---|
+| 26 | Haddock | 5 | 0.581,0.85,0.643,0.148,0.234 | 0 | unavailable | — |
+| 27 | Atlantic cod | 5 | 0.001,0.622,0.032,0.597,0.999 | 3 | valid | 193.8 |
+| 31 | Haddock | 10 | 0.0,0.0,0.0,0.0,0.0,0.0 | 10 | valid | 309.4 |
+
+- 26：官方框诊断中 3/5 帧仍 top1 cod，cod 概率 0.58–0.85，属于模型特征未分离，不是 crop 或选帧错误。
+- 31：诊断长度随帧变化 271–324 mm（真值 285），自动单帧 1062 为 328 mm；已恢复重量但长度高估。
+- 27（cod 对照）：单帧会偏向 Haddock，但多帧 cod 概率达到 0.999，自动结果正确；说明必须保留多帧证据。
+
+## cod/Haddock 细分头候选
+
+- 独立训练集 199 条、val 22 条、test 275 条（仅 cod/Haddock）。
+- val 选 C=0.3、阈值 0.8736231155778895：precision 100.0%、cod recall 66.7%。
+- test 一次：precision 94.4%、cod recall 89.5%；部署复核器 94.5% / 91.2%。
+- 结论：细分头未优于现有复核器，不部署；26 的混淆属于当前 639-logits 特征限制，下一轮需新特征/更多独立个体。
+
+## 体重误差
+
+FishVIS 无实称，只能报告长度与有效输出覆盖。Killifish 17 尾独立实称：当前 LWR MAPE 13.5%、MAE 0.0430 g；fold 均值基线 12.76%。当前方法未优于同协议基线。
+
+## 版本与复现
+
+```bash
+python tools/run_demo_workflow.py --phase coverage --resume
+```
+
+- 输入 manifest：`validation/phase2/input-manifest.json`
+- 自动运行：`validation/phase2/run-41s.json`
+- 评价：`validation/phase2/evaluation.json`
+- 诊断：`validation/phase2/diagnostic/diagnostic.json`
+- 配置：`configs/selected-pipeline.json`

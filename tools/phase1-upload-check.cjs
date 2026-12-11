@@ -70,10 +70,19 @@ fs.mkdirSync(outDir, { recursive: true });
       speciesStatus: document.querySelector('#uw-species-status').textContent,
       summary: W.summary(), run: W.state().run, capture: W.state().capture,
       payload: W.exportPayload(),
+      observationsByEntity: W.state().entities.map(tr => ({
+        entityId: 'E' + tr.id,
+        trackletIds: tr.trackletIds.slice(),
+        observations: tr.observations.map(o => ({
+          t: o.t, x1: o.d.x1, y1: o.d.y1, x2: o.d.x2, y2: o.d.y2,
+          detValid: !!o.detValid, measureValid: o.measureValid !== false,
+          lenMm: o.lenMm != null ? o.lenMm : null }))
+      })),
       table: document.querySelector('#uw-entity-table').innerText
     };
   });
   const ents = out.payload.entities || [];
+  const obsMap = new Map((out.observationsByEntity || []).map(x => [x.entityId, x]));
   const report = {
     target: base, file: path.basename(videoPath), elapsedSec: Math.round(elapsed * 10) / 10,
     coldRunSec: Math.round(coldSec * 10) / 10, warmRunSec: Math.round(warmSec * 10) / 10,
@@ -88,7 +97,8 @@ fs.mkdirSync(outDir, { recursive: true });
       rejectedFrames: e.evidence.rejectedFrames,
       lengthMm: e.measurement.lengthMm, weightG: e.measurement.weightG,
       weightStatus: e.measurement.weightStatus, interval: e.measurement.interval,
-      reasons: e.measurement.reasons, trackletIds: e.trackIds, mergedFrom: e.mergedFrom
+      reasons: e.measurement.reasons, trackletIds: e.trackIds, mergedFrom: e.mergedFrom,
+      observations: (obsMap.get(e.entityId) || {}).observations || []
     })),
     pageErrors: errs
   };

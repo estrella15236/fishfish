@@ -65,14 +65,14 @@
   "regressionProbe": [
     {
       "entity": "E6",
-      "codProbability": 0.738781850834023,
+      "codProbability": 0.6140331635483549,
       "predicted": "Gadus morhua"
     }
   ],
   "candidateRegressionFailures": [
     {
       "entity": "E6",
-      "codProbability": 0.738781850834023,
+      "codProbability": 0.6140331635483549,
       "predicted": "Gadus morhua"
     }
   ],

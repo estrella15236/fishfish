@@ -1,7 +1,7 @@
 # FishFish 阶段一交接
 
-生成：2026-12-10T16:31:27.585167+00:00
-版本：`phase1/core@78fe9d26dbd00ad8c9e00c2933ce501877ecb860`（dirty=True，digest=ec0c5addea1fd479…）
+生成：2026-12-11T03:11:04.888165+00:00
+版本：`phase1/core@e1e2b375038e82d281e7bff68dd24f06afbc2049`（dirty=True，digest=5cf5fc3e54de880d…）
 Bundle：`phase1-core-2026-12-10`
 
 ## 启动与验证
@@ -35,8 +35,8 @@ python tools/phase1_metrics.py && python tools/phase1_checks.py
 
 - 已发现 13，已确认 12，tentative 1；有效重量 7；实验性 0；待确认 5。
 - 自动接受 7/7 正确；接受覆盖率 53.8%；有效重量覆盖率 53.8%。
-- 有效小计 2232.4 g；完整批次总重 null（存在 tentative/待确认）。
-- 检查：{'pass': 21, 'warn': 5, 'fail': 0}；未达成项：C15_accepted_precision_ci, C16_coverage_target, C17_weight_coverage_target, C18_runtime_target, C22_frame_selection_comparison。
+- 有效小计 2232.7 g；完整批次总重 null（存在 tentative/待确认）。
+- 检查：{'pass': 22, 'warn': 4, 'fail': 0}；未达成项：C15_accepted_precision_ci, C16_coverage_target, C17_weight_coverage_target, C22_frame_selection_comparison。
 
 ## 差距
 

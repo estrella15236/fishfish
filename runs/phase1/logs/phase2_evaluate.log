@@ -1,0 +1,67 @@
+{
+ "A_old": {
+  "set": "A_old_10s_committed",
+  "objects": 13,
+  "matchedObjects": 13,
+  "correctAccepted": 7,
+  "coverage": 0.5384615384615384,
+  "wrongSpeciesWeights": 0,
+  "duplicates": 0,
+  "identityConflicts": 0,
+  "validWeights": 7,
+  "subtotalG": 2232.398460002479,
+  "missing": 6
+ },
+ "A_new": {
+  "set": "A_new_10s",
+  "objects": 13,
+  "matchedObjects": 8,
+  "correctAccepted": 7,
+  "coverage": 0.5384615384615384,
+  "wrongSpeciesWeights": 0,
+  "duplicates": 0,
+  "identityConflicts": 0,
+  "validWeights": 7,
+  "subtotalG": 2232.7119541120546,
+  "missing": 6
+ },
+ "B": {
+  "set": "B_original13_in_41s",
+  "objects": 13,
+  "matchedObjects": 13,
+  "correctAccepted": 11,
+  "coverage": 0.8461538461538461,
+  "wrongSpeciesWeights": 0,
+  "duplicates": 0,
+  "identityConflicts": 0,
+  "validWeights": 11,
+  "subtotalG": 3254.204456091612,
+  "missing": 2
+ },
+ "C": {
+  "set": "C_all_individuals_in_41s",
+  "objects": 21,
+  "matchedObjects": 18,
+  "correctAccepted": 14,
+  "coverage": 0.6666666666666666,
+  "wrongSpeciesWeights": 0,
+  "duplicates": 0,
+  "identityConflicts": 0,
+  "validWeights": 14,
+  "subtotalG": 3896.3772682901485,
+  "missing": 7
+ },
+ "recovered": [
+  "21",
+  "22",
+  "31",
+  "32"
+ ],
+ "regressed": [],
+ "length": {
+  "n": 11,
+  "maeMm": 7.785190210331587,
+  "mape": 0.025557685179593625,
+  "biasMm": 2.3281311871361394
+ }
+}

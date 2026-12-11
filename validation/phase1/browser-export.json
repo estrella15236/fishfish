@@ -1,6 +1,6 @@
 {
   "schemaVersion": "4",
-  "exported": "2026-12-10T16:25:19.062Z",
+  "exported": "2026-12-11T03:06:30.246Z",
   "file": "fishvis-multispecies-10s.mp4",
   "kind": "video",
   "calibration": {
@@ -41,8 +41,8 @@
     "status": ""
   },
   "run": {
-    "runId": "run-mxhrnqyp",
-    "sourceKey": "fishvis-multispecies-10s.mp4|3082838|1796919802606",
+    "runId": "run-mxiell0a",
+    "sourceKey": "fishvis-multispecies-10s.mp4|3082838|1796958335647",
     "pipelineVersion": "phase1-core-v1",
     "policyVersion": "r5-time-v1",
     "captureProfileId": "fishvis-v102-rectified",
@@ -102,13 +102,13 @@
       "captureProfiles": "capture-profiles.js@fishvis-v102-rectified",
       "captureBinding": "content_hash_manifest",
       "speciesHead": "fishvis-head-stage2-2026-12-10",
-      "codRechecker": "cod-haddock-rechecker-v1-2026-12-10",
+      "codRechecker": "cod-haddock-rechecker-v2-2026-12-11",
       "lengthModel": "fishvis-length-l0-2026-12-10",
       "decisionModule": "species-decision.js",
       "ledgerModule": "entity-ledger.js"
     },
-    "startedAt": "2026-12-10T16:23:29.856Z",
-    "finishedAt": "2026-12-10T16:25:18.964Z",
+    "startedAt": "2026-12-11T03:05:39.994Z",
+    "finishedAt": "2026-12-11T03:06:30.168Z",
     "modelBundleVersion": "phase1-core-2026-12-10",
     "modelHashes": {
       "detector": "bac50ca077f3c3ad9e63d7a18748a7cd4f09cbee85cac2732a1f05c8c0f0057c",
@@ -117,25 +117,25 @@
       "fishvisDetector": "3213bfe205867840d367e028ed9d13f079a057a20d22ab0f64393a89e2f63851",
       "fishvisHead": "cb4d502e2c54d16b214e3cfa1927f5608b6c9934b3b7abe8b270a92a9ba7adf9",
       "fishvisLength": "52648679d511078c54b5522c91cdf3695ef7f46e77effa811dc3173c2673dab4",
-      "codRechecker": "48ce9136b6dde394d52450487462001cc9c5784ef39e00f01dd8b68dac2a3c02",
-      "speciesDecision": "d3816dc358a8833ddd17a28f6de5442f80dc7187d53ae5a3ee12c2cf85738277",
+      "codRechecker": "019ecf88dfcd2321e467ed9987259eb401b5da15ef0451628792988c8b25fa67",
+      "speciesDecision": "7c51e70294f9419feb76f95050a6f98d84d7ca8a3703e6dae0309bf3a9e5d6c2",
       "entityLedger": "6bc3e0f2d36e69fb804ddec6ff20c65c05e1a777feb55a6dc21c284fcb682460",
       "predictionInterval": "bdc4a197279c8a13354701c34ff2cef100695d9565be851e929b08543ec4c0e3",
       "captureGeometry": "05a607c721567864df75dce5d38544878975bcf441b463344b9051adffa130ef",
       "captureProfiles": "f373321068851e64d804a818522d85def5b561da76e6dae743ef9976be9ef319",
       "captureManifest": "bd38516cf435bcd10a6bd506bcac3607ce1ea59ce1733633e6859b84d052a1a2",
-      "speciesSupport": "ac406b9084424a6c6b6d44b26dd65ac99403fd30fa939318ed910355306a1c68"
+      "speciesSupport": "e10a8495f3c28010afd8a355e9f6948b660622830e433efbbb8857dada2e7109"
     },
     "executionProvider": "wasm/webgpu",
     "timing": {
-      "modelLoadMs": 6381,
-      "decodeMs": 14353,
-      "detectMs": 20651,
-      "scaleMs": 36,
-      "trackMs": 6,
-      "classifyMs": 39876,
-      "segmentMs": 34102,
-      "measureMs": 56,
+      "modelLoadMs": 3208,
+      "decodeMs": 4437,
+      "detectMs": 10440,
+      "scaleMs": 8,
+      "trackMs": 7,
+      "classifyMs": 23471,
+      "segmentMs": 11767,
+      "measureMs": 21,
       "aggregateMs": 0
     },
     "sourceType": "video",
@@ -154,7 +154,7 @@
       "detector": "fishvis",
       "classifier": "fishial-cls-v9.2-fc",
       "fishvisHead": "fishvis-head-stage2-2026-12-10",
-      "codRechecker": "cod-haddock-rechecker-v1-2026-12-10",
+      "codRechecker": "cod-haddock-rechecker-v2-2026-12-11",
       "length": "fishvis-length-l0-2026-12-10"
     },
     "cacheStatus": null,
@@ -162,7 +162,7 @@
   },
   "entities": [
     {
-      "runId": "run-mxhrnqyp",
+      "runId": "run-mxiell0a",
       "entityId": "E1",
       "trackletIds": [
         "T1"
@@ -186,7 +186,7 @@
         "scientificName": "Limanda limanda",
         "source": "fishvis_head",
         "decision": "review",
-        "score": 0.7135492955933995,
+        "score": 0.7856601319735581,
         "scoreMeaning": "raw_softmax",
         "modelVersion": "fishvis-head-stage2-2026-12-10",
         "reason": "fishvis_below_threshold"
@@ -196,55 +196,57 @@
         "commonName": "Common dab",
         "accepted": false,
         "decision": "review",
-        "score": 0.7135492955933995,
+        "score": 0.7856601319735581,
         "threshold": 0.9606153846153846,
         "scoreMeaning": "raw_softmax",
         "source": "fishvis_head",
         "modelVersion": "fishvis-head-stage2-2026-12-10",
         "reason": "fishvis_below_threshold",
+        "codProb": null,
         "topK": [
           {
             "scientificName": "Seriola dumerili",
             "commonName": null,
-            "prob": 0.06962445490062237
+            "prob": 0.05961121805012226
           },
           {
             "scientificName": "Pomatomus saltatrix",
             "commonName": null,
-            "prob": 0.068721254914999
+            "prob": 0.057500381767749784
           },
           {
             "scientificName": "Seriola rivoliana",
             "commonName": null,
-            "prob": 0.033418787829577926
-          },
-          {
-            "scientificName": "Caranx crysos",
-            "commonName": null,
-            "prob": 0.016857895255088805
+            "prob": 0.026863567903637885
           },
           {
             "scientificName": "Selar crumenophthalmus",
             "commonName": null,
-            "prob": 0.014669200964272022
+            "prob": 0.012312076985836029
+          },
+          {
+            "scientificName": "Caranx crysos",
+            "commonName": null,
+            "prob": 0.008771300502121448
           }
         ],
         "domain": "fishvis",
         "generalCandidate": {
           "scientificName": "Seriola dumerili",
           "accepted": false,
-          "score": 0.06962445490062237
+          "score": 0.05961121805012226
         },
         "fishvisCandidate": {
           "scientificName": "Limanda limanda",
           "accepted": false,
-          "score": 0.7135492955933995,
+          "score": 0.7856601319735581,
+          "codProb": null,
           "rechecker": null
         }
       },
       "length": {
-        "mm": 221.5501629245253,
-        "px": 140.75865870347016,
+        "mm": 209.28499126404083,
+        "px": 132.9661611087573,
         "definition": "TL",
         "source": "none",
         "status": "valid",
@@ -252,7 +254,7 @@
         "calibrationId": null,
         "calibrationRevision": null,
         "profileId": "fishvis-v102-rectified",
-        "valueMm": 221.5501629245253
+        "valueMm": 209.28499126404083
       },
       "mass": {
         "g": null,
@@ -263,34 +265,34 @@
         ],
         "species": {
           "name": "Limanda limanda",
-          "prob": 0.7135492955933995,
+          "prob": 0.7856601319735581,
           "accepted": false,
           "manual": false,
           "top": [
             {
               "scientificName": "Seriola dumerili",
               "commonName": null,
-              "prob": 0.06962445490062237
+              "prob": 0.05961121805012226
             },
             {
               "scientificName": "Pomatomus saltatrix",
               "commonName": null,
-              "prob": 0.068721254914999
+              "prob": 0.057500381767749784
             },
             {
               "scientificName": "Seriola rivoliana",
               "commonName": null,
-              "prob": 0.033418787829577926
-            },
-            {
-              "scientificName": "Caranx crysos",
-              "commonName": null,
-              "prob": 0.016857895255088805
+              "prob": 0.026863567903637885
             },
             {
               "scientificName": "Selar crumenophthalmus",
               "commonName": null,
-              "prob": 0.014669200964272022
+              "prob": 0.012312076985836029
+            },
+            {
+              "scientificName": "Caranx crysos",
+              "commonName": null,
+              "prob": 0.008771300502121448
             }
           ],
           "scoreMeaning": "raw_softmax",
@@ -301,49 +303,51 @@
             "commonName": "Common dab",
             "accepted": false,
             "decision": "review",
-            "score": 0.7135492955933995,
+            "score": 0.7856601319735581,
             "threshold": 0.9606153846153846,
             "scoreMeaning": "raw_softmax",
             "source": "fishvis_head",
             "modelVersion": "fishvis-head-stage2-2026-12-10",
             "reason": "fishvis_below_threshold",
+            "codProb": null,
             "topK": [
               {
                 "scientificName": "Seriola dumerili",
                 "commonName": null,
-                "prob": 0.06962445490062237
+                "prob": 0.05961121805012226
               },
               {
                 "scientificName": "Pomatomus saltatrix",
                 "commonName": null,
-                "prob": 0.068721254914999
+                "prob": 0.057500381767749784
               },
               {
                 "scientificName": "Seriola rivoliana",
                 "commonName": null,
-                "prob": 0.033418787829577926
-              },
-              {
-                "scientificName": "Caranx crysos",
-                "commonName": null,
-                "prob": 0.016857895255088805
+                "prob": 0.026863567903637885
               },
               {
                 "scientificName": "Selar crumenophthalmus",
                 "commonName": null,
-                "prob": 0.014669200964272022
+                "prob": 0.012312076985836029
+              },
+              {
+                "scientificName": "Caranx crysos",
+                "commonName": null,
+                "prob": 0.008771300502121448
               }
             ],
             "domain": "fishvis",
             "generalCandidate": {
               "scientificName": "Seriola dumerili",
               "accepted": false,
-              "score": 0.06962445490062237
+              "score": 0.05961121805012226
             },
             "fishvisCandidate": {
               "scientificName": "Limanda limanda",
               "accepted": false,
-              "score": 0.7135492955933995,
+              "score": 0.7856601319735581,
+              "codProb": null,
               "rechecker": null
             }
           },
@@ -352,7 +356,7 @@
         }
       },
       "measurements": [
-        221.5501629245253
+        209.28499126404083
       ],
       "observations": 40,
       "blockedFrames": 0,
@@ -432,14 +436,14 @@
           9.875
         ],
         "measurementFrameTimes": [
-          0.125
+          0.625
         ],
         "speciesFrameTimes": [
-          0.125,
           0.625,
-          1.125,
-          1.625,
-          2.125
+          2.625,
+          4.625,
+          7.625,
+          9.625
         ],
         "rejectedFrames": [],
         "timeOffsetSec": 0,
@@ -494,14 +498,14 @@
         9.875
       ],
       "measurementFrameTimes": [
-        0.125
+        0.625
       ],
       "speciesFrameTimes": [
-        0.125,
         0.625,
-        1.125,
-        1.625,
-        2.125
+        2.625,
+        4.625,
+        7.625,
+        9.625
       ],
       "rejectedFrames": [],
       "timeOffsetSec": 0,
@@ -509,33 +513,33 @@
         {
           "scientificName": "Seriola dumerili",
           "commonName": null,
-          "prob": 0.06962445490062237
+          "prob": 0.05961121805012226
         },
         {
           "scientificName": "Pomatomus saltatrix",
           "commonName": null,
-          "prob": 0.068721254914999
+          "prob": 0.057500381767749784
         },
         {
           "scientificName": "Seriola rivoliana",
           "commonName": null,
-          "prob": 0.033418787829577926
-        },
-        {
-          "scientificName": "Caranx crysos",
-          "commonName": null,
-          "prob": 0.016857895255088805
+          "prob": 0.026863567903637885
         },
         {
           "scientificName": "Selar crumenophthalmus",
           "commonName": null,
-          "prob": 0.014669200964272022
+          "prob": 0.012312076985836029
+        },
+        {
+          "scientificName": "Caranx crysos",
+          "commonName": null,
+          "prob": 0.008771300502121448
         }
       ],
       "scientificName": "Limanda limanda",
       "measurement": {
-        "lengthPx": 140.75865870347016,
-        "lengthMm": 221.5501629245253,
+        "lengthPx": 132.9661611087573,
+        "lengthMm": 209.28499126404083,
         "lengthType": "TL",
         "lengthSource": "none",
         "modelId": null,
@@ -553,7 +557,7 @@
       }
     },
     {
-      "runId": "run-mxhrnqyp",
+      "runId": "run-mxiell0a",
       "entityId": "E2",
       "trackletIds": [
         "T2"
@@ -593,6 +597,7 @@
         "source": "none",
         "modelVersion": "unknown",
         "reason": "fishvis_head_missing",
+        "codProb": null,
         "topK": [],
         "domain": "fishvis",
         "generalCandidate": null,
@@ -637,6 +642,7 @@
             "source": "none",
             "modelVersion": "unknown",
             "reason": "fishvis_head_missing",
+            "codProb": null,
             "topK": [],
             "domain": "fishvis",
             "generalCandidate": null,
@@ -864,7 +870,7 @@
       }
     },
     {
-      "runId": "run-mxhrnqyp",
+      "runId": "run-mxiell0a",
       "entityId": "E3",
       "trackletIds": [
         "T3"
@@ -886,11 +892,11 @@
       },
       "species": {
         "scientificName": "Melanogrammus aeglefinus",
-        "source": "fishvis_head",
+        "source": "fishvis_head+cod_rechecker",
         "decision": "accepted",
-        "score": 0.9987302141466765,
-        "scoreMeaning": "raw_softmax",
-        "modelVersion": "fishvis-head-stage2-2026-12-10",
+        "score": 0.9995290803916841,
+        "scoreMeaning": "binary_rechecker_probability",
+        "modelVersion": "cod-haddock-rechecker-v2-2026-12-11",
         "reason": "accepted_fishvis_head"
       },
       "speciesDecision": {
@@ -898,50 +904,52 @@
         "commonName": "Haddock",
         "accepted": true,
         "decision": "accepted",
-        "score": 0.9987302141466765,
+        "score": 0.9995290803916841,
         "threshold": 0.7319765886287626,
-        "scoreMeaning": "raw_softmax",
-        "source": "fishvis_head",
-        "modelVersion": "fishvis-head-stage2-2026-12-10",
+        "scoreMeaning": "binary_rechecker_probability",
+        "source": "fishvis_head+cod_rechecker",
+        "modelVersion": "cod-haddock-rechecker-v2-2026-12-11",
         "reason": "accepted_fishvis_head",
+        "codProb": 9.955506262887368e-8,
         "topK": [
           {
             "scientificName": "Pomatomus saltatrix",
             "commonName": null,
-            "prob": 0.07689827059706052
+            "prob": 0.04746651897827784
           },
           {
             "scientificName": "Merlangius merlangus",
             "commonName": null,
-            "prob": 0.0382991104076306
+            "prob": 0.03684430569410324
           },
           {
             "scientificName": "Selar crumenophthalmus",
             "commonName": null,
-            "prob": 0.0240952434639136
-          },
-          {
-            "scientificName": "Pollachius virens",
-            "commonName": null,
-            "prob": 0.01731932225326697
+            "prob": 0.02403501731654008
           },
           {
             "scientificName": "Caranx crysos",
             "commonName": null,
-            "prob": 0.015422089025378227
+            "prob": 0.02356095425784588
+          },
+          {
+            "scientificName": "Pollachius virens",
+            "commonName": null,
+            "prob": 0.016233544796705246
           }
         ],
         "domain": "fishvis",
         "generalCandidate": {
           "scientificName": "Pomatomus saltatrix",
           "accepted": false,
-          "score": 0.07689827059706052
+          "score": 0.04746651897827784
         },
         "fishvisCandidate": {
           "scientificName": "Melanogrammus aeglefinus",
           "accepted": true,
-          "score": 0.9987302141466765,
-          "rechecker": null
+          "score": 0.9995290803916841,
+          "codProb": 9.955506262887368e-8,
+          "rechecker": "haddock"
         }
       },
       "length": {
@@ -991,9 +999,7 @@
         "reasons": []
       },
       "measurements": [
-        293.2702765352854,
-        293.2702765352854,
-        295.9736730467413
+        293.2702765352854
       ],
       "observations": 36,
       "blockedFrames": 18,
@@ -1051,14 +1057,12 @@
           4.375
         ],
         "measurementFrameTimes": [
-          1.625,
-          2.125,
-          2.625
+          2.125
         ],
         "speciesFrameTimes": [
           0.125,
-          0.625,
-          1.125
+          1.625,
+          2.125
         ],
         "rejectedFrames": [
           {
@@ -1114,7 +1118,7 @@
           {
             "t": 7.125,
             "reason": "geometry_blocked",
-            "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放; 鱼体贴到画面边缘，可能不完整"
+            "detail": "鱼体贴到画面边缘，可能不完整"
           },
           {
             "t": 7.375,
@@ -1182,14 +1186,12 @@
         4.375
       ],
       "measurementFrameTimes": [
-        1.625,
-        2.125,
-        2.625
+        2.125
       ],
       "speciesFrameTimes": [
         0.125,
-        0.625,
-        1.125
+        1.625,
+        2.125
       ],
       "rejectedFrames": [
         {
@@ -1245,7 +1247,7 @@
         {
           "t": 7.125,
           "reason": "geometry_blocked",
-          "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放; 鱼体贴到画面边缘，可能不完整"
+          "detail": "鱼体贴到画面边缘，可能不完整"
         },
         {
           "t": 7.375,
@@ -1288,27 +1290,27 @@
         {
           "scientificName": "Pomatomus saltatrix",
           "commonName": null,
-          "prob": 0.07689827059706052
+          "prob": 0.04746651897827784
         },
         {
           "scientificName": "Merlangius merlangus",
           "commonName": null,
-          "prob": 0.0382991104076306
+          "prob": 0.03684430569410324
         },
         {
           "scientificName": "Selar crumenophthalmus",
           "commonName": null,
-          "prob": 0.0240952434639136
-        },
-        {
-          "scientificName": "Pollachius virens",
-          "commonName": null,
-          "prob": 0.01731932225326697
+          "prob": 0.02403501731654008
         },
         {
           "scientificName": "Caranx crysos",
           "commonName": null,
-          "prob": 0.015422089025378227
+          "prob": 0.02356095425784588
+        },
+        {
+          "scientificName": "Pollachius virens",
+          "commonName": null,
+          "prob": 0.016233544796705246
         }
       ],
       "scientificName": "Melanogrammus aeglefinus",
@@ -1342,7 +1344,7 @@
       }
     },
     {
-      "runId": "run-mxhrnqyp",
+      "runId": "run-mxiell0a",
       "entityId": "E4",
       "trackletIds": [
         "T4"
@@ -1363,68 +1365,70 @@
         "confirmHits": 3
       },
       "species": {
-        "scientificName": "Limanda limanda",
+        "scientificName": "Pleuronectes platessa",
         "source": "fishvis_head",
         "decision": "review",
-        "score": 0.796423511421653,
+        "score": 0.6770864866454452,
         "scoreMeaning": "raw_softmax",
         "modelVersion": "fishvis-head-stage2-2026-12-10",
         "reason": "fishvis_below_threshold"
       },
       "speciesDecision": {
-        "scientificName": "Limanda limanda",
-        "commonName": "Common dab",
+        "scientificName": "Pleuronectes platessa",
+        "commonName": "European plaice",
         "accepted": false,
         "decision": "review",
-        "score": 0.796423511421653,
-        "threshold": 0.9606153846153846,
+        "score": 0.6770864866454452,
+        "threshold": 0.9973311036789299,
         "scoreMeaning": "raw_softmax",
         "source": "fishvis_head",
         "modelVersion": "fishvis-head-stage2-2026-12-10",
         "reason": "fishvis_below_threshold",
+        "codProb": null,
         "topK": [
+          {
+            "scientificName": "Aluterus monoceros",
+            "commonName": null,
+            "prob": 0.016324101388454436
+          },
+          {
+            "scientificName": "Pogonias cromis",
+            "commonName": null,
+            "prob": 0.012529035098850727
+          },
           {
             "scientificName": "Pachymetopon blochii",
             "commonName": null,
-            "prob": 0.02834593951702118
-          },
-          {
-            "scientificName": "Acanthurus chirurgus",
-            "commonName": null,
-            "prob": 0.02106744032353163
+            "prob": 0.012065156921744346
           },
           {
             "scientificName": "Sparus aurata",
             "commonName": null,
-            "prob": 0.019758798368275165
+            "prob": 0.00969165824353695
           },
           {
-            "scientificName": "Parapercis colias",
+            "scientificName": "Balistes capriscus",
             "commonName": null,
-            "prob": 0.008020663261413574
-          },
-          {
-            "scientificName": "Aluterus monoceros",
-            "commonName": null,
-            "prob": 0.007638407126069069
+            "prob": 0.008765458501875401
           }
         ],
         "domain": "fishvis",
         "generalCandidate": {
-          "scientificName": "Pachymetopon blochii",
+          "scientificName": "Aluterus monoceros",
           "accepted": false,
-          "score": 0.02834593951702118
+          "score": 0.016324101388454436
         },
         "fishvisCandidate": {
-          "scientificName": "Limanda limanda",
+          "scientificName": "Pleuronectes platessa",
           "accepted": false,
-          "score": 0.796423511421653,
+          "score": 0.6770864866454452,
+          "codProb": null,
           "rechecker": null
         }
       },
       "length": {
-        "mm": 243.61504530764438,
-        "px": 154.77725931156684,
+        "mm": 245.32258318861594,
+        "px": 155.8621185535472,
         "definition": "TL",
         "source": "none",
         "status": "valid",
@@ -1432,7 +1436,7 @@
         "calibrationId": null,
         "calibrationRevision": null,
         "profileId": "fishvis-v102-rectified",
-        "valueMm": 243.61504530764438
+        "valueMm": 245.32258318861594
       },
       "mass": {
         "g": null,
@@ -1442,88 +1446,90 @@
           "species_not_accepted"
         ],
         "species": {
-          "name": "Limanda limanda",
-          "prob": 0.796423511421653,
+          "name": "Pleuronectes platessa",
+          "prob": 0.6770864866454452,
           "accepted": false,
           "manual": false,
           "top": [
             {
-              "scientificName": "Pachymetopon blochii",
+              "scientificName": "Aluterus monoceros",
               "commonName": null,
-              "prob": 0.02834593951702118
+              "prob": 0.016324101388454436
             },
             {
-              "scientificName": "Acanthurus chirurgus",
+              "scientificName": "Pogonias cromis",
               "commonName": null,
-              "prob": 0.02106744032353163
+              "prob": 0.012529035098850727
+            },
+            {
+              "scientificName": "Pachymetopon blochii",
+              "commonName": null,
+              "prob": 0.012065156921744346
             },
             {
               "scientificName": "Sparus aurata",
               "commonName": null,
-              "prob": 0.019758798368275165
+              "prob": 0.00969165824353695
             },
             {
-              "scientificName": "Parapercis colias",
+              "scientificName": "Balistes capriscus",
               "commonName": null,
-              "prob": 0.008020663261413574
-            },
-            {
-              "scientificName": "Aluterus monoceros",
-              "commonName": null,
-              "prob": 0.007638407126069069
+              "prob": 0.008765458501875401
             }
           ],
           "scoreMeaning": "raw_softmax",
           "modelVersion": "fishvis-head-stage2-2026-12-10",
-          "zh": "Common dab",
+          "zh": "European plaice",
           "decision": {
-            "scientificName": "Limanda limanda",
-            "commonName": "Common dab",
+            "scientificName": "Pleuronectes platessa",
+            "commonName": "European plaice",
             "accepted": false,
             "decision": "review",
-            "score": 0.796423511421653,
-            "threshold": 0.9606153846153846,
+            "score": 0.6770864866454452,
+            "threshold": 0.9973311036789299,
             "scoreMeaning": "raw_softmax",
             "source": "fishvis_head",
             "modelVersion": "fishvis-head-stage2-2026-12-10",
             "reason": "fishvis_below_threshold",
+            "codProb": null,
             "topK": [
+              {
+                "scientificName": "Aluterus monoceros",
+                "commonName": null,
+                "prob": 0.016324101388454436
+              },
+              {
+                "scientificName": "Pogonias cromis",
+                "commonName": null,
+                "prob": 0.012529035098850727
+              },
               {
                 "scientificName": "Pachymetopon blochii",
                 "commonName": null,
-                "prob": 0.02834593951702118
-              },
-              {
-                "scientificName": "Acanthurus chirurgus",
-                "commonName": null,
-                "prob": 0.02106744032353163
+                "prob": 0.012065156921744346
               },
               {
                 "scientificName": "Sparus aurata",
                 "commonName": null,
-                "prob": 0.019758798368275165
+                "prob": 0.00969165824353695
               },
               {
-                "scientificName": "Parapercis colias",
+                "scientificName": "Balistes capriscus",
                 "commonName": null,
-                "prob": 0.008020663261413574
-              },
-              {
-                "scientificName": "Aluterus monoceros",
-                "commonName": null,
-                "prob": 0.007638407126069069
+                "prob": 0.008765458501875401
               }
             ],
             "domain": "fishvis",
             "generalCandidate": {
-              "scientificName": "Pachymetopon blochii",
+              "scientificName": "Aluterus monoceros",
               "accepted": false,
-              "score": 0.02834593951702118
+              "score": 0.016324101388454436
             },
             "fishvisCandidate": {
-              "scientificName": "Limanda limanda",
+              "scientificName": "Pleuronectes platessa",
               "accepted": false,
-              "score": 0.796423511421653,
+              "score": 0.6770864866454452,
+              "codProb": null,
               "rechecker": null
             }
           },
@@ -1532,7 +1538,7 @@
         }
       },
       "measurements": [
-        243.61504530764438
+        245.32258318861594
       ],
       "observations": 40,
       "blockedFrames": 8,
@@ -1604,14 +1610,14 @@
           7.875
         ],
         "measurementFrameTimes": [
-          0.125
+          2.625
         ],
         "speciesFrameTimes": [
           0.125,
-          0.625,
-          1.125,
-          1.625,
-          2.125
+          2.625,
+          4.625,
+          5.625,
+          6.625
         ],
         "rejectedFrames": [
           {
@@ -1652,7 +1658,7 @@
           {
             "t": 9.875,
             "reason": "geometry_blocked",
-            "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放; 鱼体贴到画面边缘，可能不完整"
+            "detail": "鱼体贴到画面边缘，可能不完整"
           }
         ],
         "timeOffsetSec": 0,
@@ -1699,14 +1705,14 @@
         7.875
       ],
       "measurementFrameTimes": [
-        0.125
+        2.625
       ],
       "speciesFrameTimes": [
         0.125,
-        0.625,
-        1.125,
-        1.625,
-        2.125
+        2.625,
+        4.625,
+        5.625,
+        6.625
       ],
       "rejectedFrames": [
         {
@@ -1747,41 +1753,41 @@
         {
           "t": 9.875,
           "reason": "geometry_blocked",
-          "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放; 鱼体贴到画面边缘，可能不完整"
+          "detail": "鱼体贴到画面边缘，可能不完整"
         }
       ],
       "timeOffsetSec": 0,
       "speciesTopK": [
         {
-          "scientificName": "Pachymetopon blochii",
+          "scientificName": "Aluterus monoceros",
           "commonName": null,
-          "prob": 0.02834593951702118
+          "prob": 0.016324101388454436
         },
         {
-          "scientificName": "Acanthurus chirurgus",
+          "scientificName": "Pogonias cromis",
           "commonName": null,
-          "prob": 0.02106744032353163
+          "prob": 0.012529035098850727
+        },
+        {
+          "scientificName": "Pachymetopon blochii",
+          "commonName": null,
+          "prob": 0.012065156921744346
         },
         {
           "scientificName": "Sparus aurata",
           "commonName": null,
-          "prob": 0.019758798368275165
+          "prob": 0.00969165824353695
         },
         {
-          "scientificName": "Parapercis colias",
+          "scientificName": "Balistes capriscus",
           "commonName": null,
-          "prob": 0.008020663261413574
-        },
-        {
-          "scientificName": "Aluterus monoceros",
-          "commonName": null,
-          "prob": 0.007638407126069069
+          "prob": 0.008765458501875401
         }
       ],
-      "scientificName": "Limanda limanda",
+      "scientificName": "Pleuronectes platessa",
       "measurement": {
-        "lengthPx": 154.77725931156684,
-        "lengthMm": 243.61504530764438,
+        "lengthPx": 155.8621185535472,
+        "lengthMm": 245.32258318861594,
         "lengthType": "TL",
         "lengthSource": "none",
         "modelId": null,
@@ -1799,7 +1805,7 @@
       }
     },
     {
-      "runId": "run-mxhrnqyp",
+      "runId": "run-mxiell0a",
       "entityId": "E5",
       "trackletIds": [
         "T5"
@@ -1821,11 +1827,11 @@
       },
       "species": {
         "scientificName": "Melanogrammus aeglefinus",
-        "source": "fishvis_head",
+        "source": "fishvis_head+cod_rechecker",
         "decision": "accepted",
-        "score": 0.7902703987495896,
-        "scoreMeaning": "raw_softmax",
-        "modelVersion": "fishvis-head-stage2-2026-12-10",
+        "score": 0.9229084662771851,
+        "scoreMeaning": "binary_rechecker_probability",
+        "modelVersion": "cod-haddock-rechecker-v2-2026-12-11",
         "reason": "accepted_fishvis_head"
       },
       "speciesDecision": {
@@ -1833,55 +1839,57 @@
         "commonName": "Haddock",
         "accepted": true,
         "decision": "accepted",
-        "score": 0.7902703987495896,
+        "score": 0.9229084662771851,
         "threshold": 0.7319765886287626,
-        "scoreMeaning": "raw_softmax",
-        "source": "fishvis_head",
-        "modelVersion": "fishvis-head-stage2-2026-12-10",
+        "scoreMeaning": "binary_rechecker_probability",
+        "source": "fishvis_head+cod_rechecker",
+        "modelVersion": "cod-haddock-rechecker-v2-2026-12-11",
         "reason": "accepted_fishvis_head",
+        "codProb": 0.006058789008543502,
         "topK": [
           {
             "scientificName": "Merlangius merlangus",
             "commonName": null,
-            "prob": 0.05317165454228719
+            "prob": 0.05174800902605057
           },
           {
             "scientificName": "Melanogrammus aeglefinus",
             "commonName": null,
-            "prob": 0.021203069016337395
-          },
-          {
-            "scientificName": "Pomatomus saltatrix",
-            "commonName": null,
-            "prob": 0.020715118075410526
-          },
-          {
-            "scientificName": "Gadus morhua",
-            "commonName": null,
-            "prob": 0.019133031368255615
+            "prob": 0.016722507402300836
           },
           {
             "scientificName": "Pollachius pollachius",
             "commonName": null,
-            "prob": 0.01855155887703101
+            "prob": 0.01655463222414255
+          },
+          {
+            "scientificName": "Gadus morhua",
+            "commonName": null,
+            "prob": 0.014983356185257434
+          },
+          {
+            "scientificName": "Pomatomus saltatrix",
+            "commonName": null,
+            "prob": 0.009566205367445946
           }
         ],
         "domain": "fishvis",
         "generalCandidate": {
           "scientificName": "Merlangius merlangus",
           "accepted": false,
-          "score": 0.05317165454228719
+          "score": 0.05174800902605057
         },
         "fishvisCandidate": {
           "scientificName": "Melanogrammus aeglefinus",
           "accepted": true,
-          "score": 0.7902703987495896,
-          "rechecker": null
+          "score": 0.9229084662771851,
+          "codProb": 0.006058789008543502,
+          "rechecker": "haddock"
         }
       },
       "length": {
-        "mm": 240.00876991661977,
-        "px": 152.48606493709516,
+        "mm": 241.0695987093877,
+        "px": 153.16004700965587,
         "definition": "TL",
         "source": "none",
         "status": "valid",
@@ -1889,17 +1897,17 @@
         "calibrationId": null,
         "calibrationRevision": null,
         "profileId": "fishvis-v102-rectified",
-        "valueMm": 240.00876991661977
+        "valueMm": 241.0695987093877
       },
       "mass": {
-        "g": 117.84223254776532,
-        "lo": 76.5030889675897,
-        "hi": 181.51936031922443,
+        "g": 119.4538605321804,
+        "lo": 77.54935664606728,
+        "hi": 184.00184621989683,
         "interval": {
-          "lower": 76.5030889675897,
-          "upper": 181.51936031922443,
-          "lo": 76.5030889675897,
-          "hi": 181.51936031922443,
+          "lower": 77.54935664606728,
+          "upper": 184.00184621989683,
+          "lo": 77.54935664606728,
+          "hi": 184.00184621989683,
           "sigma": 0.26264683512275566,
           "z": 1.644853625133699,
           "method": "gaussian_log",
@@ -1926,9 +1934,7 @@
         "reasons": []
       },
       "measurements": [
-        241.0695987093877,
-        239.43520970386442,
-        240.00876991661977
+        241.0695987093877
       ],
       "observations": 30,
       "blockedFrames": 15,
@@ -1983,14 +1989,14 @@
           4.125
         ],
         "measurementFrameTimes": [
-          0.125,
-          0.625,
-          1.625
+          0.125
         ],
         "speciesFrameTimes": [
           0.125,
-          0.625,
-          1.125
+          1.625,
+          2.125,
+          3.125,
+          3.375
         ],
         "rejectedFrames": [
           {
@@ -2096,14 +2102,14 @@
         4.125
       ],
       "measurementFrameTimes": [
-        0.125,
-        0.625,
-        1.625
+        0.125
       ],
       "speciesFrameTimes": [
         0.125,
-        0.625,
-        1.125
+        1.625,
+        2.125,
+        3.125,
+        3.375
       ],
       "rejectedFrames": [
         {
@@ -2187,46 +2193,46 @@
         {
           "scientificName": "Merlangius merlangus",
           "commonName": null,
-          "prob": 0.05317165454228719
+          "prob": 0.05174800902605057
         },
         {
           "scientificName": "Melanogrammus aeglefinus",
           "commonName": null,
-          "prob": 0.021203069016337395
-        },
-        {
-          "scientificName": "Pomatomus saltatrix",
-          "commonName": null,
-          "prob": 0.020715118075410526
-        },
-        {
-          "scientificName": "Gadus morhua",
-          "commonName": null,
-          "prob": 0.019133031368255615
+          "prob": 0.016722507402300836
         },
         {
           "scientificName": "Pollachius pollachius",
           "commonName": null,
-          "prob": 0.01855155887703101
+          "prob": 0.01655463222414255
+        },
+        {
+          "scientificName": "Gadus morhua",
+          "commonName": null,
+          "prob": 0.014983356185257434
+        },
+        {
+          "scientificName": "Pomatomus saltatrix",
+          "commonName": null,
+          "prob": 0.009566205367445946
         }
       ],
       "scientificName": "Melanogrammus aeglefinus",
       "measurement": {
-        "lengthPx": 152.48606493709516,
-        "lengthMm": 240.00876991661977,
+        "lengthPx": 153.16004700965587,
+        "lengthMm": 241.0695987093877,
         "lengthType": "TL",
         "lengthSource": "none",
         "modelId": "LWR:FishBase Bayesian Ref 93245 (2026-12-10)",
         "scaleQuality": "valid",
-        "weightG": 117.84223254776532,
+        "weightG": 119.4538605321804,
         "weightMethod": "length_weight",
         "coefficientSource": "FishBase Bayesian Ref 93245 (2026-12-10)",
         "weightStatus": "valid",
         "interval": {
-          "lower": 76.5030889675897,
-          "upper": 181.51936031922443,
-          "lo": 76.5030889675897,
-          "hi": 181.51936031922443,
+          "lower": 77.54935664606728,
+          "upper": 184.00184621989683,
+          "lo": 77.54935664606728,
+          "hi": 184.00184621989683,
           "sigma": 0.26264683512275566,
           "z": 1.644853625133699,
           "method": "gaussian_log",
@@ -2241,7 +2247,7 @@
       }
     },
     {
-      "runId": "run-mxhrnqyp",
+      "runId": "run-mxiell0a",
       "entityId": "E6",
       "trackletIds": [
         "T6"
@@ -2265,7 +2271,7 @@
         "scientificName": "Hippoglossoides platessoides",
         "source": "fishvis_head",
         "decision": "accepted",
-        "score": 0.9982471256794678,
+        "score": 0.9940452807394533,
         "scoreMeaning": "raw_softmax",
         "modelVersion": "fishvis-head-stage2-2026-12-10",
         "reason": "accepted_fishvis_head"
@@ -2275,55 +2281,57 @@
         "commonName": "American plaice",
         "accepted": true,
         "decision": "accepted",
-        "score": 0.9982471256794678,
+        "score": 0.9940452807394533,
         "threshold": 0.9689598662207358,
         "scoreMeaning": "raw_softmax",
         "source": "fishvis_head",
         "modelVersion": "fishvis-head-stage2-2026-12-10",
         "reason": "accepted_fishvis_head",
+        "codProb": null,
         "topK": [
           {
             "scientificName": "Seriola dumerili",
             "commonName": null,
-            "prob": 0.021905549491445225
+            "prob": 0.020062506819764774
           },
           {
             "scientificName": "Oligoplites saurus",
             "commonName": null,
-            "prob": 0.010552036265532175
-          },
-          {
-            "scientificName": "Gasterosteus aculeatus",
-            "commonName": null,
-            "prob": 0.009713803417980671
-          },
-          {
-            "scientificName": "Euthynnus alletteratus",
-            "commonName": null,
-            "prob": 0.00896430667489767
+            "prob": 0.013938494647542635
           },
           {
             "scientificName": "Caranx crysos",
             "commonName": null,
-            "prob": 0.00598413310945034
+            "prob": 0.010132530083258947
+          },
+          {
+            "scientificName": "Pomatomus saltatrix",
+            "commonName": null,
+            "prob": 0.009247794126470884
+          },
+          {
+            "scientificName": "Pogonias cromis",
+            "commonName": null,
+            "prob": 0.007631910343964894
           }
         ],
         "domain": "fishvis",
         "generalCandidate": {
           "scientificName": "Seriola dumerili",
           "accepted": false,
-          "score": 0.021905549491445225
+          "score": 0.020062506819764774
         },
         "fishvisCandidate": {
           "scientificName": "Hippoglossoides platessoides",
           "accepted": true,
-          "score": 0.9982471256794678,
+          "score": 0.9940452807394533,
+          "codProb": null,
           "rechecker": null
         }
       },
       "length": {
-        "mm": 215.16833868564694,
-        "px": 136.7040599250805,
+        "mm": 217.57847786149952,
+        "px": 138.23530663329106,
         "definition": "TL",
         "source": "none",
         "status": "valid",
@@ -2331,17 +2339,17 @@
         "calibrationId": null,
         "calibrationRevision": null,
         "profileId": "fishvis-v102-rectified",
-        "valueMm": 215.16833868564694
+        "valueMm": 217.57847786149952
       },
       "mass": {
-        "g": 77.36318125097537,
-        "lo": 50.31904675181526,
-        "hi": 118.94227334613322,
+        "g": 80.04556540176108,
+        "lo": 52.06373991602007,
+        "hi": 123.06631353841871,
         "interval": {
-          "lower": 50.31904675181526,
-          "upper": 118.94227334613322,
-          "lo": 50.31904675181526,
-          "hi": 118.94227334613322,
+          "lower": 52.06373991602007,
+          "upper": 123.06631353841871,
+          "lo": 52.06373991602007,
+          "hi": 123.06631353841871,
           "sigma": 0.26149883364940657,
           "z": 1.644853625133699,
           "method": "gaussian_log",
@@ -2368,8 +2376,6 @@
         "reasons": []
       },
       "measurements": [
-        215.16833868564694,
-        212.22370560647047,
         217.57847786149952
       ],
       "observations": 40,
@@ -2450,14 +2456,12 @@
           9.875
         ],
         "measurementFrameTimes": [
-          6.625,
-          7.125,
           7.625
         ],
         "speciesFrameTimes": [
-          0.125,
-          0.625,
-          1.125
+          1.125,
+          2.125,
+          5.625
         ],
         "rejectedFrames": [],
         "timeOffsetSec": 0,
@@ -2512,14 +2516,12 @@
         9.875
       ],
       "measurementFrameTimes": [
-        6.625,
-        7.125,
         7.625
       ],
       "speciesFrameTimes": [
-        0.125,
-        0.625,
-        1.125
+        1.125,
+        2.125,
+        5.625
       ],
       "rejectedFrames": [],
       "timeOffsetSec": 0,
@@ -2527,46 +2529,46 @@
         {
           "scientificName": "Seriola dumerili",
           "commonName": null,
-          "prob": 0.021905549491445225
+          "prob": 0.020062506819764774
         },
         {
           "scientificName": "Oligoplites saurus",
           "commonName": null,
-          "prob": 0.010552036265532175
-        },
-        {
-          "scientificName": "Gasterosteus aculeatus",
-          "commonName": null,
-          "prob": 0.009713803417980671
-        },
-        {
-          "scientificName": "Euthynnus alletteratus",
-          "commonName": null,
-          "prob": 0.00896430667489767
+          "prob": 0.013938494647542635
         },
         {
           "scientificName": "Caranx crysos",
           "commonName": null,
-          "prob": 0.00598413310945034
+          "prob": 0.010132530083258947
+        },
+        {
+          "scientificName": "Pomatomus saltatrix",
+          "commonName": null,
+          "prob": 0.009247794126470884
+        },
+        {
+          "scientificName": "Pogonias cromis",
+          "commonName": null,
+          "prob": 0.007631910343964894
         }
       ],
       "scientificName": "Hippoglossoides platessoides",
       "measurement": {
-        "lengthPx": 136.7040599250805,
-        "lengthMm": 215.16833868564694,
+        "lengthPx": 138.23530663329106,
+        "lengthMm": 217.57847786149952,
         "lengthType": "TL",
         "lengthSource": "none",
         "modelId": "LWR:FishBase Bayesian Ref 93245 (2026-12-10)",
         "scaleQuality": "valid",
-        "weightG": 77.36318125097537,
+        "weightG": 80.04556540176108,
         "weightMethod": "length_weight",
         "coefficientSource": "FishBase Bayesian Ref 93245 (2026-12-10)",
         "weightStatus": "valid",
         "interval": {
-          "lower": 50.31904675181526,
-          "upper": 118.94227334613322,
-          "lo": 50.31904675181526,
-          "hi": 118.94227334613322,
+          "lower": 52.06373991602007,
+          "upper": 123.06631353841871,
+          "lo": 52.06373991602007,
+          "hi": 123.06631353841871,
           "sigma": 0.26149883364940657,
           "z": 1.644853625133699,
           "method": "gaussian_log",
@@ -2581,7 +2583,7 @@
       }
     },
     {
-      "runId": "run-mxhrnqyp",
+      "runId": "run-mxiell0a",
       "entityId": "E7",
       "trackletIds": [
         "T7"
@@ -2605,7 +2607,7 @@
         "scientificName": "Hippoglossoides platessoides",
         "source": "fishvis_head",
         "decision": "review",
-        "score": 0.7339502918093399,
+        "score": 0.688977147960478,
         "scoreMeaning": "raw_softmax",
         "modelVersion": "fishvis-head-stage2-2026-12-10",
         "reason": "fishvis_below_threshold"
@@ -2615,55 +2617,57 @@
         "commonName": "American plaice",
         "accepted": false,
         "decision": "review",
-        "score": 0.7339502918093399,
+        "score": 0.688977147960478,
         "threshold": 0.9689598662207358,
         "scoreMeaning": "raw_softmax",
         "source": "fishvis_head",
         "modelVersion": "fishvis-head-stage2-2026-12-10",
         "reason": "fishvis_below_threshold",
+        "codProb": null,
         "topK": [
           {
             "scientificName": "Pomatomus saltatrix",
             "commonName": null,
-            "prob": 0.02676251158118248
+            "prob": 0.03695104792714119
           },
           {
             "scientificName": "Seriola dumerili",
             "commonName": null,
-            "prob": 0.013868394307792187
+            "prob": 0.022316386736929417
           },
           {
-            "scientificName": "Alectis ciliaris",
+            "scientificName": "Hippoglossus stenolepis",
             "commonName": null,
-            "prob": 0.010305753722786904
+            "prob": 0.011972345039248466
           },
           {
             "scientificName": "Polyodon spathula",
             "commonName": null,
-            "prob": 0.00823892094194889
+            "prob": 0.009926244989037514
           },
           {
-            "scientificName": "Aluterus schoepfii",
+            "scientificName": "Alectis ciliaris",
             "commonName": null,
-            "prob": 0.0066273158416152
+            "prob": 0.009533214569091796
           }
         ],
         "domain": "fishvis",
         "generalCandidate": {
           "scientificName": "Pomatomus saltatrix",
           "accepted": false,
-          "score": 0.02676251158118248
+          "score": 0.03695104792714119
         },
         "fishvisCandidate": {
           "scientificName": "Hippoglossoides platessoides",
           "accepted": false,
-          "score": 0.7339502918093399,
+          "score": 0.688977147960478,
+          "codProb": null,
           "rechecker": null
         }
       },
       "length": {
-        "mm": 207.05956803775433,
-        "px": 131.55227098001768,
+        "mm": 214.82841553596424,
+        "px": 136.48809471891678,
         "definition": "TL",
         "source": "none",
         "status": "valid",
@@ -2671,7 +2675,7 @@
         "calibrationId": null,
         "calibrationRevision": null,
         "profileId": "fishvis-v102-rectified",
-        "valueMm": 207.05956803775433
+        "valueMm": 214.82841553596424
       },
       "mass": {
         "g": null,
@@ -2682,34 +2686,34 @@
         ],
         "species": {
           "name": "Hippoglossoides platessoides",
-          "prob": 0.7339502918093399,
+          "prob": 0.688977147960478,
           "accepted": false,
           "manual": false,
           "top": [
             {
               "scientificName": "Pomatomus saltatrix",
               "commonName": null,
-              "prob": 0.02676251158118248
+              "prob": 0.03695104792714119
             },
             {
               "scientificName": "Seriola dumerili",
               "commonName": null,
-              "prob": 0.013868394307792187
+              "prob": 0.022316386736929417
             },
             {
-              "scientificName": "Alectis ciliaris",
+              "scientificName": "Hippoglossus stenolepis",
               "commonName": null,
-              "prob": 0.010305753722786904
+              "prob": 0.011972345039248466
             },
             {
               "scientificName": "Polyodon spathula",
               "commonName": null,
-              "prob": 0.00823892094194889
+              "prob": 0.009926244989037514
             },
             {
-              "scientificName": "Aluterus schoepfii",
+              "scientificName": "Alectis ciliaris",
               "commonName": null,
-              "prob": 0.0066273158416152
+              "prob": 0.009533214569091796
             }
           ],
           "scoreMeaning": "raw_softmax",
@@ -2720,49 +2724,51 @@
             "commonName": "American plaice",
             "accepted": false,
             "decision": "review",
-            "score": 0.7339502918093399,
+            "score": 0.688977147960478,
             "threshold": 0.9689598662207358,
             "scoreMeaning": "raw_softmax",
             "source": "fishvis_head",
             "modelVersion": "fishvis-head-stage2-2026-12-10",
             "reason": "fishvis_below_threshold",
+            "codProb": null,
             "topK": [
               {
                 "scientificName": "Pomatomus saltatrix",
                 "commonName": null,
-                "prob": 0.02676251158118248
+                "prob": 0.03695104792714119
               },
               {
                 "scientificName": "Seriola dumerili",
                 "commonName": null,
-                "prob": 0.013868394307792187
+                "prob": 0.022316386736929417
               },
               {
-                "scientificName": "Alectis ciliaris",
+                "scientificName": "Hippoglossus stenolepis",
                 "commonName": null,
-                "prob": 0.010305753722786904
+                "prob": 0.011972345039248466
               },
               {
                 "scientificName": "Polyodon spathula",
                 "commonName": null,
-                "prob": 0.00823892094194889
+                "prob": 0.009926244989037514
               },
               {
-                "scientificName": "Aluterus schoepfii",
+                "scientificName": "Alectis ciliaris",
                 "commonName": null,
-                "prob": 0.0066273158416152
+                "prob": 0.009533214569091796
               }
             ],
             "domain": "fishvis",
             "generalCandidate": {
               "scientificName": "Pomatomus saltatrix",
               "accepted": false,
-              "score": 0.02676251158118248
+              "score": 0.03695104792714119
             },
             "fishvisCandidate": {
               "scientificName": "Hippoglossoides platessoides",
               "accepted": false,
-              "score": 0.7339502918093399,
+              "score": 0.688977147960478,
+              "codProb": null,
               "rechecker": null
             }
           },
@@ -2771,7 +2777,7 @@
         }
       },
       "measurements": [
-        207.05956803775433
+        214.82841553596424
       ],
       "observations": 40,
       "blockedFrames": 1,
@@ -2850,14 +2856,14 @@
           9.625
         ],
         "measurementFrameTimes": [
-          1.375
+          1.875
         ],
         "speciesFrameTimes": [
-          0.125,
-          0.625,
-          1.125,
-          1.625,
-          2.125
+          1.875,
+          2.875,
+          5.125,
+          6.125,
+          7.875
         ],
         "rejectedFrames": [
           {
@@ -2917,14 +2923,14 @@
         9.625
       ],
       "measurementFrameTimes": [
-        1.375
+        1.875
       ],
       "speciesFrameTimes": [
-        0.125,
-        0.625,
-        1.125,
-        1.625,
-        2.125
+        1.875,
+        2.875,
+        5.125,
+        6.125,
+        7.875
       ],
       "rejectedFrames": [
         {
@@ -2938,33 +2944,33 @@
         {
           "scientificName": "Pomatomus saltatrix",
           "commonName": null,
-          "prob": 0.02676251158118248
+          "prob": 0.03695104792714119
         },
         {
           "scientificName": "Seriola dumerili",
           "commonName": null,
-          "prob": 0.013868394307792187
+          "prob": 0.022316386736929417
         },
         {
-          "scientificName": "Alectis ciliaris",
+          "scientificName": "Hippoglossus stenolepis",
           "commonName": null,
-          "prob": 0.010305753722786904
+          "prob": 0.011972345039248466
         },
         {
           "scientificName": "Polyodon spathula",
           "commonName": null,
-          "prob": 0.00823892094194889
+          "prob": 0.009926244989037514
         },
         {
-          "scientificName": "Aluterus schoepfii",
+          "scientificName": "Alectis ciliaris",
           "commonName": null,
-          "prob": 0.0066273158416152
+          "prob": 0.009533214569091796
         }
       ],
       "scientificName": "Hippoglossoides platessoides",
       "measurement": {
-        "lengthPx": 131.55227098001768,
-        "lengthMm": 207.05956803775433,
+        "lengthPx": 136.48809471891678,
+        "lengthMm": 214.82841553596424,
         "lengthType": "TL",
         "lengthSource": "none",
         "modelId": null,
@@ -2982,7 +2988,7 @@
       }
     },
     {
-      "runId": "run-mxhrnqyp",
+      "runId": "run-mxiell0a",
       "entityId": "E8",
       "trackletIds": [
         "T8"
@@ -3006,7 +3012,7 @@
         "scientificName": "Hippoglossoides platessoides",
         "source": "fishvis_head",
         "decision": "review",
-        "score": 0.9090942434235735,
+        "score": 0.91908952576798,
         "scoreMeaning": "raw_softmax",
         "modelVersion": "fishvis-head-stage2-2026-12-10",
         "reason": "fishvis_below_threshold"
@@ -3016,55 +3022,57 @@
         "commonName": "American plaice",
         "accepted": false,
         "decision": "review",
-        "score": 0.9090942434235735,
+        "score": 0.91908952576798,
         "threshold": 0.9689598662207358,
         "scoreMeaning": "raw_softmax",
         "source": "fishvis_head",
         "modelVersion": "fishvis-head-stage2-2026-12-10",
         "reason": "fishvis_below_threshold",
+        "codProb": null,
         "topK": [
           {
             "scientificName": "Arripis trutta",
             "commonName": null,
-            "prob": 0.01799241714179516
-          },
-          {
-            "scientificName": "Scomber japonicus",
-            "commonName": null,
-            "prob": 0.010730685293674469
+            "prob": 0.014721076376736164
           },
           {
             "scientificName": "Pomatomus saltatrix",
             "commonName": null,
-            "prob": 0.005432385951280594
+            "prob": 0.01165047474205494
           },
           {
-            "scientificName": "Euthynnus alletteratus",
+            "scientificName": "Seriola dumerili",
             "commonName": null,
-            "prob": 0.005144821479916573
+            "prob": 0.007066887617111206
           },
           {
-            "scientificName": "Sarda sarda",
+            "scientificName": "Scomber japonicus",
             "commonName": null,
-            "prob": 0.004847555980086326
+            "prob": 0.006530966982245446
+          },
+          {
+            "scientificName": "Scomberoides commersonnianus",
+            "commonName": null,
+            "prob": 0.00491354689002037
           }
         ],
         "domain": "fishvis",
         "generalCandidate": {
           "scientificName": "Arripis trutta",
           "accepted": false,
-          "score": 0.01799241714179516
+          "score": 0.014721076376736164
         },
         "fishvisCandidate": {
           "scientificName": "Hippoglossoides platessoides",
           "accepted": false,
-          "score": 0.9090942434235735,
+          "score": 0.91908952576798,
+          "codProb": null,
           "rechecker": null
         }
       },
       "length": {
-        "mm": 186.53392375497597,
-        "px": 118.51160280748886,
+        "mm": 165.4543131207027,
+        "px": 105.11898020814318,
         "definition": "TL",
         "source": "none",
         "status": "valid",
@@ -3072,7 +3080,7 @@
         "calibrationId": null,
         "calibrationRevision": null,
         "profileId": "fishvis-v102-rectified",
-        "valueMm": 186.53392375497597
+        "valueMm": 165.4543131207027
       },
       "mass": {
         "g": null,
@@ -3083,34 +3091,34 @@
         ],
         "species": {
           "name": "Hippoglossoides platessoides",
-          "prob": 0.9090942434235735,
+          "prob": 0.91908952576798,
           "accepted": false,
           "manual": false,
           "top": [
             {
               "scientificName": "Arripis trutta",
               "commonName": null,
-              "prob": 0.01799241714179516
-            },
-            {
-              "scientificName": "Scomber japonicus",
-              "commonName": null,
-              "prob": 0.010730685293674469
+              "prob": 0.014721076376736164
             },
             {
               "scientificName": "Pomatomus saltatrix",
               "commonName": null,
-              "prob": 0.005432385951280594
+              "prob": 0.01165047474205494
             },
             {
-              "scientificName": "Euthynnus alletteratus",
+              "scientificName": "Seriola dumerili",
               "commonName": null,
-              "prob": 0.005144821479916573
+              "prob": 0.007066887617111206
             },
             {
-              "scientificName": "Sarda sarda",
+              "scientificName": "Scomber japonicus",
               "commonName": null,
-              "prob": 0.004847555980086326
+              "prob": 0.006530966982245446
+            },
+            {
+              "scientificName": "Scomberoides commersonnianus",
+              "commonName": null,
+              "prob": 0.00491354689002037
             }
           ],
           "scoreMeaning": "raw_softmax",
@@ -3121,49 +3129,51 @@
             "commonName": "American plaice",
             "accepted": false,
             "decision": "review",
-            "score": 0.9090942434235735,
+            "score": 0.91908952576798,
             "threshold": 0.9689598662207358,
             "scoreMeaning": "raw_softmax",
             "source": "fishvis_head",
             "modelVersion": "fishvis-head-stage2-2026-12-10",
             "reason": "fishvis_below_threshold",
+            "codProb": null,
             "topK": [
               {
                 "scientificName": "Arripis trutta",
                 "commonName": null,
-                "prob": 0.01799241714179516
-              },
-              {
-                "scientificName": "Scomber japonicus",
-                "commonName": null,
-                "prob": 0.010730685293674469
+                "prob": 0.014721076376736164
               },
               {
                 "scientificName": "Pomatomus saltatrix",
                 "commonName": null,
-                "prob": 0.005432385951280594
+                "prob": 0.01165047474205494
               },
               {
-                "scientificName": "Euthynnus alletteratus",
+                "scientificName": "Seriola dumerili",
                 "commonName": null,
-                "prob": 0.005144821479916573
+                "prob": 0.007066887617111206
               },
               {
-                "scientificName": "Sarda sarda",
+                "scientificName": "Scomber japonicus",
                 "commonName": null,
-                "prob": 0.004847555980086326
+                "prob": 0.006530966982245446
+              },
+              {
+                "scientificName": "Scomberoides commersonnianus",
+                "commonName": null,
+                "prob": 0.00491354689002037
               }
             ],
             "domain": "fishvis",
             "generalCandidate": {
               "scientificName": "Arripis trutta",
               "accepted": false,
-              "score": 0.01799241714179516
+              "score": 0.014721076376736164
             },
             "fishvisCandidate": {
               "scientificName": "Hippoglossoides platessoides",
               "accepted": false,
-              "score": 0.9090942434235735,
+              "score": 0.91908952576798,
+              "codProb": null,
               "rechecker": null
             }
           },
@@ -3172,7 +3182,7 @@
         }
       },
       "measurements": [
-        186.53392375497597
+        165.4543131207027
       ],
       "observations": 40,
       "blockedFrames": 0,
@@ -3252,14 +3262,14 @@
           9.875
         ],
         "measurementFrameTimes": [
-          0.125
+          7.625
         ],
         "speciesFrameTimes": [
           0.125,
-          0.625,
-          1.125,
-          1.625,
-          2.125
+          2.125,
+          5.875,
+          7.625,
+          9.125
         ],
         "rejectedFrames": [],
         "timeOffsetSec": 0,
@@ -3314,14 +3324,14 @@
         9.875
       ],
       "measurementFrameTimes": [
-        0.125
+        7.625
       ],
       "speciesFrameTimes": [
         0.125,
-        0.625,
-        1.125,
-        1.625,
-        2.125
+        2.125,
+        5.875,
+        7.625,
+        9.125
       ],
       "rejectedFrames": [],
       "timeOffsetSec": 0,
@@ -3329,33 +3339,33 @@
         {
           "scientificName": "Arripis trutta",
           "commonName": null,
-          "prob": 0.01799241714179516
-        },
-        {
-          "scientificName": "Scomber japonicus",
-          "commonName": null,
-          "prob": 0.010730685293674469
+          "prob": 0.014721076376736164
         },
         {
           "scientificName": "Pomatomus saltatrix",
           "commonName": null,
-          "prob": 0.005432385951280594
+          "prob": 0.01165047474205494
         },
         {
-          "scientificName": "Euthynnus alletteratus",
+          "scientificName": "Seriola dumerili",
           "commonName": null,
-          "prob": 0.005144821479916573
+          "prob": 0.007066887617111206
         },
         {
-          "scientificName": "Sarda sarda",
+          "scientificName": "Scomber japonicus",
           "commonName": null,
-          "prob": 0.004847555980086326
+          "prob": 0.006530966982245446
+        },
+        {
+          "scientificName": "Scomberoides commersonnianus",
+          "commonName": null,
+          "prob": 0.00491354689002037
         }
       ],
       "scientificName": "Hippoglossoides platessoides",
       "measurement": {
-        "lengthPx": 118.51160280748886,
-        "lengthMm": 186.53392375497597,
+        "lengthPx": 105.11898020814318,
+        "lengthMm": 165.4543131207027,
         "lengthType": "TL",
         "lengthSource": "none",
         "modelId": null,
@@ -3373,7 +3383,7 @@
       }
     },
     {
-      "runId": "run-mxhrnqyp",
+      "runId": "run-mxiell0a",
       "entityId": "E9",
       "trackletIds": [
         "T9"
@@ -3413,6 +3423,7 @@
         "source": "none",
         "modelVersion": "unknown",
         "reason": "fishvis_head_missing",
+        "codProb": null,
         "topK": [],
         "domain": "fishvis",
         "generalCandidate": null,
@@ -3457,6 +3468,7 @@
             "source": "none",
             "modelVersion": "unknown",
             "reason": "fishvis_head_missing",
+            "codProb": null,
             "topK": [],
             "domain": "fishvis",
             "generalCandidate": null,
@@ -3664,7 +3676,7 @@
       }
     },
     {
-      "runId": "run-mxhrnqyp",
+      "runId": "run-mxiell0a",
       "entityId": "E10",
       "trackletIds": [
         "T10"
@@ -3688,9 +3700,9 @@
         "scientificName": "Gadus morhua",
         "source": "fishvis_head+cod_rechecker",
         "decision": "accepted",
-        "score": 0.9999990525085831,
+        "score": 0.9999996283609318,
         "scoreMeaning": "binary_rechecker_probability",
-        "modelVersion": "cod-haddock-rechecker-v1-2026-12-10",
+        "modelVersion": "cod-haddock-rechecker-v2-2026-12-11",
         "reason": "accepted_cod_rechecker"
       },
       "speciesDecision": {
@@ -3698,55 +3710,57 @@
         "commonName": "Atlantic cod",
         "accepted": true,
         "decision": "accepted",
-        "score": 0.9999990525085831,
+        "score": 0.9999996283609318,
         "threshold": 0.9,
         "scoreMeaning": "binary_rechecker_probability",
         "source": "fishvis_head+cod_rechecker",
-        "modelVersion": "cod-haddock-rechecker-v1-2026-12-10",
+        "modelVersion": "cod-haddock-rechecker-v2-2026-12-11",
         "reason": "accepted_cod_rechecker",
+        "codProb": 0.9999996283609318,
         "topK": [
           {
             "scientificName": "Merlangius merlangus",
             "commonName": null,
-            "prob": 0.12762900069355965
+            "prob": 0.14460334926843643
           },
           {
             "scientificName": "Ictalurus furcatus",
             "commonName": null,
-            "prob": 0.04314577020704746
-          },
-          {
-            "scientificName": "Cynoscion regalis",
-            "commonName": null,
-            "prob": 0.030982578173279762
+            "prob": 0.04173652703563372
           },
           {
             "scientificName": "Ameiurus catus",
             "commonName": null,
-            "prob": 0.02950402721762657
+            "prob": 0.03162383784850439
+          },
+          {
+            "scientificName": "Cynoscion regalis",
+            "commonName": null,
+            "prob": 0.029769872625668842
           },
           {
             "scientificName": "Ictalurus punctatus",
             "commonName": null,
-            "prob": 0.023296575993299484
+            "prob": 0.02406962091724078
           }
         ],
         "domain": "fishvis",
         "generalCandidate": {
           "scientificName": "Merlangius merlangus",
           "accepted": false,
-          "score": 0.12762900069355965
+          "score": 0.14460334926843643
         },
         "fishvisCandidate": {
           "scientificName": "Gadus morhua",
           "accepted": true,
-          "score": 0.9999990525085831,
+          "score": 0.9999996283609318,
+          "codProb": 0.9999996283609318,
           "rechecker": "cod"
         }
       },
       "length": {
-        "mm": 342.0175757198796,
-        "px": 217.29586914248006,
+        "mm": 341.9034913779101,
+        "px": 217.2233873228203,
         "definition": "TL",
         "source": "none",
         "status": "valid",
@@ -3754,17 +3768,17 @@
         "calibrationId": null,
         "calibrationRevision": null,
         "profileId": "fishvis-v102-rectified",
-        "valueMm": 342.0175757198796
+        "valueMm": 341.9034913779101
       },
       "mass": {
-        "g": 358.76977051245666,
-        "lo": 232.91306587620062,
-        "hi": 552.6342961883324,
+        "g": 358.40130782986273,
+        "lo": 232.6738601790725,
+        "hi": 552.0667313263984,
         "interval": {
-          "lower": 232.91306587620062,
-          "upper": 552.6342961883324,
-          "lo": 232.91306587620062,
-          "hi": 552.6342961883324,
+          "lower": 232.6738601790725,
+          "upper": 552.0667313263984,
+          "lo": 232.6738601790725,
+          "hi": 552.0667313263984,
           "sigma": 0.26264683512275566,
           "z": 1.644853625133699,
           "method": "gaussian_log",
@@ -3791,8 +3805,7 @@
         "reasons": []
       },
       "measurements": [
-        341.9034913779101,
-        342.131660061849
+        341.9034913779101
       ],
       "observations": 28,
       "blockedFrames": 24,
@@ -3836,11 +3849,11 @@
           0.875
         ],
         "measurementFrameTimes": [
-          0.375,
-          0.875
+          0.375
         ],
         "speciesFrameTimes": [
           0.125,
+          0.375,
           0.625
         ],
         "rejectedFrames": [
@@ -3981,11 +3994,11 @@
         0.875
       ],
       "measurementFrameTimes": [
-        0.375,
-        0.875
+        0.375
       ],
       "speciesFrameTimes": [
         0.125,
+        0.375,
         0.625
       ],
       "rejectedFrames": [
@@ -4115,46 +4128,46 @@
         {
           "scientificName": "Merlangius merlangus",
           "commonName": null,
-          "prob": 0.12762900069355965
+          "prob": 0.14460334926843643
         },
         {
           "scientificName": "Ictalurus furcatus",
           "commonName": null,
-          "prob": 0.04314577020704746
-        },
-        {
-          "scientificName": "Cynoscion regalis",
-          "commonName": null,
-          "prob": 0.030982578173279762
+          "prob": 0.04173652703563372
         },
         {
           "scientificName": "Ameiurus catus",
           "commonName": null,
-          "prob": 0.02950402721762657
+          "prob": 0.03162383784850439
+        },
+        {
+          "scientificName": "Cynoscion regalis",
+          "commonName": null,
+          "prob": 0.029769872625668842
         },
         {
           "scientificName": "Ictalurus punctatus",
           "commonName": null,
-          "prob": 0.023296575993299484
+          "prob": 0.02406962091724078
         }
       ],
       "scientificName": "Gadus morhua",
       "measurement": {
-        "lengthPx": 217.29586914248006,
-        "lengthMm": 342.0175757198796,
+        "lengthPx": 217.2233873228203,
+        "lengthMm": 341.9034913779101,
         "lengthType": "TL",
         "lengthSource": "none",
         "modelId": "LWR:FishBase Bayesian Ref 93245 (2026-12-10)",
         "scaleQuality": "valid",
-        "weightG": 358.76977051245666,
+        "weightG": 358.40130782986273,
         "weightMethod": "length_weight",
         "coefficientSource": "FishBase Bayesian Ref 93245 (2026-12-10)",
         "weightStatus": "valid",
         "interval": {
-          "lower": 232.91306587620062,
-          "upper": 552.6342961883324,
-          "lo": 232.91306587620062,
-          "hi": 552.6342961883324,
+          "lower": 232.6738601790725,
+          "upper": 552.0667313263984,
+          "lo": 232.6738601790725,
+          "hi": 552.0667313263984,
           "sigma": 0.26264683512275566,
           "z": 1.644853625133699,
           "method": "gaussian_log",
@@ -4169,7 +4182,7 @@
       }
     },
     {
-      "runId": "run-mxhrnqyp",
+      "runId": "run-mxiell0a",
       "entityId": "E11",
       "trackletIds": [
         "T11"
@@ -4209,6 +4222,7 @@
         "source": "none",
         "modelVersion": "unknown",
         "reason": "fishvis_head_missing",
+        "codProb": null,
         "topK": [],
         "domain": "fishvis",
         "generalCandidate": null,
@@ -4253,6 +4267,7 @@
             "source": "none",
             "modelVersion": "unknown",
             "reason": "fishvis_head_missing",
+            "codProb": null,
             "topK": [],
             "domain": "fishvis",
             "generalCandidate": null,
@@ -4508,7 +4523,7 @@
       }
     },
     {
-      "runId": "run-mxhrnqyp",
+      "runId": "run-mxiell0a",
       "entityId": "E12",
       "trackletIds": [
         "T12"
@@ -4531,66 +4546,68 @@
       "species": {
         "scientificName": "Limanda limanda",
         "source": "fishvis_head",
-        "decision": "review",
-        "score": 0.8939457176050954,
+        "decision": "accepted",
+        "score": 0.9625914969817476,
         "scoreMeaning": "raw_softmax",
         "modelVersion": "fishvis-head-stage2-2026-12-10",
-        "reason": "fishvis_below_threshold"
+        "reason": "accepted_fishvis_head"
       },
       "speciesDecision": {
         "scientificName": "Limanda limanda",
         "commonName": "Common dab",
-        "accepted": false,
-        "decision": "review",
-        "score": 0.8939457176050954,
+        "accepted": true,
+        "decision": "accepted",
+        "score": 0.9625914969817476,
         "threshold": 0.9606153846153846,
         "scoreMeaning": "raw_softmax",
         "source": "fishvis_head",
         "modelVersion": "fishvis-head-stage2-2026-12-10",
-        "reason": "fishvis_below_threshold",
+        "reason": "accepted_fishvis_head",
+        "codProb": null,
         "topK": [
           {
-            "scientificName": "Aluterus monoceros",
+            "scientificName": "Selene setapinnis",
             "commonName": null,
-            "prob": 0.021896330080926417
+            "prob": 0.013492713309824466
+          },
+          {
+            "scientificName": "Euthynnus alletteratus",
+            "commonName": null,
+            "prob": 0.011950852163136006
+          },
+          {
+            "scientificName": "Scomber japonicus",
+            "commonName": null,
+            "prob": 0.008907412551343441
+          },
+          {
+            "scientificName": "Pogonias cromis",
+            "commonName": null,
+            "prob": 0.007948284968733788
           },
           {
             "scientificName": "Thunnus thynnus",
             "commonName": null,
-            "prob": 0.014333849214017392
-          },
-          {
-            "scientificName": "Alectis ciliaris",
-            "commonName": null,
-            "prob": 0.009210005588829517
-          },
-          {
-            "scientificName": "Seriola dumerili",
-            "commonName": null,
-            "prob": 0.0056429095566272736
-          },
-          {
-            "scientificName": "Hypanus americanus",
-            "commonName": null,
-            "prob": 0.005579473078250885
+            "prob": 0.005597087927162648
           }
         ],
         "domain": "fishvis",
         "generalCandidate": {
-          "scientificName": "Aluterus monoceros",
+          "scientificName": "Selene setapinnis",
           "accepted": false,
-          "score": 0.021896330080926417
+          "score": 0.013492713309824466
         },
         "fishvisCandidate": {
           "scientificName": "Limanda limanda",
-          "accepted": false,
-          "score": 0.8939457176050954,
+          "accepted": true,
+          "score": 0.9625914969817476,
+          "codProb": null,
           "rechecker": null
         }
       },
       "length": {
-        "mm": 235.00722374115782,
-        "px": 149.30840565755165,
+        "mm": 233.17105698473338,
+        "px": 148.14182393908885,
         "definition": "TL",
         "source": "none",
         "status": "valid",
@@ -4598,107 +4615,44 @@
         "calibrationId": null,
         "calibrationRevision": null,
         "profileId": "fishvis-v102-rectified",
-        "valueMm": 235.00722374115782
+        "valueMm": 233.17105698473338
       },
       "mass": {
-        "g": null,
-        "status": "unavailable",
-        "method": "none",
-        "reasons": [
-          "species_not_accepted"
-        ],
-        "species": {
-          "name": "Limanda limanda",
-          "prob": 0.8939457176050954,
-          "accepted": false,
-          "manual": false,
-          "top": [
-            {
-              "scientificName": "Aluterus monoceros",
-              "commonName": null,
-              "prob": 0.021896330080926417
-            },
-            {
-              "scientificName": "Thunnus thynnus",
-              "commonName": null,
-              "prob": 0.014333849214017392
-            },
-            {
-              "scientificName": "Alectis ciliaris",
-              "commonName": null,
-              "prob": 0.009210005588829517
-            },
-            {
-              "scientificName": "Seriola dumerili",
-              "commonName": null,
-              "prob": 0.0056429095566272736
-            },
-            {
-              "scientificName": "Hypanus americanus",
-              "commonName": null,
-              "prob": 0.005579473078250885
-            }
-          ],
-          "scoreMeaning": "raw_softmax",
-          "modelVersion": "fishvis-head-stage2-2026-12-10",
-          "zh": "Common dab",
-          "decision": {
-            "scientificName": "Limanda limanda",
-            "commonName": "Common dab",
-            "accepted": false,
-            "decision": "review",
-            "score": 0.8939457176050954,
-            "threshold": 0.9606153846153846,
-            "scoreMeaning": "raw_softmax",
-            "source": "fishvis_head",
-            "modelVersion": "fishvis-head-stage2-2026-12-10",
-            "reason": "fishvis_below_threshold",
-            "topK": [
-              {
-                "scientificName": "Aluterus monoceros",
-                "commonName": null,
-                "prob": 0.021896330080926417
-              },
-              {
-                "scientificName": "Thunnus thynnus",
-                "commonName": null,
-                "prob": 0.014333849214017392
-              },
-              {
-                "scientificName": "Alectis ciliaris",
-                "commonName": null,
-                "prob": 0.009210005588829517
-              },
-              {
-                "scientificName": "Seriola dumerili",
-                "commonName": null,
-                "prob": 0.0056429095566272736
-              },
-              {
-                "scientificName": "Hypanus americanus",
-                "commonName": null,
-                "prob": 0.005579473078250885
-              }
-            ],
-            "domain": "fishvis",
-            "generalCandidate": {
-              "scientificName": "Aluterus monoceros",
-              "accepted": false,
-              "score": 0.021896330080926417
-            },
-            "fishvisCandidate": {
-              "scientificName": "Limanda limanda",
-              "accepted": false,
-              "score": 0.8939457176050954,
-              "rechecker": null
-            }
-          },
-          "fdwe": false,
-          "fishvis": true
-        }
+        "g": 130.60998007405308,
+        "lo": 84.71175536713963,
+        "hi": 201.3766191127926,
+        "interval": {
+          "lower": 84.71175536713963,
+          "upper": 201.3766191127926,
+          "lo": 84.71175536713963,
+          "hi": 201.3766191127926,
+          "sigma": 0.2632217506210306,
+          "z": 1.644853625133699,
+          "method": "gaussian_log",
+          "nominalCoverage": 0.9,
+          "calibrationSplit": "train",
+          "modelVersion": "LWR:FishBase Bayesian Ref 93245 (2026-12-10)",
+          "calibrationVersion": "FishBase Bayesian Ref 93245 (2026-12-10)"
+        },
+        "status": "valid",
+        "method": "length_weight",
+        "modelVersion": "LWR:FishBase Bayesian Ref 93245 (2026-12-10)",
+        "lw": {
+          "sci": "Limanda limanda",
+          "zh": "黄盖鲽",
+          "a": 0.00776,
+          "b": 3.09,
+          "lengthType": "TL",
+          "minCm": 14.9,
+          "maxCm": 30,
+          "src": "FishBase Bayesian Ref 93245 (2026-12-10)",
+          "status": "已核"
+        },
+        "lengthDefinition": "TL",
+        "reasons": []
       },
       "measurements": [
-        235.00722374115782
+        233.17105698473338
       ],
       "observations": 40,
       "blockedFrames": 8,
@@ -4770,14 +4724,14 @@
           9.875
         ],
         "measurementFrameTimes": [
-          5.875
+          6.875
         ],
         "speciesFrameTimes": [
-          2.125,
-          2.625,
-          3.125,
           3.625,
-          4.125
+          4.875,
+          5.875,
+          6.875,
+          8.375
         ],
         "rejectedFrames": [
           {
@@ -4865,14 +4819,14 @@
         9.875
       ],
       "measurementFrameTimes": [
-        5.875
+        6.875
       ],
       "speciesFrameTimes": [
-        2.125,
-        2.625,
-        3.125,
         3.625,
-        4.125
+        4.875,
+        5.875,
+        6.875,
+        8.375
       ],
       "rejectedFrames": [
         {
@@ -4919,53 +4873,63 @@
       "timeOffsetSec": 0,
       "speciesTopK": [
         {
-          "scientificName": "Aluterus monoceros",
+          "scientificName": "Selene setapinnis",
           "commonName": null,
-          "prob": 0.021896330080926417
+          "prob": 0.013492713309824466
+        },
+        {
+          "scientificName": "Euthynnus alletteratus",
+          "commonName": null,
+          "prob": 0.011950852163136006
+        },
+        {
+          "scientificName": "Scomber japonicus",
+          "commonName": null,
+          "prob": 0.008907412551343441
+        },
+        {
+          "scientificName": "Pogonias cromis",
+          "commonName": null,
+          "prob": 0.007948284968733788
         },
         {
           "scientificName": "Thunnus thynnus",
           "commonName": null,
-          "prob": 0.014333849214017392
-        },
-        {
-          "scientificName": "Alectis ciliaris",
-          "commonName": null,
-          "prob": 0.009210005588829517
-        },
-        {
-          "scientificName": "Seriola dumerili",
-          "commonName": null,
-          "prob": 0.0056429095566272736
-        },
-        {
-          "scientificName": "Hypanus americanus",
-          "commonName": null,
-          "prob": 0.005579473078250885
+          "prob": 0.005597087927162648
         }
       ],
       "scientificName": "Limanda limanda",
       "measurement": {
-        "lengthPx": 149.30840565755165,
-        "lengthMm": 235.00722374115782,
+        "lengthPx": 148.14182393908885,
+        "lengthMm": 233.17105698473338,
         "lengthType": "TL",
         "lengthSource": "none",
-        "modelId": null,
+        "modelId": "LWR:FishBase Bayesian Ref 93245 (2026-12-10)",
         "scaleQuality": "valid",
-        "weightG": null,
-        "weightMethod": "none",
-        "coefficientSource": null,
-        "weightStatus": "unavailable",
-        "interval": null,
-        "includedInSubtotal": false,
+        "weightG": 130.60998007405308,
+        "weightMethod": "length_weight",
+        "coefficientSource": "FishBase Bayesian Ref 93245 (2026-12-10)",
+        "weightStatus": "valid",
+        "interval": {
+          "lower": 84.71175536713963,
+          "upper": 201.3766191127926,
+          "lo": 84.71175536713963,
+          "hi": 201.3766191127926,
+          "sigma": 0.2632217506210306,
+          "z": 1.644853625133699,
+          "method": "gaussian_log",
+          "nominalCoverage": 0.9,
+          "calibrationSplit": "train",
+          "modelVersion": "LWR:FishBase Bayesian Ref 93245 (2026-12-10)",
+          "calibrationVersion": "FishBase Bayesian Ref 93245 (2026-12-10)"
+        },
+        "includedInSubtotal": true,
         "includedInExperimentalSubtotal": false,
-        "reasons": [
-          "species_not_accepted"
-        ]
+        "reasons": []
       }
     },
     {
-      "runId": "run-mxhrnqyp",
+      "runId": "run-mxiell0a",
       "entityId": "E13",
       "trackletIds": [
         "T13"
@@ -4989,7 +4953,7 @@
         "scientificName": "Hippoglossoides platessoides",
         "source": "fishvis_head",
         "decision": "review",
-        "score": 0.9321451291837808,
+        "score": 0.6853210591862071,
         "scoreMeaning": "raw_softmax",
         "modelVersion": "fishvis-head-stage2-2026-12-10",
         "reason": "fishvis_below_threshold"
@@ -4999,55 +4963,57 @@
         "commonName": "American plaice",
         "accepted": false,
         "decision": "review",
-        "score": 0.9321451291837808,
+        "score": 0.6853210591862071,
         "threshold": 0.9689598662207358,
         "scoreMeaning": "raw_softmax",
         "source": "fishvis_head",
         "modelVersion": "fishvis-head-stage2-2026-12-10",
         "reason": "fishvis_below_threshold",
+        "codProb": null,
         "topK": [
-          {
-            "scientificName": "Seriola dumerili",
-            "commonName": null,
-            "prob": 0.021982525289058686
-          },
           {
             "scientificName": "Pomatomus saltatrix",
             "commonName": null,
-            "prob": 0.019190687499940396
+            "prob": 0.016880411840975284
+          },
+          {
+            "scientificName": "Seriola dumerili",
+            "commonName": null,
+            "prob": 0.013151775300502776
           },
           {
             "scientificName": "Caranx crysos",
             "commonName": null,
-            "prob": 0.015865450724959373
+            "prob": 0.011034134961664676
           },
           {
-            "scientificName": "Euthynnus alletteratus",
+            "scientificName": "Aluterus monoceros",
             "commonName": null,
-            "prob": 0.009693972207605839
+            "prob": 0.009154544956982136
           },
           {
             "scientificName": "Arripis trutta",
             "commonName": null,
-            "prob": 0.005774369463324547
+            "prob": 0.007972416654229163
           }
         ],
         "domain": "fishvis",
         "generalCandidate": {
-          "scientificName": "Seriola dumerili",
+          "scientificName": "Pomatomus saltatrix",
           "accepted": false,
-          "score": 0.021982525289058686
+          "score": 0.016880411840975284
         },
         "fishvisCandidate": {
           "scientificName": "Hippoglossoides platessoides",
           "accepted": false,
-          "score": 0.9321451291837808,
+          "score": 0.6853210591862071,
+          "codProb": null,
           "rechecker": null
         }
       },
       "length": {
-        "mm": 224.5048880060852,
-        "px": 142.63590010933433,
+        "mm": 223.22671943779702,
+        "px": 141.8238343861849,
         "definition": "TL",
         "source": "none",
         "status": "valid",
@@ -5055,7 +5021,7 @@
         "calibrationId": null,
         "calibrationRevision": null,
         "profileId": "fishvis-v102-rectified",
-        "valueMm": 224.5048880060852
+        "valueMm": 223.22671943779702
       },
       "mass": {
         "g": null,
@@ -5066,34 +5032,34 @@
         ],
         "species": {
           "name": "Hippoglossoides platessoides",
-          "prob": 0.9321451291837808,
+          "prob": 0.6853210591862071,
           "accepted": false,
           "manual": false,
           "top": [
             {
-              "scientificName": "Seriola dumerili",
-              "commonName": null,
-              "prob": 0.021982525289058686
-            },
-            {
               "scientificName": "Pomatomus saltatrix",
               "commonName": null,
-              "prob": 0.019190687499940396
+              "prob": 0.016880411840975284
+            },
+            {
+              "scientificName": "Seriola dumerili",
+              "commonName": null,
+              "prob": 0.013151775300502776
             },
             {
               "scientificName": "Caranx crysos",
               "commonName": null,
-              "prob": 0.015865450724959373
+              "prob": 0.011034134961664676
             },
             {
-              "scientificName": "Euthynnus alletteratus",
+              "scientificName": "Aluterus monoceros",
               "commonName": null,
-              "prob": 0.009693972207605839
+              "prob": 0.009154544956982136
             },
             {
               "scientificName": "Arripis trutta",
               "commonName": null,
-              "prob": 0.005774369463324547
+              "prob": 0.007972416654229163
             }
           ],
           "scoreMeaning": "raw_softmax",
@@ -5104,49 +5070,51 @@
             "commonName": "American plaice",
             "accepted": false,
             "decision": "review",
-            "score": 0.9321451291837808,
+            "score": 0.6853210591862071,
             "threshold": 0.9689598662207358,
             "scoreMeaning": "raw_softmax",
             "source": "fishvis_head",
             "modelVersion": "fishvis-head-stage2-2026-12-10",
             "reason": "fishvis_below_threshold",
+            "codProb": null,
             "topK": [
-              {
-                "scientificName": "Seriola dumerili",
-                "commonName": null,
-                "prob": 0.021982525289058686
-              },
               {
                 "scientificName": "Pomatomus saltatrix",
                 "commonName": null,
-                "prob": 0.019190687499940396
+                "prob": 0.016880411840975284
+              },
+              {
+                "scientificName": "Seriola dumerili",
+                "commonName": null,
+                "prob": 0.013151775300502776
               },
               {
                 "scientificName": "Caranx crysos",
                 "commonName": null,
-                "prob": 0.015865450724959373
+                "prob": 0.011034134961664676
               },
               {
-                "scientificName": "Euthynnus alletteratus",
+                "scientificName": "Aluterus monoceros",
                 "commonName": null,
-                "prob": 0.009693972207605839
+                "prob": 0.009154544956982136
               },
               {
                 "scientificName": "Arripis trutta",
                 "commonName": null,
-                "prob": 0.005774369463324547
+                "prob": 0.007972416654229163
               }
             ],
             "domain": "fishvis",
             "generalCandidate": {
-              "scientificName": "Seriola dumerili",
+              "scientificName": "Pomatomus saltatrix",
               "accepted": false,
-              "score": 0.021982525289058686
+              "score": 0.016880411840975284
             },
             "fishvisCandidate": {
               "scientificName": "Hippoglossoides platessoides",
               "accepted": false,
-              "score": 0.9321451291837808,
+              "score": 0.6853210591862071,
+              "codProb": null,
               "rechecker": null
             }
           },
@@ -5155,7 +5123,7 @@
         }
       },
       "measurements": [
-        224.5048880060852
+        223.22671943779702
       ],
       "observations": 35,
       "blockedFrames": 10,
@@ -5220,14 +5188,14 @@
           9.875
         ],
         "measurementFrameTimes": [
-          7.875
+          8.875
         ],
         "speciesFrameTimes": [
-          3.875,
-          4.375,
           4.875,
-          5.375,
-          5.875
+          5.875,
+          6.375,
+          8.375,
+          8.875
         ],
         "rejectedFrames": [
           {
@@ -5318,14 +5286,14 @@
         9.875
       ],
       "measurementFrameTimes": [
-        7.875
+        8.875
       ],
       "speciesFrameTimes": [
-        3.875,
-        4.375,
         4.875,
-        5.375,
-        5.875
+        5.875,
+        6.375,
+        8.375,
+        8.875
       ],
       "rejectedFrames": [
         {
@@ -5382,35 +5350,35 @@
       "timeOffsetSec": 0,
       "speciesTopK": [
         {
-          "scientificName": "Seriola dumerili",
-          "commonName": null,
-          "prob": 0.021982525289058686
-        },
-        {
           "scientificName": "Pomatomus saltatrix",
           "commonName": null,
-          "prob": 0.019190687499940396
+          "prob": 0.016880411840975284
+        },
+        {
+          "scientificName": "Seriola dumerili",
+          "commonName": null,
+          "prob": 0.013151775300502776
         },
         {
           "scientificName": "Caranx crysos",
           "commonName": null,
-          "prob": 0.015865450724959373
+          "prob": 0.011034134961664676
         },
         {
-          "scientificName": "Euthynnus alletteratus",
+          "scientificName": "Aluterus monoceros",
           "commonName": null,
-          "prob": 0.009693972207605839
+          "prob": 0.009154544956982136
         },
         {
           "scientificName": "Arripis trutta",
           "commonName": null,
-          "prob": 0.005774369463324547
+          "prob": 0.007972416654229163
         }
       ],
       "scientificName": "Hippoglossoides platessoides",
       "measurement": {
-        "lengthPx": 142.63590010933433,
-        "lengthMm": 224.5048880060852,
+        "lengthPx": 141.8238343861849,
+        "lengthMm": 223.22671943779702,
         "lengthType": "TL",
         "lengthSource": "none",
         "modelId": null,
@@ -5428,7 +5396,7 @@
       }
     },
     {
-      "runId": "run-mxhrnqyp",
+      "runId": "run-mxiell0a",
       "entityId": "E14",
       "trackletIds": [
         "T14"
@@ -5451,66 +5419,68 @@
       "species": {
         "scientificName": "Hippoglossoides platessoides",
         "source": "fishvis_head",
-        "decision": "accepted",
-        "score": 0.990969091449987,
+        "decision": "review",
+        "score": 0.865236235685001,
         "scoreMeaning": "raw_softmax",
         "modelVersion": "fishvis-head-stage2-2026-12-10",
-        "reason": "accepted_fishvis_head"
+        "reason": "fishvis_below_threshold"
       },
       "speciesDecision": {
         "scientificName": "Hippoglossoides platessoides",
         "commonName": "American plaice",
-        "accepted": true,
-        "decision": "accepted",
-        "score": 0.990969091449987,
+        "accepted": false,
+        "decision": "review",
+        "score": 0.865236235685001,
         "threshold": 0.9689598662207358,
         "scoreMeaning": "raw_softmax",
         "source": "fishvis_head",
         "modelVersion": "fishvis-head-stage2-2026-12-10",
-        "reason": "accepted_fishvis_head",
+        "reason": "fishvis_below_threshold",
+        "codProb": null,
         "topK": [
-          {
-            "scientificName": "Sparisoma aurofrenatum",
-            "commonName": null,
-            "prob": 0.08522016648203135
-          },
           {
             "scientificName": "Aluterus schoepfii",
             "commonName": null,
-            "prob": 0.0132938576862216
-          },
-          {
-            "scientificName": "Seriola dumerili",
-            "commonName": null,
-            "prob": 0.012402150469521681
-          },
-          {
-            "scientificName": "Canthigaster rostrata",
-            "commonName": null,
-            "prob": 0.009182565845549107
+            "prob": 0.017454135790467264
           },
           {
             "scientificName": "Hypanus americanus",
             "commonName": null,
-            "prob": 0.007130262131492297
+            "prob": 0.0109443424269557
+          },
+          {
+            "scientificName": "Sparisoma aurofrenatum",
+            "commonName": null,
+            "prob": 0.007473001256585121
+          },
+          {
+            "scientificName": "Selene setapinnis",
+            "commonName": null,
+            "prob": 0.006308665126562118
+          },
+          {
+            "scientificName": "Seriola dumerili",
+            "commonName": null,
+            "prob": 0.005883723497390747
           }
         ],
         "domain": "fishvis",
         "generalCandidate": {
-          "scientificName": "Sparisoma aurofrenatum",
+          "scientificName": "Aluterus schoepfii",
           "accepted": false,
-          "score": 0.08522016648203135
+          "score": 0.017454135790467264
         },
         "fishvisCandidate": {
           "scientificName": "Hippoglossoides platessoides",
-          "accepted": true,
-          "score": 0.990969091449987,
+          "accepted": false,
+          "score": 0.865236235685001,
+          "codProb": null,
           "rechecker": null
         }
       },
       "length": {
-        "mm": 217.05978850005758,
-        "px": 137.90576492663388,
+        "mm": 214.43019469651546,
+        "px": 136.23509092741122,
         "definition": "TL",
         "source": "none",
         "status": "valid",
@@ -5518,46 +5488,109 @@
         "calibrationId": null,
         "calibrationRevision": null,
         "profileId": "fishvis-v102-rectified",
-        "valueMm": 217.05978850005758
+        "valueMm": 214.43019469651546
       },
       "mass": {
-        "g": 79.46308231955344,
-        "lo": 51.68487760746708,
-        "hi": 122.17077303887952,
-        "interval": {
-          "lower": 51.68487760746708,
-          "upper": 122.17077303887952,
-          "lo": 51.68487760746708,
-          "hi": 122.17077303887952,
-          "sigma": 0.26149883364940657,
-          "z": 1.644853625133699,
-          "method": "gaussian_log",
-          "nominalCoverage": 0.9,
-          "calibrationSplit": "train",
-          "modelVersion": "LWR:FishBase Bayesian Ref 93245 (2026-12-10)",
-          "calibrationVersion": "FishBase Bayesian Ref 93245 (2026-12-10)"
-        },
-        "status": "valid",
-        "method": "length_weight",
-        "modelVersion": "LWR:FishBase Bayesian Ref 93245 (2026-12-10)",
-        "lw": {
-          "sci": "Hippoglossoides platessoides",
-          "zh": "美洲拟鲽",
-          "a": 0.00646,
-          "b": 3.06,
-          "lengthType": "TL",
-          "minCm": 16.6,
-          "maxCm": 26.3,
-          "src": "FishBase Bayesian Ref 93245 (2026-12-10)",
-          "status": "已核"
-        },
-        "lengthDefinition": "TL",
-        "reasons": []
+        "g": null,
+        "status": "unavailable",
+        "method": "none",
+        "reasons": [
+          "species_not_accepted"
+        ],
+        "species": {
+          "name": "Hippoglossoides platessoides",
+          "prob": 0.865236235685001,
+          "accepted": false,
+          "manual": false,
+          "top": [
+            {
+              "scientificName": "Aluterus schoepfii",
+              "commonName": null,
+              "prob": 0.017454135790467264
+            },
+            {
+              "scientificName": "Hypanus americanus",
+              "commonName": null,
+              "prob": 0.0109443424269557
+            },
+            {
+              "scientificName": "Sparisoma aurofrenatum",
+              "commonName": null,
+              "prob": 0.007473001256585121
+            },
+            {
+              "scientificName": "Selene setapinnis",
+              "commonName": null,
+              "prob": 0.006308665126562118
+            },
+            {
+              "scientificName": "Seriola dumerili",
+              "commonName": null,
+              "prob": 0.005883723497390747
+            }
+          ],
+          "scoreMeaning": "raw_softmax",
+          "modelVersion": "fishvis-head-stage2-2026-12-10",
+          "zh": "American plaice",
+          "decision": {
+            "scientificName": "Hippoglossoides platessoides",
+            "commonName": "American plaice",
+            "accepted": false,
+            "decision": "review",
+            "score": 0.865236235685001,
+            "threshold": 0.9689598662207358,
+            "scoreMeaning": "raw_softmax",
+            "source": "fishvis_head",
+            "modelVersion": "fishvis-head-stage2-2026-12-10",
+            "reason": "fishvis_below_threshold",
+            "codProb": null,
+            "topK": [
+              {
+                "scientificName": "Aluterus schoepfii",
+                "commonName": null,
+                "prob": 0.017454135790467264
+              },
+              {
+                "scientificName": "Hypanus americanus",
+                "commonName": null,
+                "prob": 0.0109443424269557
+              },
+              {
+                "scientificName": "Sparisoma aurofrenatum",
+                "commonName": null,
+                "prob": 0.007473001256585121
+              },
+              {
+                "scientificName": "Selene setapinnis",
+                "commonName": null,
+                "prob": 0.006308665126562118
+              },
+              {
+                "scientificName": "Seriola dumerili",
+                "commonName": null,
+                "prob": 0.005883723497390747
+              }
+            ],
+            "domain": "fishvis",
+            "generalCandidate": {
+              "scientificName": "Aluterus schoepfii",
+              "accepted": false,
+              "score": 0.017454135790467264
+            },
+            "fishvisCandidate": {
+              "scientificName": "Hippoglossoides platessoides",
+              "accepted": false,
+              "score": 0.865236235685001,
+              "codProb": null,
+              "rechecker": null
+            }
+          },
+          "fdwe": false,
+          "fishvis": true
+        }
       },
       "measurements": [
-        217.05978850005758,
-        214.43019469651546,
-        218.42510097767334
+        214.43019469651546
       ],
       "observations": 28,
       "blockedFrames": 11,
@@ -5614,14 +5647,14 @@
           9.875
         ],
         "measurementFrameTimes": [
-          6.125,
-          7.125,
-          7.625
+          7.125
         ],
         "speciesFrameTimes": [
-          5.875,
-          6.375,
-          6.875
+          6.125,
+          7.125,
+          7.625,
+          8.875,
+          9.125
         ],
         "rejectedFrames": [
           {
@@ -5709,14 +5742,14 @@
         9.875
       ],
       "measurementFrameTimes": [
-        6.125,
-        7.125,
-        7.625
+        7.125
       ],
       "speciesFrameTimes": [
-        5.875,
-        6.375,
-        6.875
+        6.125,
+        7.125,
+        7.625,
+        8.875,
+        9.125
       ],
       "rejectedFrames": [
         {
@@ -5778,63 +5811,53 @@
       "timeOffsetSec": 0,
       "speciesTopK": [
         {
-          "scientificName": "Sparisoma aurofrenatum",
-          "commonName": null,
-          "prob": 0.08522016648203135
-        },
-        {
           "scientificName": "Aluterus schoepfii",
           "commonName": null,
-          "prob": 0.0132938576862216
-        },
-        {
-          "scientificName": "Seriola dumerili",
-          "commonName": null,
-          "prob": 0.012402150469521681
-        },
-        {
-          "scientificName": "Canthigaster rostrata",
-          "commonName": null,
-          "prob": 0.009182565845549107
+          "prob": 0.017454135790467264
         },
         {
           "scientificName": "Hypanus americanus",
           "commonName": null,
-          "prob": 0.007130262131492297
+          "prob": 0.0109443424269557
+        },
+        {
+          "scientificName": "Sparisoma aurofrenatum",
+          "commonName": null,
+          "prob": 0.007473001256585121
+        },
+        {
+          "scientificName": "Selene setapinnis",
+          "commonName": null,
+          "prob": 0.006308665126562118
+        },
+        {
+          "scientificName": "Seriola dumerili",
+          "commonName": null,
+          "prob": 0.005883723497390747
         }
       ],
       "scientificName": "Hippoglossoides platessoides",
       "measurement": {
-        "lengthPx": 137.90576492663388,
-        "lengthMm": 217.05978850005758,
+        "lengthPx": 136.23509092741122,
+        "lengthMm": 214.43019469651546,
         "lengthType": "TL",
         "lengthSource": "none",
-        "modelId": "LWR:FishBase Bayesian Ref 93245 (2026-12-10)",
+        "modelId": null,
         "scaleQuality": "valid",
-        "weightG": 79.46308231955344,
-        "weightMethod": "length_weight",
-        "coefficientSource": "FishBase Bayesian Ref 93245 (2026-12-10)",
-        "weightStatus": "valid",
-        "interval": {
-          "lower": 51.68487760746708,
-          "upper": 122.17077303887952,
-          "lo": 51.68487760746708,
-          "hi": 122.17077303887952,
-          "sigma": 0.26149883364940657,
-          "z": 1.644853625133699,
-          "method": "gaussian_log",
-          "nominalCoverage": 0.9,
-          "calibrationSplit": "train",
-          "modelVersion": "LWR:FishBase Bayesian Ref 93245 (2026-12-10)",
-          "calibrationVersion": "FishBase Bayesian Ref 93245 (2026-12-10)"
-        },
-        "includedInSubtotal": true,
+        "weightG": null,
+        "weightMethod": "none",
+        "coefficientSource": null,
+        "weightStatus": "unavailable",
+        "interval": null,
+        "includedInSubtotal": false,
         "includedInExperimentalSubtotal": false,
-        "reasons": []
+        "reasons": [
+          "species_not_accepted"
+        ]
       }
     },
     {
-      "runId": "run-mxhrnqyp",
+      "runId": "run-mxiell0a",
       "entityId": "E15",
       "trackletIds": [
         "T15"
@@ -5858,7 +5881,7 @@
         "scientificName": "Pleuronectes platessa",
         "source": "fishvis_head",
         "decision": "review",
-        "score": 0.9893048283917525,
+        "score": 0.9881185663747959,
         "scoreMeaning": "raw_softmax",
         "modelVersion": "fishvis-head-stage2-2026-12-10",
         "reason": "fishvis_below_threshold"
@@ -5868,49 +5891,51 @@
         "commonName": "European plaice",
         "accepted": false,
         "decision": "review",
-        "score": 0.9893048283917525,
+        "score": 0.9881185663747959,
         "threshold": 0.9973311036789299,
         "scoreMeaning": "raw_softmax",
         "source": "fishvis_head",
         "modelVersion": "fishvis-head-stage2-2026-12-10",
         "reason": "fishvis_below_threshold",
+        "codProb": null,
         "topK": [
-          {
-            "scientificName": "Platichthys flesus",
-            "commonName": null,
-            "prob": 0.1381415955722332
-          },
           {
             "scientificName": "Hypanus sabinus",
             "commonName": null,
-            "prob": 0.0866206482052803
+            "prob": 0.11081303805112838
+          },
+          {
+            "scientificName": "Platichthys flesus",
+            "commonName": null,
+            "prob": 0.08741617426276208
           },
           {
             "scientificName": "Hippoglossus stenolepis",
             "commonName": null,
-            "prob": 0.0759118989109993
-          },
-          {
-            "scientificName": "Selene setapinnis",
-            "commonName": null,
-            "prob": 0.0188334122300148
+            "prob": 0.045066467672586444
           },
           {
             "scientificName": "Aluterus schoepfii",
             "commonName": null,
-            "prob": 0.016800834238529204
+            "prob": 0.02704100199043751
+          },
+          {
+            "scientificName": "Hypanus americanus",
+            "commonName": null,
+            "prob": 0.02687755338847637
           }
         ],
         "domain": "fishvis",
         "generalCandidate": {
-          "scientificName": "Platichthys flesus",
+          "scientificName": "Hypanus sabinus",
           "accepted": false,
-          "score": 0.1381415955722332
+          "score": 0.11081303805112838
         },
         "fishvisCandidate": {
           "scientificName": "Pleuronectes platessa",
           "accepted": false,
-          "score": 0.9893048283917525,
+          "score": 0.9881185663747959,
+          "codProb": null,
           "rechecker": null
         }
       },
@@ -5935,34 +5960,34 @@
         ],
         "species": {
           "name": "Pleuronectes platessa",
-          "prob": 0.9893048283917525,
+          "prob": 0.9881185663747959,
           "accepted": false,
           "manual": false,
           "top": [
             {
-              "scientificName": "Platichthys flesus",
-              "commonName": null,
-              "prob": 0.1381415955722332
-            },
-            {
               "scientificName": "Hypanus sabinus",
               "commonName": null,
-              "prob": 0.0866206482052803
+              "prob": 0.11081303805112838
+            },
+            {
+              "scientificName": "Platichthys flesus",
+              "commonName": null,
+              "prob": 0.08741617426276208
             },
             {
               "scientificName": "Hippoglossus stenolepis",
               "commonName": null,
-              "prob": 0.0759118989109993
-            },
-            {
-              "scientificName": "Selene setapinnis",
-              "commonName": null,
-              "prob": 0.0188334122300148
+              "prob": 0.045066467672586444
             },
             {
               "scientificName": "Aluterus schoepfii",
               "commonName": null,
-              "prob": 0.016800834238529204
+              "prob": 0.02704100199043751
+            },
+            {
+              "scientificName": "Hypanus americanus",
+              "commonName": null,
+              "prob": 0.02687755338847637
             }
           ],
           "scoreMeaning": "raw_softmax",
@@ -5973,49 +5998,51 @@
             "commonName": "European plaice",
             "accepted": false,
             "decision": "review",
-            "score": 0.9893048283917525,
+            "score": 0.9881185663747959,
             "threshold": 0.9973311036789299,
             "scoreMeaning": "raw_softmax",
             "source": "fishvis_head",
             "modelVersion": "fishvis-head-stage2-2026-12-10",
             "reason": "fishvis_below_threshold",
+            "codProb": null,
             "topK": [
-              {
-                "scientificName": "Platichthys flesus",
-                "commonName": null,
-                "prob": 0.1381415955722332
-              },
               {
                 "scientificName": "Hypanus sabinus",
                 "commonName": null,
-                "prob": 0.0866206482052803
+                "prob": 0.11081303805112838
+              },
+              {
+                "scientificName": "Platichthys flesus",
+                "commonName": null,
+                "prob": 0.08741617426276208
               },
               {
                 "scientificName": "Hippoglossus stenolepis",
                 "commonName": null,
-                "prob": 0.0759118989109993
-              },
-              {
-                "scientificName": "Selene setapinnis",
-                "commonName": null,
-                "prob": 0.0188334122300148
+                "prob": 0.045066467672586444
               },
               {
                 "scientificName": "Aluterus schoepfii",
                 "commonName": null,
-                "prob": 0.016800834238529204
+                "prob": 0.02704100199043751
+              },
+              {
+                "scientificName": "Hypanus americanus",
+                "commonName": null,
+                "prob": 0.02687755338847637
               }
             ],
             "domain": "fishvis",
             "generalCandidate": {
-              "scientificName": "Platichthys flesus",
+              "scientificName": "Hypanus sabinus",
               "accepted": false,
-              "score": 0.1381415955722332
+              "score": 0.11081303805112838
             },
             "fishvisCandidate": {
               "scientificName": "Pleuronectes platessa",
               "accepted": false,
-              "score": 0.9893048283917525,
+              "score": 0.9881185663747959,
+              "codProb": null,
               "rechecker": null
             }
           },
@@ -6077,11 +6104,11 @@
           7.875
         ],
         "speciesFrameTimes": [
-          7.625,
-          8.125,
-          8.625,
-          9.125,
-          9.625
+          7.875,
+          8.375,
+          8.875,
+          9.375,
+          9.875
         ],
         "rejectedFrames": [
           {
@@ -6170,11 +6197,11 @@
         7.875
       ],
       "speciesFrameTimes": [
-        7.625,
-        8.125,
-        8.625,
-        9.125,
-        9.625
+        7.875,
+        8.375,
+        8.875,
+        9.375,
+        9.875
       ],
       "rejectedFrames": [
         {
@@ -6241,29 +6268,29 @@
       "timeOffsetSec": 0,
       "speciesTopK": [
         {
-          "scientificName": "Platichthys flesus",
-          "commonName": null,
-          "prob": 0.1381415955722332
-        },
-        {
           "scientificName": "Hypanus sabinus",
           "commonName": null,
-          "prob": 0.0866206482052803
+          "prob": 0.11081303805112838
+        },
+        {
+          "scientificName": "Platichthys flesus",
+          "commonName": null,
+          "prob": 0.08741617426276208
         },
         {
           "scientificName": "Hippoglossus stenolepis",
           "commonName": null,
-          "prob": 0.0759118989109993
-        },
-        {
-          "scientificName": "Selene setapinnis",
-          "commonName": null,
-          "prob": 0.0188334122300148
+          "prob": 0.045066467672586444
         },
         {
           "scientificName": "Aluterus schoepfii",
           "commonName": null,
-          "prob": 0.016800834238529204
+          "prob": 0.02704100199043751
+        },
+        {
+          "scientificName": "Hypanus americanus",
+          "commonName": null,
+          "prob": 0.02687755338847637
         }
       ],
       "scientificName": "Pleuronectes platessa",
@@ -6287,7 +6314,7 @@
       }
     },
     {
-      "runId": "run-mxhrnqyp",
+      "runId": "run-mxiell0a",
       "entityId": "E16",
       "trackletIds": [
         "T16"
@@ -6327,6 +6354,7 @@
         "source": "none",
         "modelVersion": "unknown",
         "reason": "fishvis_head_missing",
+        "codProb": null,
         "topK": [],
         "domain": "fishvis",
         "generalCandidate": null,
@@ -6371,6 +6399,7 @@
             "source": "none",
             "modelVersion": "unknown",
             "reason": "fishvis_head_missing",
+            "codProb": null,
             "topK": [],
             "domain": "fishvis",
             "generalCandidate": null,
@@ -6423,7 +6452,7 @@
           {
             "t": 7.125,
             "reason": "geometry_blocked",
-            "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放; 鱼体贴到画面边缘，可能不完整"
+            "detail": "鱼体贴到画面边缘，可能不完整"
           }
         ],
         "timeOffsetSec": 0,
@@ -6442,7 +6471,7 @@
         {
           "t": 7.125,
           "reason": "geometry_blocked",
-          "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放; 鱼体贴到画面边缘，可能不完整"
+          "detail": "鱼体贴到画面边缘，可能不完整"
         }
       ],
       "timeOffsetSec": 0,
@@ -6468,7 +6497,7 @@
       }
     },
     {
-      "runId": "run-mxhrnqyp",
+      "runId": "run-mxiell0a",
       "entityId": "E17",
       "trackletIds": [
         "T17"
@@ -6508,6 +6537,7 @@
         "source": "none",
         "modelVersion": "unknown",
         "reason": "fishvis_head_missing",
+        "codProb": null,
         "topK": [],
         "domain": "fishvis",
         "generalCandidate": null,
@@ -6552,6 +6582,7 @@
             "source": "none",
             "modelVersion": "unknown",
             "reason": "fishvis_head_missing",
+            "codProb": null,
             "topK": [],
             "domain": "fishvis",
             "generalCandidate": null,
@@ -6699,7 +6730,7 @@
       }
     },
     {
-      "runId": "run-mxhrnqyp",
+      "runId": "run-mxiell0a",
       "entityId": "E18",
       "trackletIds": [
         "T18"
@@ -6739,6 +6770,7 @@
         "source": "none",
         "modelVersion": "unknown",
         "reason": "fishvis_head_missing",
+        "codProb": null,
         "topK": [],
         "domain": "fishvis",
         "generalCandidate": null,
@@ -6783,6 +6815,7 @@
             "source": "none",
             "modelVersion": "unknown",
             "reason": "fishvis_head_missing",
+            "codProb": null,
             "topK": [],
             "domain": "fishvis",
             "generalCandidate": null,
@@ -6840,7 +6873,7 @@
           {
             "t": 9.875,
             "reason": "geometry_blocked",
-            "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放; 鱼体贴到画面边缘，可能不完整"
+            "detail": "鱼体贴到画面边缘，可能不完整"
           }
         ],
         "timeOffsetSec": 0,
@@ -6864,7 +6897,7 @@
         {
           "t": 9.875,
           "reason": "geometry_blocked",
-          "detail": "与其他鱼重叠，长度不可信，请让鱼分开摆放; 鱼体贴到画面边缘，可能不完整"
+          "detail": "鱼体贴到画面边缘，可能不完整"
         }
       ],
       "timeOffsetSec": 0,
@@ -6907,12 +6940,12 @@
     "excludedTrackletCount": 0,
     "duplicateEntityCount": 0,
     "duplicateEntityIds": [],
-    "validSubtotalG": 851.9058725370153,
+    "validSubtotalG": 906.9783197441218,
     "experimentalSubtotalG": null,
     "tentativeEstimates": [],
     "tentativeEstimateCount": 0,
-    "subtotal": 851.9058725370153,
-    "estimatedSubtotalG": 851.9058725370153,
+    "subtotal": 906.9783197441218,
+    "estimatedSubtotalG": 906.9783197441218,
     "completeTotalG": null,
     "complete": null,
     "estimatedTotalG": null,
@@ -6938,7 +6971,7 @@
     "eligibleEntities": 18,
     "weighedEntities": 5,
     "experimentalEntities": 0,
-    "subtotalG": 851.9058725370153,
+    "subtotalG": 906.9783197441218,
     "unresolvedIds": 11
   },
   "summaryLegacy": {
@@ -6958,12 +6991,12 @@
     "excludedTrackletCount": 0,
     "duplicateEntityCount": 0,
     "duplicateEntityIds": [],
-    "validSubtotalG": 851.9058725370153,
+    "validSubtotalG": 906.9783197441218,
     "experimentalSubtotalG": null,
     "tentativeEstimates": [],
     "tentativeEstimateCount": 0,
-    "subtotal": 851.9058725370153,
-    "estimatedSubtotalG": 851.9058725370153,
+    "subtotal": 906.9783197441218,
+    "estimatedSubtotalG": 906.9783197441218,
     "completeTotalG": null,
     "complete": null,
     "estimatedTotalG": null,
@@ -7187,7 +7220,7 @@
     }
   ],
   "selected": {
-    "runId": "run-mxhrnqyp",
+    "runId": "run-mxiell0a",
     "entityId": "E13",
     "trackletIds": [
       "T13"
@@ -7211,7 +7244,7 @@
       "scientificName": "Hippoglossoides platessoides",
       "source": "fishvis_head",
       "decision": "review",
-      "score": 0.9321451291837808,
+      "score": 0.6853210591862071,
       "scoreMeaning": "raw_softmax",
       "modelVersion": "fishvis-head-stage2-2026-12-10",
       "reason": "fishvis_below_threshold"
@@ -7221,55 +7254,57 @@
       "commonName": "American plaice",
       "accepted": false,
       "decision": "review",
-      "score": 0.9321451291837808,
+      "score": 0.6853210591862071,
       "threshold": 0.9689598662207358,
       "scoreMeaning": "raw_softmax",
       "source": "fishvis_head",
       "modelVersion": "fishvis-head-stage2-2026-12-10",
       "reason": "fishvis_below_threshold",
+      "codProb": null,
       "topK": [
-        {
-          "scientificName": "Seriola dumerili",
-          "commonName": null,
-          "prob": 0.021982525289058686
-        },
         {
           "scientificName": "Pomatomus saltatrix",
           "commonName": null,
-          "prob": 0.019190687499940396
+          "prob": 0.016880411840975284
+        },
+        {
+          "scientificName": "Seriola dumerili",
+          "commonName": null,
+          "prob": 0.013151775300502776
         },
         {
           "scientificName": "Caranx crysos",
           "commonName": null,
-          "prob": 0.015865450724959373
+          "prob": 0.011034134961664676
         },
         {
-          "scientificName": "Euthynnus alletteratus",
+          "scientificName": "Aluterus monoceros",
           "commonName": null,
-          "prob": 0.009693972207605839
+          "prob": 0.009154544956982136
         },
         {
           "scientificName": "Arripis trutta",
           "commonName": null,
-          "prob": 0.005774369463324547
+          "prob": 0.007972416654229163
         }
       ],
       "domain": "fishvis",
       "generalCandidate": {
-        "scientificName": "Seriola dumerili",
+        "scientificName": "Pomatomus saltatrix",
         "accepted": false,
-        "score": 0.021982525289058686
+        "score": 0.016880411840975284
       },
       "fishvisCandidate": {
         "scientificName": "Hippoglossoides platessoides",
         "accepted": false,
-        "score": 0.9321451291837808,
+        "score": 0.6853210591862071,
+        "codProb": null,
         "rechecker": null
       }
     },
     "length": {
-      "mm": 224.5048880060852,
-      "px": 142.63590010933433,
+      "mm": 223.22671943779702,
+      "px": 141.8238343861849,
       "definition": "TL",
       "source": "none",
       "status": "valid",
@@ -7277,7 +7312,7 @@
       "calibrationId": null,
       "calibrationRevision": null,
       "profileId": "fishvis-v102-rectified",
-      "valueMm": 224.5048880060852
+      "valueMm": 223.22671943779702
     },
     "mass": {
       "g": null,
@@ -7288,34 +7323,34 @@
       ],
       "species": {
         "name": "Hippoglossoides platessoides",
-        "prob": 0.9321451291837808,
+        "prob": 0.6853210591862071,
         "accepted": false,
         "manual": false,
         "top": [
           {
-            "scientificName": "Seriola dumerili",
-            "commonName": null,
-            "prob": 0.021982525289058686
-          },
-          {
             "scientificName": "Pomatomus saltatrix",
             "commonName": null,
-            "prob": 0.019190687499940396
+            "prob": 0.016880411840975284
+          },
+          {
+            "scientificName": "Seriola dumerili",
+            "commonName": null,
+            "prob": 0.013151775300502776
           },
           {
             "scientificName": "Caranx crysos",
             "commonName": null,
-            "prob": 0.015865450724959373
+            "prob": 0.011034134961664676
           },
           {
-            "scientificName": "Euthynnus alletteratus",
+            "scientificName": "Aluterus monoceros",
             "commonName": null,
-            "prob": 0.009693972207605839
+            "prob": 0.009154544956982136
           },
           {
             "scientificName": "Arripis trutta",
             "commonName": null,
-            "prob": 0.005774369463324547
+            "prob": 0.007972416654229163
           }
         ],
         "scoreMeaning": "raw_softmax",
@@ -7326,49 +7361,51 @@
           "commonName": "American plaice",
           "accepted": false,
           "decision": "review",
-          "score": 0.9321451291837808,
+          "score": 0.6853210591862071,
           "threshold": 0.9689598662207358,
           "scoreMeaning": "raw_softmax",
           "source": "fishvis_head",
           "modelVersion": "fishvis-head-stage2-2026-12-10",
           "reason": "fishvis_below_threshold",
+          "codProb": null,
           "topK": [
-            {
-              "scientificName": "Seriola dumerili",
-              "commonName": null,
-              "prob": 0.021982525289058686
-            },
             {
               "scientificName": "Pomatomus saltatrix",
               "commonName": null,
-              "prob": 0.019190687499940396
+              "prob": 0.016880411840975284
+            },
+            {
+              "scientificName": "Seriola dumerili",
+              "commonName": null,
+              "prob": 0.013151775300502776
             },
             {
               "scientificName": "Caranx crysos",
               "commonName": null,
-              "prob": 0.015865450724959373
+              "prob": 0.011034134961664676
             },
             {
-              "scientificName": "Euthynnus alletteratus",
+              "scientificName": "Aluterus monoceros",
               "commonName": null,
-              "prob": 0.009693972207605839
+              "prob": 0.009154544956982136
             },
             {
               "scientificName": "Arripis trutta",
               "commonName": null,
-              "prob": 0.005774369463324547
+              "prob": 0.007972416654229163
             }
           ],
           "domain": "fishvis",
           "generalCandidate": {
-            "scientificName": "Seriola dumerili",
+            "scientificName": "Pomatomus saltatrix",
             "accepted": false,
-            "score": 0.021982525289058686
+            "score": 0.016880411840975284
           },
           "fishvisCandidate": {
             "scientificName": "Hippoglossoides platessoides",
             "accepted": false,
-            "score": 0.9321451291837808,
+            "score": 0.6853210591862071,
+            "codProb": null,
             "rechecker": null
           }
         },
@@ -7377,7 +7414,7 @@
       }
     },
     "measurements": [
-      224.5048880060852
+      223.22671943779702
     ],
     "observations": 35,
     "blockedFrames": 10,
@@ -7442,14 +7479,14 @@
         9.875
       ],
       "measurementFrameTimes": [
-        7.875
+        8.875
       ],
       "speciesFrameTimes": [
-        3.875,
-        4.375,
         4.875,
-        5.375,
-        5.875
+        5.875,
+        6.375,
+        8.375,
+        8.875
       ],
       "rejectedFrames": [
         {

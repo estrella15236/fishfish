@@ -385,13 +385,69 @@ class Runner:
         return self.run_py("checks", "phase1_checks.py", 120,
                            arts + [SITE / "tools/phase1_checks.py"], [SITE / "reports/phase1-checks.json"])
 
-    def job_phase2_coverage(self):
-        return self.run_py("phase2_coverage", "phase2_coverage.py", 120,
-                           [V / "upload-check.json", V / "metrics.json", V / "ground-truth.json",
-                            SITE / "reports/phase1-baseline.json",
-                            SITE / "validation/stage2_r1/killifish-eval.csv",
-                            SITE / "tools/phase2_coverage.py"],
-                           [SITE / "reports/phase2-coverage.json", SITE / "reports/phase2-coverage.md"])
+    def job_phase2_prepare(self):
+        zips = [Path("D:/fishfish/validation-data/fishvis/annotations-2mp-rectified.zip.part"),
+                Path("D:/fishfish/validation-data/fishvis/images-2mp-rectified.zip.part")]
+        outputs = [SITE / "validation/phase2/input-manifest.json",
+                   Path("D:/fishfish/validation-data/fishvis/phase2/fishvis-b04-760-1087.webm")]
+        if all(p.exists() for p in outputs) and (SITE / "validation/phase2/input-manifest.json").exists():
+            # large ZIPs are not hashed; the input manifest records member hashes
+            return True
+        return self.run_py("phase2_prepare", "phase2_prepare_extended.py", 1800,
+                           [zips[0], zips[1], SITE / "tools/phase2_prepare_extended.py"],
+                           outputs)
+
+    def job_phase2_run41(self):
+        video = Path("D:/fishfish/validation-data/fishvis/phase2/fishvis-b04-760-1087.webm")
+        if not video.exists():
+            return False
+        return self.run_node("phase2_run41", "phase2-run-41s.cjs", 1800,
+                             js_inputs() + [video, SITE / "tools/phase2-run-41s.cjs",
+                                            SITE / "validation/phase2/input-manifest.json"],
+                             [SITE / "validation/phase2/run-41s.json"],
+                             extra=[video, BASE, SITE / "validation/phase2/run-41s.json", "1"])
+
+    def job_phase2_a_new(self):
+        src = V / "upload-check.json"
+        dst = SITE / "validation/phase2/run-10s-new.json"
+        if src.exists():
+            dst.write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
+            return True
+        return False
+
+    def job_phase2_evaluate(self):
+        return self.run_py("phase2_evaluate", "phase2_evaluate.py", 300,
+                           [SITE / "validation/phase2/run-41s.json", SITE / "validation/phase2/run-10s-new.json",
+                            SITE / "validation/phase2/historical/phase1-upload-check.json",
+                            SITE / "validation/phase2/input-manifest.json", V / "ground-truth.json",
+                            SITE / "fishvis-heads.js", SITE / "tools/phase2_evaluate.py"],
+                           [SITE / "validation/phase2/evaluation.json"])
+
+    def job_phase2_diagnostic(self):
+        return self.run_py("phase2_diagnostic", "phase2_object_diagnostic.py", 900,
+                           [SITE / "validation/phase2/evaluation.json", SITE / "validation/phase2/run-41s.json",
+                            SITE / "models/fishial-cls-v9.2-fp16.onnx", SITE / "models/fishial-seg-fp16.onnx",
+                            SITE / "tools/phase2_object_diagnostic.py"],
+                           [SITE / "validation/phase2/diagnostic/diagnostic.json"])
+
+    def job_phase2_cod_head(self):
+        npz = ROOT / "validation-data/fishvis/fishvis-logits-full.npz"
+        return self.run_py("phase2_cod_head", "phase2_cod_head.py", 600,
+                           [npz, SITE / "fishvis-cod-rechecker.js", SITE / "tools/phase2_cod_head.py"],
+                           [SITE / "validation/phase2/cod-head.json"])
+
+    def job_phase2_report(self):
+        return self.run_py("phase2_report", "phase2_report.py", 300,
+                           [SITE / "validation/phase2/evaluation.json",
+                            SITE / "validation/phase2/diagnostic/diagnostic.json",
+                            SITE / "validation/phase2/cod-head.json",
+                            SITE / "validation/phase2/input-manifest.json",
+                            SITE / "reports/phase1-checks.json", V / "metrics.json",
+                            SITE / "validation/stage2_r1/killifish-eval.json",
+                            SITE / "tools/phase2_report.py"],
+                           [SITE / "reports/phase2-coverage.json", SITE / "reports/phase2-coverage.md",
+                            SITE / "handoff/phase2.json", SITE / "handoff/phase2.md",
+                            SITE / "configs/selected-pipeline.json"])
 
     def job_report(self):
         arts = [SITE / "reports/phase1-baseline.json", SITE / "reports/phase1-checks.json", V / "upload-check.json",
@@ -424,7 +480,15 @@ class Runner:
             ("report", ["checks"], self.job_report),
         ]
         if self.phase == "coverage":
-            jobs.append(("phase2_coverage", ["report"], self.job_phase2_coverage))
+            jobs += [
+                ("phase2_prepare", ["data"], self.job_phase2_prepare),
+                ("phase2_a_new", ["browser_upload"], self.job_phase2_a_new),
+                ("phase2_run41", ["phase2_prepare", "model_config"], self.job_phase2_run41),
+                ("phase2_evaluate", ["phase2_a_new", "phase2_run41"], self.job_phase2_evaluate),
+                ("phase2_diagnostic", ["phase2_evaluate"], self.job_phase2_diagnostic),
+                ("phase2_cod_head", ["data"], self.job_phase2_cod_head),
+                ("phase2_report", ["phase2_evaluate", "phase2_diagnostic", "phase2_cod_head", "report"], self.job_phase2_report),
+            ]
         done, failed = set(), []
         try:
             for name, deps, fn in jobs:

@@ -6,7 +6,7 @@ window.FISHFISH_SPECIES_SUPPORT = {
     "headModelVersion": "fishvis-head-stage2-2026-12-10",
     "featureDimension": 639,
     "classCount": 10,
-    "codRechecker": "cod-haddock-rechecker-v1-2026-12-10",
+    "codRechecker": "cod-haddock-rechecker-v2-2026-12-11",
     "codRecheckerFeatures": 639,
     "lengthModel": "fishvis-length-l0-2026-12-10",
     "bundleVersion": "phase1-core-2026-12-10"
@@ -225,7 +225,7 @@ window.FISHFISH_SPECIES_SUPPORT = {
       }
     },
     "codRechecker": {
-      "model": "cod-haddock-rechecker-v1-2026-12-10",
+      "model": "cod-haddock-rechecker-v2-2026-12-11",
       "threshold": 0.9,
       "features": 639,
       "validation": "batch_03 (6 cod/16 haddock); cross-batch 107 cod",
