@@ -1,18 +1,17 @@
 {
   "schemaVersion": "phase2-handoff-v1",
-  "generatedAt": "2026-12-11T04:40:13.453409+00:00",
+  "generatedAt": "2026-12-11T04:42:25.837154+00:00",
   "codeVersion": {
     "branch": "phase2a/coverage",
-    "commit": "09eb1f11a8e93333b58660e0858c62c3cf7e505d",
+    "commit": "bc8d87bf6977b4043d41d12d6d5abb3bcfa45cd2",
     "dirty": true,
     "dirtyFiles": [
       "tools/push_branch_via_github_api.py",
-      "validation/phase2/demo-check.json",
-      "validation/phase2/demo-data.json"
+      "validation/phase2/demo-check.json"
     ],
-    "digest": "4fd2a5e8fbbdf13c1c5ad78a6c3b3893ca8a8a96f57b565daf3a51f26438fd66"
+    "digest": "5c673b680751c1cc6b326ca087a4355dd94b98c3d9c07fa3c8071a1ea1cbd559"
   },
-  "baseCommit": "09eb1f11a8e93333b58660e0858c62c3cf7e505d",
+  "baseCommit": "bc8d87bf6977b4043d41d12d6d5abb3bcfa45cd2",
   "commitNote": "The delivery commit is the commit containing handoff/phase2.json.",
   "entrypoint": "python tools/run_demo_workflow.py --phase coverage --resume",
   "input": {
@@ -817,7 +816,7 @@
           "kpis": "B · 原 13 尾\n11/13\n84.6% · 错种 0 · 重复 0\nC · 全部个体\n14/21\n66.7% · 错种 0\n长度误差\n7.8 mm\nMAPE 2.6% · n=11\n热运行\n— s\n10 秒 · 41 秒 74.0 s",
           "timeline": 13,
           "timeline10": 13,
-          "chips": "code 09eb1f11\nbundle phase1-core-2026-12-10\ninput 2139eb76\nframes 760–1087\nconfig phase2A",
+          "chips": "code 3a0f5bc7\nbundle phase1-core-2026-12-10\ninput 2139eb76\nframes 760–1087\nconfig phase2A",
           "recovered": 4
         }
       },
@@ -828,7 +827,7 @@
           "kpis": "B · 原 13 尾\n11/13\n84.6% · 错种 0 · 重复 0\nC · 全部个体\n14/21\n66.7% · 错种 0\n长度误差\n7.8 mm\nMAPE 2.6% · n=11\n热运行\n— s\n10 秒 · 41 秒 74.0 s",
           "timeline": 13,
           "timeline10": 13,
-          "chips": "code 09eb1f11\nbundle phase1-core-2026-12-10\ninput 2139eb76\nframes 760–1087\nconfig phase2A",
+          "chips": "code 3a0f5bc7\nbundle phase1-core-2026-12-10\ninput 2139eb76\nframes 760–1087\nconfig phase2A",
           "recovered": 4
         }
       },
@@ -908,7 +907,7 @@
       {
         "id": "D15_version_display",
         "pass": true,
-        "detail": "代码\n09eb1f11a8e9\nBundle\nphase1-core-2026-12-10\n视频哈希\n6a3d9072139eb76fe821d118…\n标注哈希\n291cb80fd519d1f72b384b98…\n输入窗口\n760–108"
+        "detail": "代码\n3a0f5bc76cab\nBundle\nphase1-core-2026-12-10\n视频哈希\n6a3d9072139eb76fe821d118…\n标注哈希\n291cb80fd519d1f72b384b98…\n输入窗口\n760–108"
       },
       {
         "id": "D16_no_page_errors",
