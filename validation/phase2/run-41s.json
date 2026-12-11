@@ -16,7 +16,7 @@
     "matched": false,
     "note": "41 s diagnostic window; content hash is not in the public capture manifest"
   },
-  "elapsedSec": 78.2,
+  "elapsedSec": 72.7,
   "status": "整段完成：已发现 22 · 已确认 22 · 有效估重 15 · 实验性 0 · 待确认 7；处理 82/82 帧（2.0 fps）",
   "speciesStatus": "FishVIS 目标域头：15/22 自动接受，4 候选，3 未知（fishvis_head+cod_rechecker×15）；当前帧状态条、逐鱼详情与导出读取同一决定。",
   "summary": {
@@ -61,7 +61,7 @@
     "oncePerIdentity": true
   },
   "run": {
-    "runId": "run-mxiep540",
+    "runId": "run-mxifp2f8",
     "sourceKey": "fishvis-b04-760-1087.webm|15201570|1796956122379",
     "pipelineVersion": "phase1-core-v1",
     "policyVersion": "r5-time-v1",
@@ -125,8 +125,8 @@
       "decisionModule": "species-decision.js",
       "ledgerModule": "entity-ledger.js"
     },
-    "startedAt": "2026-12-11T03:08:26.015Z",
-    "finishedAt": "2026-12-11T03:09:40.665Z",
+    "startedAt": "2026-12-11T03:36:22.148Z",
+    "finishedAt": "2026-12-11T03:37:31.271Z",
     "modelBundleVersion": "phase1-core-2026-12-10",
     "modelHashes": {
       "detector": "bac50ca077f3c3ad9e63d7a18748a7cd4f09cbee85cac2732a1f05c8c0f0057c",
@@ -146,14 +146,14 @@
     },
     "executionProvider": "wasm/webgpu",
     "timing": {
-      "modelLoadMs": 3493,
-      "decodeMs": 4382,
-      "detectMs": 25166,
-      "scaleMs": 14,
-      "trackMs": 9,
-      "classifyMs": 29994,
-      "segmentMs": 15005,
-      "measureMs": 32,
+      "modelLoadMs": 3489,
+      "decodeMs": 3366,
+      "detectMs": 23775,
+      "scaleMs": 15,
+      "trackMs": 5,
+      "classifyMs": 26732,
+      "segmentMs": 15161,
+      "measureMs": 29,
       "aggregateMs": 0
     }
   },

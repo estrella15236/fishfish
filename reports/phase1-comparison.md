@@ -1,7 +1,7 @@
 # 阶段一 基线 vs 保留配置
 
-生成时间：2026-12-11T03:11:04.888165+00:00  
-代码：`phase1/core@e1e2b375038e82d281e7bff68dd24f06afbc2049`（dirty=True）  
+生成时间：2026-12-11T03:36:14.342421+00:00  
+代码：`phase2a/coverage@09477bbb13bfd08090b9df8e09ab01637830db18`（dirty=True）  
 Bundle：`phase1-core-2026-12-10`
 
 ## 汇总

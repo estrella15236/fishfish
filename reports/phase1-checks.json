@@ -436,7 +436,7 @@
       "detail": "capture manifest, ground truth and weight dataset checked",
       "evidence": {
         "ok": true,
-        "checkedAt": "2026-12-11T03:11:04.490516+00:00",
+        "checkedAt": "2026-12-11T03:36:13.930380+00:00",
         "manifestEntries": [
           {
             "videoId": "fishvis-b02-840-10s",

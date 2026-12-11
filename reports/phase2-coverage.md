@@ -1,7 +1,7 @@
 # FishFish 阶段 2A 报告
 
-生成：2026-12-11T03:11:51.472282+00:00
-版本：`phase2a/coverage@c99b978b91fbb33a7dd8f635cfda42c475af8149`（dirty=True）
+生成：2026-12-11T03:37:40.794627+00:00
+版本：`phase2a/coverage@09477bbb13bfd08090b9df8e09ab01637830db18`（dirty=True）
 输入：FishVIS v1.02 / batch_04 / run_01 / 2mp rectified / 源帧 760–1087 / 678×542 / 8 fps
 视频哈希：`6a3d9072139eb76fe821d1189db284f05b45ecbdd7963f2bcf9b055a8c2af10f`
 标注哈希：`291cb80fd519d1f72b384b98be1124d2fc617cea4a234362acd61763ac4e4da1`
@@ -19,7 +19,7 @@
 
 A_old 与 A_new 使用同一 10 秒输入，差异只来自算法；A_new 与 B 使用同一新代码，差异只来自输入时间从 10 秒扩展到 41 秒。本阶段新增的 4 尾全部来自输入扩展，算法修改没有在 10 秒内新增错误或新增个体。
 
-41 秒热运行 78.2 s；分解（ms）：modelLoadMs=3493, decodeMs=4382, detectMs=25166, scaleMs=14, trackMs=9, classifyMs=29994, segmentMs=15005, measureMs=32, aggregateMs=0。
+41 秒热运行 72.7 s；分解（ms）：modelLoadMs=3489, decodeMs=3366, detectMs=23775, scaleMs=15, trackMs=5, classifyMs=26732, segmentMs=15161, measureMs=29, aggregateMs=0。
 
 ## 原 13 尾逐鱼前后
 
@@ -73,7 +73,7 @@ B 长度 MAE 7.79 mm，MAPE 2.6%，bias 2.33 mm。
 | measure3 | 11 | 84.6% | 14 | 66.7% | 7.76 | 2.5% | 92.2 | 0 |
 | measure5 | 11 | 84.6% | 14 | 66.7% | 8.16 | 2.7% | 117.5 | 0 |
 
-选择 **measure1**：B/C 覆盖与 3 帧相同，长度差 0.02 个百分点，耗时最低（10 秒热运行 35.3 s，41 秒 78.2 s）。
+选择 **measure1**：B/C 覆盖与 3 帧相同，长度差 0.02 个百分点，耗时最低（10 秒热运行 35.3 s，41 秒 72.7 s）。
 
 ## 26 / 31 / 27 诊断
 

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "4",
-  "exported": "2026-12-11T03:09:40.737Z",
+  "exported": "2026-12-11T03:37:31.326Z",
   "file": "fishvis-b04-760-1087.webm",
   "kind": "video",
   "calibration": {
@@ -41,7 +41,7 @@
     "status": ""
   },
   "run": {
-    "runId": "run-mxiep540",
+    "runId": "run-mxifp2f8",
     "sourceKey": "fishvis-b04-760-1087.webm|15201570|1796956122379",
     "pipelineVersion": "phase1-core-v1",
     "policyVersion": "r5-time-v1",
@@ -105,8 +105,8 @@
       "decisionModule": "species-decision.js",
       "ledgerModule": "entity-ledger.js"
     },
-    "startedAt": "2026-12-11T03:08:26.015Z",
-    "finishedAt": "2026-12-11T03:09:40.665Z",
+    "startedAt": "2026-12-11T03:36:22.148Z",
+    "finishedAt": "2026-12-11T03:37:31.271Z",
     "modelBundleVersion": "phase1-core-2026-12-10",
     "modelHashes": {
       "detector": "bac50ca077f3c3ad9e63d7a18748a7cd4f09cbee85cac2732a1f05c8c0f0057c",
@@ -126,14 +126,14 @@
     },
     "executionProvider": "wasm/webgpu",
     "timing": {
-      "modelLoadMs": 3493,
-      "decodeMs": 4382,
-      "detectMs": 25166,
-      "scaleMs": 14,
-      "trackMs": 9,
-      "classifyMs": 29994,
-      "segmentMs": 15005,
-      "measureMs": 32,
+      "modelLoadMs": 3489,
+      "decodeMs": 3366,
+      "detectMs": 23775,
+      "scaleMs": 15,
+      "trackMs": 5,
+      "classifyMs": 26732,
+      "segmentMs": 15161,
+      "measureMs": 29,
       "aggregateMs": 0
     },
     "sourceType": "video",
@@ -158,7 +158,7 @@
   },
   "entities": [
     {
-      "runId": "run-mxiep540",
+      "runId": "run-mxifp2f8",
       "entityId": "E1",
       "trackletIds": [
         "T1"
@@ -610,7 +610,7 @@
       }
     },
     {
-      "runId": "run-mxiep540",
+      "runId": "run-mxifp2f8",
       "entityId": "E2",
       "trackletIds": [
         "T2"
@@ -1062,7 +1062,7 @@
       }
     },
     {
-      "runId": "run-mxiep540",
+      "runId": "run-mxifp2f8",
       "entityId": "E3",
       "trackletIds": [
         "T3"
@@ -1512,7 +1512,7 @@
       }
     },
     {
-      "runId": "run-mxiep540",
+      "runId": "run-mxifp2f8",
       "entityId": "E4",
       "trackletIds": [
         "T4",
@@ -1956,7 +1956,7 @@
       }
     },
     {
-      "runId": "run-mxiep540",
+      "runId": "run-mxifp2f8",
       "entityId": "E5",
       "trackletIds": [
         "T5"
@@ -2479,7 +2479,7 @@
       }
     },
     {
-      "runId": "run-mxiep540",
+      "runId": "run-mxifp2f8",
       "entityId": "E6",
       "trackletIds": [
         "T6",
@@ -2809,7 +2809,7 @@
       }
     },
     {
-      "runId": "run-mxiep540",
+      "runId": "run-mxifp2f8",
       "entityId": "E7",
       "trackletIds": [
         "T7"
@@ -3082,7 +3082,7 @@
       }
     },
     {
-      "runId": "run-mxiep540",
+      "runId": "run-mxifp2f8",
       "entityId": "E8",
       "trackletIds": [
         "T8"
@@ -3524,7 +3524,7 @@
       }
     },
     {
-      "runId": "run-mxiep540",
+      "runId": "run-mxifp2f8",
       "entityId": "E9",
       "trackletIds": [
         "T9"
@@ -3852,7 +3852,7 @@
       }
     },
     {
-      "runId": "run-mxiep540",
+      "runId": "run-mxifp2f8",
       "entityId": "E10",
       "trackletIds": [
         "T10"
@@ -4272,7 +4272,7 @@
       }
     },
     {
-      "runId": "run-mxiep540",
+      "runId": "run-mxifp2f8",
       "entityId": "E11",
       "trackletIds": [
         "T11"
@@ -4808,7 +4808,7 @@
       }
     },
     {
-      "runId": "run-mxiep540",
+      "runId": "run-mxifp2f8",
       "entityId": "E13",
       "trackletIds": [
         "T14"
@@ -5234,7 +5234,7 @@
       }
     },
     {
-      "runId": "run-mxiep540",
+      "runId": "run-mxifp2f8",
       "entityId": "E14",
       "trackletIds": [
         "T15"
@@ -5750,7 +5750,7 @@
       }
     },
     {
-      "runId": "run-mxiep540",
+      "runId": "run-mxifp2f8",
       "entityId": "E15",
       "trackletIds": [
         "T16",
@@ -6497,7 +6497,7 @@
       }
     },
     {
-      "runId": "run-mxiep540",
+      "runId": "run-mxifp2f8",
       "entityId": "E16",
       "trackletIds": [
         "T17"
@@ -6710,7 +6710,7 @@
       }
     },
     {
-      "runId": "run-mxiep540",
+      "runId": "run-mxifp2f8",
       "entityId": "E18",
       "trackletIds": [
         "T19",
@@ -7338,7 +7338,7 @@
       }
     },
     {
-      "runId": "run-mxiep540",
+      "runId": "run-mxifp2f8",
       "entityId": "E19",
       "trackletIds": [
         "T22"
@@ -7826,7 +7826,7 @@
       }
     },
     {
-      "runId": "run-mxiep540",
+      "runId": "run-mxifp2f8",
       "entityId": "E21",
       "trackletIds": [
         "T24"
@@ -8208,7 +8208,7 @@
       }
     },
     {
-      "runId": "run-mxiep540",
+      "runId": "run-mxifp2f8",
       "entityId": "E22",
       "trackletIds": [
         "T25",
@@ -8413,7 +8413,7 @@
       }
     },
     {
-      "runId": "run-mxiep540",
+      "runId": "run-mxifp2f8",
       "entityId": "E23",
       "trackletIds": [
         "T28"
@@ -8814,7 +8814,7 @@
       }
     },
     {
-      "runId": "run-mxiep540",
+      "runId": "run-mxifp2f8",
       "entityId": "E24",
       "trackletIds": [
         "T30",
@@ -9225,7 +9225,7 @@
       }
     },
     {
-      "runId": "run-mxiep540",
+      "runId": "run-mxifp2f8",
       "entityId": "E25",
       "trackletIds": [
         "T32"
@@ -10044,7 +10044,7 @@
     }
   ],
   "selected": {
-    "runId": "run-mxiep540",
+    "runId": "run-mxifp2f8",
     "entityId": "E14",
     "trackletIds": [
       "T15"
