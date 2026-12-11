@@ -1115,7 +1115,8 @@ select,input[type=range],input[type=number] { width:100%; }
       ['标注哈希', `<span class="mono">${esc((D.input.annotations.sha256 || '').slice(0, 24))}…</span>`],
       ['输入窗口', `${D.input.video.sourceFrameStart}–${D.input.video.sourceFrameEnd} · ${D.input.video.width}×${D.input.video.height} · ${D.input.video.fps} fps`],
       ['模型', `fishvis-det-r5 · fishvis-head-stage2 · cod-rechecker-v2`],
-      ['配置', `phase2A · 1 帧 · cod 0.9 / Haddock 0.2 / 高置信 0.9`]
+      ['配置', `phase2A · 1 帧 · cod 0.9 / Haddock 0.2 / 高置信 0.9`],
+      ['版本说明', '证据包生成于上方提交；交付提交包含本页面与证据包']
     ];
     $('#versionBox').innerHTML = rows.map(r => `<div class="k">${r[0]}</div><div>${r[1]}</div>`).join('');
   }

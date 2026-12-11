@@ -1,10 +1,10 @@
 {
  "schemaVersion": "phase2-demo-v1",
- "generatedAt": "2026-12-11T04:38:39.241394+00:00",
+ "generatedAt": "2026-12-11T04:40:38.025289+00:00",
  "version": {
   "code": {
    "branch": "phase2a/coverage",
-   "commit": "09eb1f11a8e93333b58660e0858c62c3cf7e505d"
+   "commit": "3a0f5bc76cabeabd54a4eb287487133bf99b87a7"
   },
   "bundleVersion": "phase1-core-2026-12-10",
   "models": {
@@ -67,7 +67,7 @@
   },
   "captureProfile": "fishvis-v102-rectified",
   "selectedConfig": {
-   "frozenAt": "2026-12-11T04:34:05.010216+00:00",
+   "frozenAt": "2026-12-11T04:40:13.453409+00:00",
    "input": {
     "video": {
      "path": "D:\\fishfish\\validation-data\\fishvis\\phase2\\fishvis-b04-760-1087.webm",
