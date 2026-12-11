@@ -1,17 +1,19 @@
 {
   "schemaVersion": "phase2-handoff-v1",
-  "generatedAt": "2026-12-11T04:42:25.837154+00:00",
+  "generatedAt": "2026-12-11T07:19:11.782384+00:00",
   "codeVersion": {
     "branch": "phase2a/coverage",
-    "commit": "bc8d87bf6977b4043d41d12d6d5abb3bcfa45cd2",
+    "commit": "38332e2bc5630bce8386d3187fb337c2650e1aa3",
     "dirty": true,
     "dirtyFiles": [
+      "phase2-demo.html",
       "tools/push_branch_via_github_api.py",
-      "validation/phase2/demo-check.json"
+      "validation/phase2/demo-check.json",
+      "tools/publish_main_snapshot.py"
     ],
-    "digest": "5c673b680751c1cc6b326ca087a4355dd94b98c3d9c07fa3c8071a1ea1cbd559"
+    "digest": "c2fbf11df139023ecd149c4a2eedd40fe0d16a9167cb3ea3c4f781a2fc797968"
   },
-  "baseCommit": "bc8d87bf6977b4043d41d12d6d5abb3bcfa45cd2",
+  "baseCommit": "38332e2bc5630bce8386d3187fb337c2650e1aa3",
   "commitNote": "The delivery commit is the commit containing handoff/phase2.json.",
   "entrypoint": "python tools/run_demo_workflow.py --phase coverage --resume",
   "input": {
@@ -813,7 +815,7 @@
         "id": "D01_data_loaded",
         "pass": true,
         "detail": {
-          "kpis": "B · 原 13 尾\n11/13\n84.6% · 错种 0 · 重复 0\nC · 全部个体\n14/21\n66.7% · 错种 0\n长度误差\n7.8 mm\nMAPE 2.6% · n=11\n热运行\n— s\n10 秒 · 41 秒 74.0 s",
+          "kpis": "B · 原 13 尾\n11/13\n84.6% · 错种 0 · 重复 0\nC · 全部个体\n14/21\n66.7% · 错种 0\n长度误差\n7.8 mm\nMAPE 2.6% · n=11\n热运行\n33.2 s\n10 秒 · 41 秒 74.0 s",
           "timeline": 13,
           "timeline10": 13,
           "chips": "code 3a0f5bc7\nbundle phase1-core-2026-12-10\ninput 2139eb76\nframes 760–1087\nconfig phase2A",
@@ -824,7 +826,7 @@
         "id": "D02_timeline_rows",
         "pass": true,
         "detail": {
-          "kpis": "B · 原 13 尾\n11/13\n84.6% · 错种 0 · 重复 0\nC · 全部个体\n14/21\n66.7% · 错种 0\n长度误差\n7.8 mm\nMAPE 2.6% · n=11\n热运行\n— s\n10 秒 · 41 秒 74.0 s",
+          "kpis": "B · 原 13 尾\n11/13\n84.6% · 错种 0 · 重复 0\nC · 全部个体\n14/21\n66.7% · 错种 0\n长度误差\n7.8 mm\nMAPE 2.6% · n=11\n热运行\n33.2 s\n10 秒 · 41 秒 74.0 s",
           "timeline": 13,
           "timeline10": 13,
           "chips": "code 3a0f5bc7\nbundle phase1-core-2026-12-10\ninput 2139eb76\nframes 760–1087\nconfig phase2A",

@@ -426,7 +426,7 @@ select,input[type=range],input[type=number] { width:100%; }
     { lbl: 'B · 原 13 尾', v: `${b.correctAccepted}/13`, sub: `${pct(b.coverage)} · 错种 ${b.wrongSpeciesWeights} · 重复 ${b.duplicates}` },
     { lbl: 'C · 全部个体', v: `${c.correctAccepted}/21`, sub: `${pct(c.coverage)} · 错种 ${c.wrongSpeciesWeights}` },
     { lbl: '长度误差', v: `${num(EV.length.maeMm, 1)} mm`, sub: `MAPE ${pct(EV.length.mape)} · n=${EV.length.n}` },
-    { lbl: '热运行', v: `${num(RUN10.run && RUN10.run.elapsedSec, 1)} s`, sub: `10 秒 · 41 秒 ${num(RUN41.elapsedSec, 1)} s` }
+    { lbl: '热运行', v: `${num(RUN10.warmRunSec != null ? RUN10.warmRunSec : RUN10.elapsedSec, 1)} s`, sub: `10 秒 · 41 秒 ${num(RUN41.elapsedSec, 1)} s` }
   ].map(k => `<div class="card kpi"><div class="lbl">${k.lbl}</div><div class="big">${k.v}</div><div class="sub">${k.sub}</div></div>`).join('');
 
   $('#capabilities').innerHTML = [
@@ -692,7 +692,7 @@ select,input[type=range],input[type=number] { width:100%; }
           <div class="k">稳定个体 ID</div><div class="mono">${esc(can.entityId)}</div>
           <div class="k">官方对象</div><div class="mono">${esc(oid)} · ${esc(can.truthSpecies)}</div>
           <div class="k">轨道片段</div><div class="mono">${esc(can.trackletIds.join(', ') || '—')}</div>
-          <div class="k">身份</div><div>${badge(can.identityStatus === 'confirmed' ? 'valid' : 'warn')} ${esc(can.identityStatus)}</div>
+          <div class="k">身份</div><div>${badge(can.identityStatus === 'confirmed' ? 'confirmed' : 'review')} ${esc(can.identityStatus)}</div>
           <div class="k">尺度来源</div><div>${esc(can.captureProfile.calibrationSource)} · 678×542 参考</div>
           <div class="k">长度定义</div><div>TL · ${num(can.length.mm, 1)} mm</div>
           <div class="k">估重</div><div><b>${num(can.mass.g, 1)} g</b> · ${esc(can.mass.status)}</div>
