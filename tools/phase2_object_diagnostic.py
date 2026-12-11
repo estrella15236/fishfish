@@ -174,7 +174,11 @@ def main():
                 "sourceFrame": f, "box": box, "full10px": full,
                 "officialIoU": 1.0,
                 "diagnosticMargin0": d0, "diagnosticMargin4": d4,
-                "segFeretPx": feret, "segLengthMm": length,
+                "classificationLogits639": logits.tolist() if logits is not None else None,
+                "segFeretPx": feret, "segFeretPairPx": pair,
+                "segLengthMm": length, "scaleMmPerPx": MM_PER_PX,
+                "edgeMarginPx": {"left": b["x1"], "top": b["y1"],
+                                 "right": DET_W - b["x2"], "bottom": DET_H - b["y2"]},
                 "lengthErrorMm": (length - t["lengthMm"]) if length and t["lengthMm"] else None,
                 "automatic": {
                     "entity": auto.get("entity"), "predicted": auto.get("predictedSpecies"),

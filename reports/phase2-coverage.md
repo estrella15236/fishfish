@@ -1,7 +1,7 @@
 # FishFish 阶段 2A 报告
 
-生成：2026-12-11T03:11:34.209145+00:00
-版本：`phase2a/coverage@560458a324f51ed3768c758066d945cec9b83d6c`（dirty=True）
+生成：2026-12-11T03:11:51.472282+00:00
+版本：`phase2a/coverage@c99b978b91fbb33a7dd8f635cfda42c475af8149`（dirty=True）
 输入：FishVIS v1.02 / batch_04 / run_01 / 2mp rectified / 源帧 760–1087 / 678×542 / 8 fps
 视频哈希：`6a3d9072139eb76fe821d1189db284f05b45ecbdd7963f2bcf9b055a8c2af10f`
 标注哈希：`291cb80fd519d1f72b384b98be1124d2fc617cea4a234362acd61763ac4e4da1`

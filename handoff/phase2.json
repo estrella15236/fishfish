@@ -1,16 +1,18 @@
 {
   "schemaVersion": "phase2-handoff-v1",
-  "generatedAt": "2026-12-11T03:11:34.209145+00:00",
+  "generatedAt": "2026-12-11T03:11:51.472282+00:00",
   "codeVersion": {
     "branch": "phase2a/coverage",
-    "commit": "560458a324f51ed3768c758066d945cec9b83d6c",
+    "commit": "c99b978b91fbb33a7dd8f635cfda42c475af8149",
     "dirty": true,
     "dirtyFiles": [
-      "tools/push_branch_via_github_api.py"
+      "tools/phase2_object_diagnostic.py",
+      "tools/push_branch_via_github_api.py",
+      "validation/phase2/diagnostic/diagnostic.json"
     ],
-    "digest": "949bbba7139441d65fb009bb2e149310a42a61a85b8585d15cca3198835c29df"
+    "digest": "23238b316f6bbdba63507d0f3846af3c3f996866758647b738a75d4d5cd455c3"
   },
-  "baseCommit": "560458a324f51ed3768c758066d945cec9b83d6c",
+  "baseCommit": "c99b978b91fbb33a7dd8f635cfda42c475af8149",
   "commitNote": "The delivery commit is the commit containing handoff/phase2.json.",
   "entrypoint": "python tools/run_demo_workflow.py --phase coverage --resume",
   "input": {
