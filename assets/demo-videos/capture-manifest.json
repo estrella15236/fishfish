@@ -66,6 +66,27 @@
       "scaleOrProfile": "fixed_view_ratio_model",
       "regressionSample": true
     },
+    "fishvis-b04-760-1087": {
+      "videoId": "fishvis-b04-760-1087",
+      "source": "FishVIS v1.02 run_01 batch_04 window 760-1087 (41 s clip)",
+      "license": "FishVIS v1.02 dataset terms; demo clip",
+      "contentHash": "sha256:6a3d9072139eb76fe821d1189db284f05b45ecbdd7963f2bcf9b055a8c2af10f",
+      "contentHashAlgo": "sha256",
+      "byteSize": 15201570,
+      "captureSession": "fishvis-v102-run01-batch04-760-1087",
+      "profileId": "fishvis-v102-rectified",
+      "profileDomain": "fishvis",
+      "referenceWidth": 678,
+      "referenceHeight": 542,
+      "sourceFps": 8,
+      "durationSec": 41,
+      "split": "dev_demo",
+      "annotationSource": "FishVIS official annotations (21 objects in window; B cohort 13)",
+      "hasLengthTruth": true,
+      "hasWeightTruth": false,
+      "scaleOrProfile": "fixed_view_ratio_model",
+      "regressionSample": true
+    },
     "griidc-mahi-15s": {
       "videoId": "griidc-mahi-15s",
       "source": "GRIIDC mahi-mahi sample",
