@@ -1,7 +1,7 @@
 # FishLedger P1 状态（范围冻结与现状核验）
 
-生成：2026-12-12T13:17:54.820162+00:00
-代码：`fishledger/p1@7bfed461308b6077023850492818c51153270f6e`（dirty=True）
+生成：2026-12-12T13:20:36.101159+00:00
+代码：`fishledger/p1@062bc80ce0e41ca4612a9b51943db2281f98c53d`（dirty=True）
 决策：D1=FDWE 核心实称；D2=停止 T3 水下测重；D3=GRIIDC 视觉入口 + FDWE 核心 + FishVIS 契约演示。
 
 ## FDWE 数据核验

@@ -1,9 +1,9 @@
 {
   "schemaVersion": "fishledger-p1-summary-v1",
-  "generatedAt": "2026-12-12T13:17:54.820162+00:00",
+  "generatedAt": "2026-12-12T13:20:36.101159+00:00",
   "codeVersion": {
     "branch": "fishledger/p1",
-    "commit": "7bfed461308b6077023850492818c51153270f6e",
+    "commit": "062bc80ce0e41ca4612a9b51943db2281f98c53d",
     "dirty": true
   },
   "decisions": {
