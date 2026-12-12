@@ -1,0 +1,1232 @@
+{
+  "schemaVersion": "fishledger-browser-cache-v1",
+  "dataset": "FDWE",
+  "split": "test",
+  "policyConfig": "configs/fishledger-fdwe-policies.json",
+  "policies": [
+    {
+      "id": "fdwe_baseline",
+      "label": "Baseline (no extra quality gate)",
+      "targetPrecision": null,
+      "minDetectorScore": 0.25,
+      "minSpeciesProb": 0.8,
+      "minEdgeMarginPx": 0,
+      "minSharpness": 0,
+      "provenance": "deployed detector confidence 0.25 and FDWE head accept threshold 0.8"
+    },
+    {
+      "id": "fdwe_lenient",
+      "label": "Lenient (val target ~90%)",
+      "targetPrecision": 0.9,
+      "minDetectorScore": 0.55810546875,
+      "minSpeciesProb": 0.8194112541919853,
+      "minEdgeMarginPx": 0,
+      "minSharpness": 100.6315278295314,
+      "provenance": "val quantile grid; max correct coverage subject to val accepted precision >= 0.90"
+    },
+    {
+      "id": "fdwe_moderate",
+      "label": "Moderate (val target ~95%)",
+      "targetPrecision": 0.95,
+      "minDetectorScore": 0.55810546875,
+      "minSpeciesProb": 0.8194112541919853,
+      "minEdgeMarginPx": 46.75,
+      "minSharpness": 166.29692975262088,
+      "provenance": "val quantile grid; max correct coverage subject to val accepted precision >= 0.95"
+    },
+    {
+      "id": "fdwe_strict",
+      "label": "Strict (val target ~98%)",
+      "targetPrecision": 0.98,
+      "minDetectorScore": 0.55810546875,
+      "minSpeciesProb": 0.9802879512258991,
+      "minEdgeMarginPx": 251.625,
+      "minSharpness": 132.47471904864872,
+      "provenance": "val quantile grid; max correct coverage subject to val accepted precision >= 0.98"
+    }
+  ],
+  "samples": [
+    {
+      "imageId": "2021_02_25_den_helder_1148_rgb.png",
+      "imagePath": "assets/fdwe/test-samples/2021_02_25_den_helder_1148_rgb.jpg",
+      "width": 1280,
+      "height": 1280,
+      "observations": [
+        {
+          "id": "pred:2021_02_25_den_helder_1148_rgb:0",
+          "entityId": "gt:2021_02_25_den_helder_1148_rgb:4",
+          "observationType": "weight",
+          "evidenceSource": "regression",
+          "value": 93.89889960753192,
+          "unit": "g",
+          "method": "fdwe-logits-head-v2-2026-12-08",
+          "facts": {
+            "domainMatch": true,
+            "speciesInDomain": true,
+            "detectorScore": 0.94677734375,
+            "speciesProb": 0.887652574426966,
+            "speciesAccepted": true,
+            "imageValid": true,
+            "bboxValid": true,
+            "sharpness": 230.65487938132136,
+            "edgeMarginPx": 381.75,
+            "requiresScale": false
+          },
+          "meta": {
+            "img": "2021_02_25_den_helder_1148_rgb.png",
+            "predIndex": 0,
+            "species": "plaice",
+            "matched": true,
+            "iou": 0.9634757870979095,
+            "trueSpecies": "plaice",
+            "trueW": 136,
+            "occlusion": "00_00"
+          }
+        },
+        {
+          "id": "pred:2021_02_25_den_helder_1148_rgb:1",
+          "entityId": "gt:2021_02_25_den_helder_1148_rgb:3",
+          "observationType": "weight",
+          "evidenceSource": "regression",
+          "value": 112.85498782452723,
+          "unit": "g",
+          "method": "fdwe-logits-head-v2-2026-12-08",
+          "facts": {
+            "domainMatch": true,
+            "speciesInDomain": true,
+            "detectorScore": 0.919921875,
+            "speciesProb": 0.9999954295820777,
+            "speciesAccepted": true,
+            "imageValid": true,
+            "bboxValid": true,
+            "sharpness": 230.65487938132136,
+            "edgeMarginPx": 243.75,
+            "requiresScale": false
+          },
+          "meta": {
+            "img": "2021_02_25_den_helder_1148_rgb.png",
+            "predIndex": 1,
+            "species": "plaice",
+            "matched": true,
+            "iou": 0.9644419842237286,
+            "trueSpecies": "plaice",
+            "trueW": 116,
+            "occlusion": "00_00"
+          }
+        },
+        {
+          "id": "pred:2021_02_25_den_helder_1148_rgb:2",
+          "entityId": "pred:2021_02_25_den_helder_1148_rgb:2",
+          "observationType": "weight",
+          "evidenceSource": "regression",
+          "value": 98.09909247523198,
+          "unit": "g",
+          "method": "fdwe-logits-head-v2-2026-12-08",
+          "facts": {
+            "domainMatch": true,
+            "speciesInDomain": true,
+            "detectorScore": 0.6259765625,
+            "speciesProb": 0.9997533680302443,
+            "speciesAccepted": true,
+            "imageValid": true,
+            "bboxValid": true,
+            "sharpness": 230.65487938132136,
+            "edgeMarginPx": 0.25,
+            "requiresScale": false
+          },
+          "meta": {
+            "img": "2021_02_25_den_helder_1148_rgb.png",
+            "predIndex": 2,
+            "species": "plaice",
+            "matched": false,
+            "iou": null,
+            "trueSpecies": null,
+            "trueW": null,
+            "occlusion": null
+          }
+        },
+        {
+          "id": "pred:2021_02_25_den_helder_1148_rgb:3",
+          "entityId": "pred:2021_02_25_den_helder_1148_rgb:3",
+          "observationType": "weight",
+          "evidenceSource": "regression",
+          "value": 61.107897796743316,
+          "unit": "g",
+          "method": "fdwe-logits-head-v2-2026-12-08",
+          "facts": {
+            "domainMatch": true,
+            "speciesInDomain": true,
+            "detectorScore": 0.51220703125,
+            "speciesProb": 0.9154783004278807,
+            "speciesAccepted": true,
+            "imageValid": true,
+            "bboxValid": true,
+            "sharpness": 230.65487938132136,
+            "edgeMarginPx": 281.375,
+            "requiresScale": false
+          },
+          "meta": {
+            "img": "2021_02_25_den_helder_1148_rgb.png",
+            "predIndex": 3,
+            "species": "plaice",
+            "matched": false,
+            "iou": null,
+            "trueSpecies": null,
+            "trueW": null,
+            "occlusion": null
+          }
+        },
+        {
+          "id": "pred:2021_02_25_den_helder_1148_rgb:4",
+          "entityId": "pred:2021_02_25_den_helder_1148_rgb:4",
+          "observationType": "weight",
+          "evidenceSource": "regression",
+          "value": 28.049224262717562,
+          "unit": "g",
+          "method": "fdwe-logits-head-v2-2026-12-08",
+          "facts": {
+            "domainMatch": true,
+            "speciesInDomain": true,
+            "detectorScore": 0.2509765625,
+            "speciesProb": 0.9999944608559851,
+            "speciesAccepted": true,
+            "imageValid": true,
+            "bboxValid": true,
+            "sharpness": 230.65487938132136,
+            "edgeMarginPx": 238.84375,
+            "requiresScale": false
+          },
+          "meta": {
+            "img": "2021_02_25_den_helder_1148_rgb.png",
+            "predIndex": 4,
+            "species": "grey_gurnard",
+            "matched": false,
+            "iou": null,
+            "trueSpecies": null,
+            "trueW": null,
+            "occlusion": null
+          }
+        }
+      ]
+    },
+    {
+      "imageId": "2021_09_30_den_helder_462_rgb.png",
+      "imagePath": "assets/fdwe/test-samples/2021_09_30_den_helder_462_rgb.jpg",
+      "width": 1280,
+      "height": 1280,
+      "observations": [
+        {
+          "id": "pred:2021_09_30_den_helder_462_rgb:0",
+          "entityId": "pred:2021_09_30_den_helder_462_rgb:0",
+          "observationType": "weight",
+          "evidenceSource": "regression",
+          "value": 63.975597497320805,
+          "unit": "g",
+          "method": "fdwe-logits-head-v2-2026-12-08",
+          "facts": {
+            "domainMatch": true,
+            "speciesInDomain": true,
+            "detectorScore": 0.8798828125,
+            "speciesProb": 0.9997857644316414,
+            "speciesAccepted": true,
+            "imageValid": true,
+            "bboxValid": true,
+            "sharpness": 101.52167446484826,
+            "edgeMarginPx": 422.6875,
+            "requiresScale": false
+          },
+          "meta": {
+            "img": "2021_09_30_den_helder_462_rgb.png",
+            "predIndex": 0,
+            "species": "whiting",
+            "matched": false,
+            "iou": null,
+            "trueSpecies": null,
+            "trueW": null,
+            "occlusion": null
+          }
+        },
+        {
+          "id": "pred:2021_09_30_den_helder_462_rgb:1",
+          "entityId": "gt:2021_09_30_den_helder_462_rgb:3",
+          "observationType": "weight",
+          "evidenceSource": "regression",
+          "value": 108.89638871617002,
+          "unit": "g",
+          "method": "fdwe-logits-head-v2-2026-12-08",
+          "facts": {
+            "domainMatch": true,
+            "speciesInDomain": true,
+            "detectorScore": 0.8447265625,
+            "speciesProb": 0.9999097136029883,
+            "speciesAccepted": true,
+            "imageValid": true,
+            "bboxValid": true,
+            "sharpness": 101.52167446484826,
+            "edgeMarginPx": 125,
+            "requiresScale": false
+          },
+          "meta": {
+            "img": "2021_09_30_den_helder_462_rgb.png",
+            "predIndex": 1,
+            "species": "whiting",
+            "matched": true,
+            "iou": 0.9120493079633964,
+            "trueSpecies": "whiting",
+            "trueW": 180,
+            "occlusion": "00_00"
+          }
+        },
+        {
+          "id": "pred:2021_09_30_den_helder_462_rgb:2",
+          "entityId": "pred:2021_09_30_den_helder_462_rgb:2",
+          "observationType": "weight",
+          "evidenceSource": "regression",
+          "value": 51.28237799906602,
+          "unit": "g",
+          "method": "fdwe-logits-head-v2-2026-12-08",
+          "facts": {
+            "domainMatch": true,
+            "speciesInDomain": true,
+            "detectorScore": 0.84228515625,
+            "speciesProb": 0.9148265402209965,
+            "speciesAccepted": true,
+            "imageValid": true,
+            "bboxValid": true,
+            "sharpness": 101.52167446484826,
+            "edgeMarginPx": 93.625,
+            "requiresScale": false
+          },
+          "meta": {
+            "img": "2021_09_30_den_helder_462_rgb.png",
+            "predIndex": 2,
+            "species": "whiting",
+            "matched": false,
+            "iou": null,
+            "trueSpecies": null,
+            "trueW": null,
+            "occlusion": null
+          }
+        },
+        {
+          "id": "pred:2021_09_30_den_helder_462_rgb:3",
+          "entityId": "gt:2021_09_30_den_helder_462_rgb:1",
+          "observationType": "weight",
+          "evidenceSource": "regression",
+          "value": 63.04858370219299,
+          "unit": "g",
+          "method": "fdwe-logits-head-v2-2026-12-08",
+          "facts": {
+            "domainMatch": true,
+            "speciesInDomain": true,
+            "detectorScore": 0.78857421875,
+            "speciesProb": 0.9991736779104086,
+            "speciesAccepted": true,
+            "imageValid": true,
+            "bboxValid": true,
+            "sharpness": 101.52167446484826,
+            "edgeMarginPx": 89.75,
+            "requiresScale": false
+          },
+          "meta": {
+            "img": "2021_09_30_den_helder_462_rgb.png",
+            "predIndex": 3,
+            "species": "whiting",
+            "matched": true,
+            "iou": 0.9496859857485901,
+            "trueSpecies": "whiting",
+            "trueW": 88,
+            "occlusion": "00_00"
+          }
+        },
+        {
+          "id": "pred:2021_09_30_den_helder_462_rgb:4",
+          "entityId": "pred:2021_09_30_den_helder_462_rgb:4",
+          "observationType": "weight",
+          "evidenceSource": "regression",
+          "value": 23.741286793771433,
+          "unit": "g",
+          "method": "fdwe-logits-head-v2-2026-12-08",
+          "facts": {
+            "domainMatch": true,
+            "speciesInDomain": true,
+            "detectorScore": 0.5126953125,
+            "speciesProb": 0.7069150302028957,
+            "speciesAccepted": false,
+            "imageValid": true,
+            "bboxValid": true,
+            "sharpness": 101.52167446484826,
+            "edgeMarginPx": 199.0625,
+            "requiresScale": false
+          },
+          "meta": {
+            "img": "2021_09_30_den_helder_462_rgb.png",
+            "predIndex": 4,
+            "species": "grey_gurnard",
+            "matched": false,
+            "iou": null,
+            "trueSpecies": null,
+            "trueW": null,
+            "occlusion": null
+          }
+        }
+      ]
+    },
+    {
+      "imageId": "2021_09_30_den_helder_464_rgb.png",
+      "imagePath": "assets/fdwe/test-samples/2021_09_30_den_helder_464_rgb.jpg",
+      "width": 1280,
+      "height": 1280,
+      "observations": [
+        {
+          "id": "pred:2021_09_30_den_helder_464_rgb:0",
+          "entityId": "gt:2021_09_30_den_helder_464_rgb:3",
+          "observationType": "weight",
+          "evidenceSource": "regression",
+          "value": 178.74486323946394,
+          "unit": "g",
+          "method": "fdwe-logits-head-v2-2026-12-08",
+          "facts": {
+            "domainMatch": true,
+            "speciesInDomain": true,
+            "detectorScore": 0.92822265625,
+            "speciesProb": 0.5799797227952348,
+            "speciesAccepted": false,
+            "imageValid": true,
+            "bboxValid": true,
+            "sharpness": 101.7279528770432,
+            "edgeMarginPx": 134,
+            "requiresScale": false
+          },
+          "meta": {
+            "img": "2021_09_30_den_helder_464_rgb.png",
+            "predIndex": 0,
+            "species": "grey_gurnard",
+            "matched": true,
+            "iou": 0.5445803995406479,
+            "trueSpecies": "whiting",
+            "trueW": 125,
+            "occlusion": "00_00"
+          }
+        },
+        {
+          "id": "pred:2021_09_30_den_helder_464_rgb:1",
+          "entityId": "gt:2021_09_30_den_helder_464_rgb:1",
+          "observationType": "weight",
+          "evidenceSource": "regression",
+          "value": 77.02886696421535,
+          "unit": "g",
+          "method": "fdwe-logits-head-v2-2026-12-08",
+          "facts": {
+            "domainMatch": true,
+            "speciesInDomain": true,
+            "detectorScore": 0.7861328125,
+            "speciesProb": 0.9999814246880483,
+            "speciesAccepted": true,
+            "imageValid": true,
+            "bboxValid": true,
+            "sharpness": 101.7279528770432,
+            "edgeMarginPx": 100.75,
+            "requiresScale": false
+          },
+          "meta": {
+            "img": "2021_09_30_den_helder_464_rgb.png",
+            "predIndex": 1,
+            "species": "whiting",
+            "matched": true,
+            "iou": 0.9102093624518899,
+            "trueSpecies": "whiting",
+            "trueW": 99,
+            "occlusion": "00_00"
+          }
+        },
+        {
+          "id": "pred:2021_09_30_den_helder_464_rgb:2",
+          "entityId": "pred:2021_09_30_den_helder_464_rgb:2",
+          "observationType": "weight",
+          "evidenceSource": "regression",
+          "value": 46.87295237166156,
+          "unit": "g",
+          "method": "fdwe-logits-head-v2-2026-12-08",
+          "facts": {
+            "domainMatch": true,
+            "speciesInDomain": true,
+            "detectorScore": 0.43359375,
+            "speciesProb": 0.9968719434752017,
+            "speciesAccepted": true,
+            "imageValid": true,
+            "bboxValid": true,
+            "sharpness": 101.7279528770432,
+            "edgeMarginPx": 320.875,
+            "requiresScale": false
+          },
+          "meta": {
+            "img": "2021_09_30_den_helder_464_rgb.png",
+            "predIndex": 2,
+            "species": "whiting",
+            "matched": false,
+            "iou": null,
+            "trueSpecies": null,
+            "trueW": null,
+            "occlusion": null
+          }
+        },
+        {
+          "id": "pred:2021_09_30_den_helder_464_rgb:3",
+          "entityId": "pred:2021_09_30_den_helder_464_rgb:3",
+          "observationType": "weight",
+          "evidenceSource": "regression",
+          "value": 50.36209740866497,
+          "unit": "g",
+          "method": "fdwe-logits-head-v2-2026-12-08",
+          "facts": {
+            "domainMatch": true,
+            "speciesInDomain": true,
+            "detectorScore": 0.415771484375,
+            "speciesProb": 0.9957718974624553,
+            "speciesAccepted": true,
+            "imageValid": true,
+            "bboxValid": true,
+            "sharpness": 101.7279528770432,
+            "edgeMarginPx": 93.4375,
+            "requiresScale": false
+          },
+          "meta": {
+            "img": "2021_09_30_den_helder_464_rgb.png",
+            "predIndex": 3,
+            "species": "whiting",
+            "matched": false,
+            "iou": null,
+            "trueSpecies": null,
+            "trueW": null,
+            "occlusion": null
+          }
+        }
+      ]
+    },
+    {
+      "imageId": "2021_04_01_wageningen_1471_rgb.png",
+      "imagePath": "assets/fdwe/test-samples/2021_04_01_wageningen_1471_rgb.jpg",
+      "width": 1280,
+      "height": 1280,
+      "observations": [
+        {
+          "id": "pred:2021_04_01_wageningen_1471_rgb:0",
+          "entityId": "gt:2021_04_01_wageningen_1471_rgb:1",
+          "observationType": "weight",
+          "evidenceSource": "regression",
+          "value": 97.62229012463351,
+          "unit": "g",
+          "method": "fdwe-logits-head-v2-2026-12-08",
+          "facts": {
+            "domainMatch": true,
+            "speciesInDomain": true,
+            "detectorScore": 0.79296875,
+            "speciesProb": 0.999999891790499,
+            "speciesAccepted": true,
+            "imageValid": true,
+            "bboxValid": true,
+            "sharpness": 151.75161612756511,
+            "edgeMarginPx": 418.5,
+            "requiresScale": false
+          },
+          "meta": {
+            "img": "2021_04_01_wageningen_1471_rgb.png",
+            "predIndex": 0,
+            "species": "grey_gurnard",
+            "matched": true,
+            "iou": 0.9405802074461821,
+            "trueSpecies": "grey_gurnard",
+            "trueW": 93,
+            "occlusion": "00_00"
+          }
+        },
+        {
+          "id": "pred:2021_04_01_wageningen_1471_rgb:1",
+          "entityId": "gt:2021_04_01_wageningen_1471_rgb:2",
+          "observationType": "weight",
+          "evidenceSource": "regression",
+          "value": 69.95973752660723,
+          "unit": "g",
+          "method": "fdwe-logits-head-v2-2026-12-08",
+          "facts": {
+            "domainMatch": true,
+            "speciesInDomain": true,
+            "detectorScore": 0.662109375,
+            "speciesProb": 0.9999999992322164,
+            "speciesAccepted": true,
+            "imageValid": true,
+            "bboxValid": true,
+            "sharpness": 151.75161612756511,
+            "edgeMarginPx": 274,
+            "requiresScale": false
+          },
+          "meta": {
+            "img": "2021_04_01_wageningen_1471_rgb.png",
+            "predIndex": 1,
+            "species": "grey_gurnard",
+            "matched": true,
+            "iou": 0.7626646889386673,
+            "trueSpecies": "grey_gurnard",
+            "trueW": 65,
+            "occlusion": "00_00"
+          }
+        },
+        {
+          "id": "pred:2021_04_01_wageningen_1471_rgb:2",
+          "entityId": "gt:2021_04_01_wageningen_1471_rgb:0",
+          "observationType": "weight",
+          "evidenceSource": "regression",
+          "value": 96.38955403631606,
+          "unit": "g",
+          "method": "fdwe-logits-head-v2-2026-12-08",
+          "facts": {
+            "domainMatch": true,
+            "speciesInDomain": true,
+            "detectorScore": 0.283203125,
+            "speciesProb": 0.8122071365203996,
+            "speciesAccepted": true,
+            "imageValid": true,
+            "bboxValid": true,
+            "sharpness": 151.75161612756511,
+            "edgeMarginPx": 106.75,
+            "requiresScale": false
+          },
+          "meta": {
+            "img": "2021_04_01_wageningen_1471_rgb.png",
+            "predIndex": 2,
+            "species": "common_sole",
+            "matched": true,
+            "iou": 0.9424352961643492,
+            "trueSpecies": "common_sole",
+            "trueW": 100,
+            "occlusion": "00_00"
+          }
+        }
+      ]
+    },
+    {
+      "imageId": "2021_04_30_harlingen_105_rgb.png",
+      "imagePath": "assets/fdwe/test-samples/2021_04_30_harlingen_105_rgb.jpg",
+      "width": 1280,
+      "height": 1280,
+      "observations": [
+        {
+          "id": "pred:2021_04_30_harlingen_105_rgb:0",
+          "entityId": "gt:2021_04_30_harlingen_105_rgb:0",
+          "observationType": "weight",
+          "evidenceSource": "regression",
+          "value": 185.230915464084,
+          "unit": "g",
+          "method": "fdwe-logits-head-v2-2026-12-08",
+          "facts": {
+            "domainMatch": true,
+            "speciesInDomain": true,
+            "detectorScore": 0.89990234375,
+            "speciesProb": 0.999132077239156,
+            "speciesAccepted": true,
+            "imageValid": true,
+            "bboxValid": true,
+            "sharpness": 176.52550835796856,
+            "edgeMarginPx": -0.25,
+            "requiresScale": false
+          },
+          "meta": {
+            "img": "2021_04_30_harlingen_105_rgb.png",
+            "predIndex": 0,
+            "species": "starry_ray",
+            "matched": true,
+            "iou": 0.9148486554421483,
+            "trueSpecies": "starry_ray",
+            "trueW": 366,
+            "occlusion": "00_00"
+          }
+        },
+        {
+          "id": "pred:2021_04_30_harlingen_105_rgb:1",
+          "entityId": "gt:2021_04_30_harlingen_105_rgb:2",
+          "observationType": "weight",
+          "evidenceSource": "regression",
+          "value": 73.70390809754151,
+          "unit": "g",
+          "method": "fdwe-logits-head-v2-2026-12-08",
+          "facts": {
+            "domainMatch": true,
+            "speciesInDomain": true,
+            "detectorScore": 0.85693359375,
+            "speciesProb": 0.6574937725121829,
+            "speciesAccepted": false,
+            "imageValid": true,
+            "bboxValid": true,
+            "sharpness": 176.52550835796856,
+            "edgeMarginPx": 295.0625,
+            "requiresScale": false
+          },
+          "meta": {
+            "img": "2021_04_30_harlingen_105_rgb.png",
+            "predIndex": 1,
+            "species": "dab",
+            "matched": true,
+            "iou": 0.9454729656979062,
+            "trueSpecies": "dab",
+            "trueW": 39,
+            "occlusion": "00_00"
+          }
+        },
+        {
+          "id": "pred:2021_04_30_harlingen_105_rgb:2",
+          "entityId": "gt:2021_04_30_harlingen_105_rgb:1",
+          "observationType": "weight",
+          "evidenceSource": "regression",
+          "value": 51.01395454583113,
+          "unit": "g",
+          "method": "fdwe-logits-head-v2-2026-12-08",
+          "facts": {
+            "domainMatch": true,
+            "speciesInDomain": true,
+            "detectorScore": 0.7998046875,
+            "speciesProb": 0.739796426565982,
+            "speciesAccepted": false,
+            "imageValid": true,
+            "bboxValid": true,
+            "sharpness": 176.52550835796856,
+            "edgeMarginPx": 490.125,
+            "requiresScale": false
+          },
+          "meta": {
+            "img": "2021_04_30_harlingen_105_rgb.png",
+            "predIndex": 2,
+            "species": "dab",
+            "matched": true,
+            "iou": 0.7185835091899996,
+            "trueSpecies": "dab",
+            "trueW": 29,
+            "occlusion": "00_00"
+          }
+        }
+      ]
+    },
+    {
+      "imageId": "2021_09_30_den_helder_586_rgb.png",
+      "imagePath": "assets/fdwe/test-samples/2021_09_30_den_helder_586_rgb.jpg",
+      "width": 1280,
+      "height": 1280,
+      "observations": [
+        {
+          "id": "pred:2021_09_30_den_helder_586_rgb:0",
+          "entityId": "gt:2021_09_30_den_helder_586_rgb:2",
+          "observationType": "weight",
+          "evidenceSource": "regression",
+          "value": 64.15222539504819,
+          "unit": "g",
+          "method": "fdwe-logits-head-v2-2026-12-08",
+          "facts": {
+            "domainMatch": true,
+            "speciesInDomain": true,
+            "detectorScore": 0.955078125,
+            "speciesProb": 0.9999990329779856,
+            "speciesAccepted": true,
+            "imageValid": true,
+            "bboxValid": true,
+            "sharpness": 104.9442982499063,
+            "edgeMarginPx": 360.125,
+            "requiresScale": false
+          },
+          "meta": {
+            "img": "2021_09_30_den_helder_586_rgb.png",
+            "predIndex": 0,
+            "species": "dab",
+            "matched": true,
+            "iou": 0.9527479730558076,
+            "trueSpecies": "dab",
+            "trueW": 94,
+            "occlusion": "00_00"
+          }
+        },
+        {
+          "id": "pred:2021_09_30_den_helder_586_rgb:1",
+          "entityId": "gt:2021_09_30_den_helder_586_rgb:0",
+          "observationType": "weight",
+          "evidenceSource": "regression",
+          "value": 108.0328131296116,
+          "unit": "g",
+          "method": "fdwe-logits-head-v2-2026-12-08",
+          "facts": {
+            "domainMatch": true,
+            "speciesInDomain": true,
+            "detectorScore": 0.91162109375,
+            "speciesProb": 0.97920806657287,
+            "speciesAccepted": true,
+            "imageValid": true,
+            "bboxValid": true,
+            "sharpness": 104.9442982499063,
+            "edgeMarginPx": 54,
+            "requiresScale": false
+          },
+          "meta": {
+            "img": "2021_09_30_den_helder_586_rgb.png",
+            "predIndex": 1,
+            "species": "plaice",
+            "matched": true,
+            "iou": 0.9555609523112152,
+            "trueSpecies": "dab",
+            "trueW": 88,
+            "occlusion": "00_00"
+          }
+        },
+        {
+          "id": "pred:2021_09_30_den_helder_586_rgb:2",
+          "entityId": "gt:2021_09_30_den_helder_586_rgb:1",
+          "observationType": "weight",
+          "evidenceSource": "regression",
+          "value": 52.95920418854445,
+          "unit": "g",
+          "method": "fdwe-logits-head-v2-2026-12-08",
+          "facts": {
+            "domainMatch": true,
+            "speciesInDomain": true,
+            "detectorScore": 0.253662109375,
+            "speciesProb": 0.7954141482610569,
+            "speciesAccepted": false,
+            "imageValid": true,
+            "bboxValid": true,
+            "sharpness": 104.9442982499063,
+            "edgeMarginPx": 198.875,
+            "requiresScale": false
+          },
+          "meta": {
+            "img": "2021_09_30_den_helder_586_rgb.png",
+            "predIndex": 2,
+            "species": "plaice",
+            "matched": true,
+            "iou": 0.9220329421145065,
+            "trueSpecies": "dab",
+            "trueW": 81,
+            "occlusion": "31_60"
+          }
+        }
+      ]
+    },
+    {
+      "imageId": "2021_02_25_den_helder_1006_rgb.png",
+      "imagePath": "assets/fdwe/test-samples/2021_02_25_den_helder_1006_rgb.jpg",
+      "width": 1280,
+      "height": 1280,
+      "observations": [
+        {
+          "id": "pred:2021_02_25_den_helder_1006_rgb:0",
+          "entityId": "gt:2021_02_25_den_helder_1006_rgb:1",
+          "observationType": "weight",
+          "evidenceSource": "regression",
+          "value": 138.53615711671313,
+          "unit": "g",
+          "method": "fdwe-logits-head-v2-2026-12-08",
+          "facts": {
+            "domainMatch": true,
+            "speciesInDomain": true,
+            "detectorScore": 0.953125,
+            "speciesProb": 0.999367075257882,
+            "speciesAccepted": true,
+            "imageValid": true,
+            "bboxValid": true,
+            "sharpness": 189.98443300794213,
+            "edgeMarginPx": 304.5,
+            "requiresScale": false
+          },
+          "meta": {
+            "img": "2021_02_25_den_helder_1006_rgb.png",
+            "predIndex": 0,
+            "species": "plaice",
+            "matched": true,
+            "iou": 0.7225403934810843,
+            "trueSpecies": "plaice",
+            "trueW": 120,
+            "occlusion": "00_00"
+          }
+        },
+        {
+          "id": "pred:2021_02_25_den_helder_1006_rgb:1",
+          "entityId": "pred:2021_02_25_den_helder_1006_rgb:1",
+          "observationType": "weight",
+          "evidenceSource": "regression",
+          "value": 90.6760191854592,
+          "unit": "g",
+          "method": "fdwe-logits-head-v2-2026-12-08",
+          "facts": {
+            "domainMatch": true,
+            "speciesInDomain": true,
+            "detectorScore": 0.297119140625,
+            "speciesProb": 0.9988367361585616,
+            "speciesAccepted": true,
+            "imageValid": true,
+            "bboxValid": true,
+            "sharpness": 189.98443300794213,
+            "edgeMarginPx": 495.375,
+            "requiresScale": false
+          },
+          "meta": {
+            "img": "2021_02_25_den_helder_1006_rgb.png",
+            "predIndex": 1,
+            "species": "plaice",
+            "matched": false,
+            "iou": null,
+            "trueSpecies": null,
+            "trueW": null,
+            "occlusion": null
+          }
+        }
+      ]
+    },
+    {
+      "imageId": "2021_02_25_den_helder_1017_rgb.png",
+      "imagePath": "assets/fdwe/test-samples/2021_02_25_den_helder_1017_rgb.jpg",
+      "width": 1280,
+      "height": 1280,
+      "observations": [
+        {
+          "id": "pred:2021_02_25_den_helder_1017_rgb:0",
+          "entityId": "gt:2021_02_25_den_helder_1017_rgb:2",
+          "observationType": "weight",
+          "evidenceSource": "regression",
+          "value": 142.32933843636977,
+          "unit": "g",
+          "method": "fdwe-logits-head-v2-2026-12-08",
+          "facts": {
+            "domainMatch": true,
+            "speciesInDomain": true,
+            "detectorScore": 0.96044921875,
+            "speciesProb": 0.9600455890586833,
+            "speciesAccepted": true,
+            "imageValid": true,
+            "bboxValid": true,
+            "sharpness": 204.12780326962434,
+            "edgeMarginPx": 306,
+            "requiresScale": false
+          },
+          "meta": {
+            "img": "2021_02_25_den_helder_1017_rgb.png",
+            "predIndex": 0,
+            "species": "plaice",
+            "matched": true,
+            "iou": 0.9618298177481471,
+            "trueSpecies": "plaice",
+            "trueW": 138,
+            "occlusion": "00_00"
+          }
+        },
+        {
+          "id": "pred:2021_02_25_den_helder_1017_rgb:1",
+          "entityId": "gt:2021_02_25_den_helder_1017_rgb:1",
+          "observationType": "weight",
+          "evidenceSource": "regression",
+          "value": 85.65040147549956,
+          "unit": "g",
+          "method": "fdwe-logits-head-v2-2026-12-08",
+          "facts": {
+            "domainMatch": true,
+            "speciesInDomain": true,
+            "detectorScore": 0.89013671875,
+            "speciesProb": 0.9999928438521559,
+            "speciesAccepted": true,
+            "imageValid": true,
+            "bboxValid": true,
+            "sharpness": 204.12780326962434,
+            "edgeMarginPx": 118.25,
+            "requiresScale": false
+          },
+          "meta": {
+            "img": "2021_02_25_den_helder_1017_rgb.png",
+            "predIndex": 1,
+            "species": "plaice",
+            "matched": true,
+            "iou": 0.9660302150681899,
+            "trueSpecies": "plaice",
+            "trueW": 172,
+            "occlusion": "31_60"
+          }
+        }
+      ]
+    },
+    {
+      "imageId": "2021_02_25_den_helder_1135_rgb.png",
+      "imagePath": "assets/fdwe/test-samples/2021_02_25_den_helder_1135_rgb.jpg",
+      "width": 1280,
+      "height": 1280,
+      "observations": [
+        {
+          "id": "pred:2021_02_25_den_helder_1135_rgb:0",
+          "entityId": "gt:2021_02_25_den_helder_1135_rgb:2",
+          "observationType": "weight",
+          "evidenceSource": "regression",
+          "value": 164.07698274124712,
+          "unit": "g",
+          "method": "fdwe-logits-head-v2-2026-12-08",
+          "facts": {
+            "domainMatch": true,
+            "speciesInDomain": true,
+            "detectorScore": 0.94580078125,
+            "speciesProb": 0.9993476969631366,
+            "speciesAccepted": true,
+            "imageValid": true,
+            "bboxValid": true,
+            "sharpness": 215.52270491781235,
+            "edgeMarginPx": 336.75,
+            "requiresScale": false
+          },
+          "meta": {
+            "img": "2021_02_25_den_helder_1135_rgb.png",
+            "predIndex": 0,
+            "species": "plaice",
+            "matched": true,
+            "iou": 0.9738699189381803,
+            "trueSpecies": "plaice",
+            "trueW": 138,
+            "occlusion": "00_00"
+          }
+        },
+        {
+          "id": "pred:2021_02_25_den_helder_1135_rgb:1",
+          "entityId": "gt:2021_02_25_den_helder_1135_rgb:1",
+          "observationType": "weight",
+          "evidenceSource": "regression",
+          "value": 135.81701600902443,
+          "unit": "g",
+          "method": "fdwe-logits-head-v2-2026-12-08",
+          "facts": {
+            "domainMatch": true,
+            "speciesInDomain": true,
+            "detectorScore": 0.86181640625,
+            "speciesProb": 0.9994244546878717,
+            "speciesAccepted": true,
+            "imageValid": true,
+            "bboxValid": true,
+            "sharpness": 215.52270491781235,
+            "edgeMarginPx": 195.75,
+            "requiresScale": false
+          },
+          "meta": {
+            "img": "2021_02_25_den_helder_1135_rgb.png",
+            "predIndex": 1,
+            "species": "plaice",
+            "matched": true,
+            "iou": 0.979523473154515,
+            "trueSpecies": "plaice",
+            "trueW": 172,
+            "occlusion": "01_30"
+          }
+        }
+      ]
+    },
+    {
+      "imageId": "2021_02_25_den_helder_776_rgb.png",
+      "imagePath": "assets/fdwe/test-samples/2021_02_25_den_helder_776_rgb.jpg",
+      "width": 1280,
+      "height": 1280,
+      "observations": [
+        {
+          "id": "pred:2021_02_25_den_helder_776_rgb:0",
+          "entityId": "gt:2021_02_25_den_helder_776_rgb:0",
+          "observationType": "weight",
+          "evidenceSource": "regression",
+          "value": 103.73023904779947,
+          "unit": "g",
+          "method": "fdwe-logits-head-v2-2026-12-08",
+          "facts": {
+            "domainMatch": true,
+            "speciesInDomain": true,
+            "detectorScore": 0.9638671875,
+            "speciesProb": 0.9996190343582667,
+            "speciesAccepted": true,
+            "imageValid": true,
+            "bboxValid": true,
+            "sharpness": 186.65496856016517,
+            "edgeMarginPx": 217.25,
+            "requiresScale": false
+          },
+          "meta": {
+            "img": "2021_02_25_den_helder_776_rgb.png",
+            "predIndex": 0,
+            "species": "plaice",
+            "matched": true,
+            "iou": 0.9570757045549755,
+            "trueSpecies": "plaice",
+            "trueW": 91,
+            "occlusion": "00_00"
+          }
+        },
+        {
+          "id": "pred:2021_02_25_den_helder_776_rgb:1",
+          "entityId": "pred:2021_02_25_den_helder_776_rgb:1",
+          "observationType": "weight",
+          "evidenceSource": "regression",
+          "value": 109.87765338353883,
+          "unit": "g",
+          "method": "fdwe-logits-head-v2-2026-12-08",
+          "facts": {
+            "domainMatch": true,
+            "speciesInDomain": true,
+            "detectorScore": 0.533203125,
+            "speciesProb": 0.6830099701686614,
+            "speciesAccepted": false,
+            "imageValid": true,
+            "bboxValid": true,
+            "sharpness": 186.65496856016517,
+            "edgeMarginPx": 0.25,
+            "requiresScale": false
+          },
+          "meta": {
+            "img": "2021_02_25_den_helder_776_rgb.png",
+            "predIndex": 1,
+            "species": "plaice",
+            "matched": false,
+            "iou": null,
+            "trueSpecies": null,
+            "trueW": null,
+            "occlusion": null
+          }
+        }
+      ]
+    },
+    {
+      "imageId": "2021_02_25_den_helder_781_rgb.png",
+      "imagePath": "assets/fdwe/test-samples/2021_02_25_den_helder_781_rgb.jpg",
+      "width": 1280,
+      "height": 1280,
+      "observations": [
+        {
+          "id": "pred:2021_02_25_den_helder_781_rgb:0",
+          "entityId": "gt:2021_02_25_den_helder_781_rgb:0",
+          "observationType": "weight",
+          "evidenceSource": "regression",
+          "value": 85.74111371030209,
+          "unit": "g",
+          "method": "fdwe-logits-head-v2-2026-12-08",
+          "facts": {
+            "domainMatch": true,
+            "speciesInDomain": true,
+            "detectorScore": 0.962890625,
+            "speciesProb": 0.9999292266824087,
+            "speciesAccepted": true,
+            "imageValid": true,
+            "bboxValid": true,
+            "sharpness": 204.29905390733333,
+            "edgeMarginPx": 15.75,
+            "requiresScale": false
+          },
+          "meta": {
+            "img": "2021_02_25_den_helder_781_rgb.png",
+            "predIndex": 0,
+            "species": "plaice",
+            "matched": true,
+            "iou": 0.9504869648231303,
+            "trueSpecies": "plaice",
+            "trueW": 108,
+            "occlusion": "00_00"
+          }
+        },
+        {
+          "id": "pred:2021_02_25_den_helder_781_rgb:1",
+          "entityId": "pred:2021_02_25_den_helder_781_rgb:1",
+          "observationType": "weight",
+          "evidenceSource": "regression",
+          "value": 89.79003349589188,
+          "unit": "g",
+          "method": "fdwe-logits-head-v2-2026-12-08",
+          "facts": {
+            "domainMatch": true,
+            "speciesInDomain": true,
+            "detectorScore": 0.8095703125,
+            "speciesProb": 0.4356250361396968,
+            "speciesAccepted": false,
+            "imageValid": true,
+            "bboxValid": true,
+            "sharpness": 204.29905390733333,
+            "edgeMarginPx": 0,
+            "requiresScale": false
+          },
+          "meta": {
+            "img": "2021_02_25_den_helder_781_rgb.png",
+            "predIndex": 1,
+            "species": "common_sole",
+            "matched": false,
+            "iou": null,
+            "trueSpecies": null,
+            "trueW": null,
+            "occlusion": null
+          }
+        }
+      ]
+    },
+    {
+      "imageId": "2021_02_25_den_helder_791_rgb.png",
+      "imagePath": "assets/fdwe/test-samples/2021_02_25_den_helder_791_rgb.jpg",
+      "width": 1280,
+      "height": 1280,
+      "observations": [
+        {
+          "id": "pred:2021_02_25_den_helder_791_rgb:0",
+          "entityId": "gt:2021_02_25_den_helder_791_rgb:0",
+          "observationType": "weight",
+          "evidenceSource": "regression",
+          "value": 174.58509620341357,
+          "unit": "g",
+          "method": "fdwe-logits-head-v2-2026-12-08",
+          "facts": {
+            "domainMatch": true,
+            "speciesInDomain": true,
+            "detectorScore": 0.96533203125,
+            "speciesProb": 0.8806989862200845,
+            "speciesAccepted": true,
+            "imageValid": true,
+            "bboxValid": true,
+            "sharpness": 180.2182275383413,
+            "edgeMarginPx": 320.625,
+            "requiresScale": false
+          },
+          "meta": {
+            "img": "2021_02_25_den_helder_791_rgb.png",
+            "predIndex": 0,
+            "species": "plaice",
+            "matched": true,
+            "iou": 0.9639623014140174,
+            "trueSpecies": "plaice",
+            "trueW": 135,
+            "occlusion": "00_00"
+          }
+        },
+        {
+          "id": "pred:2021_02_25_den_helder_791_rgb:1",
+          "entityId": "pred:2021_02_25_den_helder_791_rgb:1",
+          "observationType": "weight",
+          "evidenceSource": "regression",
+          "value": 69.01322557927782,
+          "unit": "g",
+          "method": "fdwe-logits-head-v2-2026-12-08",
+          "facts": {
+            "domainMatch": true,
+            "speciesInDomain": true,
+            "detectorScore": 0.448974609375,
+            "speciesProb": 0.6713339394416973,
+            "speciesAccepted": false,
+            "imageValid": true,
+            "bboxValid": true,
+            "sharpness": 180.2182275383413,
+            "edgeMarginPx": -0.375,
+            "requiresScale": false
+          },
+          "meta": {
+            "img": "2021_02_25_den_helder_791_rgb.png",
+            "predIndex": 1,
+            "species": "common_sole",
+            "matched": false,
+            "iou": null,
+            "trueSpecies": null,
+            "trueW": null,
+            "occlusion": null
+          }
+        }
+      ]
+    }
+  ],
+  "note": "Representative test images only; not the full 99-image / 197-instance evaluation."
+}

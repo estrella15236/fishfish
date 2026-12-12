@@ -29,6 +29,7 @@
     minSpeciesProb: 0.8,
     minCompleteness: 0,
     minSharpness: 0,
+    minEdgeMarginPx: 0,
     requireScaleForLWR: true,
     requireLengthDefinitionMatch: true,
     requireLengthRange: true,
@@ -102,6 +103,9 @@
       const sharp = num(facts.sharpness);
       if (p.minSharpness > 0 && sharp == null) reject("sharpness_missing");
       else if (sharp != null && sharp < p.minSharpness) reject("sharpness_below_threshold", `${sharp}<${p.minSharpness}`);
+      const edge = num(facts.edgeMarginPx);
+      if (p.minEdgeMarginPx > 0 && edge == null) reject("edge_margin_missing");
+      else if (edge != null && edge < p.minEdgeMarginPx) reject("edge_margin_below_threshold", `${edge}<${p.minEdgeMarginPx}`);
       if (num(o.value) == null) reject("value_missing");
       return finish(o, status, reasons, source, type);
     }
