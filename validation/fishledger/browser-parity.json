@@ -24,13 +24,13 @@
         "accepted": 20,
         "correct": 16,
         "precision": 0.8,
-        "mae": 27.575539465993153
+        "mae": 27.57553946599316
       },
       "browser": {
         "accepted": 20,
         "correct": 16,
         "precision": 0.8,
-        "mae": 27.575539465993153
+        "mae": 27.57553946599316
       },
       "pass": true
     },
