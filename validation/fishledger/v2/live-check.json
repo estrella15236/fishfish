@@ -1,0 +1,65 @@
+{
+  "base": "https://estrella15236.github.io/fishfish/",
+  "fdwe": {
+    "buildId": "295817eabfbd",
+    "mode": "Precomputed replay",
+    "sample": "2021_02_25_den_helder_1148_rgb.png",
+    "refs": 5,
+    "accepted": 5,
+    "K": 2,
+    "records": 10
+  },
+  "fishvisOn": {
+    "det": 13,
+    "px": 13,
+    "tl": 13,
+    "lwr": 8
+  },
+  "fishvisOff": {
+    "det": 13,
+    "px": 13,
+    "tl": 0,
+    "lwr": 0
+  },
+  "griidc": {
+    "counts": [
+      11,
+      13,
+      11,
+      13,
+      17,
+      14,
+      13,
+      16,
+      12,
+      12,
+      12,
+      12,
+      11,
+      11,
+      11
+    ],
+    "median": 12,
+    "accepted": 15,
+    "unique": "rejected"
+  },
+  "ledger": {
+    "n": 78,
+    "status": {
+      "accepted": 72,
+      "rejected": 6
+    },
+    "scene": {
+      "FDWE": 10,
+      "FishVIS": 52,
+      "GRIIDC": 16
+    }
+  },
+  "redirect": {
+    "path": "/fishfish/index.html",
+    "search": "?x=1",
+    "hash": "#fdwe"
+  },
+  "errors": [],
+  "bad": []
+}

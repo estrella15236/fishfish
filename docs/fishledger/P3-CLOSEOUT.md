@@ -3,7 +3,7 @@
 生成：2026-12-12T16:56:33.002648+00:00
 代码：`fishledger/p3-release@638e2174bae91deba0ee471b91794ceb27b3c4e6`（dirty=False）
 构建 ID：`295817eabfbd`　策略：`fishledger-fdwe-policies-v1`　契约：`fishledger-contracts-v2`　证据：`fishledger-fishvis-v2`
-发布：**本地验收完成，线上待 2026-12-31 发布**（`validation/fishledger/v2/release.json`）。
+发布：**已于 2026-12-13 提前上线**（原计划 2026-12-31）；release/pages commit `870159a`，构建 `295817eabfbd`，回退点 `ec1b371`。线上核验通过，记录见 `validation/fishledger/v2/release.json` 与 `live-check.json`。
 
 ## 1　口径与版本
 
@@ -85,7 +85,7 @@
 - GRIIDC 库存不是逐帧真值；唯一计数因身份未解而拒绝。
 - 独立视频的缺口按研究限制处理，本轮不新增数据集。
 
-## 9　发布计划（2026-12-31）
+## 9　发布记录（2026-12-13 提前发布）
 
 1. 读取远端 main 与 Pages 实际发布源；以当时最新 main 建隔离发布候选，保留历史。
 2. 逐文件带入审核过的站点改动及静态依赖，核对同名差异；保留 `.nojekyll` 与旧深链接；正常快进或合并，禁止强推。
@@ -93,7 +93,12 @@
 4. 对发布内容重跑第 6 步；冻结标签 `fishledger-p3-20261231`；部署记录保存实际 Pages 提交、上个成功版本、时间与 URL。
 5. 无登录核验根入口、兼容入口、归档、上传、素材与清单；保存线上截图；失败时用上一成功发布内容回退。
 
-**当前线上核验项全部标注“待发布”。**
+**已上线**：<https://estrella15236.github.io/fishfish/>（commit `870159a`，Pages 构建 `295817eabfbd`）。
+
+- 根入口、`fishledger.html`、`archive/`、`upload.html`、`fishledger-app.js`、`fishledger-ledger.js`、精简清单与海报均 HTTP 200；`fishledger.html` 由 404 变为兼容入口，查询参数与片段保留。
+- FDWE 默认 1148：5 实称、5 接受、K=2；FishVIS 开尺度 13/13/13/8、关尺度 13/13/0/0；GRIIDC 15 帧中位 12、唯一计数 rejected；台账 78 条（10/52/16）。
+- 无页面错误、无失败资源请求；回退点 `ec1b371e442594bcd25ec18a00be93349e7a7bc4`。
+- 另存线上截图：`validation/fishledger/v2/screens/live-index.png`、`live-ledger.png`；机器可读结果：`validation/fishledger/v2/live-check.json`。
 
 ## 10　P4 准入
 
@@ -102,7 +107,7 @@
 - [x] 十类终端测试全通过。
 - [x] 真实失败案例已保留（#26、#35、#25/#28/#31、GRIIDC 唯一计数、ONNX 503）。
 - [x] 性能对比可重算（脚本 + 原始值）。
-- [ ] 固定 URL 与发布版本一致（**待 2026-12-31 发布**）。
+- [x] 固定 URL 与发布版本一致（build `295817eabfbd` @ `870159a`，2026-12-13 核验）。
 
 论文采用“公开数据历史回放与契约行为验证”的口径。P4 正文与正式图表只取 `validation/fishledger/v2/` 证据包。
 

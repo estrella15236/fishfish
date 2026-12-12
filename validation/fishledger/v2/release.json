@@ -1,16 +1,16 @@
 {
   "schemaVersion": "fishledger-release-v2",
-  "status": "local-acceptance-awaiting-release",
+  "status": "released",
   "targetDate": "2026-12-31",
   "url": "https://estrella15236.github.io/fishfish/",
   "source_commit": "638e2174bae91deba0ee471b91794ceb27b3c4e6",
   "source_dirty": false,
-  "evidence_commit": null,
-  "release_commit": null,
-  "pages_commit": null,
-  "previous_successful": null,
+  "evidence_commit": "870159a",
+  "release_commit": "870159a",
+  "pages_commit": "870159a",
+  "previous_successful": "ec1b371e442594bcd25ec18a00be93349e7a7bc4",
   "tag": "fishledger-p3-20261231",
-  "checkedAt": null,
-  "onlineChecks": "pending release day",
-  "note": "Local acceptance complete. Publish from the latest remote main on 2026-12-31; record the actual Pages commit, previous successful version, time and URL."
+  "checkedAt": "2026-12-12T16:58:40.312700+00:00",
+  "onlineChecks": "passed: index, fishledger.html, archive, upload, app/ledger JS, entry manifest and poster HTTP 200; build 295817eabfbd; FDWE 5 accepted/2 K; FishVIS 13/13/13/8 on, 13/13/0/0 off; GRIIDC 15 counts median 12 unique rejected; ledger 78 (10/52/16); no page errors or failed responses; query/hash preserved by fishledger.html",
+  "note": "Released early at the user request (2026-12-13), not on the original 2026-12-31 target. rollback point is ec1b371."
 }
