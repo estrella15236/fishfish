@@ -1,0 +1,1192 @@
+{
+  "schemaVersion": "fishledger-performance-v2",
+  "measuredAt": "2026-12-12T16:27:06.674Z",
+  "environment": {
+    "browser": "159.0.8154.58",
+    "viewport": "1600x1000",
+    "origin": "http://127.0.0.1:8037/fishfish/",
+    "device": "local headless Chrome"
+  },
+  "firstScreenPairs": [
+    {
+      "i": 0,
+      "order": [
+        "legacy-workbench.html",
+        "index.html"
+      ],
+      "runs": [
+        {
+          "target": "legacy-workbench.html",
+          "cold": {
+            "target": "legacy-workbench.html",
+            "loadMs": 6798,
+            "readyMs": 6832,
+            "fcp": 5036,
+            "domContentLoaded": 4647.300000000745,
+            "loadEvent": 6733.89999999851,
+            "resources": 21,
+            "resourceBytes": 1142751,
+            "slowest": [
+              {
+                "name": "",
+                "bytes": 0,
+                "ms": 4142
+              },
+              {
+                "name": "css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap",
+                "bytes": 1285,
+                "ms": 1350.5
+              },
+              {
+                "name": "upload-workbench.js",
+                "bytes": 105102,
+                "ms": 54.80000000074506
+              },
+              {
+                "name": "upload-infer.js",
+                "bytes": 112425,
+                "ms": 48.19999999925494
+              },
+              {
+                "name": "species-decision.js",
+                "bytes": 8102,
+                "ms": 47.80000000074506
+              },
+              {
+                "name": "capture-geometry.js",
+                "bytes": 5260,
+                "ms": 47.80000000074506
+              }
+            ],
+            "longTasks": [
+              57,
+              111,
+              112
+            ],
+            "failures": []
+          },
+          "warm": {
+            "target": "legacy-workbench.html",
+            "loadMs": 391,
+            "readyMs": 425,
+            "fcp": 400,
+            "domContentLoaded": 269.4000000022352,
+            "loadEvent": 379.80000000074506,
+            "resources": 22,
+            "resourceBytes": 0,
+            "slowest": [
+              {
+                "name": "griidc-scene.json",
+                "bytes": 0,
+                "ms": 0.6999999992549419
+              },
+              {
+                "name": "",
+                "bytes": 0,
+                "ms": 0
+              },
+              {
+                "name": "css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap",
+                "bytes": 0,
+                "ms": 0
+              },
+              {
+                "name": "lwr-data.js",
+                "bytes": 0,
+                "ms": 0
+              },
+              {
+                "name": "direct-weight-data.js",
+                "bytes": 0,
+                "ms": 0
+              },
+              {
+                "name": "fdwe-heads.js",
+                "bytes": 0,
+                "ms": 0
+              }
+            ],
+            "longTasks": [
+              72
+            ],
+            "failures": []
+          }
+        },
+        {
+          "target": "index.html",
+          "cold": {
+            "target": "index.html",
+            "loadMs": 104,
+            "readyMs": 695,
+            "fcp": 676,
+            "domContentLoaded": 92.80000000074506,
+            "loadEvent": 95.90000000223517,
+            "resources": 9,
+            "resourceBytes": 623434,
+            "slowest": [
+              {
+                "name": "fishledger-app.js",
+                "bytes": 46880,
+                "ms": 18.900000002235174
+              },
+              {
+                "name": "fishledger-ledger.js",
+                "bytes": 10421,
+                "ms": 16.299999997019768
+              },
+              {
+                "name": "fishledger-contracts.js",
+                "bytes": 17773,
+                "ms": 16.199999999254942
+              },
+              {
+                "name": "fishledger-policies.generated.js",
+                "bytes": 6072,
+                "ms": 14
+              },
+              {
+                "name": "griidc-poster.jpg",
+                "bytes": 180359,
+                "ms": 4.199999999254942
+              },
+              {
+                "name": "fdwe-index.json?v=f8be3766ff73",
+                "bytes": 4932,
+                "ms": 3.800000000745058
+              }
+            ],
+            "longTasks": [
+              132
+            ],
+            "failures": []
+          },
+          "warm": {
+            "target": "index.html",
+            "loadMs": 30,
+            "readyMs": 59,
+            "fcp": null,
+            "domContentLoaded": 18.599999997764826,
+            "loadEvent": 22.099999997764826,
+            "resources": 9,
+            "resourceBytes": 5997,
+            "slowest": [
+              {
+                "name": "entry-manifest.json",
+                "bytes": 5997,
+                "ms": 5.100000001490116
+              },
+              {
+                "name": "2021_02_25_den_helder_1148_rgb.json?v=f8be3766ff73",
+                "bytes": 0,
+                "ms": 1.300000000745058
+              },
+              {
+                "name": "fdwe-index.json?v=f8be3766ff73",
+                "bytes": 0,
+                "ms": 0.9000000022351742
+              },
+              {
+                "name": "fishledger-policies.generated.js",
+                "bytes": 0,
+                "ms": 0
+              },
+              {
+                "name": "fishledger-contracts.js",
+                "bytes": 0,
+                "ms": 0
+              },
+              {
+                "name": "fishledger-ledger.js",
+                "bytes": 0,
+                "ms": 0
+              }
+            ],
+            "longTasks": [],
+            "failures": []
+          }
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "order": [
+        "index.html",
+        "legacy-workbench.html"
+      ],
+      "runs": [
+        {
+          "target": "index.html",
+          "cold": {
+            "target": "index.html",
+            "loadMs": 103,
+            "readyMs": 316,
+            "fcp": 112,
+            "domContentLoaded": 91.80000000074506,
+            "loadEvent": 94.10000000149012,
+            "resources": 9,
+            "resourceBytes": 623434,
+            "slowest": [
+              {
+                "name": "fishledger-app.js",
+                "bytes": 46880,
+                "ms": 12.900000002235174
+              },
+              {
+                "name": "fishledger-contracts.js",
+                "bytes": 17773,
+                "ms": 12.699999999254942
+              },
+              {
+                "name": "fishledger-ledger.js",
+                "bytes": 10421,
+                "ms": 12.399999998509884
+              },
+              {
+                "name": "fishledger-policies.generated.js",
+                "bytes": 6072,
+                "ms": 10.900000002235174
+              },
+              {
+                "name": "griidc-poster.jpg",
+                "bytes": 180359,
+                "ms": 4.400000002235174
+              },
+              {
+                "name": "2021_02_25_den_helder_1148_rgb.jpg",
+                "bytes": 331014,
+                "ms": 3.800000000745058
+              }
+            ],
+            "longTasks": [
+              126
+            ],
+            "failures": []
+          },
+          "warm": {
+            "target": "index.html",
+            "loadMs": 36,
+            "readyMs": 74,
+            "fcp": null,
+            "domContentLoaded": 22.399999998509884,
+            "loadEvent": 26.099999997764826,
+            "resources": 9,
+            "resourceBytes": 5997,
+            "slowest": [
+              {
+                "name": "entry-manifest.json",
+                "bytes": 5997,
+                "ms": 10.600000001490116
+              },
+              {
+                "name": "fdwe-index.json?v=f8be3766ff73",
+                "bytes": 0,
+                "ms": 0.8000000007450581
+              },
+              {
+                "name": "2021_02_25_den_helder_1148_rgb.json?v=f8be3766ff73",
+                "bytes": 0,
+                "ms": 0.7000000029802322
+              },
+              {
+                "name": "fishledger-policies.generated.js",
+                "bytes": 0,
+                "ms": 0
+              },
+              {
+                "name": "fishledger-contracts.js",
+                "bytes": 0,
+                "ms": 0
+              },
+              {
+                "name": "fishledger-ledger.js",
+                "bytes": 0,
+                "ms": 0
+              }
+            ],
+            "longTasks": [],
+            "failures": []
+          }
+        },
+        {
+          "target": "legacy-workbench.html",
+          "cold": {
+            "target": "legacy-workbench.html",
+            "loadMs": 6199,
+            "readyMs": 6243,
+            "fcp": 4040,
+            "domContentLoaded": 4103.20000000298,
+            "loadEvent": 6187.800000000745,
+            "resources": 21,
+            "resourceBytes": 1142751,
+            "slowest": [
+              {
+                "name": "",
+                "bytes": 0,
+                "ms": 3710.60000000149
+              },
+              {
+                "name": "css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap",
+                "bytes": 1285,
+                "ms": 1205.4000000022352
+              },
+              {
+                "name": "upload-workbench.js",
+                "bytes": 105102,
+                "ms": 29.099999997764826
+              },
+              {
+                "name": "upload-infer.js",
+                "bytes": 112425,
+                "ms": 27.800000000745058
+              },
+              {
+                "name": "capture-geometry.js",
+                "bytes": 5260,
+                "ms": 26.199999999254942
+              },
+              {
+                "name": "entity-ledger.js",
+                "bytes": 7459,
+                "ms": 25.300000000745058
+              }
+            ],
+            "longTasks": [
+              55,
+              111,
+              62
+            ],
+            "failures": []
+          },
+          "warm": {
+            "target": "legacy-workbench.html",
+            "loadMs": 295,
+            "readyMs": 324,
+            "fcp": 232,
+            "domContentLoaded": 253.60000000149012,
+            "loadEvent": 287,
+            "resources": 22,
+            "resourceBytes": 0,
+            "slowest": [
+              {
+                "name": "griidc-scene.json",
+                "bytes": 0,
+                "ms": 0.8000000007450581
+              },
+              {
+                "name": "",
+                "bytes": 0,
+                "ms": 0
+              },
+              {
+                "name": "css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap",
+                "bytes": 0,
+                "ms": 0
+              },
+              {
+                "name": "lwr-data.js",
+                "bytes": 0,
+                "ms": 0
+              },
+              {
+                "name": "direct-weight-data.js",
+                "bytes": 0,
+                "ms": 0
+              },
+              {
+                "name": "fdwe-heads.js",
+                "bytes": 0,
+                "ms": 0
+              }
+            ],
+            "longTasks": [
+              65
+            ],
+            "failures": []
+          }
+        }
+      ]
+    },
+    {
+      "i": 2,
+      "order": [
+        "legacy-workbench.html",
+        "index.html"
+      ],
+      "runs": [
+        {
+          "target": "legacy-workbench.html",
+          "cold": {
+            "target": "legacy-workbench.html",
+            "loadMs": 5123,
+            "readyMs": 5182,
+            "fcp": 2584,
+            "domContentLoaded": 2656,
+            "loadEvent": 5112.699999999255,
+            "resources": 21,
+            "resourceBytes": 1142751,
+            "slowest": [
+              {
+                "name": "",
+                "bytes": 0,
+                "ms": 2233.89999999851
+              },
+              {
+                "name": "css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap",
+                "bytes": 1285,
+                "ms": 2208.699999999255
+              },
+              {
+                "name": "upload-workbench.js",
+                "bytes": 105102,
+                "ms": 32.100000001490116
+              },
+              {
+                "name": "upload-infer.js",
+                "bytes": 112425,
+                "ms": 31.800000000745058
+              },
+              {
+                "name": "capture-geometry.js",
+                "bytes": 5260,
+                "ms": 30.199999999254942
+              },
+              {
+                "name": "prediction-interval.js",
+                "bytes": 4649,
+                "ms": 28.100000001490116
+              }
+            ],
+            "longTasks": [
+              58,
+              114,
+              65
+            ],
+            "failures": []
+          },
+          "warm": {
+            "target": "legacy-workbench.html",
+            "loadMs": 389,
+            "readyMs": 423,
+            "fcp": 296,
+            "domContentLoaded": 322.19999999925494,
+            "loadEvent": 377.30000000074506,
+            "resources": 22,
+            "resourceBytes": 0,
+            "slowest": [
+              {
+                "name": "griidc-scene.json",
+                "bytes": 0,
+                "ms": 0.8000000007450581
+              },
+              {
+                "name": "",
+                "bytes": 0,
+                "ms": 0
+              },
+              {
+                "name": "css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap",
+                "bytes": 0,
+                "ms": 0
+              },
+              {
+                "name": "lwr-data.js",
+                "bytes": 0,
+                "ms": 0
+              },
+              {
+                "name": "direct-weight-data.js",
+                "bytes": 0,
+                "ms": 0
+              },
+              {
+                "name": "fdwe-heads.js",
+                "bytes": 0,
+                "ms": 0
+              }
+            ],
+            "longTasks": [
+              92
+            ],
+            "failures": []
+          }
+        },
+        {
+          "target": "index.html",
+          "cold": {
+            "target": "index.html",
+            "loadMs": 98,
+            "readyMs": 222,
+            "fcp": 96,
+            "domContentLoaded": 86.09999999776483,
+            "loadEvent": 90.19999999925494,
+            "resources": 9,
+            "resourceBytes": 623434,
+            "slowest": [
+              {
+                "name": "fishledger-app.js",
+                "bytes": 46880,
+                "ms": 14.300000000745058
+              },
+              {
+                "name": "fishledger-contracts.js",
+                "bytes": 17773,
+                "ms": 14.199999999254942
+              },
+              {
+                "name": "fishledger-ledger.js",
+                "bytes": 10421,
+                "ms": 13.800000000745058
+              },
+              {
+                "name": "fishledger-policies.generated.js",
+                "bytes": 6072,
+                "ms": 10.800000000745058
+              },
+              {
+                "name": "griidc-poster.jpg",
+                "bytes": 180359,
+                "ms": 6.600000001490116
+              },
+              {
+                "name": "fdwe-index.json?v=f8be3766ff73",
+                "bytes": 4932,
+                "ms": 5.699999999254942
+              }
+            ],
+            "longTasks": [],
+            "failures": []
+          },
+          "warm": {
+            "target": "index.html",
+            "loadMs": 30,
+            "readyMs": 68,
+            "fcp": 56,
+            "domContentLoaded": 17.400000002235174,
+            "loadEvent": 20.199999999254942,
+            "resources": 9,
+            "resourceBytes": 5997,
+            "slowest": [
+              {
+                "name": "entry-manifest.json",
+                "bytes": 5997,
+                "ms": 2.400000002235174
+              },
+              {
+                "name": "2021_02_25_den_helder_1148_rgb.jpg",
+                "bytes": 0,
+                "ms": 0.9000000022351742
+              },
+              {
+                "name": "fdwe-index.json?v=f8be3766ff73",
+                "bytes": 0,
+                "ms": 0.6999999992549419
+              },
+              {
+                "name": "2021_02_25_den_helder_1148_rgb.json?v=f8be3766ff73",
+                "bytes": 0,
+                "ms": 0.6999999992549419
+              },
+              {
+                "name": "fishledger-policies.generated.js",
+                "bytes": 0,
+                "ms": 0
+              },
+              {
+                "name": "fishledger-contracts.js",
+                "bytes": 0,
+                "ms": 0
+              }
+            ],
+            "longTasks": [],
+            "failures": []
+          }
+        }
+      ]
+    },
+    {
+      "i": 3,
+      "order": [
+        "index.html",
+        "legacy-workbench.html"
+      ],
+      "runs": [
+        {
+          "target": "index.html",
+          "cold": {
+            "target": "index.html",
+            "loadMs": 109,
+            "readyMs": 207,
+            "fcp": 108,
+            "domContentLoaded": 96,
+            "loadEvent": 98.09999999776483,
+            "resources": 9,
+            "resourceBytes": 623434,
+            "slowest": [
+              {
+                "name": "fishledger-ledger.js",
+                "bytes": 10421,
+                "ms": 17
+              },
+              {
+                "name": "fishledger-app.js",
+                "bytes": 46880,
+                "ms": 17
+              },
+              {
+                "name": "fishledger-contracts.js",
+                "bytes": 17773,
+                "ms": 16.800000000745058
+              },
+              {
+                "name": "fishledger-policies.generated.js",
+                "bytes": 6072,
+                "ms": 12.700000002980232
+              },
+              {
+                "name": "griidc-poster.jpg",
+                "bytes": 180359,
+                "ms": 5
+              },
+              {
+                "name": "fdwe-index.json?v=f8be3766ff73",
+                "bytes": 4932,
+                "ms": 4.600000001490116
+              }
+            ],
+            "longTasks": [],
+            "failures": []
+          },
+          "warm": {
+            "target": "index.html",
+            "loadMs": 48,
+            "readyMs": 89,
+            "fcp": 72,
+            "domContentLoaded": 33.5,
+            "loadEvent": 37.80000000074506,
+            "resources": 9,
+            "resourceBytes": 5997,
+            "slowest": [
+              {
+                "name": "entry-manifest.json",
+                "bytes": 5997,
+                "ms": 3.5
+              },
+              {
+                "name": "2021_02_25_den_helder_1148_rgb.jpg",
+                "bytes": 0,
+                "ms": 1.2999999970197678
+              },
+              {
+                "name": "fdwe-index.json?v=f8be3766ff73",
+                "bytes": 0,
+                "ms": 0.6999999992549419
+              },
+              {
+                "name": "2021_02_25_den_helder_1148_rgb.json?v=f8be3766ff73",
+                "bytes": 0,
+                "ms": 0.6999999992549419
+              },
+              {
+                "name": "fishledger-policies.generated.js",
+                "bytes": 0,
+                "ms": 0
+              },
+              {
+                "name": "fishledger-contracts.js",
+                "bytes": 0,
+                "ms": 0
+              }
+            ],
+            "longTasks": [],
+            "failures": []
+          }
+        },
+        {
+          "target": "legacy-workbench.html",
+          "cold": {
+            "target": "legacy-workbench.html",
+            "loadMs": 5095,
+            "readyMs": 5137,
+            "fcp": 3412,
+            "domContentLoaded": 3486.599999997765,
+            "loadEvent": 5088.29999999702,
+            "resources": 21,
+            "resourceBytes": 1142751,
+            "slowest": [
+              {
+                "name": "",
+                "bytes": 0,
+                "ms": 3009.099999997765
+              },
+              {
+                "name": "css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap",
+                "bytes": 1285,
+                "ms": 1481.5
+              },
+              {
+                "name": "upload-infer.js",
+                "bytes": 112425,
+                "ms": 32
+              },
+              {
+                "name": "upload-workbench.js",
+                "bytes": 105102,
+                "ms": 32
+              },
+              {
+                "name": "capture-geometry.js",
+                "bytes": 5260,
+                "ms": 31.199999999254942
+              },
+              {
+                "name": "entity-ledger.js",
+                "bytes": 7459,
+                "ms": 29.199999999254942
+              }
+            ],
+            "longTasks": [
+              68,
+              136,
+              70
+            ],
+            "failures": []
+          },
+          "warm": {
+            "target": "legacy-workbench.html",
+            "loadMs": 221,
+            "readyMs": 246,
+            "fcp": 156,
+            "domContentLoaded": 174.60000000149012,
+            "loadEvent": 214.5,
+            "resources": 22,
+            "resourceBytes": 0,
+            "slowest": [
+              {
+                "name": "griidc-scene.json",
+                "bytes": 0,
+                "ms": 0.6000000014901161
+              },
+              {
+                "name": "",
+                "bytes": 0,
+                "ms": 0
+              },
+              {
+                "name": "css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap",
+                "bytes": 0,
+                "ms": 0
+              },
+              {
+                "name": "lwr-data.js",
+                "bytes": 0,
+                "ms": 0
+              },
+              {
+                "name": "direct-weight-data.js",
+                "bytes": 0,
+                "ms": 0
+              },
+              {
+                "name": "fdwe-heads.js",
+                "bytes": 0,
+                "ms": 0
+              }
+            ],
+            "longTasks": [
+              67
+            ],
+            "failures": []
+          }
+        }
+      ]
+    },
+    {
+      "i": 4,
+      "order": [
+        "legacy-workbench.html",
+        "index.html"
+      ],
+      "runs": [
+        {
+          "target": "legacy-workbench.html",
+          "cold": {
+            "target": "legacy-workbench.html",
+            "loadMs": 6575,
+            "readyMs": 6618,
+            "fcp": 3172,
+            "domContentLoaded": 3226.5,
+            "loadEvent": 6561.300000000745,
+            "resources": 21,
+            "resourceBytes": 1142751,
+            "slowest": [
+              {
+                "name": "",
+                "bytes": 0,
+                "ms": 2840
+              },
+              {
+                "name": "css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap",
+                "bytes": 1285,
+                "ms": 1292.800000000745
+              },
+              {
+                "name": "upload-workbench.js",
+                "bytes": 105102,
+                "ms": 30.599999997764826
+              },
+              {
+                "name": "upload-infer.js",
+                "bytes": 112425,
+                "ms": 29.5
+              },
+              {
+                "name": "capture-geometry.js",
+                "bytes": 5260,
+                "ms": 28.199999999254942
+              },
+              {
+                "name": "entity-ledger.js",
+                "bytes": 7459,
+                "ms": 27.800000000745058
+              }
+            ],
+            "longTasks": [
+              55,
+              106,
+              58
+            ],
+            "failures": []
+          },
+          "warm": {
+            "target": "legacy-workbench.html",
+            "loadMs": 299,
+            "readyMs": 327,
+            "fcp": 224,
+            "domContentLoaded": 248.5,
+            "loadEvent": 289.70000000298023,
+            "resources": 22,
+            "resourceBytes": 0,
+            "slowest": [
+              {
+                "name": "griidc-scene.json",
+                "bytes": 0,
+                "ms": 1.5
+              },
+              {
+                "name": "",
+                "bytes": 0,
+                "ms": 0
+              },
+              {
+                "name": "css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap",
+                "bytes": 0,
+                "ms": 0
+              },
+              {
+                "name": "lwr-data.js",
+                "bytes": 0,
+                "ms": 0
+              },
+              {
+                "name": "direct-weight-data.js",
+                "bytes": 0,
+                "ms": 0
+              },
+              {
+                "name": "fdwe-heads.js",
+                "bytes": 0,
+                "ms": 0
+              }
+            ],
+            "longTasks": [
+              63
+            ],
+            "failures": []
+          }
+        },
+        {
+          "target": "index.html",
+          "cold": {
+            "target": "index.html",
+            "loadMs": 95,
+            "readyMs": 189,
+            "fcp": 96,
+            "domContentLoaded": 85.39999999850988,
+            "loadEvent": 87.69999999925494,
+            "resources": 9,
+            "resourceBytes": 623434,
+            "slowest": [
+              {
+                "name": "fishledger-app.js",
+                "bytes": 46880,
+                "ms": 14.300000000745058
+              },
+              {
+                "name": "fishledger-contracts.js",
+                "bytes": 17773,
+                "ms": 13.899999998509884
+              },
+              {
+                "name": "fishledger-ledger.js",
+                "bytes": 10421,
+                "ms": 13.699999999254942
+              },
+              {
+                "name": "fishledger-policies.generated.js",
+                "bytes": 6072,
+                "ms": 12
+              },
+              {
+                "name": "griidc-poster.jpg",
+                "bytes": 180359,
+                "ms": 5
+              },
+              {
+                "name": "fdwe-index.json?v=f8be3766ff73",
+                "bytes": 4932,
+                "ms": 4.599999997764826
+              }
+            ],
+            "longTasks": [],
+            "failures": []
+          },
+          "warm": {
+            "target": "index.html",
+            "loadMs": 30,
+            "readyMs": 71,
+            "fcp": 56,
+            "domContentLoaded": 16.299999997019768,
+            "loadEvent": 19.299999997019768,
+            "resources": 9,
+            "resourceBytes": 5997,
+            "slowest": [
+              {
+                "name": "entry-manifest.json",
+                "bytes": 5997,
+                "ms": 3
+              },
+              {
+                "name": "2021_02_25_den_helder_1148_rgb.jpg",
+                "bytes": 0,
+                "ms": 0.8000000007450581
+              },
+              {
+                "name": "fdwe-index.json?v=f8be3766ff73",
+                "bytes": 0,
+                "ms": 0.6000000014901161
+              },
+              {
+                "name": "2021_02_25_den_helder_1148_rgb.json?v=f8be3766ff73",
+                "bytes": 0,
+                "ms": 0.6000000014901161
+              },
+              {
+                "name": "fishledger-policies.generated.js",
+                "bytes": 0,
+                "ms": 0
+              },
+              {
+                "name": "fishledger-contracts.js",
+                "bytes": 0,
+                "ms": 0
+              }
+            ],
+            "longTasks": [],
+            "failures": []
+          }
+        }
+      ]
+    }
+  ],
+  "cachedActions": {
+    "policy": {
+      "raw": [
+        11.899999998509884,
+        16,
+        15.800000000745058,
+        23.5,
+        16.5,
+        15.799999997019768,
+        16.200000002980232,
+        16.699999999254942,
+        16.599999997764826,
+        16.800000000745058,
+        16.400000002235174,
+        17.099999997764826,
+        16.5,
+        15.400000002235174,
+        16.399999998509884,
+        16.699999999254942,
+        16.800000000745058,
+        16,
+        16.5,
+        16.699999999254942,
+        16.400000002235174,
+        16.299999997019768,
+        16.600000001490116,
+        16.300000000745058,
+        16.699999999254942,
+        16.600000001490116,
+        16.799999997019768,
+        16,
+        16.200000002980232,
+        17
+      ],
+      "n": 30,
+      "median": 16.5,
+      "min": 11.899999998509884,
+      "max": 23.5
+    },
+    "scale": {
+      "raw": [
+        223.90000000223517,
+        18.5,
+        57.100000001490116,
+        15.400000002235174,
+        16.099999997764826,
+        20.699999999254942,
+        11.600000001490116,
+        16.300000000745058,
+        16.699999999254942,
+        16.300000000745058,
+        16.399999998509884,
+        16.400000002235174,
+        16.599999997764826,
+        16.900000002235174,
+        16.299999997019768,
+        16.400000002235174,
+        16.699999999254942,
+        16.399999998509884,
+        15.600000001490116,
+        16.399999998509884,
+        16.300000000745058,
+        16.100000001490116,
+        16.599999997764826,
+        16.100000001490116,
+        16.800000000745058,
+        16.699999999254942,
+        16.699999999254942,
+        16.300000000745058,
+        16.100000001490116,
+        16.299999997019768
+      ],
+      "n": 30,
+      "median": 16.399999998509884,
+      "min": 11.600000001490116,
+      "max": 223.90000000223517
+    },
+    "ledger": {
+      "raw": [
+        16.899999998509884,
+        20,
+        16.200000002980232,
+        17.100000001490116,
+        16.800000000745058,
+        15.5,
+        16.5,
+        16.899999998509884,
+        15.300000000745058,
+        16.899999998509884,
+        27.400000002235174,
+        15,
+        22.5,
+        17.099999997764826,
+        15.300000000745058,
+        18.199999999254942,
+        15.600000001490116,
+        16.699999999254942,
+        15.899999998509884,
+        16.5,
+        16.300000000745058,
+        16.400000002235174,
+        15.799999997019768,
+        16.400000002235174,
+        15.899999998509884,
+        17,
+        15.5,
+        16.600000001490116,
+        15.599999997764826,
+        16.5
+      ],
+      "n": 30,
+      "median": 16.5,
+      "min": 15,
+      "max": 27.400000002235174
+    }
+  },
+  "heavy": {
+    "fdweImage": {
+      "modelInit": {
+        "detectInitMs": 5091,
+        "classifierInitMs": 748.1999999992549,
+        "status": {
+          "detector": true,
+          "fvDetector": false,
+          "detectorMode": "fishial",
+          "classifier": true,
+          "classifierError": null,
+          "modelError": null,
+          "classifierVersion": "fishial-cls-v9.2-fc",
+          "modelBundleVersion": "phase1-core-2026-12-10",
+          "executionProvider": "wasm/webgpu"
+        }
+      },
+      "image": {
+        "width": 900,
+        "height": 900,
+        "detections": 1,
+        "detectMs": 3516.60000000149,
+        "classifyMs": 744.8000000007451
+      },
+      "wallMs": 14308,
+      "errors": [],
+      "policyRecompute": {
+        "raw": [
+          8.600000001490116,
+          19.100000001490116,
+          16.299999997019768,
+          16.5,
+          16
+        ]
+      }
+    },
+    "fishvisUpload": {
+      "replayPrepMs": 133,
+      "runs": [
+        {
+          "i": 0,
+          "status": "整段完成：已发现 22 · 已确认 22 · 有效估重 15 · 实验性 0 · 待确认 7；处理 82/82 帧（2.0 fps）",
+          "entities": 22,
+          "completed": true
+        },
+        {
+          "i": 1,
+          "status": "整段完成：已发现 22 · 已确认 22 · 有效估重 15 · 实验性 0 · 待确认 7；处理 82/82 帧（2.0 fps）",
+          "entities": 22,
+          "completed": true
+        },
+        {
+          "i": 2,
+          "status": "整段完成：已发现 22 · 已确认 22 · 有效估重 15 · 实验性 0 · 待确认 7；处理 82/82 帧（2.0 fps）",
+          "entities": 22,
+          "completed": true
+        },
+        {
+          "i": 3,
+          "status": "整段完成：已发现 22 · 已确认 22 · 有效估重 15 · 实验性 0 · 待确认 7；处理 82/82 帧（2.0 fps）",
+          "entities": 22,
+          "completed": true
+        },
+        {
+          "i": 4,
+          "status": "整段完成：已发现 22 · 已确认 22 · 有效估重 15 · 实验性 0 · 待确认 7；处理 82/82 帧（2.0 fps）",
+          "entities": 22,
+          "completed": true
+        }
+      ],
+      "errors": []
+    }
+  },
+  "errors": [],
+  "cachedActions30": true
+}

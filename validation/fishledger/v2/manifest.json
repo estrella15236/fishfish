@@ -1,8 +1,8 @@
 {
   "schemaVersion": "fishledger-build-manifest-v2",
-  "generatedAt": "2026-12-12T16:12:43.970090+00:00",
-  "buildStartedAt": "2026-12-12T16:11:54.060614+00:00",
-  "buildSeconds": 49.9,
+  "generatedAt": "2026-12-12T16:23:30.915012+00:00",
+  "buildStartedAt": "2026-12-12T16:22:39.838060+00:00",
+  "buildSeconds": 51.1,
   "dataRoot": "D:/fishfish/validation-data",
   "capture": {
     "fdwe": {
@@ -68,63 +68,9 @@
   },
   "code": {
     "branch": "fishledger/p1",
-    "commit": "d1ea30b7360df020fbbb2e4aaf29bcb081fb6309",
-    "dirty": true,
-    "dirtyFiles": [
-      "M assets/demo-videos/capture-manifest.json",
-      " M assets/demo-videos/griidc-scene.json",
-      " M docs/fishledger/P1-STATUS.md",
-      " M docs/fishledger/P2-CORE.md",
-      " M fishledger-contracts.js",
-      " M fishledger.html",
-      " M index.html",
-      " M tools/fdwe_e2e_live.py",
-      " M tools/fishledger-contracts-results.json",
-      " M tools/fishledger-contracts.test.cjs",
-      " M tools/fishledger_fdwe_observations.py",
-      " M tools/fishledger_fdwe_policy_eval.cjs",
-      " M tools/fishledger_fdwe_record.py",
-      " M tools/fishledger_p1_report.py",
-      " M tools/fishledger_p2_report.py",
-      " M tools/fishledger_perf_p1.cjs",
-      " M tools/griidc_analysis_fast.py",
-      " M tools/home-underwater.test.cjs",
-      " M tools/phase1-browser-check.cjs",
-      " M tools/phase1-upload-check.cjs",
-      " M tools/phase2-run-41s.cjs",
-      " M tools/push_branch_via_github_api.py",
-      " M tools/stage2-r1.e2e.cjs",
-      " M upload.html",
-      " M validation/fishledger/fdwe-browser-cache.json",
-      " M validation/fishledger/fdwe-observations-test.json",
-      " M validation/fishledger/fdwe-observations-val.json",
-      " M validation/fishledger/fdwe-policy-curve.csv",
-      " M validation/fishledger/fdwe-policy-eval.json",
-      " M validation/fishledger/p1-summary.json",
-      " M validation/fishledger/p2-summary.json",
-      " M validation/fishledger/performance-p1.json",
-      " M validation/fishledger/records/2021_02_25_den_helder_1000_rgb.audited.csv",
-      " M validation/fishledger/records/2021_02_25_den_helder_1000_rgb.audited.json",
-      " M validation/fishledger/records/2021_02_25_den_helder_1000_rgb.observations.json",
-      " M validation/fishledger/records/2021_02_25_den_helder_1148_rgb.audited.csv",
-      " M validation/fishledger/records/2021_02_25_den_helder_1148_rgb.audited.json",
-      " M validation/fishledger/records/2021_02_25_den_helder_1148_rgb.observations.json",
-      "?? archive/",
-      "?? assets/demo-videos/griidc-poster.jpg",
-      "?? configs/fishledger-contracts.json",
-      "?? configs/fishledger-fishvis-v2.json",
-      "?? fishledger-app.js",
-      "?? fishledger-ledger.js",
-      "?? fishledger-policies.generated.js",
-      "?? legacy-workbench.html",
-      "?? tools/fishledger_build.py",
-      "?? tools/fishledger_fdwe_core.py",
-      "?? tools/fishledger_fishvis_v2.py",
-      "?? tools/fishledger_gen_policies.py",
-      "?? tools/fishledger_griidc_v2.py",
-      "?? tools/griidc_counts_core.py",
-      "?? validation/fishledger/v2/"
-    ],
+    "commit": "a38e98ca782170c07a196b57c511a58816f66669",
+    "dirty": false,
+    "dirtyFiles": [],
     "note": "Final evidence is regenerated from a clean candidate commit; this build records the working tree."
   },
   "generatedCode": {
@@ -328,7 +274,7 @@
     {
       "role": "output",
       "path": "validation/fishledger/v2/griidc-counts-v2.json",
-      "sha256": "79d8d231cdbe345611239fb93eece09f5e39f052432de55ef0dccef11b5a5275",
+      "sha256": "4cf79019fa630594b92fd42905155081fe57684e4af041da25a2a8e4a681eb85",
       "bytes": 74908
     },
     {
@@ -340,19 +286,19 @@
     {
       "role": "output",
       "path": "docs/fishledger/P1-STATUS.md",
-      "sha256": "bd40324be6af6d2a1709e75abb242cd3f857556c884b471f108221169a651390",
+      "sha256": "b7a647b5f929bc75ea39309d8ea1d573a67e16badc015f68feb13de4dfb348d7",
       "bytes": 3948
     },
     {
       "role": "output",
       "path": "docs/fishledger/P2-CORE.md",
-      "sha256": "0a94075dab0f574ff668343f04ec9a12e8e1ccf4ae918aeb3df67e353e039afd",
+      "sha256": "88227b11c9ab495be364479b4ca03db734142ed211d046ec96e94e81c3464edf",
       "bytes": 4449
     },
     {
       "role": "output",
       "path": "validation/fishledger/v2/entry-manifest.json",
-      "sha256": "9fc4c076030da94019c9539348575de827924ba07ca28124ee2aac05aaef5218",
+      "sha256": "4db7ec4fc3b1159cd7678fdd17b9bb694c5bc1cda36f2a40e04213bb1925b210",
       "bytes": 5697
     },
     {
@@ -497,9 +443,9 @@
         "D:\\fishfish\\claude-track\\site\\tools\\fishledger_griidc_v2.py"
       ],
       "exit": 0,
-      "stdout": "{\n \"counts\": [\n  11,\n  13,\n  11,\n  13,\n  17,\n  14,\n  13,\n  16,\n  12,\n  12,\n  12,\n  12,\n  11,\n  11,\n  11\n ],\n \"median\": 12.0,\n \"tracks\": 144,\n \"tracksGe2\": 30,\n \"elapsedSec\": 27.19\n}",
+      "stdout": "{\n \"counts\": [\n  11,\n  13,\n  11,\n  13,\n  17,\n  14,\n  13,\n  16,\n  12,\n  12,\n  12,\n  12,\n  11,\n  11,\n  11\n ],\n \"median\": 12.0,\n \"tracks\": 144,\n \"tracksGe2\": 30,\n \"elapsedSec\": 28.19\n}",
       "stderr": ""
     }
   ],
-  "buildId": "5c83d66db933"
+  "buildId": "f8be3766ff73"
 }

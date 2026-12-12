@@ -1,8 +1,8 @@
 {
   "schema_version": "fishledger-record-v2",
-  "snapshot_id": "fdwe-0c6df114",
+  "snapshot_id": "fdwe-922427ca",
   "run_id": "fdwe-selected-2021_02_25_den_helder_1148_rgb.png",
-  "exported_at": "2026-12-12T16:17:14.071Z",
+  "exported_at": "2026-12-12T16:24:03.817Z",
   "mode": "cached",
   "policy": {
     "id": "fdwe_strict",
@@ -21,7 +21,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fdwe-selected-2021_02_25_den_helder_1148_rgb.png",
-      "snapshot_id": "fdwe-0c6df114",
+      "snapshot_id": "fdwe-922427ca",
       "scene": "FDWE",
       "observation_id": "ref:gt:2021_02_25_den_helder_1148_rgb:0",
       "entity_id": "gt:2021_02_25_den_helder_1148_rgb:0",
@@ -43,7 +43,7 @@
         355.99936
       ],
       "evidence_ref": null,
-      "mode": "cached",
+      "mode": "cached_observation_policy_evaluation",
       "method": null,
       "method_version": null,
       "model_ids": [],
@@ -88,7 +88,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fdwe-selected-2021_02_25_den_helder_1148_rgb.png",
-      "snapshot_id": "fdwe-0c6df114",
+      "snapshot_id": "fdwe-922427ca",
       "scene": "FDWE",
       "observation_id": "ref:gt:2021_02_25_den_helder_1148_rgb:1",
       "entity_id": "gt:2021_02_25_den_helder_1148_rgb:1",
@@ -110,7 +110,7 @@
         362.99904
       ],
       "evidence_ref": null,
-      "mode": "cached",
+      "mode": "cached_observation_policy_evaluation",
       "method": null,
       "method_version": null,
       "model_ids": [],
@@ -155,7 +155,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fdwe-selected-2021_02_25_den_helder_1148_rgb.png",
-      "snapshot_id": "fdwe-0c6df114",
+      "snapshot_id": "fdwe-922427ca",
       "scene": "FDWE",
       "observation_id": "ref:gt:2021_02_25_den_helder_1148_rgb:2",
       "entity_id": "gt:2021_02_25_den_helder_1148_rgb:2",
@@ -177,7 +177,7 @@
         568.99968
       ],
       "evidence_ref": null,
-      "mode": "cached",
+      "mode": "cached_observation_policy_evaluation",
       "method": null,
       "method_version": null,
       "model_ids": [],
@@ -222,7 +222,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fdwe-selected-2021_02_25_den_helder_1148_rgb.png",
-      "snapshot_id": "fdwe-0c6df114",
+      "snapshot_id": "fdwe-922427ca",
       "scene": "FDWE",
       "observation_id": "ref:gt:2021_02_25_den_helder_1148_rgb:3",
       "entity_id": "gt:2021_02_25_den_helder_1148_rgb:3",
@@ -244,7 +244,7 @@
         676
       ],
       "evidence_ref": null,
-      "mode": "cached",
+      "mode": "cached_observation_policy_evaluation",
       "method": null,
       "method_version": null,
       "model_ids": [],
@@ -289,7 +289,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fdwe-selected-2021_02_25_den_helder_1148_rgb.png",
-      "snapshot_id": "fdwe-0c6df114",
+      "snapshot_id": "fdwe-922427ca",
       "scene": "FDWE",
       "observation_id": "ref:gt:2021_02_25_den_helder_1148_rgb:4",
       "entity_id": "gt:2021_02_25_den_helder_1148_rgb:4",
@@ -311,7 +311,7 @@
         845.0003200000001
       ],
       "evidence_ref": null,
-      "mode": "cached",
+      "mode": "cached_observation_policy_evaluation",
       "method": null,
       "method_version": null,
       "model_ids": [],
@@ -356,7 +356,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fdwe-selected-2021_02_25_den_helder_1148_rgb.png",
-      "snapshot_id": "fdwe-0c6df114",
+      "snapshot_id": "fdwe-922427ca",
       "scene": "FDWE",
       "observation_id": "pred:2021_02_25_den_helder_1148_rgb:0",
       "entity_id": "gt:2021_02_25_den_helder_1148_rgb:4",
@@ -378,7 +378,7 @@
         841.625
       ],
       "evidence_ref": "validation/fdwe-e2e-live-test-conf025.json#2021_02_25_den_helder_1148_rgb.png/pred/0",
-      "mode": "cached",
+      "mode": "cached_observation_policy_evaluation",
       "method": "fdwe-logits-head-v2-2026-12-08",
       "method_version": "fdwe-logits-head-v2-2026-12-08",
       "model_ids": [
@@ -469,7 +469,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fdwe-selected-2021_02_25_den_helder_1148_rgb.png",
-      "snapshot_id": "fdwe-0c6df114",
+      "snapshot_id": "fdwe-922427ca",
       "scene": "FDWE",
       "observation_id": "pred:2021_02_25_den_helder_1148_rgb:1",
       "entity_id": "gt:2021_02_25_den_helder_1148_rgb:3",
@@ -491,7 +491,7 @@
         674.25
       ],
       "evidence_ref": "validation/fdwe-e2e-live-test-conf025.json#2021_02_25_den_helder_1148_rgb.png/pred/1",
-      "mode": "cached",
+      "mode": "cached_observation_policy_evaluation",
       "method": "fdwe-logits-head-v2-2026-12-08",
       "method_version": "fdwe-logits-head-v2-2026-12-08",
       "model_ids": [
@@ -582,7 +582,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fdwe-selected-2021_02_25_den_helder_1148_rgb.png",
-      "snapshot_id": "fdwe-0c6df114",
+      "snapshot_id": "fdwe-922427ca",
       "scene": "FDWE",
       "observation_id": "pred:2021_02_25_den_helder_1148_rgb:2",
       "entity_id": "pred:2021_02_25_den_helder_1148_rgb:2",
@@ -604,7 +604,7 @@
         213.75
       ],
       "evidence_ref": "validation/fdwe-e2e-live-test-conf025.json#2021_02_25_den_helder_1148_rgb.png/pred/2",
-      "mode": "cached",
+      "mode": "cached_observation_policy_evaluation",
       "method": "fdwe-logits-head-v2-2026-12-08",
       "method_version": "fdwe-logits-head-v2-2026-12-08",
       "model_ids": [
@@ -689,7 +689,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fdwe-selected-2021_02_25_den_helder_1148_rgb.png",
-      "snapshot_id": "fdwe-0c6df114",
+      "snapshot_id": "fdwe-922427ca",
       "scene": "FDWE",
       "observation_id": "pred:2021_02_25_den_helder_1148_rgb:3",
       "entity_id": "pred:2021_02_25_den_helder_1148_rgb:3",
@@ -711,7 +711,7 @@
         564.625
       ],
       "evidence_ref": "validation/fdwe-e2e-live-test-conf025.json#2021_02_25_den_helder_1148_rgb.png/pred/3",
-      "mode": "cached",
+      "mode": "cached_observation_policy_evaluation",
       "method": "fdwe-logits-head-v2-2026-12-08",
       "method_version": "fdwe-logits-head-v2-2026-12-08",
       "model_ids": [
@@ -797,7 +797,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fdwe-selected-2021_02_25_den_helder_1148_rgb.png",
-      "snapshot_id": "fdwe-0c6df114",
+      "snapshot_id": "fdwe-922427ca",
       "scene": "FDWE",
       "observation_id": "pred:2021_02_25_den_helder_1148_rgb:4",
       "entity_id": "pred:2021_02_25_den_helder_1148_rgb:4",
@@ -819,7 +819,7 @@
         360.65625
       ],
       "evidence_ref": "validation/fdwe-e2e-live-test-conf025.json#2021_02_25_den_helder_1148_rgb.png/pred/4",
-      "mode": "cached",
+      "mode": "cached_observation_policy_evaluation",
       "method": "fdwe-logits-head-v2-2026-12-08",
       "method_version": "fdwe-logits-head-v2-2026-12-08",
       "model_ids": [
