@@ -1,0 +1,92 @@
+{
+  "schemaVersion": "fishledger-fishvis-v2",
+  "dataset": "FishVIS v1.02",
+  "generatedAt": "2026-12-12",
+  "source": {
+    "observationsCsv": "D:/fishfish/runs/stage2_r1/fishvis/observations.csv",
+    "sha256": "556caecfec0492827bd7a2867caab336b6d673802e1be646bd988860b9d7aac9",
+    "selection": {
+      "rows": 1507,
+      "selected": 1065,
+      "batches": [
+        "batch_01",
+        "batch_02",
+        "batch_03"
+      ],
+      "run": "run_01",
+      "splits": [
+        "train",
+        "val"
+      ],
+      "lengthType": "TL"
+    }
+  },
+  "lengthModel": {
+    "id": "fishvis-length-l0-2026-12-10",
+    "type": "fixed_ratio",
+    "mmPerFeretPx": 1.573971825003355,
+    "definition": "TL_mm = feret_px * mm_per_feret_px",
+    "calibrationId": "fishvis-fixed-view-v102-rectified-2026-12-10",
+    "calibrationKind": "fixed-view",
+    "note": "Fixed-view single-scale model on rectified FishVIS. It is not a cross-camera scale model; a different camera/zoom requires re-validation."
+  },
+  "weightFormula": "W_g = a * (TL_mm / 10) ** b",
+  "species": {
+    "Gadus morhua": {
+      "commonName": "Atlantic cod",
+      "a": 0.00676,
+      "b": 3.08,
+      "lengthType": "TL",
+      "lengthUnit": "mm",
+      "minMm": 190.0,
+      "maxMm": 658.0,
+      "minInclusive": true,
+      "maxInclusive": true,
+      "n": 113,
+      "coefficientSource": "FishBase Bayesian length-weight, Ref 93245",
+      "rangeSource": "FishVIS run_01 batch_01-03 train/val TL observed range (project application condition)"
+    },
+    "Melanogrammus aeglefinus": {
+      "commonName": "Haddock",
+      "a": 0.00661,
+      "b": 3.08,
+      "lengthType": "TL",
+      "lengthUnit": "mm",
+      "minMm": 222.0,
+      "maxMm": 325.0,
+      "minInclusive": true,
+      "maxInclusive": true,
+      "n": 108,
+      "coefficientSource": "FishBase Bayesian length-weight, Ref 93245",
+      "rangeSource": "FishVIS run_01 batch_01-03 train/val TL observed range (project application condition)"
+    }
+  },
+  "evaluationOnly": {
+    "note": "Reference TL and truth species come from the FishVIS XML and are used only for retrieval/evaluation.",
+    "video": {
+      "path": "D:\\fishfish\\validation-data\\fishvis\\phase2\\fishvis-b04-760-1087.webm",
+      "sha256": "6a3d9072139eb76fe821d1189db284f05b45ecbdd7963f2bcf9b055a8c2af10f",
+      "byteSize": 15201570,
+      "width": 678,
+      "height": 542,
+      "fps": 8.0,
+      "sourceFrameStart": 760,
+      "sourceFrameEnd": 1087,
+      "frames": 328,
+      "durationSec": 41.0,
+      "timeToSourceFrame": "sourceFrame = 760 + round(t * 8.0)"
+    },
+    "annotations": {
+      "path": "D:\\fishfish\\validation-data\\fishvis\\phase2\\annotations-760-1087.json",
+      "sha256": "291cb80fd519d1f72b384b98be1124d2fc617cea4a234362acd61763ac4e4da1",
+      "member": "rectified/20231213-batch_04-run_01-no_occlusion/annotations.xml",
+      "memberSha256": "b6cb3d48b764aae7faa7da362d30e3b88f9d3fdf9047100aa922f7af25e9c247",
+      "lengthMeaning": "Total length (mm)",
+      "weightInformation": "No"
+    }
+  },
+  "oldV1": {
+    "keptAt": "lwr-data.js",
+    "note": "v1 historical values remain for Stage 2A reproduction."
+  }
+}

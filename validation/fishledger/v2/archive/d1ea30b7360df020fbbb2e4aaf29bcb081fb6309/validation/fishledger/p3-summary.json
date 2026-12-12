@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "fishledger-p3-summary-v1",
+  "generatedAt": "2026-12-12T13:34:41.050181+00:00",
+  "codeVersion": {
+    "branch": "fishledger/p1",
+    "commit": "eab5ab7953455294e6b6cb2a2dd2737a48b5d341",
+    "dirty": true
+  },
+  "page": "fishledger.html",
+  "views": [
+    "FDWE measured",
+    "FishVIS LWR contract",
+    "GRIIDC detected-only",
+    "Audit Ledger"
+  ],
+  "uiChecks": {
+    "passed": 12,
+    "total": 12,
+    "allPassed": true
+  },
+  "firstScreen": {
+    "domContentLoaded": 70.39999999850988,
+    "load": 316.69999999925494,
+    "resources": 8
+  },
+  "p1OldFirstScreenWallMs": 5157,
+  "exports": {
+    "json": "fishledger-fdwe-ledger.json",
+    "csv": "fishledger-fdwe-ledger.csv",
+    "consistency": "U10/U11 pass"
+  },
+  "screenshots": [
+    "validation/fishledger/fishledger-fdwe.png",
+    "validation/fishledger/fishledger-fishvis-on.png",
+    "validation/fishledger/fishledger-fishvis-off.png",
+    "validation/fishledger/fishledger-griidc.png",
+    "validation/fishledger/fishledger-ledger.png"
+  ],
+  "limits": [
+    "The FDWE view uses a 12-image representative cache, not the full 99-image / 197-instance test.",
+    "FishVIS weights are LWR estimates; scale-off invalidates them while preserving detections.",
+    "GRIIDC has an inventory reference, not per-frame truth; unique count is rejected without identity resolution.",
+    "No live inference is triggered by the three-view page; it is a cached-observation policy replay.",
+    "The old homepage still contains legacy scenes, but the FishLedger entry is separate."
+  ],
+  "next": [
+    "Paper: Fig.3 screenshots, Table 1, related-work comparison.",
+    "Freeze code on 2026-12-31; only blocking fixes after.",
+    "Final independent check on a clean browser and deployed URL."
+  ]
+}

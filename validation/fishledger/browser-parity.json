@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "fishledger-browser-parity-v1",
+  "samples": 12,
+  "comparisons": [
+    {
+      "policy": "fdwe_baseline",
+      "offline": {
+        "accepted": 26,
+        "correct": 17,
+        "precision": 0.6538461538461539,
+        "mae": 26.24414538253153
+      },
+      "browser": {
+        "accepted": 26,
+        "correct": 17,
+        "precision": 0.6538461538461539,
+        "mae": 26.24414538253153
+      },
+      "pass": true
+    },
+    {
+      "policy": "fdwe_lenient",
+      "offline": {
+        "accepted": 20,
+        "correct": 16,
+        "precision": 0.8,
+        "mae": 27.57553946599316
+      },
+      "browser": {
+        "accepted": 20,
+        "correct": 16,
+        "precision": 0.8,
+        "mae": 27.57553946599316
+      },
+      "pass": true
+    },
+    {
+      "policy": "fdwe_moderate",
+      "offline": {
+        "accepted": 9,
+        "correct": 9,
+        "precision": 1,
+        "mae": 29.892945403217773
+      },
+      "browser": {
+        "accepted": 9,
+        "correct": 9,
+        "precision": 1,
+        "mae": 29.892945403217773
+      },
+      "pass": true
+    },
+    {
+      "policy": "fdwe_strict",
+      "offline": {
+        "accepted": 4,
+        "correct": 4,
+        "precision": 1,
+        "mae": 13.548791877300246
+      },
+      "browser": {
+        "accepted": 4,
+        "correct": 4,
+        "precision": 1,
+        "mae": 13.548791877300246
+      },
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "allPassed": true
+}

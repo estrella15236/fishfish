@@ -1,0 +1,567 @@
+{
+  "version": "fishledger-contracts-v2",
+  "policyVersion": "fishledger-fdwe-policies-v1",
+  "cases": [
+    {
+      "id": "C01 measured reference survives rejected regression",
+      "pass": true,
+      "observed": {
+        "total": 2,
+        "accepted": 1,
+        "rejected": 1,
+        "unavailable": 0,
+        "measuredAccepted": 1,
+        "regressionAccepted": 0,
+        "lwrAccepted": 0,
+        "detectionAccepted": 0,
+        "uniqueEntities": 1,
+        "acceptedUniqueEntities": 1,
+        "bySource": {
+          "measured": 1
+        },
+        "byType": {
+          "weight": 1
+        },
+        "rejectedReasons": {
+          "species_below_threshold": 1,
+          "species_not_accepted": 1
+        }
+      }
+    },
+    {
+      "id": "C02 FDWE baseline keeps both measured and estimated",
+      "pass": true,
+      "observed": {
+        "total": 2,
+        "accepted": 2,
+        "rejected": 0,
+        "unavailable": 0,
+        "measuredAccepted": 1,
+        "regressionAccepted": 1,
+        "lwrAccepted": 0,
+        "detectionAccepted": 0,
+        "uniqueEntities": 1,
+        "acceptedUniqueEntities": 1,
+        "bySource": {
+          "measured": 1,
+          "regression": 1
+        },
+        "byType": {
+          "weight": 2
+        },
+        "rejectedReasons": {}
+      }
+    },
+    {
+      "id": "C03 removing scale invalidates absolute length and LWR weight, keeps detection",
+      "pass": true,
+      "observed": {
+        "total": 4,
+        "accepted": 2,
+        "rejected": 2,
+        "unavailable": 0,
+        "measuredAccepted": 0,
+        "regressionAccepted": 0,
+        "lwrAccepted": 0,
+        "detectionAccepted": 2,
+        "uniqueEntities": 1,
+        "acceptedUniqueEntities": 1,
+        "bySource": {
+          "detection": 2
+        },
+        "byType": {
+          "count": 1,
+          "length": 1
+        },
+        "rejectedReasons": {
+          "scale_missing": 2,
+          "dependency_rejected": 1
+        }
+      }
+    },
+    {
+      "id": "C04 restoring scale recovers LWR result",
+      "pass": true,
+      "observed": {
+        "total": 4,
+        "accepted": 4,
+        "rejected": 0,
+        "unavailable": 0,
+        "measuredAccepted": 0,
+        "regressionAccepted": 1,
+        "lwrAccepted": 1,
+        "detectionAccepted": 2,
+        "uniqueEntities": 1,
+        "acceptedUniqueEntities": 1,
+        "bySource": {
+          "detection": 2,
+          "regression": 1,
+          "LWR": 1
+        },
+        "byType": {
+          "count": 1,
+          "length": 2,
+          "weight": 1
+        },
+        "rejectedReasons": {}
+      }
+    },
+    {
+      "id": "C05 species condition invalidates species-dependent estimate",
+      "pass": true,
+      "observed": {
+        "total": 2,
+        "accepted": 1,
+        "rejected": 1,
+        "unavailable": 0,
+        "measuredAccepted": 1,
+        "regressionAccepted": 0,
+        "lwrAccepted": 0,
+        "detectionAccepted": 0,
+        "uniqueEntities": 1,
+        "acceptedUniqueEntities": 1,
+        "bySource": {
+          "measured": 1
+        },
+        "byType": {
+          "weight": 1
+        },
+        "rejectedReasons": {
+          "species_out_of_domain": 1
+        }
+      }
+    },
+    {
+      "id": "C06 strict quality policy rejects lower-score estimate; baseline accepts",
+      "pass": true,
+      "observed": {
+        "baseline": {
+          "total": 2,
+          "accepted": 2,
+          "rejected": 0,
+          "unavailable": 0,
+          "measuredAccepted": 1,
+          "regressionAccepted": 1,
+          "lwrAccepted": 0,
+          "detectionAccepted": 0,
+          "uniqueEntities": 1,
+          "acceptedUniqueEntities": 1,
+          "bySource": {
+            "measured": 1,
+            "regression": 1
+          },
+          "byType": {
+            "weight": 2
+          },
+          "rejectedReasons": {}
+        },
+        "strict": {
+          "total": 2,
+          "accepted": 1,
+          "rejected": 1,
+          "unavailable": 0,
+          "measuredAccepted": 1,
+          "regressionAccepted": 0,
+          "lwrAccepted": 0,
+          "detectionAccepted": 0,
+          "uniqueEntities": 1,
+          "acceptedUniqueEntities": 1,
+          "bySource": {
+            "measured": 1
+          },
+          "byType": {
+            "weight": 1
+          },
+          "rejectedReasons": {
+            "detector_below_threshold": 1,
+            "species_below_threshold": 1,
+            "sharpness_below_threshold": 1,
+            "edge_margin_below_threshold": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "C07 rejected estimate keeps null effective value and reason",
+      "pass": true,
+      "observed": {
+        "id": "est",
+        "entityId": "fish-1",
+        "referenceId": "gt:1",
+        "observationType": "weight",
+        "evidenceSource": "regression",
+        "value": 135,
+        "unit": "g",
+        "method": "fdwe-logits-head-v2",
+        "facts": {
+          "domainMatch": true,
+          "speciesInDomain": true,
+          "detectorScore": 0.9,
+          "edgeMarginPx": 100,
+          "speciesProb": 0.95,
+          "speciesAccepted": true,
+          "imageValid": false,
+          "bboxValid": true,
+          "requiresScale": false,
+          "completeness": null,
+          "sharpness": 40,
+          "methodKnown": true
+        },
+        "meta": {
+          "matched": true,
+          "species": "plaice",
+          "trueSpecies": "plaice",
+          "trueW": 120,
+          "referenceId": "gt:1"
+        },
+        "dependsOn": [],
+        "validityStatus": "rejected",
+        "status": "rejected",
+        "reasons": [
+          {
+            "code": "image_invalid"
+          }
+        ],
+        "evidenceClass": "estimated",
+        "effectiveValue": null,
+        "contractChecks": [
+          {
+            "key": "methodKnown",
+            "ok": true
+          },
+          {
+            "key": "domainMatch",
+            "ok": true
+          },
+          {
+            "key": "speciesInDomain",
+            "ok": true
+          },
+          {
+            "key": "detectorScore",
+            "ok": true,
+            "value": 0.9
+          },
+          {
+            "key": "speciesProb",
+            "ok": true,
+            "value": 0.95
+          },
+          {
+            "key": "speciesAccepted",
+            "ok": true
+          },
+          {
+            "key": "imageValid",
+            "ok": false
+          },
+          {
+            "key": "bboxValid",
+            "ok": true
+          },
+          {
+            "key": "sharpness",
+            "ok": true,
+            "value": 40
+          },
+          {
+            "key": "edgeMarginPx",
+            "ok": true,
+            "value": 100
+          },
+          {
+            "key": "value",
+            "ok": true,
+            "value": 135
+          }
+        ]
+      }
+    },
+    {
+      "id": "C08 duplicate observation key is rejected and not counted twice",
+      "pass": true,
+      "observed": {
+        "total": 2,
+        "accepted": 1,
+        "rejected": 1,
+        "unavailable": 0,
+        "measuredAccepted": 0,
+        "regressionAccepted": 1,
+        "lwrAccepted": 0,
+        "detectionAccepted": 0,
+        "uniqueEntities": 1,
+        "acceptedUniqueEntities": 1,
+        "bySource": {
+          "regression": 1
+        },
+        "byType": {
+          "weight": 1
+        },
+        "rejectedReasons": {
+          "duplicate_observation": 1
+        }
+      }
+    },
+    {
+      "id": "C09 unique count needs identity resolution",
+      "pass": true,
+      "observed": {
+        "total": 1,
+        "accepted": 0,
+        "rejected": 1,
+        "unavailable": 0,
+        "measuredAccepted": 0,
+        "regressionAccepted": 0,
+        "lwrAccepted": 0,
+        "detectionAccepted": 0,
+        "uniqueEntities": 1,
+        "acceptedUniqueEntities": 0,
+        "bySource": {},
+        "byType": {},
+        "rejectedReasons": {
+          "identity_unresolved": 1
+        }
+      }
+    },
+    {
+      "id": "C10 deterministic policy evaluation",
+      "pass": true,
+      "observed": {
+        "total": 2,
+        "accepted": 1,
+        "rejected": 1,
+        "unavailable": 0,
+        "measuredAccepted": 1,
+        "regressionAccepted": 0,
+        "lwrAccepted": 0,
+        "detectionAccepted": 0,
+        "uniqueEntities": 1,
+        "acceptedUniqueEntities": 1,
+        "bySource": {
+          "measured": 1
+        },
+        "byType": {
+          "weight": 1
+        },
+        "rejectedReasons": {
+          "sharpness_below_threshold": 1
+        }
+      }
+    },
+    {
+      "id": "C11 dependency rejection propagates to dependent estimate",
+      "pass": true,
+      "observed": {
+        "total": 4,
+        "accepted": 1,
+        "rejected": 3,
+        "unavailable": 0,
+        "measuredAccepted": 0,
+        "regressionAccepted": 0,
+        "lwrAccepted": 0,
+        "detectionAccepted": 1,
+        "uniqueEntities": 1,
+        "acceptedUniqueEntities": 1,
+        "bySource": {
+          "detection": 1
+        },
+        "byType": {
+          "count": 1
+        },
+        "rejectedReasons": {
+          "bbox_invalid": 1,
+          "dependency_rejected": 2
+        }
+      }
+    },
+    {
+      "id": "C12 string policy ids and tree-built objects give the frozen test counts",
+      "pass": true,
+      "observed": {
+        "byString": {
+          "fdwe_baseline": 120,
+          "fdwe_lenient": 93,
+          "fdwe_moderate": 57,
+          "fdwe_strict": 39
+        },
+        "byObject": {
+          "fdwe_baseline": 120,
+          "fdwe_lenient": 93,
+          "fdwe_moderate": 57,
+          "fdwe_strict": 39
+        }
+      }
+    },
+    {
+      "id": "C13 missing required facts are explicit evidence gaps",
+      "pass": true,
+      "observed": [
+        "method_evidence_missing",
+        "requires_scale_flag_missing",
+        "domain_fact_missing",
+        "species_domain_fact_missing",
+        "detector_score_missing",
+        "species_prob_missing",
+        "species_accept_fact_missing",
+        "image_valid_fact_missing",
+        "bbox_valid_fact_missing",
+        "sharpness_missing",
+        "edge_margin_missing"
+      ]
+    },
+    {
+      "id": "C14 completeness is explicitly not evaluated by the frozen policies",
+      "pass": true,
+      "observed": {
+        "total": 2,
+        "accepted": 2,
+        "rejected": 0,
+        "unavailable": 0,
+        "measuredAccepted": 1,
+        "regressionAccepted": 1,
+        "lwrAccepted": 0,
+        "detectionAccepted": 0,
+        "uniqueEntities": 1,
+        "acceptedUniqueEntities": 1,
+        "bySource": {
+          "measured": 1,
+          "regression": 1
+        },
+        "byType": {
+          "weight": 2
+        },
+        "rejectedReasons": {}
+      }
+    },
+    {
+      "id": "C15 unknown method is rejected",
+      "pass": true,
+      "observed": {
+        "total": 2,
+        "accepted": 1,
+        "rejected": 1,
+        "unavailable": 0,
+        "measuredAccepted": 1,
+        "regressionAccepted": 0,
+        "lwrAccepted": 0,
+        "detectionAccepted": 0,
+        "uniqueEntities": 1,
+        "acceptedUniqueEntities": 1,
+        "bySource": {
+          "measured": 1
+        },
+        "byType": {
+          "weight": 1
+        },
+        "rejectedReasons": {
+          "unknown_method": 1
+        }
+      }
+    },
+    {
+      "id": "C16 unknown policy id throws",
+      "pass": true,
+      "observed": "threw"
+    },
+    {
+      "id": "C17 non-finite numeric fact is rejected",
+      "pass": true,
+      "observed": {
+        "total": 2,
+        "accepted": 1,
+        "rejected": 1,
+        "unavailable": 0,
+        "measuredAccepted": 1,
+        "regressionAccepted": 0,
+        "lwrAccepted": 0,
+        "detectionAccepted": 0,
+        "uniqueEntities": 1,
+        "acceptedUniqueEntities": 1,
+        "bySource": {
+          "measured": 1
+        },
+        "byType": {
+          "weight": 1
+        },
+        "rejectedReasons": {
+          "invalid_detector_score": 1
+        }
+      }
+    },
+    {
+      "id": "C18 duplicate observation id is rejected and dependencies use the first",
+      "pass": true,
+      "observed": {
+        "total": 5,
+        "accepted": 4,
+        "rejected": 1,
+        "unavailable": 0,
+        "measuredAccepted": 0,
+        "regressionAccepted": 1,
+        "lwrAccepted": 1,
+        "detectionAccepted": 2,
+        "uniqueEntities": 1,
+        "acceptedUniqueEntities": 1,
+        "bySource": {
+          "detection": 2,
+          "regression": 1,
+          "LWR": 1
+        },
+        "byType": {
+          "count": 1,
+          "length": 2,
+          "weight": 1
+        },
+        "rejectedReasons": {
+          "duplicate_observation_id": 1,
+          "duplicate_observation": 1
+        }
+      }
+    },
+    {
+      "id": "C19 fdweMetrics returns K and the auxiliary matched set",
+      "pass": true,
+      "observed": {
+        "acceptedN": 10,
+        "matchedN": 2,
+        "K": 2,
+        "weightCorrectN": 2,
+        "weightCorrectMaeG": 22.623056283970428,
+        "weightCorrectMape": 0.168339544288495,
+        "weightMatchedIncludingWrongSpeciesN": 2,
+        "weightMatchedIncludingWrongSpeciesMaeG": 22.623056283970428,
+        "weightMatchedIncludingWrongSpeciesMape": 0.168339544288495,
+        "acceptedUnmatched": 8,
+        "acceptedWrongSpecies": 0
+      }
+    },
+    {
+      "id": "C20 measured reference is valid even under strict and with no quality facts",
+      "pass": true,
+      "observed": {
+        "total": 2,
+        "accepted": 1,
+        "rejected": 1,
+        "unavailable": 0,
+        "measuredAccepted": 1,
+        "regressionAccepted": 0,
+        "lwrAccepted": 0,
+        "detectionAccepted": 0,
+        "uniqueEntities": 1,
+        "acceptedUniqueEntities": 1,
+        "bySource": {
+          "measured": 1
+        },
+        "byType": {
+          "weight": 1
+        },
+        "rejectedReasons": {
+          "species_below_threshold": 1,
+          "sharpness_below_threshold": 1,
+          "edge_margin_below_threshold": 1
+        }
+      }
+    }
+  ],
+  "allPassed": true
+}

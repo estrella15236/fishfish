@@ -1,0 +1,1232 @@
+{
+  "schemaVersion": "fishledger-fdwe-policy-eval-v1",
+  "dataset": "FDWE",
+  "policyConfig": "configs/fishledger-fdwe-policies.json",
+  "testDisclosure": "The test split was inspected during P1; this is a frozen replay, not a fresh blinded test.",
+  "val": [
+    {
+      "policy": {
+        "id": "fdwe_baseline",
+        "label": "Baseline (no extra quality gate)",
+        "targetPrecision": null,
+        "thresholds": {
+          "detectorScore": 0.25,
+          "speciesProb": 0.8,
+          "edgeMarginPx": 0,
+          "sharpness": 0
+        }
+      },
+      "split": "val",
+      "N": 424,
+      "predictions": 296,
+      "accepted": 265,
+      "acceptedMatched": 235,
+      "acceptedCorrect": 230,
+      "acceptedPrecision": 0.8679245283018868,
+      "coverageCorrect": 0.5424528301886793,
+      "coverageAcceptedMatched": 0.5542452830188679,
+      "falseAccepts": 35,
+      "acceptedUnmatched": 30,
+      "acceptedWrongSpecies": 5,
+      "weightMaeG": 33.08143295386632,
+      "weightMape": 0.18970853973357016,
+      "weightN": 235,
+      "weightCorrectMaeG": 32.90648433230505,
+      "weightCorrectMape": 0.18907899728053057,
+      "weightCorrectN": 230,
+      "rejected": 31,
+      "rejectionReasons": {
+        "species_below_threshold": 25,
+        "species_not_accepted": 25,
+        "edge_margin_below_threshold": 7
+      },
+      "byTrueSpecies": {
+        "plaice": {
+          "true": 123,
+          "acceptedCorrect": 116,
+          "acceptedAny": 117,
+          "rejected": 6
+        },
+        "brill": {
+          "true": 5,
+          "acceptedCorrect": 2,
+          "acceptedAny": 4,
+          "rejected": 1
+        },
+        "common_sole": {
+          "true": 18,
+          "acceptedCorrect": 16,
+          "acceptedAny": 16,
+          "rejected": 2
+        },
+        "turbot": {
+          "true": 25,
+          "acceptedCorrect": 23,
+          "acceptedAny": 24,
+          "rejected": 1
+        },
+        "grey_gurnard": {
+          "true": 31,
+          "acceptedCorrect": 31,
+          "acceptedAny": 31,
+          "rejected": 0
+        },
+        "dab": {
+          "true": 15,
+          "acceptedCorrect": 13,
+          "acceptedAny": 14,
+          "rejected": 1
+        },
+        "starry_ray": {
+          "true": 9,
+          "acceptedCorrect": 9,
+          "acceptedAny": 9,
+          "rejected": 0
+        },
+        "lesser_spotted_dogfish": {
+          "true": 4,
+          "acceptedCorrect": 4,
+          "acceptedAny": 4,
+          "rejected": 0
+        },
+        "whiting": {
+          "true": 18,
+          "acceptedCorrect": 16,
+          "acceptedAny": 16,
+          "rejected": 2
+        }
+      },
+      "byOcclusion": {
+        "00_00": {
+          "true": 193,
+          "acceptedCorrect": 183,
+          "acceptedAny": 186,
+          "rejected": 7
+        },
+        "31_60": {
+          "true": 22,
+          "acceptedCorrect": 19,
+          "acceptedAny": 20,
+          "rejected": 2
+        },
+        "01_30": {
+          "true": 31,
+          "acceptedCorrect": 26,
+          "acceptedAny": 27,
+          "rejected": 4
+        },
+        "61_90": {
+          "true": 2,
+          "acceptedCorrect": 2,
+          "acceptedAny": 2,
+          "rejected": 0
+        }
+      },
+      "audit": {
+        "version": "fishledger-contracts-v1",
+        "policy": {
+          "id": "fdwe_baseline",
+          "name": "Default evidence policy"
+        },
+        "summary": {
+          "total": 296,
+          "accepted": 265,
+          "rejected": 31,
+          "unavailable": 0,
+          "measuredAccepted": 0,
+          "regressionAccepted": 265,
+          "lwrAccepted": 0,
+          "detectionAccepted": 0,
+          "uniqueEntities": 296,
+          "acceptedUniqueEntities": 265,
+          "bySource": {
+            "regression": 265
+          },
+          "byType": {
+            "weight": 265
+          },
+          "rejectedReasons": {
+            "species_below_threshold": 25,
+            "species_not_accepted": 25,
+            "edge_margin_below_threshold": 7
+          }
+        }
+      }
+    },
+    {
+      "policy": {
+        "id": "fdwe_lenient",
+        "label": "Lenient (val target ~90%)",
+        "targetPrecision": 0.9,
+        "thresholds": {
+          "detectorScore": 0.55810546875,
+          "speciesProb": 0.8194112541919853,
+          "edgeMarginPx": 0,
+          "sharpness": 100.6315278295314
+        }
+      },
+      "split": "val",
+      "N": 424,
+      "predictions": 296,
+      "accepted": 214,
+      "acceptedMatched": 199,
+      "acceptedCorrect": 195,
+      "acceptedPrecision": 0.9112149532710281,
+      "coverageCorrect": 0.45990566037735847,
+      "coverageAcceptedMatched": 0.4693396226415094,
+      "falseAccepts": 19,
+      "acceptedUnmatched": 15,
+      "acceptedWrongSpecies": 4,
+      "weightMaeG": 32.34717358730133,
+      "weightMape": 0.18848548330030457,
+      "weightN": 199,
+      "weightCorrectMaeG": 32.087115171108884,
+      "weightCorrectMape": 0.18882437982881536,
+      "weightCorrectN": 195,
+      "rejected": 82,
+      "rejectionReasons": {
+        "species_below_threshold": 30,
+        "species_not_accepted": 25,
+        "detector_below_threshold": 30,
+        "edge_margin_below_threshold": 7,
+        "sharpness_below_threshold": 30
+      },
+      "byTrueSpecies": {
+        "plaice": {
+          "true": 123,
+          "acceptedCorrect": 106,
+          "acceptedAny": 106,
+          "rejected": 17
+        },
+        "brill": {
+          "true": 5,
+          "acceptedCorrect": 1,
+          "acceptedAny": 3,
+          "rejected": 2
+        },
+        "common_sole": {
+          "true": 18,
+          "acceptedCorrect": 10,
+          "acceptedAny": 10,
+          "rejected": 8
+        },
+        "turbot": {
+          "true": 25,
+          "acceptedCorrect": 22,
+          "acceptedAny": 23,
+          "rejected": 2
+        },
+        "grey_gurnard": {
+          "true": 31,
+          "acceptedCorrect": 27,
+          "acceptedAny": 27,
+          "rejected": 4
+        },
+        "dab": {
+          "true": 15,
+          "acceptedCorrect": 13,
+          "acceptedAny": 14,
+          "rejected": 1
+        },
+        "starry_ray": {
+          "true": 9,
+          "acceptedCorrect": 7,
+          "acceptedAny": 7,
+          "rejected": 2
+        },
+        "lesser_spotted_dogfish": {
+          "true": 4,
+          "acceptedCorrect": 0,
+          "acceptedAny": 0,
+          "rejected": 4
+        },
+        "whiting": {
+          "true": 18,
+          "acceptedCorrect": 9,
+          "acceptedAny": 9,
+          "rejected": 9
+        }
+      },
+      "byOcclusion": {
+        "00_00": {
+          "true": 193,
+          "acceptedCorrect": 157,
+          "acceptedAny": 159,
+          "rejected": 34
+        },
+        "31_60": {
+          "true": 22,
+          "acceptedCorrect": 14,
+          "acceptedAny": 15,
+          "rejected": 7
+        },
+        "01_30": {
+          "true": 31,
+          "acceptedCorrect": 24,
+          "acceptedAny": 25,
+          "rejected": 6
+        },
+        "61_90": {
+          "true": 2,
+          "acceptedCorrect": 0,
+          "acceptedAny": 0,
+          "rejected": 2
+        }
+      },
+      "audit": {
+        "version": "fishledger-contracts-v1",
+        "policy": {
+          "id": "fdwe_lenient",
+          "name": "Default evidence policy"
+        },
+        "summary": {
+          "total": 296,
+          "accepted": 214,
+          "rejected": 82,
+          "unavailable": 0,
+          "measuredAccepted": 0,
+          "regressionAccepted": 214,
+          "lwrAccepted": 0,
+          "detectionAccepted": 0,
+          "uniqueEntities": 296,
+          "acceptedUniqueEntities": 214,
+          "bySource": {
+            "regression": 214
+          },
+          "byType": {
+            "weight": 214
+          },
+          "rejectedReasons": {
+            "species_below_threshold": 30,
+            "species_not_accepted": 25,
+            "detector_below_threshold": 30,
+            "edge_margin_below_threshold": 7,
+            "sharpness_below_threshold": 30
+          }
+        }
+      }
+    },
+    {
+      "policy": {
+        "id": "fdwe_moderate",
+        "label": "Moderate (val target ~95%)",
+        "targetPrecision": 0.95,
+        "thresholds": {
+          "detectorScore": 0.55810546875,
+          "speciesProb": 0.8194112541919853,
+          "edgeMarginPx": 46.75,
+          "sharpness": 166.29692975262088
+        }
+      },
+      "split": "val",
+      "N": 424,
+      "predictions": 296,
+      "accepted": 110,
+      "acceptedMatched": 106,
+      "acceptedCorrect": 105,
+      "acceptedPrecision": 0.9545454545454546,
+      "coverageCorrect": 0.24764150943396226,
+      "coverageAcceptedMatched": 0.25,
+      "falseAccepts": 5,
+      "acceptedUnmatched": 4,
+      "acceptedWrongSpecies": 1,
+      "weightMaeG": 33.02642463408393,
+      "weightMape": 0.17706500008760329,
+      "weightN": 106,
+      "weightCorrectMaeG": 33.03183517135291,
+      "weightCorrectMape": 0.17793784173703805,
+      "weightCorrectN": 105,
+      "rejected": 186,
+      "rejectionReasons": {
+        "species_below_threshold": 30,
+        "species_not_accepted": 25,
+        "edge_margin_below_threshold": 30,
+        "detector_below_threshold": 30,
+        "sharpness_below_threshold": 148
+      },
+      "byTrueSpecies": {
+        "plaice": {
+          "true": 123,
+          "acceptedCorrect": 94,
+          "acceptedAny": 94,
+          "rejected": 29
+        },
+        "brill": {
+          "true": 5,
+          "acceptedCorrect": 0,
+          "acceptedAny": 1,
+          "rejected": 4
+        },
+        "common_sole": {
+          "true": 18,
+          "acceptedCorrect": 0,
+          "acceptedAny": 0,
+          "rejected": 18
+        },
+        "turbot": {
+          "true": 25,
+          "acceptedCorrect": 2,
+          "acceptedAny": 2,
+          "rejected": 23
+        },
+        "grey_gurnard": {
+          "true": 31,
+          "acceptedCorrect": 1,
+          "acceptedAny": 1,
+          "rejected": 30
+        },
+        "dab": {
+          "true": 15,
+          "acceptedCorrect": 4,
+          "acceptedAny": 4,
+          "rejected": 11
+        },
+        "starry_ray": {
+          "true": 9,
+          "acceptedCorrect": 4,
+          "acceptedAny": 4,
+          "rejected": 5
+        },
+        "lesser_spotted_dogfish": {
+          "true": 4,
+          "acceptedCorrect": 0,
+          "acceptedAny": 0,
+          "rejected": 4
+        },
+        "whiting": {
+          "true": 18,
+          "acceptedCorrect": 0,
+          "acceptedAny": 0,
+          "rejected": 18
+        }
+      },
+      "byOcclusion": {
+        "00_00": {
+          "true": 193,
+          "acceptedCorrect": 82,
+          "acceptedAny": 82,
+          "rejected": 111
+        },
+        "31_60": {
+          "true": 22,
+          "acceptedCorrect": 11,
+          "acceptedAny": 12,
+          "rejected": 10
+        },
+        "01_30": {
+          "true": 31,
+          "acceptedCorrect": 12,
+          "acceptedAny": 12,
+          "rejected": 19
+        },
+        "61_90": {
+          "true": 2,
+          "acceptedCorrect": 0,
+          "acceptedAny": 0,
+          "rejected": 2
+        }
+      },
+      "audit": {
+        "version": "fishledger-contracts-v1",
+        "policy": {
+          "id": "fdwe_moderate",
+          "name": "Default evidence policy"
+        },
+        "summary": {
+          "total": 296,
+          "accepted": 110,
+          "rejected": 186,
+          "unavailable": 0,
+          "measuredAccepted": 0,
+          "regressionAccepted": 110,
+          "lwrAccepted": 0,
+          "detectionAccepted": 0,
+          "uniqueEntities": 296,
+          "acceptedUniqueEntities": 110,
+          "bySource": {
+            "regression": 110
+          },
+          "byType": {
+            "weight": 110
+          },
+          "rejectedReasons": {
+            "species_below_threshold": 30,
+            "species_not_accepted": 25,
+            "edge_margin_below_threshold": 30,
+            "detector_below_threshold": 30,
+            "sharpness_below_threshold": 148
+          }
+        }
+      }
+    },
+    {
+      "policy": {
+        "id": "fdwe_strict",
+        "label": "Strict (val target ~98%)",
+        "targetPrecision": 0.98,
+        "thresholds": {
+          "detectorScore": 0.55810546875,
+          "speciesProb": 0.9802879512258991,
+          "edgeMarginPx": 251.625,
+          "sharpness": 132.47471904864872
+        }
+      },
+      "split": "val",
+      "N": 424,
+      "predictions": 296,
+      "accepted": 71,
+      "acceptedMatched": 70,
+      "acceptedCorrect": 70,
+      "acceptedPrecision": 0.9859154929577465,
+      "coverageCorrect": 0.1650943396226415,
+      "coverageAcceptedMatched": 0.1650943396226415,
+      "falseAccepts": 1,
+      "acceptedUnmatched": 1,
+      "acceptedWrongSpecies": 0,
+      "weightMaeG": 30.518284148090515,
+      "weightMape": 0.19471158521342677,
+      "weightN": 70,
+      "weightCorrectMaeG": 30.518284148090515,
+      "weightCorrectMape": 0.19471158521342677,
+      "weightCorrectN": 70,
+      "rejected": 225,
+      "rejectionReasons": {
+        "edge_margin_below_threshold": 148,
+        "species_below_threshold": 74,
+        "species_not_accepted": 25,
+        "detector_below_threshold": 30,
+        "sharpness_below_threshold": 73
+      },
+      "byTrueSpecies": {
+        "plaice": {
+          "true": 123,
+          "acceptedCorrect": 47,
+          "acceptedAny": 47,
+          "rejected": 76
+        },
+        "brill": {
+          "true": 5,
+          "acceptedCorrect": 1,
+          "acceptedAny": 1,
+          "rejected": 4
+        },
+        "common_sole": {
+          "true": 18,
+          "acceptedCorrect": 6,
+          "acceptedAny": 6,
+          "rejected": 12
+        },
+        "turbot": {
+          "true": 25,
+          "acceptedCorrect": 5,
+          "acceptedAny": 5,
+          "rejected": 20
+        },
+        "grey_gurnard": {
+          "true": 31,
+          "acceptedCorrect": 6,
+          "acceptedAny": 6,
+          "rejected": 25
+        },
+        "dab": {
+          "true": 15,
+          "acceptedCorrect": 2,
+          "acceptedAny": 2,
+          "rejected": 13
+        },
+        "starry_ray": {
+          "true": 9,
+          "acceptedCorrect": 3,
+          "acceptedAny": 3,
+          "rejected": 6
+        },
+        "lesser_spotted_dogfish": {
+          "true": 4,
+          "acceptedCorrect": 0,
+          "acceptedAny": 0,
+          "rejected": 4
+        },
+        "whiting": {
+          "true": 18,
+          "acceptedCorrect": 0,
+          "acceptedAny": 0,
+          "rejected": 18
+        }
+      },
+      "byOcclusion": {
+        "00_00": {
+          "true": 193,
+          "acceptedCorrect": 57,
+          "acceptedAny": 57,
+          "rejected": 136
+        },
+        "31_60": {
+          "true": 22,
+          "acceptedCorrect": 7,
+          "acceptedAny": 7,
+          "rejected": 15
+        },
+        "01_30": {
+          "true": 31,
+          "acceptedCorrect": 6,
+          "acceptedAny": 6,
+          "rejected": 25
+        },
+        "61_90": {
+          "true": 2,
+          "acceptedCorrect": 0,
+          "acceptedAny": 0,
+          "rejected": 2
+        }
+      },
+      "audit": {
+        "version": "fishledger-contracts-v1",
+        "policy": {
+          "id": "fdwe_strict",
+          "name": "Default evidence policy"
+        },
+        "summary": {
+          "total": 296,
+          "accepted": 71,
+          "rejected": 225,
+          "unavailable": 0,
+          "measuredAccepted": 0,
+          "regressionAccepted": 71,
+          "lwrAccepted": 0,
+          "detectionAccepted": 0,
+          "uniqueEntities": 296,
+          "acceptedUniqueEntities": 71,
+          "bySource": {
+            "regression": 71
+          },
+          "byType": {
+            "weight": 71
+          },
+          "rejectedReasons": {
+            "edge_margin_below_threshold": 148,
+            "species_below_threshold": 74,
+            "species_not_accepted": 25,
+            "detector_below_threshold": 30,
+            "sharpness_below_threshold": 73
+          }
+        }
+      }
+    }
+  ],
+  "test": [
+    {
+      "policy": {
+        "id": "fdwe_baseline",
+        "label": "Baseline (no extra quality gate)",
+        "targetPrecision": null,
+        "thresholds": {
+          "detectorScore": 0.25,
+          "speciesProb": 0.8,
+          "edgeMarginPx": 0,
+          "sharpness": 0
+        }
+      },
+      "split": "test",
+      "N": 197,
+      "predictions": 137,
+      "accepted": 120,
+      "acceptedMatched": 107,
+      "acceptedCorrect": 100,
+      "acceptedPrecision": 0.8333333333333334,
+      "coverageCorrect": 0.5076142131979695,
+      "coverageAcceptedMatched": 0.5431472081218274,
+      "falseAccepts": 20,
+      "acceptedUnmatched": 13,
+      "acceptedWrongSpecies": 7,
+      "weightMaeG": 38.16155377422415,
+      "weightMape": 0.24612276519573467,
+      "weightN": 107,
+      "weightCorrectMaeG": 38.559310254810676,
+      "weightCorrectMape": 0.24707168624382558,
+      "weightCorrectN": 100,
+      "rejected": 17,
+      "rejectionReasons": {
+        "species_below_threshold": 15,
+        "species_not_accepted": 15,
+        "edge_margin_below_threshold": 3
+      },
+      "byTrueSpecies": {
+        "plaice": {
+          "true": 53,
+          "acceptedCorrect": 51,
+          "acceptedAny": 52,
+          "rejected": 1
+        },
+        "turbot": {
+          "true": 10,
+          "acceptedCorrect": 10,
+          "acceptedAny": 10,
+          "rejected": 0
+        },
+        "grey_gurnard": {
+          "true": 17,
+          "acceptedCorrect": 14,
+          "acceptedAny": 16,
+          "rejected": 1
+        },
+        "common_sole": {
+          "true": 9,
+          "acceptedCorrect": 8,
+          "acceptedAny": 8,
+          "rejected": 1
+        },
+        "brill": {
+          "true": 3,
+          "acceptedCorrect": 1,
+          "acceptedAny": 2,
+          "rejected": 1
+        },
+        "starry_ray": {
+          "true": 5,
+          "acceptedCorrect": 4,
+          "acceptedAny": 4,
+          "rejected": 1
+        },
+        "dab": {
+          "true": 10,
+          "acceptedCorrect": 4,
+          "acceptedAny": 7,
+          "rejected": 3
+        },
+        "lesser_spotted_dogfish": {
+          "true": 5,
+          "acceptedCorrect": 5,
+          "acceptedAny": 5,
+          "rejected": 0
+        },
+        "whiting": {
+          "true": 4,
+          "acceptedCorrect": 3,
+          "acceptedAny": 3,
+          "rejected": 1
+        }
+      },
+      "byOcclusion": {
+        "00_00": {
+          "true": 91,
+          "acceptedCorrect": 80,
+          "acceptedAny": 84,
+          "rejected": 7
+        },
+        "31_60": {
+          "true": 7,
+          "acceptedCorrect": 4,
+          "acceptedAny": 6,
+          "rejected": 1
+        },
+        "01_30": {
+          "true": 17,
+          "acceptedCorrect": 15,
+          "acceptedAny": 16,
+          "rejected": 1
+        },
+        "61_90": {
+          "true": 1,
+          "acceptedCorrect": 1,
+          "acceptedAny": 1,
+          "rejected": 0
+        }
+      },
+      "audit": {
+        "version": "fishledger-contracts-v1",
+        "policy": {
+          "id": "fdwe_baseline",
+          "name": "Default evidence policy"
+        },
+        "summary": {
+          "total": 137,
+          "accepted": 120,
+          "rejected": 17,
+          "unavailable": 0,
+          "measuredAccepted": 0,
+          "regressionAccepted": 120,
+          "lwrAccepted": 0,
+          "detectionAccepted": 0,
+          "uniqueEntities": 137,
+          "acceptedUniqueEntities": 120,
+          "bySource": {
+            "regression": 120
+          },
+          "byType": {
+            "weight": 120
+          },
+          "rejectedReasons": {
+            "species_below_threshold": 15,
+            "species_not_accepted": 15,
+            "edge_margin_below_threshold": 3
+          }
+        }
+      }
+    },
+    {
+      "policy": {
+        "id": "fdwe_lenient",
+        "label": "Lenient (val target ~90%)",
+        "targetPrecision": 0.9,
+        "thresholds": {
+          "detectorScore": 0.55810546875,
+          "speciesProb": 0.8194112541919853,
+          "edgeMarginPx": 0,
+          "sharpness": 100.6315278295314
+        }
+      },
+      "split": "test",
+      "N": 197,
+      "predictions": 137,
+      "accepted": 93,
+      "acceptedMatched": 86,
+      "acceptedCorrect": 79,
+      "acceptedPrecision": 0.8494623655913979,
+      "coverageCorrect": 0.4010152284263959,
+      "coverageAcceptedMatched": 0.4365482233502538,
+      "falseAccepts": 14,
+      "acceptedUnmatched": 7,
+      "acceptedWrongSpecies": 7,
+      "weightMaeG": 30.438288975156347,
+      "weightMape": 0.23084983223543254,
+      "weightN": 86,
+      "weightCorrectMaeG": 30.257438272183922,
+      "weightCorrectMape": 0.23069770026184996,
+      "weightCorrectN": 79,
+      "rejected": 44,
+      "rejectionReasons": {
+        "detector_below_threshold": 21,
+        "species_below_threshold": 16,
+        "species_not_accepted": 15,
+        "edge_margin_below_threshold": 3,
+        "sharpness_below_threshold": 13
+      },
+      "byTrueSpecies": {
+        "plaice": {
+          "true": 53,
+          "acceptedCorrect": 46,
+          "acceptedAny": 47,
+          "rejected": 6
+        },
+        "turbot": {
+          "true": 10,
+          "acceptedCorrect": 9,
+          "acceptedAny": 9,
+          "rejected": 1
+        },
+        "grey_gurnard": {
+          "true": 17,
+          "acceptedCorrect": 12,
+          "acceptedAny": 14,
+          "rejected": 3
+        },
+        "common_sole": {
+          "true": 9,
+          "acceptedCorrect": 4,
+          "acceptedAny": 4,
+          "rejected": 5
+        },
+        "brill": {
+          "true": 3,
+          "acceptedCorrect": 1,
+          "acceptedAny": 2,
+          "rejected": 1
+        },
+        "starry_ray": {
+          "true": 5,
+          "acceptedCorrect": 1,
+          "acceptedAny": 1,
+          "rejected": 4
+        },
+        "dab": {
+          "true": 10,
+          "acceptedCorrect": 3,
+          "acceptedAny": 6,
+          "rejected": 4
+        },
+        "lesser_spotted_dogfish": {
+          "true": 5,
+          "acceptedCorrect": 0,
+          "acceptedAny": 0,
+          "rejected": 5
+        },
+        "whiting": {
+          "true": 4,
+          "acceptedCorrect": 3,
+          "acceptedAny": 3,
+          "rejected": 1
+        }
+      },
+      "byOcclusion": {
+        "00_00": {
+          "true": 91,
+          "acceptedCorrect": 68,
+          "acceptedAny": 72,
+          "rejected": 19
+        },
+        "31_60": {
+          "true": 7,
+          "acceptedCorrect": 2,
+          "acceptedAny": 4,
+          "rejected": 3
+        },
+        "01_30": {
+          "true": 17,
+          "acceptedCorrect": 8,
+          "acceptedAny": 9,
+          "rejected": 8
+        },
+        "61_90": {
+          "true": 1,
+          "acceptedCorrect": 1,
+          "acceptedAny": 1,
+          "rejected": 0
+        }
+      },
+      "audit": {
+        "version": "fishledger-contracts-v1",
+        "policy": {
+          "id": "fdwe_lenient",
+          "name": "Default evidence policy"
+        },
+        "summary": {
+          "total": 137,
+          "accepted": 93,
+          "rejected": 44,
+          "unavailable": 0,
+          "measuredAccepted": 0,
+          "regressionAccepted": 93,
+          "lwrAccepted": 0,
+          "detectionAccepted": 0,
+          "uniqueEntities": 137,
+          "acceptedUniqueEntities": 93,
+          "bySource": {
+            "regression": 93
+          },
+          "byType": {
+            "weight": 93
+          },
+          "rejectedReasons": {
+            "detector_below_threshold": 21,
+            "species_below_threshold": 16,
+            "species_not_accepted": 15,
+            "edge_margin_below_threshold": 3,
+            "sharpness_below_threshold": 13
+          }
+        }
+      }
+    },
+    {
+      "policy": {
+        "id": "fdwe_moderate",
+        "label": "Moderate (val target ~95%)",
+        "targetPrecision": 0.95,
+        "thresholds": {
+          "detectorScore": 0.55810546875,
+          "speciesProb": 0.8194112541919853,
+          "edgeMarginPx": 46.75,
+          "sharpness": 166.29692975262088
+        }
+      },
+      "split": "test",
+      "N": 197,
+      "predictions": 137,
+      "accepted": 57,
+      "acceptedMatched": 57,
+      "acceptedCorrect": 53,
+      "acceptedPrecision": 0.9298245614035088,
+      "coverageCorrect": 0.26903553299492383,
+      "coverageAcceptedMatched": 0.2893401015228426,
+      "falseAccepts": 4,
+      "acceptedUnmatched": 0,
+      "acceptedWrongSpecies": 4,
+      "weightMaeG": 27.845551581699823,
+      "weightMape": 0.22749260306080804,
+      "weightN": 57,
+      "weightCorrectMaeG": 26.698998153328787,
+      "weightCorrectMape": 0.22502924435702354,
+      "weightCorrectN": 53,
+      "rejected": 80,
+      "rejectionReasons": {
+        "detector_below_threshold": 21,
+        "species_below_threshold": 16,
+        "species_not_accepted": 15,
+        "edge_margin_below_threshold": 15,
+        "sharpness_below_threshold": 56
+      },
+      "byTrueSpecies": {
+        "plaice": {
+          "true": 53,
+          "acceptedCorrect": 43,
+          "acceptedAny": 44,
+          "rejected": 9
+        },
+        "turbot": {
+          "true": 10,
+          "acceptedCorrect": 1,
+          "acceptedAny": 1,
+          "rejected": 9
+        },
+        "grey_gurnard": {
+          "true": 17,
+          "acceptedCorrect": 3,
+          "acceptedAny": 4,
+          "rejected": 13
+        },
+        "common_sole": {
+          "true": 9,
+          "acceptedCorrect": 3,
+          "acceptedAny": 3,
+          "rejected": 6
+        },
+        "brill": {
+          "true": 3,
+          "acceptedCorrect": 1,
+          "acceptedAny": 2,
+          "rejected": 1
+        },
+        "starry_ray": {
+          "true": 5,
+          "acceptedCorrect": 0,
+          "acceptedAny": 0,
+          "rejected": 5
+        },
+        "dab": {
+          "true": 10,
+          "acceptedCorrect": 2,
+          "acceptedAny": 3,
+          "rejected": 7
+        },
+        "lesser_spotted_dogfish": {
+          "true": 5,
+          "acceptedCorrect": 0,
+          "acceptedAny": 0,
+          "rejected": 5
+        },
+        "whiting": {
+          "true": 4,
+          "acceptedCorrect": 0,
+          "acceptedAny": 0,
+          "rejected": 4
+        }
+      },
+      "byOcclusion": {
+        "00_00": {
+          "true": 91,
+          "acceptedCorrect": 48,
+          "acceptedAny": 50,
+          "rejected": 41
+        },
+        "31_60": {
+          "true": 7,
+          "acceptedCorrect": 2,
+          "acceptedAny": 3,
+          "rejected": 4
+        },
+        "01_30": {
+          "true": 17,
+          "acceptedCorrect": 3,
+          "acceptedAny": 4,
+          "rejected": 13
+        },
+        "61_90": {
+          "true": 1,
+          "acceptedCorrect": 0,
+          "acceptedAny": 0,
+          "rejected": 1
+        }
+      },
+      "audit": {
+        "version": "fishledger-contracts-v1",
+        "policy": {
+          "id": "fdwe_moderate",
+          "name": "Default evidence policy"
+        },
+        "summary": {
+          "total": 137,
+          "accepted": 57,
+          "rejected": 80,
+          "unavailable": 0,
+          "measuredAccepted": 0,
+          "regressionAccepted": 57,
+          "lwrAccepted": 0,
+          "detectionAccepted": 0,
+          "uniqueEntities": 137,
+          "acceptedUniqueEntities": 57,
+          "bySource": {
+            "regression": 57
+          },
+          "byType": {
+            "weight": 57
+          },
+          "rejectedReasons": {
+            "detector_below_threshold": 21,
+            "species_below_threshold": 16,
+            "species_not_accepted": 15,
+            "edge_margin_below_threshold": 15,
+            "sharpness_below_threshold": 56
+          }
+        }
+      }
+    },
+    {
+      "policy": {
+        "id": "fdwe_strict",
+        "label": "Strict (val target ~98%)",
+        "targetPrecision": 0.98,
+        "thresholds": {
+          "detectorScore": 0.55810546875,
+          "speciesProb": 0.9802879512258991,
+          "edgeMarginPx": 251.625,
+          "sharpness": 132.47471904864872
+        }
+      },
+      "split": "test",
+      "N": 197,
+      "predictions": 137,
+      "accepted": 39,
+      "acceptedMatched": 39,
+      "acceptedCorrect": 37,
+      "acceptedPrecision": 0.9487179487179487,
+      "coverageCorrect": 0.18781725888324874,
+      "coverageAcceptedMatched": 0.19796954314720813,
+      "falseAccepts": 2,
+      "acceptedUnmatched": 0,
+      "acceptedWrongSpecies": 2,
+      "weightMaeG": 23.957801666233923,
+      "weightMape": 0.1906895088917863,
+      "weightN": 39,
+      "weightCorrectMaeG": 24.30219966979141,
+      "weightCorrectMape": 0.19127290871643274,
+      "weightCorrectN": 37,
+      "rejected": 98,
+      "rejectionReasons": {
+        "edge_margin_below_threshold": 70,
+        "species_below_threshold": 34,
+        "detector_below_threshold": 21,
+        "species_not_accepted": 15,
+        "sharpness_below_threshold": 30
+      },
+      "byTrueSpecies": {
+        "plaice": {
+          "true": 53,
+          "acceptedCorrect": 24,
+          "acceptedAny": 24,
+          "rejected": 29
+        },
+        "turbot": {
+          "true": 10,
+          "acceptedCorrect": 3,
+          "acceptedAny": 3,
+          "rejected": 7
+        },
+        "grey_gurnard": {
+          "true": 17,
+          "acceptedCorrect": 8,
+          "acceptedAny": 9,
+          "rejected": 8
+        },
+        "common_sole": {
+          "true": 9,
+          "acceptedCorrect": 2,
+          "acceptedAny": 2,
+          "rejected": 7
+        },
+        "brill": {
+          "true": 3,
+          "acceptedCorrect": 0,
+          "acceptedAny": 0,
+          "rejected": 3
+        },
+        "starry_ray": {
+          "true": 5,
+          "acceptedCorrect": 0,
+          "acceptedAny": 0,
+          "rejected": 5
+        },
+        "dab": {
+          "true": 10,
+          "acceptedCorrect": 0,
+          "acceptedAny": 1,
+          "rejected": 9
+        },
+        "lesser_spotted_dogfish": {
+          "true": 5,
+          "acceptedCorrect": 0,
+          "acceptedAny": 0,
+          "rejected": 5
+        },
+        "whiting": {
+          "true": 4,
+          "acceptedCorrect": 0,
+          "acceptedAny": 0,
+          "rejected": 4
+        }
+      },
+      "byOcclusion": {
+        "00_00": {
+          "true": 91,
+          "acceptedCorrect": 33,
+          "acceptedAny": 34,
+          "rejected": 57
+        },
+        "31_60": {
+          "true": 7,
+          "acceptedCorrect": 0,
+          "acceptedAny": 1,
+          "rejected": 6
+        },
+        "01_30": {
+          "true": 17,
+          "acceptedCorrect": 4,
+          "acceptedAny": 4,
+          "rejected": 13
+        },
+        "61_90": {
+          "true": 1,
+          "acceptedCorrect": 0,
+          "acceptedAny": 0,
+          "rejected": 1
+        }
+      },
+      "audit": {
+        "version": "fishledger-contracts-v1",
+        "policy": {
+          "id": "fdwe_strict",
+          "name": "Default evidence policy"
+        },
+        "summary": {
+          "total": 137,
+          "accepted": 39,
+          "rejected": 98,
+          "unavailable": 0,
+          "measuredAccepted": 0,
+          "regressionAccepted": 39,
+          "lwrAccepted": 0,
+          "detectionAccepted": 0,
+          "uniqueEntities": 137,
+          "acceptedUniqueEntities": 39,
+          "bySource": {
+            "regression": 39
+          },
+          "byType": {
+            "weight": 39
+          },
+          "rejectedReasons": {
+            "edge_margin_below_threshold": 70,
+            "species_below_threshold": 34,
+            "detector_below_threshold": 21,
+            "species_not_accepted": 15,
+            "sharpness_below_threshold": 30
+          }
+        }
+      }
+    }
+  ],
+  "notes": [
+    "Sharpness is Laplacian variance on the full image; edge margin is the minimum bbox distance to the image boundary in pixels.",
+    "Completeness/mask area and dataset occlusion labels are not used as automatic gate inputs.",
+    "The test split was inspected during P1 historical reporting; this P2 test execution is a frozen replay, not a fresh blinded test.",
+    "All policies require the model domain and species-domain facts; FDWE direct regression does not require an ArUco scale."
+  ]
+}

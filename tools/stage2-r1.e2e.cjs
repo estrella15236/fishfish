@@ -24,7 +24,7 @@ function ok(id, pass, detail) { results.push({ id, pass, detail }); console.log(
   page.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
 
   // T01: initial page has no predictions, no bars, export disabled
-  await page.goto(base + 'index.html', { waitUntil: 'load' });
+  await page.goto(base + 'legacy-workbench.html', { waitUntil: 'load' });
   await page.waitForFunction(() => document.querySelector('#uw-title') && document.querySelector('#uw-title').textContent.includes('fishvis'), null, { timeout: 60000 });
   const t01 = await page.evaluate(() => ({
     bars: document.querySelectorAll('#uw-timeline button').length,
@@ -75,7 +75,7 @@ function ok(id, pass, detail) { results.push({ id, pass, detail }); console.log(
   ok('T15_experiments_page', t15.cards >= 5, t15);
 
   const shot = path.join(outDir, 'stage2-home.png');
-  await page.goto(base + 'index.html', { waitUntil: 'load' });
+  await page.goto(base + 'legacy-workbench.html', { waitUntil: 'load' });
   await page.waitForTimeout(3000);
   await page.screenshot({ path: shot, fullPage: false });
   fs.writeFileSync(path.join(outDir, 'browser-tests.json'), JSON.stringify({ target, base, results, errors: errs.slice(0, 30), screenshot: shot }, null, 1));

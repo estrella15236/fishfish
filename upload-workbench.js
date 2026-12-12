@@ -364,7 +364,12 @@
         status("已载入视频 · 整段分析会按时间采样并输出逐实体结果");
       } else {
         S.img = new Image(); S.img.src = URL.createObjectURL(file);
-        await new Promise(res => { S.img.onload = res; S.img.onerror = res; });
+        const decoded = await new Promise(res => { S.img.onload = () => res(true); S.img.onerror = () => res(false); });
+        if (!decoded || !S.img.naturalWidth || !S.img.naturalHeight) {
+          S.kind = null;
+          status("无法解码该文件：不是有效的图片或视频");
+          return;
+        }
         canvas.width = S.img.naturalWidth; canvas.height = S.img.naturalHeight;
         await bindCaptureProfile(file);
         $("#uw-title").textContent = file.name; $("#uw-scale-label").textContent = `${canvas.width}×${canvas.height}`;

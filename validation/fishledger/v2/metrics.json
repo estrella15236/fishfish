@@ -1,0 +1,460 @@
+{
+  "schemaVersion": "fishledger-metrics-v2",
+  "generatedAt": "2026-12-12T16:41:40.538554+00:00",
+  "code": {
+    "branch": "fishledger/p1",
+    "commit": "936145843f51ca083c0a82bcdf1cd976db80c877",
+    "dirty": false,
+    "evidence_working_tree": true
+  },
+  "versions": {
+    "buildId": "5bdfaedeba85",
+    "policyVersion": "fishledger-fdwe-policies-v1",
+    "contractVersion": "fishledger-contracts-v2",
+    "evidenceVersion": "fishledger-fishvis-v2",
+    "releaseVersion": null
+  },
+  "claims": [
+    {
+      "id": "fdwe_test_replay",
+      "dataset": "FDWE test N=197",
+      "value": {
+        "fdwe_baseline": {
+          "A": 120,
+          "M": 107,
+          "K": 100,
+          "KA": 83.33,
+          "KN": 50.76,
+          "maeG": 38.56,
+          "mapePct": 24.71,
+          "auxN": 107,
+          "auxMaeG": 38.16
+        },
+        "fdwe_lenient": {
+          "A": 93,
+          "M": 86,
+          "K": 79,
+          "KA": 84.95,
+          "KN": 40.1,
+          "maeG": 30.26,
+          "mapePct": 23.07,
+          "auxN": 86,
+          "auxMaeG": 30.44
+        },
+        "fdwe_moderate": {
+          "A": 57,
+          "M": 57,
+          "K": 53,
+          "KA": 92.98,
+          "KN": 26.9,
+          "maeG": 26.7,
+          "mapePct": 22.5,
+          "auxN": 57,
+          "auxMaeG": 27.85
+        },
+        "fdwe_strict": {
+          "A": 39,
+          "M": 39,
+          "K": 37,
+          "KA": 94.87,
+          "KN": 18.78,
+          "maeG": 24.3,
+          "mapePct": 19.13,
+          "auxN": 39,
+          "auxMaeG": 23.96
+        }
+      },
+      "calculation": "K = accepted AND one-to-one matched AND correct species; per-instance absolute/relative errors then arithmetic mean",
+      "source": "validation/fishledger/fdwe-policy-eval.json",
+      "evidence": "frozen test replay; test inspected in P1; heads refit on train+val; val selected the policies"
+    },
+    {
+      "id": "fdwe_selection_gap",
+      "value": "full quantile grid and same-score log missing; frozen config retained",
+      "source": "configs/fishledger-fdwe-policies.json + DS-执行单 step 2",
+      "evidence": "selection-process evidence gap"
+    },
+    {
+      "id": "fishvis_v2",
+      "value": {
+        "detections": 13,
+        "pxLength": 13,
+        "lengthMm": 13,
+        "lwrAccepted": 8,
+        "speciesRejected": [
+          "26",
+          "35"
+        ],
+        "rangeRejected": [
+          "25",
+          "28",
+          "31"
+        ]
+      },
+      "lengthMapeAllBPct": 3.342,
+      "lengthMapeV1AcceptedPct": 2.556,
+      "v1AcceptedN": 11,
+      "source": "validation/fishledger/v2/fishvis-entities.json + configs/fishledger-fishvis-v2.json",
+      "evidence": "fixed-view TL = feret_px * 1.573971825003355; v2 ranges from run_01 batch_01-03 train/val"
+    },
+    {
+      "id": "griidc_counts",
+      "value": {
+        "counts": [
+          11,
+          13,
+          11,
+          13,
+          17,
+          14,
+          13,
+          16,
+          12,
+          12,
+          12,
+          12,
+          11,
+          11,
+          11
+        ],
+        "median": 12.0,
+        "tracks": 144,
+        "tracksAtLeastTwo": 30,
+        "uniqueCount": {
+          "value": null,
+          "status": "rejected",
+          "reason": "identity_unresolved",
+          "note": "Fragments and per-frame detections cannot resolve unique identity; no median is substituted."
+        },
+        "frame4Example": {
+          "demoTimeS": 4.0,
+          "count": 17,
+          "note": "The 4 s frame detects 17 fish; this is why per-frame detections are not the inventory count."
+        },
+        "samplingGapExample": {
+          "trackId": 6,
+          "analysisFrames": [
+            0,
+            2,
+            3
+          ],
+          "demoTimeS": [
+            0,
+            2,
+            3
+          ],
+          "note": "Track 6 is absent from frame 1 and reappears at frames 2 and 3."
+        }
+      },
+      "source": "validation/fishledger/v2/griidc-counts-v2.json",
+      "evidence": "audited detector + association only; inventory from table_199483 Go Pro 80"
+    },
+    {
+      "id": "ledger_default",
+      "value": {
+        "snapshot_id": "ledger-72685d31",
+        "records": 78,
+        "status": {
+          "accepted": 46,
+          "rejected": 32
+        },
+        "scene": {
+          "FDWE": 10,
+          "FishVIS": 52,
+          "GRIIDC": 16
+        },
+        "source": {
+          "measured": 5,
+          "regression": 18,
+          "detection": 42,
+          "LWR": 13
+        },
+        "type": {
+          "weight": 23,
+          "count": 29,
+          "length": 26
+        },
+        "mode": "cached_observation_policy_evaluation",
+        "policy": "fdwe_strict+fishvis_v2_scale_off+count_only"
+      },
+      "source": "validation/fishledger/v2/contract-ui.json + ledger-78.json/csv",
+      "evidence": "1148 + Strict + Scale off; verify-export.py PASS 78/32/5/15"
+    },
+    {
+      "id": "acceptance",
+      "value": {
+        "contracts": {
+          "passed": 20,
+          "total": 20
+        },
+        "ui": {
+          "passed": 52,
+          "total": 52
+        },
+        "upload": {
+          "passed": 10,
+          "total": 10
+        }
+      },
+      "source": "tools/fishledger-contracts-results.json, validation/fishledger/v2/ui-acceptance.json, upload-errors.json",
+      "evidence": "clean Chrome context through /fishfish/ subpath"
+    }
+  ],
+  "performance": {
+    "measuredOn": {
+      "commit": "a38e98ca782170c07a196b57c511a58816f66669",
+      "buildId": "f8be3766ff73",
+      "note": "clean build before the final per-scene policy_version metadata field; first-screen code and assets unchanged"
+    },
+    "firstScreen": {
+      "legacy-workbench.html": {
+        "cold": {
+          "loadMs": 6199,
+          "fcp": 3412,
+          "readyMs": 6243,
+          "resourceBytes": 1142751,
+          "resources": 21
+        },
+        "warm": {
+          "loadMs": 299,
+          "fcp": 232,
+          "readyMs": 327,
+          "resourceBytes": 0,
+          "resources": 22
+        }
+      },
+      "index.html": {
+        "cold": {
+          "loadMs": 103,
+          "fcp": 108,
+          "readyMs": 222,
+          "resourceBytes": 623434,
+          "resources": 9
+        },
+        "warm": {
+          "loadMs": 30,
+          "fcp": 56,
+          "readyMs": 71,
+          "resourceBytes": 5997,
+          "resources": 9
+        }
+      }
+    },
+    "firstReplay": {
+      "schemaVersion": "fishledger-first-replay-v2",
+      "target": "http://127.0.0.1:8038/fishfish/",
+      "onnxRequests": 0,
+      "onnx": [],
+      "failures": [],
+      "fcp": null,
+      "load": 146.30000000074506,
+      "domContentLoaded": 79.5,
+      "resources": 9,
+      "resourceBytes": 623647,
+      "resourceNames": [
+        "fishledger-policies.generated.js",
+        "fishledger-contracts.js",
+        "fishledger-ledger.js",
+        "fishledger-app.js",
+        "entry-manifest.json",
+        "fdwe-index.json?v=5bdfaedeba85",
+        "griidc-poster.jpg",
+        "2021_02_25_den_helder_1148_rgb.json?v=5bdfaedeba85",
+        "2021_02_25_den_helder_1148_rgb.jpg"
+      ],
+      "mode": "Precomputed replay",
+      "buildId": "5bdfaedeba85",
+      "allPassed": true
+    },
+    "cachedActions": {
+      "policy": {
+        "raw": [
+          11.899999998509884,
+          16,
+          15.800000000745058,
+          23.5,
+          16.5,
+          15.799999997019768,
+          16.200000002980232,
+          16.699999999254942,
+          16.599999997764826,
+          16.800000000745058,
+          16.400000002235174,
+          17.099999997764826,
+          16.5,
+          15.400000002235174,
+          16.399999998509884,
+          16.699999999254942,
+          16.800000000745058,
+          16,
+          16.5,
+          16.699999999254942,
+          16.400000002235174,
+          16.299999997019768,
+          16.600000001490116,
+          16.300000000745058,
+          16.699999999254942,
+          16.600000001490116,
+          16.799999997019768,
+          16,
+          16.200000002980232,
+          17
+        ],
+        "n": 30,
+        "median": 16.5,
+        "min": 11.899999998509884,
+        "max": 23.5
+      },
+      "scale": {
+        "raw": [
+          223.90000000223517,
+          18.5,
+          57.100000001490116,
+          15.400000002235174,
+          16.099999997764826,
+          20.699999999254942,
+          11.600000001490116,
+          16.300000000745058,
+          16.699999999254942,
+          16.300000000745058,
+          16.399999998509884,
+          16.400000002235174,
+          16.599999997764826,
+          16.900000002235174,
+          16.299999997019768,
+          16.400000002235174,
+          16.699999999254942,
+          16.399999998509884,
+          15.600000001490116,
+          16.399999998509884,
+          16.300000000745058,
+          16.100000001490116,
+          16.599999997764826,
+          16.100000001490116,
+          16.800000000745058,
+          16.699999999254942,
+          16.699999999254942,
+          16.300000000745058,
+          16.100000001490116,
+          16.299999997019768
+        ],
+        "n": 30,
+        "median": 16.399999998509884,
+        "min": 11.600000001490116,
+        "max": 223.90000000223517
+      },
+      "ledger": {
+        "raw": [
+          16.899999998509884,
+          20,
+          16.200000002980232,
+          17.100000001490116,
+          16.800000000745058,
+          15.5,
+          16.5,
+          16.899999998509884,
+          15.300000000745058,
+          16.899999998509884,
+          27.400000002235174,
+          15,
+          22.5,
+          17.099999997764826,
+          15.300000000745058,
+          18.199999999254942,
+          15.600000001490116,
+          16.699999999254942,
+          15.899999998509884,
+          16.5,
+          16.300000000745058,
+          16.400000002235174,
+          15.799999997019768,
+          16.400000002235174,
+          15.899999998509884,
+          17,
+          15.5,
+          16.600000001490116,
+          15.599999997764826,
+          16.5
+        ],
+        "n": 30,
+        "median": 16.5,
+        "min": 15,
+        "max": 27.400000002235174
+      }
+    },
+    "heavy": {
+      "fdweImage": {
+        "modelInit": {
+          "detectInitMs": 5091,
+          "classifierInitMs": 748.1999999992549,
+          "status": {
+            "detector": true,
+            "fvDetector": false,
+            "detectorMode": "fishial",
+            "classifier": true,
+            "classifierError": null,
+            "modelError": null,
+            "classifierVersion": "fishial-cls-v9.2-fc",
+            "modelBundleVersion": "phase1-core-2026-12-10",
+            "executionProvider": "wasm/webgpu"
+          }
+        },
+        "image": {
+          "width": 900,
+          "height": 900,
+          "detections": 1,
+          "detectMs": 3516.60000000149,
+          "classifyMs": 744.8000000007451
+        },
+        "wallMs": 14308,
+        "errors": [],
+        "policyRecompute": {
+          "raw": [
+            8.600000001490116,
+            19.100000001490116,
+            16.299999997019768,
+            16.5,
+            16
+          ]
+        }
+      },
+      "fishvisUpload": {
+        "replayPrepMs": 133,
+        "runs": [
+          {
+            "i": 0,
+            "status": "整段完成：已发现 22 · 已确认 22 · 有效估重 15 · 实验性 0 · 待确认 7；处理 82/82 帧（2.0 fps）",
+            "entities": 22,
+            "completed": true
+          },
+          {
+            "i": 1,
+            "status": "整段完成：已发现 22 · 已确认 22 · 有效估重 15 · 实验性 0 · 待确认 7；处理 82/82 帧（2.0 fps）",
+            "entities": 22,
+            "completed": true
+          },
+          {
+            "i": 2,
+            "status": "整段完成：已发现 22 · 已确认 22 · 有效估重 15 · 实验性 0 · 待确认 7；处理 82/82 帧（2.0 fps）",
+            "entities": 22,
+            "completed": true
+          },
+          {
+            "i": 3,
+            "status": "整段完成：已发现 22 · 已确认 22 · 有效估重 15 · 实验性 0 · 待确认 7；处理 82/82 帧（2.0 fps）",
+            "entities": 22,
+            "completed": true
+          },
+          {
+            "i": 4,
+            "status": "整段完成：已发现 22 · 已确认 22 · 有效估重 15 · 实验性 0 · 待确认 7；处理 82/82 帧（2.0 fps）",
+            "entities": 22,
+            "completed": true
+          }
+        ],
+        "errors": []
+      }
+    },
+    "source": "validation/fishledger/v2/performance.json, first-replay.json"
+  }
+}

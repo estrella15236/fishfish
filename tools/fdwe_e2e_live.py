@@ -8,6 +8,8 @@ import sys, os, json, math, glob
 from pathlib import Path
 from collections import defaultdict
 import numpy as np, cv2, onnxruntime as ort
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import fishledger_fdwe_core as core
 ROOT=Path('D:/fishfish/claude-track'); SITE=ROOT/'site'
 SPLIT=os.environ.get('FDWE_SPLIT','test')
 GT=Path('D:/fishfish/validation-data/fdwe/dataset/Fish_Detection_and_Weight_Estimation_dataset')
@@ -67,23 +69,20 @@ def run(conf):
             sp,prob,est=classify(crop,bwid,bhe)
             dets.append({'bbox':[float(k[0]),float(k[1]),float(k[2]),float(k[3])],'score':float(ks[di]),
                          'species':names[sp],'speciesProb':prob,'estW':est,'lo':est*math.exp(-q),'hi':est*math.exp(q),'accepted':prob>=th})
-        used=[False]*len(gts); preds=[]
-        for d in dets:
-            best=-1; bi=-1
-            for j,g in enumerate(gts):
-                if used[j]: continue
-                v=iou(d['bbox'],g[2:])
-                if v>best: best=v; bi=j
-            matched=best>=0.5
-            if matched: used[bi]=True; gt=gts[bi]
-            preds.append({**d,'matched':matched,'trueW':gt[1] if matched else None,'trueSpecies':names[gt[0]] if matched else None,'iou':float(best) if matched else None})
-        for j,u in enumerate(used):
-            if not u: pass
+        label_rows=core.read_labels(SPLIT, Path(ip).stem, heads)
+        rows=core.match_predictions(dets, label_rows)
+        preds=[]
+        for r in rows:
+            g=r['gt']
+            preds.append({**r['pred'],'matched':r['matched'],'duplicate':r['duplicate'],
+                'trueW':g['weightG'] if g else None,'trueSpecies':g['species'] if g else None,'iou':r['iou']})
         true_mass=sum(g[1] for g in gts); pred_mass=sum(p['estW'] for p in preds)
         matched=[p for p in preds if p['matched']]; accepted=[p for p in matched if p['accepted']]
-        valid_mass=sum(p['estW'] for p in accepted); matched_mass=sum(g[1] for j,g in enumerate(gts) if used[j])
+        used_gt={r['gt']['id'] for r in rows if r['gt']}
+        valid_mass=sum(p['estW'] for p in accepted)
+        matched_mass=sum(g['weightG'] for g in label_rows if g['id'] in used_gt)
         fp_mass=sum(p['estW'] for p in preds if not p['matched'] and p['accepted'])
-        missed_mass=sum(g[1] for j,g in enumerate(gts) if not used[j])
+        missed_mass=sum(g['weightG'] for g in label_rows if g['id'] not in used_gt)
         per_img.append({'img':Path(ip).name,'n_gt':len(gts),'n_det':len(dets),'n_matched':len(matched),'n_accepted':len(accepted),
             'true_mass_g':true_mass,'pred_mass_g':pred_mass,'rel_err':(pred_mass-true_mass)/true_mass if true_mass else None,
             'matched_mass_g':matched_mass,'valid_mass_g':valid_mass,'fp_mass_g':fp_mass,'missed_mass_g':missed_mass,

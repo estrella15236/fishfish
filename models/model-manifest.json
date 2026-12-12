@@ -176,8 +176,8 @@
     "captureManifest": {
       "modelId": "capture-manifest-v1",
       "path": "assets/demo-videos/capture-manifest.json",
-      "sha256": "bd38516cf435bcd10a6bd506bcac3607ce1ea59ce1733633e6859b84d052a1a2",
-      "byteSize": 3607,
+      "sha256": "1b66d24f3574b1e38b6986f1b80352ef3082f1e7f6570d6923b91aee48259f66",
+      "byteSize": 4603,
       "kind": "data-manifest"
     },
     "speciesSupport": {

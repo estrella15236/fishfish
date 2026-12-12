@@ -1,0 +1,113 @@
+{
+  "schemaVersion": "fishledger-p3-summary-v2",
+  "generatedAt": "2026-12-12T16:41:40.844796+00:00",
+  "codeVersion": {
+    "branch": "fishledger/p1",
+    "commit": "936145843f51ca083c0a82bcdf1cd976db80c877",
+    "dirty": true
+  },
+  "buildId": "5bdfaedeba85",
+  "entry": {
+    "main": "index.html",
+    "compat": "fishledger.html",
+    "legacy": "legacy-workbench.html",
+    "archive": "archive/index.html",
+    "upload": "upload.html"
+  },
+  "views": [
+    "FDWE measured",
+    "FishVIS LWR contract",
+    "GRIIDC detected-only",
+    "Audit Ledger"
+  ],
+  "uiChecks": {
+    "passed": 52,
+    "total": 52,
+    "allPassed": true
+  },
+  "uploadChecks": {
+    "passed": 10,
+    "total": 10,
+    "allPassed": true
+  },
+  "ledger": {
+    "snapshot_id": "ledger-72685d31",
+    "records": 78,
+    "status": {
+      "accepted": 46,
+      "rejected": 32
+    },
+    "scene": {
+      "FDWE": 10,
+      "FishVIS": 52,
+      "GRIIDC": 16
+    },
+    "source": {
+      "measured": 5,
+      "regression": 18,
+      "detection": 42,
+      "LWR": 13
+    },
+    "type": {
+      "weight": 23,
+      "count": 29,
+      "length": 26
+    },
+    "mode": "cached_observation_policy_evaluation",
+    "policy": "fdwe_strict+fishvis_v2_scale_off+count_only"
+  },
+  "fishvis": {
+    "detections": 13,
+    "pxLength": 13,
+    "lengthMm": 13,
+    "lwrAccepted": 8,
+    "speciesRejected": [
+      "26",
+      "35"
+    ],
+    "rangeRejected": [
+      "25",
+      "28",
+      "31"
+    ]
+  },
+  "griidc": {
+    "counts": [
+      11,
+      13,
+      11,
+      13,
+      17,
+      14,
+      13,
+      16,
+      12,
+      12,
+      12,
+      12,
+      11,
+      11,
+      11
+    ],
+    "median": 12.0,
+    "tracksAtLeastTwo": 30
+  },
+  "screenshots": [
+    "fdwe-1148-baseline.png",
+    "fdwe-1148-strict.png",
+    "fishvis-26-species.png",
+    "fishvis-31-range.png",
+    "fishvis-35-species.png",
+    "fishvis-scale-off.png",
+    "griidc-frame4.png",
+    "ledger-78.png"
+  ],
+  "performance": "validation/fishledger/v2/performance.json",
+  "limits": [
+    "FDWE view is a 12-image representative cache; the full N=197 numbers are shown separately as Frozen test replay.",
+    "FishVIS weights are LWR estimates; scale-off invalidates TL and weights while preserving detections and pixel lengths.",
+    "GRIIDC has an inventory reference, not per-frame truth; the unique count is rejected without identity resolution.",
+    "The demo never runs live inference; live inference is only on the upload page.",
+    "Online release checks are pending 2026-12-31."
+  ]
+}

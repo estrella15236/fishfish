@@ -33,7 +33,7 @@ function check(id, pass, detail) {
   page.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
 
   const t0 = Date.now();
-  await page.goto(base + 'index.html', { waitUntil: 'load' });
+  await page.goto(base + 'legacy-workbench.html', { waitUntil: 'load' });
   await page.waitForFunction(() => document.querySelector('#uw-title') && document.querySelector('#uw-title').textContent.includes('fishvis'), null, { timeout: 90000 });
   const loaded = await page.evaluate(() => ({
     title: document.querySelector('#uw-title').textContent,

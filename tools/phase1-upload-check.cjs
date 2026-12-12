@@ -30,7 +30,7 @@ fs.mkdirSync(outDir, { recursive: true });
   const errs = [];
   page.on('pageerror', e => errs.push(e.message));
   page.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
-  await page.goto(base + 'index.html', { waitUntil: 'load' });
+  await page.goto(base + 'upload.html', { waitUntil: 'load' });
   await page.waitForFunction(() => window.FishUploadWorkbench && window.FishUploadWorkbench.loadFromUrl, null, { timeout: 60000 });
   // let the homepage's own sample finish loading before replacing it
   await page.waitForFunction(() => /fishvis|griidc/.test(document.querySelector('#uw-title').textContent), null, { timeout: 90000 });

@@ -1,0 +1,127 @@
+{
+  "schemaVersion": "fishledger-upload-errors-v2",
+  "target": "http://127.0.0.1:8032/fishfish/",
+  "checks": [
+    {
+      "id": "U01_legal_file_bound",
+      "expected": {
+        "source": "content_hash_manifest",
+        "matched": true,
+        "profile": "fishvis-v102-rectified"
+      },
+      "actual": {
+        "source": "content_hash_manifest",
+        "matched": true,
+        "profile": "fishvis-v102-rectified"
+      },
+      "pass": true
+    },
+    {
+      "id": "U02_invalid_file_clean_failure",
+      "expected": {
+        "noEntities": true,
+        "kind": null,
+        "status": "unreadable"
+      },
+      "actual": {
+        "status": "无法解码该文件：不是有效的图片或视频",
+        "entities": 0,
+        "kind": null
+      },
+      "pass": true
+    },
+    {
+      "id": "U03_onnx_503_reason",
+      "expected": {
+        "failed": true,
+        "entities": 0,
+        "hasReturn": true
+      },
+      "actual": {
+        "failed": true,
+        "entities": 0,
+        "hasReturn": true
+      },
+      "pass": true
+    },
+    {
+      "id": "U04_return_to_cached_demo",
+      "expected": {
+        "policy": "fdwe_baseline",
+        "refs": 5
+      },
+      "actual": {
+        "policy": "fdwe_baseline",
+        "refs": 5
+      },
+      "pass": true
+    },
+    {
+      "id": "U05_offline_entry",
+      "expected": {
+        "canvas": 1280,
+        "mode": "Precomputed replay"
+      },
+      "actual": {
+        "canvas": 1280,
+        "mode": "Precomputed replay"
+      },
+      "pass": true
+    },
+    {
+      "id": "U06_retry_after_failure",
+      "expected": 10,
+      "actual": 10,
+      "pass": true
+    },
+    {
+      "id": "U07_archive_deep_links",
+      "expected": true,
+      "actual": [
+        "/fishfish/index.html",
+        "/fishfish/legacy-workbench.html",
+        "/fishfish/legacy-workbench.html",
+        "/fishfish/legacy-workbench.html",
+        "/fishfish/upload.html",
+        "/fishfish/upload-classic.html",
+        "/fishfish/phase2-demo.html",
+        "/fishfish/fishledger-replay.html",
+        "/fishfish/experiments.html",
+        "/fishfish/validate.html",
+        "/fishfish/precompute.html",
+        "/fishfish/tools/detect-eval.html",
+        "/fishfish/phase2-demo.html",
+        "/fishfish/phase2-demo.html",
+        "/fishfish/legacy-workbench.html",
+        "/fishfish/index.html"
+      ],
+      "pass": true
+    },
+    {
+      "id": "U08_legacy_banner",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "U09_old_url",
+      "expected": true,
+      "actual": {
+        "p": "/fishfish/index.html",
+        "s": "?x=1",
+        "h": "#griidc"
+      },
+      "pass": true
+    },
+    {
+      "id": "U10_no_page_errors",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    }
+  ],
+  "passed": 10,
+  "total": 10,
+  "allPassed": true,
+  "errors": []
+}

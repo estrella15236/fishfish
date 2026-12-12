@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FishLedger · compatibility entry</title>
+<link rel="icon" href="data:," />
+<script>
+  // Compatibility entry: keep query parameters and the fragment, then load the
+  // same application as index.html.
+  (function () {
+    var target = "index.html" + window.location.search + window.location.hash;
+    window.location.replace(target);
+  })();
+</script>
+<style>body{font:14px system-ui,sans-serif;padding:24px;color:#0f172a}a{color:#0284c7}</style>
+</head>
+<body>
+<p>FishLedger moved to <a href="./index.html">index.html</a>. If the redirect does not start, use that link.</p>
+</body>
+</html>

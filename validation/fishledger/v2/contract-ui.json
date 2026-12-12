@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "fishledger-contract-ui-v2",
+  "ledger": {
+    "snapshot_id": "ledger-72685d31",
+    "records": 78,
+    "status": {
+      "accepted": 46,
+      "rejected": 32
+    },
+    "scene": {
+      "FDWE": 10,
+      "FishVIS": 52,
+      "GRIIDC": 16
+    },
+    "source": {
+      "measured": 5,
+      "regression": 18,
+      "detection": 42,
+      "LWR": 13
+    },
+    "type": {
+      "weight": 23,
+      "count": 29,
+      "length": 26
+    },
+    "mode": "cached_observation_policy_evaluation",
+    "policy": "fdwe_strict+fishvis_v2_scale_off+count_only"
+  },
+  "screenshots": [
+    "fdwe-1148-baseline.png",
+    "fdwe-1148-strict.png",
+    "fishvis-26-species.png",
+    "fishvis-31-range.png",
+    "fishvis-35-species.png",
+    "fishvis-scale-off.png",
+    "griidc-frame4.png",
+    "ledger-78.png"
+  ],
+  "errors": []
+}

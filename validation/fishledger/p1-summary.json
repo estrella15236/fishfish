@@ -1,0 +1,669 @@
+{
+  "schemaVersion": "fishledger-p1-summary-v1",
+  "generatedAt": "2026-12-12T16:19:06.526947+00:00",
+  "codeVersion": {
+    "branch": "fishledger/p1",
+    "commit": "d1ea30b7360df020fbbb2e4aaf29bcb081fb6309",
+    "dirty": true
+  },
+  "decisions": {
+    "D1": "FDWE core measured benchmark",
+    "D2": "T3 underwater weighing stopped",
+    "D3": "GRIIDC visual entry + FDWE core + FishVIS contract demo"
+  },
+  "splitAudit": {
+    "imageCountsMatch": true,
+    "instanceCountsMatch": true,
+    "testDenominator": 197
+  },
+  "denominator": {
+    "testInstances": 197,
+    "caveat": "annotated instances, not verified independent biological individuals"
+  },
+  "modelCompatibility": {
+    "path": "D:\\fishfish\\validation-data\\fdwe\\dataset\\Fish_Detection_and_Weight_Estimation_dataset\\yolov5_regression_weights\\Detection-Weight2.pt",
+    "exists": true,
+    "sha256": "92f858b2753820447e0950607a152f6a1951bfc9ca52f4818d88e45a664ed1e8",
+    "size": 14510789,
+    "weightsOnlyLoad": "failed",
+    "errorType": "UnpicklingError",
+    "errorHead": "Weights only load failed. This file can still be loaded, to do so you have two options, \u001b[1mdo those steps only if you trust the source of the checkpoint\u001b[0m. \n\t(1) In PyTorch 2.6, we changed the default value of the `weights_only` argument",
+    "compatibleWithDeployedPipeline": false,
+    "decision": "Use the project end-to-end baseline; do not claim reproduction of the authors' checkpoint."
+  },
+  "authorReference": {
+    "maeG": 29.74,
+    "mape": 0.2378,
+    "caveat": "Protocol differs: matching rule, label handling and averaging must be compared explicitly."
+  },
+  "projectBaseline": {
+    "conf": 0.25,
+    "n_gt": 197,
+    "n_det": 137,
+    "n_matched": 116,
+    "recall": 0.5888324873096447,
+    "precision": 0.8467153284671532,
+    "species_top1_matched": 0.9051724137931034,
+    "accepted_n": 109,
+    "accepted_coverage_matched": 0.9396551724137931,
+    "accepted_precision_matched": 0.9357798165137615,
+    "weight_mape_matched": 0.26334628723139536,
+    "weight_mae_matched_g": 39.10167235517869,
+    "interval_output_matched": 116,
+    "interval_covered_matched": 98,
+    "interval_conditional_coverage": 0.8448275862068966,
+    "mass_detection_coverage": 0.6745309307077838,
+    "mass_contribution_coverage": 0.6412285726420074,
+    "batch_mae_rel": 0.28052803626773376,
+    "batch_p90_rel": 0.5582922990546235,
+    "batch_bias": -0.15503352755893546,
+    "total_true_g": 26915.0,
+    "total_pred_g": 21004.493494548013,
+    "total_fp_g": 1340.992725549981,
+    "total_missed_g": 8760.0,
+    "n_batches": 99,
+    "note": "Actual detector+classifier+heads; no truth in inference. Per-image closed batches; matched metrics conditional on IoU>=0.5."
+  },
+  "policyBaseline": {
+    "test": {
+      "policy": {
+        "id": "fdwe_baseline",
+        "label": "Baseline (no extra quality gate)",
+        "family": "FDWE",
+        "targetPrecision": null,
+        "thresholds": {
+          "detectorScore": 0.25,
+          "speciesProb": 0.8,
+          "edgeMarginPx": 0,
+          "sharpness": 0
+        }
+      },
+      "split": "test",
+      "N": 197,
+      "predictions": 137,
+      "accepted": 120,
+      "acceptedMatched": 107,
+      "acceptedCorrect": 100,
+      "acceptedPrecision": 0.8333333333333334,
+      "coverageCorrect": 0.5076142131979695,
+      "coverageAcceptedMatched": 0.5431472081218274,
+      "falseAccepts": 20,
+      "acceptedUnmatched": 13,
+      "acceptedWrongSpecies": 7,
+      "weightCorrectN": 100,
+      "weightCorrectMaeG": 38.559310254810676,
+      "weightCorrectMape": 0.24707168624382553,
+      "weightMatchedIncludingWrongSpeciesN": 107,
+      "weightMatchedIncludingWrongSpeciesMaeG": 38.16155377422415,
+      "weightMatchedIncludingWrongSpeciesMape": 0.24612276519573464,
+      "weightMaeG": 38.559310254810676,
+      "weightMape": 0.24707168624382553,
+      "weightN": 100,
+      "weightMaeG_matched_including_wrong_species": 38.16155377422415,
+      "weightMape_matched_including_wrong_species": 0.24612276519573464,
+      "weightN_matched_including_wrong_species": 107,
+      "rejected": 17,
+      "rejectionReasons": {
+        "species_below_threshold": 15,
+        "species_not_accepted": 15,
+        "edge_margin_below_threshold": 3
+      },
+      "byTrueSpecies": {
+        "plaice": {
+          "N": 101,
+          "K": 51,
+          "acceptedMatched": 52,
+          "acceptedUnmatched": 0,
+          "rejected": 1,
+          "missed": 48,
+          "coverageCorrect": 0.504950495049505
+        },
+        "turbot": {
+          "N": 11,
+          "K": 10,
+          "acceptedMatched": 10,
+          "acceptedUnmatched": 0,
+          "rejected": 0,
+          "missed": 1,
+          "coverageCorrect": 0.9090909090909091
+        },
+        "grey_gurnard": {
+          "N": 25,
+          "K": 14,
+          "acceptedMatched": 16,
+          "acceptedUnmatched": 0,
+          "rejected": 1,
+          "missed": 8,
+          "coverageCorrect": 0.56
+        },
+        "common_sole": {
+          "N": 23,
+          "K": 8,
+          "acceptedMatched": 8,
+          "acceptedUnmatched": 0,
+          "rejected": 1,
+          "missed": 14,
+          "coverageCorrect": 0.34782608695652173
+        },
+        "brill": {
+          "N": 3,
+          "K": 1,
+          "acceptedMatched": 2,
+          "acceptedUnmatched": 0,
+          "rejected": 1,
+          "missed": 0,
+          "coverageCorrect": 0.3333333333333333
+        },
+        "dab": {
+          "N": 15,
+          "K": 4,
+          "acceptedMatched": 7,
+          "acceptedUnmatched": 0,
+          "rejected": 3,
+          "missed": 5,
+          "coverageCorrect": 0.26666666666666666
+        },
+        "starry_ray": {
+          "N": 6,
+          "K": 4,
+          "acceptedMatched": 4,
+          "acceptedUnmatched": 0,
+          "rejected": 1,
+          "missed": 1,
+          "coverageCorrect": 0.6666666666666666
+        },
+        "lesser_spotted_dogfish": {
+          "N": 5,
+          "K": 5,
+          "acceptedMatched": 5,
+          "acceptedUnmatched": 0,
+          "rejected": 0,
+          "missed": 0,
+          "coverageCorrect": 1
+        },
+        "whiting": {
+          "N": 8,
+          "K": 3,
+          "acceptedMatched": 3,
+          "acceptedUnmatched": 0,
+          "rejected": 1,
+          "missed": 4,
+          "coverageCorrect": 0.375
+        }
+      },
+      "byOcclusion": {
+        "31_60": {
+          "N": 35,
+          "K": 4,
+          "acceptedMatched": 6,
+          "acceptedUnmatched": 0,
+          "rejected": 1,
+          "missed": 28,
+          "coverageCorrect": 0.11428571428571428
+        },
+        "00_00": {
+          "N": 108,
+          "K": 80,
+          "acceptedMatched": 84,
+          "acceptedUnmatched": 0,
+          "rejected": 7,
+          "missed": 17,
+          "coverageCorrect": 0.7407407407407407
+        },
+        "61_90": {
+          "N": 13,
+          "K": 1,
+          "acceptedMatched": 1,
+          "acceptedUnmatched": 0,
+          "rejected": 0,
+          "missed": 12,
+          "coverageCorrect": 0.07692307692307693
+        },
+        "01_30": {
+          "N": 41,
+          "K": 15,
+          "acceptedMatched": 16,
+          "acceptedUnmatched": 0,
+          "rejected": 1,
+          "missed": 24,
+          "coverageCorrect": 0.36585365853658536
+        }
+      },
+      "audit": {
+        "version": "fishledger-contracts-v2",
+        "policy": {
+          "id": "fdwe_baseline",
+          "name": "Baseline (no extra quality gate)",
+          "family": "FDWE",
+          "targetPrecision": null
+        },
+        "summary": {
+          "total": 137,
+          "accepted": 120,
+          "rejected": 17,
+          "unavailable": 0,
+          "measuredAccepted": 0,
+          "regressionAccepted": 120,
+          "lwrAccepted": 0,
+          "detectionAccepted": 0,
+          "uniqueEntities": 137,
+          "acceptedUniqueEntities": 120,
+          "bySource": {
+            "regression": 120
+          },
+          "byType": {
+            "weight": 120
+          },
+          "rejectedReasons": {
+            "species_below_threshold": 15,
+            "species_not_accepted": 15,
+            "edge_margin_below_threshold": 3
+          }
+        }
+      }
+    },
+    "strictTest": {
+      "policy": {
+        "id": "fdwe_strict",
+        "label": "Strict (val target ~98%)",
+        "family": "FDWE",
+        "targetPrecision": 0.98,
+        "thresholds": {
+          "detectorScore": 0.55810546875,
+          "speciesProb": 0.9802879512258991,
+          "edgeMarginPx": 251.625,
+          "sharpness": 132.47471904864872
+        }
+      },
+      "split": "test",
+      "N": 197,
+      "predictions": 137,
+      "accepted": 39,
+      "acceptedMatched": 39,
+      "acceptedCorrect": 37,
+      "acceptedPrecision": 0.9487179487179487,
+      "coverageCorrect": 0.18781725888324874,
+      "coverageAcceptedMatched": 0.19796954314720813,
+      "falseAccepts": 2,
+      "acceptedUnmatched": 0,
+      "acceptedWrongSpecies": 2,
+      "weightCorrectN": 37,
+      "weightCorrectMaeG": 24.30219966979141,
+      "weightCorrectMape": 0.1912729087164328,
+      "weightMatchedIncludingWrongSpeciesN": 39,
+      "weightMatchedIncludingWrongSpeciesMaeG": 23.957801666233923,
+      "weightMatchedIncludingWrongSpeciesMape": 0.1906895088917863,
+      "weightMaeG": 24.30219966979141,
+      "weightMape": 0.1912729087164328,
+      "weightN": 37,
+      "weightMaeG_matched_including_wrong_species": 23.957801666233923,
+      "weightMape_matched_including_wrong_species": 0.1906895088917863,
+      "weightN_matched_including_wrong_species": 39,
+      "rejected": 98,
+      "rejectionReasons": {
+        "edge_margin_below_threshold": 70,
+        "species_below_threshold": 34,
+        "detector_below_threshold": 21,
+        "species_not_accepted": 15,
+        "sharpness_below_threshold": 30
+      },
+      "byTrueSpecies": {
+        "plaice": {
+          "N": 101,
+          "K": 24,
+          "acceptedMatched": 24,
+          "acceptedUnmatched": 0,
+          "rejected": 29,
+          "missed": 48,
+          "coverageCorrect": 0.2376237623762376
+        },
+        "turbot": {
+          "N": 11,
+          "K": 3,
+          "acceptedMatched": 3,
+          "acceptedUnmatched": 0,
+          "rejected": 7,
+          "missed": 1,
+          "coverageCorrect": 0.2727272727272727
+        },
+        "grey_gurnard": {
+          "N": 25,
+          "K": 8,
+          "acceptedMatched": 9,
+          "acceptedUnmatched": 0,
+          "rejected": 8,
+          "missed": 8,
+          "coverageCorrect": 0.32
+        },
+        "common_sole": {
+          "N": 23,
+          "K": 2,
+          "acceptedMatched": 2,
+          "acceptedUnmatched": 0,
+          "rejected": 7,
+          "missed": 14,
+          "coverageCorrect": 0.08695652173913043
+        },
+        "brill": {
+          "N": 3,
+          "K": 0,
+          "acceptedMatched": 0,
+          "acceptedUnmatched": 0,
+          "rejected": 3,
+          "missed": 0,
+          "coverageCorrect": 0
+        },
+        "dab": {
+          "N": 15,
+          "K": 0,
+          "acceptedMatched": 1,
+          "acceptedUnmatched": 0,
+          "rejected": 9,
+          "missed": 5,
+          "coverageCorrect": 0
+        },
+        "starry_ray": {
+          "N": 6,
+          "K": 0,
+          "acceptedMatched": 0,
+          "acceptedUnmatched": 0,
+          "rejected": 5,
+          "missed": 1,
+          "coverageCorrect": 0
+        },
+        "lesser_spotted_dogfish": {
+          "N": 5,
+          "K": 0,
+          "acceptedMatched": 0,
+          "acceptedUnmatched": 0,
+          "rejected": 5,
+          "missed": 0,
+          "coverageCorrect": 0
+        },
+        "whiting": {
+          "N": 8,
+          "K": 0,
+          "acceptedMatched": 0,
+          "acceptedUnmatched": 0,
+          "rejected": 4,
+          "missed": 4,
+          "coverageCorrect": 0
+        }
+      },
+      "byOcclusion": {
+        "31_60": {
+          "N": 35,
+          "K": 0,
+          "acceptedMatched": 1,
+          "acceptedUnmatched": 0,
+          "rejected": 6,
+          "missed": 28,
+          "coverageCorrect": 0
+        },
+        "00_00": {
+          "N": 108,
+          "K": 33,
+          "acceptedMatched": 34,
+          "acceptedUnmatched": 0,
+          "rejected": 57,
+          "missed": 17,
+          "coverageCorrect": 0.3055555555555556
+        },
+        "61_90": {
+          "N": 13,
+          "K": 0,
+          "acceptedMatched": 0,
+          "acceptedUnmatched": 0,
+          "rejected": 1,
+          "missed": 12,
+          "coverageCorrect": 0
+        },
+        "01_30": {
+          "N": 41,
+          "K": 4,
+          "acceptedMatched": 4,
+          "acceptedUnmatched": 0,
+          "rejected": 13,
+          "missed": 24,
+          "coverageCorrect": 0.0975609756097561
+        }
+      },
+      "audit": {
+        "version": "fishledger-contracts-v2",
+        "policy": {
+          "id": "fdwe_strict",
+          "name": "Strict (val target ~98%)",
+          "family": "FDWE",
+          "targetPrecision": 0.98
+        },
+        "summary": {
+          "total": 137,
+          "accepted": 39,
+          "rejected": 98,
+          "unavailable": 0,
+          "measuredAccepted": 0,
+          "regressionAccepted": 39,
+          "lwrAccepted": 0,
+          "detectionAccepted": 0,
+          "uniqueEntities": 137,
+          "acceptedUniqueEntities": 39,
+          "bySource": {
+            "regression": 39
+          },
+          "byType": {
+            "weight": 39
+          },
+          "rejectedReasons": {
+            "edge_margin_below_threshold": 70,
+            "species_below_threshold": 34,
+            "detector_below_threshold": 21,
+            "species_not_accepted": 15,
+            "sharpness_below_threshold": 30
+          }
+        }
+      }
+    },
+    "note": "K = accepted, one-to-one matched and correct species; main weight error is K-based."
+  },
+  "contractModules": {
+    "version": "fishledger-contracts-v2",
+    "tests": 20,
+    "allPassed": true
+  },
+  "records": {
+    "1000": {
+      "runId": "fdwe-20261212T160749Z-ebd9e5e6",
+      "counts": {
+        "groundTruthInstances": 2,
+        "predictions": 1,
+        "matched": 1,
+        "missed": 1,
+        "duplicatePredictions": 0,
+        "unmatchedPredictions": 0
+      },
+      "summary": {
+        "total": 4,
+        "accepted": 4,
+        "rejected": 0,
+        "unavailable": 0,
+        "measuredAccepted": 2,
+        "regressionAccepted": 1,
+        "lwrAccepted": 0,
+        "detectionAccepted": 1,
+        "uniqueEntities": 2,
+        "acceptedUniqueEntities": 2,
+        "bySource": {
+          "measured": 2,
+          "regression": 1,
+          "detection": 1
+        },
+        "byType": {
+          "weight": 3,
+          "count": 1
+        },
+        "rejectedReasons": {}
+      }
+    },
+    "1148": {
+      "runId": "fdwe-20261212T160753Z-ee0a1860",
+      "counts": {
+        "groundTruthInstances": 5,
+        "predictions": 5,
+        "matched": 2,
+        "missed": 3,
+        "duplicatePredictions": 0,
+        "unmatchedPredictions": 3
+      },
+      "summary": {
+        "total": 15,
+        "accepted": 15,
+        "rejected": 0,
+        "unavailable": 0,
+        "measuredAccepted": 5,
+        "regressionAccepted": 5,
+        "lwrAccepted": 0,
+        "detectionAccepted": 5,
+        "uniqueEntities": 8,
+        "acceptedUniqueEntities": 8,
+        "bySource": {
+          "measured": 5,
+          "regression": 5,
+          "detection": 5
+        },
+        "byType": {
+          "weight": 10,
+          "count": 5
+        },
+        "rejectedReasons": {}
+      }
+    }
+  },
+  "performance": {
+    "schemaVersion": "fishledger-perf-p1",
+    "measuredAt": "2026-12-12T16:06:10.542Z",
+    "environment": {
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "viewport": "1600x1000",
+      "executionProvider": "wasm/webgpu",
+      "device": "local headless Chrome"
+    },
+    "firstScreen": {
+      "wallMs": 4890,
+      "domContentLoaded": 3283.5,
+      "loadEvent": 4880.39999999851,
+      "fcp": 4144,
+      "resources": 21,
+      "resourceBytes": 1142505,
+      "slowest": [
+        {
+          "name": "",
+          "type": "script",
+          "bytes": 0,
+          "ms": 2473
+        },
+        {
+          "name": "css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap",
+          "type": "link",
+          "bytes": 1285,
+          "ms": 1222
+        },
+        {
+          "name": "upload-infer.js",
+          "type": "script",
+          "bytes": 112425,
+          "ms": 60
+        },
+        {
+          "name": "upload-workbench.js",
+          "type": "script",
+          "bytes": 104856,
+          "ms": 60
+        },
+        {
+          "name": "capture-geometry.js",
+          "type": "script",
+          "bytes": 5260,
+          "ms": 56
+        },
+        {
+          "name": "entity-ledger.js",
+          "type": "script",
+          "bytes": 7459,
+          "ms": 52
+        },
+        {
+          "name": "prediction-interval.js",
+          "type": "script",
+          "bytes": 4649,
+          "ms": 52
+        },
+        {
+          "name": "species-decision.js",
+          "type": "script",
+          "bytes": 8102,
+          "ms": 48
+        }
+      ],
+      "longTasks": [
+        76,
+        143,
+        228,
+        73
+      ]
+    },
+    "modelInit": {
+      "detectSegMs": 5279,
+      "classifierMs": 620,
+      "status": {
+        "detector": true,
+        "fvDetector": false,
+        "detectorMode": "fishial",
+        "classifier": true,
+        "classifierError": null,
+        "modelError": null,
+        "classifierVersion": "fishial-cls-v9.2-fc",
+        "modelBundleVersion": "phase1-core-2026-12-10",
+        "executionProvider": "wasm/webgpu"
+      }
+    },
+    "singleImage": {
+      "width": 900,
+      "height": 900,
+      "detections": 1,
+      "detectMs": 3395,
+      "classifyMs": 770,
+      "scores": [
+        0.8466796875
+      ],
+      "top": [
+        {
+          "name": "Platichthys flesus",
+          "prob": 0.9350969791412354
+        },
+        {
+          "name": "Platichthys stellatus",
+          "prob": 0.019872361794114113
+        },
+        {
+          "name": "Paralichthys californicus",
+          "prob": 0.018581712618470192
+        }
+      ]
+    },
+    "errors": []
+  },
+  "knownLimits": [
+    "FDWE detector recall is 58.9% at conf 0.25; 81 of 197 test instances are missed.",
+    "End-to-end baseline K/A is 83.3% (K=100/A=120); K-based weight MAE is 38.56 g / MAPE 24.71%, worse than the authors' 29.74 g / 23.78% under a different protocol.",
+    "The matched-only 93.6% accepted precision from P1 is not an end-to-end accepted precision; unmatched predictions count against.",
+    "The authors' YOLOv5 checkpoint is not loadable with weights_only=True and is not deployed; the project uses its own end-to-end baseline.",
+    "Deployment heads were refit on train+val and val was used for policy selection; val is not an independent validation split.",
+    "197 are annotated instances; no persistent individual IDs, so no same-fish leakage claim.",
+    "Old entry first screen loads Tailwind and Google Fonts from external CDNs (3.2 s and 1.2 s in the local profile); the new entry does not."
+  ],
+  "next": [
+    "P2: four frozen FDWE quality policies on val; test once; precision-coverage curve.",
+    "P2: offline observation caches and browser policy replays; shared contract config/golden tests.",
+    "P3: three-view UI, audit panel, export, English demo path, cached first screen."
+  ]
+}

@@ -1,0 +1,254 @@
+{
+ "imageId": "2021_02_25_den_helder_781_rgb.png",
+ "imagePath": "assets/fdwe/test-samples/2021_02_25_den_helder_781_rgb.jpg",
+ "width": 1280,
+ "height": 1280,
+ "originalPath": "images/test/2021_02_25_den_helder_781_rgb.png",
+ "observations": [
+  {
+   "id": "pred:2021_02_25_den_helder_781_rgb:0",
+   "entityId": "gt:2021_02_25_den_helder_781_rgb:0",
+   "referenceId": "gt:2021_02_25_den_helder_781_rgb:0",
+   "observationType": "weight",
+   "evidenceSource": "regression",
+   "value": 85.74111371030209,
+   "unit": "g",
+   "method": "fdwe-logits-head-v2-2026-12-08",
+   "methodVersion": "fdwe-logits-head-v2-2026-12-08",
+   "dedupeKey": "pred:2021_02_25_den_helder_781_rgb:0",
+   "facts": {
+    "domainMatch": true,
+    "speciesInDomain": true,
+    "detectorScore": 0.962890625,
+    "speciesProb": 0.9999292266824087,
+    "speciesAccepted": true,
+    "imageValid": true,
+    "bboxValid": true,
+    "sharpness": 204.29905390733333,
+    "edgeMarginPx": 15.75,
+    "completeness": null,
+    "requiresScale": false,
+    "methodKnown": true
+   },
+   "checks": {
+    "domainMatch": {
+     "value": true,
+     "source": "fdwe domain"
+    },
+    "speciesInDomain": {
+     "value": true,
+     "source": "species head label set"
+    },
+    "detectorScore": {
+     "value": 0.962890625,
+     "source": "detector post-NMS score"
+    },
+    "speciesProb": {
+     "value": 0.9999292266824087,
+     "source": "species head softmax"
+    },
+    "speciesAccepted": {
+     "value": true,
+     "source": "accept threshold 0.7999999999999999"
+    },
+    "imageValid": {
+     "value": true,
+     "source": "decoded 1280x1280 image"
+    },
+    "bboxValid": {
+     "value": true,
+     "source": "bbox geometry"
+    },
+    "sharpness": {
+     "value": 204.29905390733333,
+     "source": "whole-image Laplacian variance (grayscale, CV_64F)"
+    },
+    "edgeMarginPx": {
+     "value": 15.75,
+     "source": "min distance from bbox to image boundary, px"
+    },
+    "completeness": {
+     "value": null,
+     "source": "mask completeness not evaluated for FDWE"
+    },
+    "requiresScale": {
+     "value": false,
+     "source": "FDWE direct regression needs no physical scale"
+    },
+    "methodKnown": {
+     "value": true,
+     "source": "deployed FDWE heads"
+    }
+   },
+   "dependsOn": [],
+   "meta": {
+    "img": "2021_02_25_den_helder_781_rgb.png",
+    "predIndex": 0,
+    "species": "plaice",
+    "matched": true,
+    "iou": 0.9504869648231303,
+    "trueSpecies": "plaice",
+    "trueW": 108,
+    "occlusion": "00_00",
+    "box": [
+     563.5,
+     923.75,
+     882.5,
+     1264.25
+    ],
+    "duplicatePrediction": false,
+    "intervalG": [
+     55.80838023064069,
+     131.72821984621424
+    ]
+   },
+   "evidenceRef": "validation/fdwe-e2e-live-test-conf025.json#2021_02_25_den_helder_781_rgb.png/pred/0"
+  },
+  {
+   "id": "pred:2021_02_25_den_helder_781_rgb:1",
+   "entityId": "pred:2021_02_25_den_helder_781_rgb:1",
+   "referenceId": null,
+   "observationType": "weight",
+   "evidenceSource": "regression",
+   "value": 89.79003349589188,
+   "unit": "g",
+   "method": "fdwe-logits-head-v2-2026-12-08",
+   "methodVersion": "fdwe-logits-head-v2-2026-12-08",
+   "dedupeKey": "pred:2021_02_25_den_helder_781_rgb:1",
+   "facts": {
+    "domainMatch": true,
+    "speciesInDomain": true,
+    "detectorScore": 0.8095703125,
+    "speciesProb": 0.4356250361396968,
+    "speciesAccepted": false,
+    "imageValid": true,
+    "bboxValid": true,
+    "sharpness": 204.29905390733333,
+    "edgeMarginPx": 0,
+    "completeness": null,
+    "requiresScale": false,
+    "methodKnown": true
+   },
+   "checks": {
+    "domainMatch": {
+     "value": true,
+     "source": "fdwe domain"
+    },
+    "speciesInDomain": {
+     "value": true,
+     "source": "species head label set"
+    },
+    "detectorScore": {
+     "value": 0.8095703125,
+     "source": "detector post-NMS score"
+    },
+    "speciesProb": {
+     "value": 0.4356250361396968,
+     "source": "species head softmax"
+    },
+    "speciesAccepted": {
+     "value": false,
+     "source": "accept threshold 0.7999999999999999"
+    },
+    "imageValid": {
+     "value": true,
+     "source": "decoded 1280x1280 image"
+    },
+    "bboxValid": {
+     "value": true,
+     "source": "bbox geometry"
+    },
+    "sharpness": {
+     "value": 204.29905390733333,
+     "source": "whole-image Laplacian variance (grayscale, CV_64F)"
+    },
+    "edgeMarginPx": {
+     "value": 0,
+     "source": "min distance from bbox to image boundary, px"
+    },
+    "completeness": {
+     "value": null,
+     "source": "mask completeness not evaluated for FDWE"
+    },
+    "requiresScale": {
+     "value": false,
+     "source": "FDWE direct regression needs no physical scale"
+    },
+    "methodKnown": {
+     "value": true,
+     "source": "deployed FDWE heads"
+    }
+   },
+   "dependsOn": [],
+   "meta": {
+    "img": "2021_02_25_den_helder_781_rgb.png",
+    "predIndex": 1,
+    "species": "common_sole",
+    "matched": false,
+    "iou": null,
+    "trueSpecies": null,
+    "trueW": null,
+    "occlusion": null,
+    "box": [
+     563.125,
+     0,
+     859.875,
+     263.75
+    ],
+    "duplicatePrediction": false,
+    "intervalG": [
+     58.443798003274644,
+     137.94877113807104
+    ]
+   },
+   "evidenceRef": "validation/fdwe-e2e-live-test-conf025.json#2021_02_25_den_helder_781_rgb.png/pred/1"
+  }
+ ],
+ "references": [
+  {
+   "id": "ref:gt:2021_02_25_den_helder_781_rgb:0",
+   "entityId": "gt:2021_02_25_den_helder_781_rgb:0",
+   "referenceId": "gt:2021_02_25_den_helder_781_rgb:0",
+   "observationType": "weight",
+   "evidenceSource": "measured",
+   "value": 108,
+   "unit": "g",
+   "facts": {
+    "referencePresent": true,
+    "linkValid": true
+   },
+   "checks": {
+    "referencePresent": {
+     "value": true,
+     "source": "FDWE labels/test/2021_02_25_den_helder_781_rgb.txt"
+    },
+    "linkValid": {
+     "value": true,
+     "source": "reference_id joins label row"
+    }
+   },
+   "dedupeKey": "ref:gt:2021_02_25_den_helder_781_rgb:0",
+   "source": "FDWE labels/test/2021_02_25_den_helder_781_rgb.txt line 0",
+   "referenceSpecies": "plaice",
+   "referenceProvenance": {
+    "split": "test",
+    "file": "labels/test/2021_02_25_den_helder_781_rgb.txt",
+    "line": 0,
+    "raw": "0 0.566797 0.859375 0.249219 0.264062 0.108 00_00",
+    "conversion": "weight kg -> g (x1000)"
+   },
+   "meta": {
+    "img": "2021_02_25_den_helder_781_rgb.png",
+    "species": "plaice",
+    "trueW": 108,
+    "occlusion": "00_00",
+    "box": [
+     566,
+     931.00032,
+     885.0003200000001,
+     1268.99968
+    ]
+   }
+  }
+ ]
+}

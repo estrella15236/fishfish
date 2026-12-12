@@ -1,0 +1,983 @@
+{
+  "schemaVersion": "fishledger-ui-acceptance-v2",
+  "target": "http://127.0.0.1:8031/fishfish/",
+  "checks": [
+    {
+      "id": "01 撤销 · scale off",
+      "section": true,
+      "pass": true
+    },
+    {
+      "id": "01_scale_off_counts",
+      "expected": {
+        "det": 13,
+        "px": 13,
+        "tl": 0,
+        "lwr": 0
+      },
+      "actual": {
+        "det": 13,
+        "px": 13,
+        "tl": 0,
+        "lwr": 0
+      },
+      "pass": true
+    },
+    {
+      "id": "01_video_and_boxes_retained",
+      "expected": {
+        "entities": 13,
+        "video": true,
+        "canvas": true
+      },
+      "actual": {
+        "entities": 13,
+        "video": true,
+        "canvas": true
+      },
+      "pass": true
+    },
+    {
+      "id": "01_weight_summary_empty",
+      "expected": {
+        "allNull": true,
+        "reasons": true
+      },
+      "actual": {
+        "allNull": true,
+        "reasons": true
+      },
+      "pass": true
+    },
+    {
+      "id": "02 恢复 · three toggle rounds",
+      "section": true,
+      "pass": true
+    },
+    {
+      "id": "02_restore_counts",
+      "expected": {
+        "tl": 13,
+        "lwr": 8
+      },
+      "actual": {
+        "tl": 13,
+        "lwr": 8
+      },
+      "pass": true
+    },
+    {
+      "id": "02_restore_identical",
+      "expected": {
+        "tl:E2": [
+          "accepted",
+          314.40456563620563,
+          []
+        ],
+        "w:E2": [
+          "accepted",
+          270.68681316929576,
+          []
+        ],
+        "tl:E1": [
+          "accepted",
+          298.57378454188444,
+          []
+        ],
+        "w:E1": [
+          "accepted",
+          230.86633702204824,
+          []
+        ],
+        "tl:E4": [
+          "accepted",
+          295.68056754776086,
+          []
+        ],
+        "w:E4": [
+          "accepted",
+          229.12942648058686,
+          []
+        ],
+        "tl:E10": [
+          "accepted",
+          417.3994037941673,
+          []
+        ],
+        "w:E10": [
+          "accepted",
+          662.5921938707912,
+          []
+        ],
+        "tl:E3": [
+          "accepted",
+          342.424796398355,
+          []
+        ],
+        "w:E3": [
+          "rejected",
+          null,
+          [
+            "length_out_of_range"
+          ]
+        ],
+        "tl:E5": [
+          "accepted",
+          325.6334311266578,
+          []
+        ],
+        "w:E5": [
+          "rejected",
+          null,
+          [
+            "species_not_accepted"
+          ]
+        ],
+        "tl:E8": [
+          "accepted",
+          280.02989196475386,
+          []
+        ],
+        "w:E8": [
+          "accepted",
+          193.79217006022063,
+          []
+        ],
+        "tl:E13": [
+          "accepted",
+          331.1668139247674,
+          []
+        ],
+        "w:E13": [
+          "rejected",
+          null,
+          [
+            "length_out_of_range"
+          ]
+        ],
+        "tl:E11": [
+          "accepted",
+          340.9238959706557,
+          []
+        ],
+        "w:E11": [
+          "accepted",
+          355.24798209949796,
+          []
+        ],
+        "tl:E14": [
+          "accepted",
+          246.3906977367188,
+          []
+        ],
+        "w:E14": [
+          "accepted",
+          127.76277211262703,
+          []
+        ],
+        "tl:E18": [
+          "accepted",
+          328.3533090330584,
+          []
+        ],
+        "w:E18": [
+          "rejected",
+          null,
+          [
+            "length_out_of_range"
+          ]
+        ],
+        "tl:E19": [
+          "accepted",
+          287.2617165101702,
+          []
+        ],
+        "w:E19": [
+          "accepted",
+          204.97313015804733,
+          []
+        ],
+        "tl:E15": [
+          "accepted",
+          549.3860666716475,
+          []
+        ],
+        "w:E15": [
+          "rejected",
+          null,
+          [
+            "length_out_of_range",
+            "species_not_accepted"
+          ]
+        ]
+      },
+      "actual": {
+        "tl:E2": [
+          "accepted",
+          314.40456563620563,
+          []
+        ],
+        "w:E2": [
+          "accepted",
+          270.68681316929576,
+          []
+        ],
+        "tl:E1": [
+          "accepted",
+          298.57378454188444,
+          []
+        ],
+        "w:E1": [
+          "accepted",
+          230.86633702204824,
+          []
+        ],
+        "tl:E4": [
+          "accepted",
+          295.68056754776086,
+          []
+        ],
+        "w:E4": [
+          "accepted",
+          229.12942648058686,
+          []
+        ],
+        "tl:E10": [
+          "accepted",
+          417.3994037941673,
+          []
+        ],
+        "w:E10": [
+          "accepted",
+          662.5921938707912,
+          []
+        ],
+        "tl:E3": [
+          "accepted",
+          342.424796398355,
+          []
+        ],
+        "w:E3": [
+          "rejected",
+          null,
+          [
+            "length_out_of_range"
+          ]
+        ],
+        "tl:E5": [
+          "accepted",
+          325.6334311266578,
+          []
+        ],
+        "w:E5": [
+          "rejected",
+          null,
+          [
+            "species_not_accepted"
+          ]
+        ],
+        "tl:E8": [
+          "accepted",
+          280.02989196475386,
+          []
+        ],
+        "w:E8": [
+          "accepted",
+          193.79217006022063,
+          []
+        ],
+        "tl:E13": [
+          "accepted",
+          331.1668139247674,
+          []
+        ],
+        "w:E13": [
+          "rejected",
+          null,
+          [
+            "length_out_of_range"
+          ]
+        ],
+        "tl:E11": [
+          "accepted",
+          340.9238959706557,
+          []
+        ],
+        "w:E11": [
+          "accepted",
+          355.24798209949796,
+          []
+        ],
+        "tl:E14": [
+          "accepted",
+          246.3906977367188,
+          []
+        ],
+        "w:E14": [
+          "accepted",
+          127.76277211262703,
+          []
+        ],
+        "tl:E18": [
+          "accepted",
+          328.3533090330584,
+          []
+        ],
+        "w:E18": [
+          "rejected",
+          null,
+          [
+            "length_out_of_range"
+          ]
+        ],
+        "tl:E19": [
+          "accepted",
+          287.2617165101702,
+          []
+        ],
+        "w:E19": [
+          "accepted",
+          204.97313015804733,
+          []
+        ],
+        "tl:E15": [
+          "accepted",
+          549.3860666716475,
+          []
+        ],
+        "w:E15": [
+          "rejected",
+          null,
+          [
+            "length_out_of_range",
+            "species_not_accepted"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "03 物种 · revoke #21 species",
+      "section": true,
+      "pass": true
+    },
+    {
+      "id": "03_species_revoke",
+      "expected": {
+        "tl": 13,
+        "lwr": 7
+      },
+      "actual": {
+        "tl": 13,
+        "lwr": 7
+      },
+      "pass": true
+    },
+    {
+      "id": "03_species_restore",
+      "expected": 8,
+      "actual": 8,
+      "pass": true
+    },
+    {
+      "id": "03_species_26_35",
+      "expected": true,
+      "actual": [
+        [
+          "26",
+          false,
+          [
+            "species_not_accepted"
+          ]
+        ],
+        [
+          "35",
+          false,
+          [
+            "species_not_accepted",
+            "length_out_of_range"
+          ]
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "03_range_25_28_31",
+      "expected": true,
+      "actual": [
+        [
+          "25",
+          false
+        ],
+        [
+          "28",
+          false
+        ],
+        [
+          "31",
+          false
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "04 策略 · 1148 and 1471",
+      "section": true,
+      "pass": true
+    },
+    {
+      "id": "04_1148_A_5_0_5",
+      "expected": [
+        5,
+        0,
+        5
+      ],
+      "actual": [
+        5,
+        0,
+        5
+      ],
+      "pass": true
+    },
+    {
+      "id": "04_1148_K_2_0_2",
+      "expected": [
+        2,
+        0,
+        2
+      ],
+      "actual": [
+        2,
+        0,
+        2
+      ],
+      "pass": true
+    },
+    {
+      "id": "04_1148_K0_mae_null",
+      "expected": null,
+      "actual": null,
+      "pass": true
+    },
+    {
+      "id": "04_1471_3_2_0_2",
+      "expected": [
+        3,
+        2,
+        0,
+        2
+      ],
+      "actual": [
+        3,
+        2,
+        0,
+        2
+      ],
+      "pass": true
+    },
+    {
+      "id": "05 实称 · 5 measured references",
+      "section": true,
+      "pass": true
+    },
+    {
+      "id": "05_measured_5",
+      "expected": 5,
+      "actual": 5,
+      "pass": true
+    },
+    {
+      "id": "05_measured_identical",
+      "expected": [
+        [
+          "ref:gt:2021_02_25_den_helder_1148_rgb:0",
+          135,
+          "g",
+          "measured"
+        ],
+        [
+          "ref:gt:2021_02_25_den_helder_1148_rgb:1",
+          129,
+          "g",
+          "measured"
+        ],
+        [
+          "ref:gt:2021_02_25_den_helder_1148_rgb:2",
+          104,
+          "g",
+          "measured"
+        ],
+        [
+          "ref:gt:2021_02_25_den_helder_1148_rgb:3",
+          116,
+          "g",
+          "measured"
+        ],
+        [
+          "ref:gt:2021_02_25_den_helder_1148_rgb:4",
+          136,
+          "g",
+          "measured"
+        ]
+      ],
+      "actual": [
+        [
+          "ref:gt:2021_02_25_den_helder_1148_rgb:0",
+          135,
+          "g",
+          "measured"
+        ],
+        [
+          "ref:gt:2021_02_25_den_helder_1148_rgb:1",
+          129,
+          "g",
+          "measured"
+        ],
+        [
+          "ref:gt:2021_02_25_den_helder_1148_rgb:2",
+          104,
+          "g",
+          "measured"
+        ],
+        [
+          "ref:gt:2021_02_25_den_helder_1148_rgb:3",
+          116,
+          "g",
+          "measured"
+        ],
+        [
+          "ref:gt:2021_02_25_den_helder_1148_rgb:4",
+          136,
+          "g",
+          "measured"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "05_three_missed",
+      "expected": 3,
+      "actual": 3,
+      "pass": true
+    },
+    {
+      "id": "05_download_measured",
+      "expected": 5,
+      "actual": {
+        "json": 5,
+        "csv": 5
+      },
+      "pass": true
+    },
+    {
+      "id": "05_download_values_match",
+      "expected": [
+        104,
+        116,
+        129,
+        135,
+        136
+      ],
+      "actual": [
+        104,
+        116,
+        129,
+        135,
+        136
+      ],
+      "pass": true
+    },
+    {
+      "id": "06 去重 · GRIIDC frames",
+      "section": true,
+      "pass": true
+    },
+    {
+      "id": "06_15_frame_counts",
+      "expected": {
+        "accepted": 15,
+        "median": 12
+      },
+      "actual": {
+        "accepted": 15,
+        "median": 12
+      },
+      "pass": true
+    },
+    {
+      "id": "06_duplicate_same_frame",
+      "expected": 15,
+      "actual": 15,
+      "pass": true
+    },
+    {
+      "id": "06_unique_rejected",
+      "expected": {
+        "status": "rejected",
+        "reasons": [
+          "identity_unresolved"
+        ]
+      },
+      "actual": {
+        "status": "rejected",
+        "reasons": [
+          "identity_unresolved"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "07 空值 · 32 rejected",
+      "section": true,
+      "pass": true
+    },
+    {
+      "id": "07_78_32",
+      "expected": {
+        "n": 78,
+        "rejected": 32
+      },
+      "actual": {
+        "n": 78,
+        "rejected": 32
+      },
+      "pass": true
+    },
+    {
+      "id": "07_rejected_nulls",
+      "expected": true,
+      "actual": {
+        "n": 32,
+        "nullValues": true,
+        "reasons": true,
+        "griidcNoRef": true,
+        "fdweNoCal": true,
+        "fishvisCal": true
+      },
+      "pass": true
+    },
+    {
+      "id": "07_json_csv_rejected",
+      "expected": 32,
+      "actual": {
+        "json": 32,
+        "csv": 32
+      },
+      "pass": true
+    },
+    {
+      "id": "07_csv_null_literal",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "08 隔离 · per-scene state",
+      "section": true,
+      "pass": true
+    },
+    {
+      "id": "08_state_retained",
+      "expected": {
+        "sample": "2021_04_01_wageningen_1471_rgb.png",
+        "policy": "fdwe_strict",
+        "scale": "off",
+        "frame": 3
+      },
+      "actual": {
+        "sample": "2021_04_01_wageningen_1471_rgb.png",
+        "policy": "fdwe_strict",
+        "scale": "off",
+        "frame": 3
+      },
+      "pass": true
+    },
+    {
+      "id": "08_griidc_no_length_weight",
+      "expected": [
+        "count"
+      ],
+      "actual": [
+        "count"
+      ],
+      "pass": true
+    },
+    {
+      "id": "08_fishvis_weights_retained",
+      "expected": 13,
+      "actual": 13,
+      "pass": true
+    },
+    {
+      "id": "08_reset_defaults",
+      "expected": {
+        "sample": "2021_02_25_den_helder_1148_rgb.png",
+        "policy": "fdwe_baseline",
+        "scale": "on",
+        "frame": 0,
+        "mode": "Precomputed replay"
+      },
+      "actual": {
+        "sample": "2021_02_25_den_helder_1148_rgb.png",
+        "policy": "fdwe_baseline",
+        "scale": "on",
+        "frame": 0,
+        "mode": "Precomputed replay"
+      },
+      "pass": true
+    },
+    {
+      "id": "08_unknown_upload_general",
+      "expected": {
+        "matched": false,
+        "domain": "general",
+        "scale": null
+      },
+      "actual": {
+        "matched": false,
+        "domain": "general",
+        "scale": null
+      },
+      "pass": true
+    },
+    {
+      "id": "09 一致 · filters and downloads",
+      "section": true,
+      "pass": true
+    },
+    {
+      "id": "09_all_count",
+      "expected": 78,
+      "actual": {
+        "dom": 78,
+        "json": 78,
+        "csv": 78
+      },
+      "pass": true
+    },
+    {
+      "id": "09_all_ids",
+      "expected": true,
+      "actual": {
+        "dom": 78,
+        "vis": 78
+      },
+      "pass": true
+    },
+    {
+      "id": "09_all_json_csv",
+      "expected": true,
+      "actual": {
+        "json": 78,
+        "csv": 78
+      },
+      "pass": true
+    },
+    {
+      "id": "09_FishVIS_count",
+      "expected": 52,
+      "actual": {
+        "dom": 52,
+        "json": 52,
+        "csv": 52
+      },
+      "pass": true
+    },
+    {
+      "id": "09_FishVIS_ids",
+      "expected": true,
+      "actual": {
+        "dom": 52,
+        "vis": 52
+      },
+      "pass": true
+    },
+    {
+      "id": "09_FishVIS_json_csv",
+      "expected": true,
+      "actual": {
+        "json": 52,
+        "csv": 52
+      },
+      "pass": true
+    },
+    {
+      "id": "09_FishVIS+LWR_count",
+      "expected": 13,
+      "actual": {
+        "dom": 13,
+        "json": 13,
+        "csv": 13
+      },
+      "pass": true
+    },
+    {
+      "id": "09_FishVIS+LWR_ids",
+      "expected": true,
+      "actual": {
+        "dom": 13,
+        "vis": 13
+      },
+      "pass": true
+    },
+    {
+      "id": "09_FishVIS+LWR_json_csv",
+      "expected": true,
+      "actual": {
+        "json": 13,
+        "csv": 13
+      },
+      "pass": true
+    },
+    {
+      "id": "09_empty_count",
+      "expected": 0,
+      "actual": {
+        "dom": 0,
+        "json": 0,
+        "csv": 0
+      },
+      "pass": true
+    },
+    {
+      "id": "09_empty_ids",
+      "expected": true,
+      "actual": {
+        "dom": 0,
+        "vis": 0
+      },
+      "pass": true
+    },
+    {
+      "id": "09_empty_json_csv",
+      "expected": true,
+      "actual": {
+        "json": 0,
+        "csv": 0
+      },
+      "pass": true
+    },
+    {
+      "id": "09_snapshot_stable",
+      "expected": "ledger-532b12d3",
+      "actual": "ledger-532b12d3",
+      "pass": true
+    },
+    {
+      "id": "09_lwr_13_null",
+      "expected": {
+        "n": 13,
+        "allNull": true,
+        "reasons": true
+      },
+      "actual": {
+        "n": 13,
+        "allNull": true,
+        "reasons": true
+      },
+      "pass": true
+    },
+    {
+      "id": "10 对等 · offline vs browser",
+      "section": true,
+      "pass": true
+    },
+    {
+      "id": "10_35_predictions_boxes",
+      "expected": {
+        "total": 35,
+        "missing": 0,
+        "sameIds": 35
+      },
+      "actual": {
+        "total": 35,
+        "missing": 0,
+        "sameIds": 35
+      },
+      "pass": true
+    },
+    {
+      "id": "10_browser_offline_parity",
+      "expected": 140,
+      "actual": 140,
+      "pass": true
+    },
+    {
+      "id": "10_fishvis_px_recompute",
+      "expected": {
+        "tlOk": 13,
+        "wOk": 13,
+        "n": 13
+      },
+      "actual": {
+        "tlOk": 13,
+        "wOk": 13,
+        "n": 13
+      },
+      "pass": true
+    },
+    {
+      "id": "10_griidc_boxes_reaggregate",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "extra · old URL, archive, rapid switching",
+      "section": true,
+      "pass": true
+    },
+    {
+      "id": "X_old_url_preserved",
+      "expected": true,
+      "actual": {
+        "path": "/fishfish/index.html",
+        "search": "?from=old",
+        "hash": "#fdwe"
+      },
+      "pass": true
+    },
+    {
+      "id": "X_archive_links",
+      "expected": {
+        "ok": true,
+        "hasLegacy": true,
+        "hasUpload": true,
+        "hasPhase2": true
+      },
+      "actual": {
+        "ok": true,
+        "hasLegacy": true,
+        "hasUpload": true,
+        "hasPhase2": true
+      },
+      "pass": true
+    },
+    {
+      "id": "X_rapid_switch",
+      "expected": true,
+      "actual": {
+        "tabs": [
+          "fishvis",
+          "griidc",
+          "ledger",
+          "fdwe",
+          "fishvis",
+          "griidc"
+        ],
+        "errors": 0
+      },
+      "pass": true
+    },
+    {
+      "id": "X_no_page_errors",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    }
+  ],
+  "passed": 52,
+  "total": 52,
+  "allPassed": true,
+  "errors": []
+}

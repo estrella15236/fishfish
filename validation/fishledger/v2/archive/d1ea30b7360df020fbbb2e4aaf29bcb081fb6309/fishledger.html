@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FishLedger · Evidence Auditing</title>
+<link rel="icon" href="data:," />
+<style>
+:root{--bg:#f5f7fa;--card:#fff;--line:#e2e8f0;--ink:#0f172a;--muted:#64748b;--sky:#0284c7;--green:#059669;--amber:#d97706;--rose:#e11d48;--violet:#7c3aed}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.45 Inter,'Noto Sans SC',system-ui,sans-serif}
+header{position:sticky;top:0;z-index:9;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.wrap{max-width:1480px;margin:0 auto;padding:0 18px}
+.hrow{display:flex;align-items:center;gap:16px;padding:10px 0;flex-wrap:wrap}
+.brand{font-weight:800;font-size:17px}.brand span{color:var(--sky)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 9px;font:10px ui-monospace,monospace;color:var(--muted)}.chip b{color:var(--ink)}
+nav{display:flex;gap:4px;overflow:auto;padding-bottom:8px}nav button{border:0;background:transparent;padding:7px 12px;border-radius:8px;font-size:12px;color:var(--muted);cursor:pointer;white-space:nowrap}nav button.on{background:#e0f2fe;color:#075985;font-weight:700}
+main{padding:18px 0 60px}.panel{display:none}.panel.on{display:block}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:minmax(0,1.25fr) minmax(360px,.75fr)}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}h2{font-size:13px;margin:0 0 10px}h3{font-size:12px;margin:0 0 8px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.spread{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.muted{color:var(--muted);font-size:11px}.mono{font-family:ui-monospace,monospace}.big{font-size:26px;font-weight:800;letter-spacing:-.5px}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:6px;font-size:10px;font-weight:700;border:1px solid}
+.ok{background:#ecfdf5;color:#047857;border-color:#a7f3d0}.warn{background:#fffbeb;color:#b45309;border-color:#fde68a}.bad{background:#fff1f2;color:#be123c;border-color:#fecdd3}.info{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}.violet{background:#f5f3ff;color:#6d28d9;border-color:#ddd6fe}
+button.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;font-size:11px;cursor:pointer}button.btn.primary{background:var(--sky);border-color:var(--sky);color:#fff;font-weight:700}button.btn.dark{background:#0f172a;border-color:#0f172a;color:#fff}select{padding:6px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;font-size:12px}
+.scroll{max-height:520px;overflow:auto}table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line);padding:5px 4px;position:sticky;top:0;background:#fff}td{border-bottom:1px solid #f1f5f9;padding:5px 4px;vertical-align:top}tr.click{cursor:pointer}tr.click:hover,tr.sel{background:#f0f9ff}
+.stage{position:relative;background:#0b1220;border-radius:12px;overflow:hidden;min-height:420px;display:flex;align-items:center;justify-content:center}.stage canvas{max-width:100%;max-height:620px;display:block}.stage video{width:100%;max-height:620px;display:block;background:#0b1220}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:4px 10px;font-size:11px}.kv .k{color:var(--muted)}
+.pill{border:1px solid var(--line);border-radius:9px;padding:7px 9px;background:#f8fafc;font-size:11px}
+.contract{display:flex;flex-wrap:wrap;gap:5px}.contract span{border:1px solid var(--line);border-radius:999px;padding:2px 7px;font-size:10px;background:#fff}
+.contract span.pass{border-color:#a7f3d0;background:#ecfdf5;color:#047857}.contract span.fail{border-color:#fecdd3;background:#fff1f2;color:#be123c}
+.note{font-size:10px;color:var(--muted);line-height:1.5}.warnbox{border-left:3px solid #f59e0b;background:#fffbeb;padding:8px 10px;border-radius:0 8px 8px 0;font-size:11px}.okbox{border-left:3px solid #10b981;background:#ecfdf5;padding:8px 10px;border-radius:0 8px 8px 0;font-size:11px}
+.toggle{padding:4px;border:1px solid var(--line);border-radius:999px;background:#f8fafc}.toggle button{border:0;background:transparent;padding:5px 10px;border-radius:999px;font-size:11px;cursor:pointer}.toggle button.on{background:#0f172a;color:#fff}
+.crop{width:100%;max-height:260px;object-fit:contain;background:#0b1220;border-radius:10px}
+.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.summary .pill .lbl{font-size:9px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+@media(max-width:1100px){.g2,.g3,.g4,.summary{grid-template-columns:1fr}.stage{min-height:320px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="hrow">
+    <div class="brand">Fish<span>Ledger</span></div>
+    <div class="chips" id="versionChips"></div>
+    <div style="flex:1"></div>
+    <span class="badge info" id="loadState">loading evidence…</span>
+  </div>
+  <nav id="tabs">
+    <button data-tab="fdwe" class="on">FDWE · measured</button>
+    <button data-tab="fishvis">FishVIS · LWR contract</button>
+    <button data-tab="griidc">GRIIDC · detected-only</button>
+    <button data-tab="ledger">Audit Ledger</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <!-- FDWE -->
+  <section class="panel on" id="p-fdwe">
+    <div class="warnbox" style="margin-bottom:12px"><b>Evidence classes:</b> reference weights from FDWE labels are <b>measured</b>; model outputs are <b>estimated (regression)</b>. The policy gates the estimate, never the measured reference. Cached-observation policy evaluation — no inference runs in this view.</div>
+    <div class="grid g2">
+      <div class="card">
+        <div class="spread"><h2>FDWE measured reference vs estimated weight</h2>
+          <div class="row"><select id="fdweSample"></select><select id="fdwePolicy"></select></div></div>
+        <div class="stage"><canvas id="fdweCanvas"></canvas></div>
+        <div class="row" style="margin-top:8px"><span class="badge info" id="fdweStageBadge">sample</span><span class="muted" id="fdweImageMeta"></span></div>
+        <div class="summary" id="fdweSummary" style="margin-top:10px"></div>
+        <p class="note" id="fdweNote"></p>
+      </div>
+      <div class="card">
+        <div class="spread"><h2>Instance audit</h2><span class="badge" id="fdweBadge">—</span></div>
+        <div class="scroll" style="max-height:300px"><table id="fdweTable"></table></div>
+        <h3 style="margin-top:12px">Selected instance</h3>
+        <div class="row"><canvas id="fdweCrop" class="crop" style="max-width:180px;height:180px" aria-label="crop"></canvas></div>
+        <div class="kv" id="fdweDetail" style="margin-top:8px"></div>
+        <div class="row" style="margin-top:10px"><button class="btn primary" id="fdweExportJson">Export ledger JSON</button><button class="btn" id="fdweExportCsv">CSV</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FishVIS -->
+  <section class="panel" id="p-fishvis">
+    <div class="card">
+      <div class="spread"><div><h2>FishVIS · physical-scale contract</h2><p class="muted">All weights are estimated from a length–weight relationship. They are not measured references.</p></div>
+        <div class="toggle" id="scaleToggle"><button data-scale="on" class="on">Scale on</button><button data-scale="off">Scale off</button></div></div>
+      <div id="fvBanner" style="margin-top:10px"></div>
+      <div class="summary" id="fvSummary" style="margin-top:10px"></div>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card"><h2>13 official individuals</h2><div class="scroll" style="max-height:520px"><table id="fvTable"></table></div></div>
+      <div class="card"><h2>Evidence detail</h2><img id="fvCrop" class="crop" alt="crop" /><div class="kv" id="fvDetail" style="margin-top:10px"></div>
+        <p class="note" style="margin-top:8px">On scale removal, absolute length and LWR weight are invalidated; detection observations and the original record remain.</p></div>
+    </div>
+  </section>
+
+  <!-- GRIIDC -->
+  <section class="panel" id="p-griidc">
+    <div class="grid g2">
+      <div class="card"><div class="spread"><h2>GRIIDC · underwater detection only</h2><span class="badge warn">detected-only</span></div>
+        <div class="stage"><video id="griidcVideo" src="assets/demo-videos/griidc-mahi-15s.mp4" muted loop playsinline controls preload="metadata"></video><canvas id="griidcCanvas" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas></div>
+        <p class="note">Reference inventory 16 fish; median 12 detections across 15 analysis frames. The inventory is not per-frame ground truth. No per-fish weight is produced.</p>
+      </div>
+      <div class="card"><h2>Count observations</h2><div class="summary" id="gSummary"></div><div class="scroll" style="max-height:360px;margin-top:10px"><table id="gTable"></table></div>
+        <p class="note" style="margin-top:8px">A unique-count observation requires resolved identities. With only fragments/detections, the unique count remains rejected while per-frame detections are retained.</p></div>
+    </div>
+  </section>
+
+  <!-- Ledger -->
+  <section class="panel" id="p-ledger">
+    <div class="grid g2">
+      <div class="card"><div class="spread"><h2>Audit Ledger</h2><div class="row"><select id="ledgerScene"><option value="">All scenes</option><option value="FDWE">FDWE</option><option value="FishVIS">FishVIS</option><option value="GRIIDC">GRIIDC</option></select><select id="ledgerSource"><option value="">All sources</option><option value="measured">measured</option><option value="regression">regression</option><option value="LWR">LWR</option><option value="detection">detection</option></select></div></div>
+        <div class="scroll" style="max-height:600px"><table id="ledgerTable"></table></div>
+        <div class="row" style="margin-top:10px"><button class="btn primary" id="ledgerJson">Export JSON</button><button class="btn" id="ledgerCsv">CSV</button></div>
+      </div>
+      <div class="card"><h2>Ledger summary</h2><div id="ledgerSummary"></div>
+        <h3 style="margin-top:12px">Record anatomy</h3><div class="kv"><div class="k">run_id</div><div>stable evaluation run</div><div class="k">evidence</div><div>measured / regression / LWR / detection</div><div class="k">validity</div><div>accepted / rejected / unavailable</div><div class="k">reasons</div><div>explicit rejection codes</div><div class="k">provenance</div><div>dataset, image, model hash, policy</div></div>
+        <div class="okbox" style="margin-top:10px">Rejected estimates are exported as null with reasons; measured references remain intact.</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="fishledger-contracts.js"></script>
+<script>
+(async function(){
+  const $=s=>document.querySelector(s);
+  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const pct=v=>v==null?'—':(100*v).toFixed(1)+'%';
+  const num=(v,n=1)=>v==null||!isFinite(v)?'—':Number(v).toFixed(n);
+  const load=(p)=>fetch(p,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(p+' HTTP '+r.status);return r.json()});
+  const [cfg,cache,demo,scene,p2] = await Promise.all([
+    load('configs/fishledger-fdwe-policies.json'),
+    load('validation/fishledger/fdwe-browser-cache.json'),
+    load('validation/phase2/demo-data.json'),
+    load('assets/demo-videos/griidc-scene.json'),
+    load('validation/fishledger/p3-summary.json').catch(()=>load('validation/fishledger/p2-summary.json').catch(()=>null))
+  ]);
+  const C=window.FishLedgerContracts;
+  const state={tab:'fdwe',sample:null,policy:'fdwe_baseline',selected:null,scale:'on',fvSelected:null,ledgerScene:'',ledgerSource:''};
+  $('#versionChips').innerHTML=[
+    `code <b>${esc(((p2&&p2.codeVersion)||demo.version.code).commit.slice(0,8))}</b>`,
+    `bundle <b>${esc(demo.version.bundleVersion||'—')}</b>`,
+    `FDWE <b>197 instances</b>`,
+    `policy <b>${esc(cfg.schemaVersion)}</b>`,
+    `cache <b>cached replay</b>`
+  ].map(x=>`<span class="chip">${x}</span>`).join('');
+  $('#loadState').textContent='evidence loaded'; $('#loadState').className='badge ok';
+
+  // tabs
+  document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>{
+    state.tab=b.dataset.tab;
+    document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
+    document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+state.tab));
+    if(state.tab==='ledger') renderLedger();
+    if(state.tab==='griidc') drawGriidc();
+  }));
+
+  // ---------- FDWE ----------
+  const samples=cache.samples;
+  const sampleScore=s=>{const r=C.evaluateContracts(s.observations,cfg.policies[0]);const ok=r.observations.filter(o=>o.validityStatus==='accepted'&&o.meta&&o.meta.matched&&o.meta.species===o.meta.trueSpecies);return ok.length*100+(s.references||[]).length;};
+  samples.sort((a,b)=>sampleScore(b)-sampleScore(a));
+  samples.forEach((s,i)=>{const o=document.createElement('option');o.value=i;o.textContent=s.imageId; $('#fdweSample').appendChild(o)});
+  cfg.policies.forEach(p=>{const o=document.createElement('option');o.value=p.id;o.textContent=p.label; $('#fdwePolicy').appendChild(o)});
+  $('#fdweSample').value='0'; $('#fdwePolicy').value='fdwe_baseline';
+  state.sample=samples[0]; state.selected=null;
+  $('#fdweSample').addEventListener('change',()=>{state.sample=samples[+$('#fdweSample').value];state.selected=null;renderFdwe()});
+  $('#fdwePolicy').addEventListener('change',()=>{state.policy=$('#fdwePolicy').value;renderFdwe()});
+  function fdweEvaluation(){
+    const p=cfg.policies.find(x=>x.id===state.policy);
+    return C.evaluateContracts(state.sample.observations,p);
+  }
+  function renderFdwe(){
+    const ev=fdweEvaluation(); const sample=state.sample; const refs=sample.references||[];
+    const byEnt={}; ev.observations.forEach(o=>byEnt[o.entityId]=o);
+    const accepted=ev.observations.filter(o=>o.validityStatus==='accepted');
+    const correct=accepted.filter(o=>o.meta&&o.meta.matched&&o.meta.species===o.meta.trueSpecies);
+    const mae=(()=>{const e=accepted.filter(o=>o.meta&&o.meta.trueW!=null).map(o=>Math.abs(o.effectiveValue-o.meta.trueW));return e.length?e.reduce((a,b)=>a+b,0)/e.length:null})();
+    $('#fdweSummary').innerHTML=[
+      ['References',refs.length],['Accepted estimates',accepted.length],['Correct species',correct.length],
+      ['Sample precision',pct(accepted.length?correct.length/accepted.length:null)],['Sample MAE',num(mae,1)+' g'],['Missed references',refs.filter(r=>!byEnt[r.entityId]||!byEnt[r.entityId].meta).length]
+    ].map(([l,v])=>`<div class="pill"><div class="lbl">${l}</div><div class="big" style="font-size:18px">${v}</div></div>`).join('');
+    $('#fdweNote').textContent='Representative 12-image cache; summary is sample-level, not the official 197-instance test metric. Policy evaluation is cached — no detection or classification runs here.';
+    $('#fdweBadge').textContent=state.policy; $('#fdweBadge').className='badge info';
+    renderFdweCanvas(); renderFdweTable(); renderFdweDetail();
+  }
+  function renderFdweCanvas(){
+    const sample=state.sample, ev=fdweEvaluation(); const cvs=$('#fdweCanvas'); const im=new Image();
+    im.onload=()=>{
+      cvs.width=im.naturalWidth; cvs.height=im.naturalHeight; const g=cvs.getContext('2d'); g.drawImage(im,0,0);
+      const refs=sample.references||[], preds=ev.observations;
+      const byEnt={}; preds.forEach(p=>byEnt[p.entityId]=p);
+      refs.forEach(r=>{const b=r.meta.box; g.strokeStyle='rgba(16,185,129,.9)';g.lineWidth=3;g.strokeRect(b[0],b[1],b[2]-b[0],b[3]-b[1]);
+        g.fillStyle='rgba(5,150,105,.9)';g.font='600 16px ui-monospace';g.fillText('ref '+r.entityId.split(':').pop(),b[0]+4,Math.max(16,b[1]-6));});
+      preds.forEach(p=>{const b=p.meta&&p.meta.box; if(!b)return; const st=p.validityStatus; g.strokeStyle=st==='accepted'?'rgba(37,99,235,.95)':'rgba(225,29,72,.95)';g.lineWidth=3;g.strokeRect(b[0],b[1],b[2]-b[0],b[3]-b[1]);
+        const label=(st==='accepted'?'est ':'rejected ')+num(p.effectiveValue,1)+' g';g.font='600 15px ui-monospace';g.fillStyle=st==='accepted'?'rgba(29,78,216,.95)':'rgba(190,18,60,.95)';g.fillText(label,b[0]+4,Math.max(16,b[3]-6));});
+      cvs.onclick=e=>{const r=cvs.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*cvs.width,y=(e.clientY-r.top)/r.height*cvs.height;
+        let best=null;preds.forEach(p=>{const b=p.meta&&p.meta.box;if(b&&x>=b[0]&&x<=b[2]&&y>=b[1]&&y<=b[3])best=p;});
+        if(best){state.selected=best.entityId;renderFdweTable();renderFdweDetail();}};
+    };
+    im.src=sample.imagePath;
+    $('#fdweImageMeta').textContent=`${sample.imageId} · ${sample.width}×${sample.height} · ${(sample.references||[]).length} references · ${ev.observations.length} estimates`;
+  }
+  function renderFdweTable(){
+    const sample=state.sample, ev=fdweEvaluation(); const refs={};(sample.references||[]).forEach(r=>refs[r.entityId]=r);
+    const rows=[];
+    for(const p of ev.observations){
+      const r=refs[p.entityId];
+      rows.push([p.entityId,r?r.value:null,r?r.meta.species:p.meta.trueSpecies,p.meta.species,p.value,p.effectiveValue,p.validityStatus,(p.reasons||[]).map(x=>x.code).join('|')]);
+    }
+    for(const r of sample.references||[]) if(!ev.observations.some(p=>p.entityId===r.entityId)) rows.push([r.entityId,r.value,r.meta.species,'—',null,null,'missed','no_prediction']);
+    $('#fdweTable').innerHTML='<thead><tr><th>entity</th><th>ref g</th><th>true</th><th>pred</th><th>est g</th><th>effective</th><th>status</th><th>reasons</th></tr></thead><tbody>'+
+      rows.map(r=>`<tr class="click ${state.selected===r[0]?'sel':''}" data-id="${esc(r[0])}"><td class="mono">${esc(r[0])}</td><td>${r[1]==null?'—':num(r[1],1)}</td><td>${esc(r[2]||'—')}</td><td>${esc(r[3]||'—')}</td><td>${r[4]==null?'—':num(r[4],1)}</td><td>${r[5]==null?'null':num(r[5],1)}</td><td>${esc(r[6])}</td><td class="small">${esc(r[7])}</td></tr>`).join('')+'</tbody>';
+    $('#fdweTable').querySelectorAll('tr[data-id]').forEach(tr=>tr.onclick=()=>{state.selected=tr.dataset.id;renderFdweTable();renderFdweDetail();});
+  }
+  function renderFdweDetail(){
+    const ev=fdweEvaluation(); const sample=state.sample;
+    let p=ev.observations.find(o=>o.entityId===state.selected);
+    let ref=(sample.references||[]).find(r=>r.entityId===state.selected);
+    if(!p&&!ref){p=ev.observations[0];ref=(sample.references||[]).find(r=>r.entityId===(p&&p.entityId));}
+    if(!p&&!ref){$('#fdweDetail').innerHTML='';$('#fdweCrop').src='';return;}
+    const id=(p&&p.entityId)||(ref&&ref.entityId);
+    $('#fdweBadge').textContent=(p?p.validityStatus:'reference-only'); $('#fdweBadge').className='badge '+(p?p.validityStatus==='accepted'?'ok':'bad':'info');
+    const b=(p&&p.meta&&p.meta.box)||(ref&&ref.meta.box)||[0,0,640,480];
+    const im=new Image(); im.onload=()=>{const cv=$('#fdweCrop');cv.width=300;cv.height=300;const g=cv.getContext('2d');g.drawImage(im,b[0],b[1],Math.max(1,b[2]-b[0]),Math.max(1,b[3]-b[1]),0,0,300,300);}; im.src=sample.imagePath;
+    const checks=p?['domainMatch','speciesInDomain','detectorScore','speciesProb','edgeMarginPx','sharpness']:[];
+    $('#fdweDetail').innerHTML=[['entity',`<span class="mono">${esc(id)}</span>`],['reference',ref?`<b>${num(ref.value,1)} g</b> · measured`:'—'],['estimate',p?`${p.effectiveValue==null?'null':num(p.effectiveValue,1)+' g'} · estimated (regression)`:'—'],['species',p?`${esc(p.meta.species)} / true ${esc(p.meta.trueSpecies||'—')}`:'—'],['evidence',p?esc(p.evidenceSource):'measured'],['policy',esc(state.policy)],['model',esc(p?p.method:'dataset label')],['reasons',p?(p.reasons||[]).map(x=>x.code).join(', ')||'none':'—'],['contract',p?checks.map(k=>`${k}=${esc(p.facts[k])}`).join(' · '):'reference is not gated by image quality']].map(([k,v])=>`<div class="k">${k}</div><div>${v}</div>`).join('');
+  }
+  function fdweLedger(){
+    const ev=fdweEvaluation(); const sample=state.sample; const rows=[];
+    for(const r of sample.references||[]) rows.push({scene:'FDWE',runId:'fdwe-browser-sample',image:sample.imageId,entity:r.entityId,type:'weight',source:'measured',status:'accepted',value:r.value,unit:'g',effective:r.value,reasons:[],method:'FDWE label',model:'dataset'});
+    for(const p of ev.observations) rows.push({scene:'FDWE',runId:'fdwe-browser-sample',image:sample.imageId,entity:p.entityId,type:'weight',source:'regression',status:p.validityStatus,value:p.value,unit:'g',effective:p.effectiveValue,reasons:(p.reasons||[]).map(x=>x.code),method:p.method,model:p.method});
+    return rows;
+  }
+  function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+  function csv(rows){const cols=['scene','image','entity','type','source','status','value','effective','unit','reasons','method'];return '﻿'+[cols,...rows.map(r=>[r.scene,r.image,r.entity,r.type,r.source,r.status,r.value,r.effective,r.unit,(r.reasons||[]).join('|'),r.method])].map(r=>r.map(v=>`"${String(v==null?'':v).replace(/"/g,'""')}"`).join(',')).join('\n')}
+  $('#fdweExportJson').onclick=()=>download('fishledger-fdwe-ledger.json',JSON.stringify({scene:'FDWE',policy:state.policy,sample:state.sample.imageId,rows:fdweLedger()},null,2),'application/json');
+  $('#fdweExportCsv').onclick=()=>download('fishledger-fdwe-ledger.csv',csv(fdweLedger()),'text/csv');
+
+  // ---------- FishVIS ----------
+  const fvRows=demo.evaluation.rowsB||[]; const fvEnt={}; demo.run41.entities.forEach(e=>fvEnt[e.entityId]=e);
+  const evObj={}; (demo.evaluation.beforeAfter||[]).forEach(x=>{if(x.new41s&&x.new41s.entity)evObj[x.objectId]=x.new41s.entity});
+  function fvObservations(){
+    const out=[];
+    for(const r of fvRows){
+      if(!r.entity) continue;
+      const e=fvEnt[r.entity]||{}; const dec=e.speciesDecision||{};
+      if(r.weightG!=null) out.push({id:'lwr:'+r.entity,entityId:r.entity,observationType:'weight',evidenceSource:'LWR',value:r.weightG,unit:'g',method:'LWR',facts:{scaleValid:state.scale==='on',lengthValid:true,lengthTypeMatch:true,lengthInRange:true,speciesFormula:!!r.predictedSpecies,speciesAccepted:!!dec.accepted,imageValid:true}});
+      out.push({id:'det:'+r.entity,entityId:r.entity,observationType:'count',evidenceSource:'detection',value:1,unit:'fish',facts:{detectionValid:true}});
+    }
+    return out;
+  }
+  function fvEval(){return C.evaluateContracts(fvObservations(),state.scale==='on'?'fishvis_scale_on':'fishvis_scale_off')}
+  function renderFv(){
+    const r=fvEval(); const acc=r.observations.filter(o=>o.validityStatus==='accepted');
+    const lwr=acc.filter(o=>o.evidenceSource==='LWR'), det=acc.filter(o=>o.evidenceSource==='detection');
+    $('#fvSummary').innerHTML=[['LWR estimates',lwr.length],['Detections retained',det.length],['Scale',state.scale==='on'?'locked':'missing'],['Policy',r.policy.id]].map(([l,v])=>`<div class="pill"><div class="lbl">${l}</div><div class="big" style="font-size:18px">${v}</div></div>`).join('');
+    $('#fvBanner').innerHTML=state.scale==='on'?'<div class="okbox">✓ Physical scale locked. Absolute length and LWR estimates are available.</div>':'<div class="warnbox">⚠ Missing scale anchor. Absolute lengths and LWR estimates are invalidated; detection observations remain.</div>';
+    document.querySelectorAll('#scaleToggle button').forEach(b=>b.classList.toggle('on',b.dataset.scale===state.scale));
+    $('#fvTable').innerHTML='<thead><tr><th>object</th><th>species</th><th>ref/est</th><th>status</th><th>reasons</th></tr></thead><tbody>'+fvRows.map(r0=>{
+      const o=r.observations.find(x=>x.entityId===r0.entity); const l=o&&o.evidenceSource==='LWR'?o:null;
+      return `<tr class="click ${state.fvSelected===r0.objectId?'sel':''}" data-obj="${r0.objectId}"><td class="mono">${r0.objectId}</td><td>${esc(r0.predictedSpecies||'—')}</td><td>${l?(l.effectiveValue==null?'null':num(l.effectiveValue,1)+' g'):'—'}</td><td>${l?esc(l.validityStatus):'detected-only'}</td><td class="small">${l?esc((l.reasons||[]).map(x=>x.code).join('|')):''}</td></tr>`;
+    }).join('')+'</tbody>';
+    $('#fvTable').querySelectorAll('tr[data-obj]').forEach(tr=>tr.onclick=()=>{state.fvSelected=tr.dataset.obj;renderFv();renderFvDetail();});
+    renderFvDetail();
+  }
+  function renderFvDetail(){
+    const r0=fvRows.find(x=>x.objectId===state.fvSelected)||fvRows[0]; if(!r0)return;
+    const o=fvEval().observations.find(x=>x.entityId===r0.entity&&x.evidenceSource==='LWR');
+    const img=(demo.evidence||{})[r0.objectId]||{};
+    $('#fvCrop').src=img.crop||'';
+    $('#fvDetail').innerHTML=[['object',r0.objectId],['species',esc(r0.predictedSpecies||'—')],['evidence','estimated (LWR)'],['reference','none (no per-fish weight)'],['estimate',o?(o.effectiveValue==null?'null':num(o.effectiveValue,1)+' g'):'—'],['status',o?esc(o.validityStatus):'detected-only'],['reasons',o?esc((o.reasons||[]).map(x=>x.code).join(', ')||'none'):'—'],['length',state.scale==='on'?num(r0.lengthMm,1)+' mm TL':'null (scale missing)']].map(([k,v])=>`<div class="k">${k}</div><div>${v}</div>`).join('');
+  }
+  document.querySelectorAll('#scaleToggle button').forEach(b=>b.addEventListener('click',()=>{state.scale=b.dataset.scale;renderFv();}));
+
+  // ---------- GRIIDC ----------
+  const gFrames=scene.frames||[]; const counts=gFrames.map(f=>f.fishes.length); const median=counts.length?[...counts].sort((a,b)=>a-b)[Math.floor(counts.length/2)]:null;
+  const gObs=[...gFrames.map((f,i)=>({id:'frame'+i,entityId:'pool',observationType:'count',evidenceSource:'detection',value:f.fishes.length,unit:'fish',facts:{detectionValid:true}})),
+    {id:'unique',entityId:'pool',observationType:'count',evidenceSource:'detection',value:median,unit:'fish',uniqueCount:true,facts:{detectionValid:true,identityResolved:false}}];
+  const gEval=C.evaluateContracts(gObs,'count_only');
+  $('#gSummary').innerHTML=[['Reference inventory',16],['Median detections',median],['Tracklets',(scene.tracks||[]).length],['Per-frame count',gEval.observations.filter(o=>o.observationType==='count'&&!o.uniqueCount&&o.validityStatus==='accepted').length],['Unique count',gEval.observations.find(o=>o.uniqueCount)?.validityStatus||'—']].map(([l,v])=>`<div class="pill"><div class="lbl">${l}</div><div class="big" style="font-size:18px">${v}</div></div>`).join('');
+  $('#gTable').innerHTML='<thead><tr><th>frame</th><th>detections</th><th>status</th></tr></thead><tbody>'+gFrames.map((f,i)=>`<tr><td>${i}</td><td>${f.fishes.length}</td><td>detected-only</td></tr>`).join('')+'</tbody>';
+  const gCanvas=$('#griidcCanvas'), gVideo=$('#griidcVideo');
+  function drawGriidc(){const t=gVideo.currentTime||0;let f=gFrames[0];for(const x of gFrames)if(Math.abs(x.t-t)<Math.abs(f.t-t))f=x;const c=gCanvas,r=c.getBoundingClientRect(),dpr=window.devicePixelRatio||1;c.width=Math.max(1,Math.round(r.width*dpr));c.height=Math.max(1,Math.round(r.height*dpr));const g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,c.clientWidth,c.clientHeight);(f.fishes||[]).forEach(x=>{const b=x.bbox,W=c.clientWidth,H=c.clientHeight;g.strokeStyle='rgba(34,211,238,.9)';g.lineWidth=1.5;g.strokeRect(b[0]*W,b[1]*H,(b[2]-b[0])*W,(b[3]-b[1])*H);});}
+  gVideo.addEventListener('timeupdate',drawGriidc);gVideo.addEventListener('seeked',drawGriidc);window.addEventListener('resize',drawGriidc);
+
+  // ---------- Ledger ----------
+  function allLedger(){
+    const rows=[];
+    if(state.tab==='fdwe'||true) rows.push(...fdweLedger().map(x=>({...x,scene:'FDWE'})));
+    // FishVIS current scale state
+    const fv=fvEval();
+    for(const o of fv.observations){
+      const r0=fvRows.find(x=>x.entity===o.entityId);
+      rows.push({scene:'FishVIS',runId:'fishvis-41s',image:r0?r0.objectId:'—',entity:o.entityId,type:o.observationType,source:o.evidenceSource,status:o.validityStatus,value:o.value,effective:o.effectiveValue,unit:o.unit,reasons:(o.reasons||[]).map(x=>x.code),method:o.method||'detection'});
+    }
+    // GRIIDC per-frame detections
+    for(const o of gEval.observations) rows.push({scene:'GRIIDC',runId:'griidc-15s',image:'15 frames',entity:o.entityId,type:o.observationType,source:o.evidenceSource,status:o.validityStatus,value:o.value,effective:o.effectiveValue,unit:o.unit,reasons:(o.reasons||[]).map(x=>x.code),method:'detection'});
+    return rows;
+  }
+  function renderLedger(){
+    const all=allLedger().filter(r=>(!state.ledgerScene||r.scene===state.ledgerScene)&&(!state.ledgerSource||r.source===state.ledgerSource));
+    const by={}; all.forEach(r=>by[r.status]=(by[r.status]||0)+1);
+    const src={}; all.forEach(r=>src[r.source]=(src[r.source]||0)+1);
+    $('#ledgerSummary').innerHTML=`<div class="summary"><div class="pill"><div class="lbl">records</div><div class="big" style="font-size:18px">${all.length}</div></div><div class="pill"><div class="lbl">accepted</div><div class="big" style="font-size:18px">${by.accepted||0}</div></div><div class="pill"><div class="lbl">rejected</div><div class="big" style="font-size:18px">${by.rejected||0}</div></div><div class="pill"><div class="lbl">measured</div><div class="big" style="font-size:18px">${src.measured||0}</div></div></div><p class="note" style="margin-top:8px">Sources: ${Object.entries(src).map(([k,v])=>k+' '+v).join(' · ')}</p>`;
+    $('#ledgerTable').innerHTML='<thead><tr><th>scene</th><th>entity</th><th>type</th><th>source</th><th>status</th><th>value</th><th>effective</th><th>reasons</th></tr></thead><tbody>'+all.map(r=>`<tr><td>${esc(r.scene)}</td><td class="mono">${esc(r.entity)}</td><td>${esc(r.type)}</td><td>${esc(r.source)}</td><td>${esc(r.status)}</td><td>${r.value==null?'—':num(r.value,1)+' '+esc(r.unit)}</td><td>${r.effective==null?'null':num(r.effective,1)+' '+esc(r.unit)}</td><td class="small">${esc((r.reasons||[]).join('|'))}</td></tr>`).join('')+'</tbody>';
+  }
+  $('#ledgerScene').onchange=e=>{state.ledgerScene=e.target.value;renderLedger()};$('#ledgerSource').onchange=e=>{state.ledgerSource=e.target.value;renderLedger()};
+  $('#ledgerJson').onclick=()=>download('fishledger-export.json',JSON.stringify({version:((p2&&p2.codeVersion)||demo.version.code),policy:{fdwe:state.policy,fishvisScale:state.scale},records:allLedger()},null,2),'application/json');
+  $('#ledgerCsv').onclick=()=>download('fishledger-export.csv',csv(allLedger()),'text/csv');
+
+  // initial
+  renderFdwe(); renderFv(); drawGriidc(); renderLedger();
+  window.__fishledger={state,cache,cfg,fdweEvaluation,allLedger};
+})().catch(e=>{const el=document.querySelector('#loadState');if(el){el.textContent='error: '+e.message;el.className='badge bad';}console.error(e)});
+</script>
+</body>
+</html>

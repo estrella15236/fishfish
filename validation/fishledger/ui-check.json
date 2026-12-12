@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "fishledger-ui-check-v1",
+  "target": "http://127.0.0.1:8021/",
+  "checks": [
+    {
+      "id": "U01_page_load",
+      "pass": true,
+      "detail": {
+        "tabs": 4,
+        "chips": "code eab5ab79\nbundle phase1-core-2026-12-10\nFDWE 197 instances\npolicy fishledger-fdwe-policies-v1\ncache cached replay",
+        "summary": "REFERENCES\n3\nACCEPTED ESTIMATES\n3\nCORRECT SPECIES\n3\nSAMPLE PRECISION\n100.0%\nSAMPLE MAE\n4.4 g\nMISSED REFERENCES\n0",
+        "rows": 3,
+        "refs": 3,
+        "obs": 3
+      }
+    },
+    {
+      "id": "U02_fdwe_baseline",
+      "pass": true,
+      "detail": "REFERENCES\n3\nACCEPTED ESTIMATES\n3\nCORRECT SPECIES\n3\nSAMPLE PRECISION\n100.0%\nSAMPLE MAE\n4.4 g\nMISSED REFERENCES\n0"
+    },
+    {
+      "id": "U03_fdwe_policy_recompute",
+      "pass": true,
+      "detail": {
+        "accepted": 2,
+        "refs": 3
+      }
+    },
+    {
+      "id": "U04_fdwe_instance_detail",
+      "pass": true,
+      "detail": "entity\ngt:2021_04_01_wageningen_1471_rgb:1\nreference\n93.0 g · measured\nestimate\n97.6 g · estimated (regression)\nspecies\n"
+    },
+    {
+      "id": "U05_fishvis_scale_contract",
+      "pass": true,
+      "detail": {
+        "on": "LWR ESTIMATES 11 DETECTIONS RETAINED 13 SCALE locked POLICY fishvis_scale_on",
+        "off": "⚠ Missing scale anchor. Absolute lengths and LWR estimates are invalidated; dete"
+      }
+    },
+    {
+      "id": "U06_griidc_detected_only",
+      "pass": true,
+      "detail": "REFERENCE INVENTORY 16 MEDIAN DETECTIONS 12 TRACKLETS 30 PER-FRAME COUNT 1 UNIQUE COUNT rejected"
+    },
+    {
+      "id": "U07_audit_ledger",
+      "pass": true,
+      "detail": {
+        "rows": 46,
+        "summary": "RECORDS 46 ACCEPTED 30 REJECTED 16 MEASURED 3  Sources: measured 3 · regression 3 · LWR 11 · detecti"
+      }
+    },
+    {
+      "id": "U08_ledger_filter",
+      "pass": true,
+      "detail": {
+        "filtered": 6
+      }
+    },
+    {
+      "id": "U10_export_json_consistent",
+      "pass": true,
+      "detail": {
+        "rows": 6,
+        "nullRejected": 1,
+        "policy": "fdwe_strict"
+      }
+    },
+    {
+      "id": "U11_export_csv",
+      "pass": true,
+      "detail": {
+        "bytes": 1171
+      }
+    },
+    {
+      "id": "U12_cached_first_screen",
+      "pass": true,
+      "detail": {
+        "domContentLoaded": 105.40000000037253,
+        "load": 262.09999999962747,
+        "resources": 8
+      }
+    },
+    {
+      "id": "U09_no_page_errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "errors": [],
+  "allPassed": true
+}

@@ -1,0 +1,681 @@
+{
+  "schemaVersion": "fishledger-fishvis-v2-cache",
+  "source": {
+    "path": "configs\\fishledger-fishvis-v2.json",
+    "sha256": "c6a31ea38eedbcf5374f9de240ea0ad44904bcd9b948236eff5ef472d734af90"
+  },
+  "B": [
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "28",
+    "29",
+    "30",
+    "31",
+    "32",
+    "35"
+  ],
+  "counts": {
+    "detections": 13,
+    "pxLength": 13,
+    "lengthMm": 13,
+    "lwrAccepted": 8,
+    "speciesRejected": [
+      "26",
+      "35"
+    ],
+    "rangeRejected": [
+      "25",
+      "28",
+      "31"
+    ]
+  },
+  "lengthMapeAllBPct": 3.341853671149017,
+  "lengthMapeV1AcceptedPct": 2.555768517959363,
+  "v1AcceptedN": 11,
+  "entities": [
+    {
+      "objectId": "21",
+      "entityId": "E2",
+      "trackIds": [
+        "T2"
+      ],
+      "detection": {
+        "frameIndex": 774,
+        "timeS": 1.75,
+        "bbox": [
+          447.259344291687,
+          138.56077337265015,
+          600.5467168807984,
+          274.3590828895569
+        ],
+        "measureValid": true,
+        "detValid": true
+      },
+      "pxLength": 199.75234666956982,
+      "lengthMm": 314.40456563620563,
+      "species": "Melanogrammus aeglefinus",
+      "speciesAccepted": true,
+      "speciesReason": "accepted_fishvis_head",
+      "speciesSource": "fishvis_head+cod_rechecker",
+      "codProb": 2.028566840043165e-06,
+      "inRange": true,
+      "range": {
+        "minMm": 222.0,
+        "maxMm": 325.0
+      },
+      "formula": {
+        "a": 0.00661,
+        "b": 3.08
+      },
+      "weightG": 270.68681316929576,
+      "reasons": [],
+      "evidence": {
+        "crop": "validation/phase2/evidence/obj21_E2_f774_crop.jpg",
+        "full": "validation/phase2/evidence/obj21_E2_f774_full.jpg",
+        "sourceFrame": 774
+      },
+      "evaluationOnly": {
+        "truthSpecies": "Melanogrammus aeglefinus",
+        "truthLengthMm": 309.0,
+        "objectId": "21",
+        "lengthApePct": 1.749050367704097
+      }
+    },
+    {
+      "objectId": "22",
+      "entityId": "E1",
+      "trackIds": [
+        "T1"
+      ],
+      "detection": {
+        "frameIndex": 786,
+        "timeS": 3.25,
+        "bbox": [
+          452.9474069595337,
+          252.30802803039552,
+          579.2414079666138,
+          405.0490957260132
+        ],
+        "measureValid": true,
+        "detValid": true
+      },
+      "pxLength": 189.69449122207,
+      "lengthMm": 298.57378454188444,
+      "species": "Melanogrammus aeglefinus",
+      "speciesAccepted": true,
+      "speciesReason": "accepted_fishvis_head",
+      "speciesSource": "fishvis_head+cod_rechecker",
+      "codProb": 3.2836254571358034e-07,
+      "inRange": true,
+      "range": {
+        "minMm": 222.0,
+        "maxMm": 325.0
+      },
+      "formula": {
+        "a": 0.00661,
+        "b": 3.08
+      },
+      "weightG": 230.86633702204824,
+      "reasons": [],
+      "evidence": {
+        "crop": "validation/phase2/evidence/obj22_E1_f786_crop.jpg",
+        "full": "validation/phase2/evidence/obj22_E1_f786_full.jpg",
+        "sourceFrame": 786
+      },
+      "evaluationOnly": {
+        "truthSpecies": "Melanogrammus aeglefinus",
+        "truthLengthMm": 296.0,
+        "objectId": "22",
+        "lengthApePct": 0.8695218046906872
+      }
+    },
+    {
+      "objectId": "23",
+      "entityId": "E4",
+      "trackIds": [
+        "T4",
+        "T21"
+      ],
+      "detection": {
+        "frameIndex": 826,
+        "timeS": 8.25,
+        "bbox": [
+          515.5444008350372,
+          147.3232316493988,
+          593.4506534099579,
+          330.1926359653473
+        ],
+        "measureValid": true,
+        "detValid": true
+      },
+      "pxLength": 187.85632808079689,
+      "lengthMm": 295.68056754776086,
+      "species": "Gadus morhua",
+      "speciesAccepted": true,
+      "speciesReason": "accepted_cod_rechecker",
+      "speciesSource": "fishvis_head+cod_rechecker",
+      "codProb": 0.9994145984981452,
+      "inRange": true,
+      "range": {
+        "minMm": 190.0,
+        "maxMm": 658.0
+      },
+      "formula": {
+        "a": 0.00676,
+        "b": 3.08
+      },
+      "weightG": 229.12942648058686,
+      "reasons": [],
+      "evidence": {
+        "crop": "validation/phase2/evidence/obj23_E4_f826_crop.jpg",
+        "full": "validation/phase2/evidence/obj23_E4_f826_full.jpg",
+        "sourceFrame": 826
+      },
+      "evaluationOnly": {
+        "truthSpecies": "Gadus morhua",
+        "truthLengthMm": 298.0,
+        "objectId": "23",
+        "lengthApePct": 0.7783330376641362
+      }
+    },
+    {
+      "objectId": "24",
+      "entityId": "E10",
+      "trackIds": [
+        "T10"
+      ],
+      "detection": {
+        "frameIndex": 762,
+        "timeS": 0.25,
+        "bbox": [
+          301.5571329116821,
+          167.62937128543854,
+          372.79622211456297,
+          404.4892528295517
+        ],
+        "measureValid": true,
+        "detValid": true
+      },
+      "pxLength": 265.1886121235224,
+      "lengthMm": 417.3994037941673,
+      "species": "Gadus morhua",
+      "speciesAccepted": true,
+      "speciesReason": "accepted_cod_rechecker",
+      "speciesSource": "fishvis_head+cod_rechecker",
+      "codProb": 0.99941046533812,
+      "inRange": true,
+      "range": {
+        "minMm": 190.0,
+        "maxMm": 658.0
+      },
+      "formula": {
+        "a": 0.00676,
+        "b": 3.08
+      },
+      "weightG": 662.5921938707912,
+      "reasons": [],
+      "evidence": {
+        "crop": "validation/phase2/evidence/obj24_E10_f762_crop.jpg",
+        "full": "validation/phase2/evidence/obj24_E10_f762_full.jpg",
+        "sourceFrame": 762
+      },
+      "evaluationOnly": {
+        "truthSpecies": "Gadus morhua",
+        "truthLengthMm": 422.0,
+        "objectId": "24",
+        "lengthApePct": 1.0901886743679312
+      }
+    },
+    {
+      "objectId": "25",
+      "entityId": "E3",
+      "trackIds": [
+        "T3"
+      ],
+      "detection": {
+        "frameIndex": 782,
+        "timeS": 2.75,
+        "bbox": [
+          205.17355921268464,
+          129.15249981880189,
+          296.95990998744963,
+          341.07537989616395
+        ],
+        "measureValid": true,
+        "detValid": true
+      },
+      "pxLength": 217.55459085020476,
+      "lengthMm": 342.424796398355,
+      "species": "Melanogrammus aeglefinus",
+      "speciesAccepted": true,
+      "speciesReason": "accepted_fishvis_head",
+      "speciesSource": "fishvis_head+cod_rechecker",
+      "codProb": 0.1750902881168964,
+      "inRange": false,
+      "range": {
+        "minMm": 222.0,
+        "maxMm": 325.0
+      },
+      "formula": {
+        "a": 0.00661,
+        "b": 3.08
+      },
+      "weightG": null,
+      "reasons": [
+        "length_out_of_range"
+      ],
+      "evidence": {
+        "crop": "validation/phase2/evidence/obj25_E3_f782_crop.jpg",
+        "full": "validation/phase2/evidence/obj25_E3_f782_full.jpg",
+        "sourceFrame": 782
+      },
+      "evaluationOnly": {
+        "truthSpecies": "Melanogrammus aeglefinus",
+        "truthLengthMm": 356.0,
+        "objectId": "25",
+        "lengthApePct": 3.8132594386643293
+      }
+    },
+    {
+      "objectId": "26",
+      "entityId": "E5",
+      "trackIds": [
+        "T5"
+      ],
+      "detection": {
+        "frameIndex": 814,
+        "timeS": 6.75,
+        "bbox": [
+          188.77794649600983,
+          183.3454651594162,
+          265.1632711172104,
+          381.92672817707063
+        ],
+        "measureValid": true,
+        "detValid": true
+      },
+      "pxLength": 206.8864422817503,
+      "lengthMm": 325.6334311266578,
+      "species": "Gadus morhua",
+      "speciesAccepted": false,
+      "speciesReason": "rejected_cod_rechecker",
+      "speciesSource": "fishvis_head+cod_rechecker",
+      "codProb": 0.7575889538517929,
+      "inRange": true,
+      "range": {
+        "minMm": 190.0,
+        "maxMm": 658.0
+      },
+      "formula": {
+        "a": 0.00676,
+        "b": 3.08
+      },
+      "weightG": null,
+      "reasons": [
+        "species_not_accepted"
+      ],
+      "evidence": {
+        "crop": "validation/phase2/evidence/obj26_E5_f814_crop.jpg",
+        "full": "validation/phase2/evidence/obj26_E5_f814_full.jpg",
+        "sourceFrame": 814
+      },
+      "evaluationOnly": {
+        "truthSpecies": "Melanogrammus aeglefinus",
+        "truthLengthMm": 326.0,
+        "objectId": "26",
+        "lengthApePct": 0.11244443967551865
+      }
+    },
+    {
+      "objectId": "27",
+      "entityId": "E8",
+      "trackIds": [
+        "T8"
+      ],
+      "detection": {
+        "frameIndex": 834,
+        "timeS": 9.25,
+        "bbox": [
+          172.53437161445618,
+          155.04852533340454,
+          214.6646691799164,
+          329.9090895652771
+        ],
+        "measureValid": true,
+        "detValid": true
+      },
+      "pxLength": 177.91290003819284,
+      "lengthMm": 280.02989196475386,
+      "species": "Gadus morhua",
+      "speciesAccepted": true,
+      "speciesReason": "accepted_cod_rechecker",
+      "speciesSource": "fishvis_head+cod_rechecker",
+      "codProb": 0.9722806024729438,
+      "inRange": true,
+      "range": {
+        "minMm": 190.0,
+        "maxMm": 658.0
+      },
+      "formula": {
+        "a": 0.00676,
+        "b": 3.08
+      },
+      "weightG": 193.79217006022063,
+      "reasons": [],
+      "evidence": {
+        "crop": "validation/phase2/evidence/obj27_E8_f834_crop.jpg",
+        "full": "validation/phase2/evidence/obj27_E8_f834_full.jpg",
+        "sourceFrame": 834
+      },
+      "evaluationOnly": {
+        "truthSpecies": "Gadus morhua",
+        "truthLengthMm": 278.0,
+        "objectId": "27",
+        "lengthApePct": 0.7301769657388046
+      }
+    },
+    {
+      "objectId": "28",
+      "entityId": "E13",
+      "trackIds": [
+        "T14"
+      ],
+      "detection": {
+        "frameIndex": 1082,
+        "timeS": 40.25,
+        "bbox": [
+          601.9711249351501,
+          167.00236372947694,
+          652.5983742713928,
+          375.20146050453184
+        ],
+        "measureValid": true,
+        "detValid": true
+      },
+      "pxLength": 210.40199618824911,
+      "lengthMm": 331.1668139247674,
+      "species": "Melanogrammus aeglefinus",
+      "speciesAccepted": true,
+      "speciesReason": "accepted_fishvis_head",
+      "speciesSource": "fishvis_head+cod_rechecker",
+      "codProb": 0.027465457261556307,
+      "inRange": false,
+      "range": {
+        "minMm": 222.0,
+        "maxMm": 325.0
+      },
+      "formula": {
+        "a": 0.00661,
+        "b": 3.08
+      },
+      "weightG": null,
+      "reasons": [
+        "length_out_of_range"
+      ],
+      "evidence": {
+        "crop": "validation/phase2/evidence/obj28_E13_f1082_crop.jpg",
+        "full": "validation/phase2/evidence/obj28_E13_f1082_full.jpg",
+        "sourceFrame": 1082
+      },
+      "evaluationOnly": {
+        "truthSpecies": "Melanogrammus aeglefinus",
+        "truthLengthMm": 334.0,
+        "objectId": "28",
+        "lengthApePct": 0.8482593039618624
+      }
+    },
+    {
+      "objectId": "29",
+      "entityId": "E11",
+      "trackIds": [
+        "T11"
+      ],
+      "detection": {
+        "frameIndex": 850,
+        "timeS": 11.25,
+        "bbox": [
+          38.46008434295654,
+          220.64770674705505,
+          158.07885575294495,
+          407.34337906837465
+        ],
+        "measureValid": true,
+        "detValid": true
+      },
+      "pxLength": 216.60101569475614,
+      "lengthMm": 340.9238959706557,
+      "species": "Gadus morhua",
+      "speciesAccepted": true,
+      "speciesReason": "accepted_cod_rechecker",
+      "speciesSource": "fishvis_head+cod_rechecker",
+      "codProb": 0.9997154874113884,
+      "inRange": true,
+      "range": {
+        "minMm": 190.0,
+        "maxMm": 658.0
+      },
+      "formula": {
+        "a": 0.00676,
+        "b": 3.08
+      },
+      "weightG": 355.24798209949796,
+      "reasons": [],
+      "evidence": {
+        "crop": "validation/phase2/evidence/obj29_E11_f850_crop.jpg",
+        "full": "validation/phase2/evidence/obj29_E11_f850_full.jpg",
+        "sourceFrame": 850
+      },
+      "evaluationOnly": {
+        "truthSpecies": "Gadus morhua",
+        "truthLengthMm": 345.0,
+        "objectId": "29",
+        "lengthApePct": 1.181479428795451
+      }
+    },
+    {
+      "objectId": "30",
+      "entityId": "E14",
+      "trackIds": [
+        "T15"
+      ],
+      "detection": {
+        "frameIndex": 1086,
+        "timeS": 40.75,
+        "bbox": [
+          420.8491979598999,
+          167.3218848466873,
+          556.5301511764526,
+          251.64127128124238
+        ],
+        "measureValid": true,
+        "detValid": true
+      },
+      "pxLength": 156.54072952429985,
+      "lengthMm": 246.3906977367188,
+      "species": "Melanogrammus aeglefinus",
+      "speciesAccepted": true,
+      "speciesReason": "accepted_fishvis_head",
+      "speciesSource": "fishvis_head+cod_rechecker",
+      "codProb": 0.0316867977498987,
+      "inRange": true,
+      "range": {
+        "minMm": 222.0,
+        "maxMm": 325.0
+      },
+      "formula": {
+        "a": 0.00661,
+        "b": 3.08
+      },
+      "weightG": 127.76277211262703,
+      "reasons": [],
+      "evidence": {
+        "crop": "validation/phase2/evidence/obj30_E14_f1086_crop.jpg",
+        "full": "validation/phase2/evidence/obj30_E14_f1086_full.jpg",
+        "sourceFrame": 1086
+      },
+      "evaluationOnly": {
+        "truthSpecies": "Melanogrammus aeglefinus",
+        "truthLengthMm": 249.0,
+        "objectId": "30",
+        "lengthApePct": 1.0479125555346136
+      }
+    },
+    {
+      "objectId": "31",
+      "entityId": "E18",
+      "trackIds": [
+        "T19",
+        "T26",
+        "T29"
+      ],
+      "detection": {
+        "frameIndex": 1062,
+        "timeS": 37.75,
+        "bbox": [
+          300.721009683609,
+          258.65727868080137,
+          460.07227606773375,
+          354.6930428981781
+        ],
+        "measureValid": true,
+        "detValid": true
+      },
+      "pxLength": 208.61447696648477,
+      "lengthMm": 328.3533090330584,
+      "species": "Melanogrammus aeglefinus",
+      "speciesAccepted": true,
+      "speciesReason": "accepted_fishvis_head",
+      "speciesSource": "fishvis_head+cod_rechecker",
+      "codProb": 2.085354806991946e-05,
+      "inRange": false,
+      "range": {
+        "minMm": 222.0,
+        "maxMm": 325.0
+      },
+      "formula": {
+        "a": 0.00661,
+        "b": 3.08
+      },
+      "weightG": null,
+      "reasons": [
+        "length_out_of_range"
+      ],
+      "evidence": {
+        "crop": "validation/phase2/evidence/obj31_E18_f1062_crop.jpg",
+        "full": "validation/phase2/evidence/obj31_E18_f1062_full.jpg",
+        "sourceFrame": 1062
+      },
+      "evaluationOnly": {
+        "truthSpecies": "Melanogrammus aeglefinus",
+        "truthLengthMm": 285.0,
+        "objectId": "31",
+        "lengthApePct": 15.2116873800205
+      }
+    },
+    {
+      "objectId": "32",
+      "entityId": "E19",
+      "trackIds": [
+        "T22"
+      ],
+      "detection": {
+        "frameIndex": 1042,
+        "timeS": 35.25,
+        "bbox": [
+          197.19944915771484,
+          204.98510212898256,
+          367.0570140838623,
+          293.9377185344696
+        ],
+        "measureValid": true,
+        "detValid": true
+      },
+      "pxLength": 182.50753409106156,
+      "lengthMm": 287.2617165101702,
+      "species": "Melanogrammus aeglefinus",
+      "speciesAccepted": true,
+      "speciesReason": "accepted_fishvis_head",
+      "speciesSource": "fishvis_head+cod_rechecker",
+      "codProb": 0.005033697449192837,
+      "inRange": true,
+      "range": {
+        "minMm": 222.0,
+        "maxMm": 325.0
+      },
+      "formula": {
+        "a": 0.00661,
+        "b": 3.08
+      },
+      "weightG": 204.97313015804733,
+      "reasons": [],
+      "evidence": {
+        "crop": "validation/phase2/evidence/obj32_E19_f1042_crop.jpg",
+        "full": "validation/phase2/evidence/obj32_E19_f1042_full.jpg",
+        "sourceFrame": 1042
+      },
+      "evaluationOnly": {
+        "truthSpecies": "Melanogrammus aeglefinus",
+        "truthLengthMm": 285.0,
+        "objectId": "32",
+        "lengthApePct": 0.79358474041058
+      }
+    },
+    {
+      "objectId": "35",
+      "entityId": "E15",
+      "trackIds": [
+        "T16",
+        "T20"
+      ],
+      "detection": {
+        "frameIndex": 1050,
+        "timeS": 36.25,
+        "bbox": [
+          120.51457500457764,
+          292.80401787757876,
+          432.86137504577636,
+          416.7072156429291
+        ],
+        "measureValid": true,
+        "detValid": true
+      },
+      "pxLength": 349.0444097819073,
+      "lengthMm": 549.3860666716475,
+      "species": "Melanogrammus aeglefinus",
+      "speciesAccepted": false,
+      "speciesReason": "rechecker_middle_region",
+      "speciesSource": "fishvis_head+cod_rechecker",
+      "codProb": 0.5566733487343772,
+      "inRange": false,
+      "range": {
+        "minMm": 222.0,
+        "maxMm": 325.0
+      },
+      "formula": {
+        "a": 0.00661,
+        "b": 3.08
+      },
+      "weightG": null,
+      "reasons": [
+        "species_not_accepted",
+        "length_out_of_range"
+      ],
+      "evidence": {
+        "crop": "validation/phase2/evidence/obj35_E15_f1050_crop.jpg",
+        "full": "validation/phase2/evidence/obj35_E15_f1050_full.jpg",
+        "sourceFrame": 1050
+      },
+      "evaluationOnly": {
+        "truthSpecies": "Gadus morhua",
+        "truthLengthMm": 648.0,
+        "objectId": "35",
+        "lengthApePct": 15.218199587708714
+      }
+    }
+  ]
+}

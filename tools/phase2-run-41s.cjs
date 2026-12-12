@@ -1,6 +1,7 @@
 /* Phase 2A automatic run on the 41 s FishVIS window (source frames 760-1087).
- * The clip is unbound by content hash, so the FishVIS profile is selected
- * explicitly for this diagnostic input; this override is recorded.
+ * The clip is bound by its content hash through the capture manifest; the run
+ * records the actual binding.  The old explicit override remains in the
+ * historical validation/phase2/run-41s.json only.
  */
 const path = require('path');
 function loadPlaywright() {
@@ -16,7 +17,7 @@ const fs = require('fs');
 
 const video = process.argv[2] || path.resolve(__dirname, '..', '..', '..', 'validation-data', 'fishvis', 'phase2', 'fishvis-b04-760-1087.webm');
 const base = (process.argv[3] || 'http://127.0.0.1:8010/').replace(/\/?$/, '/');
-const outPath = process.argv[4] || path.resolve(__dirname, '..', 'validation', 'phase2', 'run-41s.json');
+const outPath = process.argv[4] || path.resolve(__dirname, '..', 'validation', 'fishledger', 'v2', 'fishvis-run41s.json');
 const measureFrames = Math.max(1, Math.min(5, Number(process.argv[5]) || 1));
 fs.mkdirSync(path.dirname(outPath), { recursive: true });
 
@@ -28,25 +29,19 @@ fs.mkdirSync(path.dirname(outPath), { recursive: true });
   const errs = [];
   page.on('pageerror', e => errs.push(e.message));
   page.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
-  await page.goto(base + 'index.html', { waitUntil: 'load' });
-  await page.waitForFunction(() => window.FishUploadWorkbench && /fishvis|griidc/.test(document.querySelector('#uw-title').textContent), null, { timeout: 120000 });
+  await page.goto(base + 'upload.html', { waitUntil: 'load' });
+  await page.waitForFunction(() => window.FishUploadWorkbench && document.querySelector('#uw-title'), null, { timeout: 120000 });
   await page.waitForTimeout(800);
   await page.setInputFiles('#uw-file', path.resolve(video));
   await page.waitForFunction(name => document.querySelector('#uw-title').textContent.includes(name) && window.FishUploadWorkbench.state().capture, path.basename(video), { timeout: 180000 });
-  // Explicit profile for this unbound diagnostic clip.
   await page.evaluate(n => { window.FISHFISH_MEASURE_FRAMES = n; }, measureFrames);
-  const override = await page.evaluate(() => {
-    const dom = document.querySelector('#uw-domain');
-    dom.value = 'fishvis';
-    dom.dispatchEvent(new Event('change'));
-    const S = window.FishUploadWorkbench.state();
-    S.capture = {
-      source: 'explicit_profile_override', videoId: 'fishvis-b04-760-1087',
-      profileId: 'fishvis-v102-rectified', profileDomain: 'fishvis', matched: false,
-      note: '41 s diagnostic window; content hash is not in the public capture manifest'
-    };
-    return S.capture;
-  });
+  const binding = await page.evaluate(() => window.FishUploadWorkbench.state().capture);
+  if (!binding || binding.source !== 'content_hash_manifest' || binding.matched !== true) {
+    throw new Error('41 s clip did not bind by content hash: ' + JSON.stringify(binding));
+  }
+  if (binding.profileId !== 'fishvis-v102-rectified') {
+    throw new Error('unexpected capture profile: ' + binding.profileId);
+  }
   const t0 = Date.now();
   await page.evaluate(() => document.querySelector('#uw-analyze').click());
   await page.waitForFunction(() => {
@@ -94,7 +89,7 @@ fs.mkdirSync(path.dirname(outPath), { recursive: true });
   });
   const report = {
     input: { video: path.resolve(video), sourceFrameStart: 760, sourceFrameEnd: 1087, fps: 8, width: 678, height: 542, measureFrames },
-    override, elapsedSec: Math.round(elapsed * 10) / 10,
+    binding, elapsedSec: Math.round(elapsed * 10) / 10,
     status: out.status, speciesStatus: out.speciesStatus,
     summary: out.summary, run: out.run, capture: out.capture,
     entities: out.obs, pageErrors: errs
