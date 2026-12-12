@@ -1,7 +1,7 @@
 # FishLedger P3 界面与 Audit Panel
 
-生成：2026-12-12T13:34:03.667453+00:00
-代码：`fishledger/p1@66082b626ee0062661f3864b496b55e625b292d8`（dirty=True）
+生成：2026-12-12T13:34:41.050181+00:00
+代码：`fishledger/p1@eab5ab7953455294e6b6cb2a2dd2737a48b5d341`（dirty=True）
 入口：`fishledger.html`
 
 ## 三视图
