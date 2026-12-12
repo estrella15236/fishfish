@@ -207,6 +207,133 @@
             "occlusion": null
           }
         }
+      ],
+      "references": [
+        {
+          "id": "ref:gt:2021_02_25_den_helder_1148_rgb:0",
+          "entityId": "gt:2021_02_25_den_helder_1148_rgb:0",
+          "observationType": "weight",
+          "evidenceSource": "measured",
+          "value": 135,
+          "unit": "g",
+          "facts": {
+            "referencePresent": true,
+            "linkValid": true
+          },
+          "source": "FDWE labels/test/2021_02_25_den_helder_1148_rgb.txt instance 0",
+          "meta": {
+            "img": "2021_02_25_den_helder_1148_rgb.png",
+            "species": "plaice",
+            "trueW": 135,
+            "occlusion": "01_30",
+            "box": [
+              487.0003200000001,
+              2.999679999999998,
+              858.0006400000001,
+              355.99936
+            ]
+          }
+        },
+        {
+          "id": "ref:gt:2021_02_25_den_helder_1148_rgb:1",
+          "entityId": "gt:2021_02_25_den_helder_1148_rgb:1",
+          "observationType": "weight",
+          "evidenceSource": "measured",
+          "value": 129,
+          "unit": "g",
+          "facts": {
+            "referencePresent": true,
+            "linkValid": true
+          },
+          "source": "FDWE labels/test/2021_02_25_den_helder_1148_rgb.txt instance 1",
+          "meta": {
+            "img": "2021_02_25_den_helder_1148_rgb.png",
+            "species": "plaice",
+            "trueW": 129,
+            "occlusion": "31_60",
+            "box": [
+              396,
+              200.99968,
+              872.9996800000001,
+              362.99904
+            ]
+          }
+        },
+        {
+          "id": "ref:gt:2021_02_25_den_helder_1148_rgb:2",
+          "entityId": "gt:2021_02_25_den_helder_1148_rgb:2",
+          "observationType": "weight",
+          "evidenceSource": "measured",
+          "value": 104,
+          "unit": "g",
+          "facts": {
+            "referencePresent": true,
+            "linkValid": true
+          },
+          "source": "FDWE labels/test/2021_02_25_den_helder_1148_rgb.txt instance 2",
+          "meta": {
+            "img": "2021_02_25_den_helder_1148_rgb.png",
+            "species": "plaice",
+            "trueW": 104,
+            "occlusion": "31_60",
+            "box": [
+              538,
+              165.99936,
+              786.99968,
+              568.99968
+            ]
+          }
+        },
+        {
+          "id": "ref:gt:2021_02_25_den_helder_1148_rgb:3",
+          "entityId": "gt:2021_02_25_den_helder_1148_rgb:3",
+          "observationType": "weight",
+          "evidenceSource": "measured",
+          "value": 116,
+          "unit": "g",
+          "facts": {
+            "referencePresent": true,
+            "linkValid": true
+          },
+          "source": "FDWE labels/test/2021_02_25_den_helder_1148_rgb.txt instance 3",
+          "meta": {
+            "img": "2021_02_25_den_helder_1148_rgb.png",
+            "species": "plaice",
+            "trueW": 116,
+            "occlusion": "00_00",
+            "box": [
+              582,
+              247.00032,
+              826.0000000000001,
+              676
+            ]
+          }
+        },
+        {
+          "id": "ref:gt:2021_02_25_den_helder_1148_rgb:4",
+          "entityId": "gt:2021_02_25_den_helder_1148_rgb:4",
+          "observationType": "weight",
+          "evidenceSource": "measured",
+          "value": 136,
+          "unit": "g",
+          "facts": {
+            "referencePresent": true,
+            "linkValid": true
+          },
+          "source": "FDWE labels/test/2021_02_25_den_helder_1148_rgb.txt instance 4",
+          "meta": {
+            "img": "2021_02_25_den_helder_1148_rgb.png",
+            "species": "plaice",
+            "trueW": 136,
+            "occlusion": "00_00",
+            "box": [
+              401.00032000000004,
+              614,
+              898.0000000000001,
+              845.0003200000001
+            ]
+          }
+        }
       ]
     },
     {
@@ -370,6 +497,108 @@
             "occlusion": null
           }
         }
+      ],
+      "references": [
+        {
+          "id": "ref:gt:2021_09_30_den_helder_462_rgb:0",
+          "entityId": "gt:2021_09_30_den_helder_462_rgb:0",
+          "observationType": "weight",
+          "evidenceSource": "measured",
+          "value": 121,
+          "unit": "g",
+          "facts": {
+            "referencePresent": true,
+            "linkValid": true
+          },
+          "source": "FDWE labels/test/2021_09_30_den_helder_462_rgb.txt instance 0",
+          "meta": {
+            "img": "2021_09_30_den_helder_462_rgb.png",
+            "species": "whiting",
+            "trueW": 121,
+            "occlusion": "01_30",
+            "box": [
+              385.99936,
+              98.99904000000001,
+              804.9996799999999,
+              304.99968
+            ]
+          }
+        },
+        {
+          "id": "ref:gt:2021_09_30_den_helder_462_rgb:1",
+          "entityId": "gt:2021_09_30_den_helder_462_rgb:1",
+          "observationType": "weight",
+          "evidenceSource": "measured",
+          "value": 88,
+          "unit": "g",
+          "facts": {
+            "referencePresent": true,
+            "linkValid": true
+          },
+          "source": "FDWE labels/test/2021_09_30_den_helder_462_rgb.txt instance 1",
+          "meta": {
+            "img": "2021_09_30_den_helder_462_rgb.png",
+            "species": "whiting",
+            "trueW": 88,
+            "occlusion": "00_00",
+            "box": [
+              529.99936,
+              91.00031999999999,
+              660.99968,
+              468.99968
+            ]
+          }
+        },
+        {
+          "id": "ref:gt:2021_09_30_den_helder_462_rgb:2",
+          "entityId": "gt:2021_09_30_den_helder_462_rgb:2",
+          "observationType": "weight",
+          "evidenceSource": "measured",
+          "value": 100,
+          "unit": "g",
+          "facts": {
+            "referencePresent": true,
+            "linkValid": true
+          },
+          "source": "FDWE labels/test/2021_09_30_den_helder_462_rgb.txt instance 2",
+          "meta": {
+            "img": "2021_09_30_den_helder_462_rgb.png",
+            "species": "whiting",
+            "trueW": 100,
+            "occlusion": "01_30",
+            "box": [
+              481.99999999999994,
+              640.9996799999999,
+              858.99968,
+              900
+            ]
+          }
+        },
+        {
+          "id": "ref:gt:2021_09_30_den_helder_462_rgb:3",
+          "entityId": "gt:2021_09_30_den_helder_462_rgb:3",
+          "observationType": "weight",
+          "evidenceSource": "measured",
+          "value": 180,
+          "unit": "g",
+          "facts": {
+            "referencePresent": true,
+            "linkValid": true
+          },
+          "source": "FDWE labels/test/2021_09_30_den_helder_462_rgb.txt instance 3",
+          "meta": {
+            "img": "2021_09_30_den_helder_462_rgb.png",
+            "species": "whiting",
+            "trueW": 180,
+            "occlusion": "00_00",
+            "box": [
+              602.0006399999999,
+              628.0006400000001,
+              731.9999999999999,
+              1157.00032
+            ]
+          }
+        }
       ]
     },
     {
@@ -502,6 +731,108 @@
             "occlusion": null
           }
         }
+      ],
+      "references": [
+        {
+          "id": "ref:gt:2021_09_30_den_helder_464_rgb:0",
+          "entityId": "gt:2021_09_30_den_helder_464_rgb:0",
+          "observationType": "weight",
+          "evidenceSource": "measured",
+          "value": 69,
+          "unit": "g",
+          "facts": {
+            "referencePresent": true,
+            "linkValid": true
+          },
+          "source": "FDWE labels/test/2021_09_30_den_helder_464_rgb.txt instance 0",
+          "meta": {
+            "img": "2021_09_30_den_helder_464_rgb.png",
+            "species": "whiting",
+            "trueW": 69,
+            "occlusion": "01_30",
+            "box": [
+              507.0003200000001,
+              100.99967999999998,
+              836.99968,
+              296
+            ]
+          }
+        },
+        {
+          "id": "ref:gt:2021_09_30_den_helder_464_rgb:1",
+          "entityId": "gt:2021_09_30_den_helder_464_rgb:1",
+          "observationType": "weight",
+          "evidenceSource": "measured",
+          "value": 99,
+          "unit": "g",
+          "facts": {
+            "referencePresent": true,
+            "linkValid": true
+          },
+          "source": "FDWE labels/test/2021_09_30_den_helder_464_rgb.txt instance 1",
+          "meta": {
+            "img": "2021_09_30_den_helder_464_rgb.png",
+            "species": "whiting",
+            "trueW": 99,
+            "occlusion": "00_00",
+            "box": [
+              630.99968,
+              105.00031999999997,
+              726.0000000000001,
+              531.00096
+            ]
+          }
+        },
+        {
+          "id": "ref:gt:2021_09_30_den_helder_464_rgb:2",
+          "entityId": "gt:2021_09_30_den_helder_464_rgb:2",
+          "observationType": "weight",
+          "evidenceSource": "measured",
+          "value": 124,
+          "unit": "g",
+          "facts": {
+            "referencePresent": true,
+            "linkValid": true
+          },
+          "source": "FDWE labels/test/2021_09_30_den_helder_464_rgb.txt instance 2",
+          "meta": {
+            "img": "2021_09_30_den_helder_464_rgb.png",
+            "species": "whiting",
+            "trueW": 124,
+            "occlusion": "01_30",
+            "box": [
+              453.99935999999997,
+              807.0003199999999,
+              884,
+              964
+            ]
+          }
+        },
+        {
+          "id": "ref:gt:2021_09_30_den_helder_464_rgb:3",
+          "entityId": "gt:2021_09_30_den_helder_464_rgb:3",
+          "observationType": "weight",
+          "evidenceSource": "measured",
+          "value": 125,
+          "unit": "g",
+          "facts": {
+            "referencePresent": true,
+            "linkValid": true
+          },
+          "source": "FDWE labels/test/2021_09_30_den_helder_464_rgb.txt instance 3",
+          "meta": {
+            "img": "2021_09_30_den_helder_464_rgb.png",
+            "species": "whiting",
+            "trueW": 125,
+            "occlusion": "00_00",
+            "box": [
+              548.99968,
+              705.0003199999999,
+              676.99968,
+              1149.0003199999999
+            ]
+          }
+        }
       ]
     },
     {
@@ -601,6 +932,83 @@
             "trueSpecies": "common_sole",
             "trueW": 100,
             "occlusion": "00_00"
+          }
+        }
+      ],
+      "references": [
+        {
+          "id": "ref:gt:2021_04_01_wageningen_1471_rgb:0",
+          "entityId": "gt:2021_04_01_wageningen_1471_rgb:0",
+          "observationType": "weight",
+          "evidenceSource": "measured",
+          "value": 100,
+          "unit": "g",
+          "facts": {
+            "referencePresent": true,
+            "linkValid": true
+          },
+          "source": "FDWE labels/test/2021_04_01_wageningen_1471_rgb.txt instance 0",
+          "meta": {
+            "img": "2021_04_01_wageningen_1471_rgb.png",
+            "species": "common_sole",
+            "trueW": 100,
+            "occlusion": "00_00",
+            "box": [
+              690.99968,
+              108.99968000000001,
+              851.9993599999999,
+              508.99968
+            ]
+          }
+        },
+        {
+          "id": "ref:gt:2021_04_01_wageningen_1471_rgb:1",
+          "entityId": "gt:2021_04_01_wageningen_1471_rgb:1",
+          "observationType": "weight",
+          "evidenceSource": "measured",
+          "value": 93,
+          "unit": "g",
+          "facts": {
+            "referencePresent": true,
+            "linkValid": true
+          },
+          "source": "FDWE labels/test/2021_04_01_wageningen_1471_rgb.txt instance 1",
+          "meta": {
+            "img": "2021_04_01_wageningen_1471_rgb.png",
+            "species": "grey_gurnard",
+            "trueW": 93,
+            "occlusion": "00_00",
+            "box": [
+              665.99936,
+              464.99967999999996,
+              764.9996800000001,
+              864.9996799999999
+            ]
+          }
+        },
+        {
+          "id": "ref:gt:2021_04_01_wageningen_1471_rgb:2",
+          "entityId": "gt:2021_04_01_wageningen_1471_rgb:2",
+          "observationType": "weight",
+          "evidenceSource": "measured",
+          "value": 65,
+          "unit": "g",
+          "facts": {
+            "referencePresent": true,
+            "linkValid": true
+          },
+          "source": "FDWE labels/test/2021_04_01_wageningen_1471_rgb.txt instance 2",
+          "meta": {
+            "img": "2021_04_01_wageningen_1471_rgb.png",
+            "species": "grey_gurnard",
+            "trueW": 65,
+            "occlusion": "00_00",
+            "box": [
+              611.99936,
+              670.00064,
+              710,
+              1008
+            ]
           }
         }
       ]
@@ -704,6 +1112,83 @@
             "occlusion": "00_00"
           }
         }
+      ],
+      "references": [
+        {
+          "id": "ref:gt:2021_04_30_harlingen_105_rgb:0",
+          "entityId": "gt:2021_04_30_harlingen_105_rgb:0",
+          "observationType": "weight",
+          "evidenceSource": "measured",
+          "value": 366,
+          "unit": "g",
+          "facts": {
+            "referencePresent": true,
+            "linkValid": true
+          },
+          "source": "FDWE labels/test/2021_04_30_harlingen_105_rgb.txt instance 0",
+          "meta": {
+            "img": "2021_04_30_harlingen_105_rgb.png",
+            "species": "starry_ray",
+            "trueW": 366,
+            "occlusion": "00_00",
+            "box": [
+              373.12,
+              0.6400000000000006,
+              836.2803200000001,
+              385.99936
+            ]
+          }
+        },
+        {
+          "id": "ref:gt:2021_04_30_harlingen_105_rgb:1",
+          "entityId": "gt:2021_04_30_harlingen_105_rgb:1",
+          "observationType": "weight",
+          "evidenceSource": "measured",
+          "value": 29,
+          "unit": "g",
+          "facts": {
+            "referencePresent": true,
+            "linkValid": true
+          },
+          "source": "FDWE labels/test/2021_04_30_harlingen_105_rgb.txt instance 1",
+          "meta": {
+            "img": "2021_04_30_harlingen_105_rgb.png",
+            "species": "dab",
+            "trueW": 29,
+            "occlusion": "00_00",
+            "box": [
+              557.9993599999999,
+              496.00064000000003,
+              669.9993599999999,
+              761.00032
+            ]
+          }
+        },
+        {
+          "id": "ref:gt:2021_04_30_harlingen_105_rgb:2",
+          "entityId": "gt:2021_04_30_harlingen_105_rgb:2",
+          "observationType": "weight",
+          "evidenceSource": "measured",
+          "value": 39,
+          "unit": "g",
+          "facts": {
+            "referencePresent": true,
+            "linkValid": true
+          },
+          "source": "FDWE labels/test/2021_04_30_harlingen_105_rgb.txt instance 2",
+          "meta": {
+            "img": "2021_04_30_harlingen_105_rgb.png",
+            "species": "dab",
+            "trueW": 39,
+            "occlusion": "00_00",
+            "box": [
+              470.99968,
+              786.99968,
+              710,
+              986.0000000000001
+            ]
+          }
+        }
       ]
     },
     {
@@ -805,6 +1290,83 @@
             "occlusion": "31_60"
           }
         }
+      ],
+      "references": [
+        {
+          "id": "ref:gt:2021_09_30_den_helder_586_rgb:0",
+          "entityId": "gt:2021_09_30_den_helder_586_rgb:0",
+          "observationType": "weight",
+          "evidenceSource": "measured",
+          "value": 88,
+          "unit": "g",
+          "facts": {
+            "referencePresent": true,
+            "linkValid": true
+          },
+          "source": "FDWE labels/test/2021_09_30_den_helder_586_rgb.txt instance 0",
+          "meta": {
+            "img": "2021_09_30_den_helder_586_rgb.png",
+            "species": "dab",
+            "trueW": 88,
+            "occlusion": "00_00",
+            "box": [
+              478.99904000000004,
+              58.00063999999999,
+              796.99968,
+              271.00032
+            ]
+          }
+        },
+        {
+          "id": "ref:gt:2021_09_30_den_helder_586_rgb:1",
+          "entityId": "gt:2021_09_30_den_helder_586_rgb:1",
+          "observationType": "weight",
+          "evidenceSource": "measured",
+          "value": 81,
+          "unit": "g",
+          "facts": {
+            "referencePresent": true,
+            "linkValid": true
+          },
+          "source": "FDWE labels/test/2021_09_30_den_helder_586_rgb.txt instance 1",
+          "meta": {
+            "img": "2021_09_30_den_helder_586_rgb.png",
+            "species": "dab",
+            "trueW": 81,
+            "occlusion": "31_60",
+            "box": [
+              565.00032,
+              207.00032,
+              726,
+              458.00064
+            ]
+          }
+        },
+        {
+          "id": "ref:gt:2021_09_30_den_helder_586_rgb:2",
+          "entityId": "gt:2021_09_30_den_helder_586_rgb:2",
+          "observationType": "weight",
+          "evidenceSource": "measured",
+          "value": 94,
+          "unit": "g",
+          "facts": {
+            "referencePresent": true,
+            "linkValid": true
+          },
+          "source": "FDWE labels/test/2021_09_30_den_helder_586_rgb.txt instance 2",
+          "meta": {
+            "img": "2021_09_30_den_helder_586_rgb.png",
+            "species": "dab",
+            "trueW": 94,
+            "occlusion": "00_00",
+            "box": [
+              538.99968,
+              569.99936,
+              739.99936,
+              921.99936
+            ]
+          }
+        }
       ]
     },
     {
@@ -873,6 +1435,58 @@
             "trueSpecies": null,
             "trueW": null,
             "occlusion": null
+          }
+        }
+      ],
+      "references": [
+        {
+          "id": "ref:gt:2021_02_25_den_helder_1006_rgb:0",
+          "entityId": "gt:2021_02_25_den_helder_1006_rgb:0",
+          "observationType": "weight",
+          "evidenceSource": "measured",
+          "value": 109,
+          "unit": "g",
+          "facts": {
+            "referencePresent": true,
+            "linkValid": true
+          },
+          "source": "FDWE labels/test/2021_02_25_den_helder_1006_rgb.txt instance 0",
+          "meta": {
+            "img": "2021_02_25_den_helder_1006_rgb.png",
+            "species": "plaice",
+            "trueW": 109,
+            "occlusion": "31_60",
+            "box": [
+              508.00000000000006,
+              502.9996799999999,
+              744.9996799999999,
+              975.99936
+            ]
+          }
+        },
+        {
+          "id": "ref:gt:2021_02_25_den_helder_1006_rgb:1",
+          "entityId": "gt:2021_02_25_den_helder_1006_rgb:1",
+          "observationType": "weight",
+          "evidenceSource": "measured",
+          "value": 120,
+          "unit": "g",
+          "facts": {
+            "referencePresent": true,
+            "linkValid": true
+          },
+          "source": "FDWE labels/test/2021_02_25_den_helder_1006_rgb.txt instance 1",
+          "meta": {
+            "img": "2021_02_25_den_helder_1006_rgb.png",
+            "species": "plaice",
+            "trueW": 120,
+            "occlusion": "00_00",
+            "box": [
+              430.99968,
+              671.00032,
+              895.99936,
+              898.00064
+            ]
           }
         }
       ]
@@ -945,6 +1559,83 @@
             "occlusion": "31_60"
           }
         }
+      ],
+      "references": [
+        {
+          "id": "ref:gt:2021_02_25_den_helder_1017_rgb:0",
+          "entityId": "gt:2021_02_25_den_helder_1017_rgb:0",
+          "observationType": "weight",
+          "evidenceSource": "measured",
+          "value": 106,
+          "unit": "g",
+          "facts": {
+            "referencePresent": true,
+            "linkValid": true
+          },
+          "source": "FDWE labels/test/2021_02_25_den_helder_1017_rgb.txt instance 0",
+          "meta": {
+            "img": "2021_02_25_den_helder_1017_rgb.png",
+            "species": "plaice",
+            "trueW": 106,
+            "occlusion": "61_90",
+            "box": [
+              554.99968,
+              128.99968,
+              771.99936,
+              340
+            ]
+          }
+        },
+        {
+          "id": "ref:gt:2021_02_25_den_helder_1017_rgb:1",
+          "entityId": "gt:2021_02_25_den_helder_1017_rgb:1",
+          "observationType": "weight",
+          "evidenceSource": "measured",
+          "value": 172,
+          "unit": "g",
+          "facts": {
+            "referencePresent": true,
+            "linkValid": true
+          },
+          "source": "FDWE labels/test/2021_02_25_den_helder_1017_rgb.txt instance 1",
+          "meta": {
+            "img": "2021_02_25_den_helder_1017_rgb.png",
+            "species": "plaice",
+            "trueW": 172,
+            "occlusion": "31_60",
+            "box": [
+              557.99936,
+              125.00031999999997,
+              813.99936,
+              617.00032
+            ]
+          }
+        },
+        {
+          "id": "ref:gt:2021_02_25_den_helder_1017_rgb:2",
+          "entityId": "gt:2021_02_25_den_helder_1017_rgb:2",
+          "observationType": "weight",
+          "evidenceSource": "measured",
+          "value": 138,
+          "unit": "g",
+          "facts": {
+            "referencePresent": true,
+            "linkValid": true
+          },
+          "source": "FDWE labels/test/2021_02_25_den_helder_1017_rgb.txt instance 2",
+          "meta": {
+            "img": "2021_02_25_den_helder_1017_rgb.png",
+            "species": "plaice",
+            "trueW": 138,
+            "occlusion": "00_00",
+            "box": [
+              492.99968,
+              312,
+              761.99936,
+              785.99936
+            ]
+          }
+        }
       ]
     },
     {
@@ -1013,6 +1704,83 @@
             "trueSpecies": "plaice",
             "trueW": 172,
             "occlusion": "01_30"
+          }
+        }
+      ],
+      "references": [
+        {
+          "id": "ref:gt:2021_02_25_den_helder_1135_rgb:0",
+          "entityId": "gt:2021_02_25_den_helder_1135_rgb:0",
+          "observationType": "weight",
+          "evidenceSource": "measured",
+          "value": 106,
+          "unit": "g",
+          "facts": {
+            "referencePresent": true,
+            "linkValid": true
+          },
+          "source": "FDWE labels/test/2021_02_25_den_helder_1135_rgb.txt instance 0",
+          "meta": {
+            "img": "2021_02_25_den_helder_1135_rgb.png",
+            "species": "plaice",
+            "trueW": 106,
+            "occlusion": "31_60",
+            "box": [
+              437.2,
+              207.00031999999996,
+              887.79968,
+              434.00064
+            ]
+          }
+        },
+        {
+          "id": "ref:gt:2021_02_25_den_helder_1135_rgb:1",
+          "entityId": "gt:2021_02_25_den_helder_1135_rgb:1",
+          "observationType": "weight",
+          "evidenceSource": "measured",
+          "value": 172,
+          "unit": "g",
+          "facts": {
+            "referencePresent": true,
+            "linkValid": true
+          },
+          "source": "FDWE labels/test/2021_02_25_den_helder_1135_rgb.txt instance 1",
+          "meta": {
+            "img": "2021_02_25_den_helder_1135_rgb.png",
+            "species": "plaice",
+            "trueW": 172,
+            "occlusion": "01_30",
+            "box": [
+              521.00032,
+              198,
+              826,
+              642
+            ]
+          }
+        },
+        {
+          "id": "ref:gt:2021_02_25_den_helder_1135_rgb:2",
+          "entityId": "gt:2021_02_25_den_helder_1135_rgb:2",
+          "observationType": "weight",
+          "evidenceSource": "measured",
+          "value": 138,
+          "unit": "g",
+          "facts": {
+            "referencePresent": true,
+            "linkValid": true
+          },
+          "source": "FDWE labels/test/2021_02_25_den_helder_1135_rgb.txt instance 2",
+          "meta": {
+            "img": "2021_02_25_den_helder_1135_rgb.png",
+            "species": "plaice",
+            "trueW": 138,
+            "occlusion": "00_00",
+            "box": [
+              577.0003200000001,
+              416.0000000000001,
+              944.00064,
+              796.99968
+            ]
           }
         }
       ]
@@ -1085,6 +1853,33 @@
             "occlusion": null
           }
         }
+      ],
+      "references": [
+        {
+          "id": "ref:gt:2021_02_25_den_helder_776_rgb:0",
+          "entityId": "gt:2021_02_25_den_helder_776_rgb:0",
+          "observationType": "weight",
+          "evidenceSource": "measured",
+          "value": 91,
+          "unit": "g",
+          "facts": {
+            "referencePresent": true,
+            "linkValid": true
+          },
+          "source": "FDWE labels/test/2021_02_25_den_helder_776_rgb.txt instance 0",
+          "meta": {
+            "img": "2021_02_25_den_helder_776_rgb.png",
+            "species": "plaice",
+            "trueW": 91,
+            "occlusion": "00_00",
+            "box": [
+              454.99967999999996,
+              850.99968,
+              887.99936,
+              1066
+            ]
+          }
+        }
       ]
     },
     {
@@ -1155,6 +1950,33 @@
             "occlusion": null
           }
         }
+      ],
+      "references": [
+        {
+          "id": "ref:gt:2021_02_25_den_helder_781_rgb:0",
+          "entityId": "gt:2021_02_25_den_helder_781_rgb:0",
+          "observationType": "weight",
+          "evidenceSource": "measured",
+          "value": 108,
+          "unit": "g",
+          "facts": {
+            "referencePresent": true,
+            "linkValid": true
+          },
+          "source": "FDWE labels/test/2021_02_25_den_helder_781_rgb.txt instance 0",
+          "meta": {
+            "img": "2021_02_25_den_helder_781_rgb.png",
+            "species": "plaice",
+            "trueW": 108,
+            "occlusion": "00_00",
+            "box": [
+              566,
+              931.00032,
+              885.0003200000001,
+              1268.99968
+            ]
+          }
+        }
       ]
     },
     {
@@ -1223,6 +2045,33 @@
             "trueSpecies": null,
             "trueW": null,
             "occlusion": null
+          }
+        }
+      ],
+      "references": [
+        {
+          "id": "ref:gt:2021_02_25_den_helder_791_rgb:0",
+          "entityId": "gt:2021_02_25_den_helder_791_rgb:0",
+          "observationType": "weight",
+          "evidenceSource": "measured",
+          "value": 135,
+          "unit": "g",
+          "facts": {
+            "referencePresent": true,
+            "linkValid": true
+          },
+          "source": "FDWE labels/test/2021_02_25_den_helder_791_rgb.txt instance 0",
+          "meta": {
+            "img": "2021_02_25_den_helder_791_rgb.png",
+            "species": "plaice",
+            "trueW": 135,
+            "occlusion": "00_00",
+            "box": [
+              566.0000000000001,
+              476.0000000000001,
+              962,
+              805.99936
+            ]
           }
         }
       ]

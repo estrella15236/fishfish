@@ -96,12 +96,28 @@ function main() {
     (byImg[img] = byImg[img] || []).push(o);
   }
   const chosen = Object.keys(byImg).sort((a, b) => byImg[b].length - byImg[a].length).slice(0, 12);
-  const samples = chosen.map(img => ({
-    imageId: img,
-    imagePath: `assets/fdwe/${img.replace(/\.png$/, '.jpg')}`,
-    width: 1280, height: 1280,
-    observations: byImg[img]
-  }));
+  const names = ['plaice','common_sole','brill','grey_gurnard','turbot','dab','starry_ray','whiting','lesser_spotted_dogfish'];
+  const labelDir = 'D:/fishfish/validation-data/fdwe/dataset/Fish_Detection_and_Weight_Estimation_dataset/labels/test';
+  const samples = chosen.map(img => {
+    const stem = img.replace(/\.png$/, '');
+    const refs = [];
+    const lf = path.join(labelDir, stem + '.txt');
+    if (fs.existsSync(lf)) {
+      fs.readFileSync(lf, 'utf8').split(/\r?\n/).forEach((line, idx) => {
+        const p = line.trim().split(/\s+/);
+        if (p.length < 7) return;
+        const c = +p[0], cx = +p[1], cy = +p[2], w = +p[3], h = +p[4], wt = +p[5];
+        refs.push({ id: `ref:gt:${stem}:${idx}`, entityId: `gt:${stem}:${idx}`,
+          observationType: 'weight', evidenceSource: 'measured', value: wt * 1000, unit: 'g',
+          facts: { referencePresent: true, linkValid: true },
+          source: `FDWE labels/test/${stem}.txt instance ${idx}`,
+          meta: { img, species: names[c], trueW: wt * 1000, occlusion: p[6],
+            box: [(cx - w / 2) * 1280, (cy - h / 2) * 1280, (cx + w / 2) * 1280, (cy + h / 2) * 1280] } });
+      });
+    }
+    return { imageId: img, imagePath: `assets/fdwe/test-samples/${stem}.jpg`, width: 1280, height: 1280,
+      observations: byImg[img], references: refs };
+  });
   const cache = { schemaVersion: 'fishledger-browser-cache-v1', dataset: 'FDWE', split: 'test',
     policyConfig: 'configs/fishledger-fdwe-policies.json', policies: cfg.policies,
     samples, note: 'Representative test images only; not the full 99-image / 197-instance evaluation.' };
