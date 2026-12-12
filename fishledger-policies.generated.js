@@ -9,9 +9,9 @@ return {
  "policyFrozenAt": "2026-12-12",
  "source": {
   "fdwe": "configs/fishledger-fdwe-policies.json",
-  "fdweSha256": "f7373299a4ab5aab5324f832e5166fdb925d60fd852222e362c7e408fc832bc4",
+  "fdweSha256": "b0cbd770fa9b87cd76701d0dca6e9200dca8e1b6a57bbb648a98a7525d684b4b",
   "contracts": "configs/fishledger-contracts.json",
-  "contractsSha256": "1a0a8d3f41564fad42776535aa1f89db19dfb955df349339f1637bbb89a4ca6e"
+  "contractsSha256": "35e813a38577ab92c938d4c0bfb04937f0ed4c2c3815eb4189660052691e0d19"
  },
  "base": {
   "requireDomainMatch": true,
