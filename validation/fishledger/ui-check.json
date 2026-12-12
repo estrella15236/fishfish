@@ -7,7 +7,7 @@
       "pass": true,
       "detail": {
         "tabs": 4,
-        "chips": "code 321a78ed\nbundle phase1-core-2026-12-10\nFDWE 197 instances\npolicy fishledger-fdwe-policies-v1\ncache cached replay",
+        "chips": "code eab5ab79\nbundle phase1-core-2026-12-10\nFDWE 197 instances\npolicy fishledger-fdwe-policies-v1\ncache cached replay",
         "summary": "REFERENCES\n3\nACCEPTED ESTIMATES\n3\nCORRECT SPECIES\n3\nSAMPLE PRECISION\n100.0%\nSAMPLE MAE\n4.4 g\nMISSED REFERENCES\n0",
         "rows": 3,
         "refs": 3,
@@ -80,8 +80,8 @@
       "id": "U12_cached_first_screen",
       "pass": true,
       "detail": {
-        "domContentLoaded": 70.39999999850988,
-        "load": 316.69999999925494,
+        "domContentLoaded": 105.40000000037253,
+        "load": 262.09999999962747,
         "resources": 8
       }
     },

@@ -130,7 +130,7 @@ button.btn{border:1px solid var(--line);background:#fff;border-radius:8px;paddin
     load('validation/fishledger/fdwe-browser-cache.json'),
     load('validation/phase2/demo-data.json'),
     load('assets/demo-videos/griidc-scene.json'),
-    load('validation/fishledger/p2-summary.json').catch(()=>null)
+    load('validation/fishledger/p3-summary.json').catch(()=>load('validation/fishledger/p2-summary.json').catch(()=>null))
   ]);
   const C=window.FishLedgerContracts;
   const state={tab:'fdwe',sample:null,policy:'fdwe_baseline',selected:null,scale:'on',fvSelected:null,ledgerScene:'',ledgerSource:''};
