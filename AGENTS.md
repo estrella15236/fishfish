@@ -12,7 +12,7 @@ Before any code, experiment, or paper task, read:
    - scope: `docs/fishledger/FishLedger-Final-Proposal.md`
    - research background: `docs/fishledger/FishLedger_SIGMOD2027_Demo_Master_Prompt.md`
 
-Current P1 status: `docs/fishledger/P1-STATUS.md`.
+Current status: `docs/fishledger/P1-STATUS.md`, `docs/fishledger/P2-CORE.md`, `docs/fishledger/P3-UI.md`.
 
 Frozen decisions: D1 = FDWE measured benchmark; D2 = stop T3 underwater
 weighing; D3 = GRIIDC count entry + FDWE core + FishVIS contract demo.
