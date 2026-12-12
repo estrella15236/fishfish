@@ -2,6 +2,10 @@
  *
  * Val selects nothing here: thresholds are already frozen in
  * configs/fishledger-fdwe-policies.json.  Test is executed once as a replay.
+ *
+ * Main weight error is computed on K = accepted, one-to-one matched, correct
+ * species.  The matched-including-wrong-species set is kept as an auxiliary
+ * column with the `_matched_including_wrong_species` suffix.
  */
 const fs = require('node:fs');
 const path = require('node:path');
@@ -13,119 +17,150 @@ const val = JSON.parse(fs.readFileSync(path.join(root, 'validation/fishledger/fd
 const test = JSON.parse(fs.readFileSync(path.join(root, 'validation/fishledger/fdwe-observations-test.json'), 'utf8'));
 
 function pct(a, b) { return b ? a / b : null; }
-function mean(a) { return a.length ? a.reduce((x, y) => x + y, 0) / a.length : null; }
 
 function evaluate(dataset, policy) {
   const r = C.evaluateContracts(dataset.observations, policy);
-  const accepted = r.observations.filter(o => o.validityStatus === 'accepted');
-  const acceptedMatched = accepted.filter(o => o.meta && o.meta.matched);
-  const acceptedCorrect = acceptedMatched.filter(o => o.meta.species === o.meta.trueSpecies);
-  const mae = acceptedMatched.filter(o => o.meta.trueW != null).map(o => Math.abs(o.effectiveValue - o.meta.trueW));
-  const mape = acceptedMatched.filter(o => o.meta.trueW != null).map(o => Math.abs(o.effectiveValue - o.meta.trueW) / o.meta.trueW);
-  const maeCorrect = acceptedCorrect.filter(o => o.meta.trueW != null).map(o => Math.abs(o.effectiveValue - o.meta.trueW));
-  const mapeCorrect = acceptedCorrect.filter(o => o.meta.trueW != null).map(o => Math.abs(o.effectiveValue - o.meta.trueW) / o.meta.trueW);
+  const m = C.fdweMetrics(r.observations);
+  if (m.weightCorrectN !== m.K) throw new Error('weightCorrectN must equal K');
   const N = dataset.denominator;
-  const rejected = r.observations.filter(o => o.validityStatus === 'rejected');
+  const accepted = r.observations.filter(o => o.status === 'accepted');
+  const K = accepted.filter(o => o.meta && o.meta.matched && o.meta.species === o.meta.trueSpecies);
+  const kIds = new Set(K.map(o => o.referenceId));
+  if (kIds.size !== K.length) throw new Error('K is not one-to-one on references');
+  const rejected = r.observations.filter(o => o.status === 'rejected');
   const reasons = {};
   for (const o of rejected) for (const x of o.reasons) reasons[x.code] = (reasons[x.code] || 0) + 1;
+
   const groups = (key) => {
     const out = {};
-    for (const o of r.observations.filter(x => x.meta && x.meta.matched)) {
-      const g = o.meta[key] || 'unknown';
-      out[g] = out[g] || { true: 0, acceptedCorrect: 0, acceptedAny: 0, rejected: 0 };
-      out[g].true++;
-      if (o.validityStatus === 'accepted') out[g].acceptedAny++;
-      if (o.validityStatus === 'accepted' && o.meta.species === o.meta.trueSpecies) out[g].acceptedCorrect++;
-      if (o.validityStatus === 'rejected') out[g].rejected++;
+    for (const g of dataset.groundTruth) {
+      const name = g[key] == null ? 'unknown' : g[key];
+      out[name] = out[name] || { N: 0, K: 0, acceptedMatched: 0, acceptedUnmatched: 0, rejected: 0, missed: 0 };
+      out[name].N++;
     }
+    for (const o of r.observations) {
+      if (!o.meta || !o.meta.matched) continue;
+      const name = o.meta[key == 'species' ? 'trueSpecies' : 'occlusion'] == null ? 'unknown'
+        : o.meta[key == 'species' ? 'trueSpecies' : 'occlusion'];
+      if (!out[name]) out[name] = { N: 0, K: 0, acceptedMatched: 0, acceptedUnmatched: 0, rejected: 0, missed: 0 };
+      if (o.status === 'accepted') out[name].acceptedMatched++;
+      if (o.status === 'rejected') out[name].rejected++;
+      if (K.some(k => k.id === o.id)) out[name].K++;
+    }
+    for (const g of dataset.groundTruth) {
+      const name = g[key] == null ? 'unknown' : g[key];
+      if (!r.observations.some(o => o.meta && o.meta.matched && o.meta.img === g.img && (o.referenceId === g.id))) {
+        out[name].missed++;
+      }
+    }
+    for (const name of Object.keys(out)) out[name].coverageCorrect = pct(out[name].K, out[name].N);
     return out;
   };
+
   return {
-    policy: { id: policy.id, label: policy.label, targetPrecision: policy.targetPrecision,
+    policy: { id: policy.id, label: policy.label, family: 'FDWE', targetPrecision: policy.targetPrecision,
       thresholds: { detectorScore: policy.minDetectorScore, speciesProb: policy.minSpeciesProb,
         edgeMarginPx: policy.minEdgeMarginPx, sharpness: policy.minSharpness } },
     split: dataset.split, N,
     predictions: dataset.observations.length,
-    accepted: accepted.length,
-    acceptedMatched: acceptedMatched.length,
-    acceptedCorrect: acceptedCorrect.length,
-    acceptedPrecision: pct(acceptedCorrect.length, accepted.length),
-    coverageCorrect: pct(acceptedCorrect.length, N),
-    coverageAcceptedMatched: pct(acceptedMatched.length, N),
-    falseAccepts: accepted.length - acceptedCorrect.length,
-    acceptedUnmatched: accepted.filter(o => !o.meta.matched).length,
-    acceptedWrongSpecies: acceptedMatched.filter(o => o.meta.species !== o.meta.trueSpecies).length,
-    weightMaeG: mean(mae), weightMape: mean(mape), weightN: mae.length,
-    weightCorrectMaeG: mean(maeCorrect), weightCorrectMape: mean(mapeCorrect), weightCorrectN: maeCorrect.length,
+    accepted: m.acceptedN,
+    acceptedMatched: m.matchedN,
+    acceptedCorrect: m.K,
+    acceptedPrecision: pct(m.K, m.acceptedN),
+    coverageCorrect: pct(m.K, N),
+    coverageAcceptedMatched: pct(m.matchedN, N),
+    falseAccepts: m.acceptedN - m.K,
+    acceptedUnmatched: m.acceptedUnmatched,
+    acceptedWrongSpecies: m.acceptedWrongSpecies,
+    weightCorrectN: m.weightCorrectN,
+    weightCorrectMaeG: m.weightCorrectMaeG,
+    weightCorrectMape: m.weightCorrectMape,
+    weightMatchedIncludingWrongSpeciesN: m.weightMatchedIncludingWrongSpeciesN,
+    weightMatchedIncludingWrongSpeciesMaeG: m.weightMatchedIncludingWrongSpeciesMaeG,
+    weightMatchedIncludingWrongSpeciesMape: m.weightMatchedIncludingWrongSpeciesMape,
+    // Legacy field names retained for existing report readers; they point at K.
+    weightMaeG: m.weightCorrectMaeG,
+    weightMape: m.weightCorrectMape,
+    weightN: m.weightCorrectN,
+    weightMaeG_matched_including_wrong_species: m.weightMatchedIncludingWrongSpeciesMaeG,
+    weightMape_matched_including_wrong_species: m.weightMatchedIncludingWrongSpeciesMape,
+    weightN_matched_including_wrong_species: m.weightMatchedIncludingWrongSpeciesN,
     rejected: rejected.length,
     rejectionReasons: reasons,
-    byTrueSpecies: groups('trueSpecies'),
+    byTrueSpecies: groups('species'),
     byOcclusion: groups('occlusion'),
-    audit: r.audit || { version: r.version, policy: r.policy, summary: r.summary }
+    audit: { version: r.version, policy: r.policy, summary: r.summary }
   };
 }
 
+function browserCache() {
+  const byImg = {};
+  for (const o of test.observations) (byImg[o.meta.img] = byImg[o.meta.img] || []).push(o);
+  const chosen = Object.keys(byImg).sort((a, b) => byImg[b].length - byImg[a].length || a.localeCompare(b)).slice(0, 12);
+  const order = ['2021_02_25_den_helder_1148_rgb.png', ...chosen.filter(x => x !== '2021_02_25_den_helder_1148_rgb.png').sort()];
+  const display = id => `assets/fdwe/test-samples/${id.replace(/\.png$/, '.jpg')}`;
+  const samples = order.map(img => {
+    const stem = img.replace(/\.png$/, '');
+    const gt = test.groundTruth.filter(g => g.img === img);
+    const refs = gt.map(g => ({
+      id: `ref:${g.id}`, entityId: g.id, referenceId: g.id,
+      observationType: 'weight', evidenceSource: 'measured', value: g.weightG, unit: 'g',
+      facts: { referencePresent: true, linkValid: true },
+      checks: { referencePresent: { value: true, source: `FDWE labels/test/${stem}.txt` },
+                linkValid: { value: true, source: 'reference_id joins label row' } },
+      dedupeKey: `ref:${g.id}`,
+      source: `FDWE labels/test/${stem}.txt line ${g.id.split(':').pop()}`,
+      referenceSpecies: g.species,
+      referenceProvenance: { split: 'test', file: `labels/test/${stem}.txt`, line: +g.id.split(':').pop(),
+        raw: g.labelLine, conversion: 'weight kg -> g (x1000)' },
+      meta: { img, species: g.species, trueW: g.weightG, occlusion: g.occlusion, box: g.box }
+    }));
+    return { imageId: img, imagePath: display(img), width: 1280, height: 1280,
+      originalPath: `images/test/${img}`,
+      observations: byImg[img], references: refs };
+  });
+  return { schemaVersion: 'fishledger-browser-cache-v2', dataset: 'FDWE', split: 'test',
+    policyConfig: 'configs/fishledger-fdwe-policies.json', policies: cfg.policies,
+    defaultSampleId: '2021_02_25_den_helder_1148_rgb.png',
+    samples,
+    note: 'Representative test images only; summary shown in the sample view is not the full 99-image / 197-instance frozen replay.' };
+}
+
 function main() {
-  const out = { schemaVersion: 'fishledger-fdwe-policy-eval-v1', dataset: 'FDWE',
+  const out = { schemaVersion: 'fishledger-fdwe-policy-eval-v2', dataset: 'FDWE',
     policyConfig: 'configs/fishledger-fdwe-policies.json',
+    contractVersion: C.VERSION, policyVersion: C.REGISTRY.policyVersion,
     testDisclosure: 'The test split was inspected during P1; this is a frozen replay, not a fresh blinded test.',
     val: [], test: [] };
-  for (const p of cfg.policies) out.val.push(evaluate(val, p));
-  for (const p of cfg.policies) out.test.push(evaluate(test, p));
+  const policies = C.POLICY_ORDER.filter(id => C.POLICIES[id].family === 'FDWE').map(id => C.resolvePolicy(id));
+  for (const p of policies) out.val.push(evaluate(val, p));
+  for (const p of policies) out.test.push(evaluate(test, p));
   out.notes = cfg.notes;
   const outPath = path.join(root, 'validation/fishledger/fdwe-policy-eval.json');
   fs.writeFileSync(outPath, JSON.stringify(out, null, 2));
 
-  const cols = ['policy', 'split', 'N', 'predictions', 'accepted', 'acceptedMatched', 'acceptedCorrect',
-    'acceptedPrecision', 'coverageCorrect', 'coverageAcceptedMatched', 'falseAccepts', 'acceptedWrongSpecies',
-    'acceptedUnmatched', 'weightN', 'weightMaeG', 'weightMape', 'rejected'];
+  const cols = ['policy', 'split', 'N', 'predictions', 'A', 'M', 'K', 'K_over_A', 'K_over_N', 'falseAccepts',
+    'acceptedUnmatched', 'acceptedWrongSpecies', 'weightCorrectN', 'weightCorrectMaeG', 'weightCorrectMape',
+    'weightMatchedIncludingWrongSpeciesN', 'weightMatchedIncludingWrongSpeciesMaeG',
+    'weightMatchedIncludingWrongSpeciesMape', 'rejected'];
   const esc = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
   const lines = [cols.map(esc).join(',')];
   for (const split of ['val', 'test']) for (const x of out[split]) {
     lines.push([x.policy.id, split, x.N, x.predictions, x.accepted, x.acceptedMatched, x.acceptedCorrect,
-      x.acceptedPrecision, x.coverageCorrect, x.coverageAcceptedMatched, x.falseAccepts, x.acceptedWrongSpecies,
-      x.acceptedUnmatched, x.weightN, x.weightMaeG, x.weightMape, x.rejected].map(esc).join(','));
+      x.acceptedPrecision, x.coverageCorrect, x.falseAccepts, x.acceptedUnmatched, x.acceptedWrongSpecies,
+      x.weightCorrectN, x.weightCorrectMaeG, x.weightCorrectMape,
+      x.weightMatchedIncludingWrongSpeciesN, x.weightMatchedIncludingWrongSpeciesMaeG,
+      x.weightMatchedIncludingWrongSpeciesMape, x.rejected].map(esc).join(','));
   }
-  const csvPath = path.join(root, 'validation/fishledger/fdwe-policy-curve.csv');
-  fs.writeFileSync(csvPath, '﻿' + lines.join('\n'));
+  fs.writeFileSync(path.join(root, 'validation/fishledger/fdwe-policy-curve.csv'), '﻿' + lines.join('\n'));
 
-  // Representative browser cache: 12 test images, all predictions, truth only as meta.
-  const byImg = {};
-  for (const o of test.observations) {
-    const img = o.meta.img;
-    (byImg[img] = byImg[img] || []).push(o);
-  }
-  const chosen = Object.keys(byImg).sort((a, b) => byImg[b].length - byImg[a].length).slice(0, 12);
-  const names = ['plaice','common_sole','brill','grey_gurnard','turbot','dab','starry_ray','whiting','lesser_spotted_dogfish'];
-  const labelDir = 'D:/fishfish/validation-data/fdwe/dataset/Fish_Detection_and_Weight_Estimation_dataset/labels/test';
-  const samples = chosen.map(img => {
-    const stem = img.replace(/\.png$/, '');
-    const refs = [];
-    const lf = path.join(labelDir, stem + '.txt');
-    if (fs.existsSync(lf)) {
-      fs.readFileSync(lf, 'utf8').split(/\r?\n/).forEach((line, idx) => {
-        const p = line.trim().split(/\s+/);
-        if (p.length < 7) return;
-        const c = +p[0], cx = +p[1], cy = +p[2], w = +p[3], h = +p[4], wt = +p[5];
-        refs.push({ id: `ref:gt:${stem}:${idx}`, entityId: `gt:${stem}:${idx}`,
-          observationType: 'weight', evidenceSource: 'measured', value: wt * 1000, unit: 'g',
-          facts: { referencePresent: true, linkValid: true },
-          source: `FDWE labels/test/${stem}.txt instance ${idx}`,
-          meta: { img, species: names[c], trueW: wt * 1000, occlusion: p[6],
-            box: [(cx - w / 2) * 1280, (cy - h / 2) * 1280, (cx + w / 2) * 1280, (cy + h / 2) * 1280] } });
-      });
-    }
-    return { imageId: img, imagePath: `assets/fdwe/test-samples/${stem}.jpg`, width: 1280, height: 1280,
-      observations: byImg[img], references: refs };
-  });
-  const cache = { schemaVersion: 'fishledger-browser-cache-v1', dataset: 'FDWE', split: 'test',
-    policyConfig: 'configs/fishledger-fdwe-policies.json', policies: cfg.policies,
-    samples, note: 'Representative test images only; not the full 99-image / 197-instance evaluation.' };
-  fs.writeFileSync(path.join(root, 'validation/fishledger/fdwe-browser-cache.json'), JSON.stringify(cache, null, 2));
+  fs.writeFileSync(path.join(root, 'validation/fishledger/fdwe-browser-cache.json'), JSON.stringify(browserCache(), null, 2));
 
-  console.log(JSON.stringify({ out: outPath, csv: csvPath, cache: 'validation/fishledger/fdwe-browser-cache.json',
-    val: out.val.map(x => ({ id: x.policy.id, precision: x.acceptedPrecision, coverage: x.coverageCorrect, accepted: x.accepted })),
-    test: out.test.map(x => ({ id: x.policy.id, precision: x.acceptedPrecision, coverage: x.coverageCorrect, accepted: x.accepted, mae: x.weightMaeG, mape: x.weightMape })) }, null, 2));
+  const summary = {
+    val: out.val.map(x => [x.policy.id, x.accepted, x.acceptedCorrect, x.weightCorrectMaeG, x.weightCorrectMape]),
+    test: out.test.map(x => [x.policy.id, x.accepted, x.acceptedCorrect, x.weightCorrectMaeG, x.weightCorrectMape])
+  };
+  console.log(JSON.stringify(summary, null, 1));
 }
 
 main();

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "fishledger-perf-p1",
-  "measuredAt": "2026-12-12T13:17:24.545Z",
+  "measuredAt": "2026-12-12T16:06:10.542Z",
   "environment": {
     "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
     "viewport": "1600x1000",
@@ -8,71 +8,72 @@
     "device": "local headless Chrome"
   },
   "firstScreen": {
-    "wallMs": 5157,
-    "domContentLoaded": 3622.39999999851,
-    "loadEvent": 5148.699999999255,
-    "fcp": 4220,
+    "wallMs": 4890,
+    "domContentLoaded": 3283.5,
+    "loadEvent": 4880.39999999851,
+    "fcp": 4144,
     "resources": 21,
-    "resourceBytes": 1149671,
+    "resourceBytes": 1142505,
     "slowest": [
       {
         "name": "",
         "type": "script",
         "bytes": 0,
-        "ms": 3217
+        "ms": 2473
       },
       {
         "name": "css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap",
         "type": "link",
         "bytes": 1285,
-        "ms": 1179
-      },
-      {
-        "name": "upload-workbench.js",
-        "type": "script",
-        "bytes": 104856,
-        "ms": 38
+        "ms": 1222
       },
       {
         "name": "upload-infer.js",
         "type": "script",
         "bytes": 112425,
-        "ms": 37
+        "ms": 60
       },
       {
-        "name": "prediction-interval.js",
+        "name": "upload-workbench.js",
         "type": "script",
-        "bytes": 4649,
-        "ms": 33
+        "bytes": 104856,
+        "ms": 60
       },
       {
         "name": "capture-geometry.js",
         "type": "script",
         "bytes": 5260,
-        "ms": 33
+        "ms": 56
       },
       {
         "name": "entity-ledger.js",
         "type": "script",
         "bytes": 7459,
-        "ms": 32
+        "ms": 52
+      },
+      {
+        "name": "prediction-interval.js",
+        "type": "script",
+        "bytes": 4649,
+        "ms": 52
       },
       {
         "name": "species-decision.js",
         "type": "script",
         "bytes": 8102,
-        "ms": 31
+        "ms": 48
       }
     ],
     "longTasks": [
-      65,
-      122,
-      50
+      76,
+      143,
+      228,
+      73
     ]
   },
   "modelInit": {
-    "detectSegMs": 4558,
-    "classifierMs": 514,
+    "detectSegMs": 5279,
+    "classifierMs": 620,
     "status": {
       "detector": true,
       "fvDetector": false,
@@ -89,8 +90,8 @@
     "width": 900,
     "height": 900,
     "detections": 1,
-    "detectMs": 2555,
-    "classifyMs": 572,
+    "detectMs": 3395,
+    "classifyMs": 770,
     "scores": [
       0.8466796875
     ],

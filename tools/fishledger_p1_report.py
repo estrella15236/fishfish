@@ -19,13 +19,25 @@ def git(*args):
     return subprocess.run(["git", "-C", str(SITE), *args], capture_output=True, text=True, encoding="utf-8").stdout.strip()
 
 
+def pct(v, n=1):
+    return "—" if v is None else f"{100*v:.{n}f}%"
+
+
 def main():
     audit = load(V / "fdwe-audit.json", {})
     perf = load(V / "performance-p1.json", {})
     contracts = load(SITE / "tools/fishledger-contracts-results.json", {})
     baseline = load(SITE / "validation/fdwe-e2e-live-test-conf025.json", {}).get("summary", {})
+    policy = load(V / "fdwe-policy-eval.json", {})
+    base_test = next((x for x in policy.get("test", []) if x["policy"]["id"] == "fdwe_baseline"), {})
+    strict_test = next((x for x in policy.get("test", []) if x["policy"]["id"] == "fdwe_strict"), {})
     rec1000 = load(V / "records/2021_02_25_den_helder_1000_rgb.audited.json", {})
     rec1148 = load(V / "records/2021_02_25_den_helder_1148_rgb.audited.json", {})
+    def est_value(rec):
+        xs = [o for o in rec.get("observations", []) if o.get("evidenceSource") == "regression"]
+        return xs[0]["value"] if xs else None
+    def measured_values(rec):
+        return [o["value"] for o in rec.get("observations", []) if o.get("evidenceSource") == "measured"]
     cv = {"branch": git("rev-parse", "--abbrev-ref", "HEAD"), "commit": git("rev-parse", "HEAD"),
           "dirty": bool(git("status", "--porcelain"))}
     out = {
@@ -38,6 +50,8 @@ def main():
         "modelCompatibility": audit.get("authorCheckpoint"),
         "authorReference": audit.get("authorReference"),
         "projectBaseline": baseline,
+        "policyBaseline": {"test": base_test, "strictTest": strict_test,
+                           "note": "K = accepted, one-to-one matched and correct species; main weight error is K-based."},
         "contractModules": {"version": contracts.get("version"), "tests": len(contracts.get("cases", [])),
                             "allPassed": contracts.get("allPassed")},
         "records": {
@@ -47,11 +61,12 @@ def main():
         "performance": perf,
         "knownLimits": [
             "FDWE detector recall is 58.9% at conf 0.25; 81 of 197 test instances are missed.",
-            "Accepted precision on matched instances is 93.6%; per-instance weight MAE is 39.10 g / MAPE 26.33%, worse than the authors' 29.74 g / 23.78% under a different protocol.",
+            "End-to-end baseline K/A is 83.3% (K=100/A=120); K-based weight MAE is 38.56 g / MAPE 24.71%, worse than the authors' 29.74 g / 23.78% under a different protocol.",
+            "The matched-only 93.6% accepted precision from P1 is not an end-to-end accepted precision; unmatched predictions count against.",
             "The authors' YOLOv5 checkpoint is not loadable with weights_only=True and is not deployed; the project uses its own end-to-end baseline.",
+            "Deployment heads were refit on train+val and val was used for policy selection; val is not an independent validation split.",
             "197 are annotated instances; no persistent individual IDs, so no same-fish leakage claim.",
-            "First screen still loads Tailwind and Google Fonts from external CDNs (3.2 s and 1.2 s in the local profile).",
-            "The three-view FishLedger UI and browser audit panel are not built yet (P3).",
+            "Old entry first screen loads Tailwind and Google Fonts from external CDNs (3.2 s and 1.2 s in the local profile); the new entry does not.",
         ],
         "next": [
             "P2: four frozen FDWE quality policies on val; test once; precision-coverage curve.",
@@ -84,14 +99,15 @@ def main():
 
 - 检测：N=197，匹配 116，recall {baseline.get('recall'):.3f}，precision {baseline.get('precision'):.3f}
 - 鱼种：匹配样本 top-1 {baseline.get('species_top1_matched'):.3f}
-- 接受：{baseline.get('accepted_n')} 个；接受精度 {baseline.get('accepted_precision_matched'):.3f}
-- 逐鱼重量（匹配样本）：MAE {baseline.get('weight_mae_matched_g'):.2f} g，MAPE {baseline.get('weight_mape_matched'):.3%}
+- 接受：A={base_test.get('accepted')}，M={base_test.get('acceptedMatched')}，K={base_test.get('acceptedCorrect')}；K/A={pct(base_test.get('acceptedPrecision'))}，K/N={pct(base_test.get('coverageCorrect'))}
+- K 上逐鱼重量：MAE {base_test.get('weightCorrectMaeG'):.2f} g，MAPE {pct(base_test.get('weightCorrectMape'))}（N={base_test.get('weightCorrectN')}）
 - 作者参考：MAE 29.74 g / MAPE 23.78%；匹配规则、标签处理和平均方式不同，不能直接排名。
 
 ## 一条完整可审计记录
 
-- `2021_02_25_den_helder_1000_rgb`：2 个 GT，1 个匹配；实称 102 g vs 模型 106.8 g；未匹配个体的实称参考保留。
-- `2021_02_25_den_helder_1148_rgb`：5 个 GT，2 个匹配；5 条实称参考全部保留，2 条低置信模型估值被拒绝，拒绝原因保留。
+- `2021_02_25_den_helder_1000_rgb`：2 个 GT，1 个匹配；实称 102 g vs 模型 {est_value(rec1000):.2f} g；未匹配个体的实称参考保留。
+- `2021_02_25_den_helder_1148_rgb`：5 个 GT，2 个匹配；5 条实称参考（{', '.join(str(int(v)) for v in measured_values(rec1148))} g）全部保留；Baseline 接受 5 条预测，其中 2 条匹配且物种正确，Strict 接受 0 条。
+- 新记录复用批量管线（RGB 裁图、宽高各扩 4%、NMS 上限 10）；P1 单图旧记录的运行标识保留。
 - 产物：`validation/fishledger/records/*.observations.json`、`*.audited.json`、`*.audited.csv`。
 
 ## 契约适配器

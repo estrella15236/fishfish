@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "fishledger-contracts-config-v1",
+  "contractVersion": "fishledger-contracts-v2",
+  "note": "Mechanics shared by every scene. FDWE threshold presets are not stored here; they are merged from the frozen configs/fishledger-fdwe-policies.json.",
+  "base": {
+    "requireDomainMatch": true,
+    "requireSpeciesInDomain": true,
+    "minDetectorScore": 0.25,
+    "minSpeciesProb": 0.8,
+    "minCompleteness": 0,
+    "minSharpness": 0,
+    "minEdgeMarginPx": 0,
+    "requireScaleForLWR": true,
+    "requireLengthDefinitionMatch": true,
+    "requireLengthRange": true,
+    "requireIdentityForUniqueCount": true,
+    "rejectDuplicates": true
+  },
+  "policies": [
+    {
+      "id": "fishvis_v2_scale_on",
+      "label": "FishVIS v2 · fixed-view scale present",
+      "family": "FishVIS",
+      "requireDomainMatch": false,
+      "requireSpeciesInDomain": false,
+      "requireScaleForLWR": true,
+      "requireLengthDefinitionMatch": true,
+      "requireLengthRange": true
+    },
+    {
+      "id": "fishvis_v2_scale_off",
+      "label": "FishVIS v2 · scale missing",
+      "family": "FishVIS",
+      "requireDomainMatch": false,
+      "requireSpeciesInDomain": false,
+      "requireScaleForLWR": true,
+      "requireLengthDefinitionMatch": true,
+      "requireLengthRange": true
+    },
+    {
+      "id": "count_only",
+      "label": "GRIIDC · detection count only",
+      "family": "GRIIDC",
+      "requireDomainMatch": false,
+      "requireSpeciesInDomain": false,
+      "requireIdentityForUniqueCount": true
+    }
+  ]
+}

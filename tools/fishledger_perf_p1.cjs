@@ -14,10 +14,11 @@ function loadPlaywright() {
 const { chromium } = loadPlaywright();
 const root = path.resolve(__dirname, '..');
 const port = 8019, base = `http://127.0.0.1:${port}/`;
-const outPath = path.join(root, 'validation/fishledger/performance-p1.json');
+const target = process.env.PERF_TARGET || 'legacy-workbench.html';
+const outPath = path.join(root, process.env.PERF_OUT || 'validation/fishledger/performance-p1.json');
 const waitServer = () => new Promise((resolve, reject) => {
   const t0 = Date.now();
-  const tick = () => http.get(base + 'index.html', r => { r.resume(); resolve(); }).on('error', () => Date.now() - t0 > 15000 ? reject(new Error('server timeout')) : setTimeout(tick, 250));
+  const tick = () => http.get(base + target, r => { r.resume(); resolve(); }).on('error', () => Date.now() - t0 > 15000 ? reject(new Error('server timeout')) : setTimeout(tick, 250));
   tick();
 });
 (async () => {
@@ -35,7 +36,7 @@ const waitServer = () => new Promise((resolve, reject) => {
       try { new PerformanceObserver(l => { for (const e of l.getEntries()) window.__longTasks.push(e.duration); }).observe({ entryTypes: ['longtask'] }); } catch (e) {}
     });
     const t0 = Date.now();
-    await page.goto(base + 'index.html', { waitUntil: 'load', timeout: 120000 });
+    await page.goto(base + target, { waitUntil: 'load', timeout: 120000 });
     const firstScreenMs = Date.now() - t0;
     const pagePerf = await page.evaluate(() => {
       const nav = performance.getEntriesByType('navigation')[0] || {};
@@ -67,7 +68,8 @@ const waitServer = () => new Promise((resolve, reject) => {
         scores: dets.map(d => d.score), top: cls ? cls.slice(0, 3) : null };
     });
     const report = {
-      schemaVersion: 'fishledger-perf-p1',
+      schemaVersion: 'fishledger-perf-v2',
+      target,
       measuredAt: new Date().toISOString(),
       environment: { browser: await page.evaluate(() => navigator.userAgent), viewport: '1600x1000',
         executionProvider: modelPerf.status.executionProvider, device: 'local headless Chrome' },

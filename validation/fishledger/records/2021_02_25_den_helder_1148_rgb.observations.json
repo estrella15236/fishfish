@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "fishledger-fdwe-record-v1",
-  "runId": "fdwe-20261212T131525Z-ee0a1860",
+  "schemaVersion": "fishledger-fdwe-record-v2",
+  "runId": "fdwe-20261212T160753Z-ee0a1860",
   "dataset": {
     "name": "FDWE",
     "version": "FDWE v3",
@@ -21,6 +21,8 @@
   "config": {
     "policy": "fdwe_baseline",
     "detectorConfidence": 0.25,
+    "nmsIou": 0.45,
+    "nmsCap": 10,
     "detector": {
       "id": "fishial-det-fp16",
       "sha256": "bac50ca077f3c3ad9e63d7a18748a7cd4f09cbee85cac2732a1f05c8c0f0057c"
@@ -34,224 +36,21 @@
       "acceptThreshold": 0.7999999999999999,
       "intervalQ90Log": 0.4294084090198195
     },
-    "matching": "one-to-one greedy, IoU >= 0.5, evaluation only"
+    "matching": "descending score, stable ties, greedy unused GT max IoU, IoU >= 0.50, evaluation only"
   },
   "counts": {
     "groundTruthInstances": 5,
     "predictions": 5,
     "matched": 2,
     "missed": 3,
+    "duplicatePredictions": 0,
     "unmatchedPredictions": 3
   },
   "observations": [
     {
-      "id": "ref:gt:2021_02_25_den_helder_1148_rgb:4",
-      "entityId": "gt:2021_02_25_den_helder_1148_rgb:4",
-      "observationType": "weight",
-      "evidenceSource": "measured",
-      "value": 136.0,
-      "unit": "g",
-      "facts": {
-        "referencePresent": true,
-        "linkValid": true
-      },
-      "source": "FDWE labels/test/2021_02_25_den_helder_1148_rgb.txt instance 4",
-      "referenceSpecies": "plaice",
-      "note": "Reference weight from the dataset; not a model output."
-    },
-    {
-      "id": "est:gt:2021_02_25_den_helder_1148_rgb:4",
-      "entityId": "gt:2021_02_25_den_helder_1148_rgb:4",
-      "observationType": "weight",
-      "evidenceSource": "regression",
-      "value": 135.26562327332903,
-      "unit": "g",
-      "method": "fdwe-logits-head-v2-2026-12-08",
-      "facts": {
-        "domainMatch": true,
-        "speciesInDomain": true,
-        "detectorScore": 0.94677734375,
-        "speciesProb": 0.7178031662777091,
-        "speciesAccepted": false,
-        "imageValid": true,
-        "bboxValid": true,
-        "sharpness": 230.65487938132136,
-        "edgeMarginPx": 381.75,
-        "requiresScale": false
-      },
-      "dependsOn": [],
-      "note": "Project end-to-end baseline (Fishial detector + classifier + FDWE heads); not the authors' checkpoint."
-    },
-    {
-      "id": "det:gt:2021_02_25_den_helder_1148_rgb:4",
-      "entityId": "gt:2021_02_25_den_helder_1148_rgb:4",
-      "observationType": "count",
-      "evidenceSource": "detection",
-      "value": 1,
-      "unit": "fish",
-      "facts": {
-        "detectionValid": true
-      },
-      "note": "Detection observation retained even when the weight estimate is rejected."
-    },
-    {
-      "id": "ref:gt:2021_02_25_den_helder_1148_rgb:3",
-      "entityId": "gt:2021_02_25_den_helder_1148_rgb:3",
-      "observationType": "weight",
-      "evidenceSource": "measured",
-      "value": 116.0,
-      "unit": "g",
-      "facts": {
-        "referencePresent": true,
-        "linkValid": true
-      },
-      "source": "FDWE labels/test/2021_02_25_den_helder_1148_rgb.txt instance 3",
-      "referenceSpecies": "plaice",
-      "note": "Reference weight from the dataset; not a model output."
-    },
-    {
-      "id": "est:gt:2021_02_25_den_helder_1148_rgb:3",
-      "entityId": "gt:2021_02_25_den_helder_1148_rgb:3",
-      "observationType": "weight",
-      "evidenceSource": "regression",
-      "value": 130.1366231419706,
-      "unit": "g",
-      "method": "fdwe-logits-head-v2-2026-12-08",
-      "facts": {
-        "domainMatch": true,
-        "speciesInDomain": true,
-        "detectorScore": 0.919921875,
-        "speciesProb": 0.9999829226170565,
-        "speciesAccepted": true,
-        "imageValid": true,
-        "bboxValid": true,
-        "sharpness": 230.65487938132136,
-        "edgeMarginPx": 243.75,
-        "requiresScale": false
-      },
-      "dependsOn": [],
-      "note": "Project end-to-end baseline (Fishial detector + classifier + FDWE heads); not the authors' checkpoint."
-    },
-    {
-      "id": "det:gt:2021_02_25_den_helder_1148_rgb:3",
-      "entityId": "gt:2021_02_25_den_helder_1148_rgb:3",
-      "observationType": "count",
-      "evidenceSource": "detection",
-      "value": 1,
-      "unit": "fish",
-      "facts": {
-        "detectionValid": true
-      },
-      "note": "Detection observation retained even when the weight estimate is rejected."
-    },
-    {
-      "id": "est:pred:2021_02_25_den_helder_1148_rgb:2",
-      "entityId": "pred:2021_02_25_den_helder_1148_rgb:2",
-      "observationType": "weight",
-      "evidenceSource": "regression",
-      "value": 119.76484128570881,
-      "unit": "g",
-      "method": "fdwe-logits-head-v2-2026-12-08",
-      "facts": {
-        "domainMatch": true,
-        "speciesInDomain": true,
-        "detectorScore": 0.6259765625,
-        "speciesProb": 0.9492608895973416,
-        "speciesAccepted": true,
-        "imageValid": true,
-        "bboxValid": true,
-        "sharpness": 230.65487938132136,
-        "edgeMarginPx": 0.25,
-        "requiresScale": false
-      },
-      "dependsOn": [],
-      "note": "Project end-to-end baseline (Fishial detector + classifier + FDWE heads); not the authors' checkpoint."
-    },
-    {
-      "id": "det:pred:2021_02_25_den_helder_1148_rgb:2",
-      "entityId": "pred:2021_02_25_den_helder_1148_rgb:2",
-      "observationType": "count",
-      "evidenceSource": "detection",
-      "value": 1,
-      "unit": "fish",
-      "facts": {
-        "detectionValid": true
-      },
-      "note": "Detection observation retained even when the weight estimate is rejected."
-    },
-    {
-      "id": "est:pred:2021_02_25_den_helder_1148_rgb:3",
-      "entityId": "pred:2021_02_25_den_helder_1148_rgb:3",
-      "observationType": "weight",
-      "evidenceSource": "regression",
-      "value": 71.85254485087565,
-      "unit": "g",
-      "method": "fdwe-logits-head-v2-2026-12-08",
-      "facts": {
-        "domainMatch": true,
-        "speciesInDomain": true,
-        "detectorScore": 0.51220703125,
-        "speciesProb": 0.7370234084914873,
-        "speciesAccepted": false,
-        "imageValid": true,
-        "bboxValid": true,
-        "sharpness": 230.65487938132136,
-        "edgeMarginPx": 281.375,
-        "requiresScale": false
-      },
-      "dependsOn": [],
-      "note": "Project end-to-end baseline (Fishial detector + classifier + FDWE heads); not the authors' checkpoint."
-    },
-    {
-      "id": "det:pred:2021_02_25_den_helder_1148_rgb:3",
-      "entityId": "pred:2021_02_25_den_helder_1148_rgb:3",
-      "observationType": "count",
-      "evidenceSource": "detection",
-      "value": 1,
-      "unit": "fish",
-      "facts": {
-        "detectionValid": true
-      },
-      "note": "Detection observation retained even when the weight estimate is rejected."
-    },
-    {
-      "id": "est:pred:2021_02_25_den_helder_1148_rgb:4",
-      "entityId": "pred:2021_02_25_den_helder_1148_rgb:4",
-      "observationType": "weight",
-      "evidenceSource": "regression",
-      "value": 39.49366582275123,
-      "unit": "g",
-      "method": "fdwe-logits-head-v2-2026-12-08",
-      "facts": {
-        "domainMatch": true,
-        "speciesInDomain": true,
-        "detectorScore": 0.2509765625,
-        "speciesProb": 0.99428971745917,
-        "speciesAccepted": true,
-        "imageValid": true,
-        "bboxValid": true,
-        "sharpness": 230.65487938132136,
-        "edgeMarginPx": 238.84375,
-        "requiresScale": false
-      },
-      "dependsOn": [],
-      "note": "Project end-to-end baseline (Fishial detector + classifier + FDWE heads); not the authors' checkpoint."
-    },
-    {
-      "id": "det:pred:2021_02_25_den_helder_1148_rgb:4",
-      "entityId": "pred:2021_02_25_den_helder_1148_rgb:4",
-      "observationType": "count",
-      "evidenceSource": "detection",
-      "value": 1,
-      "unit": "fish",
-      "facts": {
-        "detectionValid": true
-      },
-      "note": "Detection observation retained even when the weight estimate is rejected."
-    },
-    {
       "id": "ref:gt:2021_02_25_den_helder_1148_rgb:0",
       "entityId": "gt:2021_02_25_den_helder_1148_rgb:0",
+      "referenceId": "gt:2021_02_25_den_helder_1148_rgb:0",
       "observationType": "weight",
       "evidenceSource": "measured",
       "value": 135.0,
@@ -260,13 +59,31 @@
         "referencePresent": true,
         "linkValid": true
       },
+      "checks": {
+        "referencePresent": {
+          "value": true,
+          "source": "FDWE labels/test/2021_02_25_den_helder_1148_rgb.txt line 0"
+        },
+        "linkValid": {
+          "value": true,
+          "source": "reference_id joins label row"
+        }
+      },
       "source": "FDWE labels/test/2021_02_25_den_helder_1148_rgb.txt instance 0",
       "referenceSpecies": "plaice",
+      "referenceProvenance": {
+        "split": "test",
+        "file": "labels/test/2021_02_25_den_helder_1148_rgb.txt",
+        "line": 0,
+        "raw": "0 0.525391 0.140234 0.289844 0.275781 0.135 01_30",
+        "conversion": "weight kg -> g (x1000)"
+      },
       "note": "Reference weight from the dataset; not a model output."
     },
     {
       "id": "ref:gt:2021_02_25_den_helder_1148_rgb:1",
       "entityId": "gt:2021_02_25_den_helder_1148_rgb:1",
+      "referenceId": "gt:2021_02_25_den_helder_1148_rgb:1",
       "observationType": "weight",
       "evidenceSource": "measured",
       "value": 129.0,
@@ -275,13 +92,31 @@
         "referencePresent": true,
         "linkValid": true
       },
+      "checks": {
+        "referencePresent": {
+          "value": true,
+          "source": "FDWE labels/test/2021_02_25_den_helder_1148_rgb.txt line 1"
+        },
+        "linkValid": {
+          "value": true,
+          "source": "reference_id joins label row"
+        }
+      },
       "source": "FDWE labels/test/2021_02_25_den_helder_1148_rgb.txt instance 1",
       "referenceSpecies": "plaice",
+      "referenceProvenance": {
+        "split": "test",
+        "file": "labels/test/2021_02_25_den_helder_1148_rgb.txt",
+        "line": 1,
+        "raw": "0 0.495703 0.220312 0.372656 0.126562 0.129 31_60",
+        "conversion": "weight kg -> g (x1000)"
+      },
       "note": "Reference weight from the dataset; not a model output."
     },
     {
       "id": "ref:gt:2021_02_25_den_helder_1148_rgb:2",
       "entityId": "gt:2021_02_25_den_helder_1148_rgb:2",
+      "referenceId": "gt:2021_02_25_den_helder_1148_rgb:2",
       "observationType": "weight",
       "evidenceSource": "measured",
       "value": 104.0,
@@ -290,11 +125,654 @@
         "referencePresent": true,
         "linkValid": true
       },
+      "checks": {
+        "referencePresent": {
+          "value": true,
+          "source": "FDWE labels/test/2021_02_25_den_helder_1148_rgb.txt line 2"
+        },
+        "linkValid": {
+          "value": true,
+          "source": "reference_id joins label row"
+        }
+      },
       "source": "FDWE labels/test/2021_02_25_den_helder_1148_rgb.txt instance 2",
       "referenceSpecies": "plaice",
+      "referenceProvenance": {
+        "split": "test",
+        "file": "labels/test/2021_02_25_den_helder_1148_rgb.txt",
+        "line": 2,
+        "raw": "0 0.517578 0.287109 0.194531 0.314844 0.104 31_60",
+        "conversion": "weight kg -> g (x1000)"
+      },
       "note": "Reference weight from the dataset; not a model output."
+    },
+    {
+      "id": "ref:gt:2021_02_25_den_helder_1148_rgb:3",
+      "entityId": "gt:2021_02_25_den_helder_1148_rgb:3",
+      "referenceId": "gt:2021_02_25_den_helder_1148_rgb:3",
+      "observationType": "weight",
+      "evidenceSource": "measured",
+      "value": 116.0,
+      "unit": "g",
+      "facts": {
+        "referencePresent": true,
+        "linkValid": true
+      },
+      "checks": {
+        "referencePresent": {
+          "value": true,
+          "source": "FDWE labels/test/2021_02_25_den_helder_1148_rgb.txt line 3"
+        },
+        "linkValid": {
+          "value": true,
+          "source": "reference_id joins label row"
+        }
+      },
+      "source": "FDWE labels/test/2021_02_25_den_helder_1148_rgb.txt instance 3",
+      "referenceSpecies": "plaice",
+      "referenceProvenance": {
+        "split": "test",
+        "file": "labels/test/2021_02_25_den_helder_1148_rgb.txt",
+        "line": 3,
+        "raw": "0 0.55 0.360547 0.190625 0.335156 0.116 00_00",
+        "conversion": "weight kg -> g (x1000)"
+      },
+      "note": "Reference weight from the dataset; not a model output."
+    },
+    {
+      "id": "ref:gt:2021_02_25_den_helder_1148_rgb:4",
+      "entityId": "gt:2021_02_25_den_helder_1148_rgb:4",
+      "referenceId": "gt:2021_02_25_den_helder_1148_rgb:4",
+      "observationType": "weight",
+      "evidenceSource": "measured",
+      "value": 136.0,
+      "unit": "g",
+      "facts": {
+        "referencePresent": true,
+        "linkValid": true
+      },
+      "checks": {
+        "referencePresent": {
+          "value": true,
+          "source": "FDWE labels/test/2021_02_25_den_helder_1148_rgb.txt line 4"
+        },
+        "linkValid": {
+          "value": true,
+          "source": "reference_id joins label row"
+        }
+      },
+      "source": "FDWE labels/test/2021_02_25_den_helder_1148_rgb.txt instance 4",
+      "referenceSpecies": "plaice",
+      "referenceProvenance": {
+        "split": "test",
+        "file": "labels/test/2021_02_25_den_helder_1148_rgb.txt",
+        "line": 4,
+        "raw": "0 0.507422 0.569922 0.388281 0.180469 0.136 00_00",
+        "conversion": "weight kg -> g (x1000)"
+      },
+      "note": "Reference weight from the dataset; not a model output."
+    },
+    {
+      "id": "est:gt:2021_02_25_den_helder_1148_rgb:4",
+      "entityId": "gt:2021_02_25_den_helder_1148_rgb:4",
+      "referenceId": "gt:2021_02_25_den_helder_1148_rgb:4",
+      "observationType": "weight",
+      "evidenceSource": "regression",
+      "value": 93.90048041681528,
+      "unit": "g",
+      "method": "fdwe-logits-head-v2-2026-12-08",
+      "methodVersion": "fdwe-logits-head-v2-2026-12-08",
+      "dedupeKey": "est:gt:2021_02_25_den_helder_1148_rgb:4",
+      "facts": {
+        "domainMatch": true,
+        "speciesInDomain": true,
+        "detectorScore": 0.94677734375,
+        "speciesProb": 0.8878827753902209,
+        "speciesAccepted": true,
+        "imageValid": true,
+        "bboxValid": true,
+        "sharpness": 230.65487938132136,
+        "edgeMarginPx": 381.75,
+        "completeness": null,
+        "requiresScale": false,
+        "methodKnown": true
+      },
+      "checks": {
+        "domainMatch": {
+          "value": true,
+          "source": "fdwe domain"
+        },
+        "speciesInDomain": {
+          "value": true,
+          "source": "species head label set"
+        },
+        "detectorScore": {
+          "value": 0.94677734375,
+          "source": "detector post-NMS score"
+        },
+        "speciesProb": {
+          "value": 0.8878827753902209,
+          "source": "species head softmax"
+        },
+        "speciesAccepted": {
+          "value": true,
+          "source": "accept threshold 0.7999999999999999"
+        },
+        "imageValid": {
+          "value": true,
+          "source": "decoded image"
+        },
+        "bboxValid": {
+          "value": true,
+          "source": "bbox geometry"
+        },
+        "sharpness": {
+          "value": 230.65487938132136,
+          "source": "whole-image Laplacian variance"
+        },
+        "edgeMarginPx": {
+          "value": 381.75,
+          "source": "min bbox distance to image boundary"
+        },
+        "completeness": {
+          "value": null,
+          "source": "mask completeness not evaluated for FDWE"
+        },
+        "requiresScale": {
+          "value": false,
+          "source": "FDWE direct regression needs no physical scale"
+        },
+        "methodKnown": {
+          "value": true,
+          "source": "deployed FDWE heads"
+        }
+      },
+      "dependsOn": [],
+      "meta": {
+        "box": [
+          397.75,
+          610.375,
+          898.25,
+          841.625
+        ],
+        "matched": true,
+        "iou": 0.9634757870979095,
+        "species": "plaice",
+        "trueSpecies": "plaice",
+        "trueW": 136.0,
+        "duplicatePrediction": false
+      },
+      "note": "Project end-to-end baseline (Fishial detector + classifier + FDWE heads); not the authors' checkpoint."
+    },
+    {
+      "id": "det:gt:2021_02_25_den_helder_1148_rgb:4",
+      "entityId": "gt:2021_02_25_den_helder_1148_rgb:4",
+      "referenceId": "gt:2021_02_25_den_helder_1148_rgb:4",
+      "observationType": "count",
+      "evidenceSource": "detection",
+      "value": 1,
+      "unit": "fish",
+      "facts": {
+        "detectionValid": true
+      },
+      "checks": {
+        "detectionValid": {
+          "value": true,
+          "source": "post-NMS detection"
+        }
+      },
+      "dependsOn": [],
+      "note": "Detection observation retained even when the weight estimate is rejected."
+    },
+    {
+      "id": "est:gt:2021_02_25_den_helder_1148_rgb:3",
+      "entityId": "gt:2021_02_25_den_helder_1148_rgb:3",
+      "referenceId": "gt:2021_02_25_den_helder_1148_rgb:3",
+      "observationType": "weight",
+      "evidenceSource": "regression",
+      "value": 112.850062242076,
+      "unit": "g",
+      "method": "fdwe-logits-head-v2-2026-12-08",
+      "methodVersion": "fdwe-logits-head-v2-2026-12-08",
+      "dedupeKey": "est:gt:2021_02_25_den_helder_1148_rgb:3",
+      "facts": {
+        "domainMatch": true,
+        "speciesInDomain": true,
+        "detectorScore": 0.919921875,
+        "speciesProb": 0.9999954410486932,
+        "speciesAccepted": true,
+        "imageValid": true,
+        "bboxValid": true,
+        "sharpness": 230.65487938132136,
+        "edgeMarginPx": 243.75,
+        "completeness": null,
+        "requiresScale": false,
+        "methodKnown": true
+      },
+      "checks": {
+        "domainMatch": {
+          "value": true,
+          "source": "fdwe domain"
+        },
+        "speciesInDomain": {
+          "value": true,
+          "source": "species head label set"
+        },
+        "detectorScore": {
+          "value": 0.919921875,
+          "source": "detector post-NMS score"
+        },
+        "speciesProb": {
+          "value": 0.9999954410486932,
+          "source": "species head softmax"
+        },
+        "speciesAccepted": {
+          "value": true,
+          "source": "accept threshold 0.7999999999999999"
+        },
+        "imageValid": {
+          "value": true,
+          "source": "decoded image"
+        },
+        "bboxValid": {
+          "value": true,
+          "source": "bbox geometry"
+        },
+        "sharpness": {
+          "value": 230.65487938132136,
+          "source": "whole-image Laplacian variance"
+        },
+        "edgeMarginPx": {
+          "value": 243.75,
+          "source": "min bbox distance to image boundary"
+        },
+        "completeness": {
+          "value": null,
+          "source": "mask completeness not evaluated for FDWE"
+        },
+        "requiresScale": {
+          "value": false,
+          "source": "FDWE direct regression needs no physical scale"
+        },
+        "methodKnown": {
+          "value": true,
+          "source": "deployed FDWE heads"
+        }
+      },
+      "dependsOn": [],
+      "meta": {
+        "box": [
+          580.375,
+          243.75,
+          821.625,
+          674.25
+        ],
+        "matched": true,
+        "iou": 0.9644419842237286,
+        "species": "plaice",
+        "trueSpecies": "plaice",
+        "trueW": 116.0,
+        "duplicatePrediction": false
+      },
+      "note": "Project end-to-end baseline (Fishial detector + classifier + FDWE heads); not the authors' checkpoint."
+    },
+    {
+      "id": "det:gt:2021_02_25_den_helder_1148_rgb:3",
+      "entityId": "gt:2021_02_25_den_helder_1148_rgb:3",
+      "referenceId": "gt:2021_02_25_den_helder_1148_rgb:3",
+      "observationType": "count",
+      "evidenceSource": "detection",
+      "value": 1,
+      "unit": "fish",
+      "facts": {
+        "detectionValid": true
+      },
+      "checks": {
+        "detectionValid": {
+          "value": true,
+          "source": "post-NMS detection"
+        }
+      },
+      "dependsOn": [],
+      "note": "Detection observation retained even when the weight estimate is rejected."
+    },
+    {
+      "id": "est:pred:2021_02_25_den_helder_1148_rgb:2",
+      "entityId": "pred:2021_02_25_den_helder_1148_rgb:2",
+      "referenceId": null,
+      "observationType": "weight",
+      "evidenceSource": "regression",
+      "value": 98.10726388283136,
+      "unit": "g",
+      "method": "fdwe-logits-head-v2-2026-12-08",
+      "methodVersion": "fdwe-logits-head-v2-2026-12-08",
+      "dedupeKey": "est:pred:2021_02_25_den_helder_1148_rgb:2",
+      "facts": {
+        "domainMatch": true,
+        "speciesInDomain": true,
+        "detectorScore": 0.6259765625,
+        "speciesProb": 0.9997529645365951,
+        "speciesAccepted": true,
+        "imageValid": true,
+        "bboxValid": true,
+        "sharpness": 230.65487938132136,
+        "edgeMarginPx": 0.25,
+        "completeness": null,
+        "requiresScale": false,
+        "methodKnown": true
+      },
+      "checks": {
+        "domainMatch": {
+          "value": true,
+          "source": "fdwe domain"
+        },
+        "speciesInDomain": {
+          "value": true,
+          "source": "species head label set"
+        },
+        "detectorScore": {
+          "value": 0.6259765625,
+          "source": "detector post-NMS score"
+        },
+        "speciesProb": {
+          "value": 0.9997529645365951,
+          "source": "species head softmax"
+        },
+        "speciesAccepted": {
+          "value": true,
+          "source": "accept threshold 0.7999999999999999"
+        },
+        "imageValid": {
+          "value": true,
+          "source": "decoded image"
+        },
+        "bboxValid": {
+          "value": true,
+          "source": "bbox geometry"
+        },
+        "sharpness": {
+          "value": 230.65487938132136,
+          "source": "whole-image Laplacian variance"
+        },
+        "edgeMarginPx": {
+          "value": 0.25,
+          "source": "min bbox distance to image boundary"
+        },
+        "completeness": {
+          "value": null,
+          "source": "mask completeness not evaluated for FDWE"
+        },
+        "requiresScale": {
+          "value": false,
+          "source": "FDWE direct regression needs no physical scale"
+        },
+        "methodKnown": {
+          "value": true,
+          "source": "deployed FDWE heads"
+        }
+      },
+      "dependsOn": [],
+      "meta": {
+        "box": [
+          484.75,
+          0.25,
+          780.25,
+          213.75
+        ],
+        "matched": false,
+        "iou": null,
+        "species": "plaice",
+        "trueSpecies": null,
+        "trueW": null,
+        "duplicatePrediction": false
+      },
+      "note": "Project end-to-end baseline (Fishial detector + classifier + FDWE heads); not the authors' checkpoint."
+    },
+    {
+      "id": "det:pred:2021_02_25_den_helder_1148_rgb:2",
+      "entityId": "pred:2021_02_25_den_helder_1148_rgb:2",
+      "referenceId": null,
+      "observationType": "count",
+      "evidenceSource": "detection",
+      "value": 1,
+      "unit": "fish",
+      "facts": {
+        "detectionValid": true
+      },
+      "checks": {
+        "detectionValid": {
+          "value": true,
+          "source": "post-NMS detection"
+        }
+      },
+      "dependsOn": [],
+      "note": "Detection observation retained even when the weight estimate is rejected."
+    },
+    {
+      "id": "est:pred:2021_02_25_den_helder_1148_rgb:3",
+      "entityId": "pred:2021_02_25_den_helder_1148_rgb:3",
+      "referenceId": null,
+      "observationType": "weight",
+      "evidenceSource": "regression",
+      "value": 61.10983180781676,
+      "unit": "g",
+      "method": "fdwe-logits-head-v2-2026-12-08",
+      "methodVersion": "fdwe-logits-head-v2-2026-12-08",
+      "dedupeKey": "est:pred:2021_02_25_den_helder_1148_rgb:3",
+      "facts": {
+        "domainMatch": true,
+        "speciesInDomain": true,
+        "detectorScore": 0.51220703125,
+        "speciesProb": 0.9153682131041884,
+        "speciesAccepted": true,
+        "imageValid": true,
+        "bboxValid": true,
+        "sharpness": 230.65487938132136,
+        "edgeMarginPx": 281.375,
+        "completeness": null,
+        "requiresScale": false,
+        "methodKnown": true
+      },
+      "checks": {
+        "domainMatch": {
+          "value": true,
+          "source": "fdwe domain"
+        },
+        "speciesInDomain": {
+          "value": true,
+          "source": "species head label set"
+        },
+        "detectorScore": {
+          "value": 0.51220703125,
+          "source": "detector post-NMS score"
+        },
+        "speciesProb": {
+          "value": 0.9153682131041884,
+          "source": "species head softmax"
+        },
+        "speciesAccepted": {
+          "value": true,
+          "source": "accept threshold 0.7999999999999999"
+        },
+        "imageValid": {
+          "value": true,
+          "source": "decoded image"
+        },
+        "bboxValid": {
+          "value": true,
+          "source": "bbox geometry"
+        },
+        "sharpness": {
+          "value": 230.65487938132136,
+          "source": "whole-image Laplacian variance"
+        },
+        "edgeMarginPx": {
+          "value": 281.375,
+          "source": "min bbox distance to image boundary"
+        },
+        "completeness": {
+          "value": null,
+          "source": "mask completeness not evaluated for FDWE"
+        },
+        "requiresScale": {
+          "value": false,
+          "source": "FDWE direct regression needs no physical scale"
+        },
+        "methodKnown": {
+          "value": true,
+          "source": "deployed FDWE heads"
+        }
+      },
+      "dependsOn": [],
+      "meta": {
+        "box": [
+          532.875,
+          281.375,
+          648.125,
+          564.625
+        ],
+        "matched": false,
+        "iou": null,
+        "species": "plaice",
+        "trueSpecies": null,
+        "trueW": null,
+        "duplicatePrediction": false
+      },
+      "note": "Project end-to-end baseline (Fishial detector + classifier + FDWE heads); not the authors' checkpoint."
+    },
+    {
+      "id": "det:pred:2021_02_25_den_helder_1148_rgb:3",
+      "entityId": "pred:2021_02_25_den_helder_1148_rgb:3",
+      "referenceId": null,
+      "observationType": "count",
+      "evidenceSource": "detection",
+      "value": 1,
+      "unit": "fish",
+      "facts": {
+        "detectionValid": true
+      },
+      "checks": {
+        "detectionValid": {
+          "value": true,
+          "source": "post-NMS detection"
+        }
+      },
+      "dependsOn": [],
+      "note": "Detection observation retained even when the weight estimate is rejected."
+    },
+    {
+      "id": "est:pred:2021_02_25_den_helder_1148_rgb:4",
+      "entityId": "pred:2021_02_25_den_helder_1148_rgb:4",
+      "referenceId": null,
+      "observationType": "weight",
+      "evidenceSource": "regression",
+      "value": 28.053035298618887,
+      "unit": "g",
+      "method": "fdwe-logits-head-v2-2026-12-08",
+      "methodVersion": "fdwe-logits-head-v2-2026-12-08",
+      "dedupeKey": "est:pred:2021_02_25_den_helder_1148_rgb:4",
+      "facts": {
+        "domainMatch": true,
+        "speciesInDomain": true,
+        "detectorScore": 0.2509765625,
+        "speciesProb": 0.9999944749262978,
+        "speciesAccepted": true,
+        "imageValid": true,
+        "bboxValid": true,
+        "sharpness": 230.65487938132136,
+        "edgeMarginPx": 238.84375,
+        "completeness": null,
+        "requiresScale": false,
+        "methodKnown": true
+      },
+      "checks": {
+        "domainMatch": {
+          "value": true,
+          "source": "fdwe domain"
+        },
+        "speciesInDomain": {
+          "value": true,
+          "source": "species head label set"
+        },
+        "detectorScore": {
+          "value": 0.2509765625,
+          "source": "detector post-NMS score"
+        },
+        "speciesProb": {
+          "value": 0.9999944749262978,
+          "source": "species head softmax"
+        },
+        "speciesAccepted": {
+          "value": true,
+          "source": "accept threshold 0.7999999999999999"
+        },
+        "imageValid": {
+          "value": true,
+          "source": "decoded image"
+        },
+        "bboxValid": {
+          "value": true,
+          "source": "bbox geometry"
+        },
+        "sharpness": {
+          "value": 230.65487938132136,
+          "source": "whole-image Laplacian variance"
+        },
+        "edgeMarginPx": {
+          "value": 238.84375,
+          "source": "min bbox distance to image boundary"
+        },
+        "completeness": {
+          "value": null,
+          "source": "mask completeness not evaluated for FDWE"
+        },
+        "requiresScale": {
+          "value": false,
+          "source": "FDWE direct regression needs no physical scale"
+        },
+        "methodKnown": {
+          "value": true,
+          "source": "deployed FDWE heads"
+        }
+      },
+      "dependsOn": [],
+      "meta": {
+        "box": [
+          391.875,
+          238.84375,
+          623.125,
+          360.65625
+        ],
+        "matched": false,
+        "iou": null,
+        "species": "grey_gurnard",
+        "trueSpecies": null,
+        "trueW": null,
+        "duplicatePrediction": false
+      },
+      "note": "Project end-to-end baseline (Fishial detector + classifier + FDWE heads); not the authors' checkpoint."
+    },
+    {
+      "id": "det:pred:2021_02_25_den_helder_1148_rgb:4",
+      "entityId": "pred:2021_02_25_den_helder_1148_rgb:4",
+      "referenceId": null,
+      "observationType": "count",
+      "evidenceSource": "detection",
+      "value": 1,
+      "unit": "fish",
+      "facts": {
+        "detectionValid": true
+      },
+      "checks": {
+        "detectionValid": {
+          "value": true,
+          "source": "post-NMS detection"
+        }
+      },
+      "dependsOn": [],
+      "note": "Detection observation retained even when the weight estimate is rejected."
     }
   ],
-  "timingMs": 866.4,
+  "timingMs": 1075.8,
   "truthUsage": "Ground truth is used only to attach reference weights and to match predictions in this offline record."
 }
