@@ -13,7 +13,7 @@ Stage2 文档：`docs/stage2_r1/report.md`、`reproduce.md`、`supported-inputs.
 公开水下测重数据集调研：`docs/underwater-dataset-shortlist.md`（仅元数据核验，未下载）。  
 
 **阶段 2A 交互 Demo：`phase2-demo.html`**（首页导航“阶段2A Demo”）。  
-固定案例：41 秒官方窗口（源帧 760–1087）原 13 尾 **11/13 = 84.6%** 正确有效克重，0 错种、0 重复；新增 21、22、31、32。  
+固定案例：41 秒官方窗口（源帧 760–1087）原 13 尾 **11/13 = 84.6%** 正确有效 LWR 估重（estimated），0 错种、0 重复；新增 21、22、31、32。  
 Demo 包含观察/测量证据时间轴、逐鱼 crop 与决策链、同视频旧/新与 10 s/41 s 双维度比较、参数实验、六类图表、输入质量提示、四类案例，以及在页面内启动完整工作台分析。  
 证据包：`validation/phase2/demo-data.json`；自检：`validation/phase2/demo-check.json`（17/17）。
 Stage2 结果：`validation/stage2_r1/`。  

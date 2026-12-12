@@ -1,0 +1,191 @@
+{
+  "schemaVersion": "fishledger-fdwe-audit-v1",
+  "dataset": {
+    "name": "FDWE",
+    "version": "v3 / official split",
+    "doi": "10.4121/a6d5a40e-0358-47cf-9ec1-335df0e4a3c3",
+    "paperDoi": "10.1093/icesjms/fsad118",
+    "license": "CC BY 4.0",
+    "root": "D:\\fishfish\\validation-data\\fdwe\\dataset\\Fish_Detection_and_Weight_Estimation_dataset",
+    "classNames": [
+      "plaice",
+      "common_sole",
+      "brill",
+      "grey_gurnard",
+      "turbot",
+      "dab",
+      "starry_ray",
+      "whiting",
+      "lesser_spotted_dogfish"
+    ],
+    "labelFormat": "class cx cy w h weight_kg occlusion_category",
+    "persistentIndividualIds": false,
+    "denominatorCaveat": "197 is the number of annotated test instances, not 197 verified independent biological individuals."
+  },
+  "splits": {
+    "train": {
+      "images": 783,
+      "labels": 783,
+      "instances": 1595,
+      "classInstances": {
+        "0": 876,
+        "1": 170,
+        "2": 49,
+        "3": 224,
+        "4": 35,
+        "5": 122,
+        "6": 40,
+        "7": 59,
+        "8": 20
+      },
+      "occlusionInstances": {
+        "00_00": 877,
+        "61_90": 105,
+        "31_60": 354,
+        "01_30": 259
+      },
+      "meanWeightKg": 0.17841379310344807,
+      "labelHash": "d6b96d9a0eb80ae970a563f482b020fcc114e2cb60d43345b411375b294eba08"
+    },
+    "val": {
+      "images": 204,
+      "labels": 204,
+      "instances": 424,
+      "classInstances": {
+        "0": 206,
+        "1": 49,
+        "2": 7,
+        "3": 61,
+        "4": 28,
+        "5": 35,
+        "6": 13,
+        "8": 5,
+        "7": 20
+      },
+      "occlusionInstances": {
+        "61_90": 31,
+        "00_00": 234,
+        "31_60": 88,
+        "01_30": 71
+      },
+      "meanWeightKg": 0.14006839622641512,
+      "labelHash": "f33e10f08d601014dcc54732055a7665f73bd1e0d2e4cdb1ba028e2a2cce9ab9"
+    },
+    "test": {
+      "images": 99,
+      "labels": 99,
+      "instances": 197,
+      "classInstances": {
+        "0": 101,
+        "4": 11,
+        "3": 25,
+        "1": 23,
+        "2": 3,
+        "5": 15,
+        "6": 6,
+        "8": 5,
+        "7": 8
+      },
+      "occlusionInstances": {
+        "31_60": 35,
+        "00_00": 108,
+        "61_90": 13,
+        "01_30": 41
+      },
+      "meanWeightKg": 0.13662436548223353,
+      "labelHash": "ae0b3b13934163a679ac9be02ddbd9a825e85d49c11bc2427e3ac5c6429457ab"
+    }
+  },
+  "expected": {
+    "images": {
+      "train": 783,
+      "val": 204,
+      "test": 99
+    },
+    "instances": {
+      "train": 1595,
+      "val": 424,
+      "test": 197
+    }
+  },
+  "verification": {
+    "imageCountsMatch": true,
+    "instanceCountsMatch": true,
+    "testDenominator": 197
+  },
+  "heads": {
+    "id": "fdwe-logits-head-v2-2026-12-08",
+    "acceptThreshold": 0.7999999999999999,
+    "interval": {
+      "q90Log": 0.4294084090198195,
+      "method": "split-conformal q90 of |log(pred/true)| on val"
+    },
+    "speciesHead": [
+      9,
+      639
+    ],
+    "weightHeadFeatures": "[639 logits, log(bbox_w_px), log(bbox_h_px), log(bbox_area_px)]"
+  },
+  "models": {
+    "detector": {
+      "id": "fishial-det-fp16",
+      "sha256": "bac50ca077f3c3ad9e63d7a18748a7cd4f09cbee85cac2732a1f05c8c0f0057c"
+    },
+    "classifier": {
+      "id": "fishial-cls-v9.2-fc",
+      "sha256": "3d5d0340cf1334cd1a8d3f1d5c4ee10cd368d7d354f513270bfac180bd094e49"
+    }
+  },
+  "authorCheckpoint": {
+    "path": "D:\\fishfish\\validation-data\\fdwe\\dataset\\Fish_Detection_and_Weight_Estimation_dataset\\yolov5_regression_weights\\Detection-Weight2.pt",
+    "exists": true,
+    "sha256": "92f858b2753820447e0950607a152f6a1951bfc9ca52f4818d88e45a664ed1e8",
+    "size": 14510789,
+    "weightsOnlyLoad": "failed",
+    "errorType": "UnpicklingError",
+    "errorHead": "Weights only load failed. This file can still be loaded, to do so you have two options, \u001b[1mdo those steps only if you trust the source of the checkpoint\u001b[0m. \n\t(1) In PyTorch 2.6, we changed the default value of the `weights_only` argument",
+    "compatibleWithDeployedPipeline": false,
+    "decision": "Use the project end-to-end baseline; do not claim reproduction of the authors' checkpoint."
+  },
+  "authorReference": {
+    "maeG": 29.74,
+    "mape": 0.2378,
+    "caveat": "Protocol differs: matching rule, label handling and averaging must be compared explicitly."
+  },
+  "projectBaseline": {
+    "policy": "Fishial detector + Fishial classifier + FDWE linear heads; test once",
+    "metrics": {
+      "conf": 0.25,
+      "n_gt": 197,
+      "n_det": 137,
+      "n_matched": 116,
+      "recall": 0.5888324873096447,
+      "precision": 0.8467153284671532,
+      "species_top1_matched": 0.9051724137931034,
+      "accepted_n": 109,
+      "accepted_coverage_matched": 0.9396551724137931,
+      "accepted_precision_matched": 0.9357798165137615,
+      "weight_mape_matched": 0.26334628723139536,
+      "weight_mae_matched_g": 39.10167235517869,
+      "interval_output_matched": 116,
+      "interval_covered_matched": 98,
+      "interval_conditional_coverage": 0.8448275862068966,
+      "mass_detection_coverage": 0.6745309307077838,
+      "mass_contribution_coverage": 0.6412285726420074,
+      "batch_mae_rel": 0.28052803626773376,
+      "batch_p90_rel": 0.5582922990546235,
+      "batch_bias": -0.15503352755893546,
+      "total_true_g": 26915.0,
+      "total_pred_g": 21004.493494548013,
+      "total_fp_g": 1340.992725549981,
+      "total_missed_g": 8760.0,
+      "n_batches": 99,
+      "note": "Actual detector+classifier+heads; no truth in inference. Per-image closed batches; matched metrics conditional on IoU>=0.5."
+    }
+  },
+  "protocol": {
+    "matching": "one-to-one greedy IoU>=0.5, evaluation only",
+    "truthInInference": false,
+    "qualityPolicy": "validation-selected thresholds frozen; test only executes"
+  }
+}

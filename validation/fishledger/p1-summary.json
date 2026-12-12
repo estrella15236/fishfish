@@ -1,0 +1,267 @@
+{
+  "schemaVersion": "fishledger-p1-summary-v1",
+  "generatedAt": "2026-12-12T13:17:54.820162+00:00",
+  "codeVersion": {
+    "branch": "fishledger/p1",
+    "commit": "7bfed461308b6077023850492818c51153270f6e",
+    "dirty": true
+  },
+  "decisions": {
+    "D1": "FDWE core measured benchmark",
+    "D2": "T3 underwater weighing stopped",
+    "D3": "GRIIDC visual entry + FDWE core + FishVIS contract demo"
+  },
+  "splitAudit": {
+    "imageCountsMatch": true,
+    "instanceCountsMatch": true,
+    "testDenominator": 197
+  },
+  "denominator": {
+    "testInstances": 197,
+    "caveat": "annotated instances, not verified independent biological individuals"
+  },
+  "modelCompatibility": {
+    "path": "D:\\fishfish\\validation-data\\fdwe\\dataset\\Fish_Detection_and_Weight_Estimation_dataset\\yolov5_regression_weights\\Detection-Weight2.pt",
+    "exists": true,
+    "sha256": "92f858b2753820447e0950607a152f6a1951bfc9ca52f4818d88e45a664ed1e8",
+    "size": 14510789,
+    "weightsOnlyLoad": "failed",
+    "errorType": "UnpicklingError",
+    "errorHead": "Weights only load failed. This file can still be loaded, to do so you have two options, \u001b[1mdo those steps only if you trust the source of the checkpoint\u001b[0m. \n\t(1) In PyTorch 2.6, we changed the default value of the `weights_only` argument",
+    "compatibleWithDeployedPipeline": false,
+    "decision": "Use the project end-to-end baseline; do not claim reproduction of the authors' checkpoint."
+  },
+  "authorReference": {
+    "maeG": 29.74,
+    "mape": 0.2378,
+    "caveat": "Protocol differs: matching rule, label handling and averaging must be compared explicitly."
+  },
+  "projectBaseline": {
+    "conf": 0.25,
+    "n_gt": 197,
+    "n_det": 137,
+    "n_matched": 116,
+    "recall": 0.5888324873096447,
+    "precision": 0.8467153284671532,
+    "species_top1_matched": 0.9051724137931034,
+    "accepted_n": 109,
+    "accepted_coverage_matched": 0.9396551724137931,
+    "accepted_precision_matched": 0.9357798165137615,
+    "weight_mape_matched": 0.26334628723139536,
+    "weight_mae_matched_g": 39.10167235517869,
+    "interval_output_matched": 116,
+    "interval_covered_matched": 98,
+    "interval_conditional_coverage": 0.8448275862068966,
+    "mass_detection_coverage": 0.6745309307077838,
+    "mass_contribution_coverage": 0.6412285726420074,
+    "batch_mae_rel": 0.28052803626773376,
+    "batch_p90_rel": 0.5582922990546235,
+    "batch_bias": -0.15503352755893546,
+    "total_true_g": 26915.0,
+    "total_pred_g": 21004.493494548013,
+    "total_fp_g": 1340.992725549981,
+    "total_missed_g": 8760.0,
+    "n_batches": 99,
+    "note": "Actual detector+classifier+heads; no truth in inference. Per-image closed batches; matched metrics conditional on IoU>=0.5."
+  },
+  "contractModules": {
+    "version": "fishledger-contracts-v1",
+    "tests": 11,
+    "allPassed": true
+  },
+  "records": {
+    "1000": {
+      "runId": "fdwe-20261212T131502Z-ebd9e5e6",
+      "counts": {
+        "groundTruthInstances": 2,
+        "predictions": 1,
+        "matched": 1,
+        "missed": 1,
+        "unmatchedPredictions": 0
+      },
+      "summary": {
+        "total": 4,
+        "accepted": 4,
+        "rejected": 0,
+        "unavailable": 0,
+        "measuredAccepted": 2,
+        "regressionAccepted": 1,
+        "lwrAccepted": 0,
+        "detectionAccepted": 1,
+        "uniqueEntities": 2,
+        "acceptedUniqueEntities": 2,
+        "bySource": {
+          "measured": 2,
+          "regression": 1,
+          "detection": 1
+        },
+        "byType": {
+          "weight": 3,
+          "count": 1
+        },
+        "rejectedReasons": {}
+      }
+    },
+    "1148": {
+      "runId": "fdwe-20261212T131525Z-ee0a1860",
+      "counts": {
+        "groundTruthInstances": 5,
+        "predictions": 5,
+        "matched": 2,
+        "missed": 3,
+        "unmatchedPredictions": 3
+      },
+      "summary": {
+        "total": 15,
+        "accepted": 13,
+        "rejected": 2,
+        "unavailable": 0,
+        "measuredAccepted": 5,
+        "regressionAccepted": 3,
+        "lwrAccepted": 0,
+        "detectionAccepted": 5,
+        "uniqueEntities": 8,
+        "acceptedUniqueEntities": 8,
+        "bySource": {
+          "measured": 5,
+          "detection": 5,
+          "regression": 3
+        },
+        "byType": {
+          "weight": 8,
+          "count": 5
+        },
+        "rejectedReasons": {
+          "species_below_threshold": 2,
+          "species_not_accepted": 2
+        }
+      }
+    }
+  },
+  "performance": {
+    "schemaVersion": "fishledger-perf-p1",
+    "measuredAt": "2026-12-12T13:17:24.545Z",
+    "environment": {
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "viewport": "1600x1000",
+      "executionProvider": "wasm/webgpu",
+      "device": "local headless Chrome"
+    },
+    "firstScreen": {
+      "wallMs": 5157,
+      "domContentLoaded": 3622.39999999851,
+      "loadEvent": 5148.699999999255,
+      "fcp": 4220,
+      "resources": 21,
+      "resourceBytes": 1149671,
+      "slowest": [
+        {
+          "name": "",
+          "type": "script",
+          "bytes": 0,
+          "ms": 3217
+        },
+        {
+          "name": "css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap",
+          "type": "link",
+          "bytes": 1285,
+          "ms": 1179
+        },
+        {
+          "name": "upload-workbench.js",
+          "type": "script",
+          "bytes": 104856,
+          "ms": 38
+        },
+        {
+          "name": "upload-infer.js",
+          "type": "script",
+          "bytes": 112425,
+          "ms": 37
+        },
+        {
+          "name": "prediction-interval.js",
+          "type": "script",
+          "bytes": 4649,
+          "ms": 33
+        },
+        {
+          "name": "capture-geometry.js",
+          "type": "script",
+          "bytes": 5260,
+          "ms": 33
+        },
+        {
+          "name": "entity-ledger.js",
+          "type": "script",
+          "bytes": 7459,
+          "ms": 32
+        },
+        {
+          "name": "species-decision.js",
+          "type": "script",
+          "bytes": 8102,
+          "ms": 31
+        }
+      ],
+      "longTasks": [
+        65,
+        122,
+        50
+      ]
+    },
+    "modelInit": {
+      "detectSegMs": 4558,
+      "classifierMs": 514,
+      "status": {
+        "detector": true,
+        "fvDetector": false,
+        "detectorMode": "fishial",
+        "classifier": true,
+        "classifierError": null,
+        "modelError": null,
+        "classifierVersion": "fishial-cls-v9.2-fc",
+        "modelBundleVersion": "phase1-core-2026-12-10",
+        "executionProvider": "wasm/webgpu"
+      }
+    },
+    "singleImage": {
+      "width": 900,
+      "height": 900,
+      "detections": 1,
+      "detectMs": 2555,
+      "classifyMs": 572,
+      "scores": [
+        0.8466796875
+      ],
+      "top": [
+        {
+          "name": "Platichthys flesus",
+          "prob": 0.9350969791412354
+        },
+        {
+          "name": "Platichthys stellatus",
+          "prob": 0.019872361794114113
+        },
+        {
+          "name": "Paralichthys californicus",
+          "prob": 0.018581712618470192
+        }
+      ]
+    },
+    "errors": []
+  },
+  "knownLimits": [
+    "FDWE detector recall is 58.9% at conf 0.25; 81 of 197 test instances are missed.",
+    "Accepted precision on matched instances is 93.6%; per-instance weight MAE is 39.10 g / MAPE 26.33%, worse than the authors' 29.74 g / 23.78% under a different protocol.",
+    "The authors' YOLOv5 checkpoint is not loadable with weights_only=True and is not deployed; the project uses its own end-to-end baseline.",
+    "197 are annotated instances; no persistent individual IDs, so no same-fish leakage claim.",
+    "First screen still loads Tailwind and Google Fonts from external CDNs (3.2 s and 1.2 s in the local profile).",
+    "The three-view FishLedger UI and browser audit panel are not built yet (P3)."
+  ],
+  "next": [
+    "P2: four frozen FDWE quality policies on val; test once; precision-coverage curve.",
+    "P2: offline observation caches and browser policy replays; shared contract config/golden tests.",
+    "P3: three-view UI, audit panel, export, English demo path, cached first screen."
+  ]
+}
