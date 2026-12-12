@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "fishledger-release-v2",
+  "status": "local-acceptance-awaiting-release",
+  "targetDate": "2026-12-31",
+  "url": "https://estrella15236.github.io/fishfish/",
+  "source_commit": "936145843f51ca083c0a82bcdf1cd976db80c877",
+  "source_dirty": false,
+  "evidence_commit": null,
+  "release_commit": null,
+  "pages_commit": null,
+  "previous_successful": null,
+  "tag": "fishledger-p3-20261231",
+  "checkedAt": null,
+  "onlineChecks": "pending release day",
+  "note": "Local acceptance complete. Publish from the latest remote main on 2026-12-31; record the actual Pages commit, previous successful version, time and URL."
+}

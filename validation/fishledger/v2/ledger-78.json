@@ -1,8 +1,8 @@
 {
   "schema_version": "fishledger-record-v2",
-  "snapshot_id": "ledger-e37bc34b",
+  "snapshot_id": "ledger-72685d31",
   "run_id": "ledger-union",
-  "exported_at": "2026-12-12T16:24:15.867Z",
+  "exported_at": "2026-12-12T16:41:14.566Z",
   "mode": "cached_observation_policy_evaluation",
   "policy": {
     "id": "fdwe_strict+fishvis_v2_scale_off+count_only"
@@ -23,7 +23,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fdwe-selected-2021_02_25_den_helder_1148_rgb.png",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FDWE",
       "observation_id": "ref:gt:2021_02_25_den_helder_1148_rgb:0",
       "entity_id": "gt:2021_02_25_den_helder_1148_rgb:0",
@@ -90,7 +90,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fdwe-selected-2021_02_25_den_helder_1148_rgb.png",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FDWE",
       "observation_id": "ref:gt:2021_02_25_den_helder_1148_rgb:1",
       "entity_id": "gt:2021_02_25_den_helder_1148_rgb:1",
@@ -157,7 +157,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fdwe-selected-2021_02_25_den_helder_1148_rgb.png",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FDWE",
       "observation_id": "ref:gt:2021_02_25_den_helder_1148_rgb:2",
       "entity_id": "gt:2021_02_25_den_helder_1148_rgb:2",
@@ -224,7 +224,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fdwe-selected-2021_02_25_den_helder_1148_rgb.png",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FDWE",
       "observation_id": "ref:gt:2021_02_25_den_helder_1148_rgb:3",
       "entity_id": "gt:2021_02_25_den_helder_1148_rgb:3",
@@ -291,7 +291,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fdwe-selected-2021_02_25_den_helder_1148_rgb.png",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FDWE",
       "observation_id": "ref:gt:2021_02_25_den_helder_1148_rgb:4",
       "entity_id": "gt:2021_02_25_den_helder_1148_rgb:4",
@@ -358,7 +358,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fdwe-selected-2021_02_25_den_helder_1148_rgb.png",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FDWE",
       "observation_id": "pred:2021_02_25_den_helder_1148_rgb:0",
       "entity_id": "gt:2021_02_25_den_helder_1148_rgb:4",
@@ -471,7 +471,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fdwe-selected-2021_02_25_den_helder_1148_rgb.png",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FDWE",
       "observation_id": "pred:2021_02_25_den_helder_1148_rgb:1",
       "entity_id": "gt:2021_02_25_den_helder_1148_rgb:3",
@@ -584,7 +584,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fdwe-selected-2021_02_25_den_helder_1148_rgb.png",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FDWE",
       "observation_id": "pred:2021_02_25_den_helder_1148_rgb:2",
       "entity_id": "pred:2021_02_25_den_helder_1148_rgb:2",
@@ -691,7 +691,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fdwe-selected-2021_02_25_den_helder_1148_rgb.png",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FDWE",
       "observation_id": "pred:2021_02_25_den_helder_1148_rgb:3",
       "entity_id": "pred:2021_02_25_den_helder_1148_rgb:3",
@@ -799,7 +799,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fdwe-selected-2021_02_25_den_helder_1148_rgb.png",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FDWE",
       "observation_id": "pred:2021_02_25_den_helder_1148_rgb:4",
       "entity_id": "pred:2021_02_25_den_helder_1148_rgb:4",
@@ -907,7 +907,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fishvis-41s-b-cohort",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FishVIS",
       "observation_id": "det:E2",
       "entity_id": "E2",
@@ -976,7 +976,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fishvis-41s-b-cohort",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FishVIS",
       "observation_id": "px:E2",
       "entity_id": "E2",
@@ -1055,7 +1055,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fishvis-41s-b-cohort",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FishVIS",
       "observation_id": "tl:E2",
       "entity_id": "E2",
@@ -1146,7 +1146,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fishvis-41s-b-cohort",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FishVIS",
       "observation_id": "w:E2",
       "entity_id": "E2",
@@ -1254,7 +1254,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fishvis-41s-b-cohort",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FishVIS",
       "observation_id": "det:E1",
       "entity_id": "E1",
@@ -1323,7 +1323,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fishvis-41s-b-cohort",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FishVIS",
       "observation_id": "px:E1",
       "entity_id": "E1",
@@ -1402,7 +1402,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fishvis-41s-b-cohort",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FishVIS",
       "observation_id": "tl:E1",
       "entity_id": "E1",
@@ -1493,7 +1493,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fishvis-41s-b-cohort",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FishVIS",
       "observation_id": "w:E1",
       "entity_id": "E1",
@@ -1601,7 +1601,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fishvis-41s-b-cohort",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FishVIS",
       "observation_id": "det:E4",
       "entity_id": "E4",
@@ -1671,7 +1671,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fishvis-41s-b-cohort",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FishVIS",
       "observation_id": "px:E4",
       "entity_id": "E4",
@@ -1751,7 +1751,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fishvis-41s-b-cohort",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FishVIS",
       "observation_id": "tl:E4",
       "entity_id": "E4",
@@ -1843,7 +1843,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fishvis-41s-b-cohort",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FishVIS",
       "observation_id": "w:E4",
       "entity_id": "E4",
@@ -1952,7 +1952,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fishvis-41s-b-cohort",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FishVIS",
       "observation_id": "det:E10",
       "entity_id": "E10",
@@ -2021,7 +2021,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fishvis-41s-b-cohort",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FishVIS",
       "observation_id": "px:E10",
       "entity_id": "E10",
@@ -2100,7 +2100,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fishvis-41s-b-cohort",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FishVIS",
       "observation_id": "tl:E10",
       "entity_id": "E10",
@@ -2191,7 +2191,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fishvis-41s-b-cohort",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FishVIS",
       "observation_id": "w:E10",
       "entity_id": "E10",
@@ -2299,7 +2299,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fishvis-41s-b-cohort",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FishVIS",
       "observation_id": "det:E3",
       "entity_id": "E3",
@@ -2368,7 +2368,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fishvis-41s-b-cohort",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FishVIS",
       "observation_id": "px:E3",
       "entity_id": "E3",
@@ -2447,7 +2447,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fishvis-41s-b-cohort",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FishVIS",
       "observation_id": "tl:E3",
       "entity_id": "E3",
@@ -2538,7 +2538,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fishvis-41s-b-cohort",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FishVIS",
       "observation_id": "w:E3",
       "entity_id": "E3",
@@ -2647,7 +2647,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fishvis-41s-b-cohort",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FishVIS",
       "observation_id": "det:E5",
       "entity_id": "E5",
@@ -2716,7 +2716,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fishvis-41s-b-cohort",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FishVIS",
       "observation_id": "px:E5",
       "entity_id": "E5",
@@ -2795,7 +2795,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fishvis-41s-b-cohort",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FishVIS",
       "observation_id": "tl:E5",
       "entity_id": "E5",
@@ -2886,7 +2886,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fishvis-41s-b-cohort",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FishVIS",
       "observation_id": "w:E5",
       "entity_id": "E5",
@@ -2995,7 +2995,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fishvis-41s-b-cohort",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FishVIS",
       "observation_id": "det:E8",
       "entity_id": "E8",
@@ -3064,7 +3064,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fishvis-41s-b-cohort",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FishVIS",
       "observation_id": "px:E8",
       "entity_id": "E8",
@@ -3143,7 +3143,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fishvis-41s-b-cohort",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FishVIS",
       "observation_id": "tl:E8",
       "entity_id": "E8",
@@ -3234,7 +3234,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fishvis-41s-b-cohort",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FishVIS",
       "observation_id": "w:E8",
       "entity_id": "E8",
@@ -3342,7 +3342,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fishvis-41s-b-cohort",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FishVIS",
       "observation_id": "det:E13",
       "entity_id": "E13",
@@ -3411,7 +3411,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fishvis-41s-b-cohort",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FishVIS",
       "observation_id": "px:E13",
       "entity_id": "E13",
@@ -3490,7 +3490,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fishvis-41s-b-cohort",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FishVIS",
       "observation_id": "tl:E13",
       "entity_id": "E13",
@@ -3581,7 +3581,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fishvis-41s-b-cohort",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FishVIS",
       "observation_id": "w:E13",
       "entity_id": "E13",
@@ -3690,7 +3690,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fishvis-41s-b-cohort",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FishVIS",
       "observation_id": "det:E11",
       "entity_id": "E11",
@@ -3759,7 +3759,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fishvis-41s-b-cohort",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FishVIS",
       "observation_id": "px:E11",
       "entity_id": "E11",
@@ -3838,7 +3838,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fishvis-41s-b-cohort",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FishVIS",
       "observation_id": "tl:E11",
       "entity_id": "E11",
@@ -3929,7 +3929,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fishvis-41s-b-cohort",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FishVIS",
       "observation_id": "w:E11",
       "entity_id": "E11",
@@ -4037,7 +4037,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fishvis-41s-b-cohort",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FishVIS",
       "observation_id": "det:E14",
       "entity_id": "E14",
@@ -4106,7 +4106,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fishvis-41s-b-cohort",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FishVIS",
       "observation_id": "px:E14",
       "entity_id": "E14",
@@ -4185,7 +4185,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fishvis-41s-b-cohort",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FishVIS",
       "observation_id": "tl:E14",
       "entity_id": "E14",
@@ -4276,7 +4276,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fishvis-41s-b-cohort",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FishVIS",
       "observation_id": "w:E14",
       "entity_id": "E14",
@@ -4384,7 +4384,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fishvis-41s-b-cohort",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FishVIS",
       "observation_id": "det:E18",
       "entity_id": "E18",
@@ -4455,7 +4455,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fishvis-41s-b-cohort",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FishVIS",
       "observation_id": "px:E18",
       "entity_id": "E18",
@@ -4536,7 +4536,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fishvis-41s-b-cohort",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FishVIS",
       "observation_id": "tl:E18",
       "entity_id": "E18",
@@ -4629,7 +4629,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fishvis-41s-b-cohort",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FishVIS",
       "observation_id": "w:E18",
       "entity_id": "E18",
@@ -4740,7 +4740,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fishvis-41s-b-cohort",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FishVIS",
       "observation_id": "det:E19",
       "entity_id": "E19",
@@ -4809,7 +4809,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fishvis-41s-b-cohort",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FishVIS",
       "observation_id": "px:E19",
       "entity_id": "E19",
@@ -4888,7 +4888,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fishvis-41s-b-cohort",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FishVIS",
       "observation_id": "tl:E19",
       "entity_id": "E19",
@@ -4979,7 +4979,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fishvis-41s-b-cohort",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FishVIS",
       "observation_id": "w:E19",
       "entity_id": "E19",
@@ -5087,7 +5087,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fishvis-41s-b-cohort",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FishVIS",
       "observation_id": "det:E15",
       "entity_id": "E15",
@@ -5157,7 +5157,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fishvis-41s-b-cohort",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FishVIS",
       "observation_id": "px:E15",
       "entity_id": "E15",
@@ -5237,7 +5237,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fishvis-41s-b-cohort",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FishVIS",
       "observation_id": "tl:E15",
       "entity_id": "E15",
@@ -5329,7 +5329,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fishvis-41s-b-cohort",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "FishVIS",
       "observation_id": "w:E15",
       "entity_id": "E15",
@@ -5440,7 +5440,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "griidc-15-30s-5fps-count-v2",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "GRIIDC",
       "observation_id": "frame:0",
       "entity_id": "pool",
@@ -5478,7 +5478,7 @@
       "model_hashes": [
         "bac50ca077f3c3ad9e63d7a18748a7cd4f09cbee85cac2732a1f05c8c0f0057c"
       ],
-      "config_sha256": "4cf79019fa630594b92fd42905155081fe57684e4af041da25a2a8e4a681eb85",
+      "config_sha256": "acf90896f9478d2328335bf92c433aaa3097cdb57ce63bd1e4e4a7c26c7ce6bf",
       "policy_id": "count_only",
       "policy_version": "fishledger-fdwe-policies-v1",
       "contract_version": "fishledger-contracts-v2",
@@ -5508,7 +5508,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "griidc-15-30s-5fps-count-v2",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "GRIIDC",
       "observation_id": "frame:5",
       "entity_id": "pool",
@@ -5548,7 +5548,7 @@
       "model_hashes": [
         "bac50ca077f3c3ad9e63d7a18748a7cd4f09cbee85cac2732a1f05c8c0f0057c"
       ],
-      "config_sha256": "4cf79019fa630594b92fd42905155081fe57684e4af041da25a2a8e4a681eb85",
+      "config_sha256": "acf90896f9478d2328335bf92c433aaa3097cdb57ce63bd1e4e4a7c26c7ce6bf",
       "policy_id": "count_only",
       "policy_version": "fishledger-fdwe-policies-v1",
       "contract_version": "fishledger-contracts-v2",
@@ -5578,7 +5578,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "griidc-15-30s-5fps-count-v2",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "GRIIDC",
       "observation_id": "frame:10",
       "entity_id": "pool",
@@ -5616,7 +5616,7 @@
       "model_hashes": [
         "bac50ca077f3c3ad9e63d7a18748a7cd4f09cbee85cac2732a1f05c8c0f0057c"
       ],
-      "config_sha256": "4cf79019fa630594b92fd42905155081fe57684e4af041da25a2a8e4a681eb85",
+      "config_sha256": "acf90896f9478d2328335bf92c433aaa3097cdb57ce63bd1e4e4a7c26c7ce6bf",
       "policy_id": "count_only",
       "policy_version": "fishledger-fdwe-policies-v1",
       "contract_version": "fishledger-contracts-v2",
@@ -5646,7 +5646,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "griidc-15-30s-5fps-count-v2",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "GRIIDC",
       "observation_id": "frame:15",
       "entity_id": "pool",
@@ -5686,7 +5686,7 @@
       "model_hashes": [
         "bac50ca077f3c3ad9e63d7a18748a7cd4f09cbee85cac2732a1f05c8c0f0057c"
       ],
-      "config_sha256": "4cf79019fa630594b92fd42905155081fe57684e4af041da25a2a8e4a681eb85",
+      "config_sha256": "acf90896f9478d2328335bf92c433aaa3097cdb57ce63bd1e4e4a7c26c7ce6bf",
       "policy_id": "count_only",
       "policy_version": "fishledger-fdwe-policies-v1",
       "contract_version": "fishledger-contracts-v2",
@@ -5716,7 +5716,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "griidc-15-30s-5fps-count-v2",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "GRIIDC",
       "observation_id": "frame:20",
       "entity_id": "pool",
@@ -5760,7 +5760,7 @@
       "model_hashes": [
         "bac50ca077f3c3ad9e63d7a18748a7cd4f09cbee85cac2732a1f05c8c0f0057c"
       ],
-      "config_sha256": "4cf79019fa630594b92fd42905155081fe57684e4af041da25a2a8e4a681eb85",
+      "config_sha256": "acf90896f9478d2328335bf92c433aaa3097cdb57ce63bd1e4e4a7c26c7ce6bf",
       "policy_id": "count_only",
       "policy_version": "fishledger-fdwe-policies-v1",
       "contract_version": "fishledger-contracts-v2",
@@ -5790,7 +5790,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "griidc-15-30s-5fps-count-v2",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "GRIIDC",
       "observation_id": "frame:25",
       "entity_id": "pool",
@@ -5831,7 +5831,7 @@
       "model_hashes": [
         "bac50ca077f3c3ad9e63d7a18748a7cd4f09cbee85cac2732a1f05c8c0f0057c"
       ],
-      "config_sha256": "4cf79019fa630594b92fd42905155081fe57684e4af041da25a2a8e4a681eb85",
+      "config_sha256": "acf90896f9478d2328335bf92c433aaa3097cdb57ce63bd1e4e4a7c26c7ce6bf",
       "policy_id": "count_only",
       "policy_version": "fishledger-fdwe-policies-v1",
       "contract_version": "fishledger-contracts-v2",
@@ -5861,7 +5861,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "griidc-15-30s-5fps-count-v2",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "GRIIDC",
       "observation_id": "frame:30",
       "entity_id": "pool",
@@ -5901,7 +5901,7 @@
       "model_hashes": [
         "bac50ca077f3c3ad9e63d7a18748a7cd4f09cbee85cac2732a1f05c8c0f0057c"
       ],
-      "config_sha256": "4cf79019fa630594b92fd42905155081fe57684e4af041da25a2a8e4a681eb85",
+      "config_sha256": "acf90896f9478d2328335bf92c433aaa3097cdb57ce63bd1e4e4a7c26c7ce6bf",
       "policy_id": "count_only",
       "policy_version": "fishledger-fdwe-policies-v1",
       "contract_version": "fishledger-contracts-v2",
@@ -5931,7 +5931,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "griidc-15-30s-5fps-count-v2",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "GRIIDC",
       "observation_id": "frame:35",
       "entity_id": "pool",
@@ -5974,7 +5974,7 @@
       "model_hashes": [
         "bac50ca077f3c3ad9e63d7a18748a7cd4f09cbee85cac2732a1f05c8c0f0057c"
       ],
-      "config_sha256": "4cf79019fa630594b92fd42905155081fe57684e4af041da25a2a8e4a681eb85",
+      "config_sha256": "acf90896f9478d2328335bf92c433aaa3097cdb57ce63bd1e4e4a7c26c7ce6bf",
       "policy_id": "count_only",
       "policy_version": "fishledger-fdwe-policies-v1",
       "contract_version": "fishledger-contracts-v2",
@@ -6004,7 +6004,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "griidc-15-30s-5fps-count-v2",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "GRIIDC",
       "observation_id": "frame:40",
       "entity_id": "pool",
@@ -6043,7 +6043,7 @@
       "model_hashes": [
         "bac50ca077f3c3ad9e63d7a18748a7cd4f09cbee85cac2732a1f05c8c0f0057c"
       ],
-      "config_sha256": "4cf79019fa630594b92fd42905155081fe57684e4af041da25a2a8e4a681eb85",
+      "config_sha256": "acf90896f9478d2328335bf92c433aaa3097cdb57ce63bd1e4e4a7c26c7ce6bf",
       "policy_id": "count_only",
       "policy_version": "fishledger-fdwe-policies-v1",
       "contract_version": "fishledger-contracts-v2",
@@ -6073,7 +6073,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "griidc-15-30s-5fps-count-v2",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "GRIIDC",
       "observation_id": "frame:45",
       "entity_id": "pool",
@@ -6112,7 +6112,7 @@
       "model_hashes": [
         "bac50ca077f3c3ad9e63d7a18748a7cd4f09cbee85cac2732a1f05c8c0f0057c"
       ],
-      "config_sha256": "4cf79019fa630594b92fd42905155081fe57684e4af041da25a2a8e4a681eb85",
+      "config_sha256": "acf90896f9478d2328335bf92c433aaa3097cdb57ce63bd1e4e4a7c26c7ce6bf",
       "policy_id": "count_only",
       "policy_version": "fishledger-fdwe-policies-v1",
       "contract_version": "fishledger-contracts-v2",
@@ -6142,7 +6142,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "griidc-15-30s-5fps-count-v2",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "GRIIDC",
       "observation_id": "frame:50",
       "entity_id": "pool",
@@ -6181,7 +6181,7 @@
       "model_hashes": [
         "bac50ca077f3c3ad9e63d7a18748a7cd4f09cbee85cac2732a1f05c8c0f0057c"
       ],
-      "config_sha256": "4cf79019fa630594b92fd42905155081fe57684e4af041da25a2a8e4a681eb85",
+      "config_sha256": "acf90896f9478d2328335bf92c433aaa3097cdb57ce63bd1e4e4a7c26c7ce6bf",
       "policy_id": "count_only",
       "policy_version": "fishledger-fdwe-policies-v1",
       "contract_version": "fishledger-contracts-v2",
@@ -6211,7 +6211,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "griidc-15-30s-5fps-count-v2",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "GRIIDC",
       "observation_id": "frame:55",
       "entity_id": "pool",
@@ -6250,7 +6250,7 @@
       "model_hashes": [
         "bac50ca077f3c3ad9e63d7a18748a7cd4f09cbee85cac2732a1f05c8c0f0057c"
       ],
-      "config_sha256": "4cf79019fa630594b92fd42905155081fe57684e4af041da25a2a8e4a681eb85",
+      "config_sha256": "acf90896f9478d2328335bf92c433aaa3097cdb57ce63bd1e4e4a7c26c7ce6bf",
       "policy_id": "count_only",
       "policy_version": "fishledger-fdwe-policies-v1",
       "contract_version": "fishledger-contracts-v2",
@@ -6280,7 +6280,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "griidc-15-30s-5fps-count-v2",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "GRIIDC",
       "observation_id": "frame:60",
       "entity_id": "pool",
@@ -6318,7 +6318,7 @@
       "model_hashes": [
         "bac50ca077f3c3ad9e63d7a18748a7cd4f09cbee85cac2732a1f05c8c0f0057c"
       ],
-      "config_sha256": "4cf79019fa630594b92fd42905155081fe57684e4af041da25a2a8e4a681eb85",
+      "config_sha256": "acf90896f9478d2328335bf92c433aaa3097cdb57ce63bd1e4e4a7c26c7ce6bf",
       "policy_id": "count_only",
       "policy_version": "fishledger-fdwe-policies-v1",
       "contract_version": "fishledger-contracts-v2",
@@ -6348,7 +6348,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "griidc-15-30s-5fps-count-v2",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "GRIIDC",
       "observation_id": "frame:65",
       "entity_id": "pool",
@@ -6386,7 +6386,7 @@
       "model_hashes": [
         "bac50ca077f3c3ad9e63d7a18748a7cd4f09cbee85cac2732a1f05c8c0f0057c"
       ],
-      "config_sha256": "4cf79019fa630594b92fd42905155081fe57684e4af041da25a2a8e4a681eb85",
+      "config_sha256": "acf90896f9478d2328335bf92c433aaa3097cdb57ce63bd1e4e4a7c26c7ce6bf",
       "policy_id": "count_only",
       "policy_version": "fishledger-fdwe-policies-v1",
       "contract_version": "fishledger-contracts-v2",
@@ -6416,7 +6416,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "griidc-15-30s-5fps-count-v2",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "GRIIDC",
       "observation_id": "frame:70",
       "entity_id": "pool",
@@ -6454,7 +6454,7 @@
       "model_hashes": [
         "bac50ca077f3c3ad9e63d7a18748a7cd4f09cbee85cac2732a1f05c8c0f0057c"
       ],
-      "config_sha256": "4cf79019fa630594b92fd42905155081fe57684e4af041da25a2a8e4a681eb85",
+      "config_sha256": "acf90896f9478d2328335bf92c433aaa3097cdb57ce63bd1e4e4a7c26c7ce6bf",
       "policy_id": "count_only",
       "policy_version": "fishledger-fdwe-policies-v1",
       "contract_version": "fishledger-contracts-v2",
@@ -6484,7 +6484,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "griidc-15-30s-5fps-count-v2",
-      "snapshot_id": "ledger-e37bc34b",
+      "snapshot_id": "ledger-72685d31",
       "scene": "GRIIDC",
       "observation_id": "unique",
       "entity_id": "pool",
@@ -6510,7 +6510,7 @@
       "model_hashes": [
         "bac50ca077f3c3ad9e63d7a18748a7cd4f09cbee85cac2732a1f05c8c0f0057c"
       ],
-      "config_sha256": "4cf79019fa630594b92fd42905155081fe57684e4af041da25a2a8e4a681eb85",
+      "config_sha256": "acf90896f9478d2328335bf92c433aaa3097cdb57ce63bd1e4e4a7c26c7ce6bf",
       "policy_id": "count_only",
       "policy_version": "fishledger-fdwe-policies-v1",
       "contract_version": "fishledger-contracts-v2",

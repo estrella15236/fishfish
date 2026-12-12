@@ -1,7 +1,8 @@
 {
   "schemaVersion": "fishledger-entry-manifest-v2",
-  "buildId": "f8be3766ff73",
+  "buildId": "5bdfaedeba85",
   "policyVersion": "fishledger-fdwe-policies-v1",
+  "contractPolicyVersion": "fishledger-contracts-config-v1",
   "contractVersion": "fishledger-contracts-v2",
   "evidenceVersion": "fishledger-fishvis-v2",
   "role": "slim first-screen manifest; heavy scene data loads on demand",
@@ -24,7 +25,7 @@
     "contracts": "1a0a8d3f41564fad42776535aa1f89db19dfb955df349339f1637bbb89a4ca6e",
     "registry": "5183b7cc6a89aaf59ef52c09557606067e785c23289533c99d9ecc1ec27e8b86",
     "fishvisConfig": "c6a31ea38eedbcf5374f9de240ea0ad44904bcd9b948236eff5ef472d734af90",
-    "griidcCounts": "4cf79019fa630594b92fd42905155081fe57684e4af041da25a2a8e4a681eb85",
+    "griidcCounts": "acf90896f9478d2328335bf92c433aaa3097cdb57ce63bd1e4e4a7c26c7ce6bf",
     "griidcPoster": "cb94413e6978c191fe7b8bef749cc013d050ffb82849d63cf55ff2ae78212fbb"
   },
   "modelHashes": {

@@ -1,7 +1,7 @@
 {
  "schemaVersion": "fishledger-griidc-counts-v2",
  "runId": "griidc-15-30s-5fps-count-v2",
- "generatedAt": "2026-12-12T16:23:28Z",
+ "generatedAt": "2026-12-12T16:40:29Z",
  "clip": {
   "path": "D:/fishfish/validation-data/griidc/griidc-15-30s-5fps.mp4",
   "sourceTimeRangeS": [
@@ -4588,5 +4588,5 @@
   "onnxruntime": "1.31.0",
   "numpy": "2.5.4"
  },
- "elapsedSec": 28.19
+ "elapsedSec": 29.21
 }

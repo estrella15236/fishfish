@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "fishledger-first-replay-v2",
+  "target": "http://127.0.0.1:8038/fishfish/",
+  "onnxRequests": 0,
+  "onnx": [],
+  "failures": [],
+  "fcp": null,
+  "load": 146.30000000074506,
+  "domContentLoaded": 79.5,
+  "resources": 9,
+  "resourceBytes": 623647,
+  "resourceNames": [
+    "fishledger-policies.generated.js",
+    "fishledger-contracts.js",
+    "fishledger-ledger.js",
+    "fishledger-app.js",
+    "entry-manifest.json",
+    "fdwe-index.json?v=5bdfaedeba85",
+    "griidc-poster.jpg",
+    "2021_02_25_den_helder_1148_rgb.json?v=5bdfaedeba85",
+    "2021_02_25_den_helder_1148_rgb.jpg"
+  ],
+  "mode": "Precomputed replay",
+  "buildId": "5bdfaedeba85",
+  "allPassed": true
+}

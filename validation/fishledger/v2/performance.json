@@ -1155,31 +1155,31 @@
       "runs": [
         {
           "i": 0,
-          "status": "整段完成：已发现 22 · 已确认 22 · 有效估重 15 · 实验性 0 · 待确认 7；处理 82/82 帧（2.0 fps）",
+          "status": "\u6574\u6bb5\u5b8c\u6210\uff1a\u5df2\u53d1\u73b0 22 \u00b7 \u5df2\u786e\u8ba4 22 \u00b7 \u6709\u6548\u4f30\u91cd 15 \u00b7 \u5b9e\u9a8c\u6027 0 \u00b7 \u5f85\u786e\u8ba4 7\uff1b\u5904\u7406 82/82 \u5e27\uff082.0 fps\uff09",
           "entities": 22,
           "completed": true
         },
         {
           "i": 1,
-          "status": "整段完成：已发现 22 · 已确认 22 · 有效估重 15 · 实验性 0 · 待确认 7；处理 82/82 帧（2.0 fps）",
+          "status": "\u6574\u6bb5\u5b8c\u6210\uff1a\u5df2\u53d1\u73b0 22 \u00b7 \u5df2\u786e\u8ba4 22 \u00b7 \u6709\u6548\u4f30\u91cd 15 \u00b7 \u5b9e\u9a8c\u6027 0 \u00b7 \u5f85\u786e\u8ba4 7\uff1b\u5904\u7406 82/82 \u5e27\uff082.0 fps\uff09",
           "entities": 22,
           "completed": true
         },
         {
           "i": 2,
-          "status": "整段完成：已发现 22 · 已确认 22 · 有效估重 15 · 实验性 0 · 待确认 7；处理 82/82 帧（2.0 fps）",
+          "status": "\u6574\u6bb5\u5b8c\u6210\uff1a\u5df2\u53d1\u73b0 22 \u00b7 \u5df2\u786e\u8ba4 22 \u00b7 \u6709\u6548\u4f30\u91cd 15 \u00b7 \u5b9e\u9a8c\u6027 0 \u00b7 \u5f85\u786e\u8ba4 7\uff1b\u5904\u7406 82/82 \u5e27\uff082.0 fps\uff09",
           "entities": 22,
           "completed": true
         },
         {
           "i": 3,
-          "status": "整段完成：已发现 22 · 已确认 22 · 有效估重 15 · 实验性 0 · 待确认 7；处理 82/82 帧（2.0 fps）",
+          "status": "\u6574\u6bb5\u5b8c\u6210\uff1a\u5df2\u53d1\u73b0 22 \u00b7 \u5df2\u786e\u8ba4 22 \u00b7 \u6709\u6548\u4f30\u91cd 15 \u00b7 \u5b9e\u9a8c\u6027 0 \u00b7 \u5f85\u786e\u8ba4 7\uff1b\u5904\u7406 82/82 \u5e27\uff082.0 fps\uff09",
           "entities": 22,
           "completed": true
         },
         {
           "i": 4,
-          "status": "整段完成：已发现 22 · 已确认 22 · 有效估重 15 · 实验性 0 · 待确认 7；处理 82/82 帧（2.0 fps）",
+          "status": "\u6574\u6bb5\u5b8c\u6210\uff1a\u5df2\u53d1\u73b0 22 \u00b7 \u5df2\u786e\u8ba4 22 \u00b7 \u6709\u6548\u4f30\u91cd 15 \u00b7 \u5b9e\u9a8c\u6027 0 \u00b7 \u5f85\u786e\u8ba4 7\uff1b\u5904\u7406 82/82 \u5e27\uff082.0 fps\uff09",
           "entities": 22,
           "completed": true
         }
@@ -1188,5 +1188,44 @@
     }
   },
   "errors": [],
-  "cachedActions30": true
+  "cachedActions30": true,
+  "measuredOn": {
+    "commit": "a38e98ca782170c07a196b57c511a58816f66669",
+    "buildId": "f8be3766ff73",
+    "note": "clean build before the final per-scene policy_version metadata field; first-screen code and assets unchanged"
+  },
+  "summary": {
+    "legacy-workbench.html": {
+      "cold": {
+        "loadMs": 6199,
+        "fcp": 3412,
+        "readyMs": 6243,
+        "resourceBytes": 1142751,
+        "resources": 21
+      },
+      "warm": {
+        "loadMs": 299,
+        "fcp": 232,
+        "readyMs": 327,
+        "resourceBytes": 0,
+        "resources": 22
+      }
+    },
+    "index.html": {
+      "cold": {
+        "loadMs": 103,
+        "fcp": 108,
+        "readyMs": 222,
+        "resourceBytes": 623434,
+        "resources": 9
+      },
+      "warm": {
+        "loadMs": 30,
+        "fcp": 56,
+        "readyMs": 71,
+        "resourceBytes": 5997,
+        "resources": 9
+      }
+    }
+  }
 }

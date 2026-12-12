@@ -122,7 +122,8 @@ def main():
              "source": "tools/fishledger-contracts-results.json, validation/fishledger/v2/ui-acceptance.json, upload-errors.json",
              "evidence": "clean Chrome context through /fishfish/ subpath"},
         ],
-        "performance": {"firstScreen": perf_summary, "firstReplay": first_replay,
+        "performance": {"measuredOn": perf.get("measuredOn"), "firstScreen": perf.get("summary") or perf_summary,
+                         "firstReplay": first_replay,
                          "cachedActions": perf.get("cachedActions"), "heavy": perf.get("heavy"),
                          "source": "validation/fishledger/v2/performance.json, first-replay.json"},
     }
@@ -161,6 +162,9 @@ def main():
                           f"资源体积中位：旧 {old['cold']['resourceBytes']} B vs 新 {new['cold']['resourceBytes']} B。")
         if first_replay:
             perf_line += f" 首次回放 ONNX 请求 **{first_replay.get('onnxRequests')}**；首屏资源 {first_replay.get('resourceBytes')} B / {first_replay.get('resources')} 个。"
+        mo = perf.get("measuredOn") or {}
+        if mo:
+            perf_line += f" 配对运行于 `{str(mo.get('commit'))[:8]}` / 构建 `{mo.get('buildId')}`；最终证据提交仅增加 per-scene policy_version 字段与文档，首屏代码和素材未变。"
 
     md = f"""# FishLedger P3 收尾与 P4 准入（本地验收）
 

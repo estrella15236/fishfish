@@ -1,7 +1,7 @@
 # FishLedger P3 界面与 Audit Panel
 
-生成：2026-12-12T16:19:07.125549+00:00
-代码：`fishledger/p1@d1ea30b7360df020fbbb2e4aaf29bcb081fb6309`（dirty=True）　构建 ID：`5c83d66db933`
+生成：2026-12-12T16:41:40.844796+00:00
+代码：`fishledger/p1@936145843f51ca083c0a82bcdf1cd976db80c877`（dirty=True）　构建 ID：`5bdfaedeba85`
 入口：`index.html`（兼容 `fishledger.html`）；旧工作台：`legacy-workbench.html`；归档：`archive/index.html`
 
 ## 三视图

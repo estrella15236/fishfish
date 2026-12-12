@@ -1,8 +1,8 @@
 {
   "schemaVersion": "fishledger-build-manifest-v2",
-  "generatedAt": "2026-12-12T16:23:30.915012+00:00",
-  "buildStartedAt": "2026-12-12T16:22:39.838060+00:00",
-  "buildSeconds": 51.1,
+  "generatedAt": "2026-12-12T16:40:32.200956+00:00",
+  "buildStartedAt": "2026-12-12T16:39:39.332678+00:00",
+  "buildSeconds": 52.9,
   "dataRoot": "D:/fishfish/validation-data",
   "capture": {
     "fdwe": {
@@ -68,7 +68,7 @@
   },
   "code": {
     "branch": "fishledger/p1",
-    "commit": "a38e98ca782170c07a196b57c511a58816f66669",
+    "commit": "936145843f51ca083c0a82bcdf1cd976db80c877",
     "dirty": false,
     "dirtyFiles": [],
     "note": "Final evidence is regenerated from a clean candidate commit; this build records the working tree."
@@ -274,7 +274,7 @@
     {
       "role": "output",
       "path": "validation/fishledger/v2/griidc-counts-v2.json",
-      "sha256": "4cf79019fa630594b92fd42905155081fe57684e4af041da25a2a8e4a681eb85",
+      "sha256": "acf90896f9478d2328335bf92c433aaa3097cdb57ce63bd1e4e4a7c26c7ce6bf",
       "bytes": 74908
     },
     {
@@ -298,8 +298,8 @@
     {
       "role": "output",
       "path": "validation/fishledger/v2/entry-manifest.json",
-      "sha256": "4db7ec4fc3b1159cd7678fdd17b9bb694c5bc1cda36f2a40e04213bb1925b210",
-      "bytes": 5697
+      "sha256": "1f3af8c7cef0a2763f98094d1641e59fbb3a6326c94f6f782f0ff8efc60bc794",
+      "bytes": 5759
     },
     {
       "role": "output",
@@ -443,9 +443,9 @@
         "D:\\fishfish\\claude-track\\site\\tools\\fishledger_griidc_v2.py"
       ],
       "exit": 0,
-      "stdout": "{\n \"counts\": [\n  11,\n  13,\n  11,\n  13,\n  17,\n  14,\n  13,\n  16,\n  12,\n  12,\n  12,\n  12,\n  11,\n  11,\n  11\n ],\n \"median\": 12.0,\n \"tracks\": 144,\n \"tracksGe2\": 30,\n \"elapsedSec\": 28.19\n}",
+      "stdout": "{\n \"counts\": [\n  11,\n  13,\n  11,\n  13,\n  17,\n  14,\n  13,\n  16,\n  12,\n  12,\n  12,\n  12,\n  11,\n  11,\n  11\n ],\n \"median\": 12.0,\n \"tracks\": 144,\n \"tracksGe2\": 30,\n \"elapsedSec\": 29.21\n}",
       "stderr": ""
     }
   ],
-  "buildId": "f8be3766ff73"
+  "buildId": "5bdfaedeba85"
 }
