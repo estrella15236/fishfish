@@ -1,8 +1,11 @@
-# FishFish · Stage 2 / R1
+# FishLedger · FishFish
 
-**当前首页是真实视频现场分析工作台**：https://estrella15236.github.io/fishfish/  
-默认载入 FishVIS v1.02 固定传送带 10 s 原片；自动机位、逐尾跟踪、鱼种、固定机位测长、FishBase LWR 估重、去重汇总。  
-旧六场景与预计算对照移到 `experiments.html`。
+**当前首页是 FishLedger 三场景审核入口**：https://estrella15236.github.io/fishfish/  
+默认 FDWE 实称对照；第二个视图 FishVIS 尺度契约；第三个视图 GRIIDC 水下计数；Audit Ledger 跨场景台账。  
+`fishledger.html` 是保留查询参数与片段的兼容入口。旧工作台移到 `legacy-workbench.html`，旧实验与深链接在 `archive/index.html` 汇总。
+
+P3 收尾与 P4 准入：`docs/fishledger/P3-CLOSEOUT.md`；证据包：`validation/fishledger/v2/`。  
+本机入口首屏只加载精简清单、默认 FDWE 图与缓存、海报；FishVIS/GRIIDC 数据与视频在首次打开时加载，不依赖外部字体或 Tailwind CDN。
 
 本机 10 s demo（2026-12-10）：18 实体 / 16 稳定 / 9 自动确认 / 8 有效重量 / 927 g 小计 / 44.4% 覆盖；完整总重 null。  
 FishVIS 无逐鱼实称，上述是 LWR 估计；C 项仍缺“同视频逐鱼实称”。
@@ -12,7 +15,7 @@ Stage2 文档：`docs/stage2_r1/report.md`、`reproduce.md`、`supported-inputs.
 **首页新增水下多鱼检测/计数展示**：GRIIDC 真实水下视频，16 尾参考、中位检出 12/16，检测框随视频同步；明确标注“非测重”，不与固定机位测重 Demo 混淆。  
 公开水下测重数据集调研：`docs/underwater-dataset-shortlist.md`（仅元数据核验，未下载）。  
 
-**FishLedger 审核原型：`fishledger.html`**（三视图：FDWE 实称对照 / FishVIS LWR 契约 / GRIIDC 计数 + 统一 Audit Ledger）。  
+**FishLedger 审核入口：`index.html`**（三视图：FDWE 实称对照 / FishVIS LWR 契约 / GRIIDC 计数 + 统一 Audit Ledger）。旧工作台入口：`legacy-workbench.html`。  
 **阶段 2A 交互 Demo：`phase2-demo.html`**（首页导航“阶段2A Demo”）。  
 固定案例：41 秒官方窗口（源帧 760–1087）原 13 尾 **11/13 = 84.6%** 正确有效 LWR 估重（estimated），0 错种、0 重复；新增 21、22、31、32。  
 Demo 包含观察/测量证据时间轴、逐鱼 crop 与决策链、同视频旧/新与 10 s/41 s 双维度比较、参数实验、六类图表、输入质量提示、四类案例，以及在页面内启动完整工作台分析。  

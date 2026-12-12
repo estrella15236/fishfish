@@ -40,9 +40,14 @@ def main():
     upload = load(V2 / "upload-errors.json", {})
     contracts = load(SITE / "tools/fishledger-contracts-results.json", {})
     perf = load(V2 / "performance.json", {})
+    first_replay = load(V2 / "first-replay.json", {})
     contract_ui = load(V2 / "contract-ui.json", {})
-    cv = {"branch": git("rev-parse", "--abbrev-ref", "HEAD"), "commit": git("rev-parse", "HEAD"),
-          "dirty": bool(git("status", "--porcelain"))}
+    # The evidence is generated from the clean build commit recorded in the
+    # manifest; the evidence commit is filled after this package is committed.
+    cv = {"branch": manifest.get("code", {}).get("branch") or git("rev-parse", "--abbrev-ref", "HEAD"),
+          "commit": manifest.get("code", {}).get("commit") or git("rev-parse", "HEAD"),
+          "dirty": bool(manifest.get("code", {}).get("dirty")),
+          "evidence_working_tree": bool(git("status", "--porcelain"))}
     test = {x["policy"]["id"]: x for x in ev.get("test", [])}
     val = {x["policy"]["id"]: x for x in ev.get("val", [])}
 
@@ -54,6 +59,34 @@ def main():
                 "mapePct": pct(x["weightCorrectMape"]),
                 "auxN": x["weightMatchedIncludingWrongSpeciesN"],
                 "auxMaeG": None if x["weightMatchedIncludingWrongSpeciesMaeG"] is None else round(x["weightMatchedIncludingWrongSpeciesMaeG"], 2)}
+
+    def med(values):
+        v = sorted(x for x in values if x is not None)
+        return None if not v else v[len(v) // 2]
+
+    perf_summary = {}
+    if perf.get("firstScreenPairs"):
+        for target in ("legacy-workbench.html", "index.html"):
+            cold, warm = [], []
+            for pair in perf["firstScreenPairs"]:
+                for run in pair.get("runs", []):
+                    if run.get("target") != target:
+                        continue
+                    cold.append(run["cold"])
+                    warm.append(run["warm"])
+            if cold:
+                perf_summary[target] = {
+                    "cold": {"n": len(cold), "loadMs": med([x.get("loadMs") for x in cold]),
+                              "fcpMs": med([x.get("fcp") for x in cold]),
+                              "readyMs": med([x.get("readyMs") for x in cold]),
+                              "resourceBytes": med([x.get("resourceBytes") for x in cold]),
+                              "resources": med([x.get("resources") for x in cold])},
+                    "warm": {"n": len(warm), "loadMs": med([x.get("loadMs") for x in warm]),
+                              "fcpMs": med([x.get("fcp") for x in warm]),
+                              "readyMs": med([x.get("readyMs") for x in warm]),
+                              "resourceBytes": med([x.get("resourceBytes") for x in warm]),
+                              "resources": med([x.get("resources") for x in warm])},
+                }
 
     metrics = {
         "schemaVersion": "fishledger-metrics-v2",
@@ -89,7 +122,9 @@ def main():
              "source": "tools/fishledger-contracts-results.json, validation/fishledger/v2/ui-acceptance.json, upload-errors.json",
              "evidence": "clean Chrome context through /fishfish/ subpath"},
         ],
-        "performance": perf.get("summary") or {"status": "see validation/fishledger/v2/performance.json"},
+        "performance": {"firstScreen": perf_summary, "firstReplay": first_replay,
+                         "cachedActions": perf.get("cachedActions"), "heavy": perf.get("heavy"),
+                         "source": "validation/fishledger/v2/performance.json, first-replay.json"},
     }
     (V2 / "metrics.json").write_text(json.dumps(metrics, ensure_ascii=False, indent=2), encoding="utf-8")
 
@@ -118,6 +153,14 @@ def main():
         perf_line = (f"缓存动作 30 次：FDWE 策略切换中位 {ca['policy']['median']:.2f} ms、"
                      f"FishVIS 尺度切换中位 {ca['scale']['median']:.2f} ms、台账筛选中位 {ca['ledger']['median']:.2f} ms。"
                      + (f" FDWE 单图全推理 {perf['heavy']['fdweImage']['wallMs']} ms。" if perf.get("heavy", {}).get("fdweImage") else ""))
+        old = perf_summary.get("legacy-workbench.html")
+        new = perf_summary.get("index.html")
+        if old and new:
+            perf_line += (f" 首屏冷启动 load 中位：旧 {old['cold']['loadMs']} ms vs 新 {new['cold']['loadMs']} ms；"
+                          f"FCP 中位：旧 {old['cold']['fcpMs']} ms vs 新 {new['cold']['fcpMs']} ms；"
+                          f"资源体积中位：旧 {old['cold']['resourceBytes']} B vs 新 {new['cold']['resourceBytes']} B。")
+        if first_replay:
+            perf_line += f" 首次回放 ONNX 请求 **{first_replay.get('onnxRequests')}**；首屏资源 {first_replay.get('resourceBytes')} B / {first_replay.get('resources')} 个。"
 
     md = f"""# FishLedger P3 收尾与 P4 准入（本地验收）
 
@@ -153,6 +196,7 @@ def main():
 ## 3　FishVIS v2
 
 - 41 秒样片按内容哈希绑定 `fishvis-b04-760-1087`（15,201,570 B，678×542，8 fps，`fishvis-v102-rectified`，`dev_demo`）；脚本入口改为 `upload.html`，去掉强写 `S.capture`。
+- 新运行 `validation/fishledger/v2/fishvis-run41s.json` 记录 `content_hash_manifest` 实际绑定，82/82 帧、22 个实体与历史运行逐项相同；历史运行 `validation/phase2/run-41s.json` 仍标 `explicit_profile_override`。
 - 源帧 `760 + round(8t)`；每帧 IoU ≥ 0.30 投票、至少 3 帧、平均 IoU ≥ 0.35；B = #21–32 + #35，共 13。41 秒窗口共 21 个标注 ID、22 个模型实体，关联到 18 个 ID；B 是原 840–919 窗口的 13 个个体，不是全部 21 个。
 - 固定机位 `TL_mm = feret_px × 1.573971825003355`，`W_g = a × (TL_mm/10)^b`。
 - v2 配置 `configs/fishledger-fishvis-v2.json`：大西洋鳕 a=0.00676、b=3.08、190–658 mm（n=113）；黑线鳕 a=0.00661、b=3.08、222–325 mm（n=108）；端点包含，比较未舍入长度。

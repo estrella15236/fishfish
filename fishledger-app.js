@@ -374,7 +374,8 @@
     return {
       dataset: "FishVIS", dataset_version: "FishVIS v1.02",
       dataset_doi: "10.5281/zenodo.21682300", split: "dev_demo", mode: state.mode,
-      policy_version: state.entry.evidenceVersion, config_sha256: state.entry.hashes.fishvisConfig,
+      policy_version: state.entry.contractPolicyVersion || state.entry.evidenceVersion,
+      config_sha256: state.entry.hashes.fishvisConfig,
       model_ids: ["fishvis-det-r5", "fishvis-head-stage2-2026-12-10", "fishvis-length-l0-2026-12-10", "cod-haddock-rechecker-v1-2026-12-10"],
       model_hashes: [state.entry.modelHashes["fishvis-detector"], state.entry.modelHashes["fishvis-head"], state.entry.modelHashes["fishvis-length"], state.entry.modelHashes["fishvis-rechecker"]],
       asset_id: "assets/phase2/fishvis-b04-760-1087.webm",
@@ -553,7 +554,8 @@
     return {
       dataset: "GRIIDC", dataset_version: "GRIIDC mahi-mahi sample",
       dataset_doi: "10.7266/P99AAVCN", split: null, mode: state.mode,
-      policy_version: state.entry.policyVersion, config_sha256: state.entry.hashes.griidcCounts,
+      policy_version: state.entry.contractPolicyVersion || state.entry.policyVersion,
+      config_sha256: state.entry.hashes.griidcCounts,
       model_ids: ["fishial-det-fp16"],
       model_hashes: [state.entry.modelHashes["griidc-detector"]],
       asset_id: "GOPR0080.MP4", asset_sha256: h.original || null, display_asset_sha256: h.display || null,
@@ -662,7 +664,12 @@
   /* ---------------------------------------------------------------- ledger */
   async function ensureLedgerData() {
     const jobs = [];
-    if (!state.scenes.fdwe.snapshot) jobs.push(loadFdweSample(state.scenes.fdwe.sampleId || state.fdweIndex.defaultSampleId).then(() => { state.scenes.fdwe.sampleId = state.scenes.fdwe.sampleId || state.fdweIndex.defaultSampleId; buildFdweSnapshot(); }));
+    if (!state.scenes.fdwe.snapshot) jobs.push(loadFdweSample(state.scenes.fdwe.sampleId || state.fdweIndex.defaultSampleId).then(sample => {
+      const f = state.scenes.fdwe;
+      f.sampleId = f.sampleId || state.fdweIndex.defaultSampleId;
+      f.sample = sample; f.loaded = true;
+      buildFdweSnapshot();
+    }));
     if (!state.scenes.fishvis.loaded) jobs.push(loadFishvis());
     if (!state.scenes.griidc.loaded) jobs.push(loadGriidc());
     if (jobs.length) await Promise.all(jobs);

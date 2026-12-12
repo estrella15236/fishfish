@@ -215,6 +215,7 @@ def main():
         "schemaVersion": "fishledger-entry-manifest-v2",
         "buildId": hashlib.sha256("".join(x["sha256"] for x in outputs).encode()).hexdigest()[:12],
         "policyVersion": fdwe_cfg["schemaVersion"],
+        "contractPolicyVersion": contracts_cfg["schemaVersion"],
         "contractVersion": contracts_cfg["contractVersion"],
         "evidenceVersion": fishvis_cfg["schemaVersion"],
         "role": "slim first-screen manifest; heavy scene data loads on demand",
