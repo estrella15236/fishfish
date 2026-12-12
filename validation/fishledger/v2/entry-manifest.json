@@ -1,6 +1,6 @@
 {
   "schemaVersion": "fishledger-entry-manifest-v2",
-  "buildId": "5bdfaedeba85",
+  "buildId": "295817eabfbd",
   "policyVersion": "fishledger-fdwe-policies-v1",
   "contractPolicyVersion": "fishledger-contracts-config-v1",
   "contractVersion": "fishledger-contracts-v2",
@@ -21,11 +21,11 @@
     "captureManifest": "assets/demo-videos/capture-manifest.json"
   },
   "hashes": {
-    "policy": "f7373299a4ab5aab5324f832e5166fdb925d60fd852222e362c7e408fc832bc4",
-    "contracts": "1a0a8d3f41564fad42776535aa1f89db19dfb955df349339f1637bbb89a4ca6e",
-    "registry": "5183b7cc6a89aaf59ef52c09557606067e785c23289533c99d9ecc1ec27e8b86",
+    "policy": "b0cbd770fa9b87cd76701d0dca6e9200dca8e1b6a57bbb648a98a7525d684b4b",
+    "contracts": "35e813a38577ab92c938d4c0bfb04937f0ed4c2c3815eb4189660052691e0d19",
+    "registry": "a777141067489fbac64bb7639c4edca2ef6ccdbc2ef5d5cf7059f272b6a952ec",
     "fishvisConfig": "c6a31ea38eedbcf5374f9de240ea0ad44904bcd9b948236eff5ef472d734af90",
-    "griidcCounts": "acf90896f9478d2328335bf92c433aaa3097cdb57ce63bd1e4e4a7c26c7ce6bf",
+    "griidcCounts": "f249dc86ed5607b2984134e725ae720a394b1bac44ead2eff1a6571392117adb",
     "griidcPoster": "cb94413e6978c191fe7b8bef749cc013d050ffb82849d63cf55ff2ae78212fbb"
   },
   "modelHashes": {

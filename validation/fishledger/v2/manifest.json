@@ -1,8 +1,8 @@
 {
   "schemaVersion": "fishledger-build-manifest-v2",
-  "generatedAt": "2026-12-12T16:40:32.200956+00:00",
-  "buildStartedAt": "2026-12-12T16:39:39.332678+00:00",
-  "buildSeconds": 52.9,
+  "generatedAt": "2026-12-12T16:55:38.418492+00:00",
+  "buildStartedAt": "2026-12-12T16:54:46.764757+00:00",
+  "buildSeconds": 51.7,
   "dataRoot": "D:/fishfish/validation-data",
   "capture": {
     "fdwe": {
@@ -67,23 +67,23 @@
     }
   },
   "code": {
-    "branch": "fishledger/p1",
-    "commit": "936145843f51ca083c0a82bcdf1cd976db80c877",
+    "branch": "fishledger/p3-release",
+    "commit": "638e2174bae91deba0ee471b91794ceb27b3c4e6",
     "dirty": false,
     "dirtyFiles": [],
     "note": "Final evidence is regenerated from a clean candidate commit; this build records the working tree."
   },
   "generatedCode": {
     "policies": "fishledger-policies.generated.js",
-    "sha256": "5183b7cc6a89aaf59ef52c09557606067e785c23289533c99d9ecc1ec27e8b86",
+    "sha256": "a777141067489fbac64bb7639c4edca2ef6ccdbc2ef5d5cf7059f272b6a952ec",
     "contractsVersion": "fishledger-contracts-v2"
   },
   "policy": {
     "id": "fishledger-fdwe-policies-v1",
-    "sha256": "f7373299a4ab5aab5324f832e5166fdb925d60fd852222e362c7e408fc832bc4",
+    "sha256": "b0cbd770fa9b87cd76701d0dca6e9200dca8e1b6a57bbb648a98a7525d684b4b",
     "frozenAt": "2026-12-12",
     "contractVersion": "fishledger-contracts-v2",
-    "registrySha256": "5183b7cc6a89aaf59ef52c09557606067e785c23289533c99d9ecc1ec27e8b86",
+    "registrySha256": "a777141067489fbac64bb7639c4edca2ef6ccdbc2ef5d5cf7059f272b6a952ec",
     "fishvisV2": {
       "sha256": "c6a31ea38eedbcf5374f9de240ea0ad44904bcd9b948236eff5ef472d734af90",
       "ranges": {
@@ -200,20 +200,20 @@
     {
       "role": "griidc-source",
       "path": "tools/griidc_analysis_fast.py",
-      "sha256": "33da081068149fecaef586e95c33255641ed74b489d6f1e22a51b35e2d7094b3",
-      "bytes": 5329
+      "sha256": "c530dfd99bb87cffb38930e2f11d6ce23772b84ab06321c79386200e80ea9b55",
+      "bytes": 5399
     },
     {
       "role": "fdwe-policy-config",
       "path": "configs/fishledger-fdwe-policies.json",
-      "sha256": "f7373299a4ab5aab5324f832e5166fdb925d60fd852222e362c7e408fc832bc4",
-      "bytes": 2431
+      "sha256": "b0cbd770fa9b87cd76701d0dca6e9200dca8e1b6a57bbb648a98a7525d684b4b",
+      "bytes": 2486
     },
     {
       "role": "contract-config",
       "path": "configs/fishledger-contracts.json",
-      "sha256": "1a0a8d3f41564fad42776535aa1f89db19dfb955df349339f1637bbb89a4ca6e",
-      "bytes": 1536
+      "sha256": "35e813a38577ab92c938d4c0bfb04937f0ed4c2c3815eb4189660052691e0d19",
+      "bytes": 1585
     },
     {
       "role": "fishvis-v2-config",
@@ -224,8 +224,8 @@
     {
       "role": "capture-manifest",
       "path": "assets/demo-videos/capture-manifest.json",
-      "sha256": "e9effbd5ec316e4a61f57cfa7cc7b34216bd7c781fcd312dbe8002cf706a8173",
-      "bytes": 4491
+      "sha256": "1b66d24f3574b1e38b6986f1b80352ef3082f1e7f6570d6923b91aee48259f66",
+      "bytes": 4603
     },
     {
       "role": "fdwe-browser-cache",
@@ -274,13 +274,13 @@
     {
       "role": "output",
       "path": "validation/fishledger/v2/griidc-counts-v2.json",
-      "sha256": "acf90896f9478d2328335bf92c433aaa3097cdb57ce63bd1e4e4a7c26c7ce6bf",
+      "sha256": "f249dc86ed5607b2984134e725ae720a394b1bac44ead2eff1a6571392117adb",
       "bytes": 74908
     },
     {
       "role": "output",
       "path": "fishledger-policies.generated.js",
-      "sha256": "5183b7cc6a89aaf59ef52c09557606067e785c23289533c99d9ecc1ec27e8b86",
+      "sha256": "a777141067489fbac64bb7639c4edca2ef6ccdbc2ef5d5cf7059f272b6a952ec",
       "bytes": 5772
     },
     {
@@ -298,7 +298,7 @@
     {
       "role": "output",
       "path": "validation/fishledger/v2/entry-manifest.json",
-      "sha256": "1f3af8c7cef0a2763f98094d1641e59fbb3a6326c94f6f782f0ff8efc60bc794",
+      "sha256": "d256e03b9f72d986f1bee4bf02e6cd13c5d307f59daa951bf3b654dfeb185c75",
       "bytes": 5759
     },
     {
@@ -400,7 +400,7 @@
         "D:\\fishfish\\claude-track\\site\\tools\\fishledger_gen_policies.py"
       ],
       "exit": 0,
-      "stdout": "{\n \"out\": \"fishledger-policies.generated.js\",\n \"policies\": [\n  \"fdwe_baseline\",\n  \"fdwe_lenient\",\n  \"fdwe_moderate\",\n  \"fdwe_strict\",\n  \"fishvis_v2_scale_on\",\n  \"fishvis_v2_scale_off\",\n  \"count_only\"\n ],\n \"registrySha256\": \"5183b7cc6a89aaf59ef52c09557606067e785c23289533c99d9ecc1ec27e8b86\"\n}",
+      "stdout": "{\n \"out\": \"fishledger-policies.generated.js\",\n \"policies\": [\n  \"fdwe_baseline\",\n  \"fdwe_lenient\",\n  \"fdwe_moderate\",\n  \"fdwe_strict\",\n  \"fishvis_v2_scale_on\",\n  \"fishvis_v2_scale_off\",\n  \"count_only\"\n ],\n \"registrySha256\": \"a777141067489fbac64bb7639c4edca2ef6ccdbc2ef5d5cf7059f272b6a952ec\"\n}",
       "stderr": ""
     },
     {
@@ -443,9 +443,9 @@
         "D:\\fishfish\\claude-track\\site\\tools\\fishledger_griidc_v2.py"
       ],
       "exit": 0,
-      "stdout": "{\n \"counts\": [\n  11,\n  13,\n  11,\n  13,\n  17,\n  14,\n  13,\n  16,\n  12,\n  12,\n  12,\n  12,\n  11,\n  11,\n  11\n ],\n \"median\": 12.0,\n \"tracks\": 144,\n \"tracksGe2\": 30,\n \"elapsedSec\": 29.21\n}",
+      "stdout": "{\n \"counts\": [\n  11,\n  13,\n  11,\n  13,\n  17,\n  14,\n  13,\n  16,\n  12,\n  12,\n  12,\n  12,\n  11,\n  11,\n  11\n ],\n \"median\": 12.0,\n \"tracks\": 144,\n \"tracksGe2\": 30,\n \"elapsedSec\": 28.49\n}",
       "stderr": ""
     }
   ],
-  "buildId": "5bdfaedeba85"
+  "buildId": "295817eabfbd"
 }

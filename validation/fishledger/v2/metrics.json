@@ -1,14 +1,14 @@
 {
   "schemaVersion": "fishledger-metrics-v2",
-  "generatedAt": "2026-12-12T16:41:40.538554+00:00",
+  "generatedAt": "2026-12-12T16:56:33.002648+00:00",
   "code": {
-    "branch": "fishledger/p1",
-    "commit": "936145843f51ca083c0a82bcdf1cd976db80c877",
+    "branch": "fishledger/p3-release",
+    "commit": "638e2174bae91deba0ee471b91794ceb27b3c4e6",
     "dirty": false,
     "evidence_working_tree": true
   },
   "versions": {
-    "buildId": "5bdfaedeba85",
+    "buildId": "295817eabfbd",
     "policyVersion": "fishledger-fdwe-policies-v1",
     "contractVersion": "fishledger-contracts-v2",
     "evidenceVersion": "fishledger-fishvis-v2",
@@ -152,7 +152,7 @@
     {
       "id": "ledger_default",
       "value": {
-        "snapshot_id": "ledger-72685d31",
+        "snapshot_id": "ledger-35b27f93",
         "records": 78,
         "status": {
           "accepted": 46,
@@ -247,23 +247,23 @@
       "onnx": [],
       "failures": [],
       "fcp": null,
-      "load": 146.30000000074506,
-      "domContentLoaded": 79.5,
+      "load": 141.39999999850988,
+      "domContentLoaded": 138.80000000074506,
       "resources": 9,
-      "resourceBytes": 623647,
+      "resourceBytes": 625069,
       "resourceNames": [
         "fishledger-policies.generated.js",
-        "fishledger-contracts.js",
         "fishledger-ledger.js",
+        "fishledger-contracts.js",
         "fishledger-app.js",
         "entry-manifest.json",
-        "fdwe-index.json?v=5bdfaedeba85",
+        "fdwe-index.json?v=295817eabfbd",
         "griidc-poster.jpg",
-        "2021_02_25_den_helder_1148_rgb.json?v=5bdfaedeba85",
+        "2021_02_25_den_helder_1148_rgb.json?v=295817eabfbd",
         "2021_02_25_den_helder_1148_rgb.jpg"
       ],
       "mode": "Precomputed replay",
-      "buildId": "5bdfaedeba85",
+      "buildId": "295817eabfbd",
       "allPassed": true
     },
     "cachedActions": {

@@ -1,7 +1,7 @@
 {
  "schemaVersion": "fishledger-griidc-counts-v2",
  "runId": "griidc-15-30s-5fps-count-v2",
- "generatedAt": "2026-12-12T16:40:29Z",
+ "generatedAt": "2026-12-12T16:55:35Z",
  "clip": {
   "path": "D:/fishfish/validation-data/griidc/griidc-15-30s-5fps.mp4",
   "sourceTimeRangeS": [
@@ -4580,7 +4580,7 @@
   "displayVideo": "cfba31877b15337b6f8ab5865df038a0746cd772976fb6dfecd1e93e1caae7da",
   "table": "77f80f5c4fc94bde65b43c3c484680190aecc54772070fb6ff52be85ae18320d",
   "model": "bac50ca077f3c3ad9e63d7a18748a7cd4f09cbee85cac2732a1f05c8c0f0057c",
-  "source": "33da081068149fecaef586e95c33255641ed74b489d6f1e22a51b35e2d7094b3"
+  "source": "c530dfd99bb87cffb38930e2f11d6ce23772b84ab06321c79386200e80ea9b55"
  },
  "versions": {
   "python": "3.12.10",
@@ -4588,5 +4588,5 @@
   "onnxruntime": "1.31.0",
   "numpy": "2.5.4"
  },
- "elapsedSec": 29.21
+ "elapsedSec": 28.49
 }

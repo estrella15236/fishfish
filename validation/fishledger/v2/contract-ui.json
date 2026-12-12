@@ -1,7 +1,7 @@
 {
   "schemaVersion": "fishledger-contract-ui-v2",
   "ledger": {
-    "snapshot_id": "ledger-72685d31",
+    "snapshot_id": "ledger-35b27f93",
     "records": 78,
     "status": {
       "accepted": 46,

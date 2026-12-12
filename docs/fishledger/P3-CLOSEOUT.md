@@ -1,13 +1,13 @@
 # FishLedger P3 收尾与 P4 准入（本地验收）
 
-生成：2026-12-12T16:41:40.538554+00:00
-代码：`fishledger/p1@936145843f51ca083c0a82bcdf1cd976db80c877`（dirty=False）
-构建 ID：`5bdfaedeba85`　策略：`fishledger-fdwe-policies-v1`　契约：`fishledger-contracts-v2`　证据：`fishledger-fishvis-v2`
+生成：2026-12-12T16:56:33.002648+00:00
+代码：`fishledger/p3-release@638e2174bae91deba0ee471b91794ceb27b3c4e6`（dirty=False）
+构建 ID：`295817eabfbd`　策略：`fishledger-fdwe-policies-v1`　契约：`fishledger-contracts-v2`　证据：`fishledger-fishvis-v2`
 发布：**本地验收完成，线上待 2026-12-31 发布**（`validation/fishledger/v2/release.json`）。
 
 ## 1　口径与版本
 
-- 四档 FDWE 阈值原样保留，默认 Baseline；唯一配置 `configs/fishledger-fdwe-policies.json`（SHA-256 `f7373299a4ab5aab5324f832e5166fdb925d60fd852222e362c7e408fc832bc4`）。
+- 四档 FDWE 阈值原样保留，默认 Baseline；唯一配置 `configs/fishledger-fdwe-policies.json`（SHA-256 `b0cbd770fa9b87cd76701d0dca6e9200dca8e1b6a57bbb648a98a7525d684b4b`）。
 - 部署头 `fdwe-heads.js` 用 train+val 重拟合；val 用于政策选择，因此 val 不是独立验证集。test 在 P1 已查看，本报告为**历史回放**。
 - 仓库缺少完整分位数网格和同分选择日志：保留原配置与来源，标记为选择过程证据缺口；未以 test 重新选点、改默认档或重训。
 - 版本分开记录：采集运行 `capture`、生成代码 `code`、策略 `policy`、发布 `release`；清单见 `validation/fishledger/v2/manifest.json`。
@@ -72,7 +72,7 @@
 
 ## 7　性能
 
-缓存动作 30 次：FDWE 策略切换中位 16.50 ms、FishVIS 尺度切换中位 16.40 ms、台账筛选中位 16.50 ms。 FDWE 单图全推理 14308 ms。 首屏冷启动 load 中位：旧 6199 ms vs 新 103 ms；FCP 中位：旧 3412 ms vs 新 108 ms；资源体积中位：旧 1142751 B vs 新 623434 B。 首次回放 ONNX 请求 **0**；首屏资源 623647 B / 9 个。 配对运行于 `a38e98ca` / 构建 `f8be3766ff73`；最终证据提交仅增加 per-scene policy_version 字段与文档，首屏代码和素材未变。
+缓存动作 30 次：FDWE 策略切换中位 16.50 ms、FishVIS 尺度切换中位 16.40 ms、台账筛选中位 16.50 ms。 FDWE 单图全推理 14308 ms。 首屏冷启动 load 中位：旧 6199 ms vs 新 103 ms；FCP 中位：旧 3412 ms vs 新 108 ms；资源体积中位：旧 1142751 B vs 新 623434 B。 首次回放 ONNX 请求 **0**；首屏资源 625069 B / 9 个。 配对运行于 `a38e98ca` / 构建 `f8be3766ff73`；最终证据提交仅增加 per-scene policy_version 字段与文档，首屏代码和素材未变。
 
 协议：同机、同浏览器、同视口、同源；旧工作台与新入口各 5 组冷/热配对并交替顺序；原始值、中位数、范围与失败次数写入 `validation/fishledger/v2/performance.json`。`wasm/webgpu` 只表示候选后端；首次回放 ONNX 请求为 0。原 317 ms 与 5.16 s 的计时边界不同，保留在历史记录。
 

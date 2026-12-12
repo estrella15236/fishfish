@@ -1,8 +1,8 @@
 {
   "schema_version": "fishledger-record-v2",
-  "snapshot_id": "fdwe-13dc5994",
+  "snapshot_id": "fdwe-775e9cb7",
   "run_id": "fdwe-selected-2021_02_25_den_helder_1148_rgb.png",
-  "exported_at": "2026-12-12T16:41:03.142Z",
+  "exported_at": "2026-12-12T16:56:09.252Z",
   "mode": "precomputed",
   "policy": {
     "id": "fdwe_baseline",
@@ -20,7 +20,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fdwe-selected-2021_02_25_den_helder_1148_rgb.png",
-      "snapshot_id": "fdwe-13dc5994",
+      "snapshot_id": "fdwe-775e9cb7",
       "scene": "FDWE",
       "observation_id": "ref:gt:2021_02_25_den_helder_1148_rgb:0",
       "entity_id": "gt:2021_02_25_den_helder_1148_rgb:0",
@@ -47,7 +47,7 @@
       "method_version": null,
       "model_ids": [],
       "model_hashes": [],
-      "config_sha256": "f7373299a4ab5aab5324f832e5166fdb925d60fd852222e362c7e408fc832bc4",
+      "config_sha256": "b0cbd770fa9b87cd76701d0dca6e9200dca8e1b6a57bbb648a98a7525d684b4b",
       "policy_id": "fdwe_baseline",
       "policy_version": "fishledger-fdwe-policies-v1",
       "contract_version": "fishledger-contracts-v2",
@@ -87,7 +87,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fdwe-selected-2021_02_25_den_helder_1148_rgb.png",
-      "snapshot_id": "fdwe-13dc5994",
+      "snapshot_id": "fdwe-775e9cb7",
       "scene": "FDWE",
       "observation_id": "ref:gt:2021_02_25_den_helder_1148_rgb:1",
       "entity_id": "gt:2021_02_25_den_helder_1148_rgb:1",
@@ -114,7 +114,7 @@
       "method_version": null,
       "model_ids": [],
       "model_hashes": [],
-      "config_sha256": "f7373299a4ab5aab5324f832e5166fdb925d60fd852222e362c7e408fc832bc4",
+      "config_sha256": "b0cbd770fa9b87cd76701d0dca6e9200dca8e1b6a57bbb648a98a7525d684b4b",
       "policy_id": "fdwe_baseline",
       "policy_version": "fishledger-fdwe-policies-v1",
       "contract_version": "fishledger-contracts-v2",
@@ -154,7 +154,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fdwe-selected-2021_02_25_den_helder_1148_rgb.png",
-      "snapshot_id": "fdwe-13dc5994",
+      "snapshot_id": "fdwe-775e9cb7",
       "scene": "FDWE",
       "observation_id": "ref:gt:2021_02_25_den_helder_1148_rgb:2",
       "entity_id": "gt:2021_02_25_den_helder_1148_rgb:2",
@@ -181,7 +181,7 @@
       "method_version": null,
       "model_ids": [],
       "model_hashes": [],
-      "config_sha256": "f7373299a4ab5aab5324f832e5166fdb925d60fd852222e362c7e408fc832bc4",
+      "config_sha256": "b0cbd770fa9b87cd76701d0dca6e9200dca8e1b6a57bbb648a98a7525d684b4b",
       "policy_id": "fdwe_baseline",
       "policy_version": "fishledger-fdwe-policies-v1",
       "contract_version": "fishledger-contracts-v2",
@@ -221,7 +221,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fdwe-selected-2021_02_25_den_helder_1148_rgb.png",
-      "snapshot_id": "fdwe-13dc5994",
+      "snapshot_id": "fdwe-775e9cb7",
       "scene": "FDWE",
       "observation_id": "ref:gt:2021_02_25_den_helder_1148_rgb:3",
       "entity_id": "gt:2021_02_25_den_helder_1148_rgb:3",
@@ -248,7 +248,7 @@
       "method_version": null,
       "model_ids": [],
       "model_hashes": [],
-      "config_sha256": "f7373299a4ab5aab5324f832e5166fdb925d60fd852222e362c7e408fc832bc4",
+      "config_sha256": "b0cbd770fa9b87cd76701d0dca6e9200dca8e1b6a57bbb648a98a7525d684b4b",
       "policy_id": "fdwe_baseline",
       "policy_version": "fishledger-fdwe-policies-v1",
       "contract_version": "fishledger-contracts-v2",
@@ -288,7 +288,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fdwe-selected-2021_02_25_den_helder_1148_rgb.png",
-      "snapshot_id": "fdwe-13dc5994",
+      "snapshot_id": "fdwe-775e9cb7",
       "scene": "FDWE",
       "observation_id": "ref:gt:2021_02_25_den_helder_1148_rgb:4",
       "entity_id": "gt:2021_02_25_den_helder_1148_rgb:4",
@@ -315,7 +315,7 @@
       "method_version": null,
       "model_ids": [],
       "model_hashes": [],
-      "config_sha256": "f7373299a4ab5aab5324f832e5166fdb925d60fd852222e362c7e408fc832bc4",
+      "config_sha256": "b0cbd770fa9b87cd76701d0dca6e9200dca8e1b6a57bbb648a98a7525d684b4b",
       "policy_id": "fdwe_baseline",
       "policy_version": "fishledger-fdwe-policies-v1",
       "contract_version": "fishledger-contracts-v2",
@@ -355,7 +355,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fdwe-selected-2021_02_25_den_helder_1148_rgb.png",
-      "snapshot_id": "fdwe-13dc5994",
+      "snapshot_id": "fdwe-775e9cb7",
       "scene": "FDWE",
       "observation_id": "pred:2021_02_25_den_helder_1148_rgb:0",
       "entity_id": "gt:2021_02_25_den_helder_1148_rgb:4",
@@ -390,7 +390,7 @@
         "3d5d0340cf1334cd1a8d3f1d5c4ee10cd368d7d354f513270bfac180bd094e49",
         "afa5874a267776f0a92a82c40b72784d500a5fb78c130dda3b8f0816da8abf1f"
       ],
-      "config_sha256": "f7373299a4ab5aab5324f832e5166fdb925d60fd852222e362c7e408fc832bc4",
+      "config_sha256": "b0cbd770fa9b87cd76701d0dca6e9200dca8e1b6a57bbb648a98a7525d684b4b",
       "policy_id": "fdwe_baseline",
       "policy_version": "fishledger-fdwe-policies-v1",
       "contract_version": "fishledger-contracts-v2",
@@ -466,7 +466,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fdwe-selected-2021_02_25_den_helder_1148_rgb.png",
-      "snapshot_id": "fdwe-13dc5994",
+      "snapshot_id": "fdwe-775e9cb7",
       "scene": "FDWE",
       "observation_id": "pred:2021_02_25_den_helder_1148_rgb:1",
       "entity_id": "gt:2021_02_25_den_helder_1148_rgb:3",
@@ -501,7 +501,7 @@
         "3d5d0340cf1334cd1a8d3f1d5c4ee10cd368d7d354f513270bfac180bd094e49",
         "afa5874a267776f0a92a82c40b72784d500a5fb78c130dda3b8f0816da8abf1f"
       ],
-      "config_sha256": "f7373299a4ab5aab5324f832e5166fdb925d60fd852222e362c7e408fc832bc4",
+      "config_sha256": "b0cbd770fa9b87cd76701d0dca6e9200dca8e1b6a57bbb648a98a7525d684b4b",
       "policy_id": "fdwe_baseline",
       "policy_version": "fishledger-fdwe-policies-v1",
       "contract_version": "fishledger-contracts-v2",
@@ -577,7 +577,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fdwe-selected-2021_02_25_den_helder_1148_rgb.png",
-      "snapshot_id": "fdwe-13dc5994",
+      "snapshot_id": "fdwe-775e9cb7",
       "scene": "FDWE",
       "observation_id": "pred:2021_02_25_den_helder_1148_rgb:2",
       "entity_id": "pred:2021_02_25_den_helder_1148_rgb:2",
@@ -612,7 +612,7 @@
         "3d5d0340cf1334cd1a8d3f1d5c4ee10cd368d7d354f513270bfac180bd094e49",
         "afa5874a267776f0a92a82c40b72784d500a5fb78c130dda3b8f0816da8abf1f"
       ],
-      "config_sha256": "f7373299a4ab5aab5324f832e5166fdb925d60fd852222e362c7e408fc832bc4",
+      "config_sha256": "b0cbd770fa9b87cd76701d0dca6e9200dca8e1b6a57bbb648a98a7525d684b4b",
       "policy_id": "fdwe_baseline",
       "policy_version": "fishledger-fdwe-policies-v1",
       "contract_version": "fishledger-contracts-v2",
@@ -682,7 +682,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fdwe-selected-2021_02_25_den_helder_1148_rgb.png",
-      "snapshot_id": "fdwe-13dc5994",
+      "snapshot_id": "fdwe-775e9cb7",
       "scene": "FDWE",
       "observation_id": "pred:2021_02_25_den_helder_1148_rgb:3",
       "entity_id": "pred:2021_02_25_den_helder_1148_rgb:3",
@@ -717,7 +717,7 @@
         "3d5d0340cf1334cd1a8d3f1d5c4ee10cd368d7d354f513270bfac180bd094e49",
         "afa5874a267776f0a92a82c40b72784d500a5fb78c130dda3b8f0816da8abf1f"
       ],
-      "config_sha256": "f7373299a4ab5aab5324f832e5166fdb925d60fd852222e362c7e408fc832bc4",
+      "config_sha256": "b0cbd770fa9b87cd76701d0dca6e9200dca8e1b6a57bbb648a98a7525d684b4b",
       "policy_id": "fdwe_baseline",
       "policy_version": "fishledger-fdwe-policies-v1",
       "contract_version": "fishledger-contracts-v2",
@@ -787,7 +787,7 @@
     {
       "schema_version": "fishledger-record-v2",
       "run_id": "fdwe-selected-2021_02_25_den_helder_1148_rgb.png",
-      "snapshot_id": "fdwe-13dc5994",
+      "snapshot_id": "fdwe-775e9cb7",
       "scene": "FDWE",
       "observation_id": "pred:2021_02_25_den_helder_1148_rgb:4",
       "entity_id": "pred:2021_02_25_den_helder_1148_rgb:4",
@@ -822,7 +822,7 @@
         "3d5d0340cf1334cd1a8d3f1d5c4ee10cd368d7d354f513270bfac180bd094e49",
         "afa5874a267776f0a92a82c40b72784d500a5fb78c130dda3b8f0816da8abf1f"
       ],
-      "config_sha256": "f7373299a4ab5aab5324f832e5166fdb925d60fd852222e362c7e408fc832bc4",
+      "config_sha256": "b0cbd770fa9b87cd76701d0dca6e9200dca8e1b6a57bbb648a98a7525d684b4b",
       "policy_id": "fdwe_baseline",
       "policy_version": "fishledger-fdwe-policies-v1",
       "contract_version": "fishledger-contracts-v2",

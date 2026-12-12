@@ -1,12 +1,12 @@
 {
   "schemaVersion": "fishledger-p3-summary-v2",
-  "generatedAt": "2026-12-12T16:41:40.844796+00:00",
+  "generatedAt": "2026-12-12T16:56:33.299699+00:00",
   "codeVersion": {
-    "branch": "fishledger/p1",
-    "commit": "936145843f51ca083c0a82bcdf1cd976db80c877",
+    "branch": "fishledger/p3-release",
+    "commit": "638e2174bae91deba0ee471b91794ceb27b3c4e6",
     "dirty": true
   },
-  "buildId": "5bdfaedeba85",
+  "buildId": "295817eabfbd",
   "entry": {
     "main": "index.html",
     "compat": "fishledger.html",
@@ -31,7 +31,7 @@
     "allPassed": true
   },
   "ledger": {
-    "snapshot_id": "ledger-72685d31",
+    "snapshot_id": "ledger-35b27f93",
     "records": 78,
     "status": {
       "accepted": 46,
