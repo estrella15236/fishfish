@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="data:," />
-  <title>FishFish · 上传分析工作台</title>
+  <title>FishFish · Upload analysis workbench</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -24,12 +24,12 @@
       <a href="index.html" class="w-9 h-9 rounded-lg bg-slate-900 text-white flex items-center justify-center shadow-sm shrink-0">
         <svg class="w-5 h-5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12c3.5-5 9.5-5 14 0 1.5-2 3-2.5 4-2.5-.5 2.5-.5 2.5 0 5-1 0-2.5-.5-4-2.5-4.5 5-10.5 5-14 0z"/><circle cx="7" cy="11.5" r="1" fill="currentColor"/></svg>
       </a>
-      <div><h1 class="text-base font-bold">FishFish · 上传分析</h1><p class="text-xs text-slate-500">浏览器本地推理 · 视频不离开设备</p></div>
+      <div><h1 class="text-base font-bold">FishFish · Upload analysis</h1><p class="text-xs text-slate-500">Browser-local inference · the video never leaves the device</p></div>
     </div>
     <div class="flex items-center gap-2 text-xs">
-      <span id="uw-status" class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 font-mono text-slate-600">等待文件</span>
-      <a href="index.html" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-50">← 场景工作台</a>
-      <a href="upload-classic.html" class="px-2.5 py-1.5 rounded-lg bg-slate-900 text-white hover:bg-slate-800">经典完整参数</a>
+      <span id="uw-status" class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 font-mono text-slate-600">waiting for a file</span>
+      <a href="index.html#fdwe" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-50">← Return to cached demo</a>
+      <a href="upload-classic.html" class="px-2.5 py-1.5 rounded-lg bg-slate-900 text-white hover:bg-slate-800">Classic full parameters</a>
     </div>
   </div>
 </header>
@@ -37,11 +37,11 @@
 <main class="flex-1 max-w-[1680px] w-full mx-auto p-3 sm:p-4 grid grid-cols-1 lg:grid-cols-[310px_minmax(0,1fr)_360px] gap-4 items-start">
   <aside class="bg-white rounded-xl border border-slate-200 shadow-sm p-3.5 space-y-4">
     <div>
-      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">1. 输入</h2>
+      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">1. Input · 输入</h2>
       <label class="flex flex-col items-center justify-center w-full p-4 border border-dashed border-slate-300 rounded-lg bg-slate-50/70 hover:bg-slate-100 cursor-pointer text-center">
         <svg class="w-5 h-5 text-slate-400 mb-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
-        <span class="text-xs font-medium text-slate-700">选择图片或视频</span>
-        <span class="text-[10px] text-slate-400 mt-0.5">JPG / PNG / MP4 / WebM · 本地</span>
+        <span class="text-xs font-medium text-slate-700">Choose an image or video · 选择图片或视频</span>
+        <span class="text-[10px] text-slate-400 mt-0.5">JPG / PNG / MP4 / WebM · local only</span>
         <input id="uw-file" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm" class="hidden" />
       </label>
       <div id="uw-file-badge" class="hidden mt-2 px-2.5 py-1.5 rounded-md bg-slate-100 border border-slate-200 text-[11px] font-mono text-slate-700 truncate"></div>
@@ -54,12 +54,13 @@
 
     <hr class="border-slate-100" />
     <div>
-      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">2. 尺度 / 标定</h2>
+      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">2. Scale / calibration · 尺度 / 标定</h2>
       <select id="uw-scale-mode" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs">
-        <option value="none">无参照物（不测绝对体长/体重）</option>
-        <option value="aruco">ArUco 标定卡（自动四角 + 单应）</option>
-        <option value="manual">手动两点（已知长度）</option>
+        <option value="none">No reference · 无参照物 (no absolute length or weight)</option>
+        <option value="aruco">ArUco card · automatic corners + homography</option>
+        <option value="manual">Two-point · 手动两点 (known distance)</option>
       </select>
+      <p class="text-[10px] text-slate-400 mt-2 leading-snug"><b>ArUco:</b> record the known edge length, four corners, valid homography, confirmed plane and calibration version. <b>Two-point:</b> record both points, the known distance, and confirm same plane, near-frontal view and locally uniform scale. Degenerate points, unknown scale, an unconfirmed plane or changed material clear dependent lengths and weights while detections and pixel lengths remain.</p>
       <div id="uw-aruco-box" class="mt-2 hidden">
         <label class="text-[11px] text-slate-500">标定卡实际边长（mm）</label>
         <input id="uw-marker" type="number" min="1" step="0.1" value="50" class="w-full mt-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-mono" />
@@ -76,7 +77,7 @@
 
     <hr class="border-slate-100" />
     <div>
-      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">3. 鱼种</h2>
+      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">3. Species · 鱼种</h2>
       <div id="uw-species-status" class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-[11px] text-slate-600 leading-snug">选中鱼后自动分类；低置信保留未知。</div>
       <select id="uw-species" class="mt-2 w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs">
         <option value="">未知 / 待确认（自动）</option>
@@ -99,8 +100,8 @@
         <div class="flex items-center gap-2 min-w-0"><span class="font-semibold text-slate-800 truncate" id="uw-title">未加载文件</span><span class="text-slate-300">|</span><span class="font-mono text-[11px] text-slate-500" id="uw-scale-label">—</span></div>
         <div class="flex gap-2 items-center">
           <label class="flex items-center gap-1 text-[10px] text-slate-500"><input id="uw-tiled" type="checkbox" class="rounded border-slate-300" />小目标 3×3 分块</label>
-          <button id="uw-detect" type="button" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-medium hover:bg-slate-800">分析当前帧</button>
-          <button id="uw-analyze" type="button" class="px-3 py-1.5 rounded-lg bg-sky-600 text-white text-xs font-medium hover:bg-sky-700">分析完整视频</button>
+          <button id="uw-detect" type="button" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-medium hover:bg-slate-800">Analyze frame · 分析当前帧</button>
+          <button id="uw-analyze" type="button" class="px-3 py-1.5 rounded-lg bg-sky-600 text-white text-xs font-medium hover:bg-sky-700">Analyze video · 分析完整视频</button>
           <span class="flex items-center gap-1 text-[10px] text-slate-500">区间
             <input id="uw-range-start" type="number" step="0.1" min="0" value="0" class="w-14 rounded border border-slate-200 px-1 py-0.5" />
             <span>–</span>
@@ -121,9 +122,10 @@
       </div>
     </div>
     <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-3.5">
-      <div class="flex items-center justify-between mb-2"><h3 class="text-xs font-bold text-slate-800">采样时间线</h3><span id="uw-tl-badge" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-500">—</span></div>
+      <div class="flex items-center justify-between mb-2"><h3 class="text-xs font-bold text-slate-800">Sampling timeline · 采样时间线</h3><span id="uw-tl-badge" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-500">—</span></div>
       <div id="uw-timeline" class="grid gap-1 h-10 items-end bg-slate-50 p-1.5 rounded-lg border border-slate-200/80" style="grid-template-columns:repeat(20,minmax(0,1fr));"></div>
-      <p class="text-[10px] text-slate-400 mt-1">点击柱形跳到该采样帧；蓝柱=有有效测量，琥珀=全部被拦截，红=无检测。汇总只累加有效实体，被拦截/无尺度/未识别保留待确认。</p>
+      <p class="text-[10px] text-slate-400 mt-1">Click a bar to jump to that sampled frame. Blue = valid measurement, amber = all blocked, red = no detection. The subtotal only adds valid entities; blocked, no-scale and unknown fish stay pending. This is an independent upload run and is never mixed with the cached demo counts.</p>
+      <p class="text-[10px] text-slate-500 mt-2 rounded-lg bg-amber-50 border border-amber-200 p-2">If a model fails, the failure reason is shown in the status chip above. Use <a class="underline font-semibold" href="index.html#fdwe">Return to cached demo</a> to go back to the cached evidence path; the sample source is labelled there.</p>
     </div>
   </section>
 

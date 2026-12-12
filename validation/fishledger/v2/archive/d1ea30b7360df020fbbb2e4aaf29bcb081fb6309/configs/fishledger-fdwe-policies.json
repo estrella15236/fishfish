@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "fishledger-fdwe-policies-v1",
+  "frozenAt": "2026-12-12",
+  "dataset": "FDWE",
+  "split": "val-selected; test once",
+  "selectionRule": "Grid over val quantiles of detector score, species probability, bbox edge margin and image sharpness. For each target precision (0.90/0.95/0.98) choose the point with maximum correct coverage. Thresholds are frozen before test. Occlusion labels are never used by the policy.",
+  "policies": [
+    {
+      "id": "fdwe_baseline",
+      "label": "Baseline (no extra quality gate)",
+      "targetPrecision": null,
+      "minDetectorScore": 0.25,
+      "minSpeciesProb": 0.8,
+      "minEdgeMarginPx": 0,
+      "minSharpness": 0,
+      "provenance": "deployed detector confidence 0.25 and FDWE head accept threshold 0.8"
+    },
+    {
+      "id": "fdwe_lenient",
+      "label": "Lenient (val target ~90%)",
+      "targetPrecision": 0.90,
+      "minDetectorScore": 0.55810546875,
+      "minSpeciesProb": 0.8194112541919853,
+      "minEdgeMarginPx": 0,
+      "minSharpness": 100.6315278295314,
+      "provenance": "val quantile grid; max correct coverage subject to val accepted precision >= 0.90"
+    },
+    {
+      "id": "fdwe_moderate",
+      "label": "Moderate (val target ~95%)",
+      "targetPrecision": 0.95,
+      "minDetectorScore": 0.55810546875,
+      "minSpeciesProb": 0.8194112541919853,
+      "minEdgeMarginPx": 46.75,
+      "minSharpness": 166.29692975262088,
+      "provenance": "val quantile grid; max correct coverage subject to val accepted precision >= 0.95"
+    },
+    {
+      "id": "fdwe_strict",
+      "label": "Strict (val target ~98%)",
+      "targetPrecision": 0.98,
+      "minDetectorScore": 0.55810546875,
+      "minSpeciesProb": 0.9802879512258991,
+      "minEdgeMarginPx": 251.625,
+      "minSharpness": 132.47471904864872,
+      "provenance": "val quantile grid; max correct coverage subject to val accepted precision >= 0.98"
+    }
+  ],
+  "notes": [
+    "Sharpness is Laplacian variance on the full image; edge margin is the minimum bbox distance to the image boundary in pixels.",
+    "Completeness/mask area and dataset occlusion labels are not used as automatic gate inputs.",
+    "The test split was inspected during P1 historical reporting; this P2 test execution is a frozen replay, not a fresh blinded test.",
+    "All policies require the model domain and species-domain facts; FDWE direct regression does not require an ArUco scale."
+  ]
+}

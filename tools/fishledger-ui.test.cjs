@@ -1,8 +1,16 @@
-/* FishLedger three-view UI check on the frozen evidence cache. */
+/* FishLedger end-to-end UI acceptance (10 categories + extra paths).
+ *
+ * Serves the site under /fishfish/, uses a clean Chrome context, reads real DOM,
+ * snapshots, downloads and the browser cache.  Each case records input,
+ * expected, actual and pass/fail in validation/fishledger/v2/ui-acceptance.json.
+ */
+const assert = require('node:assert/strict');
 const { spawn } = require('child_process');
 const path = require('path');
 const fs = require('fs');
 const http = require('http');
+const C = require('../fishledger-contracts.js');
+
 function loadPlaywright() {
   const c = [];
   if (process.env.PLAYWRIGHT_PATH) c.push(process.env.PLAYWRIGHT_PATH);
@@ -13,106 +21,503 @@ function loadPlaywright() {
 }
 const { chromium } = loadPlaywright();
 const root = path.resolve(__dirname, '..');
-const port = 8021, base = `http://127.0.0.1:${port}/`;
+const port = 8031;
+const base = `http://127.0.0.1:${port}/fishfish/`;
 const results = [];
-const ok = (id, pass, detail) => { results.push({ id, pass: !!pass, detail }); console.log(id, pass ? 'PASS' : 'FAIL', typeof detail === 'string' ? detail : ''); };
-const waitServer = () => new Promise((resolve, reject) => {
-  const t0 = Date.now();
-  const tick = () => http.get(base + 'fishledger.html', r => { r.resume(); resolve(); })
-    .on('error', () => Date.now() - t0 > 15000 ? reject(new Error('server timeout')) : setTimeout(tick, 250));
-  tick();
-});
-(async () => {
-  const server = spawn('python', ['-m', 'http.server', String(port), '--bind', '127.0.0.1'], { cwd: root, stdio: 'ignore' });
-  try {
-    await waitServer();
-    const browser = await chromium.launch({ channel: 'chrome', headless: true });
-    const page = await browser.newPage({ viewport: { width: 1600, height: 1000 } });
-    const errors = [];
-    page.on('pageerror', e => errors.push(e.message));
-    page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
-    page.on('response', r => { if (r.status() >= 400) errors.push('HTTP ' + r.status() + ' ' + r.url()); });
-    await page.goto(base + 'fishledger.html', { waitUntil: 'load', timeout: 120000 });
-    await page.waitForFunction(() => window.__fishledger, null, { timeout: 60000 });
-    const initial = await page.evaluate(() => ({
-      tabs: document.querySelectorAll('#tabs button').length,
-      chips: document.querySelector('#versionChips').innerText,
-      summary: document.querySelector('#fdweSummary').innerText,
-      rows: document.querySelectorAll('#fdweTable tbody tr').length,
-      refs: window.__fishledger.cache.samples[0].references.length,
-      obs: window.__fishledger.cache.samples[0].observations.length
-    }));
-    ok('U01_page_load', initial.tabs === 4 && initial.refs > 0 && initial.obs > 0, initial);
-    ok('U02_fdwe_baseline', /references/i.test(initial.summary) && initial.rows >= initial.refs, initial.summary.slice(0, 120));
+function check(id, expected, actual, pass) {
+  const row = { id, expected, actual, pass: !!pass };
+  results.push(row);
+  console.log(id, row.pass ? 'PASS' : 'FAIL', JSON.stringify({ expected, actual }).slice(0, 500));
+  return row.pass;
+}
+function section(name) { results.push({ id: name, section: true, pass: true }); }
 
-    await page.selectOption('#fdwePolicy', 'fdwe_strict');
-    await page.waitForTimeout(400);
-    const strict = await page.evaluate(() => ({
-      summary: document.querySelector('#fdweSummary').innerText,
-      accepted: window.__fishledger.fdweEvaluation().observations.filter(o => o.validityStatus === 'accepted').length,
-      refs: window.__fishledger.cache.samples[0].references.length,
-      statuses: [...document.querySelectorAll('#fdweTable tbody tr')].map(r => r.innerText).join(' ')
-    }));
-    ok('U03_fdwe_policy_recompute', /sample precision/i.test(strict.summary) && strict.refs > 0 && /rejected|accepted/.test(strict.statuses), { accepted: strict.accepted, refs: strict.refs });
-
-    await page.click('#fdweTable tbody tr');
-    await page.waitForTimeout(200);
-    const detail = await page.evaluate(() => document.querySelector('#fdweDetail').innerText);
-    ok('U04_fdwe_instance_detail', /measured|estimated|reference/.test(detail), detail.slice(0, 120));
-
-    await page.click('#tabs button[data-tab="fishvis"]');
-    await page.waitForTimeout(300);
-    const fvOn = await page.evaluate(() => ({ summary: document.querySelector('#fvSummary').innerText, rows: document.querySelectorAll('#fvTable tbody tr').length, banner: document.querySelector('#fvBanner').innerText }));
-    await page.click('#scaleToggle button[data-scale="off"]');
-    await page.waitForTimeout(300);
-    const fvOff = await page.evaluate(() => ({ summary: document.querySelector('#fvSummary').innerText, banner: document.querySelector('#fvBanner').innerText,
-      acceptedLwr: window.__fishledger.state.scale === 'off' ? 0 : null }));
-    await page.click('#scaleToggle button[data-scale="on"]');
-    await page.waitForTimeout(200);
-    const fvRestored = await page.evaluate(() => document.querySelector('#fvSummary').innerText);
-    ok('U05_fishvis_scale_contract', /scale locked|locked/i.test(fvOn.banner) && /Missing scale|invalidated/i.test(fvOff.banner) && /locked/i.test(fvRestored) && fvOn.rows === 13,
-      { on: fvOn.summary.replace(/\n/g, ' '), off: fvOff.banner.slice(0, 80) });
-
-    await page.click('#tabs button[data-tab="griidc"]');
-    await page.waitForTimeout(300);
-    const g = await page.evaluate(() => ({ summary: document.querySelector('#gSummary').innerText, rows: document.querySelectorAll('#gTable tbody tr').length, weightText: document.querySelector('#p-griidc').innerText.includes('weight') }));
-    ok('U06_griidc_detected_only', /reference inventory/i.test(g.summary) && g.rows > 10, g.summary.replace(/\n/g, ' ').slice(0, 120));
-
-    await page.click('#tabs button[data-tab="ledger"]');
-    await page.waitForTimeout(300);
-    const l = await page.evaluate(() => ({ summary: document.querySelector('#ledgerSummary').innerText, rows: document.querySelectorAll('#ledgerTable tbody tr').length,
-      hasMeasured: window.__fishledger.allLedger().some(r => r.source === 'measured'), hasLwr: window.__fishledger.allLedger().some(r => r.source === 'LWR'), hasDet: window.__fishledger.allLedger().some(r => r.source === 'detection') }));
-    ok('U07_audit_ledger', l.rows > 10 && l.hasMeasured && l.hasLwr && l.hasDet, { rows: l.rows, summary: l.summary.replace(/\n/g, ' ').slice(0, 100) });
-
-    await page.selectOption('#ledgerScene', 'FDWE');
-    await page.waitForTimeout(200);
-    const filtered = await page.evaluate(() => document.querySelectorAll('#ledgerTable tbody tr').length);
-    ok('U08_ledger_filter', filtered > 0 && filtered < l.rows, { filtered });
-
-    // Export consistency: the JSON ledger must contain the measured references and model records.
-    await page.click('#tabs button[data-tab="fdwe"]');
-    await page.selectOption('#fdwePolicy', 'fdwe_strict');
-    await page.waitForTimeout(250);
-    const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#fdweExportJson')]);
-    const dlPath = await dl.path();
-    const exported = JSON.parse(fs.readFileSync(dlPath, 'utf8'));
-    const nullRejected = exported.rows.filter(r => r.status === 'rejected' && r.effective === null).length;
-    ok('U10_export_json_consistent', exported.rows.some(r => r.source === 'measured') && exported.rows.some(r => r.source === 'regression') && nullRejected >= 0,
-      { rows: exported.rows.length, nullRejected, policy: exported.policy });
-    const [dlc] = await Promise.all([page.waitForEvent('download'), page.click('#fdweExportCsv')]);
-    const csvText = fs.readFileSync(await dlc.path(), 'utf8');
-    ok('U11_export_csv', /measured/.test(csvText) && /regression/.test(csvText) && /effective/.test(csvText), { bytes: csvText.length });
-
-    const loadMetrics = await page.evaluate(() => {
-      const n = performance.getEntriesByType('navigation')[0] || {};
-      return { domContentLoaded: n.domContentLoadedEventEnd, load: n.loadEventEnd, resources: performance.getEntriesByType('resource').length };
+/* Static server that exposes the site at /fishfish/ exactly like Pages. */
+function startServer() {
+  const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css",
+    ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg", ".webm": "video/webm",
+    ".mp4": "video/mp4", ".onnx": "application/octet-stream", ".csv": "text/csv" };
+  const server = http.createServer((req, res) => {
+    let url = decodeURIComponent((req.url || "/").split("?")[0]);
+    if (url === "/" || url === "/fishfish") { res.writeHead(302, { Location: "/fishfish/index.html" }); return res.end(); }
+    if (!url.startsWith("/fishfish/")) { res.writeHead(404); return res.end("not under /fishfish/"); }
+    const rel = url.slice("/fishfish/".length);
+    const file = path.resolve(root, rel);
+    if (!file.startsWith(root + path.sep) && file !== root) { res.writeHead(403); return res.end("forbidden"); }
+    fs.stat(file, (err, st) => {
+      if (err || !st.isFile()) { res.writeHead(404); return res.end("not found"); }
+      res.writeHead(200, { "Content-Type": types[path.extname(file).toLowerCase()] || "application/octet-stream",
+        "Cache-Control": "no-store" });
+      fs.createReadStream(file).pipe(res);
     });
-    ok('U12_cached_first_screen', loadMetrics.load < 5000, loadMetrics);
+  });
+  return new Promise((resolve, reject) => {
+    server.on("error", reject);
+    server.listen(port, "127.0.0.1", () => resolve(server));
+  });
+}
 
-    ok('U09_no_page_errors', errors.length === 0, errors.slice(0, 5));
-    const report = { schemaVersion: 'fishledger-ui-check-v1', target: base, checks: results, errors, allPassed: results.every(r => r.pass) };
-    fs.writeFileSync(path.join(root, 'validation/fishledger/ui-check.json'), JSON.stringify(report, null, 2));
+function parseCSV(text) {
+  const rows = []; let row = []; let cell = ""; let quoted = false;
+  const s = text.replace(/^﻿/, "");
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (quoted) {
+      if (ch === '"') { if (s[i + 1] === '"') { cell += '"'; i++; } else quoted = false; }
+      else cell += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ",") { row.push(cell); cell = ""; }
+    else if (ch === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
+    else if (ch !== "\r") cell += ch;
+  }
+  if (cell.length || row.length) { row.push(cell); rows.push(row); }
+  const header = rows.shift();
+  return rows.filter(r => r.length > 1).map(r => {
+    const o = {}; for (let i = 0; i < header.length; i++) o[header[i]] = r[i]; return o;
+  });
+}
+function csvValue(text) { return text === "null" ? null : (() => { try { return JSON.parse(text); } catch (e) { return text; } })(); }
+
+async function download(page, selector) {
+  const [dl] = await Promise.all([page.waitForEvent("download"), page.click(selector)]);
+  return dl.path();
+}
+async function waitFdwe(page, imageId) {
+  await page.waitForFunction(id => {
+    const s = window.__fishledger.state.scenes.fdwe;
+    return s && s.snapshot && s.sampleId === id;
+  }, imageId, { timeout: 30000 });
+}
+async function setPolicy(page, id) {
+  await page.selectOption("#fdwePolicy", id);
+  await page.waitForFunction(pid => window.__fishledger.state.scenes.fdwe.snapshot.policy.id === pid, id, { timeout: 15000 });
+}
+async function openTab(page, tab) {
+  await page.click(`#tabs button[data-tab="${tab}"]`);
+  if (tab === "fishvis") await page.waitForFunction(() => window.__fishledger.state.scenes.fishvis.snapshot, null, { timeout: 30000 });
+  if (tab === "griidc") await page.waitForFunction(() => window.__fishledger.state.scenes.griidc.snapshot, null, { timeout: 30000 });
+  if (tab === "ledger") await page.waitForFunction(() => window.__fishledger.state.ledger.snapshot, null, { timeout: 60000 });
+  await page.waitForTimeout(150);
+}
+async function fdweCounts(page) {
+  return page.evaluate(() => {
+    const ev = window.__fishledger.state.scenes.fdwe.snapshot.evaluation;
+    const preds = ev.observations.filter(o => o.evidenceSource === "regression");
+    const accepted = preds.filter(o => o.status === "accepted");
+    const K = accepted.filter(o => o.meta && o.meta.matched && o.meta.species === o.meta.trueSpecies);
+    return { accepted: accepted.length, K: K.length, mae: window.__fishledger.C.fdweMetrics(preds).weightCorrectMaeG };
+  });
+}
+async function fvCounts(page) {
+  return page.evaluate(() => {
+    const ev = window.__fishledger.state.scenes.fishvis.snapshot.evaluation.observations;
+    const c = f => ev.filter(f).length;
+    return {
+      det: c(o => o.status === "accepted" && o.evidenceSource === "detection" && o.observationType === "count"),
+      px: c(o => o.status === "accepted" && o.evidenceSource === "detection" && o.observationType === "length"),
+      tl: c(o => o.status === "accepted" && o.evidenceSource === "regression" && o.observationType === "length"),
+      lwr: c(o => o.status === "accepted" && o.evidenceSource === "LWR"),
+      entities: window.__fishledger.state.scenes.fishvis.entities.entities.length,
+      video: (() => { const v = document.querySelector("#fvVideo"); return !!v && !!v.getAttribute("src") && v.videoWidth > 0; })(),
+      canvas: (() => { const c = document.querySelector("#fvCanvas"); return !!c && c.width > 0; })()
+    };
+  });
+}
+async function ledgerState(page) {
+  return page.evaluate(() => {
+    const s = window.__fishledger.state.ledger.snapshot;
+    const by = k => { const o = {}; for (const r of s.records) o[r[k]] = (o[r[k]] || 0) + 1; return o; };
+    return { n: s.records.length, status: by("status"), scene: by("scene"), source: by("source"),
+      snapshot_id: s.snapshot_id, rows: document.querySelectorAll("#ledgerTable tbody tr").length };
+  });
+}
+async function setFilters(page, f) {
+  await page.selectOption("#ledgerScene", f.scene || "");
+  await page.selectOption("#ledgerSource", f.source || "");
+  await page.selectOption("#ledgerType", f.type || "");
+  await page.selectOption("#ledgerStatus", f.status || "");
+  await page.waitForTimeout(120);
+}
+
+(async () => {
+  const server = await startServer();
+  const browser = await chromium.launch({ channel: "chrome", headless: true });
+  const context = await browser.newContext({ viewport: { width: 1600, height: 1000 } });
+  await context.route(/^https:\/\/(cdn\.tailwindcss\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//, r => r.abort());
+  const page = await context.newPage();
+  const errors = [];
+  page.on("pageerror", e => errors.push("pageerror: " + e.message));
+  page.on("console", m => { if (m.type() === "error") errors.push("console: " + m.text()); });
+  page.on("response", r => { if (r.status() >= 400) errors.push("http " + r.status() + " " + r.url()); });
+
+  try {
+    await page.goto(base + "index.html", { waitUntil: "load", timeout: 120000 });
+    await page.waitForFunction(() => window.__fishledger && window.__fishledger.state.scenes.fdwe.snapshot, null, { timeout: 60000 });
+
+    /* ---------------------------------------------------------------- 01 撤销 */
+    section("01 撤销 · scale off");
+    await openTab(page, "fishvis");
+    await page.click('#scaleToggle button[data-scale="off"]');
+    await page.waitForTimeout(250);
+    let fv = await fvCounts(page);
+    check("01_scale_off_counts", { det: 13, px: 13, tl: 0, lwr: 0 }, { det: fv.det, px: fv.px, tl: fv.tl, lwr: fv.lwr },
+      fv.det === 13 && fv.px === 13 && fv.tl === 0 && fv.lwr === 0);
+    check("01_video_and_boxes_retained", { entities: 13, video: true, canvas: true }, { entities: fv.entities, video: fv.video, canvas: fv.canvas },
+      fv.entities === 13 && fv.video && fv.canvas);
+    const weightText = await page.evaluate(() => {
+      const ev = window.__fishledger.state.scenes.fishvis.snapshot.evaluation.observations.filter(o => o.evidenceSource === "LWR");
+      return { allNull: ev.every(o => o.effectiveValue === null), reasons: ev.every(o => (o.reasons || []).length > 0) };
+    });
+    check("01_weight_summary_empty", { allNull: true, reasons: true }, weightText, weightText.allNull && weightText.reasons);
+
+    /* ---------------------------------------------------------------- 02 恢复 */
+    section("02 恢复 · three toggle rounds");
+    await page.click('#scaleToggle button[data-scale="on"]');
+    await page.waitForTimeout(150);
+    const before = await page.evaluate(() => {
+      const ev = window.__fishledger.state.scenes.fishvis.snapshot.evaluation.observations;
+      const m = {};
+      for (const o of ev) if (o.evidenceSource === "LWR" || (o.observationType === "length" && o.unit === "mm"))
+        m[o.id] = [o.status, o.effectiveValue, (o.reasons || []).map(x => x.code)];
+      return m;
+    });
+    for (let i = 0; i < 3; i++) {
+      await page.click('#scaleToggle button[data-scale="off"]'); await page.waitForTimeout(80);
+      await page.click('#scaleToggle button[data-scale="on"]'); await page.waitForTimeout(80);
+    }
+    const after = await page.evaluate(() => {
+      const ev = window.__fishledger.state.scenes.fishvis.snapshot.evaluation.observations;
+      const m = {};
+      for (const o of ev) if (o.evidenceSource === "LWR" || (o.observationType === "length" && o.unit === "mm"))
+        m[o.id] = [o.status, o.effectiveValue, (o.reasons || []).map(x => x.code)];
+      return m;
+    });
+    fv = await fvCounts(page);
+    check("02_restore_counts", { tl: 13, lwr: 8 }, { tl: fv.tl, lwr: fv.lwr }, fv.tl === 13 && fv.lwr === 8);
+    check("02_restore_identical", before, after, JSON.stringify(before) === JSON.stringify(after));
+
+    /* ---------------------------------------------------------------- 03 物种 */
+    section("03 物种 · revoke #21 species");
+    const sp = await page.evaluate(() => {
+      const s = window.__fishledger.state.scenes.fishvis;
+      const e = s.entities.entities.find(x => x.objectId === "21");
+      e.speciesAccepted = false;
+      window.__fishledger.rebuildFishvis();
+      const ev = s.snapshot.evaluation.observations;
+      const count = (f) => ev.filter(f).length;
+      const revoked = { tl: count(o => o.status === "accepted" && o.observationType === "length" && o.unit === "mm"),
+        lwr: count(o => o.status === "accepted" && o.evidenceSource === "LWR") };
+      e.speciesAccepted = true;
+      window.__fishledger.rebuildFishvis();
+      const ev2 = s.snapshot.evaluation.observations;
+      const restored = ev2.filter(o => o.status === "accepted" && o.evidenceSource === "LWR").length;
+      const bad = s.entities.entities.filter(x => ["26", "35"].includes(x.objectId)).map(x => [x.objectId, x.speciesAccepted, x.reasons]);
+      const ranged = s.entities.entities.filter(x => ["25", "28", "31"].includes(x.objectId)).map(x => [x.objectId, x.inRange]);
+      return { revoked, restored, bad, ranged };
+    });
+    check("03_species_revoke", { tl: 13, lwr: 7 }, sp.revoked, sp.revoked.tl === 13 && sp.revoked.lwr === 7);
+    check("03_species_restore", 8, sp.restored, sp.restored === 8);
+    check("03_species_26_35", true, sp.bad, sp.bad.length === 2 && sp.bad.every(x => x[1] === false && Array.isArray(x[2])));
+    check("03_range_25_28_31", true, sp.ranged, sp.ranged.length === 3 && sp.ranged.every(x => x[1] === false));
+
+    /* ---------------------------------------------------------------- 04 策略 */
+    section("04 策略 · 1148 and 1471");
+    await openTab(page, "fdwe");
+    await page.selectOption("#fdweSample", "2021_02_25_den_helder_1148_rgb.png");
+    await waitFdwe(page, "2021_02_25_den_helder_1148_rgb.png");
+    const seq = {};
+    for (const pid of ["fdwe_baseline", "fdwe_strict", "fdwe_baseline"]) {
+      await setPolicy(page, pid);
+      seq[pid + ":" + Object.keys(seq).length] = await fdweCounts(page);
+    }
+    const vals = Object.values(seq);
+    check("04_1148_A_5_0_5", [5, 0, 5], vals.map(v => v.accepted), JSON.stringify(vals.map(v => v.accepted)) === "[5,0,5]");
+    check("04_1148_K_2_0_2", [2, 0, 2], vals.map(v => v.K), JSON.stringify(vals.map(v => v.K)) === "[2,0,2]");
+    check("04_1148_K0_mae_null", null, vals[1].mae, vals[1].mae === null);
+    await page.selectOption("#fdweSample", "2021_04_01_wageningen_1471_rgb.png");
+    await waitFdwe(page, "2021_04_01_wageningen_1471_rgb.png");
+    const p1471 = {};
+    for (const pid of ["fdwe_baseline", "fdwe_lenient", "fdwe_moderate", "fdwe_strict"]) {
+      await setPolicy(page, pid);
+      p1471[pid] = (await fdweCounts(page)).accepted;
+    }
+    check("04_1471_3_2_0_2", [3, 2, 0, 2], Object.values(p1471), JSON.stringify(Object.values(p1471)) === "[3,2,0,2]");
+
+    /* ---------------------------------------------------------------- 05 实称 */
+    section("05 实称 · 5 measured references");
+    await page.selectOption("#fdweSample", "2021_02_25_den_helder_1148_rgb.png");
+    await waitFdwe(page, "2021_02_25_den_helder_1148_rgb.png");
+    const measured = {};
+    for (const pid of ["fdwe_baseline", "fdwe_strict", "fdwe_baseline"]) {
+      await setPolicy(page, pid);
+      measured[pid + ":" + Object.keys(measured).length] = await page.evaluate(() => {
+        const ev = window.__fishledger.state.scenes.fdwe.snapshot.evaluation.observations.filter(o => o.evidenceSource === "measured");
+        return ev.map(o => [o.id, o.effectiveValue, o.unit, o.evidenceSource]).sort();
+      });
+    }
+    const mvals = Object.values(measured);
+    check("05_measured_5", 5, mvals[0].length, mvals.every(x => x.length === 5));
+    check("05_measured_identical", mvals[0], mvals[2], JSON.stringify(mvals[0]) === JSON.stringify(mvals[2]));
+    const missed = await page.evaluate(() => {
+      const s = window.__fishledger.state.scenes.fdwe;
+      const preds = s.snapshot.evaluation.observations.filter(o => o.evidenceSource === "regression");
+      return s.sample.references.filter(r => !preds.some(p => p.entityId === r.entityId)).length;
+    });
+    check("05_three_missed", 3, missed, missed === 3);
+    const jp = await download(page, "#fdweExportJson");
+    const cp = await download(page, "#fdweExportCsv");
+    const jd = JSON.parse(fs.readFileSync(jp, "utf8"));
+    const cd = parseCSV(fs.readFileSync(cp, "utf8"));
+    const jMeasured = jd.records.filter(r => r.source === "measured");
+    const cMeasured = cd.filter(r => r.source === "measured");
+    check("05_download_measured", 5, { json: jMeasured.length, csv: cMeasured.length }, jMeasured.length === 5 && cMeasured.length === 5);
+    check("05_download_values_match", jMeasured.map(r => r.value).sort(), cMeasured.map(r => csvValue(r.value)).sort(),
+      JSON.stringify(jMeasured.map(r => r.value).sort()) === JSON.stringify(cMeasured.map(r => csvValue(r.value)).sort()));
+
+    /* ---------------------------------------------------------------- 06 去重 */
+    section("06 去重 · GRIIDC frames");
+    await openTab(page, "griidc");
+    const g = await page.evaluate(() => {
+      const s = window.__fishledger.state.scenes.griidc;
+      const ev = s.snapshot.evaluation.observations;
+      const frames = ev.filter(o => !o.uniqueCount);
+      const obs = window.__fishledger.griidcObservations();
+      // Simulate the same run being computed twice: every record repeats.
+      const dup = obs.map(o => Object.assign({}, o));
+      const snap = window.__fishledger.L.makeSnapshot({
+        scene: "GRIIDC", run_id: "dup-test", mode: "cached", policy: "count_only",
+        observations: [...obs, ...dup],
+        ctx: { dataset: "GRIIDC", dataset_version: "x", dataset_doi: "x", mode: "cached",
+          policy_version: "x", config_sha256: null, model_ids: [], model_hashes: [],
+          asset_id: "x", asset_sha256: null, display_asset_sha256: null }
+      });
+      const dedup = snap.evaluation.observations.filter(o => o.status === "accepted" && !o.uniqueCount).length;
+      return { accepted: frames.filter(o => o.status === "accepted").length,
+        median: s.counts.stats.median, unique: ev.find(o => o.uniqueCount).status,
+        uniqueReasons: ev.find(o => o.uniqueCount).reasons.map(x => x.code), dedup };
+    });
+    check("06_15_frame_counts", { accepted: 15, median: 12 }, { accepted: g.accepted, median: g.median }, g.accepted === 15 && g.median === 12);
+    check("06_duplicate_same_frame", 15, g.dedup, g.dedup === 15);
+    check("06_unique_rejected", { status: "rejected", reasons: ["identity_unresolved"] }, { status: g.unique, reasons: g.uniqueReasons },
+      g.unique === "rejected" && g.uniqueReasons.includes("identity_unresolved"));
+
+    /* ---------------------------------------------------------------- 07 空值 */
+    section("07 空值 · 32 rejected");
+    await openTab(page, "fdwe");
+    await page.selectOption("#fdweSample", "2021_02_25_den_helder_1148_rgb.png");
+    await waitFdwe(page, "2021_02_25_den_helder_1148_rgb.png");
+    await setPolicy(page, "fdwe_strict");
+    await openTab(page, "fishvis");
+    await page.click('#scaleToggle button[data-scale="off"]');
+    await page.waitForTimeout(150);
+    await openTab(page, "ledger");
+    const led = await ledgerState(page);
+    check("07_78_32", { n: 78, rejected: 32 }, { n: led.n, rejected: led.status.rejected }, led.n === 78 && led.status.rejected === 32);
+    const nullChecks = await page.evaluate(() => {
+      const recs = window.__fishledger.state.ledger.snapshot.records.filter(r => r.status === "rejected");
+      return {
+        n: recs.length,
+        nullValues: recs.every(r => r.value === null),
+        reasons: recs.every(r => Array.isArray(r.reasons) && r.reasons.length > 0),
+        griidcNoRef: recs.filter(r => r.scene === "GRIIDC").every(r => r.reference_value === null && r.reference_provenance === null),
+        fdweNoCal: recs.filter(r => r.scene === "FDWE").every(r => r.calibration_id === null),
+        fishvisCal: recs.filter(r => r.scene === "FishVIS").every(r => r.calibration_id != null)
+      };
+    });
+    check("07_rejected_nulls", true, nullChecks, nullChecks.n === 32 && nullChecks.nullValues && nullChecks.reasons &&
+      nullChecks.griidcNoRef && nullChecks.fdweNoCal && nullChecks.fishvisCal);
+    const jp7 = await download(page, "#ledgerJson");
+    const cp7 = await download(page, "#ledgerCsv");
+    const j7 = JSON.parse(fs.readFileSync(jp7, "utf8"));
+    const c7 = parseCSV(fs.readFileSync(cp7, "utf8"));
+    const jr = j7.records.filter(r => r.status === "rejected");
+    const cr = c7.filter(r => r.status === "rejected");
+    check("07_json_csv_rejected", 32, { json: jr.length, csv: cr.length }, jr.length === 32 && cr.length === 32);
+    check("07_csv_null_literal", true, cr.every(r => r.value === "null" && r.reasons !== "[]"),
+      cr.every(r => r.value === "null" && r.reasons !== "[]"));
+
+    /* ---------------------------------------------------------------- 08 隔离 */
+    section("08 隔离 · per-scene state");
+    await openTab(page, "fdwe");
+    await page.selectOption("#fdweSample", "2021_04_01_wageningen_1471_rgb.png");
+    await waitFdwe(page, "2021_04_01_wageningen_1471_rgb.png");
+    await setPolicy(page, "fdwe_strict");
+    await openTab(page, "fishvis"); await page.click('#scaleToggle button[data-scale="off"]');
+    await openTab(page, "griidc"); await page.selectOption("#gFrame", "3");
+    await openTab(page, "ledger");
+    await openTab(page, "fdwe");
+    const iso = await page.evaluate(() => {
+      const s = window.__fishledger.state;
+      return { sample: s.scenes.fdwe.sampleId, policy: s.scenes.fdwe.policy,
+        scale: s.scenes.fishvis.scale, frame: s.scenes.griidc.frame,
+        griidcTypes: [...new Set(s.ledger.snapshot.records.filter(r => r.scene === "GRIIDC").map(r => r.type))],
+        fishvisWeights: s.ledger.snapshot.records.filter(r => r.scene === "FishVIS" && r.type === "weight").length };
+    });
+    check("08_state_retained", { sample: "2021_04_01_wageningen_1471_rgb.png", policy: "fdwe_strict", scale: "off", frame: 3 },
+      { sample: iso.sample, policy: iso.policy, scale: iso.scale, frame: iso.frame },
+      iso.sample === "2021_04_01_wageningen_1471_rgb.png" && iso.policy === "fdwe_strict" && iso.scale === "off" && iso.frame === 3);
+    check("08_griidc_no_length_weight", ["count"], iso.griidcTypes, iso.griidcTypes.length === 1 && iso.griidcTypes[0] === "count");
+    check("08_fishvis_weights_retained", 13, iso.fishvisWeights, iso.fishvisWeights === 13);
+    await page.click("#resetDemo");
+    await page.waitForTimeout(500);
+    const reset = await page.evaluate(() => {
+      const s = window.__fishledger.state;
+      return { sample: s.scenes.fdwe.sampleId, policy: s.scenes.fdwe.policy, scale: s.scenes.fishvis.scale,
+        frame: s.scenes.griidc.frame, mode: document.querySelector("#modeBadge").innerText };
+    });
+    check("08_reset_defaults", { sample: "2021_02_25_den_helder_1148_rgb.png", policy: "fdwe_baseline", scale: "on", frame: 0, mode: "Precomputed replay" },
+      reset, reset.sample === "2021_02_25_den_helder_1148_rgb.png" && reset.policy === "fdwe_baseline" && reset.scale === "on" && reset.frame === 0 && reset.mode === "Precomputed replay");
+
+    // Unknown upload -> general, not an inherited sample contract.
+    const up = await context.newPage();
+    const upErrors = [];
+    up.on("pageerror", e => upErrors.push(e.message));
+    await up.goto(base + "upload.html", { waitUntil: "domcontentloaded", timeout: 120000 });
+    await up.waitForFunction(() => window.FishUploadWorkbench, null, { timeout: 60000 });
+    await up.setInputFiles("#uw-file", path.join(root, "assets/fdwe/test-samples/2021_02_25_den_helder_1006_rgb.jpg"));
+    await up.waitForFunction(() => { const S = window.FishUploadWorkbench.state(); return S && S.capture; }, null, { timeout: 60000 });
+    const cap = await up.evaluate(() => ({ capture: window.FishUploadWorkbench.state().capture, domain: document.querySelector("#uw-domain").value, scale: window.FishUploadWorkbench.state().scale }));
+    check("08_unknown_upload_general", { matched: false, domain: "general", scale: null }, { matched: cap.capture.matched, domain: cap.domain, scale: cap.scale },
+      cap.capture.matched === false && cap.domain === "general" && cap.scale == null && /unbound/.test(cap.capture.source));
+    await up.close();
+
+    /* ---------------------------------------------------------------- 09 一致 */
+    section("09 一致 · filters and downloads");
+    await openTab(page, "fdwe");
+    await page.selectOption("#fdweSample", "2021_02_25_den_helder_1148_rgb.png"); await waitFdwe(page, "2021_02_25_den_helder_1148_rgb.png");
+    await setPolicy(page, "fdwe_strict");
+    await openTab(page, "fishvis"); await page.click('#scaleToggle button[data-scale="off"]');
+    await openTab(page, "ledger");
+    const snapIdBefore = (await ledgerState(page)).snapshot_id;
+    const cases = [
+      { name: "all", f: {}, n: 78 },
+      { name: "FishVIS", f: { scene: "FishVIS" }, n: 52 },
+      { name: "FishVIS+LWR", f: { scene: "FishVIS", source: "LWR" }, n: 13 },
+      { name: "empty", f: { scene: "FDWE", source: "LWR" }, n: 0 }
+    ];
+    for (const cse of cases) {
+      await setFilters(page, cse.f);
+      const vis = await page.evaluate(f => window.__fishledger.visibleRows(f), cse.f);
+      const domRows = await page.evaluate(() => [...document.querySelectorAll("#ledgerTable tbody tr")].map(tr => [tr.dataset.obs, tr.dataset.status]));
+      const jp9 = await download(page, "#ledgerJson");
+      const cp9 = await download(page, "#ledgerCsv");
+      const j9 = JSON.parse(fs.readFileSync(jp9, "utf8"));
+      const c9 = parseCSV(fs.readFileSync(cp9, "utf8"));
+      const domIds = domRows.map(r => r[0]).sort();
+      const visIds = vis.map(r => r.scene + "|" + r.observation_id).sort();
+      check(`09_${cse.name}_count`, cse.n, { dom: domRows.length, json: j9.records.length, csv: c9.length },
+        domRows.length === cse.n && j9.records.length === cse.n && c9.length === cse.n);
+      check(`09_${cse.name}_ids`, true, { dom: domIds.length, vis: visIds.length },
+        JSON.stringify(domIds) === JSON.stringify(visIds) && JSON.stringify(j9.records.map(r => r.scene + "|" + r.observation_id).sort()) === JSON.stringify(visIds));
+      check(`09_${cse.name}_json_csv`, true, { json: j9.records.length, csv: c9.length }, j9.records.length === c9.length);
+    }
+    const snapIdAfter = (await ledgerState(page)).snapshot_id;
+    check("09_snapshot_stable", snapIdBefore, snapIdAfter, snapIdBefore === snapIdAfter);
+    await setFilters(page, {});
+    const lwrNull = await page.evaluate(() => {
+      const rows = window.__fishledger.state.ledger.snapshot.records.filter(r => r.scene === "FishVIS" && r.source === "LWR");
+      return { n: rows.length, allNull: rows.every(r => r.value === null), reasons: rows.every(r => r.reasons.length > 0) };
+    });
+    check("09_lwr_13_null", { n: 13, allNull: true, reasons: true }, lwrNull, lwrNull.n === 13 && lwrNull.allNull && lwrNull.reasons);
+
+    /* ---------------------------------------------------------------- 10 对等 */
+    section("10 对等 · offline vs browser");
+    await openTab(page, "fdwe");
+    const cache = JSON.parse(fs.readFileSync(path.join(root, "validation/fishledger/fdwe-browser-cache.json"), "utf8"));
+    const full = JSON.parse(fs.readFileSync(path.join(root, "validation/fishledger/fdwe-observations-test.json"), "utf8"));
+    const fullById = new Map(full.observations.map(o => [o.id, o]));
+    let predTotal = 0, boxMissing = 0, sameIds = 0;
+    const offline = {};
+    for (const sample of cache.samples) {
+      predTotal += sample.observations.length;
+      for (const o of sample.observations) {
+        boxMissing += (o.meta && Array.isArray(o.meta.box)) ? 0 : 1;
+        const f = fullById.get(o.id);
+        if (f && JSON.stringify(f.meta.box) === JSON.stringify(o.meta.box) && Math.abs(f.facts.detectorScore - o.facts.detectorScore) < 1e-12) sameIds++;
+      }
+      offline[sample.imageId] = {};
+      for (const pid of ["fdwe_baseline", "fdwe_lenient", "fdwe_moderate", "fdwe_strict"]) {
+        const r = C.evaluateContracts([...sample.references, ...sample.observations], pid);
+        offline[sample.imageId][pid] = Object.fromEntries(r.observations
+          .filter(o => o.evidenceSource === "regression")
+          .map(o => [o.id, [o.status, o.effectiveValue, (o.reasons || []).map(x => x.code).join("|")]]));
+      }
+    }
+    check("10_35_predictions_boxes", { total: 35, missing: 0, sameIds: 35 }, { total: predTotal, missing: boxMissing, sameIds },
+      predTotal === 35 && boxMissing === 0 && sameIds === 35);
+    let browserParity = 0, browserTotal = 0;
+    for (const sample of cache.samples) {
+      await page.selectOption("#fdweSample", sample.imageId);
+      await waitFdwe(page, sample.imageId);
+      for (const pid of ["fdwe_baseline", "fdwe_lenient", "fdwe_moderate", "fdwe_strict"]) {
+        await setPolicy(page, pid);
+        const got = await page.evaluate(() => {
+          const ev = window.__fishledger.state.scenes.fdwe.snapshot.evaluation.observations.filter(o => o.evidenceSource === "regression");
+          return Object.fromEntries(ev.map(o => [o.id, [o.status, o.effectiveValue, (o.reasons || []).map(x => x.code).join("|")]]));
+        });
+        for (const id of Object.keys(offline[sample.imageId][pid])) {
+          browserTotal++;
+          const a = JSON.stringify(got[id]), b = JSON.stringify(offline[sample.imageId][pid][id]);
+          if (a === b) browserParity++;
+        }
+      }
+    }
+    check("10_browser_offline_parity", browserTotal, browserParity, browserParity === browserTotal && browserTotal === 140);
+    const fvParity = (() => {
+      const cfg = JSON.parse(fs.readFileSync(path.join(root, "configs/fishledger-fishvis-v2.json"), "utf8"));
+      const fvc = JSON.parse(fs.readFileSync(path.join(root, "validation/fishledger/v2/fishvis-entities.json"), "utf8"));
+      let tlOk = 0, wOk = 0;
+      for (const e of fvc.entities) {
+        if (Math.abs(e.lengthMm - e.pxLength * cfg.lengthModel.mmPerFeretPx) < 1e-9) tlOk++;
+        const w = e.formula.a * Math.pow(e.lengthMm / 10, e.formula.b);
+        if (e.weightG == null || Math.abs(w - e.weightG) < 1e-6) wOk++;
+      }
+      return { tlOk, wOk, n: fvc.entities.length };
+    })();
+    check("10_fishvis_px_recompute", { tlOk: 13, wOk: 13, n: 13 }, fvParity, fvParity.tlOk === 13 && fvParity.wOk === 13);
+    const gParity = (() => {
+      const gc = JSON.parse(fs.readFileSync(path.join(root, "validation/fishledger/v2/griidc-counts-v2.json"), "utf8"));
+      return gc.frames.every(f => f.boxes.length === f.count && f.trackIds.length === f.count);
+    })();
+    check("10_griidc_boxes_reaggregate", true, gParity, gParity);
+
+    /* ---------------------------------------------------------------- extra */
+    section("extra · old URL, archive, rapid switching");
+    const old = await context.newPage();
+    await old.goto(base + "fishledger.html?from=old#fdwe", { waitUntil: "domcontentloaded", timeout: 60000 });
+    await old.waitForFunction(() => /index\.html/.test(location.pathname) && location.search === "?from=old" && location.hash === "#fdwe", null, { timeout: 30000 });
+    await old.waitForFunction(() => window.__fishledger && window.__fishledger.state.scenes.fdwe.snapshot, null, { timeout: 60000 });
+    check("X_old_url_preserved", true, await old.evaluate(() => ({ path: location.pathname, search: location.search, hash: location.hash })),
+      await old.evaluate(() => /index\.html/.test(location.pathname) && location.search === "?from=old" && location.hash === "#fdwe"));
+    await old.close();
+    const links = await page.evaluate(async () => {
+      const r = await fetch("archive/index.html"); const t = await r.text();
+      return { ok: r.ok, hasLegacy: t.includes("../legacy-workbench.html"), hasUpload: t.includes("../upload.html"), hasPhase2: t.includes("../phase2-demo.html") };
+    });
+    check("X_archive_links", { ok: true, hasLegacy: true, hasUpload: true, hasPhase2: true }, links,
+      links.ok && links.hasLegacy && links.hasUpload && links.hasPhase2);
+    const rapid = [];
+    for (const tab of ["fishvis", "griidc", "ledger", "fdwe", "fishvis", "griidc"]) {
+      await page.click(`#tabs button[data-tab="${tab}"]`);
+      rapid.push(tab);
+    }
+    await page.waitForTimeout(600);
+    check("X_rapid_switch", true, { tabs: rapid, errors: errors.length }, errors.length === 0);
+
+    check("X_no_page_errors", 0, errors.length, errors.length === 0);
+  } catch (e) {
+    check("X_fatal", "no exception", e.message, false);
+    console.error(e);
+  } finally {
+    const passed = results.filter(r => !r.section && r.pass).length;
+    const total = results.filter(r => !r.section).length;
+    const report = { schemaVersion: "fishledger-ui-acceptance-v2", target: base, checks: results,
+      passed, total, allPassed: passed === total, errors };
+    fs.mkdirSync(path.join(root, "validation/fishledger/v2"), { recursive: true });
+    fs.writeFileSync(path.join(root, "validation/fishledger/v2/ui-acceptance.json"), JSON.stringify(report, null, 2));
+    console.log(JSON.stringify({ passed, total, allPassed: report.allPassed, errors: errors.slice(0, 5) }, null, 1));
     await browser.close();
+    server.close();
     process.exit(report.allPassed ? 0 : 1);
-  } finally { server.kill(); }
+  }
 })().catch(e => { console.error(e); process.exit(2); });

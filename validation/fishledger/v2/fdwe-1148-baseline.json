@@ -1,0 +1,893 @@
+{
+  "schema_version": "fishledger-record-v2",
+  "snapshot_id": "fdwe-3841097b",
+  "run_id": "fdwe-selected-2021_02_25_den_helder_1148_rgb.png",
+  "exported_at": "2026-12-12T16:17:11.679Z",
+  "mode": "precomputed",
+  "policy": {
+    "id": "fdwe_baseline",
+    "name": "Baseline (no extra quality gate)",
+    "family": "FDWE",
+    "targetPrecision": null
+  },
+  "policy_version": "fishledger-fdwe-policies-v1",
+  "contract_version": "fishledger-contracts-v2",
+  "filters": {},
+  "status_counts": {
+    "accepted": 10
+  },
+  "records": [
+    {
+      "schema_version": "fishledger-record-v2",
+      "run_id": "fdwe-selected-2021_02_25_den_helder_1148_rgb.png",
+      "snapshot_id": "fdwe-3841097b",
+      "scene": "FDWE",
+      "observation_id": "ref:gt:2021_02_25_den_helder_1148_rgb:0",
+      "entity_id": "gt:2021_02_25_den_helder_1148_rgb:0",
+      "reference_id": "gt:2021_02_25_den_helder_1148_rgb:0",
+      "frame_index": null,
+      "time_s": null,
+      "track_ids": [],
+      "dataset": "FDWE",
+      "dataset_version": "FDWE v3",
+      "dataset_doi": "10.4121/a6d5a40e-0358-47cf-9ec1-335df0e4a3c3",
+      "split": "test",
+      "asset_id": "images/test/2021_02_25_den_helder_1148_rgb.png",
+      "asset_sha256": "ee0a18604d5dd6b4bb98716f8c824e5dd19499c33b9f919334c108e1bce0c98b",
+      "display_asset_sha256": "8ab06147a77902082fd282483e0887e8ed9473f9428ebaadacf7eac6b0729f37",
+      "bbox": [
+        487.0003200000001,
+        2.999679999999998,
+        858.0006400000001,
+        355.99936
+      ],
+      "evidence_ref": null,
+      "mode": "precomputed",
+      "method": null,
+      "method_version": null,
+      "model_ids": [],
+      "model_hashes": [],
+      "config_sha256": "f7373299a4ab5aab5324f832e5166fdb925d60fd852222e362c7e408fc832bc4",
+      "policy_id": "fdwe_baseline",
+      "policy_version": "fishledger-fdwe-policies-v1",
+      "contract_version": "fishledger-contracts-v2",
+      "calibration_id": null,
+      "depends_on": [],
+      "type": "weight",
+      "source": "measured",
+      "status": "accepted",
+      "value": 135,
+      "unit": "g",
+      "checks": [
+        {
+          "key": "referencePresent",
+          "ok": true
+        },
+        {
+          "key": "linkValid",
+          "ok": true
+        },
+        {
+          "key": "value",
+          "ok": true,
+          "value": 135
+        }
+      ],
+      "reasons": [],
+      "reference_value": 135,
+      "reference_unit": "g",
+      "reference_provenance": {
+        "split": "test",
+        "file": "labels/test/2021_02_25_den_helder_1148_rgb.txt",
+        "line": 0,
+        "raw": "0 0.525391 0.140234 0.289844 0.275781 0.135 01_30",
+        "conversion": "weight kg -> g (x1000)"
+      }
+    },
+    {
+      "schema_version": "fishledger-record-v2",
+      "run_id": "fdwe-selected-2021_02_25_den_helder_1148_rgb.png",
+      "snapshot_id": "fdwe-3841097b",
+      "scene": "FDWE",
+      "observation_id": "ref:gt:2021_02_25_den_helder_1148_rgb:1",
+      "entity_id": "gt:2021_02_25_den_helder_1148_rgb:1",
+      "reference_id": "gt:2021_02_25_den_helder_1148_rgb:1",
+      "frame_index": null,
+      "time_s": null,
+      "track_ids": [],
+      "dataset": "FDWE",
+      "dataset_version": "FDWE v3",
+      "dataset_doi": "10.4121/a6d5a40e-0358-47cf-9ec1-335df0e4a3c3",
+      "split": "test",
+      "asset_id": "images/test/2021_02_25_den_helder_1148_rgb.png",
+      "asset_sha256": "ee0a18604d5dd6b4bb98716f8c824e5dd19499c33b9f919334c108e1bce0c98b",
+      "display_asset_sha256": "8ab06147a77902082fd282483e0887e8ed9473f9428ebaadacf7eac6b0729f37",
+      "bbox": [
+        396,
+        200.99968,
+        872.9996800000001,
+        362.99904
+      ],
+      "evidence_ref": null,
+      "mode": "precomputed",
+      "method": null,
+      "method_version": null,
+      "model_ids": [],
+      "model_hashes": [],
+      "config_sha256": "f7373299a4ab5aab5324f832e5166fdb925d60fd852222e362c7e408fc832bc4",
+      "policy_id": "fdwe_baseline",
+      "policy_version": "fishledger-fdwe-policies-v1",
+      "contract_version": "fishledger-contracts-v2",
+      "calibration_id": null,
+      "depends_on": [],
+      "type": "weight",
+      "source": "measured",
+      "status": "accepted",
+      "value": 129,
+      "unit": "g",
+      "checks": [
+        {
+          "key": "referencePresent",
+          "ok": true
+        },
+        {
+          "key": "linkValid",
+          "ok": true
+        },
+        {
+          "key": "value",
+          "ok": true,
+          "value": 129
+        }
+      ],
+      "reasons": [],
+      "reference_value": 129,
+      "reference_unit": "g",
+      "reference_provenance": {
+        "split": "test",
+        "file": "labels/test/2021_02_25_den_helder_1148_rgb.txt",
+        "line": 1,
+        "raw": "0 0.495703 0.220312 0.372656 0.126562 0.129 31_60",
+        "conversion": "weight kg -> g (x1000)"
+      }
+    },
+    {
+      "schema_version": "fishledger-record-v2",
+      "run_id": "fdwe-selected-2021_02_25_den_helder_1148_rgb.png",
+      "snapshot_id": "fdwe-3841097b",
+      "scene": "FDWE",
+      "observation_id": "ref:gt:2021_02_25_den_helder_1148_rgb:2",
+      "entity_id": "gt:2021_02_25_den_helder_1148_rgb:2",
+      "reference_id": "gt:2021_02_25_den_helder_1148_rgb:2",
+      "frame_index": null,
+      "time_s": null,
+      "track_ids": [],
+      "dataset": "FDWE",
+      "dataset_version": "FDWE v3",
+      "dataset_doi": "10.4121/a6d5a40e-0358-47cf-9ec1-335df0e4a3c3",
+      "split": "test",
+      "asset_id": "images/test/2021_02_25_den_helder_1148_rgb.png",
+      "asset_sha256": "ee0a18604d5dd6b4bb98716f8c824e5dd19499c33b9f919334c108e1bce0c98b",
+      "display_asset_sha256": "8ab06147a77902082fd282483e0887e8ed9473f9428ebaadacf7eac6b0729f37",
+      "bbox": [
+        538,
+        165.99936,
+        786.99968,
+        568.99968
+      ],
+      "evidence_ref": null,
+      "mode": "precomputed",
+      "method": null,
+      "method_version": null,
+      "model_ids": [],
+      "model_hashes": [],
+      "config_sha256": "f7373299a4ab5aab5324f832e5166fdb925d60fd852222e362c7e408fc832bc4",
+      "policy_id": "fdwe_baseline",
+      "policy_version": "fishledger-fdwe-policies-v1",
+      "contract_version": "fishledger-contracts-v2",
+      "calibration_id": null,
+      "depends_on": [],
+      "type": "weight",
+      "source": "measured",
+      "status": "accepted",
+      "value": 104,
+      "unit": "g",
+      "checks": [
+        {
+          "key": "referencePresent",
+          "ok": true
+        },
+        {
+          "key": "linkValid",
+          "ok": true
+        },
+        {
+          "key": "value",
+          "ok": true,
+          "value": 104
+        }
+      ],
+      "reasons": [],
+      "reference_value": 104,
+      "reference_unit": "g",
+      "reference_provenance": {
+        "split": "test",
+        "file": "labels/test/2021_02_25_den_helder_1148_rgb.txt",
+        "line": 2,
+        "raw": "0 0.517578 0.287109 0.194531 0.314844 0.104 31_60",
+        "conversion": "weight kg -> g (x1000)"
+      }
+    },
+    {
+      "schema_version": "fishledger-record-v2",
+      "run_id": "fdwe-selected-2021_02_25_den_helder_1148_rgb.png",
+      "snapshot_id": "fdwe-3841097b",
+      "scene": "FDWE",
+      "observation_id": "ref:gt:2021_02_25_den_helder_1148_rgb:3",
+      "entity_id": "gt:2021_02_25_den_helder_1148_rgb:3",
+      "reference_id": "gt:2021_02_25_den_helder_1148_rgb:3",
+      "frame_index": null,
+      "time_s": null,
+      "track_ids": [],
+      "dataset": "FDWE",
+      "dataset_version": "FDWE v3",
+      "dataset_doi": "10.4121/a6d5a40e-0358-47cf-9ec1-335df0e4a3c3",
+      "split": "test",
+      "asset_id": "images/test/2021_02_25_den_helder_1148_rgb.png",
+      "asset_sha256": "ee0a18604d5dd6b4bb98716f8c824e5dd19499c33b9f919334c108e1bce0c98b",
+      "display_asset_sha256": "8ab06147a77902082fd282483e0887e8ed9473f9428ebaadacf7eac6b0729f37",
+      "bbox": [
+        582,
+        247.00032,
+        826.0000000000001,
+        676
+      ],
+      "evidence_ref": null,
+      "mode": "precomputed",
+      "method": null,
+      "method_version": null,
+      "model_ids": [],
+      "model_hashes": [],
+      "config_sha256": "f7373299a4ab5aab5324f832e5166fdb925d60fd852222e362c7e408fc832bc4",
+      "policy_id": "fdwe_baseline",
+      "policy_version": "fishledger-fdwe-policies-v1",
+      "contract_version": "fishledger-contracts-v2",
+      "calibration_id": null,
+      "depends_on": [],
+      "type": "weight",
+      "source": "measured",
+      "status": "accepted",
+      "value": 116,
+      "unit": "g",
+      "checks": [
+        {
+          "key": "referencePresent",
+          "ok": true
+        },
+        {
+          "key": "linkValid",
+          "ok": true
+        },
+        {
+          "key": "value",
+          "ok": true,
+          "value": 116
+        }
+      ],
+      "reasons": [],
+      "reference_value": 116,
+      "reference_unit": "g",
+      "reference_provenance": {
+        "split": "test",
+        "file": "labels/test/2021_02_25_den_helder_1148_rgb.txt",
+        "line": 3,
+        "raw": "0 0.55 0.360547 0.190625 0.335156 0.116 00_00",
+        "conversion": "weight kg -> g (x1000)"
+      }
+    },
+    {
+      "schema_version": "fishledger-record-v2",
+      "run_id": "fdwe-selected-2021_02_25_den_helder_1148_rgb.png",
+      "snapshot_id": "fdwe-3841097b",
+      "scene": "FDWE",
+      "observation_id": "ref:gt:2021_02_25_den_helder_1148_rgb:4",
+      "entity_id": "gt:2021_02_25_den_helder_1148_rgb:4",
+      "reference_id": "gt:2021_02_25_den_helder_1148_rgb:4",
+      "frame_index": null,
+      "time_s": null,
+      "track_ids": [],
+      "dataset": "FDWE",
+      "dataset_version": "FDWE v3",
+      "dataset_doi": "10.4121/a6d5a40e-0358-47cf-9ec1-335df0e4a3c3",
+      "split": "test",
+      "asset_id": "images/test/2021_02_25_den_helder_1148_rgb.png",
+      "asset_sha256": "ee0a18604d5dd6b4bb98716f8c824e5dd19499c33b9f919334c108e1bce0c98b",
+      "display_asset_sha256": "8ab06147a77902082fd282483e0887e8ed9473f9428ebaadacf7eac6b0729f37",
+      "bbox": [
+        401.00032000000004,
+        614,
+        898.0000000000001,
+        845.0003200000001
+      ],
+      "evidence_ref": null,
+      "mode": "precomputed",
+      "method": null,
+      "method_version": null,
+      "model_ids": [],
+      "model_hashes": [],
+      "config_sha256": "f7373299a4ab5aab5324f832e5166fdb925d60fd852222e362c7e408fc832bc4",
+      "policy_id": "fdwe_baseline",
+      "policy_version": "fishledger-fdwe-policies-v1",
+      "contract_version": "fishledger-contracts-v2",
+      "calibration_id": null,
+      "depends_on": [],
+      "type": "weight",
+      "source": "measured",
+      "status": "accepted",
+      "value": 136,
+      "unit": "g",
+      "checks": [
+        {
+          "key": "referencePresent",
+          "ok": true
+        },
+        {
+          "key": "linkValid",
+          "ok": true
+        },
+        {
+          "key": "value",
+          "ok": true,
+          "value": 136
+        }
+      ],
+      "reasons": [],
+      "reference_value": 136,
+      "reference_unit": "g",
+      "reference_provenance": {
+        "split": "test",
+        "file": "labels/test/2021_02_25_den_helder_1148_rgb.txt",
+        "line": 4,
+        "raw": "0 0.507422 0.569922 0.388281 0.180469 0.136 00_00",
+        "conversion": "weight kg -> g (x1000)"
+      }
+    },
+    {
+      "schema_version": "fishledger-record-v2",
+      "run_id": "fdwe-selected-2021_02_25_den_helder_1148_rgb.png",
+      "snapshot_id": "fdwe-3841097b",
+      "scene": "FDWE",
+      "observation_id": "pred:2021_02_25_den_helder_1148_rgb:0",
+      "entity_id": "gt:2021_02_25_den_helder_1148_rgb:4",
+      "reference_id": "gt:2021_02_25_den_helder_1148_rgb:4",
+      "frame_index": null,
+      "time_s": null,
+      "track_ids": [],
+      "dataset": "FDWE",
+      "dataset_version": "FDWE v3",
+      "dataset_doi": "10.4121/a6d5a40e-0358-47cf-9ec1-335df0e4a3c3",
+      "split": "test",
+      "asset_id": "images/test/2021_02_25_den_helder_1148_rgb.png",
+      "asset_sha256": "ee0a18604d5dd6b4bb98716f8c824e5dd19499c33b9f919334c108e1bce0c98b",
+      "display_asset_sha256": "8ab06147a77902082fd282483e0887e8ed9473f9428ebaadacf7eac6b0729f37",
+      "bbox": [
+        397.75,
+        610.375,
+        898.25,
+        841.625
+      ],
+      "evidence_ref": "validation/fdwe-e2e-live-test-conf025.json#2021_02_25_den_helder_1148_rgb.png/pred/0",
+      "mode": "precomputed",
+      "method": "fdwe-logits-head-v2-2026-12-08",
+      "method_version": "fdwe-logits-head-v2-2026-12-08",
+      "model_ids": [
+        "fishial-det-fp16",
+        "fishial-cls-v9.2-fc",
+        "fdwe-logits-head-v2-2026-12-08"
+      ],
+      "model_hashes": [
+        "bac50ca077f3c3ad9e63d7a18748a7cd4f09cbee85cac2732a1f05c8c0f0057c",
+        "3d5d0340cf1334cd1a8d3f1d5c4ee10cd368d7d354f513270bfac180bd094e49",
+        "afa5874a267776f0a92a82c40b72784d500a5fb78c130dda3b8f0816da8abf1f"
+      ],
+      "config_sha256": "f7373299a4ab5aab5324f832e5166fdb925d60fd852222e362c7e408fc832bc4",
+      "policy_id": "fdwe_baseline",
+      "policy_version": "fishledger-fdwe-policies-v1",
+      "contract_version": "fishledger-contracts-v2",
+      "calibration_id": null,
+      "depends_on": [],
+      "type": "weight",
+      "source": "regression",
+      "status": "accepted",
+      "value": 93.89889960753192,
+      "unit": "g",
+      "checks": [
+        {
+          "key": "methodKnown",
+          "ok": true
+        },
+        {
+          "key": "domainMatch",
+          "ok": true
+        },
+        {
+          "key": "speciesInDomain",
+          "ok": true
+        },
+        {
+          "key": "detectorScore",
+          "ok": true,
+          "value": 0.94677734375
+        },
+        {
+          "key": "speciesProb",
+          "ok": true,
+          "value": 0.887652574426966
+        },
+        {
+          "key": "speciesAccepted",
+          "ok": true
+        },
+        {
+          "key": "imageValid",
+          "ok": true
+        },
+        {
+          "key": "bboxValid",
+          "ok": true
+        },
+        {
+          "key": "sharpness",
+          "ok": true,
+          "value": 230.65487938132136
+        },
+        {
+          "key": "edgeMarginPx",
+          "ok": true,
+          "value": 381.75
+        },
+        {
+          "key": "value",
+          "ok": true,
+          "value": 93.89889960753192
+        }
+      ],
+      "reasons": [],
+      "reference_value": 136,
+      "reference_unit": "g",
+      "reference_provenance": {
+        "split": "test",
+        "file": "labels/test/2021_02_25_den_helder_1148_rgb.txt",
+        "line": 4,
+        "raw": "0 0.507422 0.569922 0.388281 0.180469 0.136 00_00",
+        "conversion": "weight kg -> g (x1000)"
+      }
+    },
+    {
+      "schema_version": "fishledger-record-v2",
+      "run_id": "fdwe-selected-2021_02_25_den_helder_1148_rgb.png",
+      "snapshot_id": "fdwe-3841097b",
+      "scene": "FDWE",
+      "observation_id": "pred:2021_02_25_den_helder_1148_rgb:1",
+      "entity_id": "gt:2021_02_25_den_helder_1148_rgb:3",
+      "reference_id": "gt:2021_02_25_den_helder_1148_rgb:3",
+      "frame_index": null,
+      "time_s": null,
+      "track_ids": [],
+      "dataset": "FDWE",
+      "dataset_version": "FDWE v3",
+      "dataset_doi": "10.4121/a6d5a40e-0358-47cf-9ec1-335df0e4a3c3",
+      "split": "test",
+      "asset_id": "images/test/2021_02_25_den_helder_1148_rgb.png",
+      "asset_sha256": "ee0a18604d5dd6b4bb98716f8c824e5dd19499c33b9f919334c108e1bce0c98b",
+      "display_asset_sha256": "8ab06147a77902082fd282483e0887e8ed9473f9428ebaadacf7eac6b0729f37",
+      "bbox": [
+        580.375,
+        243.75,
+        821.625,
+        674.25
+      ],
+      "evidence_ref": "validation/fdwe-e2e-live-test-conf025.json#2021_02_25_den_helder_1148_rgb.png/pred/1",
+      "mode": "precomputed",
+      "method": "fdwe-logits-head-v2-2026-12-08",
+      "method_version": "fdwe-logits-head-v2-2026-12-08",
+      "model_ids": [
+        "fishial-det-fp16",
+        "fishial-cls-v9.2-fc",
+        "fdwe-logits-head-v2-2026-12-08"
+      ],
+      "model_hashes": [
+        "bac50ca077f3c3ad9e63d7a18748a7cd4f09cbee85cac2732a1f05c8c0f0057c",
+        "3d5d0340cf1334cd1a8d3f1d5c4ee10cd368d7d354f513270bfac180bd094e49",
+        "afa5874a267776f0a92a82c40b72784d500a5fb78c130dda3b8f0816da8abf1f"
+      ],
+      "config_sha256": "f7373299a4ab5aab5324f832e5166fdb925d60fd852222e362c7e408fc832bc4",
+      "policy_id": "fdwe_baseline",
+      "policy_version": "fishledger-fdwe-policies-v1",
+      "contract_version": "fishledger-contracts-v2",
+      "calibration_id": null,
+      "depends_on": [],
+      "type": "weight",
+      "source": "regression",
+      "status": "accepted",
+      "value": 112.85498782452723,
+      "unit": "g",
+      "checks": [
+        {
+          "key": "methodKnown",
+          "ok": true
+        },
+        {
+          "key": "domainMatch",
+          "ok": true
+        },
+        {
+          "key": "speciesInDomain",
+          "ok": true
+        },
+        {
+          "key": "detectorScore",
+          "ok": true,
+          "value": 0.919921875
+        },
+        {
+          "key": "speciesProb",
+          "ok": true,
+          "value": 0.9999954295820777
+        },
+        {
+          "key": "speciesAccepted",
+          "ok": true
+        },
+        {
+          "key": "imageValid",
+          "ok": true
+        },
+        {
+          "key": "bboxValid",
+          "ok": true
+        },
+        {
+          "key": "sharpness",
+          "ok": true,
+          "value": 230.65487938132136
+        },
+        {
+          "key": "edgeMarginPx",
+          "ok": true,
+          "value": 243.75
+        },
+        {
+          "key": "value",
+          "ok": true,
+          "value": 112.85498782452723
+        }
+      ],
+      "reasons": [],
+      "reference_value": 116,
+      "reference_unit": "g",
+      "reference_provenance": {
+        "split": "test",
+        "file": "labels/test/2021_02_25_den_helder_1148_rgb.txt",
+        "line": 3,
+        "raw": "0 0.55 0.360547 0.190625 0.335156 0.116 00_00",
+        "conversion": "weight kg -> g (x1000)"
+      }
+    },
+    {
+      "schema_version": "fishledger-record-v2",
+      "run_id": "fdwe-selected-2021_02_25_den_helder_1148_rgb.png",
+      "snapshot_id": "fdwe-3841097b",
+      "scene": "FDWE",
+      "observation_id": "pred:2021_02_25_den_helder_1148_rgb:2",
+      "entity_id": "pred:2021_02_25_den_helder_1148_rgb:2",
+      "reference_id": null,
+      "frame_index": null,
+      "time_s": null,
+      "track_ids": [],
+      "dataset": "FDWE",
+      "dataset_version": "FDWE v3",
+      "dataset_doi": "10.4121/a6d5a40e-0358-47cf-9ec1-335df0e4a3c3",
+      "split": "test",
+      "asset_id": "images/test/2021_02_25_den_helder_1148_rgb.png",
+      "asset_sha256": "ee0a18604d5dd6b4bb98716f8c824e5dd19499c33b9f919334c108e1bce0c98b",
+      "display_asset_sha256": "8ab06147a77902082fd282483e0887e8ed9473f9428ebaadacf7eac6b0729f37",
+      "bbox": [
+        484.75,
+        0.25,
+        780.25,
+        213.75
+      ],
+      "evidence_ref": "validation/fdwe-e2e-live-test-conf025.json#2021_02_25_den_helder_1148_rgb.png/pred/2",
+      "mode": "precomputed",
+      "method": "fdwe-logits-head-v2-2026-12-08",
+      "method_version": "fdwe-logits-head-v2-2026-12-08",
+      "model_ids": [
+        "fishial-det-fp16",
+        "fishial-cls-v9.2-fc",
+        "fdwe-logits-head-v2-2026-12-08"
+      ],
+      "model_hashes": [
+        "bac50ca077f3c3ad9e63d7a18748a7cd4f09cbee85cac2732a1f05c8c0f0057c",
+        "3d5d0340cf1334cd1a8d3f1d5c4ee10cd368d7d354f513270bfac180bd094e49",
+        "afa5874a267776f0a92a82c40b72784d500a5fb78c130dda3b8f0816da8abf1f"
+      ],
+      "config_sha256": "f7373299a4ab5aab5324f832e5166fdb925d60fd852222e362c7e408fc832bc4",
+      "policy_id": "fdwe_baseline",
+      "policy_version": "fishledger-fdwe-policies-v1",
+      "contract_version": "fishledger-contracts-v2",
+      "calibration_id": null,
+      "depends_on": [],
+      "type": "weight",
+      "source": "regression",
+      "status": "accepted",
+      "value": 98.09909247523198,
+      "unit": "g",
+      "checks": [
+        {
+          "key": "methodKnown",
+          "ok": true
+        },
+        {
+          "key": "domainMatch",
+          "ok": true
+        },
+        {
+          "key": "speciesInDomain",
+          "ok": true
+        },
+        {
+          "key": "detectorScore",
+          "ok": true,
+          "value": 0.6259765625
+        },
+        {
+          "key": "speciesProb",
+          "ok": true,
+          "value": 0.9997533680302443
+        },
+        {
+          "key": "speciesAccepted",
+          "ok": true
+        },
+        {
+          "key": "imageValid",
+          "ok": true
+        },
+        {
+          "key": "bboxValid",
+          "ok": true
+        },
+        {
+          "key": "sharpness",
+          "ok": true,
+          "value": 230.65487938132136
+        },
+        {
+          "key": "edgeMarginPx",
+          "ok": true,
+          "value": 0.25
+        },
+        {
+          "key": "value",
+          "ok": true,
+          "value": 98.09909247523198
+        }
+      ],
+      "reasons": [],
+      "reference_value": null,
+      "reference_unit": null,
+      "reference_provenance": null
+    },
+    {
+      "schema_version": "fishledger-record-v2",
+      "run_id": "fdwe-selected-2021_02_25_den_helder_1148_rgb.png",
+      "snapshot_id": "fdwe-3841097b",
+      "scene": "FDWE",
+      "observation_id": "pred:2021_02_25_den_helder_1148_rgb:3",
+      "entity_id": "pred:2021_02_25_den_helder_1148_rgb:3",
+      "reference_id": null,
+      "frame_index": null,
+      "time_s": null,
+      "track_ids": [],
+      "dataset": "FDWE",
+      "dataset_version": "FDWE v3",
+      "dataset_doi": "10.4121/a6d5a40e-0358-47cf-9ec1-335df0e4a3c3",
+      "split": "test",
+      "asset_id": "images/test/2021_02_25_den_helder_1148_rgb.png",
+      "asset_sha256": "ee0a18604d5dd6b4bb98716f8c824e5dd19499c33b9f919334c108e1bce0c98b",
+      "display_asset_sha256": "8ab06147a77902082fd282483e0887e8ed9473f9428ebaadacf7eac6b0729f37",
+      "bbox": [
+        532.875,
+        281.375,
+        648.125,
+        564.625
+      ],
+      "evidence_ref": "validation/fdwe-e2e-live-test-conf025.json#2021_02_25_den_helder_1148_rgb.png/pred/3",
+      "mode": "precomputed",
+      "method": "fdwe-logits-head-v2-2026-12-08",
+      "method_version": "fdwe-logits-head-v2-2026-12-08",
+      "model_ids": [
+        "fishial-det-fp16",
+        "fishial-cls-v9.2-fc",
+        "fdwe-logits-head-v2-2026-12-08"
+      ],
+      "model_hashes": [
+        "bac50ca077f3c3ad9e63d7a18748a7cd4f09cbee85cac2732a1f05c8c0f0057c",
+        "3d5d0340cf1334cd1a8d3f1d5c4ee10cd368d7d354f513270bfac180bd094e49",
+        "afa5874a267776f0a92a82c40b72784d500a5fb78c130dda3b8f0816da8abf1f"
+      ],
+      "config_sha256": "f7373299a4ab5aab5324f832e5166fdb925d60fd852222e362c7e408fc832bc4",
+      "policy_id": "fdwe_baseline",
+      "policy_version": "fishledger-fdwe-policies-v1",
+      "contract_version": "fishledger-contracts-v2",
+      "calibration_id": null,
+      "depends_on": [],
+      "type": "weight",
+      "source": "regression",
+      "status": "accepted",
+      "value": 61.107897796743316,
+      "unit": "g",
+      "checks": [
+        {
+          "key": "methodKnown",
+          "ok": true
+        },
+        {
+          "key": "domainMatch",
+          "ok": true
+        },
+        {
+          "key": "speciesInDomain",
+          "ok": true
+        },
+        {
+          "key": "detectorScore",
+          "ok": true,
+          "value": 0.51220703125
+        },
+        {
+          "key": "speciesProb",
+          "ok": true,
+          "value": 0.9154783004278807
+        },
+        {
+          "key": "speciesAccepted",
+          "ok": true
+        },
+        {
+          "key": "imageValid",
+          "ok": true
+        },
+        {
+          "key": "bboxValid",
+          "ok": true
+        },
+        {
+          "key": "sharpness",
+          "ok": true,
+          "value": 230.65487938132136
+        },
+        {
+          "key": "edgeMarginPx",
+          "ok": true,
+          "value": 281.375
+        },
+        {
+          "key": "value",
+          "ok": true,
+          "value": 61.107897796743316
+        }
+      ],
+      "reasons": [],
+      "reference_value": null,
+      "reference_unit": null,
+      "reference_provenance": null
+    },
+    {
+      "schema_version": "fishledger-record-v2",
+      "run_id": "fdwe-selected-2021_02_25_den_helder_1148_rgb.png",
+      "snapshot_id": "fdwe-3841097b",
+      "scene": "FDWE",
+      "observation_id": "pred:2021_02_25_den_helder_1148_rgb:4",
+      "entity_id": "pred:2021_02_25_den_helder_1148_rgb:4",
+      "reference_id": null,
+      "frame_index": null,
+      "time_s": null,
+      "track_ids": [],
+      "dataset": "FDWE",
+      "dataset_version": "FDWE v3",
+      "dataset_doi": "10.4121/a6d5a40e-0358-47cf-9ec1-335df0e4a3c3",
+      "split": "test",
+      "asset_id": "images/test/2021_02_25_den_helder_1148_rgb.png",
+      "asset_sha256": "ee0a18604d5dd6b4bb98716f8c824e5dd19499c33b9f919334c108e1bce0c98b",
+      "display_asset_sha256": "8ab06147a77902082fd282483e0887e8ed9473f9428ebaadacf7eac6b0729f37",
+      "bbox": [
+        391.875,
+        238.84375,
+        623.125,
+        360.65625
+      ],
+      "evidence_ref": "validation/fdwe-e2e-live-test-conf025.json#2021_02_25_den_helder_1148_rgb.png/pred/4",
+      "mode": "precomputed",
+      "method": "fdwe-logits-head-v2-2026-12-08",
+      "method_version": "fdwe-logits-head-v2-2026-12-08",
+      "model_ids": [
+        "fishial-det-fp16",
+        "fishial-cls-v9.2-fc",
+        "fdwe-logits-head-v2-2026-12-08"
+      ],
+      "model_hashes": [
+        "bac50ca077f3c3ad9e63d7a18748a7cd4f09cbee85cac2732a1f05c8c0f0057c",
+        "3d5d0340cf1334cd1a8d3f1d5c4ee10cd368d7d354f513270bfac180bd094e49",
+        "afa5874a267776f0a92a82c40b72784d500a5fb78c130dda3b8f0816da8abf1f"
+      ],
+      "config_sha256": "f7373299a4ab5aab5324f832e5166fdb925d60fd852222e362c7e408fc832bc4",
+      "policy_id": "fdwe_baseline",
+      "policy_version": "fishledger-fdwe-policies-v1",
+      "contract_version": "fishledger-contracts-v2",
+      "calibration_id": null,
+      "depends_on": [],
+      "type": "weight",
+      "source": "regression",
+      "status": "accepted",
+      "value": 28.049224262717562,
+      "unit": "g",
+      "checks": [
+        {
+          "key": "methodKnown",
+          "ok": true
+        },
+        {
+          "key": "domainMatch",
+          "ok": true
+        },
+        {
+          "key": "speciesInDomain",
+          "ok": true
+        },
+        {
+          "key": "detectorScore",
+          "ok": true,
+          "value": 0.2509765625
+        },
+        {
+          "key": "speciesProb",
+          "ok": true,
+          "value": 0.9999944608559851
+        },
+        {
+          "key": "speciesAccepted",
+          "ok": true
+        },
+        {
+          "key": "imageValid",
+          "ok": true
+        },
+        {
+          "key": "bboxValid",
+          "ok": true
+        },
+        {
+          "key": "sharpness",
+          "ok": true,
+          "value": 230.65487938132136
+        },
+        {
+          "key": "edgeMarginPx",
+          "ok": true,
+          "value": 238.84375
+        },
+        {
+          "key": "value",
+          "ok": true,
+          "value": 28.049224262717562
+        }
+      ],
+      "reasons": [],
+      "reference_value": null,
+      "reference_unit": null,
+      "reference_provenance": null
+    }
+  ]
+}

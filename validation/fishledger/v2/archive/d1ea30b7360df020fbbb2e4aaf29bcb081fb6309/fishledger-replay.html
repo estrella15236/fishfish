@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FishLedger · Policy Replay</title>
+<link rel="icon" href="data:," />
+<style>
+body{margin:0;background:#f6f7f9;color:#0f172a;font-family:Inter,system-ui,sans-serif;font-size:13px}
+main{max-width:1100px;margin:0 auto;padding:24px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin-bottom:14px}
+h1{font-size:20px;margin:0 0 4px}h2{font-size:14px;margin:0 0 8px}
+.muted{color:#64748b;font-size:11px}
+table{width:100%;border-collapse:collapse;font-size:11px}th,td{text-align:left;border-bottom:1px solid #eef2f7;padding:5px}
+th{color:#64748b}select{padding:6px;border:1px solid #cbd5e1;border-radius:8px}
+.badge{display:inline-block;padding:2px 7px;border-radius:6px;font-size:10px;font-weight:700;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe}
+.warn{background:#fffbeb;color:#b45309;border-color:#fde68a}
+.ok{background:#ecfdf5;color:#047857;border-color:#a7f3d0}
+</style>
+</head>
+<body>
+<main>
+  <div class="card">
+    <h1>FishLedger · Cached-Observation Policy Replay</h1>
+    <p class="muted">This page evaluates cached FDWE observations with the same pure contract module used offline. It does not run inference or read test truth into the policy.</p>
+    <p><span class="badge" id="status">loading…</span></p>
+  </div>
+  <div class="card">
+    <h2>Policy</h2>
+    <select id="policy"></select>
+    <table id="summary"></table>
+    <p class="muted" id="note"></p>
+  </div>
+  <div class="card">
+    <h2>Records</h2>
+    <table id="records"></table>
+  </div>
+</main>
+<script src="fishledger-contracts.js"></script>
+<script>
+(async function(){
+  const status=document.querySelector('#status'), sel=document.querySelector('#policy');
+  const cfg=await fetch('configs/fishledger-fdwe-policies.json',{cache:'no-store'}).then(r=>r.json());
+  const cache=await fetch('validation/fishledger/fdwe-browser-cache.json',{cache:'no-store'}).then(r=>r.json());
+  function metrics(policy){
+    let accepted=0, correct=0, matched=0, errs=[];
+    const rows=[];
+    for(const s of cache.samples){
+      const r=FishLedgerContracts.evaluateContracts(s.observations,policy);
+      for(const o of r.observations){
+        const ok=o.validityStatus==='accepted';
+        if(ok) accepted++;
+        if(ok && o.meta && o.meta.matched && o.meta.species===o.meta.trueSpecies) correct++;
+        if(ok && o.meta && o.meta.matched) matched++;
+        if(ok && o.meta && o.meta.trueW!=null) errs.push(Math.abs(o.effectiveValue-o.meta.trueW));
+        rows.push({image:s.imageId,id:o.id,status:o.validityStatus,reasons:(o.reasons||[]).map(x=>x.code).join('|'),value:o.effectiveValue});
+      }
+    }
+    const mae=errs.length?errs.reduce((a,b)=>a+b,0)/errs.length:null;
+    return {accepted,correct,matched,precision:accepted?correct/accepted:null,mae,rows};
+  }
+  const results={};
+  for(const p of cfg.policies){ sel.appendChild(new Option(p.label,p.id)); results[p.id]=metrics(p); }
+  function render(id){
+    const x=results[id];
+    document.querySelector('#summary').innerHTML=`<tr><th>accepted</th><th>correct species</th><th>accepted precision</th><th>MAE g</th><th>samples</th></tr>
+      <tr><td>${x.accepted}</td><td>${x.correct}</td><td>${x.precision==null?'—':(100*x.precision).toFixed(1)+'%'}</td><td>${x.mae==null?'—':x.mae.toFixed(2)}</td><td>${cache.samples.length}</td></tr>`;
+    document.querySelector('#records').innerHTML=`<tr><th>image</th><th>object</th><th>status</th><th>value</th><th>reasons</th></tr>`+
+      x.rows.slice(0,40).map(r=>`<tr><td>${r.image}</td><td>${r.id}</td><td>${r.status}</td><td>${r.value==null?'null':r.value.toFixed(1)}</td><td>${r.reasons||''}</td></tr>`).join('');
+    document.querySelector('#note').textContent='Representative 12-image cache only; full evaluation is in validation/fishledger/fdwe-policy-eval.json.';
+  }
+  sel.addEventListener('change',()=>render(sel.value));
+  render(sel.value);
+  status.textContent='ready'; status.className='badge ok';
+  window.__fishledgerReplay={results,cache,config:cfg};
+})().catch(e=>{document.querySelector('#status').textContent='error: '+e.message;document.querySelector('#status').className='badge warn';});
+</script>
+</body>
+</html>

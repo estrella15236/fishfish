@@ -1,0 +1,443 @@
+{
+ "imageId": "2021_04_30_harlingen_105_rgb.png",
+ "imagePath": "assets/fdwe/test-samples/2021_04_30_harlingen_105_rgb.jpg",
+ "width": 1280,
+ "height": 1280,
+ "originalPath": "images/test/2021_04_30_harlingen_105_rgb.png",
+ "observations": [
+  {
+   "id": "pred:2021_04_30_harlingen_105_rgb:0",
+   "entityId": "gt:2021_04_30_harlingen_105_rgb:0",
+   "referenceId": "gt:2021_04_30_harlingen_105_rgb:0",
+   "observationType": "weight",
+   "evidenceSource": "regression",
+   "value": 185.230915464084,
+   "unit": "g",
+   "method": "fdwe-logits-head-v2-2026-12-08",
+   "methodVersion": "fdwe-logits-head-v2-2026-12-08",
+   "dedupeKey": "pred:2021_04_30_harlingen_105_rgb:0",
+   "facts": {
+    "domainMatch": true,
+    "speciesInDomain": true,
+    "detectorScore": 0.89990234375,
+    "speciesProb": 0.999132077239156,
+    "speciesAccepted": true,
+    "imageValid": true,
+    "bboxValid": true,
+    "sharpness": 176.52550835796856,
+    "edgeMarginPx": -0.25,
+    "completeness": null,
+    "requiresScale": false,
+    "methodKnown": true
+   },
+   "checks": {
+    "domainMatch": {
+     "value": true,
+     "source": "fdwe domain"
+    },
+    "speciesInDomain": {
+     "value": true,
+     "source": "species head label set"
+    },
+    "detectorScore": {
+     "value": 0.89990234375,
+     "source": "detector post-NMS score"
+    },
+    "speciesProb": {
+     "value": 0.999132077239156,
+     "source": "species head softmax"
+    },
+    "speciesAccepted": {
+     "value": true,
+     "source": "accept threshold 0.7999999999999999"
+    },
+    "imageValid": {
+     "value": true,
+     "source": "decoded 1280x1280 image"
+    },
+    "bboxValid": {
+     "value": true,
+     "source": "bbox geometry"
+    },
+    "sharpness": {
+     "value": 176.52550835796856,
+     "source": "whole-image Laplacian variance (grayscale, CV_64F)"
+    },
+    "edgeMarginPx": {
+     "value": -0.25,
+     "source": "min distance from bbox to image boundary, px"
+    },
+    "completeness": {
+     "value": null,
+     "source": "mask completeness not evaluated for FDWE"
+    },
+    "requiresScale": {
+     "value": false,
+     "source": "FDWE direct regression needs no physical scale"
+    },
+    "methodKnown": {
+     "value": true,
+     "source": "deployed FDWE heads"
+    }
+   },
+   "dependsOn": [],
+   "meta": {
+    "img": "2021_04_30_harlingen_105_rgb.png",
+    "predIndex": 0,
+    "species": "starry_ray",
+    "matched": true,
+    "iou": 0.9148486554421483,
+    "trueSpecies": "starry_ray",
+    "trueW": 366,
+    "occlusion": "00_00",
+    "box": [
+     341,
+     -0.25,
+     832,
+     381.75
+    ],
+    "duplicatePrediction": false,
+    "intervalG": [
+     120.56569962010165,
+     284.5792140863762
+    ]
+   },
+   "evidenceRef": "validation/fdwe-e2e-live-test-conf025.json#2021_04_30_harlingen_105_rgb.png/pred/0"
+  },
+  {
+   "id": "pred:2021_04_30_harlingen_105_rgb:1",
+   "entityId": "gt:2021_04_30_harlingen_105_rgb:2",
+   "referenceId": "gt:2021_04_30_harlingen_105_rgb:2",
+   "observationType": "weight",
+   "evidenceSource": "regression",
+   "value": 73.70390809754151,
+   "unit": "g",
+   "method": "fdwe-logits-head-v2-2026-12-08",
+   "methodVersion": "fdwe-logits-head-v2-2026-12-08",
+   "dedupeKey": "pred:2021_04_30_harlingen_105_rgb:1",
+   "facts": {
+    "domainMatch": true,
+    "speciesInDomain": true,
+    "detectorScore": 0.85693359375,
+    "speciesProb": 0.6574937725121829,
+    "speciesAccepted": false,
+    "imageValid": true,
+    "bboxValid": true,
+    "sharpness": 176.52550835796856,
+    "edgeMarginPx": 295.0625,
+    "completeness": null,
+    "requiresScale": false,
+    "methodKnown": true
+   },
+   "checks": {
+    "domainMatch": {
+     "value": true,
+     "source": "fdwe domain"
+    },
+    "speciesInDomain": {
+     "value": true,
+     "source": "species head label set"
+    },
+    "detectorScore": {
+     "value": 0.85693359375,
+     "source": "detector post-NMS score"
+    },
+    "speciesProb": {
+     "value": 0.6574937725121829,
+     "source": "species head softmax"
+    },
+    "speciesAccepted": {
+     "value": false,
+     "source": "accept threshold 0.7999999999999999"
+    },
+    "imageValid": {
+     "value": true,
+     "source": "decoded 1280x1280 image"
+    },
+    "bboxValid": {
+     "value": true,
+     "source": "bbox geometry"
+    },
+    "sharpness": {
+     "value": 176.52550835796856,
+     "source": "whole-image Laplacian variance (grayscale, CV_64F)"
+    },
+    "edgeMarginPx": {
+     "value": 295.0625,
+     "source": "min distance from bbox to image boundary, px"
+    },
+    "completeness": {
+     "value": null,
+     "source": "mask completeness not evaluated for FDWE"
+    },
+    "requiresScale": {
+     "value": false,
+     "source": "FDWE direct regression needs no physical scale"
+    },
+    "methodKnown": {
+     "value": true,
+     "source": "deployed FDWE heads"
+    }
+   },
+   "dependsOn": [],
+   "meta": {
+    "img": "2021_04_30_harlingen_105_rgb.png",
+    "predIndex": 1,
+    "species": "dab",
+    "matched": true,
+    "iou": 0.9454729656979062,
+    "trueSpecies": "dab",
+    "trueW": 39,
+    "occlusion": "00_00",
+    "box": [
+     468.25,
+     780.0625,
+     708.75,
+     984.9375
+    ],
+    "duplicatePrediction": false,
+    "intervalG": [
+     47.97343479220013,
+     113.23487868611116
+    ]
+   },
+   "evidenceRef": "validation/fdwe-e2e-live-test-conf025.json#2021_04_30_harlingen_105_rgb.png/pred/1"
+  },
+  {
+   "id": "pred:2021_04_30_harlingen_105_rgb:2",
+   "entityId": "gt:2021_04_30_harlingen_105_rgb:1",
+   "referenceId": "gt:2021_04_30_harlingen_105_rgb:1",
+   "observationType": "weight",
+   "evidenceSource": "regression",
+   "value": 51.01395454583113,
+   "unit": "g",
+   "method": "fdwe-logits-head-v2-2026-12-08",
+   "methodVersion": "fdwe-logits-head-v2-2026-12-08",
+   "dedupeKey": "pred:2021_04_30_harlingen_105_rgb:2",
+   "facts": {
+    "domainMatch": true,
+    "speciesInDomain": true,
+    "detectorScore": 0.7998046875,
+    "speciesProb": 0.739796426565982,
+    "speciesAccepted": false,
+    "imageValid": true,
+    "bboxValid": true,
+    "sharpness": 176.52550835796856,
+    "edgeMarginPx": 490.125,
+    "completeness": null,
+    "requiresScale": false,
+    "methodKnown": true
+   },
+   "checks": {
+    "domainMatch": {
+     "value": true,
+     "source": "fdwe domain"
+    },
+    "speciesInDomain": {
+     "value": true,
+     "source": "species head label set"
+    },
+    "detectorScore": {
+     "value": 0.7998046875,
+     "source": "detector post-NMS score"
+    },
+    "speciesProb": {
+     "value": 0.739796426565982,
+     "source": "species head softmax"
+    },
+    "speciesAccepted": {
+     "value": false,
+     "source": "accept threshold 0.7999999999999999"
+    },
+    "imageValid": {
+     "value": true,
+     "source": "decoded 1280x1280 image"
+    },
+    "bboxValid": {
+     "value": true,
+     "source": "bbox geometry"
+    },
+    "sharpness": {
+     "value": 176.52550835796856,
+     "source": "whole-image Laplacian variance (grayscale, CV_64F)"
+    },
+    "edgeMarginPx": {
+     "value": 490.125,
+     "source": "min distance from bbox to image boundary, px"
+    },
+    "completeness": {
+     "value": null,
+     "source": "mask completeness not evaluated for FDWE"
+    },
+    "requiresScale": {
+     "value": false,
+     "source": "FDWE direct regression needs no physical scale"
+    },
+    "methodKnown": {
+     "value": true,
+     "source": "deployed FDWE heads"
+    }
+   },
+   "dependsOn": [],
+   "meta": {
+    "img": "2021_04_30_harlingen_105_rgb.png",
+    "predIndex": 2,
+    "species": "dab",
+    "matched": true,
+    "iou": 0.7185835091899996,
+    "trueSpecies": "dab",
+    "trueW": 29,
+    "occlusion": "00_00",
+    "box": [
+     529.5,
+     490.125,
+     681.5,
+     759.875
+    ],
+    "duplicatePrediction": false,
+    "intervalG": [
+     33.204679169222025,
+     78.37520564921932
+    ]
+   },
+   "evidenceRef": "validation/fdwe-e2e-live-test-conf025.json#2021_04_30_harlingen_105_rgb.png/pred/2"
+  }
+ ],
+ "references": [
+  {
+   "id": "ref:gt:2021_04_30_harlingen_105_rgb:0",
+   "entityId": "gt:2021_04_30_harlingen_105_rgb:0",
+   "referenceId": "gt:2021_04_30_harlingen_105_rgb:0",
+   "observationType": "weight",
+   "evidenceSource": "measured",
+   "value": 366,
+   "unit": "g",
+   "facts": {
+    "referencePresent": true,
+    "linkValid": true
+   },
+   "checks": {
+    "referencePresent": {
+     "value": true,
+     "source": "FDWE labels/test/2021_04_30_harlingen_105_rgb.txt"
+    },
+    "linkValid": {
+     "value": true,
+     "source": "reference_id joins label row"
+    }
+   },
+   "dedupeKey": "ref:gt:2021_04_30_harlingen_105_rgb:0",
+   "source": "FDWE labels/test/2021_04_30_harlingen_105_rgb.txt line 0",
+   "referenceSpecies": "starry_ray",
+   "referenceProvenance": {
+    "split": "test",
+    "file": "labels/test/2021_04_30_harlingen_105_rgb.txt",
+    "line": 0,
+    "raw": "6 0.472422 0.151031 0.361844 0.301062 0.366 00_00",
+    "conversion": "weight kg -> g (x1000)"
+   },
+   "meta": {
+    "img": "2021_04_30_harlingen_105_rgb.png",
+    "species": "starry_ray",
+    "trueW": 366,
+    "occlusion": "00_00",
+    "box": [
+     373.12,
+     0.6400000000000006,
+     836.2803200000001,
+     385.99936
+    ]
+   }
+  },
+  {
+   "id": "ref:gt:2021_04_30_harlingen_105_rgb:1",
+   "entityId": "gt:2021_04_30_harlingen_105_rgb:1",
+   "referenceId": "gt:2021_04_30_harlingen_105_rgb:1",
+   "observationType": "weight",
+   "evidenceSource": "measured",
+   "value": 29,
+   "unit": "g",
+   "facts": {
+    "referencePresent": true,
+    "linkValid": true
+   },
+   "checks": {
+    "referencePresent": {
+     "value": true,
+     "source": "FDWE labels/test/2021_04_30_harlingen_105_rgb.txt"
+    },
+    "linkValid": {
+     "value": true,
+     "source": "reference_id joins label row"
+    }
+   },
+   "dedupeKey": "ref:gt:2021_04_30_harlingen_105_rgb:1",
+   "source": "FDWE labels/test/2021_04_30_harlingen_105_rgb.txt line 1",
+   "referenceSpecies": "dab",
+   "referenceProvenance": {
+    "split": "test",
+    "file": "labels/test/2021_04_30_harlingen_105_rgb.txt",
+    "line": 1,
+    "raw": "5 0.479687 0.491016 0.0875 0.207031 0.029 00_00",
+    "conversion": "weight kg -> g (x1000)"
+   },
+   "meta": {
+    "img": "2021_04_30_harlingen_105_rgb.png",
+    "species": "dab",
+    "trueW": 29,
+    "occlusion": "00_00",
+    "box": [
+     557.9993599999999,
+     496.00064000000003,
+     669.9993599999999,
+     761.00032
+    ]
+   }
+  },
+  {
+   "id": "ref:gt:2021_04_30_harlingen_105_rgb:2",
+   "entityId": "gt:2021_04_30_harlingen_105_rgb:2",
+   "referenceId": "gt:2021_04_30_harlingen_105_rgb:2",
+   "observationType": "weight",
+   "evidenceSource": "measured",
+   "value": 39,
+   "unit": "g",
+   "facts": {
+    "referencePresent": true,
+    "linkValid": true
+   },
+   "checks": {
+    "referencePresent": {
+     "value": true,
+     "source": "FDWE labels/test/2021_04_30_harlingen_105_rgb.txt"
+    },
+    "linkValid": {
+     "value": true,
+     "source": "reference_id joins label row"
+    }
+   },
+   "dedupeKey": "ref:gt:2021_04_30_harlingen_105_rgb:2",
+   "source": "FDWE labels/test/2021_04_30_harlingen_105_rgb.txt line 2",
+   "referenceSpecies": "dab",
+   "referenceProvenance": {
+    "split": "test",
+    "file": "labels/test/2021_04_30_harlingen_105_rgb.txt",
+    "line": 2,
+    "raw": "5 0.461328 0.692578 0.186719 0.155469 0.039 00_00",
+    "conversion": "weight kg -> g (x1000)"
+   },
+   "meta": {
+    "img": "2021_04_30_harlingen_105_rgb.png",
+    "species": "dab",
+    "trueW": 39,
+    "occlusion": "00_00",
+    "box": [
+     470.99968,
+     786.99968,
+     710,
+     986.0000000000001
+    ]
+   }
+  }
+ ]
+}

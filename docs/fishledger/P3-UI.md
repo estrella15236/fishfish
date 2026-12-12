@@ -1,41 +1,39 @@
 # FishLedger P3 界面与 Audit Panel
 
-生成：2026-12-12T13:34:41.050181+00:00
-代码：`fishledger/p1@eab5ab7953455294e6b6cb2a2dd2737a48b5d341`（dirty=True）
-入口：`fishledger.html`
+生成：2026-12-12T16:19:07.125549+00:00
+代码：`fishledger/p1@d1ea30b7360df020fbbb2e4aaf29bcb081fb6309`（dirty=True）　构建 ID：`5c83d66db933`
+入口：`index.html`（兼容 `fishledger.html`）；旧工作台：`legacy-workbench.html`；归档：`archive/index.html`
 
 ## 三视图
 
-1. **FDWE · measured**：实称参考 vs 模型估值；四档质量策略在缓存观测上实时重算；逐实例显示 accepted/rejected、拒绝原因和实称保留。
-2. **FishVIS · LWR contract**：尺度开启/关闭；关闭后绝对长度和 LWR 估值失效，13 条检测观测保留并标 detected-only。
-3. **GRIIDC · detected-only**：真实水下视频、逐帧检测框、16 尾参考存量、中位 12/15 帧；唯一计数因身份未解而拒绝。
-4. **Audit Ledger**：三场景统一台账，按场景/证据来源过滤，导出 JSON/CSV。
+1. **FDWE · measured**：实称参考 vs 模型估值；四档冻结策略在缓存观测上重算；逐实例显示 accepted/rejected、原因、质量事实与实称保留；全量 N=197 单列 “Frozen test replay”。
+2. **FishVIS · LWR contract**：41 秒回放；尺度开关；13 检测、13 像素长度、13 TL、8 LWR；关闭尺度 13/13/0/0；点行跳帧、框、公式、范围与撤销原因。
+3. **GRIIDC · detected-only**：15 帧计数、中位 12、库存 16、唯一计数拒绝；选择帧定位视频并更新框、轨迹与当前时间。
+4. **Audit Ledger**：三场景统一 40 字段台账；默认 1148 + Strict + Scale off = 78 条、拒绝 32；JSON/CSV 共用快照与 `visibleRows`。
 
 ## 自检
 
-- UI 检查：**12/12 通过**。
-- 页面首屏：`load=316.69999999925494 ms`、DOMContentLoaded=70.39999999850988 ms、resources=8；旧首页 P1 首屏 wall=5157 ms（Tailwind/Fonts CDN）。
-- 导出：JSON/CSV 与页面同源；被拒估值 `null`，measured reference 保留。
-- 页面不触发模型推理；所有视图是 cached-observation policy replay 或预计算回放。
+- 十类 UI 验收：**52/52 通过**（`validation/fishledger/v2/ui-acceptance.json`）。
+- 上传/断网/503/回退：**10/10 通过**（`upload-errors.json`）。
+- 导出：实际下载 JSON/CSV 经 `verify-export.py` 校验为 78/32/5/15。
+- 首屏只加载精简清单、默认 FDWE 图与缓存、海报；无外部字体、Tailwind CDN 或模型初始化。
+- 性能：`validation/fishledger/v2/performance.json`。
 
 ## 截图
 
-- `validation/fishledger/fishledger-fdwe.png`
-- `validation/fishledger/fishledger-fishvis-on.png`
-- `validation/fishledger/fishledger-fishvis-off.png`
-- `validation/fishledger/fishledger-griidc.png`
-- `validation/fishledger/fishledger-ledger.png`
+- `validation/fishledger/v2/screens/fdwe-1148-baseline.png`
+- `validation/fishledger/v2/screens/fdwe-1148-strict.png`
+- `validation/fishledger/v2/screens/fishvis-26-species.png`
+- `validation/fishledger/v2/screens/fishvis-31-range.png`
+- `validation/fishledger/v2/screens/fishvis-35-species.png`
+- `validation/fishledger/v2/screens/fishvis-scale-off.png`
+- `validation/fishledger/v2/screens/griidc-frame4.png`
+- `validation/fishledger/v2/screens/ledger-78.png`
 
 ## 已知限制
 
-- The FDWE view uses a 12-image representative cache, not the full 99-image / 197-instance test.
-- FishVIS weights are LWR estimates; scale-off invalidates them while preserving detections.
-- GRIIDC has an inventory reference, not per-frame truth; unique count is rejected without identity resolution.
-- No live inference is triggered by the three-view page; it is a cached-observation policy replay.
-- The old homepage still contains legacy scenes, but the FishLedger entry is separate.
-
-## 下一步
-
-- Paper: Fig.3 screenshots, Table 1, related-work comparison.
-- Freeze code on 2026-12-31; only blocking fixes after.
-- Final independent check on a clean browser and deployed URL.
+- FDWE view is a 12-image representative cache; the full N=197 numbers are shown separately as Frozen test replay.
+- FishVIS weights are LWR estimates; scale-off invalidates TL and weights while preserving detections and pixel lengths.
+- GRIIDC has an inventory reference, not per-frame truth; the unique count is rejected without identity resolution.
+- The demo never runs live inference; live inference is only on the upload page.
+- Online release checks are pending 2026-12-31.

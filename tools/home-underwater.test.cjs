@@ -16,7 +16,7 @@ const root = path.resolve(__dirname, '..');
 const port = 8018, base = `http://127.0.0.1:${port}/`;
 const waitServer = () => new Promise((resolve, reject) => {
   const t0 = Date.now();
-  const tick = () => http.get(base + 'index.html', r => { r.resume(); resolve(); }).on('error', () => Date.now() - t0 > 15000 ? reject(new Error('server timeout')) : setTimeout(tick, 250));
+  const tick = () => http.get(base + 'legacy-workbench.html', r => { r.resume(); resolve(); }).on('error', () => Date.now() - t0 > 15000 ? reject(new Error('server timeout')) : setTimeout(tick, 250));
   tick();
 });
 (async () => {
@@ -29,7 +29,7 @@ const waitServer = () => new Promise((resolve, reject) => {
     page.on('pageerror', e => errs.push(e.message));
     page.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
     page.on('response', r => { if (r.status() >= 400) errs.push('HTTP ' + r.status() + ' ' + r.url()); });
-    await page.goto(base + 'index.html', { waitUntil: 'load', timeout: 120000 });
+    await page.goto(base + 'legacy-workbench.html', { waitUntil: 'load', timeout: 120000 });
     await page.waitForFunction(() => /检出/.test(document.querySelector('#uw-demo-count').textContent), null, { timeout: 60000 });
     const before = await page.evaluate(() => document.querySelector('#uw-demo-count').textContent);
     await page.evaluate(async () => { await document.querySelector('#uw-demo-video').play().catch(() => {}); });

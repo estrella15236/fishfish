@@ -1,0 +1,73 @@
+{
+  "trackId": 6,
+  "times": {
+    "trackId": 6,
+    "analysisFrames": [
+      0,
+      2,
+      3
+    ],
+    "demoTimeS": [
+      0,
+      2,
+      3
+    ],
+    "note": "Track 6 is absent from frame 1 and reappears at frames 2 and 3."
+  },
+  "frame4": {
+    "demoTimeS": 4,
+    "count": 17,
+    "note": "The 4 s frame detects 17 fish; this is why per-frame detections are not the inventory count."
+  },
+  "counts": [
+    11,
+    13,
+    11,
+    13,
+    17,
+    14,
+    13,
+    16,
+    12,
+    12,
+    12,
+    12,
+    11,
+    11,
+    11
+  ],
+  "median": 12,
+  "unique": {
+    "value": null,
+    "status": "rejected",
+    "reason": "identity_unresolved",
+    "note": "Fragments and per-frame detections cannot resolve unique identity; no median is substituted."
+  },
+  "inventory": {
+    "count": 16,
+    "ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "tagged": 8,
+    "untagged": 8,
+    "table": "table_199483",
+    "videoRow": "Go Pro 80",
+    "group": "A",
+    "kind": "closed-tank inventory; not per-frame ground truth"
+  }
+}

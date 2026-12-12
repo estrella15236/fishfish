@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "fishledger-fdwe-index-v2",
+  "defaultSampleId": "2021_02_25_den_helder_1148_rgb.png",
+  "policyConfig": "configs/fishledger-fdwe-policies.json",
+  "samples": [
+    {
+      "imageId": "2021_02_25_den_helder_1148_rgb.png",
+      "path": "validation/fishledger/v2/fdwe/2021_02_25_den_helder_1148_rgb.json",
+      "imagePath": "assets/fdwe/test-samples/2021_02_25_den_helder_1148_rgb.jpg",
+      "references": 5,
+      "observations": 5,
+      "sha256": "d2a2bd754c071e665e68fcfca5c4b57583c26eb069e0bb789c4357ca5c2422a0"
+    },
+    {
+      "imageId": "2021_02_25_den_helder_1006_rgb.png",
+      "path": "validation/fishledger/v2/fdwe/2021_02_25_den_helder_1006_rgb.json",
+      "imagePath": "assets/fdwe/test-samples/2021_02_25_den_helder_1006_rgb.jpg",
+      "references": 2,
+      "observations": 2,
+      "sha256": "750bc2d62335e4618712792c60e85fb1f69b99e4473f67d6dc62846ab433d4b5"
+    },
+    {
+      "imageId": "2021_02_25_den_helder_1017_rgb.png",
+      "path": "validation/fishledger/v2/fdwe/2021_02_25_den_helder_1017_rgb.json",
+      "imagePath": "assets/fdwe/test-samples/2021_02_25_den_helder_1017_rgb.jpg",
+      "references": 3,
+      "observations": 2,
+      "sha256": "f970ea7eb85766efc924533689736be2322a65c64a626a990ee2dd2b77b4000a"
+    },
+    {
+      "imageId": "2021_02_25_den_helder_1135_rgb.png",
+      "path": "validation/fishledger/v2/fdwe/2021_02_25_den_helder_1135_rgb.json",
+      "imagePath": "assets/fdwe/test-samples/2021_02_25_den_helder_1135_rgb.jpg",
+      "references": 3,
+      "observations": 2,
+      "sha256": "11bbbf0d1ad452a772031ea0c4263aa8bec2d682cb575c1f608030dfb859be1e"
+    },
+    {
+      "imageId": "2021_02_25_den_helder_776_rgb.png",
+      "path": "validation/fishledger/v2/fdwe/2021_02_25_den_helder_776_rgb.json",
+      "imagePath": "assets/fdwe/test-samples/2021_02_25_den_helder_776_rgb.jpg",
+      "references": 1,
+      "observations": 2,
+      "sha256": "0c2e025b8deddd0d058548f94885da8eb02c6b1a3d1c9ec4d2f4ad482f960e48"
+    },
+    {
+      "imageId": "2021_02_25_den_helder_781_rgb.png",
+      "path": "validation/fishledger/v2/fdwe/2021_02_25_den_helder_781_rgb.json",
+      "imagePath": "assets/fdwe/test-samples/2021_02_25_den_helder_781_rgb.jpg",
+      "references": 1,
+      "observations": 2,
+      "sha256": "df5446b48d56c586c7b0504bba87c8900008f93e76d4ce2174c9c4be073eaf0c"
+    },
+    {
+      "imageId": "2021_02_25_den_helder_791_rgb.png",
+      "path": "validation/fishledger/v2/fdwe/2021_02_25_den_helder_791_rgb.json",
+      "imagePath": "assets/fdwe/test-samples/2021_02_25_den_helder_791_rgb.jpg",
+      "references": 1,
+      "observations": 2,
+      "sha256": "4d567b1d8e7ecefd331c94ef5c9d05562e34228c8f5788465606e3c6d152e4a6"
+    },
+    {
+      "imageId": "2021_04_01_wageningen_1471_rgb.png",
+      "path": "validation/fishledger/v2/fdwe/2021_04_01_wageningen_1471_rgb.json",
+      "imagePath": "assets/fdwe/test-samples/2021_04_01_wageningen_1471_rgb.jpg",
+      "references": 3,
+      "observations": 3,
+      "sha256": "769551593e1ff9ab08dfbf5a82296468c70e5975fbfd6927343ce43a0f855bbd"
+    },
+    {
+      "imageId": "2021_04_30_harlingen_105_rgb.png",
+      "path": "validation/fishledger/v2/fdwe/2021_04_30_harlingen_105_rgb.json",
+      "imagePath": "assets/fdwe/test-samples/2021_04_30_harlingen_105_rgb.jpg",
+      "references": 3,
+      "observations": 3,
+      "sha256": "ab412aa4246cde105dfa927b0a922cdd263392de0ad4dc94128fa6519ec01f1c"
+    },
+    {
+      "imageId": "2021_09_30_den_helder_462_rgb.png",
+      "path": "validation/fishledger/v2/fdwe/2021_09_30_den_helder_462_rgb.json",
+      "imagePath": "assets/fdwe/test-samples/2021_09_30_den_helder_462_rgb.jpg",
+      "references": 4,
+      "observations": 5,
+      "sha256": "da5edcc428b6c5acc48de8ddf683240f4aa1aafcb69ece822c2231eaefb547c8"
+    },
+    {
+      "imageId": "2021_09_30_den_helder_464_rgb.png",
+      "path": "validation/fishledger/v2/fdwe/2021_09_30_den_helder_464_rgb.json",
+      "imagePath": "assets/fdwe/test-samples/2021_09_30_den_helder_464_rgb.jpg",
+      "references": 4,
+      "observations": 4,
+      "sha256": "c6f8c7e0499cb6d4d2edc73786c06014e24801e5a2349cef33760a2411ac216f"
+    },
+    {
+      "imageId": "2021_09_30_den_helder_586_rgb.png",
+      "path": "validation/fishledger/v2/fdwe/2021_09_30_den_helder_586_rgb.json",
+      "imagePath": "assets/fdwe/test-samples/2021_09_30_den_helder_586_rgb.jpg",
+      "references": 3,
+      "observations": 3,
+      "sha256": "f7039217cc311fd4b400179b7c76fc3ef49c5a878081fbb67bf2cce0cd106e49"
+    }
+  ]
+}

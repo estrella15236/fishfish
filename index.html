@@ -1,284 +1,167 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" href="data:," />
-  <title>FishFish · 真实现场分析</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    body { font-family: 'Inter', sans-serif; background: #f8fafc; color: #0f172a; }
-    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
-    .canvas-stage-bg { background-color: #f1f5f9; background-image: linear-gradient(to right, rgba(148,163,184,.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,.16) 1px, transparent 1px); background-size: 24px 24px; }
-    #upload-canvas { max-height: 64vh; width: 100%; object-fit: contain; }
-    input[type=range] { accent-color: #0284c7; }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FishLedger · Evidence Auditing</title>
+<link rel="icon" href="data:," />
+<style>
+:root{--bg:#f5f7fa;--card:#fff;--line:#e2e8f0;--ink:#0f172a;--muted:#64748b;--sky:#0284c7;--green:#059669;--amber:#d97706;--rose:#e11d48;--violet:#7c3aed}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.wrap{max-width:1480px;margin:0 auto;padding:0 18px}
+.hrow{display:flex;align-items:center;gap:14px;padding:10px 0;flex-wrap:wrap}
+.brand{font-weight:800;font-size:18px;letter-spacing:-.3px}.brand span{color:var(--sky)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 9px;font:10px ui-monospace,monospace;color:var(--muted)}.chip b{color:var(--ink)}
+nav{display:flex;gap:4px;overflow:auto;padding-bottom:8px}nav button{border:0;background:transparent;padding:7px 12px;border-radius:8px;font-size:12px;color:var(--muted);cursor:pointer;white-space:nowrap}nav button.on{background:#e0f2fe;color:#075985;font-weight:700}
+.hero{position:relative;border-radius:16px;overflow:hidden;margin:16px 0;cursor:pointer;border:1px solid var(--line);background:#0b1220;min-height:150px}
+.hero img{width:100%;height:180px;object-fit:cover;opacity:.72;display:block}
+.hero .hcopy{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:16px 18px;color:#e2e8f0;background:linear-gradient(180deg,rgba(2,6,23,.05),rgba(2,6,23,.78))}
+.hero h1{margin:0;font-size:20px;letter-spacing:-.4px}.hero p{margin:4px 0 0;font-size:12px;color:#cbd5e1}
+main{padding:0 0 60px}.panel{display:none}.panel.on{display:block}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:minmax(0,1.2fr) minmax(360px,.8fr)}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}h2{font-size:13px;margin:0 0 10px}h3{font-size:12px;margin:0 0 8px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.spread{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.muted{color:var(--muted);font-size:11px}.mono{font-family:ui-monospace,monospace}.big{font-size:20px;font-weight:800;letter-spacing:-.4px}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:6px;font-size:10px;font-weight:700;border:1px solid}
+.ok{background:#ecfdf5;color:#047857;border-color:#a7f3d0}.warn{background:#fffbeb;color:#b45309;border-color:#fde68a}.bad{background:#fff1f2;color:#be123c;border-color:#fecdd3}.info{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
+button.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;font-size:11px;cursor:pointer}button.btn.primary{background:var(--sky);border-color:var(--sky);color:#fff;font-weight:700}button.btn.dark{background:#0f172a;border-color:#0f172a;color:#fff}button.btn:disabled{opacity:.4;cursor:not-allowed}
+select{padding:6px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;font-size:12px}
+.scroll{max-height:520px;overflow:auto}table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line);padding:5px 4px;position:sticky;top:0;background:#fff}td{border-bottom:1px solid #f1f5f9;padding:5px 4px;vertical-align:top}
+tr.click{cursor:pointer}tr.click:hover,tr.sel{background:#f0f9ff}.okText{color:#047857;font-weight:700}.badText{color:#be123c;font-weight:700}.warnText{color:#b45309;font-weight:700}
+.stage{position:relative;background:#0b1220;border-radius:12px;overflow:hidden;min-height:420px;display:flex;align-items:center;justify-content:center}
+.stage canvas{max-width:100%;max-height:620px;display:block}.stage video,.stage .vwrap{width:100%;max-height:620px;display:block;background:#0b1220}
+.vwrap{position:relative}.vwrap video{width:100%;display:block;max-height:620px}.vwrap canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;max-height:none}
+.kv{display:grid;grid-template-columns:132px 1fr;gap:4px 10px;font-size:11px}.kv .k{color:var(--muted)}
+.kvmini{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:2px 6px;margin:2px 4px 2px 0;background:#f8fafc}
+.pill{border:1px solid var(--line);border-radius:9px;padding:7px 9px;background:#f8fafc;font-size:11px}.pill .lbl{font-size:9px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px}
+.note{font-size:10px;color:var(--muted);line-height:1.5}
+.warnbox{border-left:3px solid #f59e0b;background:#fffbeb;padding:8px 10px;border-radius:0 8px 8px 0;font-size:11px}
+.okbox{border-left:3px solid #10b981;background:#ecfdf5;padding:8px 10px;border-radius:0 8px 8px 0;font-size:11px}
+.toggle{padding:4px;border:1px solid var(--line);border-radius:999px;background:#f8fafc;display:inline-flex}.toggle button{border:0;background:transparent;padding:5px 10px;border-radius:999px;font-size:11px;cursor:pointer}.toggle button.on{background:#0f172a;color:#fff}
+.crop{width:100%;max-height:260px;object-fit:contain;background:#0b1220;border-radius:10px}
+.toast{position:fixed;right:18px;bottom:18px;max-width:440px;padding:10px 14px;border-radius:10px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
+.toast.on{opacity:1}.toast.ok{background:#0f172a;color:#e2e8f0}.toast.bad{background:#7f1d1d;color:#fee2e2}
+.errorSlot{display:none;margin-bottom:12px}
+@media(max-width:1100px){.g2,.g3{grid-template-columns:1fr}.stage{min-height:320px}}
+</style>
 </head>
-<body class="min-h-screen flex flex-col">
-<header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 px-4 py-2.5">
-  <div class="max-w-[1680px] mx-auto flex flex-wrap items-center justify-between gap-3">
-    <div class="flex items-center gap-3">
-      <a href="index.html" class="w-9 h-9 rounded-lg bg-slate-900 text-white flex items-center justify-center shadow-sm shrink-0">
-        <svg class="w-5 h-5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12c3.5-5 9.5-5 14 0 1.5-2 3-2.5 4-2.5-.5 2.5-.5 2.5 0 5-1 0-2.5-.5-4-2.5-4.5 5-10.5 5-14 0z"/><circle cx="7" cy="11.5" r="1" fill="currentColor"/></svg>
-      </a>
-      <div><h1 class="text-base font-bold">FishFish · 真实现场分析</h1><p class="text-xs text-slate-500">真实视频 · 自动机位 · 浏览器本地推理 · 视频不离开设备</p></div>
-    </div>
-    <div class="flex items-center gap-2 text-xs">
-      <span id="uw-status" class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 font-mono text-slate-600">等待文件</span>
-      <a href="experiments.html" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-50">实验验证</a>
-      <a href="phase2-demo.html" class="px-2.5 py-1.5 rounded-lg bg-white border border-violet-200 text-violet-800 hover:bg-violet-50">阶段2A Demo</a>
-      <a href="fishledger.html" class="px-2.5 py-1.5 rounded-lg bg-white border border-emerald-200 text-emerald-800 hover:bg-emerald-50">FishLedger 审核</a>
-      <a href="assets/demo-videos/fishvis-b02-840-10s.mp4" download class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-50">下载原片</a>
-    </div>
+<body>
+<header><div class="wrap">
+  <div class="hrow">
+    <div class="brand">Fish<span>Ledger</span></div>
+    <div class="chips" id="buildChips"></div>
+    <div style="flex:1"></div>
+    <span class="badge info" id="modeBadge">Precomputed replay</span>
+    <span class="badge info" id="loadState">loading evidence…</span>
+    <button class="btn" id="resetDemo">Reset demo</button>
+    <a class="btn" id="analyzeOwn" href="./upload.html">Analyze your own file</a>
   </div>
-</header>
+  <nav id="tabs">
+    <button data-tab="fdwe" class="on">FDWE · measured</button>
+    <button data-tab="fishvis">FishVIS · LWR contract</button>
+    <button data-tab="griidc">GRIIDC · detected-only</button>
+    <button data-tab="ledger">Audit Ledger</button>
+  </nav>
+</div></header>
 
-<section id="underwater-showcase" class="max-w-[1680px] w-full mx-auto px-3 sm:px-4 pt-3">
-  <div class="rounded-xl border border-cyan-200 bg-gradient-to-br from-cyan-50 via-white to-sky-50 overflow-hidden">
-    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.45fr)_380px] gap-0">
-      <div class="relative bg-slate-950 aspect-video overflow-hidden">
-        <video id="uw-demo-video" class="absolute inset-0 w-full h-full object-contain" src="assets/demo-videos/griidc-mahi-15s.mp4" muted loop playsinline preload="metadata"></video>
-        <canvas id="uw-demo-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
-        <div class="absolute left-3 top-3 flex items-center gap-2">
-          <span class="px-2 py-1 rounded-md bg-cyan-500/90 text-white text-[10px] font-bold tracking-wide">水下多鱼 · 检测/计数</span>
-          <span id="uw-demo-count" class="px-2 py-1 rounded-md bg-slate-950/70 text-cyan-100 text-[10px] font-mono">—</span>
-        </div>
-        <div class="absolute left-3 bottom-3 flex items-center gap-2">
-          <button id="uw-demo-play" type="button" class="px-3 py-1.5 rounded-lg bg-white/90 text-slate-900 text-xs font-semibold">播放</button>
-          <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg bg-slate-950/60 text-cyan-100 text-[10px]"><input id="uw-demo-boxes" type="checkbox" checked class="rounded border-slate-500" /> 显示检测框</label>
-        </div>
-      </div>
-      <div class="p-4 sm:p-5 flex flex-col gap-3">
-        <div class="flex items-start justify-between gap-3">
-          <div>
-            <h2 class="text-base font-bold text-slate-900">水下多鱼检测与计数</h2>
-            <p class="text-[11px] text-slate-500 mt-1">GRIIDC 封闭水池 · 真实水下视频 · 16 尾参考个体</p>
-          </div>
-          <span class="px-2 py-1 rounded-md bg-amber-50 border border-amber-200 text-amber-800 text-[10px] font-bold shrink-0">非测重场景</span>
-        </div>
-        <div class="grid grid-cols-3 gap-2">
-          <div class="rounded-lg border border-slate-200 bg-white p-2.5"><div class="text-[9px] uppercase tracking-wide text-slate-400">参考个体</div><div class="text-xl font-extrabold">16</div><div class="text-[9px] text-slate-400">同批参考</div></div>
-          <div class="rounded-lg border border-slate-200 bg-white p-2.5"><div class="text-[9px] uppercase tracking-wide text-slate-400">中位检出</div><div class="text-xl font-extrabold text-cyan-700">12/16</div><div class="text-[9px] text-slate-400">15 个分析帧</div></div>
-          <div class="rounded-lg border border-slate-200 bg-white p-2.5"><div class="text-[9px] uppercase tracking-wide text-slate-400">稳定轨迹</div><div class="text-xl font-extrabold">30</div><div class="text-[9px] text-slate-400">含断轨/重复</div></div>
-        </div>
-        <p class="text-[11px] leading-relaxed text-slate-600">系统在真实水下视频中完成检测、跟踪与计数。该场景存在反光、遮挡和断轨；<b>没有逐鱼实称，也没有可靠的逐鱼尺度与测长</b>，因此不输出逐鱼重量。5473.6 g 是同一批实称组均值重建的参考总量，不是模型结果。</p>
-        <div class="rounded-lg bg-slate-50 border border-slate-200 p-2.5 text-[10px] text-slate-500 leading-snug">
-          <b class="text-slate-700">能力边界：</b>这一块展示“水下能看见、能跟踪、能计数”；逐鱼实称验证核心将使用 FDWE 数据；41 秒页面展示 LWR 估算与尺度契约降级。
-        </div>
-        <div class="flex flex-wrap gap-2 mt-auto">
-          <a href="phase2-demo.html" class="px-3 py-2 rounded-lg bg-slate-900 text-white text-xs font-semibold">打开 41 秒 LWR 估算 Demo</a>
-          <a href="experiments.html" class="px-3 py-2 rounded-lg bg-white border border-slate-200 text-slate-700 text-xs font-medium">更多水下/实验场景</a>
-        </div>
-      </div>
-    </div>
+<main class="wrap">
+  <div class="hero" id="hero" title="Open the GRIIDC count view">
+    <img id="heroPoster" alt="Underwater fish footage poster" />
+    <div class="hcopy"><h1>Audit every fish observation</h1>
+      <p>Measured references, estimated weights and detection counts in one evidence ledger. Click the poster for the GRIIDC underwater count.</p></div>
   </div>
-</section>
 
-<main class="flex-1 max-w-[1680px] w-full mx-auto p-3 sm:p-4 grid grid-cols-1 lg:grid-cols-[310px_minmax(0,1fr)_360px] gap-4 items-start">
-  <div class="lg:col-span-3 rounded-xl border border-sky-200 bg-sky-50/80 p-3.5 flex flex-wrap items-center justify-between gap-3">
-    <div><div class="text-sm font-bold text-sky-950">真实连续视频 · 一次点击自动分析</div>
-      <div class="text-[11px] text-sky-800 mt-0.5">默认载入 FishVIS v1.02 传送带原片。系统自动识别固定机位、逐尾跟踪、鱼种、体长与 LWR 估算重量（estimated，非逐鱼实称）及去重汇总；不需要选模型、点标定线或确认鱼种。</div></div>
-    <div class="flex flex-wrap gap-2">
-      <button type="button" onclick="window.FishUploadWorkbench && window.FishUploadWorkbench.loadFromUrl('assets/demo-videos/fishvis-b02-840-10s.mp4','fishvis-multispecies-10s.mp4')" class="px-3 py-1.5 rounded-lg bg-white border border-sky-200 text-xs font-semibold text-sky-900">载入 FishVIS 原片</button>
-      <button type="button" onclick="document.querySelector('#uw-analyze').click()" class="px-3 py-1.5 rounded-lg bg-sky-600 text-white text-xs font-semibold">开始分析</button>
-      <a href="assets/demo-videos/fishvis-b02-840-10s.mp4" download class="px-3 py-1.5 rounded-lg bg-white border border-sky-200 text-xs font-semibold text-sky-900">下载原片</a>
-    </div>
-  </div>
-  <aside class="bg-white rounded-xl border border-slate-200 shadow-sm p-3.5 space-y-4">
-    <div>
-      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">1. 输入</h2>
-      <label class="flex flex-col items-center justify-center w-full p-4 border border-dashed border-slate-300 rounded-lg bg-slate-50/70 hover:bg-slate-100 cursor-pointer text-center">
-        <svg class="w-5 h-5 text-slate-400 mb-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
-        <span class="text-xs font-medium text-slate-700">选择图片或视频</span>
-        <span class="text-[10px] text-slate-400 mt-0.5">JPG / PNG / MP4 / WebM · 本地</span>
-        <input id="uw-file" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm" class="hidden" />
-      </label>
-      <div id="uw-file-badge" class="hidden mt-2 px-2.5 py-1.5 rounded-md bg-slate-100 border border-slate-200 text-[11px] font-mono text-slate-700 truncate"></div>
-      <div class="mt-2 grid grid-cols-2 gap-2">
-        <button type="button" onclick="window.FishUploadWorkbench && window.FishUploadWorkbench.loadFromUrl('assets/demo-videos/fishvis-b02-840-10s.mp4','fishvis-multispecies-10s.mp4')" class="px-2 py-1.5 rounded-lg bg-white border border-slate-200 text-[10px] font-medium hover:bg-slate-50">FishVIS 多物种样例</button>
-        <button type="button" onclick="window.FishUploadWorkbench && window.FishUploadWorkbench.loadFromUrl('assets/demo-videos/griidc-mahi-15s.mp4','griidc-mahi-15s.mp4')" class="px-2 py-1.5 rounded-lg bg-white border border-slate-200 text-[10px] font-medium hover:bg-slate-50">GRIIDC 鲯鳅样例</button>
+  <section class="panel on" id="p-fdwe">
+    <div class="errorSlot" id="fdweError"></div>
+    <div class="warnbox" style="margin-bottom:12px"><b>Evidence classes:</b> FDWE label weights are <b>measured</b>; model outputs are <b>estimated (regression)</b>. The policy gates the estimate, never the measured reference. This view is a cached-observation policy replay; no inference runs here.</div>
+    <div class="grid g2">
+      <div class="card">
+        <div class="spread"><h2>FDWE · measured reference vs estimated weight</h2>
+          <div class="row"><select id="fdweSample"></select><select id="fdwePolicy"></select></div></div>
+        <div class="stage"><canvas id="fdweCanvas"></canvas></div>
+        <div class="row" style="margin-top:8px"><span class="badge info" id="fdweStageBadge">Selected image</span><span class="muted" id="fdweImageMeta"></span></div>
+        <div class="summary" id="fdweSummary" style="margin-top:10px"></div>
+        <p class="note" id="fdweNote"></p>
+        <div class="card" id="fdweReplay" style="margin-top:10px;background:#f8fafc"></div>
       </div>
-      <p class="text-[10px] text-slate-400 mt-1">公开真实样例，走与用户上传相同的 FishCore 入口；无尺度时不输出绝对重量。</p>
-    </div>
-
-    <hr class="border-slate-100" />
-    <div>
-      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">2. 尺度 / 标定</h2>
-      <select id="uw-scale-mode" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs">
-        <option value="none">无参照物（不测绝对体长/体重）</option>
-        <option value="aruco">ArUco 标定卡（自动四角 + 单应）</option>
-        <option value="manual">手动两点（已知长度）</option>
-      </select>
-      <div id="uw-aruco-box" class="mt-2 hidden">
-        <label class="text-[11px] text-slate-500">标定卡实际边长（mm）</label>
-        <input id="uw-marker" type="number" min="1" step="0.1" value="50" class="w-full mt-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-mono" />
-        <p class="text-[10px] text-slate-400 mt-1">必须与打印尺寸一致；未填写不输出绝对长度。</p>
+      <div class="card">
+        <div class="spread"><h2>Instance audit</h2><span class="badge info" id="fdweBadge">—</span></div>
+        <div class="scroll" style="max-height:300px"><table id="fdweTable"></table></div>
+        <h3 style="margin-top:12px">Selected instance</h3>
+        <div class="row"><canvas id="fdweCrop" class="crop" style="max-width:180px;height:180px" aria-label="crop"></canvas></div>
+        <div class="kv" id="fdweDetail" style="margin-top:8px"></div>
+        <div class="row" style="margin-top:10px"><button class="btn primary" id="fdweExportJson">Export this image JSON</button><button class="btn" id="fdweExportCsv">CSV</button></div>
+        <p class="note">The sample summary is for the selected image. Official N=197 numbers are under “Frozen test replay”, not here.</p>
       </div>
-      <div id="uw-manual-box" class="mt-2 hidden">
-        <label class="text-[11px] text-slate-500">两点实际长度（mm）</label>
-        <input id="uw-mm" type="number" min="1" step="0.1" value="100" class="w-full mt-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-mono" />
-        <button id="uw-manual-start" type="button" class="mt-2 w-full py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-medium">在画面上点两个点</button>
-        <p id="uw-manual-info" class="text-[10px] text-slate-400 mt-1">点击起点和终点；两点须在同一平面。</p>
-      </div>
-      <p id="uw-scale-info" class="text-[10px] text-slate-400 mt-2 leading-snug">无尺度时只输出像素体长与相对结果，重量为待确认。</p>
-    </div>
-
-    <hr class="border-slate-100" />
-    <div>
-      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">3. 鱼种</h2>
-      <div id="uw-species-status" class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-[11px] text-slate-600 leading-snug">选中鱼后自动分类；低置信保留未知。</div>
-      <select id="uw-species" class="mt-2 w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs">
-        <option value="">未知 / 待确认（自动）</option>
-      </select>
-      <p class="text-[10px] text-slate-400 mt-1">人工选择只影响当前选中鱼；用于修正低置信结果。</p>
-      <label class="block mt-2 text-[11px] text-slate-500">估重域</label>
-      <select id="uw-domain" class="mt-1 w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs">
-        <option value="general">通用场景（需尺度+长重；未验证鱼种只给候选）</option>
-        <option value="fdwe">FDWE 固定传送带机位（实验性直接估重）</option>
-        <option value="fishvis">FishVIS v1.02 矩形俯拍（目标域鱼种头）</option>
-        <option value="rockfish">Rockfish BY 桶俯拍（实称长重；需尺度）</option>
-      </select>
-      <p id="uw-domain-info" class="text-[10px] text-slate-400 mt-1">FDWE 模式只在同域固定机位使用；其他场景请用通用模式。</p>
-    </div>
-  </aside>
-
-  <section class="flex flex-col gap-3 min-w-0">
-    <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-      <div class="px-3.5 py-2 border-b border-slate-200 bg-slate-50/70 flex items-center justify-between gap-2 text-xs">
-        <div class="flex items-center gap-2 min-w-0"><span class="font-semibold text-slate-800 truncate" id="uw-title">未加载文件</span><span class="text-slate-300">|</span><span class="font-mono text-[11px] text-slate-500" id="uw-scale-label">—</span></div>
-        <div class="flex gap-2 items-center">
-          <label class="flex items-center gap-1 text-[10px] text-slate-500"><input id="uw-tiled" type="checkbox" class="rounded border-slate-300" />小目标 3×3 分块</label>
-          <button id="uw-detect" type="button" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-medium hover:bg-slate-800">分析当前帧</button>
-          <button id="uw-analyze" type="button" class="px-3 py-1.5 rounded-lg bg-sky-600 text-white text-xs font-medium hover:bg-sky-700">分析完整视频</button>
-          <span class="flex items-center gap-1 text-[10px] text-slate-500">区间
-            <input id="uw-range-start" type="number" step="0.1" min="0" value="0" class="w-14 rounded border border-slate-200 px-1 py-0.5" />
-            <span>–</span>
-            <input id="uw-range-end" type="number" step="0.1" min="0" value="" class="w-14 rounded border border-slate-200 px-1 py-0.5" />
-            <button id="uw-analyze-range" type="button" class="px-2 py-1 rounded bg-slate-700 text-white">分析区间</button>
-          </span>
-        </div>
-      </div>
-      <div id="uw-stage" class="relative canvas-stage-bg overflow-hidden flex items-center justify-center" style="min-height:340px;">
-        <video id="upload-video" class="hidden" muted playsinline loop></video>
-        <canvas id="upload-canvas" class="block"></canvas>
-        <div id="uw-empty" class="absolute text-center text-slate-400 text-sm">选择文件后在此检测</div>
-      </div>
-      <div class="px-3.5 py-2 border-t border-slate-200 flex items-center gap-3">
-        <button id="uw-play" type="button" class="w-8 h-8 rounded-lg bg-slate-900 text-white text-xs">▶</button>
-        <input id="uw-scrub" type="range" min="0" max="1000" value="0" class="flex-1" />
-        <span id="uw-time" class="text-[11px] font-mono text-slate-500 w-24 text-right">0.00 s</span>
-      </div>
-    </div>
-    <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-3.5">
-      <div class="flex items-center justify-between mb-2"><h3 class="text-xs font-bold text-slate-800">采样时间线</h3><span id="uw-tl-badge" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-500">—</span></div>
-      <div id="uw-timeline" class="grid gap-1 h-10 items-end bg-slate-50 p-1.5 rounded-lg border border-slate-200/80" style="grid-template-columns:repeat(20,minmax(0,1fr));"></div>
-      <p class="text-[10px] text-slate-400 mt-1">点击柱形跳到该采样帧；蓝柱=有有效测量，琥珀=全部被拦截，红=无检测。汇总只累加有效实体，被拦截/无尺度/未识别保留待确认。</p>
     </div>
   </section>
 
-  <aside class="space-y-4">
-    <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
-      <div class="flex items-center justify-between mb-2"><h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">整段汇总</h2><span id="uw-summary-badge" class="px-2 py-1 rounded text-[10px] font-mono bg-slate-100 border border-slate-200 text-slate-500">—</span></div>
-      <div id="uw-summary" class="space-y-2 text-xs"><p class="text-slate-400 text-[11px]">尚未分析。</p></div>
-      <div id="uw-entity-table" class="mt-3 overflow-x-auto"></div>
+  <section class="panel" id="p-fishvis">
+    <div class="errorSlot" id="fvError"></div>
+    <div class="card">
+      <div class="spread"><div><h2>FishVIS · physical-scale contract</h2><p class="muted">Every weight is estimated from a length–weight relationship. None is a measured reference.</p></div>
+        <div class="toggle" id="scaleToggle"><button data-scale="on" class="on">Scale on</button><button data-scale="off">Scale off</button></div></div>
+      <div id="fvBanner" style="margin-top:10px"></div>
+      <div class="summary" id="fvSummary" style="margin-top:10px"></div>
     </div>
-    <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
-      <div class="flex items-center justify-between mb-2"><h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">选中鱼</h2><span id="uw-entity-badge" class="px-2 py-1 rounded text-[10px] font-mono bg-slate-100 border border-slate-200 text-slate-500">未选中</span></div>
-      <div id="uw-entity" class="space-y-2 text-xs"><p class="text-slate-400 text-[11px]">检测后点击画面中的鱼。</p></div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card"><h2>41 s replay · B cohort (13 original individuals)</h2>
+        <div class="vwrap"><video id="fvVideo" muted loop playsinline controls preload="metadata"></video><canvas id="fvCanvas"></canvas></div>
+        <div class="scroll" style="max-height:300px;margin-top:10px"><table id="fvTable"></table></div>
+      </div>
+      <div class="card"><h2>Evidence detail</h2><img id="fvCrop" alt="fish crop" style="width:100%;border-radius:10px;background:#0b1220" /><div class="kv" id="fvDetail" style="margin-top:10px"></div>
+        <div id="fvCalibration" style="margin-top:12px"></div>
+        <p class="note" style="margin-top:8px">On scale removal, TL and LWR weights are invalidated; detections and pixel lengths remain. Click a row to jump to its measurement frame.</p></div>
     </div>
-    <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
-      <div class="flex items-center justify-between mb-2"><h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">质量门禁</h2><span id="uw-gate-badge" class="px-2 py-1 rounded text-[10px] font-mono bg-slate-100 border border-slate-200 text-slate-500">—</span></div>
-      <div id="uw-gate" class="space-y-2 text-xs"><p class="text-slate-400 text-[11px]">选中鱼后显示。</p></div>
+  </section>
+
+  <section class="panel" id="p-griidc">
+    <div class="errorSlot" id="gError"></div>
+    <div class="grid g2">
+      <div class="card"><div class="spread"><h2>GRIIDC · underwater count</h2><span class="badge warn">detected-only</span></div>
+        <div class="vwrap"><video id="griidcVideo" muted loop playsinline controls preload="none"></video><canvas id="griidcCanvas"></canvas></div>
+        <div class="row" style="margin-top:8px"><select id="gFrame"></select><span class="badge info" id="gTime">nearest analysis frame: —</span></div>
+        <p class="note" id="gNote"></p>
+      </div>
+      <div class="card"><h2>Count observations</h2><div class="summary" id="gSummary"></div>
+        <div class="scroll" style="max-height:420px;margin-top:10px"><table id="gTable"></table></div>
+        <div class="kv" id="gDetail" style="margin-top:10px"></div>
+        <p class="note" style="margin-top:8px">A unique count needs resolved identities. With fragments and per-frame detections it is rejected with <span class="mono">identity_unresolved</span>; no median or weight is substituted.</p>
+      </div>
     </div>
-    <div class="grid grid-cols-2 gap-2">
-      <button id="uw-export" type="button" class="w-full py-2 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-semibold">导出实体 JSON</button>
-      <button id="uw-export-csv" type="button" class="w-full py-2 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-semibold">导出逐鱼 CSV</button>
+  </section>
+
+  <section class="panel" id="p-ledger">
+    <div class="errorSlot" id="ledgerError"></div>
+    <div class="grid g2">
+      <div class="card"><div class="spread"><h2>Audit Ledger</h2><div class="row">
+          <select id="ledgerScene"><option value="">All scenes</option><option value="FDWE">FDWE</option><option value="FishVIS">FishVIS</option><option value="GRIIDC">GRIIDC</option></select>
+          <select id="ledgerSource"><option value="">All sources</option><option value="measured">measured</option><option value="regression">regression</option><option value="LWR">LWR</option><option value="detection">detection</option></select>
+          <select id="ledgerType"><option value="">All types</option><option value="weight">weight</option><option value="length">length</option><option value="count">count</option></select>
+          <select id="ledgerStatus"><option value="">All statuses</option><option value="accepted">accepted</option><option value="rejected">rejected</option></select>
+          <button class="btn" id="ledgerRefresh">Reload</button></div></div>
+        <div class="scroll" style="max-height:600px"><table id="ledgerTable"></table></div>
+        <div class="row" style="margin-top:10px"><button class="btn primary" id="ledgerJson">Export JSON</button><button class="btn" id="ledgerCsv">CSV</button></div>
+        <p class="note" id="ledgerNote"></p>
+      </div>
+      <div class="card"><h2>Ledger summary</h2><div id="ledgerSummary"></div>
+        <h3 style="margin-top:12px">Record anatomy</h3><div class="kv">
+          <div class="k">snapshot_id</div><div>one snapshot per action; both downloads reuse it</div>
+          <div class="k">value</div><div>current valid value; rejected/unavailable is null</div>
+          <div class="k">checks</div><div>fact-level evidence detail</div>
+          <div class="k">depends_on</div><div>observation ids; revoked dependencies propagate</div>
+          <div class="k">provenance</div><div>dataset, asset hashes, models, calibration</div></div>
+        <div class="okbox" style="margin-top:10px">Rejected estimates export as null with a non-empty reason list. Measured references remain independently valid.</div>
+      </div>
     </div>
-  </aside>
+  </section>
 </main>
-
-<!-- FishCore 需要的隐藏控件（新版 UI 不直接使用，避免初始化缺失） -->
-<div id="fishcore-sandbox" style="display:none">
-  <input id="file-input" type="file" /><div id="dropzone"></div><div id="upload-workspace"></div><div id="upload-status"></div><div id="upload-results"></div>
-  <input id="upload-scrub" type="range" /><button id="upload-detect"></button><button id="upload-analyze"></button><button id="upload-analyze-local"></button><button id="upload-analyze-track"></button>
-  <input id="marker-mm" /><div id="scale-info"></div><input id="manual-mm" /><span id="manual-scale"></span><button id="manual-start"></button><button id="manual-apply"></button>
-  <input id="rect-h" /><input id="rect-w" /><input id="rect-preset" /><button id="rect-start"></button><div id="rect-info"></div><span id="rect-scale"></span>
-  <button id="ruler-start"></button><button id="ruler-done"></button><div id="ruler-list"></div><div id="ruler-info"></div><span id="ruler-scale"></span>
-  <button id="laser-auto"></button><button id="laser-manual"></button><input id="laser-mm" /><span id="laser-scale"></span><div id="laser-info"></div>
-  <button id="calib-add"></button><button id="calib-import"></button><button id="calib-export"></button><div id="calib-list"></div><div id="calib-info"></div>
-  <select id="species-select"><option value="Dicentrarchus labrax">Dicentrarchus labrax</option></select>
-  <span id="species-lwr"></span>
-  <select id="weight-model"><option value="lwr">lwr</option><option value="calibrated">calibrated</option><option value="custom">custom</option></select>
-  <span id="weight-model-note"></span><input id="custom-a" /><input id="custom-b" /><div id="custom-lwr"></div>
-</div>
-
-<script src="lwr-data.js"></script>
-<script src="direct-weight-data.js"></script>
-<script src="fdwe-heads.js"></script>
-<script src="fishvis-heads.js"></script>
-<script src="fishvis-length.js"></script>
-<script src="fishvis-cod-rechecker.js"></script>
-<script src="capture-profiles.js"></script>
-<script src="uncertainty.js"></script>
-<script src="vendor/ort/ort.min.js"></script>
-<script src="vendor/aruco/cv.js"></script>
-<script src="vendor/aruco/aruco.js"></script>
-<script src="species-support.js"></script>
-<script src="species-decision.js"></script>
-<script src="entity-ledger.js"></script>
-<script src="prediction-interval.js"></script>
-<script src="capture-geometry.js"></script>
-<script src="upload-infer.js"></script>
-<script src="upload-workbench.js"></script>
-<script>
-window.addEventListener('load', () => {
-  if (window.__stage2AutoLoaded) return;
-  window.__stage2AutoLoaded = true;
-  setTimeout(() => {
-    if (window.FishUploadWorkbench) {
-      window.FishUploadWorkbench.loadFromUrl('assets/demo-videos/fishvis-b02-840-10s.mp4','fishvis-multispecies-10s.mp4')
-        .then(() => { const v=document.querySelector('#upload-video'); if(v) v.pause(); })
-        .catch(e => console.warn('auto sample load failed', e));
-    }
-  }, 400);
-});
-</script>
-<script>
-(function(){
-  const video=document.querySelector('#uw-demo-video'), canvas=document.querySelector('#uw-demo-canvas'), ctx=canvas.getContext('2d');
-  const countEl=document.querySelector('#uw-demo-count'), playBtn=document.querySelector('#uw-demo-play'), boxesEl=document.querySelector('#uw-demo-boxes');
-  let scene=null, last=0;
-  function fit(){ const r=canvas.getBoundingClientRect(); const dpr=window.devicePixelRatio||1; canvas.width=Math.max(1,Math.round(r.width*dpr)); canvas.height=Math.max(1,Math.round(r.height*dpr)); ctx.setTransform(dpr,0,0,dpr,0,0); }
-  function draw(){
-    if(!scene) return;
-    const t=video.currentTime||0; const frames=scene.frames||[];
-    let f=frames[0]; for(const x of frames){ if(Math.abs(x.t-t)<Math.abs(f.t-t)) f=x; }
-    const W=canvas.clientWidth, H=canvas.clientHeight; ctx.clearRect(0,0,W,H);
-    const fishes=(f&&f.fishes)||[];
-    countEl.textContent=`t=${t.toFixed(1)}s · 检出 ${fishes.length}`;
-    if(!boxesEl.checked) return;
-    fishes.forEach(x=>{ const b=x.bbox; const x1=b[0]*W,y1=b[1]*H,x2=b[2]*W,y2=b[3]*H; const s=x.score||0;
-      ctx.strokeStyle=s>=0.5?'rgba(34,211,238,.95)':'rgba(251,191,36,.9)'; ctx.lineWidth=Math.max(1.2,W/700);
-      ctx.strokeRect(x1,y1,x2-x1,y2-y1);
-      const label=`#${x.trackId??''} ${(s*100).toFixed(0)}%`;
-      ctx.font=`600 ${Math.max(10,W/70)}px ui-monospace,monospace`; const tw=ctx.measureText(label).width+6;
-      ctx.fillStyle=s>=0.5?'rgba(8,145,178,.9)':'rgba(180,83,9,.9)'; ctx.fillRect(x1,Math.max(0,y1-14),tw,14);
-      ctx.fillStyle='#fff'; ctx.fillText(label,x1+3,Math.max(10,y1-4));
-    });
-  }
-  function loop(){ if(!video.paused){ draw(); requestAnimationFrame(loop); } }
-  fetch('assets/demo-videos/griidc-scene.json').then(r=>r.ok?r.json():null).then(d=>{ scene=d; fit(); draw(); }).catch(()=>{});
-  playBtn.addEventListener('click',()=>{ if(video.paused){ video.play().then(()=>{playBtn.textContent='暂停';loop();}).catch(()=>{}); } else { video.pause(); playBtn.textContent='播放'; } });
-  video.addEventListener('pause',()=>{ playBtn.textContent='播放'; draw(); });
-  video.addEventListener('play',()=>{ playBtn.textContent='暂停'; loop(); });
-  video.addEventListener('seeked',draw); video.addEventListener('timeupdate',draw);
-  boxesEl.addEventListener('change',draw);
-  window.addEventListener('resize',()=>{ fit(); draw(); });
-  fit(); draw();
-})();
-</script>
+<div class="toast" id="toast"></div>
+<script src="fishledger-policies.generated.js"></script>
+<script src="fishledger-contracts.js"></script>
+<script src="fishledger-ledger.js"></script>
+<script src="fishledger-app.js"></script>
 </body>
 </html>

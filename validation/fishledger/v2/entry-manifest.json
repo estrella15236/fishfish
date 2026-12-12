@@ -1,0 +1,101 @@
+{
+  "schemaVersion": "fishledger-entry-manifest-v2",
+  "buildId": "5c83d66db933",
+  "policyVersion": "fishledger-fdwe-policies-v1",
+  "contractVersion": "fishledger-contracts-v2",
+  "evidenceVersion": "fishledger-fishvis-v2",
+  "role": "slim first-screen manifest; heavy scene data loads on demand",
+  "assets": {
+    "css": "styles.css",
+    "fdweIndex": "validation/fishledger/v2/fdwe-index.json",
+    "fdweDefault": "validation/fishledger/v2/fdwe/2021_02_25_den_helder_1148_rgb.json",
+    "fdweEval": "validation/fishledger/fdwe-policy-eval.json",
+    "fishvisCache": "validation/fishledger/v2/fishvis-entities.json",
+    "fishvisConfig": "configs/fishledger-fishvis-v2.json",
+    "fishvisVideo": "assets/phase2/fishvis-b04-760-1087.webm",
+    "griidcScene": "assets/demo-videos/griidc-scene.json",
+    "griidcCounts": "validation/fishledger/v2/griidc-counts-v2.json",
+    "griidcVideo": "assets/demo-videos/griidc-mahi-15s.mp4",
+    "griidcPoster": "assets/demo-videos/griidc-poster.jpg",
+    "captureManifest": "assets/demo-videos/capture-manifest.json"
+  },
+  "hashes": {
+    "policy": "f7373299a4ab5aab5324f832e5166fdb925d60fd852222e362c7e408fc832bc4",
+    "contracts": "1a0a8d3f41564fad42776535aa1f89db19dfb955df349339f1637bbb89a4ca6e",
+    "registry": "5183b7cc6a89aaf59ef52c09557606067e785c23289533c99d9ecc1ec27e8b86",
+    "fishvisConfig": "c6a31ea38eedbcf5374f9de240ea0ad44904bcd9b948236eff5ef472d734af90",
+    "griidcCounts": "79d8d231cdbe345611239fb93eece09f5e39f052432de55ef0dccef11b5a5275",
+    "griidcPoster": "cb94413e6978c191fe7b8bef749cc013d050ffb82849d63cf55ff2ae78212fbb"
+  },
+  "modelHashes": {
+    "fdwe-detector": "bac50ca077f3c3ad9e63d7a18748a7cd4f09cbee85cac2732a1f05c8c0f0057c",
+    "fdwe-classifier": "3d5d0340cf1334cd1a8d3f1d5c4ee10cd368d7d354f513270bfac180bd094e49",
+    "fdwe-heads": "afa5874a267776f0a92a82c40b72784d500a5fb78c130dda3b8f0816da8abf1f",
+    "fishvis-detector": "3213bfe205867840d367e028ed9d13f079a057a20d22ab0f64393a89e2f63851",
+    "fishvis-head": "cb4d502e2c54d16b214e3cfa1927f5608b6c9934b3b7abe8b270a92a9ba7adf9",
+    "fishvis-length": "52648679d511078c54b5522c91cdf3695ef7f46e77effa811dc3173c2673dab4",
+    "fishvis-rechecker": "019ecf88dfcd2321e467ed9987259eb401b5da15ef0451628792988c8b25fa67",
+    "griidc-detector": "bac50ca077f3c3ad9e63d7a18748a7cd4f09cbee85cac2732a1f05c8c0f0057c"
+  },
+  "assetHashes": {
+    "fdwe": {
+      "2021_02_25_den_helder_1148_rgb.png": {
+        "original": "ee0a18604d5dd6b4bb98716f8c824e5dd19499c33b9f919334c108e1bce0c98b",
+        "display": "8ab06147a77902082fd282483e0887e8ed9473f9428ebaadacf7eac6b0729f37"
+      },
+      "2021_02_25_den_helder_1006_rgb.png": {
+        "original": "4e4e3d3c966a2b14d1e8cb36a98c3a9a825aaea2301d9399af2593895a7adae7",
+        "display": "f9950ed9adcd1ebf3d1da4fcfc329037d8b7597d6a1308fb742fce628b1ad798"
+      },
+      "2021_02_25_den_helder_1017_rgb.png": {
+        "original": "29b3d956890533efc715a021da37fd59530329210820df7153fbfadcfbed0726",
+        "display": "70361918dd8f9fd709928dc47a33cc5305abde9dc4d84b879c7f30bca0b65615"
+      },
+      "2021_02_25_den_helder_1135_rgb.png": {
+        "original": "4b3c1a534695f8f188e1e4e94a08449901e759bec06de28c6ecbe8541986bc1b",
+        "display": "ae9bc77ace448e093c61e454df71bb469a6d3f7a861caf1287e1f10305d4d8df"
+      },
+      "2021_02_25_den_helder_776_rgb.png": {
+        "original": "00d4cfa70a69e06b8f0825ce32d7b0b2e7ef2ad57d4a0e26a1c2e167088f25d7",
+        "display": "8a4478b6e39d7d567ad9662e6b6f6eec19e7e58623303e07da85b62728d4afa2"
+      },
+      "2021_02_25_den_helder_781_rgb.png": {
+        "original": "7b4939c055f4fe7bed13d36ce21ede9c3aae8425124dedab01cb2dc5c2539c1d",
+        "display": "821d6bd9ac8606fe87347fe80d6b34acab14fafaa1b4a03fead48d673a17cf40"
+      },
+      "2021_02_25_den_helder_791_rgb.png": {
+        "original": "c2b4b02a40c3daa11309df2d96d21fdc62069db7d791f5a81d3f2ddef4bdff68",
+        "display": "1338b955b79e787cf0e75d4b7d2e4d6a75811e2c5e6885a6c566ffd995ef31cb"
+      },
+      "2021_04_01_wageningen_1471_rgb.png": {
+        "original": "5ceaf0f2aa07b860b726b2861684422713eb1dd7e17df19864b330b5c008f18a",
+        "display": "3b48fdfb8443663370ea16d587557ea567b3a1bd8b3f097541dd75fbe5a1fadf"
+      },
+      "2021_04_30_harlingen_105_rgb.png": {
+        "original": "3e8b0d26038c483ee94b7420d2546d29af8114684cae13e644d7feabe87e773a",
+        "display": "e01132869213d83e6a283b2c46eaa015bbf0099feaaf1522e9ec66e1d2a4399d"
+      },
+      "2021_09_30_den_helder_462_rgb.png": {
+        "original": "8fa0310a19b643366edfdab369b2fad8243861f31dfc8cdedcaa6912ff7160d6",
+        "display": "d426a1255906d908d924285b3ede98f49a85f25e741192fd7749f9b65696a04d"
+      },
+      "2021_09_30_den_helder_464_rgb.png": {
+        "original": "b963d24603cedca7a7b1a1e1baf8944d4d42404d50698ac0253bb7fa9d9adf7b",
+        "display": "5342536dd5e3952de4e81cd2132e14f0c77e90331ca5946764f4fae4564441b9"
+      },
+      "2021_09_30_den_helder_586_rgb.png": {
+        "original": "93d2b451b4c230079c3454cf16e25b18129fb8dabb1a4ae0404556a8ecd8044d",
+        "display": "81c84a18227ba0bd7bfc1d2dfc1d82de34d6778101b91174727a88829eed0d68"
+      }
+    },
+    "fishvis": {
+      "original": "6a3d9072139eb76fe821d1189db284f05b45ecbdd7963f2bcf9b055a8c2af10f",
+      "display": "6a3d9072139eb76fe821d1189db284f05b45ecbdd7963f2bcf9b055a8c2af10f"
+    },
+    "griidc": {
+      "original": "7e2f883e0ee36b8aae4574997b87392b3f1f769f58ea36d2d7f4ab266fbb56d1",
+      "analysis": "f3085fe9a0a48526d1ba1bc810e90e29eaaf0dda55c00c8ffa9d7c6b1118981e",
+      "display": "cfba31877b15337b6f8ab5865df038a0746cd772976fb6dfecd1e93e1caae7da"
+    }
+  }
+}
