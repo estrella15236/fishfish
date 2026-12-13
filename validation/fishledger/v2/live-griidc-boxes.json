@@ -3,15 +3,17 @@
   "base": "https://estrella15236.github.io/fishfish/",
   "initial": {
     "checked": false,
-    "time": "nearest analysis frame: 0 s (analysis 0, 11 fish) · video 0.0 s"
+    "time": "nearest count frame: 0 s (analysis 0, 11 fish) · video 0.0 s"
   },
   "off": 0,
-  "t0": "nearest analysis frame: 0 s (analysis 0, 11 fish) · video 0.0 s",
-  "a0": 7064,
-  "t4": "nearest analysis frame: 4 s (analysis 20, 17 fish) · video 4.0 s",
-  "a4": 11601,
-  "t10": "nearest analysis frame: 10 s (analysis 50, 12 fish) · video 10.0 s",
-  "a10": 9393,
+  "t0": "nearest count frame: 0 s (analysis 0, 11 fish) · video 0.0 s · box frame 0/359 @ 23.976 fps",
+  "a0": 3533,
+  "t4": "nearest count frame: 4 s (analysis 20, 17 fish) · video 4.0 s · box frame 96/359 @ 23.976 fps",
+  "a4": 5678,
+  "t10": "nearest count frame: 10 s (analysis 50, 12 fish) · video 10.0 s · box frame 240/359 @ 23.976 fps",
+  "a10": 3754,
+  "t45": "nearest count frame: 4 s (analysis 20, 17 fish) · video 4.5 s · box frame 108/359 @ 23.976 fps",
+  "a45": 5442,
   "off2": 0,
   "errors": [],
   "expected": {
@@ -19,6 +21,7 @@
     "t0": 0,
     "t4": 4,
     "t10": 10,
+    "t45": 4.5,
     "off2": 0
   }
 }
