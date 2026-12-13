@@ -11,6 +11,6 @@
   "previous_successful": "ec1b371e442594bcd25ec18a00be93349e7a7bc4",
   "tag": "fishledger-p3-20261231",
   "checkedAt": "2026-12-12T17:00:15.555132+00:00",
-  "onlineChecks": "passed: index, fishledger.html, archive, upload, app/ledger JS, entry manifest and poster HTTP 200; build 295817eabfbd; FDWE 5 accepted/2 K; FishVIS 13/13/13/8 on, 13/13/0/0 off; GRIIDC 15 counts median 12 unique rejected; ledger 78 (10/52/16); no page errors or failed responses; query/hash preserved by fishledger.html",
+  "onlineChecks": "passed: index, fishledger.html, archive, upload, app/ledger JS, entry manifest and poster HTTP 200; build 295817eabfbd; FDWE 5 accepted/2 K; FishVIS 13/13/13/8 on, 13/13/0/0 off; GRIIDC 15 counts median 12 unique rejected; ledger 78 (10/52/16); no page errors or failed responses; query/hash preserved by fishledger.html; GRIIDC boxes follow the nearest sampled frame (0 s 11, 4 s 17, 10 s 12 fish), Show boxes is default-off and clears the canvas when off",
   "note": "Released early at the user request (2026-12-13), not on the original 2026-12-31 target. Initial verified release 870159a; final main 32dabef syncs the generated policy registry to the entry manifest. Rollback point ec1b371."
 }

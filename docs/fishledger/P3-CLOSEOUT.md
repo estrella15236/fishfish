@@ -99,6 +99,7 @@
 - 根入口、`fishledger.html`、`archive/`、`upload.html`、`fishledger-app.js`、`fishledger-ledger.js`、精简清单与海报均 HTTP 200；`fishledger.html` 由 404 变为兼容入口，查询参数与片段保留。
 - FDWE 默认 1148：5 实称、5 接受、K=2；FishVIS 开尺度 13/13/13/8、关尺度 13/13/0/0；GRIIDC 15 帧中位 12、唯一计数 rejected；台账 78 条（10/52/16）。
 - 无页面错误、无失败资源请求；回退点 `ec1b371e442594bcd25ec18a00be93349e7a7bc4`。
+- GRIIDC 框跟随最近采样帧（0 s→11、4 s→17、10 s→12 尾），默认关闭 “Show boxes”；机器可读结果 `live-griidc-boxes.json`。
 - 另存线上截图：`validation/fishledger/v2/screens/live-index.png`、`live-ledger.png`；机器可读结果：`validation/fishledger/v2/live-check.json`。
 
 ## 10　P4 准入

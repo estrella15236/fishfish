@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "fishledger-live-griidc-v1",
+  "base": "https://estrella15236.github.io/fishfish/",
+  "initial": {
+    "checked": false,
+    "time": "nearest analysis frame: 0 s (analysis 0, 11 fish) · video 0.0 s"
+  },
+  "off": 0,
+  "t0": "nearest analysis frame: 0 s (analysis 0, 11 fish) · video 0.0 s",
+  "a0": 7064,
+  "t4": "nearest analysis frame: 4 s (analysis 20, 17 fish) · video 4.0 s",
+  "a4": 11601,
+  "t10": "nearest analysis frame: 10 s (analysis 50, 12 fish) · video 10.0 s",
+  "a10": 9393,
+  "off2": 0,
+  "errors": [],
+  "expected": {
+    "off": 0,
+    "t0": 0,
+    "t4": 4,
+    "t10": 10,
+    "off2": 0
+  }
+}
