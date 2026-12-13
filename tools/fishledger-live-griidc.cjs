@@ -38,11 +38,12 @@ const base = "https://estrella15236.github.io/fishfish/";
     const t0 = await seek(0), a0 = await alpha();
     const t4 = await seek(4), a4 = await alpha();
     const t10 = await seek(10), a10 = await alpha();
+    const t45 = await seek(4.5), a45 = await alpha();
     await page.uncheck("#gBoxes"); await page.waitForTimeout(400);
     const off2 = await alpha();
     await page.screenshot({ path: path.join(root, "validation/fishledger/v2/screens/live-griidc-boxes.png"), fullPage: true });
-    const out = { schemaVersion: "fishledger-live-griidc-v1", base, initial, off, t0, a0, t4, a4, t10, a10, off2, errors,
-      expected: { off: 0, t0: 0, t4: 4, t10: 10, off2: 0 } };
+    const out = { schemaVersion: "fishledger-live-griidc-v1", base, initial, off, t0, a0, t4, a4, t10, a10, t45, a45, off2, errors,
+      expected: { off: 0, t0: 0, t4: 4, t10: 10, t45: 4.5, off2: 0 } };
     fs.writeFileSync(path.join(root, "validation/fishledger/v2/live-griidc-boxes.json"), JSON.stringify(out, null, 2));
     console.log(JSON.stringify(out, null, 1));
     process.exit(errors.length ? 1 : 0);

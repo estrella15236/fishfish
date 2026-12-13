@@ -859,8 +859,8 @@
     },
     {
       "id": "09_snapshot_stable",
-      "expected": "ledger-07f7ecd6",
-      "actual": "ledger-07f7ecd6",
+      "expected": "ledger-06af955b",
+      "actual": "ledger-06af955b",
       "pass": true
     },
     {

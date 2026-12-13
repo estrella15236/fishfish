@@ -105,17 +105,18 @@ def near(a, b):
     return d < .55 * diag and .4 < ar < 2.5
 
 
-def associate(frames):
-    """Link per-frame detections into tracklets; a track may skip at most two
-    sampled frames.  `frames` is a list of {observations:[{box,score}]} in
-    analysis order.  Returns (frames_with_ids, tracks)."""
+def associate(frames, max_gap=2):
+    """Link per-frame detections into tracklets; a track may skip at most
+    `max_gap` frames.  `frames` is a list of {observations:[{box,score}]} in
+    analysis order.  Returns (frames_with_ids, tracks).  The audited 1 fps count
+    uses max_gap=2; the 23.976 fps visualization cache uses max_gap=5."""
     tracks = []
     nid = 1
     for fi, fr in enumerate(frames):
         used = set()
         for o in sorted(fr["observations"], key=lambda z: -z["score"]):
             tr = next((t for t in tracks
-                       if fi - t["last"] <= 2 and t["id"] not in used and near(t["box"], o["box"])), None)
+                       if fi - t["last"] <= max_gap and t["id"] not in used and near(t["box"], o["box"])), None)
             if tr is None:
                 tr = {"id": nid, "last": fi, "box": o["box"], "first": fi, "times": []}
                 tracks.append(tr); nid += 1

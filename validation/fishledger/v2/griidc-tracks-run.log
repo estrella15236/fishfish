@@ -1,0 +1,21 @@
+30/360 frames ， 54.5s
+60/360 frames ， 109.2s
+90/360 frames ， 160.2s
+120/360 frames ， 212.2s
+150/360 frames ， 263.6s
+180/360 frames ， 314.5s
+210/360 frames ， 365.4s
+240/360 frames ， 416.3s
+270/360 frames ， 468.4s
+300/360 frames ， 519.4s
+330/360 frames ， 572.1s
+360/360 frames ， 625.1s
+{
+ "out": "validation\\fishledger\\v2\\griidc-tracks-24fps.json",
+ "bytes": 340529,
+ "frames": 360,
+ "boxes": 4277,
+ "tracks": 254,
+ "stable": 170,
+ "elapsedSec": 625.3
+}

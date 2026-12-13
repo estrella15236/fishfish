@@ -1,8 +1,8 @@
 {
   "schemaVersion": "fishledger-build-manifest-v2",
-  "generatedAt": "2026-12-12T16:55:38.418492+00:00",
-  "buildStartedAt": "2026-12-12T16:54:46.764757+00:00",
-  "buildSeconds": 51.7,
+  "generatedAt": "2026-12-13T01:31:21.004369+00:00",
+  "buildStartedAt": "2026-12-13T01:29:52.801661+00:00",
+  "buildSeconds": 88.2,
   "dataRoot": "D:/fishfish/validation-data",
   "capture": {
     "fdwe": {
@@ -68,9 +68,19 @@
   },
   "code": {
     "branch": "fishledger/p3-release",
-    "commit": "638e2174bae91deba0ee471b91794ceb27b3c4e6",
-    "dirty": false,
-    "dirtyFiles": [],
+    "commit": "6d2fc2747aceba8fba1570e713b6f1b8c2844792",
+    "dirty": true,
+    "dirtyFiles": [
+      "M AGENTS.md",
+      " M docs/fishledger/P3-CLOSEOUT.md",
+      " M fishledger-app.js",
+      " M tools/fishledger-live-griidc.cjs",
+      " M tools/fishledger_build.py",
+      " M tools/griidc_counts_core.py",
+      "?? tools/fishledger_griidc_tracks.py",
+      "?? validation/fishledger/v2/griidc-tracks-24fps.json",
+      "?? validation/fishledger/v2/griidc-tracks-run.log"
+    ],
     "note": "Final evidence is regenerated from a clean candidate commit; this build records the working tree."
   },
   "generatedCode": {
@@ -274,8 +284,14 @@
     {
       "role": "output",
       "path": "validation/fishledger/v2/griidc-counts-v2.json",
-      "sha256": "f249dc86ed5607b2984134e725ae720a394b1bac44ead2eff1a6571392117adb",
+      "sha256": "1ab95b61cce322727fd6b1a3125551dcee97417ed9df5fa54e601efecc33ec3d",
       "bytes": 74908
+    },
+    {
+      "role": "output",
+      "path": "validation/fishledger/v2/griidc-tracks-24fps.json",
+      "sha256": "4a9da11468d94af7cbb16ad282d66e9de4a09c7b3f4d01d440fe7e58f2f60ab8",
+      "bytes": 341813
     },
     {
       "role": "output",
@@ -298,8 +314,8 @@
     {
       "role": "output",
       "path": "validation/fishledger/v2/entry-manifest.json",
-      "sha256": "d256e03b9f72d986f1bee4bf02e6cd13c5d307f59daa951bf3b654dfeb185c75",
-      "bytes": 5759
+      "sha256": "c7d0870c8bf22a32ff9f7f1af819e78295c51264667209370f5d2917d66d5b17",
+      "bytes": 5922
     },
     {
       "role": "output",
@@ -388,6 +404,12 @@
         "status": "rejected",
         "reason": "identity_unresolved",
         "note": "Fragments and per-frame detections cannot resolve unique identity; no median is substituted."
+      },
+      "perFrameVisualization": {
+        "path": "validation/fishledger/v2/griidc-tracks-24fps.json",
+        "frames": 360,
+        "fps": 23.976024,
+        "boxes": 4292
       }
     }
   },
@@ -443,9 +465,9 @@
         "D:\\fishfish\\claude-track\\site\\tools\\fishledger_griidc_v2.py"
       ],
       "exit": 0,
-      "stdout": "{\n \"counts\": [\n  11,\n  13,\n  11,\n  13,\n  17,\n  14,\n  13,\n  16,\n  12,\n  12,\n  12,\n  12,\n  11,\n  11,\n  11\n ],\n \"median\": 12.0,\n \"tracks\": 144,\n \"tracksGe2\": 30,\n \"elapsedSec\": 28.49\n}",
+      "stdout": "{\n \"counts\": [\n  11,\n  13,\n  11,\n  13,\n  17,\n  14,\n  13,\n  16,\n  12,\n  12,\n  12,\n  12,\n  11,\n  11,\n  11\n ],\n \"median\": 12.0,\n \"tracks\": 144,\n \"tracksGe2\": 30,\n \"elapsedSec\": 56.04\n}",
       "stderr": ""
     }
   ],
-  "buildId": "295817eabfbd"
+  "buildId": "ee492bd8f68d"
 }

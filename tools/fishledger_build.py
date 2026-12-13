@@ -89,6 +89,8 @@ def main():
                           .split("return ", 1)[1].rsplit(";\n});", 1)[0])
     fishvis_cfg = json.loads((SITE / "configs/fishledger-fishvis-v2.json").read_text(encoding="utf-8"))
     griidc = json.loads((V2 / "griidc-counts-v2.json").read_text(encoding="utf-8"))
+    griidc_tracks_path = V2 / "griidc-tracks-24fps.json"
+    griidc_tracks = json.loads(griidc_tracks_path.read_text(encoding="utf-8")) if griidc_tracks_path.exists() else None
     fishvis = json.loads((V2 / "fishvis-entities.json").read_text(encoding="utf-8"))
     policy_eval = json.loads((SITE / "validation/fishledger/fdwe-policy-eval.json").read_text(encoding="utf-8"))
 
@@ -125,6 +127,7 @@ def main():
         "validation/fishledger/fdwe-browser-cache.json",
         "validation/fishledger/v2/fishvis-entities.json",
         "validation/fishledger/v2/griidc-counts-v2.json",
+        "validation/fishledger/v2/griidc-tracks-24fps.json",
         "fishledger-policies.generated.js",
         "docs/fishledger/P1-STATUS.md",
         "docs/fishledger/P2-CORE.md",
@@ -171,7 +174,10 @@ def main():
             "fishvis": fishvis["counts"],
             "griidc": {"counts": griidc["stats"]["counts"], "median": griidc["stats"]["median"],
                         "tracks": griidc["stats"]["tracks"], "tracksAtLeastTwo": griidc["stats"]["tracksAtLeastTwo"],
-                        "uniqueCount": griidc["stats"]["uniqueCount"]},
+                        "uniqueCount": griidc["stats"]["uniqueCount"],
+                        "perFrameVisualization": ({"path": "validation/fishledger/v2/griidc-tracks-24fps.json",
+                                                    "frames": griidc_tracks["frames"], "fps": griidc_tracks["fps"],
+                                                    "boxes": griidc_tracks["stats"]["boxes"]} if griidc_tracks else None)},
         },
         "commands": transcript,
     }
@@ -229,6 +235,7 @@ def main():
             "fishvisVideo": "assets/phase2/fishvis-b04-760-1087.webm",
             "griidcScene": "assets/demo-videos/griidc-scene.json",
             "griidcCounts": "validation/fishledger/v2/griidc-counts-v2.json",
+            "griidcTracks": "validation/fishledger/v2/griidc-tracks-24fps.json",
             "griidcVideo": "assets/demo-videos/griidc-mahi-15s.mp4",
             "griidcPoster": "assets/demo-videos/griidc-poster.jpg",
             "captureManifest": "assets/demo-videos/capture-manifest.json",
@@ -238,6 +245,7 @@ def main():
                     "registry": sha256(SITE / "fishledger-policies.generated.js"),
                     "fishvisConfig": sha256(SITE / "configs/fishledger-fishvis-v2.json"),
                     "griidcCounts": sha256(V2 / "griidc-counts-v2.json"),
+                    "griidcTracks": sha256(V2 / "griidc-tracks-24fps.json") if (V2 / "griidc-tracks-24fps.json").exists() else None,
                     "griidcPoster": sha256(poster)},
         "modelHashes": model_hashes,
         "assetHashes": {

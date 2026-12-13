@@ -26,7 +26,7 @@
     scenes: {
       fdwe: { sampleId: null, sample: null, policy: "fdwe_baseline", selected: null, snapshot: null, seq: 0, loaded: false, error: null, samples: {} },
       fishvis: { scale: "on", entities: null, config: null, selected: null, snapshot: null, seq: 0, loaded: false, error: null, videoReady: false },
-      griidc: { frame: 0, showBoxes: false, scene: null, counts: null, snapshot: null, seq: 0, loaded: false, error: null }
+      griidc: { frame: 0, showBoxes: false, scene: null, counts: null, tracks: null, snapshot: null, seq: 0, loaded: false, error: null }
     },
     ledger: { snapshot: null, filters: { scene: "", source: "", type: "", status: "" }, busy: false, error: null }
   };
@@ -82,8 +82,9 @@
   }
   function drawBoxes(canvas, boxes, rect, color) {
     const dpr = window.devicePixelRatio || 1;
-    canvas.width = Math.max(1, Math.round(canvas.clientWidth * dpr));
-    canvas.height = Math.max(1, Math.round(canvas.clientHeight * dpr));
+    const w = Math.max(1, Math.round(canvas.clientWidth * dpr));
+    const h = Math.max(1, Math.round(canvas.clientHeight * dpr));
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
     const g = canvas.getContext("2d");
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
     g.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
@@ -537,12 +538,13 @@
     s.seq++;
     const my = s.seq;
     try {
-      const [scene, counts] = await Promise.all([
+      const [scene, counts, tracks] = await Promise.all([
         loadJSON(state.entry.assets.griidcScene),
-        loadJSON(state.entry.assets.griidcCounts)
+        loadJSON(state.entry.assets.griidcCounts),
+        state.entry.assets.griidcTracks ? loadJSON(state.entry.assets.griidcTracks).catch(() => null) : Promise.resolve(null)
       ]);
       if (my !== s.seq) return;
-      s.scene = scene; s.counts = counts; s.loaded = true; s.error = null;
+      s.scene = scene; s.counts = counts; s.tracks = tracks; s.loaded = true; s.error = null;
       const v = $("#griidcVideo");
       if (v && !v.getAttribute("src")) { v.poster = state.entry.assets.griidcPoster; v.src = state.entry.assets.griidcVideo; }
       buildGriidcSnapshot();
@@ -620,7 +622,7 @@
       s.frame = +tr.dataset.frame; renderGriidc(); seekGriidc();
     });
     $("#gNote").innerHTML = `Inventory ${s.counts.inventory.count} (${esc(s.counts.inventory.videoRow)}, tagged ${s.counts.inventory.tagged} + untagged ${s.counts.inventory.untagged}) is not per-frame ground truth; the median is not a 12/16 detection accuracy. ${s.counts.stats.tracksAtLeastTwo} track fragments are not ${s.counts.stats.tracksAtLeastTwo} independent fish. The 4 s frame detects ${s.counts.stats.frame4Example.count}; track #6 appears at frames ${s.counts.stats.samplingGapExample.demoTimeS.join(", ")} s, showing the sampling gap. Unique count requires resolved identity and stays rejected.
-      <br><b>Boxes:</b> the cache has 15 analysis frames at 1 fps, not a per-video-frame trajectory. When “Show boxes” is on, playback snaps the boxes to the nearest sampled frame (about once per second), so they follow the count evidence rather than every 23.976 fps frame. Leave it off to avoid covering the video.`;
+      <br><b>Boxes:</b> “Show boxes” uses a separate per-frame visualization cache (${s.tracks ? `${s.tracks.frames} frames @ ${num(s.tracks.fps, 3)} fps` : "not loaded"}) so the boxes follow the fish smoothly. The table, median and audit evidence remain the 15 sampled analysis frames at 1 fps. Leave boxes off to see the video unobstructed.`;
     $("#gBoxes").checked = s.showBoxes;
     $("#gTime").textContent = "nearest analysis frame: —";
     renderGriidcDetail();
@@ -640,6 +642,19 @@
       ["weight", "not produced"]
     ].map(([k, v]) => `<div class="k">${k}</div><div>${v}</div>`).join("");
   }
+  let griidcRaf = null;
+  let griidcLabel = "";
+  function startGriidcLoop() {
+    if (griidcRaf) cancelAnimationFrame(griidcRaf);
+    const step = () => {
+      if (state.tab !== "griidc" || !state.scenes.griidc.loaded) { griidcRaf = null; return; }
+      drawGriidcOverlay();
+      const v = $("#griidcVideo");
+      if (v && !v.paused && !v.ended) griidcRaf = requestAnimationFrame(step);
+      else griidcRaf = null;
+    };
+    griidcRaf = requestAnimationFrame(step);
+  }
   function seekGriidc() {
     const s = state.scenes.griidc;
     if (!s.loaded) return;
@@ -658,13 +673,26 @@
     if (!v || !c || !v.videoWidth) return;
     const rect = contentRect(v, c);
     const t = v.currentTime || 0;
-    // Follow the nearest sampled analysis frame, not the selected table row.
-    // The cache is 1 fps, so this snaps about once per second.
+    // Count evidence: nearest 1 fps sampled analysis frame.
     let f = s.counts.frames[0];
     for (const x of s.counts.frames) if (Math.abs(x.demoTimeS - t) < Math.abs(f.demoTimeS - t)) f = x;
-    const boxes = s.showBoxes ? (f.boxes || []).map(b => ({ bbox: b.bbox, label: "T" + b.trackId })) : [];
+    let boxes = [];
+    let boxLabel = "";
+    if (s.showBoxes) {
+      if (s.tracks && s.tracks.framesData && s.tracks.framesData.length) {
+        const idx = Math.max(0, Math.min(s.tracks.framesData.length - 1, Math.round(t * s.tracks.fps)));
+        const tf = s.tracks.framesData[idx];
+        boxes = (tf.boxes || []).map(b => ({ bbox: b.bbox }));
+        boxLabel = ` · box frame ${idx}/${s.tracks.framesData.length - 1} @ ${num(s.tracks.fps, 3)} fps`;
+      } else {
+        // Fallback for an old cache: use the sampled frame boxes.
+        boxes = (f.boxes || []).map(b => ({ bbox: b.bbox, label: "T" + b.trackId }));
+        boxLabel = " · sampled-frame boxes";
+      }
+    }
     drawBoxes(c, boxes, rect, "rgba(34,211,238,.95)");
-    $("#gTime").textContent = `nearest analysis frame: ${num(f.demoTimeS, 0)} s (analysis ${f.analysisFrame}, ${f.count} fish) · video ${num(t, 1)} s`;
+    const label = `nearest count frame: ${num(f.demoTimeS, 0)} s (analysis ${f.analysisFrame}, ${f.count} fish) · video ${num(t, 1)} s${boxLabel}`;
+    if (label !== griidcLabel) { griidcLabel = label; $("#gTime").textContent = label; }
   }
 
   /* ---------------------------------------------------------------- ledger */
@@ -741,7 +769,7 @@
     $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
     $$(".panel").forEach(p => p.classList.toggle("on", p.id === "p-" + tab));
     if (tab === "fishvis") { loadFishvis().then(() => { ensureFishvisVideo().then(() => { renderFishvis(); seekFishvis(); }); }); }
-    if (tab === "griidc") { loadGriidc().then(() => { renderGriidc(); }); }
+    if (tab === "griidc") { loadGriidc().then(() => { renderGriidc(); startGriidcLoop(); }); }
     if (tab === "ledger") renderLedger();
   }
 
@@ -809,6 +837,8 @@
     $("#gBoxes").onchange = e => { state.scenes.griidc.showBoxes = e.target.checked; drawGriidcOverlay(); };
     $("#griidcVideo").addEventListener("timeupdate", drawGriidcOverlay);
     $("#griidcVideo").addEventListener("seeked", drawGriidcOverlay);
+    $("#griidcVideo").addEventListener("play", startGriidcLoop);
+    $("#griidcVideo").addEventListener("pause", drawGriidcOverlay);
     window.addEventListener("resize", () => { drawGriidcOverlay(); drawFishvisOverlay(); });
 
     $("#ledgerScene").onchange = e => { state.ledger.filters.scene = e.target.value; paintLedger(); };
