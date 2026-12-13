@@ -26,7 +26,7 @@
     scenes: {
       fdwe: { sampleId: null, sample: null, policy: "fdwe_baseline", selected: null, snapshot: null, seq: 0, loaded: false, error: null, samples: {} },
       fishvis: { scale: "on", entities: null, config: null, selected: null, snapshot: null, seq: 0, loaded: false, error: null, videoReady: false },
-      griidc: { frame: 0, scene: null, counts: null, snapshot: null, seq: 0, loaded: false, error: null }
+      griidc: { frame: 0, showBoxes: false, scene: null, counts: null, snapshot: null, seq: 0, loaded: false, error: null }
     },
     ledger: { snapshot: null, filters: { scene: "", source: "", type: "", status: "" }, busy: false, error: null }
   };
@@ -619,7 +619,9 @@
       if (tr.dataset.frame === "unique") return;
       s.frame = +tr.dataset.frame; renderGriidc(); seekGriidc();
     });
-    $("#gNote").innerHTML = `Inventory ${s.counts.inventory.count} (${esc(s.counts.inventory.videoRow)}, tagged ${s.counts.inventory.tagged} + untagged ${s.counts.inventory.untagged}) is not per-frame ground truth; the median is not a 12/16 detection accuracy. ${s.counts.stats.tracksAtLeastTwo} track fragments are not ${s.counts.stats.tracksAtLeastTwo} independent fish. The 4 s frame detects ${s.counts.stats.frame4Example.count}; track #6 appears at frames ${s.counts.stats.samplingGapExample.demoTimeS.join(", ")} s, showing the sampling gap. Unique count requires resolved identity and stays rejected.`;
+    $("#gNote").innerHTML = `Inventory ${s.counts.inventory.count} (${esc(s.counts.inventory.videoRow)}, tagged ${s.counts.inventory.tagged} + untagged ${s.counts.inventory.untagged}) is not per-frame ground truth; the median is not a 12/16 detection accuracy. ${s.counts.stats.tracksAtLeastTwo} track fragments are not ${s.counts.stats.tracksAtLeastTwo} independent fish. The 4 s frame detects ${s.counts.stats.frame4Example.count}; track #6 appears at frames ${s.counts.stats.samplingGapExample.demoTimeS.join(", ")} s, showing the sampling gap. Unique count requires resolved identity and stays rejected.
+      <br><b>Boxes:</b> the cache has 15 analysis frames at 1 fps, not a per-video-frame trajectory. When “Show boxes” is on, playback snaps the boxes to the nearest sampled frame (about once per second), so they follow the count evidence rather than every 23.976 fps frame. Leave it off to avoid covering the video.`;
+    $("#gBoxes").checked = s.showBoxes;
     $("#gTime").textContent = "nearest analysis frame: —";
     renderGriidcDetail();
     seekGriidc();
@@ -655,10 +657,14 @@
     const v = $("#griidcVideo"), c = $("#griidcCanvas");
     if (!v || !c || !v.videoWidth) return;
     const rect = contentRect(v, c);
-    const f = s.counts.frames[s.frame];
-    const boxes = (f.boxes || []).map(b => ({ bbox: b.bbox, label: "T" + b.trackId }));
+    const t = v.currentTime || 0;
+    // Follow the nearest sampled analysis frame, not the selected table row.
+    // The cache is 1 fps, so this snaps about once per second.
+    let f = s.counts.frames[0];
+    for (const x of s.counts.frames) if (Math.abs(x.demoTimeS - t) < Math.abs(f.demoTimeS - t)) f = x;
+    const boxes = s.showBoxes ? (f.boxes || []).map(b => ({ bbox: b.bbox, label: "T" + b.trackId })) : [];
     drawBoxes(c, boxes, rect, "rgba(34,211,238,.95)");
-    $("#gTime").textContent = `nearest analysis frame: ${num(f.demoTimeS, 0)} s (analysis ${f.analysisFrame}) · video ${num(v.currentTime, 1)} s`;
+    $("#gTime").textContent = `nearest analysis frame: ${num(f.demoTimeS, 0)} s (analysis ${f.analysisFrame}, ${f.count} fish) · video ${num(t, 1)} s`;
   }
 
   /* ---------------------------------------------------------------- ledger */
@@ -800,6 +806,7 @@
     });
 
     $("#gFrame").onchange = e => { state.scenes.griidc.frame = +e.target.value; renderGriidc(); };
+    $("#gBoxes").onchange = e => { state.scenes.griidc.showBoxes = e.target.checked; drawGriidcOverlay(); };
     $("#griidcVideo").addEventListener("timeupdate", drawGriidcOverlay);
     $("#griidcVideo").addEventListener("seeked", drawGriidcOverlay);
     window.addEventListener("resize", () => { drawGriidcOverlay(); drawFishvisOverlay(); });
