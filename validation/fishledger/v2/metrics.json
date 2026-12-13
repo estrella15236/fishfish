@@ -3,12 +3,12 @@
   "generatedAt": "2026-12-12T16:56:33.002648+00:00",
   "code": {
     "branch": "fishledger/p3-release",
-    "commit": "638e2174bae91deba0ee471b91794ceb27b3c4e6",
+    "commit": "524f2ca",
     "dirty": false,
     "evidence_working_tree": true
   },
   "versions": {
-    "buildId": "295817eabfbd",
+    "buildId": "b7fdd4cf8ae1",
     "policyVersion": "fishledger-fdwe-policies-v1",
     "contractVersion": "fishledger-contracts-v2",
     "evidenceVersion": "fishledger-fishvis-v2",
@@ -198,6 +198,17 @@
       },
       "source": "tools/fishledger-contracts-results.json, validation/fishledger/v2/ui-acceptance.json, upload-errors.json",
       "evidence": "clean Chrome context through /fishfish/ subpath"
+    },
+    {
+      "id": "griidc_perframe",
+      "value": {
+        "frames": 360,
+        "fps": 23.976024,
+        "boxes": 4292,
+        "alignedCountFrames": 15
+      },
+      "source": "validation/fishledger/v2/griidc-tracks-24fps.json",
+      "evidence": "per-video-frame visualization only; counts/median/ledger remain the 15-frame 1 fps cache; sampled seconds use audited count boxes"
     }
   ],
   "performance": {

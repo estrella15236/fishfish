@@ -1,8 +1,8 @@
 {
   "schemaVersion": "fishledger-build-manifest-v2",
-  "generatedAt": "2026-12-13T01:31:21.004369+00:00",
-  "buildStartedAt": "2026-12-13T01:29:52.801661+00:00",
-  "buildSeconds": 88.2,
+  "generatedAt": "2026-12-13T01:33:09.060738+00:00",
+  "buildStartedAt": "2026-12-13T01:32:14.200809+00:00",
+  "buildSeconds": 54.9,
   "dataRoot": "D:/fishfish/validation-data",
   "capture": {
     "fdwe": {
@@ -68,19 +68,9 @@
   },
   "code": {
     "branch": "fishledger/p3-release",
-    "commit": "6d2fc2747aceba8fba1570e713b6f1b8c2844792",
-    "dirty": true,
-    "dirtyFiles": [
-      "M AGENTS.md",
-      " M docs/fishledger/P3-CLOSEOUT.md",
-      " M fishledger-app.js",
-      " M tools/fishledger-live-griidc.cjs",
-      " M tools/fishledger_build.py",
-      " M tools/griidc_counts_core.py",
-      "?? tools/fishledger_griidc_tracks.py",
-      "?? validation/fishledger/v2/griidc-tracks-24fps.json",
-      "?? validation/fishledger/v2/griidc-tracks-run.log"
-    ],
+    "commit": "524f2cab8ece414561c42e14636d86db9ef3e41b",
+    "dirty": false,
+    "dirtyFiles": [],
     "note": "Final evidence is regenerated from a clean candidate commit; this build records the working tree."
   },
   "generatedCode": {
@@ -284,7 +274,7 @@
     {
       "role": "output",
       "path": "validation/fishledger/v2/griidc-counts-v2.json",
-      "sha256": "1ab95b61cce322727fd6b1a3125551dcee97417ed9df5fa54e601efecc33ec3d",
+      "sha256": "45fd35e826b1d4ae4e0b2a8be468e92057fb6b88e1395941354758414fdf86d8",
       "bytes": 74908
     },
     {
@@ -314,7 +304,7 @@
     {
       "role": "output",
       "path": "validation/fishledger/v2/entry-manifest.json",
-      "sha256": "c7d0870c8bf22a32ff9f7f1af819e78295c51264667209370f5d2917d66d5b17",
+      "sha256": "2c870bd8206d9be9f85670abe99ccfe5fc4b1577058b6b811e35cdb560367ed2",
       "bytes": 5922
     },
     {
@@ -465,9 +455,9 @@
         "D:\\fishfish\\claude-track\\site\\tools\\fishledger_griidc_v2.py"
       ],
       "exit": 0,
-      "stdout": "{\n \"counts\": [\n  11,\n  13,\n  11,\n  13,\n  17,\n  14,\n  13,\n  16,\n  12,\n  12,\n  12,\n  12,\n  11,\n  11,\n  11\n ],\n \"median\": 12.0,\n \"tracks\": 144,\n \"tracksGe2\": 30,\n \"elapsedSec\": 56.04\n}",
+      "stdout": "{\n \"counts\": [\n  11,\n  13,\n  11,\n  13,\n  17,\n  14,\n  13,\n  16,\n  12,\n  12,\n  12,\n  12,\n  11,\n  11,\n  11\n ],\n \"median\": 12.0,\n \"tracks\": 144,\n \"tracksGe2\": 30,\n \"elapsedSec\": 29.75\n}",
       "stderr": ""
     }
   ],
-  "buildId": "ee492bd8f68d"
+  "buildId": "b7fdd4cf8ae1"
 }
