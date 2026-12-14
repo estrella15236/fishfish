@@ -103,9 +103,14 @@ async function ready(page) {
     off.on("pageerror", e => errors.push(e.message));
     await off.route("https://**", r => r.abort());
     await off.goto(base + "index.html", { waitUntil: "load", timeout: 60000 });
-    await ready(off);
-    const offline = await off.evaluate(() => ({ canvas: document.querySelector("#fdweCanvas").width, mode: document.querySelector("#modeBadge").textContent }));
-    check("U05_offline_entry", { canvas: 1280, mode: "Precomputed replay" }, offline, offline.canvas === 1280);
+    await off.waitForFunction(() => window.__fishledger?.state.scenes.fishvis.snapshot &&
+      document.querySelector("#fvVideo").videoWidth > 0, null, { timeout: 60000 });
+    const offline = await off.evaluate(() => ({
+      task: window.__fishledger.state.tab, chart: !!document.querySelector("#fishvisPlot"),
+      mode: document.querySelector("#modeBadge").textContent
+    }));
+    check("U05_offline_entry", { task: "fishvis", chart: true, mode: "Precomputed replay" }, offline,
+      offline.task === "fishvis" && offline.chart && offline.mode === "Precomputed replay");
     await off.close();
 
     /* retry after a failed scene resource */
@@ -116,7 +121,7 @@ async function ready(page) {
       if (first) { first = false; return r.fulfill({ status: 404, body: "temporarily missing" }); }
       return r.continue();
     });
-    await retry.goto(base + "index.html", { waitUntil: "load", timeout: 60000 });
+    await retry.goto(base + "index.html#fdwe", { waitUntil: "load", timeout: 60000 });
     await retry.waitForFunction(() => /could not load|entry unavailable/i.test(document.querySelector("#fdweError").innerText || ""), null, { timeout: 30000 });
     await retry.unroute("**/2021_02_25_den_helder_1148_rgb.json*");
     await retry.click('[data-retry="fdwe"]');

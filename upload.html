@@ -1,20 +1,20 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="data:," />
-  <title>FishFish · Upload analysis workbench</title>
+  <title>FishLedger · Upload analysis workbench</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    body { font-family: 'Inter', sans-serif; background: #f8fafc; color: #0f172a; }
+    body { font-family: 'Inter', sans-serif; background: #f1f5f7; color: #152630; }
     .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
     .canvas-stage-bg { background-color: #f1f5f9; background-image: linear-gradient(to right, rgba(148,163,184,.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,.16) 1px, transparent 1px); background-size: 24px 24px; }
     #upload-canvas { max-height: 64vh; width: 100%; object-fit: contain; }
-    input[type=range] { accent-color: #0284c7; }
+    input[type=range] { accent-color: #126c78; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -24,7 +24,7 @@
       <a href="index.html" class="w-9 h-9 rounded-lg bg-slate-900 text-white flex items-center justify-center shadow-sm shrink-0">
         <svg class="w-5 h-5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12c3.5-5 9.5-5 14 0 1.5-2 3-2.5 4-2.5-.5 2.5-.5 2.5 0 5-1 0-2.5-.5-4-2.5-4.5 5-10.5 5-14 0z"/><circle cx="7" cy="11.5" r="1" fill="currentColor"/></svg>
       </a>
-      <div><h1 class="text-base font-bold">FishFish · Upload analysis</h1><p class="text-xs text-slate-500">Browser-local inference · the video never leaves the device</p></div>
+      <div><h1 class="text-base font-bold">FishLedger · Upload analysis</h1><p class="text-xs text-slate-500">Analyze an image or video locally in your browser.</p></div>
     </div>
     <div class="flex items-center gap-2 text-xs">
       <span id="uw-status" class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 font-mono text-slate-600">waiting for a file</span>
@@ -37,83 +37,83 @@
 <main class="flex-1 max-w-[1680px] w-full mx-auto p-3 sm:p-4 grid grid-cols-1 lg:grid-cols-[310px_minmax(0,1fr)_360px] gap-4 items-start">
   <aside class="bg-white rounded-xl border border-slate-200 shadow-sm p-3.5 space-y-4">
     <div>
-      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">1. Input · 输入</h2>
+      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Input</h2>
       <label class="flex flex-col items-center justify-center w-full p-4 border border-dashed border-slate-300 rounded-lg bg-slate-50/70 hover:bg-slate-100 cursor-pointer text-center">
         <svg class="w-5 h-5 text-slate-400 mb-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
-        <span class="text-xs font-medium text-slate-700">Choose an image or video · 选择图片或视频</span>
+        <span class="text-xs font-medium text-slate-700">Choose an image or video</span>
         <span class="text-[10px] text-slate-400 mt-0.5">JPG / PNG / MP4 / WebM · local only</span>
         <input id="uw-file" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm" class="hidden" />
       </label>
       <div id="uw-file-badge" class="hidden mt-2 px-2.5 py-1.5 rounded-md bg-slate-100 border border-slate-200 text-[11px] font-mono text-slate-700 truncate"></div>
       <div class="mt-2 grid grid-cols-2 gap-2">
-        <button type="button" onclick="window.FishUploadWorkbench && window.FishUploadWorkbench.loadFromUrl('assets/demo-videos/fishvis-multispecies-10s.mp4','fishvis-multispecies-10s.mp4')" class="px-2 py-1.5 rounded-lg bg-white border border-slate-200 text-[10px] font-medium hover:bg-slate-50">FishVIS 多物种样例</button>
-        <button type="button" onclick="window.FishUploadWorkbench && window.FishUploadWorkbench.loadFromUrl('assets/demo-videos/griidc-mahi-15s.mp4','griidc-mahi-15s.mp4')" class="px-2 py-1.5 rounded-lg bg-white border border-slate-200 text-[10px] font-medium hover:bg-slate-50">GRIIDC 鲯鳅样例</button>
+        <button type="button" onclick="window.FishUploadWorkbench && window.FishUploadWorkbench.loadFromUrl('assets/demo-videos/fishvis-multispecies-10s.mp4','fishvis-multispecies-10s.mp4')" class="px-2 py-1.5 rounded-lg bg-white border border-slate-200 text-[10px] font-medium hover:bg-slate-50">FishVIS sample</button>
+        <button type="button" onclick="window.FishUploadWorkbench && window.FishUploadWorkbench.loadFromUrl('assets/demo-videos/griidc-mahi-15s.mp4','griidc-mahi-15s.mp4')" class="px-2 py-1.5 rounded-lg bg-white border border-slate-200 text-[10px] font-medium hover:bg-slate-50">GRIIDC sample</button>
       </div>
-      <p class="text-[10px] text-slate-400 mt-1">公开真实样例，走与用户上传相同的 FishCore 入口；无尺度时不输出绝对重量。</p>
+      <p class="text-[10px] text-slate-400 mt-1">Samples and uploads use the same analysis. Length-based weight needs a usable scale.</p>
     </div>
 
     <hr class="border-slate-100" />
     <div>
-      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">2. Scale / calibration · 尺度 / 标定</h2>
+      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Scale calibration</h2>
       <select id="uw-scale-mode" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs">
-        <option value="none">No reference · 无参照物 (no absolute length or weight)</option>
+        <option value="none">No physical reference</option>
         <option value="aruco">ArUco card · automatic corners + homography</option>
-        <option value="manual">Two-point · 手动两点 (known distance)</option>
+        <option value="manual">Two-point · known distance</option>
       </select>
       <p class="text-[10px] text-slate-400 mt-2 leading-snug"><b>ArUco:</b> record the known edge length, four corners, valid homography, confirmed plane and calibration version. <b>Two-point:</b> record both points, the known distance, and confirm same plane, near-frontal view and locally uniform scale. Degenerate points, unknown scale, an unconfirmed plane or changed material clear dependent lengths and weights while detections and pixel lengths remain.</p>
       <div id="uw-aruco-box" class="mt-2 hidden">
-        <label class="text-[11px] text-slate-500">标定卡实际边长（mm）</label>
+        <label for="uw-marker" class="text-[11px] text-slate-500">Actual marker edge length (mm)</label>
         <input id="uw-marker" type="number" min="1" step="0.1" value="50" class="w-full mt-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-mono" />
-        <p class="text-[10px] text-slate-400 mt-1">必须与打印尺寸一致；未填写不输出绝对长度。</p>
+        <p class="text-[10px] text-slate-400 mt-1">Enter the size of the printed marker.</p>
       </div>
       <div id="uw-manual-box" class="mt-2 hidden">
-        <label class="text-[11px] text-slate-500">两点实际长度（mm）</label>
+        <label for="uw-mm" class="text-[11px] text-slate-500">Distance between points (mm)</label>
         <input id="uw-mm" type="number" min="1" step="0.1" value="100" class="w-full mt-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-mono" />
-        <button id="uw-manual-start" type="button" class="mt-2 w-full py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-medium">在画面上点两个点</button>
-        <p id="uw-manual-info" class="text-[10px] text-slate-400 mt-1">点击起点和终点；两点须在同一平面。</p>
+        <button id="uw-manual-start" type="button" class="mt-2 w-full py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-medium">Select two points in the image</button>
+        <p id="uw-manual-info" class="text-[10px] text-slate-400 mt-1">Use endpoints in the same plane.</p>
       </div>
-      <p id="uw-scale-info" class="text-[10px] text-slate-400 mt-2 leading-snug">无尺度时只输出像素体长与相对结果，重量为待确认。</p>
+      <p id="uw-scale-info" class="text-[10px] text-slate-400 mt-2 leading-snug">Pixel measurements are available without a physical scale.</p>
     </div>
 
     <hr class="border-slate-100" />
     <div>
-      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">3. Species · 鱼种</h2>
-      <div id="uw-species-status" class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-[11px] text-slate-600 leading-snug">选中鱼后自动分类；低置信保留未知。</div>
+      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Species</h2>
+      <div id="uw-species-status" class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-[11px] text-slate-600 leading-snug">Select a fish to review its classification.</div>
       <select id="uw-species" class="mt-2 w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs">
-        <option value="">未知 / 待确认（自动）</option>
+        <option value="">Unknown · automatic</option>
       </select>
-      <p class="text-[10px] text-slate-400 mt-1">人工选择只影响当前选中鱼；用于修正低置信结果。</p>
-      <label class="block mt-2 text-[11px] text-slate-500">估重域</label>
+      <p class="text-[10px] text-slate-400 mt-1">Manual selection applies to the current fish.</p>
+      <label for="uw-domain" class="block mt-2 text-[11px] text-slate-500">Estimation domain</label>
       <select id="uw-domain" class="mt-1 w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs">
-        <option value="general">通用场景（需尺度+长重；未验证鱼种只给候选）</option>
-        <option value="fdwe">FDWE 固定传送带机位（实验性直接估重）</option>
-        <option value="fishvis">FishVIS v1.02 矩形俯拍（目标域鱼种头）</option>
-        <option value="rockfish">Rockfish BY 桶俯拍（实称长重；需尺度）</option>
+        <option value="general">General · scale and length–weight formula</option>
+        <option value="fdwe">FDWE · fixed conveyor camera</option>
+        <option value="fishvis">FishVIS v1.02 · overhead conveyor</option>
+        <option value="rockfish">Rockfish BY · calibrated overhead bucket</option>
       </select>
-      <p id="uw-domain-info" class="text-[10px] text-slate-400 mt-1">FDWE 模式只在同域固定机位使用；其他场景请用通用模式。</p>
+      <p id="uw-domain-info" class="text-[10px] text-slate-400 mt-1">Use the FDWE domain for a matching fixed camera setup.</p>
     </div>
   </aside>
 
   <section class="flex flex-col gap-3 min-w-0">
     <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
       <div class="px-3.5 py-2 border-b border-slate-200 bg-slate-50/70 flex items-center justify-between gap-2 text-xs">
-        <div class="flex items-center gap-2 min-w-0"><span class="font-semibold text-slate-800 truncate" id="uw-title">未加载文件</span><span class="text-slate-300">|</span><span class="font-mono text-[11px] text-slate-500" id="uw-scale-label">—</span></div>
+        <div class="flex items-center gap-2 min-w-0"><span class="font-semibold text-slate-800 truncate" id="uw-title">No file loaded</span><span class="text-slate-300">|</span><span class="font-mono text-[11px] text-slate-500" id="uw-scale-label">—</span></div>
         <div class="flex gap-2 items-center">
-          <label class="flex items-center gap-1 text-[10px] text-slate-500"><input id="uw-tiled" type="checkbox" class="rounded border-slate-300" />小目标 3×3 分块</label>
-          <button id="uw-detect" type="button" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-medium hover:bg-slate-800">Analyze frame · 分析当前帧</button>
-          <button id="uw-analyze" type="button" class="px-3 py-1.5 rounded-lg bg-sky-600 text-white text-xs font-medium hover:bg-sky-700">Analyze video · 分析完整视频</button>
-          <span class="flex items-center gap-1 text-[10px] text-slate-500">区间
+          <label class="flex items-center gap-1 text-[10px] text-slate-500"><input id="uw-tiled" type="checkbox" class="rounded border-slate-300" /> 3×3 tiles for small targets</label>
+          <button id="uw-detect" type="button" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-medium hover:bg-slate-800">Analyze frame</button>
+          <button id="uw-analyze" type="button" class="px-3 py-1.5 rounded-lg bg-sky-600 text-white text-xs font-medium hover:bg-sky-700">Analyze video</button>
+          <span class="flex items-center gap-1 text-[10px] text-slate-500">Time range
             <input id="uw-range-start" type="number" step="0.1" min="0" value="0" class="w-14 rounded border border-slate-200 px-1 py-0.5" />
             <span>–</span>
             <input id="uw-range-end" type="number" step="0.1" min="0" value="" class="w-14 rounded border border-slate-200 px-1 py-0.5" />
-            <button id="uw-analyze-range" type="button" class="px-2 py-1 rounded bg-slate-700 text-white">分析区间</button>
+            <button id="uw-analyze-range" type="button" class="px-2 py-1 rounded bg-slate-700 text-white">Analyze range</button>
           </span>
         </div>
       </div>
       <div id="uw-stage" class="relative canvas-stage-bg overflow-hidden flex items-center justify-center" style="min-height:340px;">
         <video id="upload-video" class="hidden" muted playsinline loop></video>
         <canvas id="upload-canvas" class="block"></canvas>
-        <div id="uw-empty" class="absolute text-center text-slate-400 text-sm">选择文件后在此检测</div>
+        <div id="uw-empty" class="absolute text-center text-slate-400 text-sm">Choose a file to begin.</div>
       </div>
       <div class="px-3.5 py-2 border-t border-slate-200 flex items-center gap-3">
         <button id="uw-play" type="button" class="w-8 h-8 rounded-lg bg-slate-900 text-white text-xs">▶</button>
@@ -122,7 +122,7 @@
       </div>
     </div>
     <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-3.5">
-      <div class="flex items-center justify-between mb-2"><h3 class="text-xs font-bold text-slate-800">Sampling timeline · 采样时间线</h3><span id="uw-tl-badge" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-500">—</span></div>
+      <div class="flex items-center justify-between mb-2"><h3 class="text-xs font-bold text-slate-800">Sampling timeline</h3><span id="uw-tl-badge" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-500">—</span></div>
       <div id="uw-timeline" class="grid gap-1 h-10 items-end bg-slate-50 p-1.5 rounded-lg border border-slate-200/80" style="grid-template-columns:repeat(20,minmax(0,1fr));"></div>
       <p class="text-[10px] text-slate-400 mt-1">Click a bar to jump to that sampled frame. Blue = valid measurement, amber = all blocked, red = no detection. The subtotal only adds valid entities; blocked, no-scale and unknown fish stay pending. This is an independent upload run and is never mixed with the cached demo counts.</p>
       <p class="text-[10px] text-slate-500 mt-2 rounded-lg bg-amber-50 border border-amber-200 p-2">If a model fails, the failure reason is shown in the status chip above. Use <a class="underline font-semibold" href="index.html#fdwe">Return to cached demo</a> to go back to the cached evidence path; the sample source is labelled there.</p>
@@ -131,21 +131,21 @@
 
   <aside class="space-y-4">
     <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
-      <div class="flex items-center justify-between mb-2"><h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">整段汇总</h2><span id="uw-summary-badge" class="px-2 py-1 rounded text-[10px] font-mono bg-slate-100 border border-slate-200 text-slate-500">—</span></div>
-      <div id="uw-summary" class="space-y-2 text-xs"><p class="text-slate-400 text-[11px]">尚未分析。</p></div>
+      <div class="flex items-center justify-between mb-2"><h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">Run summary</h2><span id="uw-summary-badge" class="px-2 py-1 rounded text-[10px] font-mono bg-slate-100 border border-slate-200 text-slate-500">—</span></div>
+      <div id="uw-summary" class="space-y-2 text-xs"><p class="text-slate-400 text-[11px]">Waiting for analysis.</p></div>
       <div id="uw-entity-table" class="mt-3 overflow-x-auto"></div>
     </div>
     <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
-      <div class="flex items-center justify-between mb-2"><h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">选中鱼</h2><span id="uw-entity-badge" class="px-2 py-1 rounded text-[10px] font-mono bg-slate-100 border border-slate-200 text-slate-500">未选中</span></div>
-      <div id="uw-entity" class="space-y-2 text-xs"><p class="text-slate-400 text-[11px]">检测后点击画面中的鱼。</p></div>
+      <div class="flex items-center justify-between mb-2"><h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">Selected fish</h2><span id="uw-entity-badge" class="px-2 py-1 rounded text-[10px] font-mono bg-slate-100 border border-slate-200 text-slate-500">—</span></div>
+      <div id="uw-entity" class="space-y-2 text-xs"><p class="text-slate-400 text-[11px]">Select a fish after analysis.</p></div>
     </div>
     <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
-      <div class="flex items-center justify-between mb-2"><h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">质量门禁</h2><span id="uw-gate-badge" class="px-2 py-1 rounded text-[10px] font-mono bg-slate-100 border border-slate-200 text-slate-500">—</span></div>
-      <div id="uw-gate" class="space-y-2 text-xs"><p class="text-slate-400 text-[11px]">选中鱼后显示。</p></div>
+      <div class="flex items-center justify-between mb-2"><h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">Why? · Quality checks</h2><span id="uw-gate-badge" class="px-2 py-1 rounded text-[10px] font-mono bg-slate-100 border border-slate-200 text-slate-500">—</span></div>
+      <div id="uw-gate" class="space-y-2 text-xs"><p class="text-slate-400 text-[11px]">Select a fish to inspect recorded checks.</p></div>
     </div>
     <div class="grid grid-cols-2 gap-2">
-      <button id="uw-export" type="button" class="w-full py-2 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-semibold">导出实体 JSON</button>
-      <button id="uw-export-csv" type="button" class="w-full py-2 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-semibold">导出逐鱼 CSV</button>
+      <button id="uw-export" type="button" class="w-full py-2 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-semibold">Export entity JSON</button>
+      <button id="uw-export-csv" type="button" class="w-full py-2 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-semibold">Export fish CSV</button>
     </div>
   </aside>
 </main>

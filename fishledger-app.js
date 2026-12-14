@@ -1,9 +1,9 @@
 /* FishLedger three-scene application.
  *
  * All audit semantics live in fishledger-contracts.js; this file only builds
- * scene observations, snapshots and the DOM.  The first screen loads the slim
- * manifest, the default FDWE image and its cache; FishVIS and GRIIDC load when
- * their view is opened.  No model is initialised here.
+ * scene observations, snapshots and the DOM. The three workspaces share
+ * observed evidence, adjustable assumptions, and a result inspector.
+ * No model is initialised here.
  */
 (function () {
   "use strict";
@@ -15,20 +15,43 @@
   const shaShort = v => v ? String(v).replace(/^sha256:/, "").slice(0, 12) : "—";
   const L = window.FishLedger;
   const C = window.FishLedgerContracts;
+  const charts = window.FishLedgerCharts;
+  let weightPlotControls;
+  const modes = {
+    precomputed: "Precomputed replay",
+    cached: "Cached-observation evaluation",
+    simulation: "Scale simulation"
+  };
+  const copy = {
+    fishvis: ["FishVIS · Fixed-view video", "From pixels to weight", "Follow a fish from its measurement frame to an estimate you can challenge.", "Measurement video", "Selected fish"],
+    fdwe: ["FDWE · Weighed reference images", "How reliable is the estimate?", "Compare weight predictions with scale readings, then change the rules for using them.", "Weight plot and source image", "Selected prediction"],
+    griidc: ["GRIIDC · Underwater video", "From detections to counts", "Inspect sample frames and follow track fragments through the clip.", "Underwater video", "Selected frame"]
+  };
+  const quantile = (sorted, level) => {
+    const rank = Math.ceil((sorted.length + 1) * level);
+    return { rank, q: sorted[rank - 1] };
+  };
+  const human = value => String(value || "").replace(/_/g, " ");
+
+  const COLORS = {
+    measured: "#16A34A", estimated: "#2563EB", revoked: "#DC2626", detected: "#64748B"
+  };
 
   const state = {
-    mode: "precomputed",
     entry: null,
     fdweIndex: null,
     fdweEval: null,
-    tab: "fdwe",
-    toasts: [],
+    tab: "fishvis",
     scenes: {
-      fdwe: { sampleId: null, sample: null, policy: "fdwe_baseline", selected: null, snapshot: null, seq: 0, loaded: false, error: null, samples: {} },
-      fishvis: { scale: "on", entities: null, config: null, selected: null, snapshot: null, seq: 0, loaded: false, error: null, videoReady: false },
-      griidc: { frame: 0, showBoxes: false, scene: null, counts: null, tracks: null, snapshot: null, seq: 0, loaded: false, error: null }
+      fdwe: { sampleId: null, sample: null, policy: "fdwe_baseline", mode: "precomputed", selected: null, snapshot: null, seq: 0, loaded: false, samples: {},
+        gallery: null, dev: null, scores: [], galleryRows: [], candidateRows: new Map(), species: "", level: 0.9, tolerance: 50, brush: null,
+        plot: { mode: "group", viewport: null }, changed: new Set(), onlyChanged: false, reason: "" },
+      fishvis: { scale: "on", offset: 0, mode: "precomputed", entities: null, config: null, selected: "21", snapshot: null,
+        loaded: false, error: null, videoReady: false, step: "weight", layer: "evidence", guide: -1, previous: null, onlyChanged: false },
+      griidc: { frame: 0, start: 0, end: 14, showBoxes: true, highlightTrack: null, scene: null, counts: null, tracks: null,
+        mode: "precomputed", snapshot: null, loaded: false, error: null }
     },
-    ledger: { snapshot: null, filters: { scene: "", source: "", type: "", status: "" }, busy: false, error: null }
+    ledger: { snapshot: null, filters: { scene: "", source: "", type: "", status: "" }, busy: false, error: null, selected: null }
   };
 
   function loadJSON(path) {
@@ -40,13 +63,8 @@
       return r.json();
     });
   }
-  function setMode(mode) {
-    state.mode = mode;
-    const el = $("#modeBadge");
-    if (!el) return;
-    const text = mode === "live" ? "Live inference" : mode === "cached" ? "Cached-observation policy evaluation" : "Precomputed replay";
-    el.textContent = text;
-    el.className = "badge " + (mode === "live" ? "bad" : mode === "cached" ? "warn" : "ok");
+  function paintMode() {
+    $("#modeBadge").textContent = modes[state.scenes[state.tab].mode];
   }
   function toast(msg, bad) {
     const el = $("#toast");
@@ -80,73 +98,86 @@
     const w = vw * scale, h = vh * scale;
     return { x: (cw - w) / 2, y: (ch - h) / 2, w, h, vw, vh };
   }
-  function drawBoxes(canvas, boxes, rect, color) {
+  function drawBoxes(canvas, boxes, rect, style) {
+    style = style || {};
     const dpr = window.devicePixelRatio || 1;
     const w = Math.max(1, Math.round(canvas.clientWidth * dpr));
     const h = Math.max(1, Math.round(canvas.clientHeight * dpr));
+    if (!canvas.clientWidth || !canvas.clientHeight) return;
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
     const g = canvas.getContext("2d");
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
     g.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
     g.lineWidth = 2;
-    g.font = "600 12px ui-monospace,monospace";
+    g.font = "700 11px ui-monospace,monospace";
     for (const b of boxes) {
       const [x1, y1, x2, y2] = b.bbox;
       const X = rect.x + x1 * rect.w, Y = rect.y + y1 * rect.h;
       const W = (x2 - x1) * rect.w, H = (y2 - y1) * rect.h;
-      g.strokeStyle = color || "rgba(34,211,238,.95)";
+      g.save();
+      g.strokeStyle = b.color || style.color || COLORS.detected;
+      g.setLineDash(b.dash === undefined ? (style.dash ? [6, 4] : []) : (b.dash ? [6, 4] : []));
+      if (b.fill) { g.fillStyle = b.fill; g.fillRect(X, Y, W, H); }
       g.strokeRect(X, Y, W, H);
       if (b.label) {
-        g.fillStyle = "rgba(8,47,73,.85)";
-        const tw = g.measureText(b.label).width + 6;
-        g.fillRect(X, Math.max(0, Y - 16), tw, 15);
-        g.fillStyle = "#e0f2fe";
-        g.fillText(b.label, X + 3, Math.max(11, Y - 5));
+        g.font = "700 11px ui-monospace,monospace";
+        const tw = g.measureText(b.label).width + 8;
+        const bh = 16;
+        const lx = Math.max(1, Math.min(X, canvas.clientWidth - tw - 1));
+        g.fillStyle = b.labelBg || "rgba(8,24,44,.86)";
+        g.fillRect(lx, Math.max(0, Y - bh), tw, bh);
+        g.fillStyle = b.labelColor || "#f1f5f9";
+        g.fillText(b.label, lx + 4, Math.max(11, Y - 4));
       }
+      g.restore();
     }
   }
 
   /* ---------------------------------------------------------------- boot */
   async function boot() {
-    setMode("precomputed");
     try {
       state.entry = await fetch("validation/fishledger/v2/entry-manifest.json", { cache: "no-store" })
         .then(r => { if (!r.ok) throw new Error("entry-manifest → HTTP " + r.status); return r.json(); });
-      $("#buildChips").innerHTML = [
-        ["build", state.entry.buildId], ["policy", state.entry.policyVersion],
-        ["contract", state.entry.contractVersion], ["evidence", state.entry.evidenceVersion]
-      ].map(([k, v]) => `<span class="chip">${k} <b>${esc(v)}</b></span>`).join("");
-      const poster = $("#heroPoster");
-      poster.src = state.entry.assets.griidcPoster;
-      $("#fdwePolicy").innerHTML = C.POLICY_ORDER.filter(id => C.POLICIES[id].family === "FDWE")
-        .map(id => `<option value="${esc(id)}">${esc(C.POLICIES[id].label)}</option>`).join("");
-      await loadFdweIndex();
-      const id = state.fdweIndex.defaultSampleId;
-      const sample = await loadFdweSample(id);
-      const f = state.scenes.fdwe;
-      f.sampleId = id; f.sample = sample; f.loaded = true;
-      buildFdweSnapshot();
-      $("#loadState").textContent = "evidence loaded";
-      $("#loadState").className = "badge ok";
-      renderFdwe();
     } catch (e) {
       console.error(e);
-      $("#loadState").textContent = "entry unavailable";
-      $("#loadState").className = "badge bad";
-      sceneError("fdwe", e);
+      sceneError(state.tab, e);
+      return;
     }
+    const tab = tabFromHash();
+    switchTab(tab);
+    if (location.hash === "#ledger") requestAnimationFrame(showLedger);
+
+    const policySel = $("#fdwePolicy");
+    if (policySel) policySel.innerHTML = C.POLICY_ORDER.filter(id => C.POLICIES[id].family === "FDWE")
+      .map(id => `<option value="${esc(id)}">${esc(C.POLICIES[id].label)}</option>`).join("");
+
+    // The other records fill the ledger after the requested workspace starts loading.
+    await Promise.allSettled([ensureFdwe(), loadFishvis(), loadGriidc()]);
+    refreshLedger();
+  }
+
+  async function ensureFdwe() {
+    const s = state.scenes.fdwe;
+    if (!s.init) s.init = loadFdweIndex().then(async index => {
+      await changeFdweSample(index.defaultSampleId);
+    }).catch(error => { s.init = null; sceneError("fdwe", error); });
+    loadFdweEval().then(() => renderFdweEvalCard())
+      .catch(e => { const el = $("#fdweEvalCard"); if (el) el.innerHTML = `<span class="hint">frozen replay unavailable: ${esc(e.message)}</span>`; });
+    return s.init;
   }
 
   async function loadFdweIndex() {
     state.fdweIndex = await loadJSON(state.entry.assets.fdweIndex);
     const sel = $("#fdweSample");
-    sel.innerHTML = state.fdweIndex.samples.map(s =>
-      `<option value="${esc(s.imageId)}">${esc(s.imageId.replace(/\.png$/, ""))}</option>`).join("");
+    if (sel) sel.innerHTML = state.fdweIndex.samples.map(s =>
+      `<option value="${esc(s.imageId)}">${esc(shortSample(s.imageId))}</option>`).join("");
     return state.fdweIndex;
   }
   async function loadFdweEval() {
-    if (!state.fdweEval) state.fdweEval = await loadJSON(state.entry.assets.fdweEval);
-    return state.fdweEval;
+    if (!state.fdweEvalJob) state.fdweEvalJob = loadJSON(state.entry.assets.fdweEval)
+      .then(data => { state.fdweEval = data; return data; })
+      .catch(error => { state.fdweEvalJob = null; throw error; });
+    return state.fdweEvalJob;
   }
   async function loadFdweSample(imageId) {
     const s = state.scenes.fdwe;
@@ -157,15 +188,18 @@
     s.samples[imageId] = sample;
     return sample;
   }
+  function shortSample(id) {
+    const m = /(\d+)_rgb(?:\.[a-z]+)?$/i.exec(id || "");
+    return m ? m[1] + "_rgb" : id;
+  }
 
   /* ---------------------------------------------------------------- FDWE */
   function fdweCtx(sample) {
     const h = (state.entry.assetHashes.fdwe || {})[sample.imageId] || {};
-    const stem = sample.imageId.replace(/\.png$/, "");
     return {
       dataset: "FDWE", dataset_version: "FDWE v3",
       dataset_doi: "10.4121/a6d5a40e-0358-47cf-9ec1-335df0e4a3c3", split: "test",
-      mode: state.mode,
+      mode: state.scenes.fdwe.mode,
       policy_version: state.entry.policyVersion,
       config_sha256: state.entry.hashes.policy,
       model_ids: ["fishial-det-fp16", "fishial-cls-v9.2-fc", "fdwe-logits-head-v2-2026-12-08"],
@@ -176,9 +210,7 @@
       calibration_id: null
     };
   }
-  function buildFdweSnapshot() {
-    const s = state.scenes.fdwe;
-    const sample = s.sample;
+  function fdweObservations(sample) {
     const refs = (sample.references || []).map(r => Object.assign({}, r, {
       referenceValue: r.value, referenceUnit: "g",
       referenceProvenance: r.referenceProvenance || { split: "test", file: `labels/test/${sample.imageId.replace('.png', '.txt')}`, line: +String(r.entityId).split(":").pop() }
@@ -191,88 +223,148 @@
         referenceProvenance: ref ? (ref.referenceProvenance || null) : null
       });
     });
+    return [...refs, ...preds];
+  }
+  function buildFdweSnapshot() {
+    const s = state.scenes.fdwe;
+    const sample = s.sample;
     s.snapshot = L.makeSnapshot({
-      scene: "FDWE", run_id: `fdwe-selected-${sample.imageId}`, mode: state.mode,
+      scene: "FDWE", run_id: `fdwe-selected-${sample.imageId}`, mode: s.mode,
       policy: s.policy, prefix: "fdwe",
-      observations: [...refs, ...preds], ctx: fdweCtx(sample)
+      observations: fdweObservations(sample), ctx: fdweCtx(sample)
     });
   }
   function fdweEvalRows() {
-    const s = state.scenes.fdwe, ev = s.snapshot.evaluation;
-    return ev.observations;
+    const s = state.scenes.fdwe;
+    return s.snapshot ? s.snapshot.evaluation.observations : [];
+  }
+  function predStats(rows) {
+    const preds = rows.filter(o => o.evidenceSource === "regression");
+    const accepted = preds.filter(o => o.status === "accepted");
+    const K = accepted.filter(o => o.meta && o.meta.matched && o.meta.species === o.meta.trueSpecies);
+    const blockedWrong = preds.filter(o => o.status !== "accepted" && !(o.meta && o.meta.matched && o.meta.species === o.meta.trueSpecies));
+    return { preds, accepted, K, blockedWrong };
   }
   function renderFdwe() {
     const s = state.scenes.fdwe;
-    if (!s.sample) return;
-    $("#fdweSample").value = s.sampleId;
-    $("#fdwePolicy").value = s.policy;
-    const ev = s.snapshot.evaluation;
-    const sample = s.sample;
-    const refs = sample.references || [];
-    const rows = fdweEvalRows();
-    const preds = rows.filter(o => o.evidenceSource === "regression");
-    const measured = rows.filter(o => o.evidenceSource === "measured");
-    const accepted = preds.filter(o => o.status === "accepted");
-    const correct = accepted.filter(o => o.meta && o.meta.matched && o.meta.species === o.meta.trueSpecies);
-    const m = C.fdweMetrics(rows);
-    const acceptedCount = preds.filter(o => o.status === "accepted").length;
-    $("#fdweSummary").innerHTML = [
-      ["References", refs.length], ["Accepted estimates", acceptedCount],
-      ["Correct (K)", m.weightCorrectN], ["K / A", pct(acceptedCount ? m.weightCorrectN / acceptedCount : null)],
-      ["Sample MAE (K)", m.weightCorrectMaeG == null ? "—" : num(m.weightCorrectMaeG, 1) + " g"]
-    ].map(([l, v]) => `<div class="pill"><div class="lbl">${l}</div><div class="big">${v}</div></div>`).join("");
-    $("#fdweStageBadge").textContent = "Selected image";
-    $("#fdweImageMeta").textContent = `${sample.imageId} · ${sample.width}×${sample.height} · ${refs.length} references · ${preds.length} estimates`;
-    $("#fdweNote").textContent = "Selected image only. Full N=197 numbers are shown separately under “Frozen test replay”; the sample summary is not the official test metric.";
-    $("#fdwePolicy").className = "badge info";
-    renderFdweReplay();
+    if (!s.sample || !s.snapshot) return;
+    const sel = $("#fdweSample");
+    if (sel) sel.value = s.sampleId;
+    const hidden = $("#fdwePolicy");
+    if (hidden) hidden.value = s.policy;
+    syncSampleChips();
+    syncPolicyButtons();
+    renderFdweImpact();
+    renderFdweEvalCard();
     renderFdweCanvas();
-    renderFdweTable();
-    renderFdweDetail();
+    if (state.tab === "fdwe") renderWeightWorkspace();
+    updateCtrlTag();
   }
-  function paintFdweReplay(ev) {
-    const el = $("#fdweReplay");
-    const rows = ev.test.map(x => `<tr><td class="mono">${esc(x.policy.id.replace("fdwe_", ""))}</td><td>${x.accepted}</td><td>${x.acceptedMatched}</td><td><b>${x.acceptedCorrect}</b></td><td>${pct(x.acceptedPrecision)}</td><td>${pct(x.coverageCorrect)}</td><td>${num(x.weightCorrectMaeG, 2)}</td><td>${pct(x.weightCorrectMape)}</td></tr>`).join("");
-    el.innerHTML = `<div class="spread"><h3>Frozen test replay · N=197</h3><span class="badge warn">historical replay</span></div>
-      <table><thead><tr><th>policy</th><th>A</th><th>M</th><th>K</th><th>K/A</th><th>K/N</th><th>MAE g (K)</th><th>MAPE (K)</th></tr></thead><tbody>${rows}</tbody></table>
-      <p class="note">Test was inspected in P1 and deployment heads were refit on train+val; val selected the policies, so this is a frozen historical replay, not a fresh blinded test.</p>`;
+  function syncSampleChips() {
+    const s = state.scenes.fdwe;
+    $$("[data-sample-preset]").forEach(b => b.classList.toggle("on", b.dataset.samplePreset === s.sampleId));
   }
-  function renderFdweReplay() {
-    const el = $("#fdweReplay");
+  function syncPolicyButtons() {
+    const s = state.scenes.fdwe;
+    $$("#fdwePolicyButtons button").forEach(b => b.classList.toggle("on", b.dataset.policy === s.policy));
+  }
+  function renderFdweImpact() {
+    const s = state.scenes.fdwe;
+    if (!s.sample || !s.snapshot) return;
+    const rows = fdweEvalRows();
+    const now = predStats(rows);
+    const base = predStats(C.evaluateContracts(fdweObservations(s.sample), "fdwe_baseline").observations);
+    const set = (id, value, baseValue) => {
+      const el = $(id);
+      if (!el) return;
+      el.textContent = String(value);
+      el.className = value < baseValue ? "down" : value > baseValue ? "up" : "";
+    };
+    const baseA = $("#cmpAcceptedBase"); if (baseA) baseA.textContent = String(base.accepted.length);
+    const baseK = $("#cmpKBase"); if (baseK) baseK.textContent = String(base.K.length);
+    set("#cmpAcceptedNow", now.accepted.length, base.accepted.length);
+    set("#cmpKNow", now.K.length, base.K.length);
+    const blocked = $("#cmpBlocked"); if (blocked) blocked.textContent = String(now.blockedWrong.length);
+    const label = $("#fdweImpactSample"); if (label) label.textContent = shortSample(s.sampleId);
+  }
+  function renderFdweEvalCard() {
+    const el = $("#fdweEvalCard");
     if (!el) return;
-    if (state.fdweEval) { paintFdweReplay(state.fdweEval); return; }
-    el.innerHTML = `<div class="spread"><h3>Frozen test replay · N=197</h3><span class="badge warn">historical replay</span></div>
-      <p class="note">The full four-policy replay is loaded on demand so the first screen only fetches the selected image and its cache.</p>
-      <button class="btn" id="fdweReplayLoad">Load frozen test replay</button>`;
-    $("#fdweReplayLoad").onclick = () => loadFdweEval().then(paintFdweReplay).catch(e => { el.innerHTML = `<p class="note bad">Frozen test replay unavailable: ${esc(e.message)}</p>`; });
+    if (!state.fdweEval) { el.innerHTML = '<span class="hint">loading…</span>'; return; }
+    const pid = state.scenes.fdwe.policy;
+    const row = state.fdweEval.test.find(x => x.policy.id === pid);
+    const base = state.fdweEval.test.find(x => x.policy.id === "fdwe_baseline");
+    if (!row || !base) { el.innerHTML = '<span class="hint">policy metrics unavailable</span>'; return; }
+    const mae = row.weightCorrectMaeG, baseMae = base.weightCorrectMaeG;
+    const width = baseMae ? Math.max(4, Math.min(100, 100 * mae / baseMae)) : 100;
+    const plot = charts.qualityTradeoff(state.fdweEval.test.map(item => ({ id: item.policy.id, action: item.policy.id,
+      label: shortPolicy(item.policy.id), x: item.coverageCorrect, y: item.acceptedPrecision })), pid);
+    el.innerHTML = plot + `
+      <div class="metricRow"><span>K/A precision</span><b>${pct(row.acceptedPrecision)}</b></div>
+      <div class="metricRow"><span>K/N coverage</span><b>${pct(row.coverageCorrect)}</b></div>
+      <div class="metricRow"><span>MAE (K)</span><b>${num(baseMae, 2)} → <span class="${mae < baseMae ? "good" : ""}">${num(mae, 2)} g</span></b></div>
+      <div class="maeBar"><span class="maeNow" style="width:${width}%"></span><span class="maeBaseMark"></span></div>
+      <div class="barLegend"><span>baseline ${num(baseMae, 2)} g</span><span>${esc(shortPolicy(pid))}</span></div>`;
   }
-  async function renderFdweCanvas() {
+  function shortPolicy(id) {
+    return ({ fdwe_baseline: "Baseline", fdwe_lenient: "Lenient", fdwe_moderate: "Moderate", fdwe_strict: "Strict" })[id] || id;
+  }
+  function renderFdweCanvas() {
     const s = state.scenes.fdwe, sample = s.sample;
+    if (!sample || !s.snapshot) return;
     const cvs = $("#fdweCanvas");
-    try {
-      const im = await imageSize(sample.imagePath);
+    if (!cvs) return;
+    const my = s.seq;
+    imageSize(sample.imagePath).then(im => {
+      if (my !== s.seq || state.scenes.fdwe.sample !== sample) return;
       cvs.width = im.naturalWidth; cvs.height = im.naturalHeight;
       const g = cvs.getContext("2d");
       g.drawImage(im, 0, 0);
+      const disp = cvs.clientWidth || 640;
+      const k = Math.max(1, Math.min(4, im.naturalWidth / disp));
+      const lw = 2 * k;
+      const font = 11 * k;
       const rows = fdweEvalRows();
       const refs = rows.filter(o => o.evidenceSource === "measured");
       const preds = rows.filter(o => o.evidenceSource === "regression");
+      const areaOf = b => Math.max(1, (b[2] - b[0]) * (b[3] - b[1]));
+
+      const label = (text, x, y, bg) => {
+        g.font = `700 ${font}px ui-monospace,monospace`;
+        const tw = g.measureText(text).width + 8 * k;
+        const bh = font + 5 * k;
+        const ly = y - bh > 0 ? y - bh : y + bh;
+        g.fillStyle = bg;
+        g.fillRect(x, ly, tw, bh);
+        g.fillStyle = "#f8fafc";
+        g.fillText(text, x + 4 * k, ly + bh - 5 * k);
+      };
+
       refs.forEach(r => {
         const b = r.meta && r.meta.box; if (!b) return;
-        g.strokeStyle = "rgba(16,185,129,.95)"; g.lineWidth = 3;
+        g.strokeStyle = COLORS.measured; g.lineWidth = lw; g.setLineDash([]);
         g.strokeRect(b[0], b[1], b[2] - b[0], b[3] - b[1]);
-        g.fillStyle = "rgba(5,150,105,.95)"; g.font = "600 16px ui-monospace";
-        g.fillText("ref " + String(r.entityId).split(":").pop(), b[0] + 4, Math.max(16, b[1] - 6));
+        const idx = String(r.entityId).split(":").pop();
+        label(`#${idx} ${num(r.effectiveValue, 0)}g [Measured]`, b[0], b[1], "rgba(22,163,74,.94)");
       });
       preds.forEach(p => {
         const b = p.meta && p.meta.box; if (!b) return;
-        const ok = p.status === "accepted";
-        g.strokeStyle = ok ? "rgba(37,99,235,.95)" : "rgba(225,29,72,.95)"; g.lineWidth = 3;
-        g.strokeRect(b[0], b[1], b[2] - b[0], b[3] - b[1]);
-        g.font = "600 15px ui-monospace"; g.fillStyle = ok ? "rgba(29,78,216,.95)" : "rgba(190,18,60,.95)";
-        const label = (ok ? "est " : "rejected ") + (p.status === "accepted" ? num(p.effectiveValue, 1) : "null") + " g";
-        g.fillText(label, b[0] + 4, Math.max(16, b[3] - 6));
+        const idx = String(p.entityId).split(":").pop();
+        if (p.status === "accepted") {
+          g.strokeStyle = COLORS.estimated; g.lineWidth = p.id === s.selected ? lw * 2 : lw; g.setLineDash([]);
+          g.strokeRect(b[0], b[1], b[2] - b[0], b[3] - b[1]);
+          label(`#${idx} ${num(p.effectiveValue, 0)}g`, b[0], b[1], "rgba(37,99,235,.94)");
+        } else {
+          const code = p.reasons && p.reasons[0] ? p.reasons[0].code : "rejected";
+          g.strokeStyle = COLORS.revoked; g.lineWidth = lw; g.setLineDash([6 * k, 4 * k]);
+          g.fillStyle = "rgba(220,38,38,0.08)";
+          g.fillRect(b[0], b[1], b[2] - b[0], b[3] - b[1]);
+          g.strokeRect(b[0], b[1], b[2] - b[0], b[3] - b[1]);
+          g.setLineDash([]);
+          label(`#${idx} REVOKED (${code})`, b[0], b[1], "rgba(220,38,38,.94)");
+        }
       });
+
       cvs.onclick = e => {
         const rect = cvs.getBoundingClientRect();
         const x = (e.clientX - rect.left) / rect.width * cvs.width;
@@ -280,116 +372,241 @@
         let best = null, bestArea = Infinity;
         for (const p of preds) {
           const b = p.meta && p.meta.box; if (!b) continue;
-          if (x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3]) {
-            const area = (b[2] - b[0]) * (b[3] - b[1]);
-            if (area < bestArea) { best = p; bestArea = area; }
-          }
+          if (x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3] && areaOf(b) < bestArea) { best = p; bestArea = areaOf(b); }
         }
         if (!best) for (const r of refs) {
           const b = r.meta && r.meta.box; if (!b) continue;
           if (x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3]) { best = r; break; }
         }
-        if (best) { s.selected = best.entityId; renderFdweTable(); renderFdweDetail(); }
+        if (best) {
+          s.selected = best.id;
+          renderFdweCanvas();
+          if (state.tab === "fdwe") renderWeightWorkspace();
+        }
       };
-    } catch (e) { sceneError("fdwe", e); }
+    }).catch(e => sceneError("fdwe", e));
   }
-  function renderFdweTable() {
+
+  function loadWeightGallery() {
     const s = state.scenes.fdwe;
-    const rows = fdweEvalRows();
-    const refs = rows.filter(o => o.evidenceSource === "measured");
-    const preds = rows.filter(o => o.evidenceSource === "regression");
-    const refByEntity = {};
-    refs.forEach(r => { refByEntity[r.entityId] = r; });
-    const body = [];
-    for (const p of preds) {
-      const ref = refByEntity[p.meta && p.meta.matched ? p.entityId : ""];
-      body.push(`<tr class="click ${s.selected === p.entityId ? "sel" : ""}" data-id="${esc(p.entityId)}">
-        <td class="mono">${esc(p.entityId.split(":").pop())}</td><td>${ref ? num(ref.effectiveValue, 1) : "—"}</td>
-        <td>${esc(p.meta ? p.meta.trueSpecies || "—" : "—")}</td><td>${esc(p.meta ? p.meta.species : "—")}</td>
-        <td>${p.status === "accepted" ? num(p.effectiveValue, 1) : "null"}</td>
-        <td class="${p.status === "accepted" ? "okText" : "badText"}">${esc(p.status)}</td>
-        <td class="small">${esc((p.reasons || []).map(x => x.code).join("|"))}</td></tr>`);
-    }
-    for (const r of refs) {
-      if (preds.some(p => p.entityId === r.entityId)) continue;
-      body.push(`<tr class="click ${s.selected === r.entityId ? "sel" : ""}" data-id="${esc(r.entityId)}">
-        <td class="mono">${esc(r.entityId.split(":").pop())}</td><td>${num(r.effectiveValue, 1)}</td>
-        <td>${esc((r.meta && r.meta.species) || "—")}</td><td>—</td><td>—</td><td class="warnText">missed</td><td class="small">no_prediction</td></tr>`);
-    }
-    $("#fdweTable").innerHTML = `<thead><tr><th>id</th><th>ref g</th><th>true</th><th>pred</th><th>effective g</th><th>status</th><th>reasons</th></tr></thead><tbody>${body.join("")}</tbody>`;
-    $$("#fdweTable tr[data-id]").forEach(tr => tr.onclick = () => { s.selected = tr.dataset.id; renderFdweTable(); renderFdweDetail(); });
-  }
-  function renderFdweDetail() {
-    const s = state.scenes.fdwe;
-    const rows = fdweEvalRows();
-    let p = rows.find(o => o.entityId === s.selected && o.evidenceSource === "regression");
-    let ref = rows.find(o => o.entityId === s.selected && o.evidenceSource === "measured");
-    if (!p && !ref) { p = rows.find(o => o.evidenceSource === "regression"); ref = p ? rows.find(o => o.entityId === p.entityId && o.evidenceSource === "measured") : null; }
-    const id = (p && p.entityId) || (ref && ref.entityId);
-    const b = (p && p.meta && p.meta.box) || (ref && ref.meta && ref.meta.box);
-    const crop = $("#fdweCrop");
-    if (b) imageSize(s.sample.imagePath).then(im => {
-      crop.width = 300; crop.height = 300;
-      crop.getContext("2d").drawImage(im, b[0], b[1], Math.max(1, b[2] - b[0]), Math.max(1, b[3] - b[1]), 0, 0, 300, 300);
+    if (s.galleryJob) return;
+    s.galleryJob = Promise.allSettled(state.fdweIndex.samples.map(entry => loadFdweSample(entry.imageId))).then(results => {
+      s.gallery = results.flatMap(r => r.status === "fulfilled" ? [r.value] : []);
+      s.galleryMissing = results.length - s.gallery.length;
+      const species = [...new Set(s.gallery.flatMap(sample => sample.observations.map(o => o.meta?.trueSpecies).filter(Boolean)))].sort();
+      $("#fdweSpecies").innerHTML = '<option value="">All species</option>' +
+        species.map(v => `<option value="${esc(v)}">${esc(human(v))}</option>`).join("");
+      $("#fdweSpecies").value = s.species;
+      buildGallery();
+      if (state.tab === "fdwe") renderWeightWorkspace();
     });
-    if (!id) { $("#fdweDetail").innerHTML = ""; return; }
-    const facts = (p && p.facts) || {};
-    const checks = [
-      ["detector score", facts.detectorScore], ["species prob", facts.speciesProb],
-      ["edge margin", facts.edgeMarginPx == null ? null : num(facts.edgeMarginPx, 2) + " px"],
-      ["Laplacian var (whole image)", facts.sharpness == null ? null : num(facts.sharpness, 2)],
-      ["Mask completeness", "not evaluated"]
+  }
+  function paired(o) {
+    return o.evidenceSource === "regression" && o.meta?.matched && o.meta.species === o.meta.trueSpecies && o.meta.trueW > 0;
+  }
+  function loadFdweDevelopment() {
+    const s = state.scenes.fdwe;
+    if (s.devJob) return;
+    s.devJob = loadJSON("validation/fishledger/fdwe-observations-val.json").then(cache => {
+      s.dev = cache;
+      const rows = C.evaluateContracts(cache.observations, "fdwe_baseline").observations;
+      s.scores = rows.filter(o => paired(o) && o.status === "accepted" && o.effectiveValue > 0)
+        .map(o => Math.abs(Math.log(o.effectiveValue / o.meta.trueW))).sort((a, b) => a - b);
+      $("#fdweLevel").disabled = !s.scores.length;
+      $("#fdweCustomResult").textContent = "";
+      if (state.tab === "fdwe") renderWeightWorkspace();
+      if ($("#fdweCustomPanel").open) renderDevelopmentGate();
+    }).catch(error => {
+      s.devJob = null;
+      s.devError = error;
+      $("#fdweCustomResult").textContent = "Development cache unavailable. Reopen to retry.";
+      if (state.tab === "fdwe") renderWeightWorkspace();
+    });
+  }
+  function buildGallery() {
+    const s = state.scenes.fdwe;
+    s.candidateRows = new Map();
+    const samples = s.gallery || (s.sample ? [s.sample] : []);
+    s.galleryRows = samples.flatMap(sample => {
+      const rows = C.evaluateContracts(fdweObservations(sample), s.policy).observations;
+      rows.forEach(row => s.candidateRows.set(row.id, { row, imageId: sample.imageId }));
+      return rows.filter(paired).map(row => ({ row, imageId: sample.imageId }));
+    });
+  }
+  function predictionInterval(estimate, q, level) {
+    return q == null ? null : window.FishPredictionInterval.splitConformal(estimate, q, { nominalCoverage: level });
+  }
+  function weightPoints() {
+    const s = state.scenes.fdwe, { q } = quantile(s.scores, s.level);
+    return s.galleryRows.map(({ row, imageId }) => {
+      const accepted = row.status === "accepted", estimate = row.value, actual = row.meta.trueW;
+      const interval = accepted ? predictionInterval(estimate, q, s.level) : null;
+      return {
+        id: row.id, imageId, label: shortSample(imageId) + " · " + human(row.meta.species), species: row.meta.species,
+        actual, estimate, accepted, interval,
+        within: !!interval && interval.lower <= actual && actual <= interval.upper,
+        fits: !!interval && interval.lower >= estimate - s.tolerance && interval.upper <= estimate + s.tolerance
+      };
+    });
+  }
+  function statusSignature(p) { return [p.accepted, p.within, p.fits].join("|"); }
+  function compareWeightPoints(before, reason) {
+    const s = state.scenes.fdwe, after = new Map(weightPoints().map(p => [p.id, p]));
+    s.changed = new Set(before.filter(p => after.has(p.id) && statusSignature(p) !== statusSignature(after.get(p.id))).map(p => p.id));
+    s.previous = new Map(before.map(p => [p.id, p]));
+    s.reason = reason;
+  }
+  function renderWeightWorkspace() {
+    const s = state.scenes.fdwe;
+    if (!s.snapshot) return;
+    $("#fdweLevel").value = String(s.level);
+    $("#fdweLevelValue").textContent = num(s.level, 2);
+    $("#fdweTolerance").value = String(s.tolerance);
+    $("#fdweToleranceValue").textContent = `±${s.tolerance} g`;
+    $$("[data-level]").forEach(b => { b.disabled = !s.scores.length; });
+    const points = weightPoints().filter(p => !s.species || p.species === s.species);
+    const visible = s.onlyChanged ? points.filter(p => s.changed.has(p.id)) : points;
+    const brushed = s.brush ? new Set(s.brush) : null;
+    const displayed = visible.filter(p => !brushed || brushed.has(p.id));
+    const eligible = displayed.filter(p => p.interval);
+    const covered = eligible.filter(p => p.within).length, usable = eligible.filter(p => p.fits).length;
+    const selection = s.selected || predStats(fdweEvalRows()).preds[0]?.id;
+    paintChart("Weighed vs. estimated", `${displayed.length} matched pairs · ${s.gallery?.length || 1} source images`, "",
+      `<div class="chartLegend"><span><i style="color:#126c78">●</i>Covered</span><span><i style="color:#9b4826">○</i>Outside interval</span><span><i style="color:#798e99">○</i>Quality gate rejected</span></div>
+        <div class="chartButtons"><span class="chartHint" id="weightPlotHint"></span>
+        ${brushed ? '<button class="miniBtn" data-weight-action="clear-group">Clear group</button>' : ""}
+        ${s.reason ? `<button class="miniBtn ${s.onlyChanged ? "on" : ""}" data-weight-action="toggle-changed" aria-pressed="${s.onlyChanged}">Only changed (${points.filter(p => s.changed.has(p.id)).length})</button>` : ""}</div>`,
+      `<div class="plotModes" role="group" aria-label="Scatter plot drag mode">
+        <button class="miniBtn" data-plot-mode="zoom">Zoom area</button>
+        <button class="miniBtn" data-plot-mode="pan">Pan</button>
+        <button class="miniBtn" data-plot-mode="group">Select group</button></div>
+      <div class="plotMagnification" role="group" aria-label="Scatter plot zoom">
+        <button class="miniBtn" data-plot-zoom="in" aria-label="Zoom in">+</button>
+        <button class="miniBtn" data-plot-zoom="out" aria-label="Zoom out">−</button>
+        <button class="miniBtn" data-plot-zoom="reset">Reset view</button></div>`);
+    const hints = {
+      group: "Click a point to inspect a fish, or drag a box to select a group.",
+      zoom: "Drag a box around the area to magnify.",
+      pan: "Drag to move around the zoomed view. Click a point to inspect a fish."
+    };
+    let controlsState;
+    weightPlotControls = charts.mountWeightScatter($("#chartSurface"), visible, {
+      selected: selection, brushed, viewState: s.plot,
+      onGroup: ids => { s.brush = new Set(ids); renderWeightWorkspace(); },
+      onView: atHome => {
+        const key = s.plot.mode + atHome;
+        if (key === controlsState) return;
+        controlsState = key;
+        $$("[data-plot-mode]").forEach(button => button.setAttribute("aria-pressed", button.dataset.plotMode === s.plot.mode));
+        $('[data-plot-mode="pan"]').disabled = atHome;
+        $$('[data-plot-zoom="out"], [data-plot-zoom="reset"]').forEach(button => { button.disabled = atHome; });
+        $("#weightPlotHint").textContent = (s.galleryMissing ? s.galleryMissing + " images unavailable. " : "") + hints[s.plot.mode];
+      }
+    });
+    const info = s.candidateRows.get(selection);
+    const candidate = info?.row || fdweEvalRows().find(o => o.id === selection);
+    const { rank, q } = quantile(s.scores, s.level);
+    const pairedPoint = points.find(p => p.id === selection);
+    const before = s.previous?.get(selection);
+    const interval = candidate?.status === "accepted" ? predictionInterval(candidate.value, q, s.level) : null;
+    const limits = interval ? `${num(interval.lower)}–${num(interval.upper)} g` : "—";
+    const facts = candidate?.facts || {};
+    const gateChecks = [
+      ["Detector score", "detectorScore", "minDetectorScore", 3], ["Fish species score", "speciesProb", "minSpeciesProb", 3],
+      ["Margin to nearest edge", "edgeMarginPx", "minEdgeMarginPx", 1], ["Whole-image sharpness", "sharpness", "minSharpness", 1]
     ];
-    $("#fdweDetail").innerHTML = [
-      ["entity", `<span class="mono">${esc(id)}</span>`],
-      ["reference", ref ? `<b>${num(ref.effectiveValue, 1)} g</b> · measured` : "—"],
-      ["estimate", p ? `${p.status === "accepted" ? num(p.effectiveValue, 1) + " g" : "null"} · estimated (regression)` : "—"],
-      ["species", p ? `${esc(p.meta.species)} / true ${esc(p.meta.trueSpecies || "—")}` : "—"],
-      ["evidence", p ? esc(p.evidenceSource) : "measured"],
-      ["reasons", p ? esc((p.reasons || []).map(x => x.code).join(", ") || "none") : "reference is not gated by image quality"],
-      ["quality", checks.map(([k, v]) => `<span class="kvmini">${esc(k)} <b>${esc(v == null ? "—" : v)}</b></span>`).join("")],
-      ["occlusion", esc((p && p.meta && p.meta.occlusion) || "—") + " · offline grouping only"]
-    ].map(([k, v]) => `<div class="k">${k}</div><div>${v}</div>`).join("");
+    const policy = C.POLICIES[s.policy];
+    const developmentNote = s.scores.length ?
+      `Rank ${rank} of ${s.scores.length} Baseline-accepted, correctly matched development residuals. The deployed head was refit on this split, so these intervals are an exploratory replay.` :
+      s.devError ? "The development residuals could not be loaded." : "Loading development residuals…";
+    const evidenceNote = candidate?.evidenceSource === "measured" ? "This reference comes from the dataset’s scale reading." :
+      !candidate ? "Select a matching point or a fish in the source image." :
+      candidate.status !== "accepted" ? `Rejected by the quality gate: ${reasonText(candidate)}.` :
+      pairedPoint?.within ? "The reference weight is inside the current interval." :
+      pairedPoint?.interval ? "The reference weight is outside the current interval." :
+      candidate.meta?.matched ? "This candidate has a reference match. Coverage uses correctly classified pairs." : "This candidate has no one-to-one weight reference.";
+    paintVerify(`
+      <div class="resultHeader"><div><div class="resultName">Target ${pct(s.level)} · gallery evaluation</div>
+        <div class="resultNumber">${eligible.length ? covered + "/" + eligible.length : "—"}</div></div>
+        <button class="miniBtn" data-open="mainWhy" data-focus="why">Why?</button></div>
+      <p class="statusText">${eligible.length ? `References covered · ${pct(covered / eligible.length)} observed` : "Coverage needs accepted, paired intervals."}</p>
+      <dl class="resultGrid"><div><dt>Intervals within ±${s.tolerance} g</dt><dd>${eligible.length ? usable + "/" + eligible.length : "—"}</dd></div>
+        <div><dt>${candidate?.evidenceSource === "measured" ? "Selected scale reading" : "Selected estimate"}</dt><dd>${weightText(candidate?.effectiveValue)}</dd></div>
+        <div><dt>Selected interval</dt><dd>${limits}</dd></div><div><dt>Pair reference</dt><dd>${weightText(candidate?.referenceValue ?? candidate?.meta?.trueW)}</dd></div></dl>
+      <details id="mainWhy"><summary>How was it calculated?</summary>
+        <p>${esc(evidenceNote)}${pairedPoint?.interval ? (pairedPoint.fits ? " Its interval fits the tolerance." : " Its interval exceeds the tolerance.") : ""}</p>
+        ${candidate?.evidenceSource === "regression" ? "<p>The camera crop feeds a fish-image feature model and a ridge regression on log kilograms. Exponentiating the head output and multiplying by 1,000 gives grams.</p>" : ""}
+        <code class="equation">error = |ln(predicted / weighed)|<br>interval = estimate × [exp(−q), exp(q)]${q != null ? ` · q = ${num(q, 3)}` : ""}</code>
+        <p class="hint">${esc(developmentNote)} Coverage is shown for the selected gallery pairs, with no guarantee for a filtered species.</p>
+        ${candidate?.evidenceSource === "regression" ? `<div class="measureChain">${gateChecks.map(([label, key, rule, digits]) =>
+          `<div class="metricRow"><span>${label}</span><b>${facts[key] >= policy[rule] ? "✓" : "×"} ${num(facts[key], digits)} / ≥ ${num(policy[rule], digits)}</b></div>`).join("")}</div>` : ""}
+      </details>
+      <details id="weightChanges"><summary>Why did it change?${s.reason ? " · " + s.changed.size + " pairs" : ""}</summary>
+        <p>${esc(s.reason || "Move the coverage or tolerance control, or apply a different quality gate.")}${before?.interval && interval ? ` Selected interval: ${num(before.interval.lower)}–${num(before.interval.upper)} g → ${limits}.` : ""}</p>
+      </details>
+      <div class="inlineActions"><button class="miniBtn" data-what-if="fdweLevel">What if?</button>${candidate ? `<button class="miniBtn" data-audit="FDWE" data-record="${esc(candidate.id)}">Audit record</button>` : ""}</div>`);
+  }
+  function renderDevelopmentGate() {
+    const s = state.scenes.fdwe;
+    if (!s.dev) { loadFdweDevelopment(); return; }
+    const inputs = $$("[data-custom-gate]");
+    if (inputs.some(input => !input.validity.valid || input.value === "")) return;
+    const overrides = Object.fromEntries(inputs.map(input => [input.dataset.customGate, Number(input.value)]));
+    const result = C.evaluateFdweDevelopment(s.dev.observations, overrides);
+    const m = C.fdweMetrics(result.observations.filter(row => row.evidenceSource === "regression"));
+    const selected = C.fdweMetrics(C.evaluateContracts(s.dev.observations, s.policy).observations.filter(row => row.evidenceSource === "regression"));
+    $("#fdweCustomPlot").innerHTML = charts.qualityTradeoff([
+      { id: "preset", label: shortPolicy(s.policy), x: selected.K / s.dev.denominator, y: selected.acceptedN ? selected.K / selected.acceptedN : null },
+      { id: "custom", label: "Custom", x: m.K / s.dev.denominator, y: m.acceptedN ? m.K / m.acceptedN : null }
+    ], "custom") + '<p class="hint">Filled point: custom. Open point: selected preset on the same development cache.</p>';
+    $("#fdweCustomResult").textContent =
+      `${m.acceptedN} accepted estimates · K/N ${pct(m.K / s.dev.denominator)} · K/A ${m.acceptedN ? pct(m.K / m.acceptedN) : "—"} · MAE ${weightText(m.weightCorrectMaeG)} (K=${m.K}). Development replay.`;
   }
 
   /* ---------------------------------------------------------------- FishVIS */
-  async function loadFishvis() {
+  function loadFishvis() {
     const s = state.scenes.fishvis;
     if (s.loaded) return;
-    s.seq++;
-    const my = s.seq;
-    try {
-      const [cfg, cache] = await Promise.all([
+    if (!s.init) s.init = Promise.all([
         loadJSON(state.entry.assets.fishvisConfig),
         loadJSON(state.entry.assets.fishvisCache)
-      ]);
-      if (my !== s.seq) return;
+    ]).then(([cfg, cache]) => {
       s.config = cfg; s.entities = cache; s.loaded = true; s.error = null;
-      if (!s.selected) s.selected = cache.entities[0].objectId;
+      $("#fvFish").innerHTML = cache.entities.map(e =>
+        `<option value="${esc(e.objectId)}">#${esc(e.objectId)} · ${esc(cfg.species[e.species]?.commonName || e.species)}</option>`).join("");
       buildFishvisSnapshot();
+      renderCompatFishvisTable();
       renderFishvis();
-    } catch (e) { if (my === s.seq) { s.error = e; sceneError("fishvis", e); } }
+    }).catch(e => { s.init = null; s.error = e; sceneError("fishvis", e); });
+    return s.init;
+  }
+  function fishvisScale(s) {
+    const model = s.config.lengthModel;
+    const ratio = model.mmPerFeretPx * (1 + s.offset / 100);
+    return { ratio, id: s.offset ? `${model.calibrationId} (simulated ${s.offset}%)` : model.calibrationId };
   }
   function fishvisCtx() {
     const hashes = state.entry.assetHashes.fishvis || {};
     return {
       dataset: "FishVIS", dataset_version: "FishVIS v1.02",
-      dataset_doi: "10.5281/zenodo.21682300", split: "dev_demo", mode: state.mode,
-      policy_version: state.entry.contractPolicyVersion || state.entry.evidenceVersion,
+      dataset_doi: "10.5281/zenodo.21682300", split: "dev_demo", mode: state.scenes.fishvis.mode,
+      policy_version: state.scenes.fishvis.config.schemaVersion,
       config_sha256: state.entry.hashes.fishvisConfig,
       model_ids: ["fishvis-det-r5", "fishvis-head-stage2-2026-12-10", "fishvis-length-l0-2026-12-10", "cod-haddock-rechecker-v1-2026-12-10"],
       model_hashes: [state.entry.modelHashes["fishvis-detector"], state.entry.modelHashes["fishvis-head"], state.entry.modelHashes["fishvis-length"], state.entry.modelHashes["fishvis-rechecker"]],
       asset_id: "assets/phase2/fishvis-b04-760-1087.webm",
       asset_sha256: hashes.original || null, display_asset_sha256: hashes.display || null,
-      calibration_id: state.scenes.fishvis.config ? state.scenes.fishvis.config.lengthModel.calibrationId : null
+      calibration_id: state.scenes.fishvis.scale === "on" ? fishvisScale(state.scenes.fishvis).id : state.scenes.fishvis.config.lengthModel.calibrationId
     };
   }
   function fishvisObservations() {
     const s = state.scenes.fishvis, cfg = s.config;
-    const scale = s.scale === "on";
+    const scale = s.scale === "on", calibration = fishvisScale(s);
     const out = [];
     for (const e of s.entities.entities) {
       const detId = `det:${e.entityId}`, pxId = `px:${e.entityId}`, tlId = `tl:${e.entityId}`, wId = `w:${e.entityId}`;
+      const length = e.pxLength * calibration.ratio;
+      const inRange = length >= e.range.minMm && length <= e.range.maxMm;
       const base = { split: "dev_demo", frameIndex: e.detection.frameIndex, timeS: e.detection.timeS,
         trackIds: e.trackIds, bbox: e.detection.bbox, evidenceRef: e.evidence.crop || null };
       const refFields = { referenceId: `fishvis:object:${e.objectId}`,
@@ -409,18 +626,18 @@
       }));
       out.push(Object.assign({}, base, refFields, {
         id: tlId, entityId: e.entityId, observationType: "length", evidenceSource: "regression",
-        value: e.lengthMm, unit: "mm", method: "fixed-view-ratio", methodVersion: cfg.lengthModel.id,
-        calibrationId: cfg.lengthModel.calibrationId,
+        value: length, unit: "mm", method: "fixed-view-ratio", methodVersion: cfg.lengthModel.id,
+        calibrationId: scale ? calibration.id : cfg.lengthModel.calibrationId,
         facts: { requiresScale: true, scaleValid: scale, lengthTypeMatch: true, imageValid: true,
           methodKnown: true, calibrationRequired: true },
         dedupeKey: `${e.entityId}|length|mm`, dependsOn: [pxId]
       }));
-      const wVal = e.formula.a * Math.pow(e.lengthMm / 10, e.formula.b);
+      const wVal = e.formula.a * Math.pow(length / 10, e.formula.b);
       out.push(Object.assign({}, base, refFields, {
         id: wId, entityId: e.entityId, observationType: "weight", evidenceSource: "LWR",
         value: wVal, unit: "g", method: "LWR-fishvis-v2", methodVersion: "fishvis-v2",
-        calibrationId: cfg.lengthModel.calibrationId,
-        facts: { scaleValid: scale, lengthValid: true, lengthTypeMatch: true, lengthInRange: e.inRange,
+        calibrationId: scale ? calibration.id : cfg.lengthModel.calibrationId,
+        facts: { scaleValid: scale, lengthValid: scale, lengthTypeMatch: true, lengthInRange: inRange,
           speciesFormula: true, speciesAccepted: e.speciesAccepted, imageValid: true, methodKnown: true },
         dedupeKey: `${e.entityId}|weight|LWR`, dependsOn: [tlId]
       }));
@@ -430,7 +647,7 @@
   function buildFishvisSnapshot() {
     const s = state.scenes.fishvis;
     s.snapshot = L.makeSnapshot({
-      scene: "FishVIS", run_id: "fishvis-41s-b-cohort", mode: state.mode,
+      scene: "FishVIS", run_id: "fishvis-41s-b-cohort", mode: s.mode,
       policy: s.scale === "on" ? "fishvis_v2_scale_on" : "fishvis_v2_scale_off", prefix: "fishvis",
       observations: fishvisObservations(), ctx: fishvisCtx()
     });
@@ -438,69 +655,53 @@
   function fvByEntity() {
     const s = state.scenes.fishvis;
     const out = {};
+    if (!s.snapshot) return out;
     for (const o of s.snapshot.evaluation.observations) {
       (out[o.entityId] = out[o.entityId] || {})[o.evidenceSource + ":" + o.observationType] = o;
     }
     return out;
   }
+  function renderCompatFishvisTable() {
+    const body = $("#fvTable tbody");
+    const s = state.scenes.fishvis;
+    if (!body || !s.entities) return;
+    body.innerHTML = s.entities.entities.map((e, i) =>
+      `<tr data-obj="${esc(e.objectId)}" style="top:${i * 3}px"><td>${esc(e.objectId)}</td></tr>`).join("");
+    $$("#fvTable tr[data-obj]").forEach(tr => tr.onclick = () => selectFishvisEntity(tr.dataset.obj));
+  }
   function renderFishvis() {
     const s = state.scenes.fishvis;
-    if (!s.loaded) return;
-    const ev = s.snapshot.evaluation;
-    const acc = ev.observations.filter(o => o.status === "accepted");
-    const count = acc.filter(o => o.evidenceSource === "detection" && o.observationType === "count").length;
-    const px = acc.filter(o => o.evidenceSource === "detection" && o.observationType === "length").length;
-    const tl = acc.filter(o => o.evidenceSource === "regression" && o.observationType === "length").length;
-    const lwr = acc.filter(o => o.evidenceSource === "LWR").length;
-    $("#fvSummary").innerHTML = [["Detections", count + "/13"], ["Pixel length", px + "/13"], ["TL", tl + "/13"], ["LWR", lwr + "/8"]]
-      .map(([l, v]) => `<div class="pill"><div class="lbl">${l}</div><div class="big">${v}</div></div>`).join("");
-    $("#fvBanner").innerHTML = s.scale === "on"
-      ? '<div class="okbox">✓ Fixed-view calibration active. Pixel lengths become TL estimates and LWR weights.</div>'
-      : '<div class="warnbox">⚠ Scale removed. TL and LWR weights are invalidated; the 13 detections and 13 pixel lengths remain.</div>';
-    $$("#scaleToggle button").forEach(b => b.classList.toggle("on", b.dataset.scale === s.scale));
-    const by = fvByEntity();
-    const body = s.entities.entities.map(e => {
-      const r = by[e.entityId] || {};
-      const pxo = r["detection:length"], tlo = r["regression:length"], w = r["LWR:weight"];
-      return `<tr class="click ${s.selected === e.objectId ? "sel" : ""}" data-obj="${esc(e.objectId)}">
-        <td class="mono">#${esc(e.objectId)}</td><td>${esc(e.species.split(" ")[0])}</td>
-        <td>${pxo && pxo.status === "accepted" ? num(pxo.effectiveValue, 1) : "null"} px</td>
-        <td>${tlo && tlo.status === "accepted" ? num(tlo.effectiveValue, 1) : "null"} mm</td>
-        <td>${w && w.status === "accepted" ? num(w.effectiveValue, 1) + " g" : "null"}</td>
-        <td class="${w ? (w.status === "accepted" ? "okText" : "badText") : ""}">${w ? esc(w.status) : "—"}</td>
-        <td class="small">${w ? esc((w.reasons || []).map(x => x.code).join("|")) : ""}</td></tr>`;
-    }).join("");
-    $("#fvTable").innerHTML = `<thead><tr><th>obj</th><th>species</th><th>px length</th><th>TL</th><th>weight</th><th>status</th><th>reasons</th></tr></thead><tbody>${body}</tbody>`;
-    $$("#fvTable tr[data-obj]").forEach(tr => tr.onclick = () => { s.selected = tr.dataset.obj; renderFishvis(); renderFishvisDetail(); seekFishvis(); });
-    renderFishvisDetail();
-    const cfg = s.config;
-    $("#fvCalibration").innerHTML = `<div class="kv">
-      <div class="k">Calibration</div><div><b>Fixed-view calibration</b> · ${esc(cfg.lengthModel.calibrationId)}</div>
-      <div class="k">Scale model</div><div class="mono">TL_mm = feret_px × ${cfg.lengthModel.mmPerFeretPx}</div>
-      <div class="k">Weight</div><div class="mono">${esc(cfg.weightFormula)}</div>
-      <div class="k">v2 ranges</div><div>Atlantic cod ${cfg.species["Gadus morhua"].minMm}–${cfg.species["Gadus morhua"].maxMm} mm (n=${cfg.species["Gadus morhua"].n}); Haddock ${cfg.species["Melanogrammus aeglefinus"].minMm}–${cfg.species["Melanogrammus aeglefinus"].maxMm} mm (n=${cfg.species["Melanogrammus aeglefinus"].n})</div>
-      <div class="k">Cohort</div><div>21 annotated objects in the 41 s window; the B cohort is the original 13 objects (840–919 window) that remain in it. 22 model entities map to 18 ids, 13 of them B.</div>
-      <div class="k">Separate path</div><div>Uploads use their own ArUco / two-point calibration; this fixed-view sample never inherits an upload calibration.</div></div>`;
+    if (!s.loaded || !s.snapshot) return;
+    $$("#scaleToggle button").forEach(b => {
+      b.classList.toggle("on", b.dataset.scale === s.scale);
+      b.setAttribute("aria-pressed", b.dataset.scale === s.scale);
+    });
+    $("#fvFish").value = s.selected;
+    $("#fvOffset").value = String(s.offset);
+    $("#fvOffset").disabled = s.scale === "off";
+    $$("[data-offset]").forEach(b => { b.disabled = s.scale === "off"; });
+    $("#fvOffsetValue").textContent = (s.offset > 0 ? "+" : "") + s.offset + "%";
+    renderCascade();
+    $$("#fvKeyframes [data-obj]").forEach(b => b.classList.toggle("on", b.dataset.obj === s.selected));
+    drawFishvisOverlay();
+    updateCtrlTag();
+    renderGuide();
+    if (state.tab === "fishvis") renderMeasurementWorkspace();
   }
-  function renderFishvisDetail() {
+  function renderCascade() {
+    const el = $("#fvCascade");
+    if (!el) return;
     const s = state.scenes.fishvis;
-    if (!s.loaded) return;
-    const e = s.entities.entities.find(x => x.objectId === s.selected) || s.entities.entities[0];
-    const by = fvByEntity();
-    const r = by[e.entityId] || {};
-    const pxo = r["detection:length"], tlo = r["regression:length"], w = r["LWR:weight"];
-    $("#fvDetail").innerHTML = [
-      ["object", `#${esc(e.objectId)} / ${esc(e.entityId)}`],
-      ["species", `${esc(e.species)} · ${e.speciesAccepted ? "accepted" : "rejected"}`],
-      ["species reason", esc(e.speciesReason)],
-      ["pixel length", pxo ? `${pxo.status === "accepted" ? num(pxo.effectiveValue, 1) + " px" : "null"} · ${esc(pxo.status)}` : "—"],
-      ["TL", tlo ? `${tlo.status === "accepted" ? num(tlo.effectiveValue, 1) + " mm" : "null"} · ${esc(tlo.status)}` : "—"],
-      ["weight", w ? `${w.status === "accepted" ? num(w.effectiveValue, 1) + " g" : "null"} · Estimated from TL · LWR` : "—"],
-      ["range", `${num(e.range.minMm, 0)}–${num(e.range.maxMm, 0)} mm · ${e.inRange ? "inside" : "outside"}`],
-      ["formula", `W = ${e.formula.a} × (TL/10)^${e.formula.b}`],
-      ["reasons", esc((w ? w.reasons.map(x => x.code) : e.reasons).join(", ") || "none")],
-      ["frame", `${e.detection.frameIndex} (${num(e.detection.timeS, 2)} s) · track ${esc(e.trackIds.join(", "))}`]
-    ].map(([k, v]) => `<div class="k">${k}</div><div>${v}</div>`).join("");
+    if (!s.snapshot) { el.innerHTML = ""; return; }
+    const ev = s.snapshot.evaluation.observations;
+    const acc = f => ev.filter(o => o.status === "accepted" && f(o)).length;
+    const det = acc(o => o.evidenceSource === "detection" && o.observationType === "count");
+    const px = acc(o => o.evidenceSource === "detection" && o.observationType === "length");
+    const tl = acc(o => o.evidenceSource === "regression" && o.observationType === "length");
+    const lwr = acc(o => o.evidenceSource === "LWR");
+    const total = s.entities.entities.length;
+    el.innerHTML = [["Detections", det], ["Pixel lengths", px], ["Total lengths", tl], ["Weight estimates", lwr]]
+      .map(([label, count]) => `<div class="node ${count ? "valid" : "revoked"}"><span>${label}</span><strong class="nodeCount">${count}/${total}</strong></div>`).join("");
   }
   function seekFishvis() {
     const s = state.scenes.fishvis;
@@ -508,55 +709,210 @@
     const e = s.entities.entities.find(x => x.objectId === s.selected);
     const v = $("#fvVideo");
     if (!e || !v) return;
-    v.currentTime = Math.max(0, e.detection.timeS);
+    v.pause();
+    try { v.currentTime = Math.max(0, e.detection.timeS); } catch (err) { /* metadata not ready */ }
     setTimeout(() => drawFishvisOverlay(), 120);
   }
   function drawFishvisOverlay() {
     const s = state.scenes.fishvis;
-    if (!s.loaded) return;
+    if (!s.loaded || !s.snapshot) return;
     const v = $("#fvVideo"), c = $("#fvCanvas");
-    if (!v || !c || !v.videoWidth) return;
+    if (!v || !c || !v.videoWidth || !c.clientWidth) return;
     const rect = contentRect(v, c);
-    const e = s.entities.entities.find(x => x.objectId === s.selected);
-    const boxes = e ? [{ bbox: [e.detection.bbox[0] / rect.vw, e.detection.bbox[1] / rect.vh, e.detection.bbox[2] / rect.vw, e.detection.bbox[3] / rect.vh], label: `#${e.objectId}` }] : [];
-    drawBoxes(c, boxes, rect, "rgba(251,191,36,.95)");
+    const near = fishvisFrameEntities(v.currentTime);
+    const boxes = s.layer === "original" ? [] : near.map(e => {
+      const hot = e.objectId === s.selected;
+      return {
+        bbox: e.detection.bbox.map((value, i) => value / (i % 2 ? rect.vh : rect.vw)),
+        label: hot && s.step === "pixel" ? `#${e.objectId} · ${num(e.pxLength)} px` : `#${e.objectId}`,
+        color: hot ? "#5ee0e7" : "#e2e8f0",
+        fill: hot ? "rgba(18,108,120,.15)" : null
+      };
+    });
+    drawBoxes(c, boxes, rect);
   }
-  async function ensureFishvisVideo() {
+  function fishvisFrameEntities(time) {
+    const s = state.scenes.fishvis;
+    return s.entities.entities.filter(e => Math.abs(e.detection.timeS - time) <= 0.0625);
+  }
+  function ensureFishvisVideo() {
     const s = state.scenes.fishvis;
     const v = $("#fvVideo");
-    if (!v) return;
-    if (!v.src) v.src = state.entry.assets.fishvisVideo;
+    if (!v || s.videoReady) return;
     s.videoReady = true;
     v.addEventListener("seeked", drawFishvisOverlay);
-    v.addEventListener("loadedmetadata", () => { drawFishvisOverlay(); seekFishvis(); });
+    v.addEventListener("timeupdate", () => {
+      const r = $("#fvTimeRange");
+      if (r && document.activeElement !== r) r.value = String(v.currentTime || 0);
+      drawFishvisOverlay();
+    });
+    v.addEventListener("loadedmetadata", () => {
+      const r = $("#fvTimeRange");
+      if (r) r.max = String(v.duration || 0);
+      drawFishvisOverlay(); seekFishvis();
+    });
+    v.addEventListener("play", () => { const b = $("#fvPlay"); if (b) b.textContent = "❚❚"; });
+    v.addEventListener("pause", () => { const b = $("#fvPlay"); if (b) b.textContent = "▶"; });
+    v.addEventListener("error", () => sceneError("fishvis", new Error("Measurement video could not be loaded.")));
+    v.src = state.entry.assets.fishvisVideo;
+  }
+  function selectFishvisEntity(objectId) {
+    const s = state.scenes.fishvis;
+    if (!s.loaded || !s.entities.entities.some(x => x.objectId === String(objectId))) return;
+    s.selected = String(objectId);
+    if (s.loaded) { renderFishvis(); seekFishvis(); }
+  }
+
+  /* ---------------------------------------------------------------- workspace explanations */
+  function paintChart(title, summary, markup, actions = "", tools = "") {
+    $("#chartTitle").textContent = title;
+    $("#chartSummary").textContent = summary;
+    $("#chartSurface").innerHTML = markup;
+    $("#chartActions").innerHTML = actions;
+    $("#chartTools").innerHTML = tools;
+    $("#chartTools").hidden = !tools;
+  }
+  function paintVerify(html) {
+    const body = $("#verifyBody");
+    const open = body.dataset.scene === state.tab ? [...body.querySelectorAll("details[open]")].map(e => e.id) : [];
+    const focused = body.contains(document.activeElement) ? document.activeElement.dataset.focus : null;
+    body.dataset.scene = state.tab;
+    body.innerHTML = html;
+    for (const id of open) if (document.getElementById(id)) document.getElementById(id).open = true;
+    if (focused) [...body.querySelectorAll("[data-focus]")].find(e => e.dataset.focus === focused)?.focus({ preventScroll: true });
+  }
+  function weightText(value) { return value == null ? "—" : num(value, 1) + " g"; }
+  function lengthText(value) { return value == null ? "—" : num(value, 1) + " mm"; }
+  function reasonText(row) {
+    return [...new Set((row?.reasons || []).map(x => human(x.code)).filter(x => x !== "dependency rejected"))].join(", ") || "upstream evidence unavailable";
+  }
+  function renderMeasurementWorkspace() {
+    const s = state.scenes.fishvis, e = s.entities.entities.find(x => x.objectId === s.selected);
+    if (!e) return;
+    const by = fvByEntity();
+    const rows = by[e.entityId], tl = rows["regression:length"], w = rows["LWR:weight"];
+    const model = s.config.species[e.species];
+    const old = s.previous?.get(w.id);
+    const valid = w.effectiveValue != null;
+    const { ratio } = fishvisScale(s);
+    const description = s.scale === "off" ? "Physical scale has been withdrawn." : !e.speciesAccepted ? "Species review did not support this weight formula." :
+      !w.facts.lengthInRange ? `The current length is outside ${e.range.minMm}–${e.range.maxMm} mm.` : "Scale, species review and length range support this estimate.";
+    const records = s.entities.entities.filter(other => other.species === e.species && other !== e).map(other => ({
+      id: other.objectId, length: by[other.entityId]["regression:length"].effectiveValue,
+      weight: by[other.entityId]["LWR:weight"].effectiveValue
+    })).filter(other => other.weight != null);
+    const active = { id: e.objectId, baseline: e.lengthMm, baselineWeight: e.weightG, length: tl.effectiveValue, weight: w.effectiveValue };
+    const formula = `W = ${e.formula.a} × (TL / 10)^${e.formula.b}`;
+    paintChart("Length–weight relationship", `${model.commonName} · ${e.range.minMm}–${e.range.maxMm} mm`, charts.lengthWeight(model, active, records),
+      '<div class="chartLegend"><span><i style="color:#126c78">■</i>Supported length range</span><span>○ Other estimates or baseline</span><span><i style="color:#9b4826">┆</i>Length with no valid weight</span></div>' +
+      '<div class="chartButtons"><button class="miniBtn" data-layer="original">Original video</button><button class="miniBtn" data-layer="evidence">Measurement frame boxes</button></div>');
+    $$("[data-layer]").forEach(b => {
+      b.classList.toggle("on", b.dataset.layer === s.layer);
+      b.setAttribute("aria-pressed", b.dataset.layer === s.layer);
+    });
+    const steps = [
+      ["frame", "Detection", `Frame ${e.detection.frameIndex}`, `The selected fish was measured at ${num(e.detection.timeS, 2)} s in the 41 s clip. Boxes are drawn on their cached measurement frames.`],
+      ["pixel", "Pixel length", `${num(e.pxLength)} px`, "Feret length is the maximum span of the measured silhouette. The cached frame contains a detection box and a pixel length. Measurement endpoints are unavailable in this replay."],
+      ["length", "Physical length", lengthText(tl.effectiveValue), s.scale === "on" ? `${num(e.pxLength)} px × ${num(ratio, 4)} mm/px = ${lengthText(tl.effectiveValue)}. The baseline ratio is the median of labeled length divided by pixel length in the fixed-view development data.` : "A pixel length needs a valid physical scale to become millimetres."],
+      ["weight", "Length–weight model", weightText(w.effectiveValue), `The species provides the coefficients. The formula divides millimetres by 10 to use centimetres. The shaded range comes from observed lengths in FishVIS development batches 01–03 (n=${model.n}).`]
+    ];
+    const step = steps.find(x => x[0] === s.step);
+    const allWeights = s.snapshot.evaluation.observations.filter(o => o.evidenceSource === "LWR");
+    const changes = allWeights.map(o => {
+      const before = s.previous?.get(o.id);
+      if (before && before.status !== o.status) return { row: o, label: o.status === "accepted" ? "Restored" : "Newly unavailable" };
+      if (!before || before.status === o.status) return { row: o, label: o.status === "accepted" ?
+        before && Math.abs(before.value - o.effectiveValue) > 0.0001 ? "Changed" : "Still usable" : "Already unavailable" };
+    });
+    const impacted = changes.filter(x => ["Restored", "Newly unavailable", "Changed"].includes(x.label));
+    const changeList = (s.onlyChanged ? impacted : changes).map(({ row, label }) => {
+      const object = s.entities.entities.find(other => other.entityId === row.entityId).objectId;
+      return `<button class="miniBtn" data-fish="${esc(object)}" data-focus="affected-${esc(object)}">#${esc(object)} · ${label}</button>`;
+    }).join("");
+    paintVerify(`
+      <div class="resultHeader"><div><div class="resultName">#${esc(e.objectId)} · ${esc(model.commonName)} · estimated weight</div>
+        <div class="resultNumber ${valid ? "" : "badResult"}">${valid ? weightText(w.effectiveValue) : "Unavailable"}</div></div>
+        <button class="miniBtn" data-open="mainWhy" data-focus="why">Why?</button></div>
+      <p class="statusText ${valid ? "" : "changed"}">${esc(description)}</p>
+      <dl class="resultGrid"><div><dt>Baseline</dt><dd>${weightText(e.weightG)}</dd></div><div><dt>${s.offset ? "Simulated length" : "Total length"}</dt><dd>${lengthText(tl.effectiveValue)}</dd></div></dl>
+      <details id="mainWhy"><summary>How was it calculated?</summary>
+        <div class="measureChain">${steps.map(([id, name, value]) =>
+          `<button class="miniBtn ${id === s.step ? "on" : ""}" data-step="${id}" data-focus="step-${id}" aria-pressed="${id === s.step}"><span>${name}</span><strong>${value}</strong></button>`).join("")}</div>
+        <p class="stepText">${esc(step[3])}</p>
+        ${s.step === "weight" ? `<code class="equation">${formula}${valid ? " = " + weightText(w.effectiveValue) : ""}</code><p class="hint">${esc(model.coefficientSource)} · Weight is estimated from total length. FishVIS has a length reference; this sample has no scale weight.</p>` : ""}
+        <div class="inlineActions"><button class="miniBtn" data-fish="${esc(e.objectId)}" data-focus="frame">Go to measurement frame</button>
+          <a href="${esc(e.evidence.full)}" target="_blank" rel="noopener">Cached frame ↗</a></div>
+      </details>
+      <details id="fishChanges"><summary>Why did it change?${s.previous ? " · " + impacted.length + " affected" : ""}</summary>
+        ${s.previous ? `<p>Selected estimate: ${weightText(old?.value)} → ${weightText(w.effectiveValue)}. ${esc(description)}</p>
+          <label class="checkField"><input type="checkbox" id="fvChangedOnly" ${s.onlyChanged ? "checked" : ""} /> Only affected weights</label><div class="compareList">${changeList || "No weight changed."}</div>` :
+          "<p>Try changing or withdrawing the scale to compare results.</p>"}
+      </details>
+      <div class="inlineActions"><button class="miniBtn" data-what-if="fvOffset">What if?</button><button class="miniBtn" data-audit="FishVIS" data-record="${esc(w.id)}">Audit record</button></div>`);
+  }
+  function changeFishvisScale(scale, offset, dragging = false) {
+    const s = state.scenes.fishvis;
+    if (!s.loaded || (s.scale === scale && s.offset === offset)) return;
+    const before = s.scrubOrigin || new Map(s.snapshot.evaluation.observations.map(row => [row.id, { status: row.status, value: row.effectiveValue }]));
+    s.previous = before;
+    s.scrubOrigin = dragging ? before : null;
+    s.scale = scale;
+    s.offset = offset;
+    s.mode = scale === "on" && offset !== 0 ? "simulation" : "cached";
+    buildFishvisSnapshot();
+    renderFishvis();
+    refreshLedger();
+    paintMode();
+  }
+  const challenge = [
+    "Fish #21 weighs an estimated 270.7 g. Open Why? and find the measurement frame and the three assumptions supporting that number.",
+    "Predict what happens to the estimate when each pixel represents more length. Drag the scale to +5%, then open Why did it change?",
+    "Return the slider to 0%, then turn the physical scale off. Check which of the four output counts change.",
+    "Restore the scale and select #25. Use Why? to explain why #21 has a weight while #25 still has none."
+  ];
+  function renderGuide() {
+    const { guide } = state.scenes.fishvis;
+    $("#fvGuideStart").textContent = guide < 0 ? "Start" : "Exit";
+    $("#fvGuidePrompt").textContent = guide < 0 ? "What would make this fish’s estimate unusable?" : challenge[guide];
+    $("#fvGuideNav").hidden = guide < 0;
+    $("#fvGuideProgress").textContent = `${guide + 1} of ${challenge.length}`;
+    $("#fvGuideBack").disabled = guide <= 0;
+    $("#fvGuideNext").textContent = guide === challenge.length - 1 ? "Finish" : "Next";
   }
 
   /* ---------------------------------------------------------------- GRIIDC */
-  async function loadGriidc() {
+  function loadGriidc() {
     const s = state.scenes.griidc;
     if (s.loaded) return;
-    s.seq++;
-    const my = s.seq;
-    try {
-      const [scene, counts, tracks] = await Promise.all([
+    if (!s.init) s.init = Promise.all([
         loadJSON(state.entry.assets.griidcScene),
         loadJSON(state.entry.assets.griidcCounts),
         state.entry.assets.griidcTracks ? loadJSON(state.entry.assets.griidcTracks).catch(() => null) : Promise.resolve(null)
-      ]);
-      if (my !== s.seq) return;
+    ]).then(([scene, counts, tracks]) => {
       s.scene = scene; s.counts = counts; s.tracks = tracks; s.loaded = true; s.error = null;
-      const v = $("#griidcVideo");
-      if (v && !v.getAttribute("src")) { v.poster = state.entry.assets.griidcPoster; v.src = state.entry.assets.griidcVideo; }
+      const options = counts.frames.map((f, i) => `<option value="${i}">${f.demoTimeS} s</option>`).join("");
+      $("#gWindowStart").innerHTML = options;
+      $("#gWindowEnd").innerHTML = options;
+      $("#gTrackSelect").innerHTML = '<option value="">All tracks</option>' +
+        counts.tracks.map(track => `<option value="${esc(track.trackId)}">Track #${esc(track.trackId)} · ${track.times.length} samples</option>`).join("");
       buildGriidcSnapshot();
       renderGriidc();
-    } catch (e) { if (my === s.seq) { s.error = e; sceneError("griidc", e); } }
+    }).catch(e => { s.init = null; s.error = e; sceneError("griidc", e); });
+    return s.init;
+  }
+  function ensureCountVideo() {
+    const v = $("#griidcVideo");
+    if (!v.getAttribute("src")) {
+      v.poster = state.entry.assets.griidcPoster;
+      v.src = state.entry.assets.griidcVideo;
+    }
   }
   function griidcCtx() {
     const h = state.entry.assetHashes.griidc || {};
     return {
       dataset: "GRIIDC", dataset_version: "GRIIDC mahi-mahi sample",
-      dataset_doi: "10.7266/P99AAVCN", split: null, mode: state.mode,
-      policy_version: state.entry.contractPolicyVersion || state.entry.policyVersion,
+      dataset_doi: "10.7266/P99AAVCN", split: null, mode: state.scenes.griidc.mode,
+      policy_version: state.entry.contractPolicyVersion,
       config_sha256: state.entry.hashes.griidcCounts,
       model_ids: ["fishial-det-fp16"],
       model_hashes: [state.entry.modelHashes["griidc-detector"]],
@@ -567,14 +923,14 @@
   function griidcObservations() {
     const s = state.scenes.griidc, c = s.counts;
     const out = [];
-    for (const f of c.frames) {
+    for (const [index, f] of c.frames.entries()) {
       out.push({
         id: `frame:${f.analysisFrame}`, entityId: "pool", observationType: "count", evidenceSource: "detection",
         value: f.count, unit: "fish", method: c.runId, methodVersion: "count-v2",
         frameIndex: f.analysisFrame, timeS: f.demoTimeS, trackIds: f.trackIds, bbox: null,
         facts: { detectionValid: true },
         dedupeKey: `${c.runId}|GRIIDC|griidc-mahi-15s|${f.analysisFrame}|${f.count}`,
-        evidenceRef: `griidc-counts-v2.json#frames[${f.analysisFrame}]`
+        evidenceRef: `${state.entry.assets.griidcCounts}#frames[${index}]`
       });
     }
     out.push({
@@ -582,68 +938,51 @@
       value: null, unit: "fish", uniqueCount: true, method: c.runId, methodVersion: "count-v2",
       facts: { detectionValid: true, identityResolved: false },
       dedupeKey: `${c.runId}|GRIIDC|griidc-mahi-15s|unique`,
-      evidenceRef: "griidc-counts-v2.json#stats.uniqueCount"
+      evidenceRef: `${state.entry.assets.griidcCounts}#stats.uniqueCount`
     });
     return out;
   }
   function buildGriidcSnapshot() {
     const s = state.scenes.griidc;
     s.snapshot = L.makeSnapshot({
-      scene: "GRIIDC", run_id: s.counts.runId, mode: state.mode, policy: "count_only",
+      scene: "GRIIDC", run_id: s.counts.runId, mode: s.mode, policy: "count_only",
       prefix: "griidc", observations: griidcObservations(), ctx: griidcCtx()
     });
   }
-  function renderGriidc() {
+  function renderGriidc(seek = true) {
     const s = state.scenes.griidc;
-    if (!s.loaded) return;
-    const ev = s.snapshot.evaluation;
-    const frames = ev.observations.filter(o => !o.uniqueCount);
-    const unique = ev.observations.find(o => o.uniqueCount);
-    const acc = frames.filter(o => o.status === "accepted");
-    $("#gSummary").innerHTML = [
-      ["Inventory", s.counts.inventory.count], ["Median detections", s.counts.stats.median],
-      ["Accepted frames", acc.length + "/15"], ["Tracks ≥2", s.counts.stats.tracksAtLeastTwo],
-      ["Unique count", unique ? unique.status : "—"]
-    ].map(([l, v]) => `<div class="pill"><div class="lbl">${l}</div><div class="big">${esc(v)}</div></div>`).join("");
-    $("#gFrame").innerHTML = s.counts.frames.map((f, i) =>
-      `<option value="${i}">frame ${i} · ${num(f.demoTimeS, 0)} s · ${f.count} fish</option>`).join("");
-    $("#gFrame").value = String(s.frame);
-    const body = s.counts.frames.map((f, i) => {
-      const o = frames.find(x => x.frameIndex === f.analysisFrame);
-      return `<tr class="click ${s.frame === i ? "sel" : ""}" data-frame="${i}">
-        <td>${i}</td><td>${num(f.demoTimeS, 0)} s</td><td>${f.analysisFrame}</td>
-        <td>${f.count}</td><td class="okText">${o ? esc(o.status) : "—"}</td>
-        <td class="small">${esc(f.trackIds.join(","))}</td></tr>`;
-    }).join("") + `<tr data-frame="unique"><td>unique</td><td>—</td><td>—</td><td>null</td>
-      <td class="badText">${esc(unique ? unique.status : "rejected")}</td><td class="small">${esc(unique ? unique.reasons.map(x => x.code).join("|") : "identity_unresolved")}</td></tr>`;
-    $("#gTable").innerHTML = `<thead><tr><th>frame</th><th>demo</th><th>analysis</th><th>count</th><th>status</th><th>track ids</th></tr></thead><tbody>${body}</tbody>`;
-    $$("#gTable tr[data-frame]").forEach(tr => tr.onclick = () => {
-      if (tr.dataset.frame === "unique") return;
-      s.frame = +tr.dataset.frame; renderGriidc(); seekGriidc();
-    });
-    $("#gNote").innerHTML = `Inventory ${s.counts.inventory.count} (${esc(s.counts.inventory.videoRow)}, tagged ${s.counts.inventory.tagged} + untagged ${s.counts.inventory.untagged}) is not per-frame ground truth; the median is not a 12/16 detection accuracy. ${s.counts.stats.tracksAtLeastTwo} track fragments are not ${s.counts.stats.tracksAtLeastTwo} independent fish. The 4 s frame detects ${s.counts.stats.frame4Example.count}; track #6 appears at frames ${s.counts.stats.samplingGapExample.demoTimeS.join(", ")} s, showing the sampling gap. Unique count requires resolved identity and stays rejected.
-      <br><b>Boxes:</b> “Show boxes” uses a separate per-frame visualization cache (${s.tracks ? `${s.tracks.frames} frames @ ${num(s.tracks.fps, 3)} fps` : "not loaded"}) so the boxes follow the fish smoothly. The table, median and audit evidence remain the 15 sampled analysis frames at 1 fps. Leave boxes off to see the video unobstructed.`;
-    $("#gBoxes").checked = s.showBoxes;
-    $("#gTime").textContent = "nearest analysis frame: —";
-    renderGriidcDetail();
-    seekGriidc();
-  }
-  function renderGriidcDetail() {
-    const s = state.scenes.griidc;
-    if (!s.loaded) return;
-    const f = s.counts.frames[s.frame];
-    const o = s.snapshot.evaluation.observations.find(x => x.frameIndex === f.analysisFrame);
-    $("#gDetail").innerHTML = [
-      ["frame", `${s.frame} · demo ${num(f.demoTimeS, 0)} s`],
-      ["analysis frame", `${f.analysisFrame} · original frame ${f.originalFrameIndex}`],
-      ["count", `${f.count} fish · ${o ? o.status : "—"}`],
-      ["track IDs", esc(f.trackIds.join(", "))],
-      ["unique count", "rejected · identity_unresolved"],
-      ["weight", "not produced"]
-    ].map(([k, v]) => `<div class="k">${k}</div><div>${v}</div>`).join("");
+    if (!s.loaded || !s.snapshot) return;
+    const frames = s.counts.frames;
+    const select = $("#gFrame");
+    if (select) {
+      select.innerHTML = frames.map((f, i) =>
+        `<option value="${i}">frame ${i} · ${num(f.demoTimeS, 0)} s · ${f.count} fish</option>`).join("");
+      select.value = String(s.frame);
+    }
+    const range = $("#gFrameRange");
+    if (range) { range.max = String(frames.length - 1); range.value = String(s.frame); }
+    const frameLabel = $("#gFrameLabel");
+    if (frameLabel) frameLabel.textContent = "Frame " + s.frame;
+    const frameValue = $("#gFrameValue");
+    if (frameValue) frameValue.textContent = String(s.frame);
+    const count = $("#gFrameCount");
+    if (count) count.textContent = String(frames[s.frame].count);
+    const median = $("#gMedian");
+    if (median) median.textContent = String(s.counts.stats.median);
+    $$("#gTrackFilter button").forEach(b => b.classList.toggle("on", (b.dataset.track === "6" ? 6 : null) === s.highlightTrack));
+    $$("[data-gtrack]").forEach(b => b.classList.toggle("on", s.highlightTrack === 6));
+    $$("[data-gframe]").forEach(b => b.classList.toggle("on", s.frame === +b.dataset.gframe));
+    const gb = $("#gBoxes"); if (gb) gb.checked = s.showBoxes;
+    $("#gWindowStart").value = String(s.start);
+    $("#gWindowEnd").value = String(s.end);
+    $("#gTrackSelect").value = s.highlightTrack == null ? "" : String(s.highlightTrack);
+    if (state.tab === "griidc") {
+      if (seek) seekGriidc();
+      renderCountWorkspace();
+    }
+    updateCtrlTag();
   }
   let griidcRaf = null;
-  let griidcLabel = "";
   function startGriidcLoop() {
     if (griidcRaf) cancelAnimationFrame(griidcRaf);
     const step = () => {
@@ -670,78 +1009,276 @@
     const s = state.scenes.griidc;
     if (!s.loaded) return;
     const v = $("#griidcVideo"), c = $("#griidcCanvas");
-    if (!v || !c || !v.videoWidth) return;
+    if (!v || !c || !v.videoWidth || !c.clientWidth) return;
     const rect = contentRect(v, c);
     const t = v.currentTime || 0;
-    // Count evidence: nearest 1 fps sampled analysis frame.
-    let f = s.counts.frames[0];
-    for (const x of s.counts.frames) if (Math.abs(x.demoTimeS - t) < Math.abs(f.demoTimeS - t)) f = x;
+    const audited = s.counts.frames.find(f => Math.abs(f.demoTimeS - t) < 0.025);
     let boxes = [];
-    let boxLabel = "";
     if (s.showBoxes) {
-      if (s.tracks && s.tracks.framesData && s.tracks.framesData.length) {
+      if (audited) boxes = audited.boxes || [];
+      else if (s.tracks && s.tracks.framesData && s.tracks.framesData.length) {
         const idx = Math.max(0, Math.min(s.tracks.framesData.length - 1, Math.round(t * s.tracks.fps)));
         const tf = s.tracks.framesData[idx];
-        boxes = (tf.boxes || []).map(b => ({ bbox: b.bbox }));
-        boxLabel = ` · box frame ${idx}/${s.tracks.framesData.length - 1} @ ${num(s.tracks.fps, 3)} fps`;
-      } else {
-        // Fallback for an old cache: use the sampled frame boxes.
-        boxes = (f.boxes || []).map(b => ({ bbox: b.bbox, label: "T" + b.trackId }));
-        boxLabel = " · sampled-frame boxes";
+        boxes = (tf.boxes || []).map(b => ({ bbox: b.bbox, trackId: b.trackId }));
       }
     }
-    drawBoxes(c, boxes, rect, "rgba(34,211,238,.95)");
-    const label = `nearest count frame: ${num(f.demoTimeS, 0)} s (analysis ${f.analysisFrame}, ${f.count} fish) · video ${num(t, 1)} s${boxLabel}`;
-    if (label !== griidcLabel) { griidcLabel = label; $("#gTime").textContent = label; }
+    const timeEl = $("#gTime");
+    if (timeEl) {
+      let f = s.counts.frames[0];
+      for (const x of s.counts.frames) if (Math.abs(x.demoTimeS - t) < Math.abs(f.demoTimeS - t)) f = x;
+      timeEl.textContent = `nearest count frame: ${num(f.demoTimeS, 0)} s (analysis ${f.analysisFrame}, ${f.count} fish) · video ${num(t, 1)} s`;
+    }
+    const styled = boxes.map(b => {
+      const hot = s.highlightTrack != null && b.trackId === s.highlightTrack;
+      return {
+        bbox: b.bbox,
+        label: hot ? "T" + b.trackId : null,
+        color: hot ? "#F59E0B" : COLORS.detected,
+        labelBg: "rgba(180,83,9,.95)"
+      };
+    });
+    drawBoxes(c, styled, rect, { color: COLORS.detected });
+  }
+  function setGriidcFrame(value) {
+    const s = state.scenes.griidc;
+    const n = s.counts ? s.counts.frames.length : 15;
+    s.frame = Math.max(0, Math.min(n - 1, Math.round(Number(value) || 0)));
+    if (s.loaded) renderGriidc();
+  }
+  function setGriidcTrack(track) {
+    const s = state.scenes.griidc;
+    s.highlightTrack = track !== "" && track != null && s.counts?.tracks.some(item => item.trackId === Number(track)) ? Number(track) : null;
+    if (s.loaded) { renderGriidc(false); drawGriidcOverlay(); }
+  }
+  function renderCountWorkspace() {
+    const s = state.scenes.griidc, frames = s.counts.frames;
+    const selected = frames[s.frame];
+    const values = frames.slice(s.start, s.end + 1).map(f => f.count).sort((a, b) => a - b);
+    const center = (values.length - 1) / 2;
+    const median = (values[Math.floor(center)] + values[Math.ceil(center)]) / 2;
+    const samples = s.highlightTrack == null ? [] : frames.flatMap((f, i) => f.trackIds.includes(s.highlightTrack) ? [i] : []);
+    paintChart("Detections by sampled second", `${frames[s.start].demoTimeS}–${frames[s.end].demoTimeS} s · median ${median}`,
+      charts.countTimeline(frames, s.frame, s.start, s.end, s.highlightTrack),
+      '<div class="chartButtons"><span class="chartHint">Select a bar to seek the video.</span>' +
+      samples.map(i => `<button class="miniBtn" data-gframe="${i}">Track #${s.highlightTrack} · ${frames[i].demoTimeS} s</button>`).join("") + '</div>');
+    paintVerify(`
+      <div class="resultHeader"><div><div class="resultName">Audited frame · ${selected.demoTimeS} s</div><div class="resultNumber">${selected.count} detections</div></div>
+        <button class="miniBtn" data-open="mainWhy" data-focus="why">Why?</button></div>
+      <dl class="resultGrid"><div><dt>Window median (${values.length} samples)</dt><dd>${median}</dd></div><div><dt>Reference inventory</dt><dd>${s.counts.inventory.count} fish</dd></div></dl>
+      <details id="mainWhy"><summary>How were they counted?</summary>
+        <p>The ${selected.count} accepted boxes are from audited analysis frame ${selected.analysisFrame} (original frame ${selected.originalFrameIndex}). The shaded window takes the median of one audited count per second.</p>
+        <code class="equation">median([${values.join(", ")}]) = ${median}</code>
+        <p class="hint">Inventory refers to the holding pool. During video playback, the overlay between audited seconds uses cached playback boxes.</p>
+        <button class="miniBtn" data-audit="GRIIDC" data-record="frame:${selected.analysisFrame}">Audit frame record</button>
+      </details>
+      <details id="countIdentity"><summary>Unique fish count · unavailable</summary>
+        <p>Resolving individuals would require evidence linking fragments across gaps. There are ${s.counts.stats.tracksAtLeastTwo} fragments with two or more audited detections.</p>
+        ${samples.length ? `<p>Track #${s.highlightTrack} appears at ${samples.map(i => frames[i].demoTimeS + " s").join(", ")}.</p>` :
+          '<button class="miniBtn" data-count-track="6">Trace the gap in track #6</button>'}
+        <button class="miniBtn" data-audit="GRIIDC" data-record="unique">Audit identity decision</button>
+      </details>`);
   }
 
   /* ---------------------------------------------------------------- ledger */
-  async function ensureLedgerData() {
-    const jobs = [];
-    if (!state.scenes.fdwe.snapshot) jobs.push(loadFdweSample(state.scenes.fdwe.sampleId || state.fdweIndex.defaultSampleId).then(sample => {
-      const f = state.scenes.fdwe;
-      f.sampleId = f.sampleId || state.fdweIndex.defaultSampleId;
-      f.sample = sample; f.loaded = true;
-      buildFdweSnapshot();
-    }));
-    if (!state.scenes.fishvis.loaded) jobs.push(loadFishvis());
-    if (!state.scenes.griidc.loaded) jobs.push(loadGriidc());
-    if (jobs.length) await Promise.all(jobs);
+  function refreshLedger() {
+    const snaps = [state.scenes.fdwe.snapshot, state.scenes.fishvis.snapshot, state.scenes.griidc.snapshot].filter(Boolean);
+    if (!snaps.length) return;
+    state.ledger.snapshot = L.combine(snaps);
+    if (state.ledger.selected && !findRecordByKey(state.ledger.selected)) state.ledger.selected = null;
+    paintLedger();
   }
-  async function renderLedger(force) {
-    const s = state.ledger;
-    if (s.busy && !force) return;
-    s.busy = true;
-    try {
-      await ensureLedgerData();
-      s.snapshot = L.combine([state.scenes.fdwe.snapshot, state.scenes.fishvis.snapshot, state.scenes.griidc.snapshot], { policy_version: state.entry.policyVersion });
-      s.error = null;
-      paintLedger();
-    } catch (e) { s.error = e; ledgerError(e); }
-    finally { s.busy = false; }
+  function findRecordByKey(key) {
+    const rec = state.ledger.snapshot && state.ledger.snapshot.records;
+    if (!rec) return null;
+    return rec.find(r => r.scene + "|" + r.observation_id === key) || null;
+  }
+  function syncLedgerFilterInputs() {
+    const f = state.ledger.filters;
+    const map = [["#ledgerScene", "scene"], ["#ledgerSource", "source"], ["#ledgerType", "type"], ["#ledgerStatus", "status"]];
+    map.forEach(([sel, key]) => { const el = $(sel); if (el) el.value = f[key] || ""; });
+  }
+  function setLedgerFilters(next) {
+    state.ledger.filters = Object.assign({ scene: "", source: "", type: "", status: "" }, next || {});
+    syncLedgerFilterInputs();
+    paintLedger();
+  }
+  function evidenceOf(r) {
+    if (r.source === "measured") return ["Measured", "measured"];
+    if (r.type === "count") return ["Count", "count"];
+    // Detection-derived pixel lengths are estimates in the three-class ledger
+    // vocabulary; only the canvas legend names the detected-only class.
+    return ["Estimated", "estimated"];
+  }
+  function ledgerId(r) {
+    if (r.scene === "FDWE") {
+      const m = /(\d+)_rgb/.exec(r.asset_id || "");
+      const stem = m ? m[1] : "fdwe";
+      const idx = String(r.observation_id || "").split(":").pop();
+      return `${stem}_${r.source === "measured" ? "r" : "p"}${idx}`;
+    }
+    if (r.scene === "FishVIS") {
+      const eid = r.entity_id || "?";
+      const ent = state.scenes.fishvis.entities && state.scenes.fishvis.entities.entities.find(e => e.entityId === eid);
+      return ent ? `#${ent.objectId}/${eid}` : `#${eid}`;
+    }
+    if (r.scene === "GRIIDC") {
+      if (r.observation_id === "unique") return "unique";
+      return `f${String(r.frame_index == null ? 0 : r.frame_index).padStart(2, "0")}`;
+    }
+    return r.observation_id;
+  }
+  function reasonOf(r) {
+    if (r.status !== "accepted") return `<span class="reasonBad">${esc((r.reasons && r.reasons[0]) || "rejected")}</span>`;
+    if (r.source === "measured") return "measured reference";
+    if (r.source === "LWR") return "LWR · FishBase";
+    if (r.source === "regression") return "regression · " + esc((r.method || "model").replace(/-20\d\d.*$/, ""));
+    if (r.type === "count") return "detection · count-v2";
+    return "detection · " + esc((r.method || "model").replace(/-20\d\d.*$/, ""));
   }
   function paintLedger() {
     const s = state.ledger;
-    const filters = s.filters;
-    const rows = L.visibleRows(s.snapshot, filters);
-    const sum = L.summarize(rows);
-    $("#ledgerSummary").innerHTML = [
-      ["records", sum.total], ["accepted", sum.byStatus.accepted || 0], ["rejected", sum.byStatus.rejected || 0],
-      ["FDWE", sum.byScene.FDWE || 0], ["FishVIS", sum.byScene.FishVIS || 0], ["GRIIDC", sum.byScene.GRIIDC || 0]
-    ].map(([l, v]) => `<div class="pill"><div class="lbl">${l}</div><div class="big">${v}</div></div>`).join("");
-    const body = rows.map(r => `<tr data-obs="${esc(r.scene + "|" + r.observation_id)}" data-status="${esc(r.status)}">
-      <td>${esc(r.scene)}</td><td class="mono">${esc(r.observation_id)}</td><td>${esc(r.type)}</td>
-      <td>${esc(r.source)}</td><td class="${r.status === "accepted" ? "okText" : "badText"}">${esc(r.status)}</td>
-      <td>${r.value == null ? "null" : num(r.value, 2)} ${esc(r.unit || "")}</td>
-      <td class="small">${esc(r.reasons.join("|"))}</td>
-      <td class="small mono">${esc(r.depends_on.join(","))}</td></tr>`).join("");
-    $("#ledgerTable").innerHTML = `<thead><tr><th>scene</th><th>observation</th><th>type</th><th>source</th><th>status</th><th>value</th><th>reasons</th><th>depends_on</th></tr></thead><tbody>${body}</tbody>`;
-    $("#ledgerNote").textContent = `snapshot ${s.snapshot.snapshot_id} · ${rows.length} visible records · filters ${JSON.stringify(filters)} · both downloads use this snapshot.`;
-    $("#ledgerJson").disabled = false; $("#ledgerCsv").disabled = false;
+    const table = $("#ledgerTable");
+    if (!table) return;
+    if (!s.snapshot) {
+      table.innerHTML = "";
+      return;
+    }
+    const all = s.snapshot.records;
+    const rows = L.visibleRows(s.snapshot, s.filters);
+    const accepted = all.filter(r => r.status === "accepted").length;
+    const rejected = all.filter(r => r.status === "rejected").length;
+    const pa = $("#pillAll"); if (pa) pa.textContent = String(all.length);
+    const pv = $("#pillValid"); if (pv) pv.textContent = String(accepted);
+    const pr = $("#pillRevoked"); if (pr) pr.textContent = String(rejected);
+    $$("#ledgerPills button").forEach(b => b.classList.toggle("on", (b.dataset.status || "") === (s.filters.status || "")));
+
+    const body = rows.map(r => {
+      const [evLabel, evClass] = evidenceOf(r);
+      const valid = r.status === "accepted";
+      const value = r.value == null ? '<span class="nullVal">null</span>'
+        : `<span class="valCell">${esc(num(r.value, r.type === "count" ? 0 : 1))}${r.unit ? " " + esc(r.unit) : ""}</span>`;
+      return `<tr class="row" data-obs="${esc(r.scene + "|" + r.observation_id)}" data-status="${esc(r.status)}">
+        <td class="idCell" title="${esc(r.observation_id)}">${esc(ledgerId(r))}</td>
+        <td><span class="evBadge ${evClass}">${evLabel}</span></td>
+        <td>${value}</td>
+        <td><span class="statusBadge ${valid ? "valid" : "revoked"}">${valid ? "VALID" : "REVOKED"}</span></td>
+        <td class="reasonCell ${valid ? "" : "revoked"}" title="${esc((r.reasons || []).join(", ") || r.method || "")}">${reasonOf(r)}</td>
+      </tr>`;
+    }).join("");
+    table.innerHTML = `<colgroup><col class="c1" /><col class="c2" /><col class="c3" /><col class="c4" /><col class="c5" /></colgroup>
+      <thead><tr><th>ID</th><th>Evidence</th><th>Value</th><th>Status</th><th>Reason / Provenance</th></tr></thead>
+      <tbody>${body}</tbody>`;
+    const selectedKey = state.ledger.selected;
+    $$("#ledgerTable tbody tr").forEach(tr => {
+      tr.classList.toggle("sel", tr.dataset.obs === selectedKey);
+      tr.onclick = () => {
+        state.ledger.selected = tr.dataset.obs;
+        const wrap = $("#ledgerTableWrap");
+        const top = wrap ? wrap.scrollTop : 0;
+        paintLedger();
+        if (wrap) wrap.scrollTop = top;
+      };
+    });
+    const note = $("#ledgerNote");
+    if (note) note.textContent = `snapshot ${s.snapshot.snapshot_id} · ${rows.length} visible records`;
+    const jb = $("#ledgerJson"), cb = $("#ledgerCsv");
+    if (jb) jb.disabled = false;
+    if (cb) cb.disabled = false;
+    renderLedgerDrawer(rows.find(r => r.scene + "|" + r.observation_id === selectedKey) || null);
+  }
+  function normalizeChecks(c) {
+    if (!c) return [];
+    if (Array.isArray(c)) return c.map(x => ({ key: x.key || x.id || x.name || "check", ok: x.ok !== false, value: x.value }));
+    return Object.entries(c).map(([k, v]) => {
+      if (v && typeof v === "object") return { key: k, ok: v.ok !== false && v.value !== false, value: v.value };
+      return { key: k, ok: !!v, value: v };
+    });
+  }
+  function fmtMeta(v) {
+    if (v == null) return "<em>null</em>";
+    if (typeof v === "object") return esc(JSON.stringify(v));
+    return esc(String(v));
+  }
+  function renderLedgerDrawer(rec) {
+    const body = $("#ledgerDrawerBody");
+    if (!body) return;
+    if (!rec) {
+      body.innerHTML = `<div class="drawerEmpty"><b style="color:#334155">Row inspector</b><br />Click a ledger row to inspect its dependency chain, contract checks and full engineering metadata.</div>`;
+      return;
+    }
+    const checks = normalizeChecks(rec.checks);
+    const deps = rec.depends_on || [];
+    const fields = L.FIELDS.filter(f => f !== "depends_on" && f !== "checks");
+    const meta = fields.map(f => `<div class="k">${esc(f)}</div><div class="v">${fmtMeta(rec[f])}</div>`).join("");
+    const checkHtml = checks.length
+      ? checks.map(c => `<span class="check ${c.ok ? "ok" : "fail"}">${c.ok ? "✓" : "✗"} ${c.key === "value" && rec.status !== "accepted" ? "candidate value (audit only)" : esc(c.key)}${c.value != null ? " · " + esc(typeof c.value === "number" ? num(c.value, 3) : c.value) : ""}</span>`).join("")
+      : '<span class="hint">no per-check evidence on this record</span>';
+    const depHtml = deps.length
+      ? deps.map(d => `<button class="depChip" data-dep="${esc(d)}" data-dep-scene="${esc(rec.scene)}">${esc(d)}</button>`).join("")
+      : '<span class="hint">no upstream dependencies</span>';
+    body.innerHTML = `
+      <div class="drawerTop">
+        <span class="oid">${esc(rec.observation_id)}</span>
+        <span class="statusBadge ${rec.status === "accepted" ? "valid" : "revoked"}">${rec.status === "accepted" ? "VALID" : "REVOKED"}</span>
+      </div>
+      <button class="miniBtn" id="ledgerSourceButton">View source</button>
+      <div class="dsTitle">Lineage · depends_on</div>
+      <div class="depRow">${depHtml}</div>
+      <div class="dsTitle">Contract checks</div>
+      <div class="checkList">${checkHtml}</div>
+      <div class="dsTitle">Full record · ${fields.length} audit fields</div>
+      <div class="metaGrid">${meta}</div>`;
+    $("#ledgerSourceButton").onclick = () => sourceFromRecord(rec);
+    $$("#ledgerDrawerBody [data-dep]").forEach(b => b.onclick = () => {
+      const dep = b.dataset.dep;
+      const depRec = state.ledger.snapshot.records.find(r => r.scene === b.dataset.depScene && r.observation_id === dep);
+      if (!depRec) return;
+      focusLedgerRecord(depRec.scene, depRec.observation_id);
+    });
+  }
+  function focusLedgerRecord(scene, observationId) {
+    if (!state.ledger.snapshot) return;
+    const key = scene + "|" + observationId;
+    const rec = state.ledger.snapshot.records.find(r => r.scene === scene && r.observation_id === observationId);
+    if (!rec) return;
+    const visible = L.visibleRows(state.ledger.snapshot, state.ledger.filters).some(r => r.scene === scene && r.observation_id === observationId);
+    if (!visible) { state.ledger.filters = { scene: "", source: "", type: "", status: "" }; syncLedgerFilterInputs(); }
+    state.ledger.selected = key;
+    paintLedger();
+    requestAnimationFrame(() => {
+      const tr = [...document.querySelectorAll("#ledgerTable tbody tr")].find(x => x.dataset.obs === key);
+      if (tr) { tr.scrollIntoView({ block: "nearest" }); tr.classList.add("flash"); setTimeout(() => tr.classList.remove("flash"), 900); }
+    });
+  }
+  function showLedger() {
+    $("#ledger").scrollIntoView({ block: "start" });
+    $("#ledgerHeading").focus({ preventScroll: true });
+  }
+  async function sourceFromRecord(record) {
+    const scene = record.scene.toLowerCase();
+    await navigateTo(scene);
+    if (scene === "fishvis") {
+      const s = state.scenes.fishvis;
+      const entity = s.entities?.entities.find(e => e.entityId === record.entity_id);
+      if (entity) {
+        s.step = { det: "frame", px: "pixel", tl: "length", w: "weight" }[record.observation_id.split(":")[0]] || "frame";
+        selectFishvisEntity(entity.objectId);
+      }
+    } else if (scene === "griidc") {
+      const index = state.scenes.griidc.counts?.frames.findIndex(x => x.analysisFrame === record.frame_index);
+      if (index >= 0) setGriidcFrame(index);
+      else if ($("#countIdentity")) $("#countIdentity").open = true;
+    } else {
+      await changeFdweSample(record.asset_id.split("/").pop(), record.observation_id);
+    }
+    $("#observe").scrollIntoView({ block: "start" });
   }
   function ledgerError(e) {
-    $("#ledgerTable").innerHTML = `<tbody><tr><td class="badText">ledger unavailable: ${esc(e.message)}</td></tr></tbody>`;
-    $("#ledgerJson").disabled = true; $("#ledgerCsv").disabled = true;
+    const table = $("#ledgerTable");
+    if (table) table.innerHTML = `<tbody><tr><td class="reasonBad">ledger unavailable: ${esc(e.message)}</td></tr></tbody>`;
+    const jb = $("#ledgerJson"), cb = $("#ledgerCsv");
+    if (jb) jb.disabled = true;
+    if (cb) cb.disabled = true;
   }
   function ledgerDownload(kind) {
     const s = state.ledger;
@@ -755,99 +1292,416 @@
     const map = { fdwe: "#fdweError", fishvis: "#fvError", griidc: "#gError" };
     const el = $(map[scene]);
     if (!el) return;
-    el.innerHTML = `<div class="warnbox"><b>${esc(scene.toUpperCase())} could not load.</b> ${esc(e.message)}
-      <div class="row" style="margin-top:6px"><button class="btn" data-retry="${scene}">Retry</button>
-      <button class="btn" data-back="${scene}">Return to cached demo</button></div></div>`;
-    el.style.display = "block";
-    $$(`[data-retry="${scene}"]`).forEach(b => b.onclick = () => { el.style.display = "none"; if (scene === "fdwe") boot(); else if (scene === "fishvis") { state.scenes.fishvis.loaded = false; loadFishvis(); } else { state.scenes.griidc.loaded = false; loadGriidc(); } });
-    $$(`[data-back="${scene}"]`).forEach(b => b.onclick = () => { el.style.display = "none"; resetDemo(); });
+    el.innerHTML = `<div class="errCard"><b>${esc(scene.toUpperCase())} could not load.</b> ${esc(e.message)}
+      <div style="display:flex;gap:6px;margin-top:6px"><button class="miniBtn" data-retry="${scene}">Retry</button>
+      <button class="miniBtn" data-back="${scene}">Return to cached demo</button></div></div>`;
+    el.classList.add("show");
+    $$(`[data-retry="${scene}"]`).forEach(b => b.onclick = () => { el.classList.remove("show"); retryScene(scene); });
+    $$(`[data-back="${scene}"]`).forEach(b => b.onclick = () => { el.classList.remove("show"); resetDemo(); });
+  }
+  function retryScene(scene) {
+    if (!state.entry) { boot(); return; }
+    if (scene === "fdwe") {
+      ensureFdwe().then(() => {
+        const selected = state.scenes.fdwe.sampleId;
+        if (selected) changeFdweSample(selected);
+      });
+      return;
+    }
+    if (scene === "fishvis") {
+      Promise.resolve(loadFishvis()).then(() => {
+        ensureFishvisVideo();
+        if ($("#fvVideo").error) $("#fvVideo").load();
+        renderFishvis(); seekFishvis(); refreshLedger();
+      });
+      return;
+    }
+    Promise.resolve(loadGriidc()).then(() => {
+      ensureCountVideo();
+      if ($("#griidcVideo").error) $("#griidcVideo").load();
+      renderGriidc(); startGriidcLoop(); refreshLedger();
+    });
   }
 
   /* ---------------------------------------------------------------- tabs */
-  function switchTab(tab) {
+  function updateCtrlTag() {
+    const tag = $("#ctrlPolicyTag");
+    if (!tag) return;
+    const tab = state.tab;
+    if (tab === "fdwe") tag.textContent = shortPolicy(state.scenes.fdwe.policy);
+    else if (tab === "fishvis") tag.textContent = state.scenes.fishvis.scale === "on" ? "Scale on" : "Scale off";
+    else tag.textContent = "Audited samples";
+  }
+  function tabFromHash() {
+    const hash = location.hash.slice(1);
+    return Object.hasOwn(copy, hash) ? hash : hash === "ledger" ? state.tab : "fishvis";
+  }
+  function navigateTo(tab) {
+    if (location.hash !== "#" + tab) history.pushState(null, "", "#" + tab);
+    window.scrollTo({ top: 0 });
+    return switchTab(tab);
+  }
+  async function switchTab(tab) {
+    if (!Object.hasOwn(copy, tab)) return;
+    const previous = state.tab;
+    if (previous !== tab) {
+      if (previous === "griidc") $("#griidcVideo").pause();
+      if (previous === "fishvis") $("#fvVideo").pause();
+    }
     state.tab = tab;
-    $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
-    $$(".panel").forEach(p => p.classList.toggle("on", p.id === "p-" + tab));
-    if (tab === "fishvis") { loadFishvis().then(() => { ensureFishvisVideo().then(() => { renderFishvis(); seekFishvis(); }); }); }
-    if (tab === "griidc") { loadGriidc().then(() => { renderGriidc(); startGriidcLoop(); }); }
-    if (tab === "ledger") renderLedger();
+    document.body.dataset.task = tab;
+    $$("#tabs button").forEach(b => {
+      b.classList.toggle("on", b.dataset.tab === tab);
+      b.setAttribute("aria-pressed", b.dataset.tab === tab);
+    });
+    $$(".stageView").forEach(p => p.classList.toggle("on", p.id === "stage-" + tab));
+    $$(".toolSet").forEach(p => p.classList.toggle("on", p.id === "tools-" + tab));
+    $$(".ctrlView").forEach(p => p.classList.toggle("on", p.id === "ctrl-" + tab));
+    ["#workspaceDataset", "#workspaceHeading", "#workspaceDescription", "#mediaLabel", "#verifyLabel"].forEach((selector, i) => {
+      $(selector).textContent = copy[tab][i];
+    });
+    updateCtrlTag();
+    paintMode();
+    if (!state.entry) return;
+    if (!state.scenes[tab].loaded) {
+      paintChart("Loading evidence", "", '<p class="chartHint">Loading cached observations…</p>');
+      paintVerify("<p>Loading evidence…</p>");
+    }
+    if (tab === "fdwe") {
+      await ensureFdwe();
+      if (tab !== state.tab || !state.fdweIndex) return;
+      renderFdwe();
+      loadWeightGallery();
+      loadFdweDevelopment();
+    } else if (tab === "fishvis") {
+      await loadFishvis();
+      if (tab !== state.tab) return;
+      ensureFishvisVideo();
+      renderFishvis();
+      if (previous === tab && !$("#fvVideo").currentTime) seekFishvis();
+    } else {
+      await loadGriidc();
+      if (tab !== state.tab) return;
+      ensureCountVideo();
+      renderGriidc();
+    }
   }
 
   /* ---------------------------------------------------------------- reset */
+  async function resetTask(tab) {
+    const s = state.scenes[tab];
+    s.mode = "precomputed";
+    if (tab === "fdwe" && state.fdweIndex) {
+      Object.assign(s, { policy: "fdwe_baseline", selected: null, species: "", level: 0.9, tolerance: 50, brush: null,
+        plot: { mode: "group", viewport: null }, changed: new Set(), onlyChanged: false, reason: "", previous: null, ruleOrigin: null });
+      $("#fdweSpecies").value = "";
+      resetDevelopmentGate();
+      buildGallery();
+      await changeFdweSample(state.fdweIndex.defaultSampleId);
+    } else if (tab === "fishvis" && s.loaded) {
+      Object.assign(s, { scale: "on", offset: 0, selected: "21", layer: "evidence", step: "weight", previous: null, guide: -1, onlyChanged: false, scrubOrigin: null });
+      buildFishvisSnapshot(); renderFishvis(); seekFishvis();
+    } else if (tab === "griidc" && s.loaded) {
+      Object.assign(s, { frame: 0, start: 0, end: s.counts.frames.length - 1, highlightTrack: null, showBoxes: true });
+      $("#griidcVideo").pause();
+      renderGriidc();
+    }
+    paintMode();
+    refreshLedger();
+  }
   async function resetDemo() {
-    const f = state.scenes.fdwe;
-    f.sampleId = state.entry.assets ? (state.fdweIndex.defaultSampleId) : f.sampleId;
-    f.policy = "fdwe_baseline"; f.selected = null;
-    state.scenes.fishvis.scale = "on"; state.scenes.fishvis.selected = null;
-    state.scenes.griidc.frame = 0;
-    state.ledger.filters = { scene: "", source: "", type: "", status: "" };
-    $$("#ledgerScene,#ledgerSource,#ledgerType,#ledgerStatus").forEach(x => x.value = "");
-    setMode("precomputed");
-    try {
-      f.sample = await loadFdweSample(f.sampleId);
-      f.loaded = true;
-      buildFdweSnapshot();
-      if (state.scenes.fishvis.loaded) buildFishvisSnapshot();
-      if (state.scenes.griidc.loaded) buildGriidcSnapshot();
-      renderFdwe();
-      if (state.scenes.fishvis.loaded) renderFishvis();
-      if (state.scenes.griidc.loaded) renderGriidc();
-      if (state.tab === "ledger") renderLedger(true);
-    } catch (e) { sceneError("fdwe", e); }
+    state.ledger.selected = null;
+    setLedgerFilters();
+    await Promise.all(Object.keys(state.scenes).map(resetTask));
   }
 
   /* ---------------------------------------------------------------- bind */
+  function setFdwePolicy(id) {
+    const s = state.scenes.fdwe;
+    if (!id || !C.POLICIES[id] || C.POLICIES[id].family !== "FDWE") return;
+    const before = weightPoints(), old = s.policy;
+    s.policy = id;
+    s.mode = "cached";
+    if (s.sample) {
+      buildFdweSnapshot();
+      buildGallery();
+      compareWeightPoints(before, `Quality gate: ${shortPolicy(old)} → ${shortPolicy(id)}.`);
+      renderFdwe();
+      refreshLedger();
+      paintMode();
+      if ($("#fdweCustomPanel").open) renderDevelopmentGate();
+    }
+  }
+  async function changeFdweSample(value, selected = null) {
+    const s = state.scenes.fdwe, my = ++s.seq;
+    s.sampleId = value;
+    s.snapshot = null;
+    const sel = $("#fdweSample"); if (sel) sel.value = value;
+    syncSampleChips();
+    try {
+      const sample = await loadFdweSample(value);
+      if (my !== s.seq) return;
+      s.sample = sample; s.loaded = true; s.selected = selected;
+      buildFdweSnapshot();
+      if (!s.gallery) buildGallery();
+      renderFdwe();
+      refreshLedger();
+    } catch (err) { if (my === s.seq) sceneError("fdwe", err); }
+  }
+  function resetDevelopmentGate() {
+    const policy = C.POLICIES[state.scenes.fdwe.policy];
+    $$("[data-custom-gate]").forEach(input => { input.value = String(policy[input.dataset.customGate]); });
+    if ($("#fdweCustomPanel").open) renderDevelopmentGate();
+  }
+  function changeWeightOptions({ level, tolerance, dragging = false }) {
+    const s = state.scenes.fdwe;
+    const origin = s.ruleOrigin || { points: weightPoints(), level: s.level, tolerance: s.tolerance };
+    s.ruleOrigin = dragging ? origin : null;
+    if (level != null) s.level = level;
+    if (tolerance != null) s.tolerance = tolerance;
+    s.mode = "cached";
+    compareWeightPoints(origin.points, level == null ? `Allowed tolerance: ±${origin.tolerance} → ±${s.tolerance} g.` :
+      `Target coverage: ${pct(origin.level)} → ${pct(s.level)}. The interval endpoints follow the selected development residual rank.`);
+    if (s.sample && s.snapshot?.mode !== s.mode) { buildFdweSnapshot(); refreshLedger(); }
+    paintMode();
+    renderWeightWorkspace();
+  }
+  function activateChart(button) {
+    const id = button.dataset.chartId;
+    if (button.dataset.chartAction === "policy") setFdwePolicy(id);
+    else if (button.dataset.chartAction === "fish") selectFishvisEntity(id);
+    else if (button.dataset.chartAction === "frame") setGriidcFrame(id);
+    else {
+      const s = state.scenes.fdwe, pair = s.candidateRows.get(id);
+      if (!pair) return;
+      if (s.sampleId === pair.imageId) { s.selected = id; renderFdwe(); }
+      else changeFdweSample(pair.imageId, id);
+    }
+  }
   function bind() {
-    $$("#tabs button").forEach(b => b.onclick = () => switchTab(b.dataset.tab));
-    $("#hero").onclick = () => { switchTab("griidc"); const v = $("#griidcVideo"); v.play().catch(() => {}); };
+    $$("#tabs button").forEach(b => b.onclick = () => navigateTo(b.dataset.tab));
+    const handleHash = () => {
+      if (location.hash === "#ledger") showLedger();
+      else {
+        if (tabFromHash() !== state.tab) switchTab(tabFromHash());
+        window.scrollTo({ top: 0 });
+      }
+    };
+    window.addEventListener("popstate", handleHash);
+    window.addEventListener("hashchange", handleHash);
     $("#resetDemo").onclick = resetDemo;
-    $("#analyzeOwn").href = "./upload.html";
+    $("#resetTask").onclick = () => resetTask(state.tab);
+    $("#backWorkspace").onclick = () => navigateTo(state.tab);
 
-    $("#fdweSample").onchange = async e => {
-      const s = state.scenes.fdwe, my = ++s.seq;
-      try {
-        s.sampleId = e.target.value;
-        const sample = await loadFdweSample(s.sampleId);
-        if (my !== s.seq) return;
-        s.sample = sample; s.selected = null; s.loaded = true;
-        buildFdweSnapshot(); renderFdwe();
-      } catch (err) { sceneError("fdwe", err); }
+    const clickChart = event => {
+      const node = event.target.closest("[data-chart-action]");
+      if (node) activateChart(node);
     };
-    $("#fdwePolicy").onchange = e => {
-      const s = state.scenes.fdwe;
-      s.policy = e.target.value; setMode("cached");
-      buildFdweSnapshot(); renderFdwe();
+    const keyChart = event => {
+      const node = event.target.closest("[data-chart-action]");
+      if (!node || !["Enter", " "].includes(event.key)) return;
+      event.preventDefault();
+      const id = node.dataset.chartId;
+      const act = node.dataset.chartAction;
+      activateChart(node);
+      requestAnimationFrame(() => [...$$("[data-chart-action]")].find(el => el.dataset.chartId === id && el.dataset.chartAction === act)?.focus({ preventScroll: true }));
     };
-    $("#fdweExportJson").onclick = () => {
+    for (const surface of ["#chartSurface", "#fdweEvalCard"]) {
+      $(surface).addEventListener("click", clickChart);
+      $(surface).addEventListener("keydown", keyChart);
+    }
+    $("#chartTools").onclick = event => {
+      const button = event.target.closest("button");
+      if (!button || state.tab !== "fdwe") return;
+      if (button.dataset.plotMode) weightPlotControls.setMode(button.dataset.plotMode);
+      else if (button.dataset.plotZoom === "reset") weightPlotControls.reset();
+      else weightPlotControls.zoom(button.dataset.plotZoom === "in" ? 0.65 : 1 / 0.65);
+    };
+    $("#chartActions").onclick = event => {
+      const button = event.target.closest("button");
+      if (!button) return;
       const s = state.scenes.fdwe;
+      if (button.dataset.weightAction === "clear-group") { s.brush = null; renderWeightWorkspace(); }
+      if (button.dataset.weightAction === "toggle-changed") { s.onlyChanged = !s.onlyChanged; s.brush = null; renderWeightWorkspace(); }
+      if (button.dataset.gframe) setGriidcFrame(button.dataset.gframe);
+      if (button.dataset.layer) { state.scenes.fishvis.layer = button.dataset.layer; renderFishvis(); }
+    };
+    $("#verifyBody").onclick = event => {
+      const b = event.target.closest("button");
+      if (!b) return;
+      if (b.dataset.open) {
+        const details = document.getElementById(b.dataset.open);
+        details.open = !details.open;
+      } else if (b.dataset.step) {
+        const s = state.scenes.fishvis;
+        s.step = b.dataset.step;
+        s.layer = "evidence";
+        renderFishvis();
+        if (s.step === "frame" || s.step === "pixel") seekFishvis();
+      } else if (b.dataset.fish) {
+        selectFishvisEntity(b.dataset.fish);
+        if (b.dataset.focus === "frame") $("#observe").scrollIntoView({ block: "start" });
+      } else if (b.dataset.whatIf) {
+        $("#explore").scrollIntoView({ block: "nearest" });
+        const control = document.getElementById(b.dataset.whatIf);
+        (control.disabled ? $("#scaleToggle button[data-scale=on]") : control).focus();
+      } else if (b.dataset.audit) {
+        focusLedgerRecord(b.dataset.audit, b.dataset.record);
+        if (location.hash !== "#ledger") history.pushState(null, "", "#ledger");
+        showLedger();
+      } else if (b.dataset.countTrack) setGriidcTrack(b.dataset.countTrack);
+    };
+    $("#verifyBody").onchange = event => {
+      if (event.target.id === "fvChangedOnly") {
+        state.scenes.fishvis.onlyChanged = event.target.checked;
+        renderMeasurementWorkspace();
+        $("#fvChangedOnly").focus({ preventScroll: true });
+      }
+    };
+
+    const sample = $("#fdweSample");
+    if (sample) sample.onchange = e => changeFdweSample(e.target.value);
+    $$("[data-sample-preset]").forEach(b => b.onclick = () => changeFdweSample(b.dataset.samplePreset));
+    $$("#fdwePolicyButtons button").forEach(b => b.onclick = () => setFdwePolicy(b.dataset.policy));
+    const hiddenPolicy = $("#fdwePolicy");
+    if (hiddenPolicy) hiddenPolicy.onchange = e => setFdwePolicy(e.target.value);
+    $("#fdweSpecies").onchange = e => {
+      const s = state.scenes.fdwe;
+      s.species = e.target.value; s.brush = null;
+      renderWeightWorkspace();
+    };
+    $("#fdweLevel").oninput = e => changeWeightOptions({ level: Number(e.target.value), dragging: true });
+    $("#fdweTolerance").oninput = e => changeWeightOptions({ tolerance: Number(e.target.value), dragging: true });
+    $("#fdweLevel").onchange = $("#fdweTolerance").onchange = () => { state.scenes.fdwe.ruleOrigin = null; };
+    $$("[data-level]").forEach(b => { b.onclick = () => changeWeightOptions({ level: Number(b.dataset.level) }); });
+    $("#fdweCustomPanel").ontoggle = () => { if ($("#fdweCustomPanel").open) renderDevelopmentGate(); };
+    $$("[data-custom-gate]").forEach(input => { input.oninput = renderDevelopmentGate; });
+    $("#fdweCustomReset").onclick = resetDevelopmentGate;
+
+    const fj = $("#fdweExportJson"); if (fj) fj.onclick = () => {
+      const s = state.scenes.fdwe;
+      if (!s.snapshot) return;
       download(`fishledger-fdwe-${s.sampleId.replace('.png', '')}-${s.snapshot.snapshot_id}.json`, JSON.stringify(L.exportJSON(s.snapshot, {}), null, 2), "application/json");
     };
-    $("#fdweExportCsv").onclick = () => {
+    const fc = $("#fdweExportCsv"); if (fc) fc.onclick = () => {
       const s = state.scenes.fdwe;
+      if (!s.snapshot) return;
       download(`fishledger-fdwe-${s.sampleId.replace('.png', '')}-${s.snapshot.snapshot_id}.csv`, L.exportCSV(s.snapshot, {}), "text/csv");
     };
 
     $$("#scaleToggle button").forEach(b => b.onclick = () => {
       const s = state.scenes.fishvis;
-      s.scale = b.dataset.scale; setMode("cached");
-      if (s.loaded) { buildFishvisSnapshot(); renderFishvis(); seekFishvis(); }
+      changeFishvisScale(b.dataset.scale, s.offset);
+    });
+    $("#fvFish").onchange = e => selectFishvisEntity(e.target.value);
+    $("#fvOffset").oninput = e => changeFishvisScale("on", Number(e.target.value), true);
+    $("#fvOffset").onchange = () => { state.scenes.fishvis.scrubOrigin = null; };
+    $$("[data-offset]").forEach(b => { b.onclick = () => changeFishvisScale("on", Number(b.dataset.offset)); });
+    $("#fvGuideStart").onclick = () => {
+      const s = state.scenes.fishvis;
+      if (!s.loaded) return;
+      if (s.guide < 0) {
+        changeFishvisScale("on", 0);
+        selectFishvisEntity("21");
+        s.guide = 0;
+      } else s.guide = -1;
+      renderGuide();
+    };
+    $("#fvGuideBack").onclick = () => { state.scenes.fishvis.guide--; renderGuide(); };
+    $("#fvGuideNext").onclick = () => {
+      const s = state.scenes.fishvis;
+      s.guide = s.guide === challenge.length - 1 ? -1 : s.guide + 1;
+      renderGuide();
+    };
+    $("#fvVideo").onclick = e => {
+      const s = state.scenes.fishvis, video = e.currentTarget, canvas = $("#fvCanvas");
+      if (!s.loaded || s.layer === "original") return;
+      const rect = contentRect(video, canvas), frame = canvas.getBoundingClientRect();
+      const x = (e.clientX - frame.left - rect.x) * rect.vw / rect.w;
+      const y = (e.clientY - frame.top - rect.y) * rect.vh / rect.h;
+      const hit = fishvisFrameEntities(video.currentTime).find(f => {
+        const [a, b, c, d] = f.detection.bbox;
+        return x >= a && x <= c && y >= b && y <= d;
+      });
+      if (hit) selectFishvisEntity(hit.objectId);
+    };
+    const play = $("#fvPlay"); if (play) play.onclick = () => {
+      const v = $("#fvVideo"); if (!v) return;
+      if (v.paused) v.play().catch(() => {}); else v.pause();
+    };
+    const fvRange = $("#fvTimeRange"); if (fvRange) fvRange.oninput = e => {
+      const v = $("#fvVideo"); if (v && v.duration) { v.currentTime = Number(e.target.value); drawFishvisOverlay(); }
+    };
+    $$("#fvKeyframes [data-obj]").forEach(b => b.onclick = () => selectFishvisEntity(b.dataset.obj));
+
+    const gRange = $("#gFrameRange"); if (gRange) gRange.oninput = e => setGriidcFrame(e.target.value);
+    const gp = $("#gPrev"); if (gp) gp.onclick = () => setGriidcFrame(state.scenes.griidc.frame - 1);
+    const gn = $("#gNext"); if (gn) gn.onclick = () => setGriidcFrame(state.scenes.griidc.frame + 1);
+    const gfp = $("#gFramePrev"); if (gfp) gfp.onclick = () => setGriidcFrame(state.scenes.griidc.frame - 1);
+    const gfn = $("#gFrameNext"); if (gfn) gfn.onclick = () => setGriidcFrame(state.scenes.griidc.frame + 1);
+    const gsel = $("#gFrame"); if (gsel) gsel.onchange = e => setGriidcFrame(e.target.value);
+    $$("[data-gframe]").forEach(b => b.onclick = () => setGriidcFrame(+b.dataset.gframe));
+    $$("[data-gtrack]").forEach(b => b.onclick = () => setGriidcTrack(6));
+    $$("#gTrackFilter button").forEach(b => b.onclick = () => setGriidcTrack(b.dataset.track));
+    $("#gTrackSelect").onchange = e => setGriidcTrack(e.target.value);
+    $("#gWindowStart").onchange = e => {
+      const s = state.scenes.griidc;
+      s.start = Number(e.target.value); s.end = Math.max(s.start, s.end);
+      renderGriidc(false);
+    };
+    $("#gWindowEnd").onchange = e => {
+      const s = state.scenes.griidc;
+      s.end = Number(e.target.value); s.start = Math.min(s.start, s.end);
+      renderGriidc(false);
+    };
+
+    $$("#ledgerPills button").forEach(b => b.onclick = () => {
+      state.ledger.filters.status = b.dataset.status || "";
+      syncLedgerFilterInputs();
+      paintLedger();
+    });
+    [["#ledgerScene", "scene"], ["#ledgerSource", "source"], ["#ledgerType", "type"], ["#ledgerStatus", "status"]].forEach(([sel, key]) => {
+      const el = $(sel);
+      if (key !== "status") {
+        el.classList.remove("srOnly");
+        el.removeAttribute("aria-hidden");
+        el.removeAttribute("tabindex");
+        el.setAttribute("aria-label", "Ledger " + key);
+        $("#ledgerFilters").append(el);
+      }
+      if (el) el.onchange = e => { state.ledger.filters[key] = e.target.value; paintLedger(); };
+    });
+    const jb = $("#ledgerJson"); if (jb) jb.onclick = () => ledgerDownload("json");
+    const cb = $("#ledgerCsv"); if (cb) cb.onclick = () => ledgerDownload("csv");
+
+    const gb = $("#gBoxes");
+    if (gb) gb.onchange = () => { state.scenes.griidc.showBoxes = gb.checked; drawGriidcOverlay(); };
+
+    const gv = $("#griidcVideo");
+    if (gv) {
+      $("#gPlay").onclick = () => { if (gv.paused) gv.play().catch(() => {}); else gv.pause(); };
+      gv.addEventListener("timeupdate", () => {
+        drawGriidcOverlay();
+        const s = state.scenes.griidc;
+        if (!s.loaded || gv.paused || state.tab !== "griidc") return;
+        const index = Math.min(s.counts.frames.length - 1, Math.round(gv.currentTime));
+        if (index !== s.frame) { s.frame = index; renderGriidc(false); }
+      });
+      gv.addEventListener("seeked", drawGriidcOverlay);
+      gv.addEventListener("play", () => { $("#gPlay").textContent = "❚❚"; startGriidcLoop(); });
+      gv.addEventListener("pause", () => { $("#gPlay").textContent = "▶"; drawGriidcOverlay(); });
+      gv.addEventListener("error", () => sceneError("griidc", new Error("Count video could not be loaded.")));
+    }
+    let resizeTimer = null;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        drawGriidcOverlay(); drawFishvisOverlay();
+        if (state.tab === "fdwe") renderFdweCanvas();
+      }, 80);
     });
 
-    $("#gFrame").onchange = e => { state.scenes.griidc.frame = +e.target.value; renderGriidc(); };
-    $("#gBoxes").onchange = e => { state.scenes.griidc.showBoxes = e.target.checked; drawGriidcOverlay(); };
-    $("#griidcVideo").addEventListener("timeupdate", drawGriidcOverlay);
-    $("#griidcVideo").addEventListener("seeked", drawGriidcOverlay);
-    $("#griidcVideo").addEventListener("play", startGriidcLoop);
-    $("#griidcVideo").addEventListener("pause", drawGriidcOverlay);
-    window.addEventListener("resize", () => { drawGriidcOverlay(); drawFishvisOverlay(); });
-
-    $("#ledgerScene").onchange = e => { state.ledger.filters.scene = e.target.value; paintLedger(); };
-    $("#ledgerSource").onchange = e => { state.ledger.filters.source = e.target.value; paintLedger(); };
-    $("#ledgerType").onchange = e => { state.ledger.filters.type = e.target.value; paintLedger(); };
-    $("#ledgerStatus").onchange = e => { state.ledger.filters.status = e.target.value; paintLedger(); };
-    $("#ledgerJson").onclick = () => ledgerDownload("json");
-    $("#ledgerCsv").onclick = () => ledgerDownload("csv");
-    $("#ledgerRefresh").onclick = () => renderLedger(true);
+    syncLedgerFilterInputs();
   }
 
   document.addEventListener("DOMContentLoaded", () => {
@@ -859,11 +1713,16 @@
       visibleRows: (filters) => state.ledger.snapshot ? L.visibleRows(state.ledger.snapshot, filters) : [],
       exportJSON: (filters) => state.ledger.snapshot ? L.exportJSON(state.ledger.snapshot, filters) : null,
       exportCSV: (filters) => state.ledger.snapshot ? L.exportCSV(state.ledger.snapshot, filters) : null,
-      rebuildFdwe: () => { buildFdweSnapshot(); renderFdwe(); },
-      rebuildFishvis: () => { buildFishvisSnapshot(); renderFishvis(); },
-      rebuildGriidc: () => { buildGriidcSnapshot(); renderGriidc(); },
+      setLedgerFilters,
+      setFdwePolicy,
+      setGriidcFrame,
+      setGriidcTrack,
+      rebuildFdwe: () => { buildFdweSnapshot(); renderFdwe(); refreshLedger(); },
+      rebuildFishvis: () => { buildFishvisSnapshot(); renderFishvis(); refreshLedger(); },
+      rebuildGriidc: () => { buildGriidcSnapshot(); renderGriidc(); refreshLedger(); },
       fishvisObservations,
-      griidcObservations
+      griidcObservations,
+      fdweObservations: () => state.scenes.fdwe.sample ? fdweObservations(state.scenes.fdwe.sample) : []
     };
   });
 })();

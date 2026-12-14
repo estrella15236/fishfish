@@ -241,7 +241,25 @@
   }
 
   function evaluateContracts(observations, policy) {
-    const p = resolvePolicy(policy);
+    return evaluate(observations, resolvePolicy(policy));
+  }
+
+  function evaluateFdweDevelopment(observations, thresholds) {
+    const policy = resolvePolicy("fdwe_baseline");
+    for (const [key, min, max] of [
+      ["minDetectorScore", 0.25, 1], ["minSpeciesProb", 0.8, 1],
+      ["minEdgeMarginPx", 0, 640], ["minSharpness", 0, Infinity]
+    ]) {
+      const value = num(thresholds[key]);
+      if (value == null || value < min || value > max) throw new RangeError("unsupported development threshold " + key);
+      policy[key] = value;
+    }
+    policy.id = "fdwe_development_custom";
+    policy.label = "Development custom";
+    return evaluate(observations, policy);
+  }
+
+  function evaluate(observations, p) {
     const list = Array.isArray(observations) ? observations : [];
     const byId = new Map();
     const duplicateIds = new Set();
@@ -359,5 +377,5 @@
   }
 
   return { VERSION, REGISTRY: REG, BASE, POLICIES, POLICY_ORDER, resolvePolicy, policyOf: resolvePolicy,
-           evaluateContracts, evidenceClass, fdweMetrics };
+           evaluateContracts, evaluateFdweDevelopment, evidenceClass, fdweMetrics };
 });

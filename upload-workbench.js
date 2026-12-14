@@ -11,6 +11,7 @@
   "use strict";
   const $ = s => document.querySelector(s);
   const video = $("#upload-video"), canvas = $("#upload-canvas"), ctx = canvas.getContext("2d");
+  let mediaUrl = null;
   const S = {
     file: null, kind: null, img: null, dets: [], selected: -1,
     scale: null, scaleSource: null, calibVersion: 0, manual: [],
@@ -101,8 +102,9 @@
    * keep the user's selected profile and are explicitly marked unbound. */
   async function bindCaptureProfile(file) {
     const hash = await sha256OfFile(file);
-    S.inputHash = hash;
     const manifest = await loadCaptureManifest();
+    if (S.file !== file) return;
+    S.inputHash = hash;
     let entry = null;
     if (manifest && manifest.media && hash) {
       entry = Object.values(manifest.media).find(m => m.contentHash === hash) || null;
@@ -338,7 +340,7 @@
 
   function loadFile(file) {
     cancelTask();
-    S.file = file; S.dets = []; S.selected = -1; S.scale = null; S.scaleSource = null;
+    S.file = file; S.img = null; S.dets = []; S.selected = -1; S.scale = null; S.scaleSource = null;
     S.manual = []; S.entities = []; S.sample = []; S.summary = null; S.frames = [];
     S.display = null; S.analyzed = false; S.classifierError = null; S.pipelineError = null;
     S.capture = null; S.inputHash = null; S.timeOffset = 0; S.run = null; S.lastProfileId = null;
@@ -348,32 +350,61 @@
     $("#uw-empty").classList.add("hidden");
     $("#uw-species").value = "";
     const isVideo = file.type.startsWith("video/");
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+    if (mediaUrl) URL.revokeObjectURL(mediaUrl);
+    mediaUrl = URL.createObjectURL(file);
     S.kind = isVideo ? "video" : "image";
     $("#uw-play").classList.toggle("opacity-40", !isVideo);
+    const cannotDecode = () => {
+      S.kind = null;
+      $("#uw-title").textContent = file.name;
+      $("#uw-scale-label").textContent = "—";
+      status("Unreadable file. Choose a valid image or video.");
+      renderSummary(); renderSelected(); renderGate(); renderTimeline(); drawOverlay();
+    };
     const loaded = (async () => {
       if (isVideo) {
-        video.src = URL.createObjectURL(file); video.load();
-        await new Promise(res => { video.onloadedmetadata = res; video.onerror = res; setTimeout(res, 4000); });
-        canvas.width = video.videoWidth || 1280; canvas.height = video.videoHeight || 720;
+        const decoded = await new Promise(resolve => {
+          const finish = () => {
+            clearTimeout(timeout);
+            video.removeEventListener("loadedmetadata", finish);
+            video.removeEventListener("error", finish);
+            resolve(video.readyState >= 1 && video.videoWidth > 0 && video.videoHeight > 0);
+          };
+          const timeout = setTimeout(finish, 4000);
+          video.addEventListener("loadedmetadata", finish);
+          video.addEventListener("error", finish);
+          video.src = mediaUrl;
+        });
+        if (S.file !== file) return;
+        if (!decoded) { cannotDecode(); return; }
+        canvas.width = video.videoWidth; canvas.height = video.videoHeight;
         // Capture binding comes from the content-hash manifest.  The old
         // aspect-ratio/duration heuristic silently put arbitrary 678×542
         // clips on the FishVIS fixed-camera scale and is deliberately gone.
         await bindCaptureProfile(file);
+        if (S.file !== file) return;
         $("#uw-title").textContent = file.name; $("#uw-scale-label").textContent = `${canvas.width}×${canvas.height} · ${fmt(video.duration, 1)} s`;
-        await seekVideo(0.01); drawFrame();
-        status("已载入视频 · 整段分析会按时间采样并输出逐实体结果");
+        await seekVideo(0.01);
+        if (S.file !== file) return;
+        drawFrame(); status("Video ready. Analyze a frame, the clip, or a time range.");
       } else {
-        S.img = new Image(); S.img.src = URL.createObjectURL(file);
-        const decoded = await new Promise(res => { S.img.onload = () => res(true); S.img.onerror = () => res(false); });
-        if (!decoded || !S.img.naturalWidth || !S.img.naturalHeight) {
-          S.kind = null;
-          status("无法解码该文件：不是有效的图片或视频");
-          return;
-        }
-        canvas.width = S.img.naturalWidth; canvas.height = S.img.naturalHeight;
+        const img = new Image();
+        const decoded = await new Promise(resolve => {
+          img.onload = () => resolve(true);
+          img.onerror = () => resolve(false);
+          img.src = mediaUrl;
+        });
+        if (S.file !== file) return;
+        if (!decoded || !img.naturalWidth || !img.naturalHeight) { cannotDecode(); return; }
+        S.img = img;
+        canvas.width = img.naturalWidth; canvas.height = img.naturalHeight;
         await bindCaptureProfile(file);
+        if (S.file !== file) return;
         $("#uw-title").textContent = file.name; $("#uw-scale-label").textContent = `${canvas.width}×${canvas.height}`;
-        drawFrame(); status("已载入图片 · 检测当前帧");
+        drawFrame(); status("Image ready. Analyze the frame.");
       }
       renderSummary(); renderSelected(); renderGate(); renderTimeline(); drawOverlay();
     })();

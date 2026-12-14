@@ -89,15 +89,23 @@ async function waitFdwe(page, imageId) {
   }, imageId, { timeout: 30000 });
 }
 async function setPolicy(page, id) {
-  await page.selectOption("#fdwePolicy", id);
+  await page.click(`#fdwePolicyButtons button[data-policy="${id}"]`);
   await page.waitForFunction(pid => window.__fishledger.state.scenes.fdwe.snapshot.policy.id === pid, id, { timeout: 15000 });
 }
 async function openTab(page, tab) {
+  if (tab === "ledger") {
+    await page.waitForFunction(() => window.__fishledger.state.ledger.snapshot, null, { timeout: 60000 });
+    await page.waitForTimeout(100);
+    return;
+  }
   await page.click(`#tabs button[data-tab="${tab}"]`);
   if (tab === "fishvis") await page.waitForFunction(() => window.__fishledger.state.scenes.fishvis.snapshot, null, { timeout: 30000 });
   if (tab === "griidc") await page.waitForFunction(() => window.__fishledger.state.scenes.griidc.snapshot, null, { timeout: 30000 });
-  if (tab === "ledger") await page.waitForFunction(() => window.__fishledger.state.ledger.snapshot, null, { timeout: 60000 });
   await page.waitForTimeout(150);
+}
+async function setGriidcFrame(page, value) {
+  await page.evaluate(v => window.__fishledger.setGriidcFrame(v), value);
+  await page.waitForTimeout(80);
 }
 async function fdweCounts(page) {
   return page.evaluate(() => {
@@ -132,10 +140,7 @@ async function ledgerState(page) {
   });
 }
 async function setFilters(page, f) {
-  await page.selectOption("#ledgerScene", f.scene || "");
-  await page.selectOption("#ledgerSource", f.source || "");
-  await page.selectOption("#ledgerType", f.type || "");
-  await page.selectOption("#ledgerStatus", f.status || "");
+  await page.evaluate(x => window.__fishledger.setLedgerFilters(x), f);
   await page.waitForTimeout(120);
 }
 
@@ -343,7 +348,7 @@ async function setFilters(page, f) {
     await waitFdwe(page, "2021_04_01_wageningen_1471_rgb.png");
     await setPolicy(page, "fdwe_strict");
     await openTab(page, "fishvis"); await page.click('#scaleToggle button[data-scale="off"]');
-    await openTab(page, "griidc"); await page.selectOption("#gFrame", "3");
+    await openTab(page, "griidc"); await setGriidcFrame(page, 3);
     await openTab(page, "ledger");
     await openTab(page, "fdwe");
     const iso = await page.evaluate(() => {
@@ -497,12 +502,92 @@ async function setFilters(page, f) {
     check("X_archive_links", { ok: true, hasLegacy: true, hasUpload: true, hasPhase2: true }, links,
       links.ok && links.hasLegacy && links.hasUpload && links.hasPhase2);
     const rapid = [];
-    for (const tab of ["fishvis", "griidc", "ledger", "fdwe", "fishvis", "griidc"]) {
+    for (const tab of ["fishvis", "griidc", "fdwe", "fishvis", "griidc"]) {
       await page.click(`#tabs button[data-tab="${tab}"]`);
       rapid.push(tab);
     }
     await page.waitForTimeout(600);
     check("X_rapid_switch", true, { tabs: rapid, errors: errors.length }, errors.length === 0);
+
+    section("FDWE scatter · zoom, pan, and group selection");
+    await openTab(page, "fdwe");
+    await page.click("#resetTask");
+    await page.waitForFunction(() => window.__fishledger.state.scenes.fdwe.gallery?.length &&
+      !!document.querySelector("#fdwePlot"));
+    const plotArea = page.locator("#fdwePlot .scatterHitArea");
+    const plotMarks = page.locator('#fdwePlot [data-chart-action="weight"]');
+    const originalCount = await plotMarks.count();
+    const originalSummary = await page.locator("#chartSummary").innerText();
+    async function dragPlot(from, to) {
+      const box = await plotArea.boundingBox();
+      await page.mouse.move(box.x + box.width * from[0], box.y + box.height * from[1]);
+      await page.mouse.down();
+      await page.mouse.move(box.x + box.width * to[0], box.y + box.height * to[1], { steps: 9 });
+      await page.mouse.up();
+    }
+    const readView = () => page.evaluate(() => window.__fishledger.state.scenes.fdwe.plot.viewport);
+    await page.click('[data-plot-mode="zoom"]');
+    await dragPlot([0.13, 0.48], [0.53, 0.96]);
+    const zoomed = await readView();
+    const zoomedCount = await plotMarks.count();
+    const panMode = await page.locator('[data-plot-mode="pan"]').getAttribute("aria-pressed");
+    check("Z01_box_zoom", "zoomed subset and active pan mode", { zoomed, zoomedCount, originalCount, panMode },
+      !!zoomed && zoomedCount > 0 && zoomedCount < originalCount && panMode === "true" &&
+      await page.locator("#chartSummary").innerText() === originalSummary);
+
+    await dragPlot([0.40, 0.35], [0.24, 0.35]);
+    const panned = await readView();
+    check("Z02_drag_pan", "x range moves without changing its width", panned, !!zoomed && !!panned &&
+      panned.x[0] > zoomed.x[0] && Math.abs((panned.x[1] - panned.x[0]) - (zoomed.x[1] - zoomed.x[0])) < 1e-6);
+    const point = plotMarks.first();
+    const id = await point.getAttribute("data-chart-id");
+    await point.press("Enter");
+    await page.waitForFunction(id => window.__fishledger.state.scenes.fdwe.selected === id, id);
+    const afterSelection = await readView();
+    check("Z03_select_in_zoom", panned, afterSelection, !!panned && !!afterSelection &&
+      panned.x.every((n, i) => Math.abs(n - afterSelection.x[i]) < 1e-6));
+
+    await page.click('[data-plot-zoom="reset"]');
+    const resetView = await readView();
+    check("Z04_reset_view", null, resetView, resetView === null && await plotMarks.count() === originalCount);
+    await page.click('[data-plot-mode="group"]');
+    await dragPlot([0.13, 0.48], [0.53, 0.96]);
+    const group = await page.evaluate(() => window.__fishledger.state.scenes.fdwe.brush.size);
+    check("Z05_group_selection_preserved", "selected subset without zoom", group,
+      group > 0 && group < originalCount && await readView() === null);
+
+    const touchContext = await browser.newContext({ viewport: { width: 390, height: 850 }, isMobile: true, hasTouch: true });
+    try {
+      const touchPage = await touchContext.newPage();
+      touchPage.on("pageerror", e => errors.push(e.message));
+      await touchPage.goto(base + "index.html#fdwe");
+      await touchPage.waitForFunction(() => window.__fishledger?.state.scenes.fdwe.gallery?.length &&
+        !!document.querySelector("#fdwePlot"));
+      await touchPage.locator('[data-plot-mode="zoom"]').tap();
+      const area = touchPage.locator("#fdwePlot .scatterHitArea");
+      await area.scrollIntoViewIfNeeded();
+      const box = await area.boundingBox();
+      const touch = await touchContext.newCDPSession(touchPage);
+      async function dragTouch(from, to) {
+        const point = (ratio) => ({
+          x: Math.round(box.x + (from[0] + (to[0] - from[0]) * ratio) * box.width),
+          y: Math.round(box.y + (from[1] + (to[1] - from[1]) * ratio) * box.height)
+        });
+        await touch.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [point(0)] });
+        for (let i = 1; i <= 8; i++) {
+          await touch.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [point(i / 8)] });
+        }
+        await touch.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+      }
+      const touchView = () => touchPage.evaluate(() => window.__fishledger.state.scenes.fdwe.plot);
+      await dragTouch([0.13, 0.48], [0.53, 0.96]);
+      const touchZoom = await touchView();
+      await dragTouch([0.50, 0.40], [0.35, 0.40]);
+      const touchPan = await touchView();
+      check("Z06_touch_zoom_and_pan", "touch zoom switches to pan and the viewport moves",
+        { zoom: touchZoom.viewport, pan: touchPan.viewport }, touchZoom.mode === "pan" &&
+        !!touchZoom.viewport && !!touchPan.viewport && touchPan.viewport.x[0] > touchZoom.viewport.x[0]);
+    } finally { await touchContext.close(); }
 
     check("X_no_page_errors", 0, errors.length, errors.length === 0);
   } catch (e) {

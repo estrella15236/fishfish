@@ -58,7 +58,7 @@
     const value = status === "accepted" ? (o.effectiveValue == null ? null : o.effectiveValue) : null;
     const checks = (o.contractChecks && o.contractChecks.length) ? o.contractChecks : (o.checks || null);
     const measured = (o.evidenceSource || o.source) === "measured";
-    const MODES = { precomputed: "precomputed_replay", cached: "cached_observation_policy_evaluation", live: "live_inference" };
+    const MODES = { precomputed: "precomputed_replay", cached: "cached_observation_policy_evaluation", simulation: "scale_simulation", live: "live_inference" };
     return {
       schema_version: SCHEMA_VERSION,
       run_id: ctx.run_id,
@@ -109,8 +109,9 @@
     const snapshot_id = opts.snapshot_id || nextSnapshotId(prefix || scene.toLowerCase(), {
       scene, run_id, mode, policy: evaluation.policy.id, n: (observations || []).length
     });
+    const policyVersion = ctx?.policy_version ?? evaluation.policyVersion;
     const baseCtx = Object.assign({}, ctx, { scene, run_id, mode, snapshot_id,
-      policy_id: evaluation.policy.id, policy_version: evaluation.policyVersion });
+      policy_id: evaluation.policy.id, policy_version: policyVersion });
     const records = evaluation.observations.map(o => recordFrom(o, baseCtx));
     return {
       schema_version: SCHEMA_VERSION,
@@ -120,7 +121,7 @@
       created_at: new Date().toISOString(),
       mode,
       policy: evaluation.policy,
-      policy_version: evaluation.policyVersion,
+      policy_version: policyVersion,
       contract_version: C.VERSION,
       filters: filters || {},
       evaluation,
@@ -170,20 +171,21 @@
       seen.add(key);
       unique.push(r);
     }
-    const MODES = { precomputed: "precomputed_replay", cached: "cached_observation_policy_evaluation", live: "live_inference" };
+    const MODES = { precomputed: "precomputed_replay", cached: "cached_observation_policy_evaluation", simulation: "scale_simulation", live: "live_inference" };
     const modes = [...new Set(snapshots.map(s => MODES[s.mode] || s.mode))];
+    const versions = new Set(snapshots.map(s => s.policy_version));
     return {
       schema_version: SCHEMA_VERSION,
       snapshot_id,
       scene: "ALL",
       run_id: "ledger-union",
       created_at: new Date().toISOString(),
-      mode: modes.length === 1 ? modes[0] : "cached_observation_policy_evaluation",
+      mode: modes.length === 1 ? modes[0] : "mixed",
       policy: { id: snapshots.map(s => s.policy.id).join("+") },
-      policy_version: (opts && opts.policy_version) || snapshots[0].policy_version,
+      policy_version: versions.size === 1 ? snapshots[0].policy_version : null,
       contract_version: C.VERSION,
       filters: {},
-      sources: snapshots.map(s => ({ scene: s.scene, snapshot_id: s.snapshot_id, policy: s.policy.id, mode: s.mode })),
+      sources: snapshots.map(s => ({ scene: s.scene, snapshot_id: s.snapshot_id, policy: s.policy.id, policy_version: s.policy_version, mode: MODES[s.mode] || s.mode })),
       records: unique,
       summary: summarize(unique)
     };
@@ -208,6 +210,7 @@
       mode: snapshot.mode,
       policy: snapshot.policy,
       policy_version: snapshot.policy_version,
+      ...(snapshot.sources ? { sources: snapshot.sources } : {}),
       contract_version: snapshot.contract_version,
       filters: filters || {},
       status_counts: summarize(records).byStatus,

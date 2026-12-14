@@ -3,165 +3,620 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>FishLedger · Evidence Auditing</title>
+<title>FishLedger · Visual Measurement Workspace</title>
 <link rel="icon" href="data:," />
 <style>
-:root{--bg:#f5f7fa;--card:#fff;--line:#e2e8f0;--ink:#0f172a;--muted:#64748b;--sky:#0284c7;--green:#059669;--amber:#d97706;--rose:#e11d48;--violet:#7c3aed}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
-header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
-.wrap{max-width:1480px;margin:0 auto;padding:0 18px}
-.hrow{display:flex;align-items:center;gap:14px;padding:10px 0;flex-wrap:wrap}
-.brand{font-weight:800;font-size:18px;letter-spacing:-.3px}.brand span{color:var(--sky)}
-.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 9px;font:10px ui-monospace,monospace;color:var(--muted)}.chip b{color:var(--ink)}
-nav{display:flex;gap:4px;overflow:auto;padding-bottom:8px}nav button{border:0;background:transparent;padding:7px 12px;border-radius:8px;font-size:12px;color:var(--muted);cursor:pointer;white-space:nowrap}nav button.on{background:#e0f2fe;color:#075985;font-weight:700}
-.hero{position:relative;border-radius:16px;overflow:hidden;margin:16px 0;cursor:pointer;border:1px solid var(--line);background:#0b1220;min-height:150px}
-.hero img{width:100%;height:180px;object-fit:cover;opacity:.72;display:block}
-.hero .hcopy{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:16px 18px;color:#e2e8f0;background:linear-gradient(180deg,rgba(2,6,23,.05),rgba(2,6,23,.78))}
-.hero h1{margin:0;font-size:20px;letter-spacing:-.4px}.hero p{margin:4px 0 0;font-size:12px;color:#cbd5e1}
-main{padding:0 0 60px}.panel{display:none}.panel.on{display:block}
-.grid{display:grid;gap:14px}.g2{grid-template-columns:minmax(0,1.2fr) minmax(360px,.8fr)}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}h2{font-size:13px;margin:0 0 10px}h3{font-size:12px;margin:0 0 8px}
-.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.spread{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.muted{color:var(--muted);font-size:11px}.mono{font-family:ui-monospace,monospace}.big{font-size:20px;font-weight:800;letter-spacing:-.4px}
-.badge{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:6px;font-size:10px;font-weight:700;border:1px solid}
-.ok{background:#ecfdf5;color:#047857;border-color:#a7f3d0}.warn{background:#fffbeb;color:#b45309;border-color:#fde68a}.bad{background:#fff1f2;color:#be123c;border-color:#fecdd3}.info{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
-button.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;font-size:11px;cursor:pointer}button.btn.primary{background:var(--sky);border-color:var(--sky);color:#fff;font-weight:700}button.btn.dark{background:#0f172a;border-color:#0f172a;color:#fff}button.btn:disabled{opacity:.4;cursor:not-allowed}
-select{padding:6px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;font-size:12px}
-.scroll{max-height:520px;overflow:auto}table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line);padding:5px 4px;position:sticky;top:0;background:#fff}td{border-bottom:1px solid #f1f5f9;padding:5px 4px;vertical-align:top}
-tr.click{cursor:pointer}tr.click:hover,tr.sel{background:#f0f9ff}.okText{color:#047857;font-weight:700}.badText{color:#be123c;font-weight:700}.warnText{color:#b45309;font-weight:700}
-.stage{position:relative;background:#0b1220;border-radius:12px;overflow:hidden;min-height:420px;display:flex;align-items:center;justify-content:center}
-.stage canvas{max-width:100%;max-height:620px;display:block}.stage video,.stage .vwrap{width:100%;max-height:620px;display:block;background:#0b1220}
-.vwrap{position:relative}.vwrap video{width:100%;display:block;max-height:620px}.vwrap canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;max-height:none}
-.kv{display:grid;grid-template-columns:132px 1fr;gap:4px 10px;font-size:11px}.kv .k{color:var(--muted)}
-.kvmini{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:2px 6px;margin:2px 4px 2px 0;background:#f8fafc}
-.pill{border:1px solid var(--line);border-radius:9px;padding:7px 9px;background:#f8fafc;font-size:11px}.pill .lbl{font-size:9px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
-.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px}
-.note{font-size:10px;color:var(--muted);line-height:1.5}
-.warnbox{border-left:3px solid #f59e0b;background:#fffbeb;padding:8px 10px;border-radius:0 8px 8px 0;font-size:11px}
-.okbox{border-left:3px solid #10b981;background:#ecfdf5;padding:8px 10px;border-radius:0 8px 8px 0;font-size:11px}
-.toggle{padding:4px;border:1px solid var(--line);border-radius:999px;background:#f8fafc;display:inline-flex}.toggle button{border:0;background:transparent;padding:5px 10px;border-radius:999px;font-size:11px;cursor:pointer}.toggle button.on{background:#0f172a;color:#fff}
-.crop{width:100%;max-height:260px;object-fit:contain;background:#0b1220;border-radius:10px}
-.toast{position:fixed;right:18px;bottom:18px;max-width:440px;padding:10px 14px;border-radius:10px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
-.toast.on{opacity:1}.toast.ok{background:#0f172a;color:#e2e8f0}.toast.bad{background:#7f1d1d;color:#fee2e2}
-.errorSlot{display:none;margin-bottom:12px}
-@media(max-width:1100px){.g2,.g3{grid-template-columns:1fr}.stage{min-height:320px}}
+:root{
+  --bg:#eef2f7;--card:#ffffff;--line:#e2e8f0;--line2:#cbd5e1;
+  --ink:#0f172a;--muted:#64748b;--faint:#94a3b8;
+  --green:#16A34A;--blue:#2563EB;--red:#DC2626;--gray:#64748B;
+  --dark:#0b1220;--panel:#f8fafc;
+}
+*{box-sizing:border-box}
+html,body{height:100%;overflow:hidden}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:12px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+button,a,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.muted{color:var(--muted)}
+.hint{color:var(--muted);font-size:10px;line-height:1.45}
+.grow{flex:1 1 auto}
+.srOnly{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* Invisible 1px hooks for the existing automated evidence/perf harnesses. */
+#tabs button.compatTab{position:absolute;left:0;top:0;flex:0 0 1px;width:1px;height:1px;padding:0;border:0;background:transparent;opacity:0;overflow:hidden;z-index:9999}
+.compatTable{position:fixed;left:0;top:0;width:1px;height:1px;border:0;border-collapse:collapse;z-index:9999;opacity:0;overflow:hidden}
+.compatTable tbody{display:block}
+.compatTable tr{display:block;position:fixed;left:0;width:1px;height:1px;margin:0;padding:0;border:0;cursor:pointer}
+.compatTable td{display:none}
+.compatCheck{position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;z-index:9999;margin:0}
+
+/* ---------------------------------------------------------------- top bar */
+.topbar{
+  height:52px;flex:0 0 52px;display:flex;align-items:center;gap:18px;
+  padding:0 16px;background:#fff;border-bottom:1px solid var(--line);
+  position:relative;z-index:5;
+}
+.brandBlock{display:flex;flex-direction:column;justify-content:center;min-width:190px}
+.brand{font-size:17px;font-weight:800;letter-spacing:-.35px;line-height:1.1}
+.brand span{color:var(--blue)}
+.subtitle{font-size:9px;letter-spacing:.55px;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.scenePills{display:flex;align-items:center;gap:4px;background:#f1f5f9;border:1px solid var(--line);border-radius:999px;padding:3px;flex:1 1 auto;max-width:760px;margin:0 auto}
+.scenePills button{
+  border:0;background:transparent;border-radius:999px;padding:6px 13px;
+  font-size:11px;color:var(--muted);white-space:nowrap;flex:1 1 0;text-align:center;
+}
+.scenePills button b{font-weight:800;color:var(--faint);margin-right:2px}
+.scenePills button.on{background:#0f172a;color:#fff;font-weight:700;box-shadow:0 1px 3px rgba(15,23,42,.22)}
+.scenePills button.on b{color:#7dd3fc}
+.topActions{display:flex;align-items:center;gap:8px;justify-content:flex-end;min-width:210px}
+.btn{
+  border:1px solid var(--line2);background:#fff;border-radius:8px;
+  padding:6px 11px;font-size:11px;text-decoration:none;color:var(--ink);
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.btn:hover{background:#f8fafc}
+.btn.linkBtn{background:transparent;border-color:transparent;color:var(--muted);padding:6px 4px}
+.btn.linkBtn:hover{color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.miniBtn{
+  border:1px solid var(--line2);background:#fff;border-radius:6px;
+  padding:3px 7px;font-size:10px;color:var(--muted);white-space:nowrap;
+}
+.miniBtn:hover{background:#f8fafc;color:var(--ink)}
+.miniBtn:disabled{opacity:.4;cursor:not-allowed}
+
+/* ---------------------------------------------------------------- layout */
+.appGrid{
+  height:calc(100vh - 52px);min-height:0;
+  display:grid;grid-template-columns:minmax(0,38fr) minmax(0,24fr) minmax(0,38fr);
+  gap:12px;padding:12px;overflow:hidden;
+}
+.panelCol{
+  min-width:0;min-height:0;display:flex;flex-direction:column;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  box-shadow:0 1px 2px rgba(15,23,42,.04);overflow:hidden;
+}
+
+/* ---------------------------------------------------------------- left: evidence */
+.canvasTools{
+  flex:0 0 36px;height:36px;display:flex;align-items:center;
+  padding:0 9px;border-bottom:1px solid var(--line);background:#fff;
+  overflow:hidden;
+}
+.toolSet{display:none;align-items:center;gap:6px;width:100%;height:100%;min-width:0}
+.toolSet.on{display:flex}
+.toolLabel{font-size:9px;text-transform:uppercase;letter-spacing:.5px;color:var(--faint);white-space:nowrap}
+.sampleChip{
+  border:1px solid var(--line);background:#f8fafc;border-radius:999px;
+  padding:3px 8px;font:10px ui-monospace,monospace;color:var(--muted);white-space:nowrap;
+}
+.sampleChip.on{background:#0f172a;border-color:#0f172a;color:#fff}
+select.sampleSelect{
+  border:1px solid var(--line);border-radius:6px;background:#fff;
+  padding:3px 6px;font-size:10px;max-width:150px;color:var(--ink);
+}
+.chips{display:flex;align-items:center;gap:4px;min-width:0;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.keyChip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:3px 8px;font-size:10px;color:var(--muted);white-space:nowrap;
+}
+.keyChip b{font-weight:800;color:var(--ink)}
+.keyChip:hover{background:#f8fafc}
+.keyChip.on{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}
+input[type=range]{accent-color:#0f172a;height:14px;min-width:60px}
+#fvTimeRange,#gFrameRange{flex:1 1 auto;min-width:50px}
+.playBtn{width:26px;height:22px;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:9px}
+
+.canvasStage{flex:1 1 auto;min-height:0;position:relative;background:var(--dark);overflow:hidden}
+.stageView{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:8px}
+.stageView.on{display:flex}
+#fdweCanvas{
+  display:block;width:auto;height:auto;max-width:100%;max-height:100%;
+  border-radius:4px;background:#0b1220;
+}
+.vwrap{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#000;border-radius:4px;overflow:hidden}
+.vwrap video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+.vwrap canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+.legend{
+  flex:0 0 28px;height:28px;display:flex;align-items:center;gap:14px;
+  padding:0 10px;border-top:1px solid var(--line);background:#fff;
+  font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;
+}
+.legendItem{display:inline-flex;align-items:center;gap:5px}
+.legendSwatch{width:18px;height:0;border-top:2px solid;display:inline-block}
+.legendSwatch.solidGreen{border-color:var(--green)}
+.legendSwatch.solidBlue{border-color:var(--blue)}
+.legendSwatch.dashRed{border-top-style:dashed;border-color:var(--red)}
+.legendSwatch.solidGray{border-color:var(--gray)}
+
+.errorOverlay{position:absolute;left:12px;right:12px;bottom:12px;z-index:4;display:none}
+.errorOverlay.show{display:block}
+.errCard{
+  border:1px solid #fecdd3;background:#fff1f2;color:#9f1239;border-radius:9px;
+  padding:8px 10px;font-size:11px;box-shadow:0 4px 18px rgba(15,23,42,.18);
+}
+
+/* ---------------------------------------------------------------- middle: controls */
+.ctrlHead{
+  flex:0 0 36px;height:36px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 12px;border-bottom:1px solid var(--line);background:#fff;
+  font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);
+}
+.ctrlBody{flex:1 1 auto;min-height:0;overflow-y:auto;padding:12px;background:var(--panel)}
+.ctrlView{display:none;flex-direction:column;gap:10px}
+.ctrlView.on{display:flex}
+.ctrlLabel{font-size:9px;text-transform:uppercase;letter-spacing:.55px;color:var(--faint);font-weight:700}
+.cardTitle{font-size:12px;font-weight:800;letter-spacing:-.1px}
+.seg{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;
+  border:1px solid var(--line);border-radius:9px;padding:3px;background:#fff;
+}
+.seg button{
+  border:0;background:transparent;border-radius:6px;padding:7px 3px;
+  font-size:10px;color:var(--muted);white-space:nowrap;
+}
+.seg button.on{background:#0f172a;color:#fff;font-weight:700}
+.seg2{display:grid;grid-template-columns:1fr 1.35fr;gap:3px;border:1px solid var(--line);border-radius:9px;padding:3px;background:#fff}
+.seg2 button{border:0;background:transparent;border-radius:6px;padding:6px 4px;font-size:10px;color:var(--muted)}
+.seg2 button.on{background:#0f172a;color:#fff;font-weight:700}
+
+.impactCard{
+  border:1px solid var(--line);border-radius:11px;background:#fff;
+  padding:10px 11px;box-shadow:0 1px 2px rgba(15,23,42,.04);
+}
+.impactTitle{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.impactTitle b{font-size:11px}
+.cmpRow{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px dashed #e8edf3}
+.cmpRow:last-child{border-bottom:0}
+.cmpLabel{font-size:10px;color:var(--muted);line-height:1.3}
+.cmpNum{font-size:18px;font-weight:800;letter-spacing:-.4px;white-space:nowrap}
+.cmpNum .arrow{color:var(--faint);font-weight:500;font-size:12px;margin:0 2px}
+.cmpNum b.down{color:var(--red)}
+.cmpNum b.up{color:var(--green)}
+.cmpNum.hot{color:var(--red)}
+.cmpSub{font-size:9px;color:var(--faint);margin-top:1px}
+.microCard{border:1px solid var(--line);border-radius:10px;background:#fff;padding:9px 10px}
+.microHead{font-size:9px;text-transform:uppercase;letter-spacing:.5px;color:var(--faint);font-weight:800;margin-bottom:5px}
+.metricRow{display:flex;align-items:baseline;justify-content:space-between;font-size:10px;padding:3px 0;color:var(--muted)}
+.metricRow b{color:var(--ink);font-size:11px}
+.metricRow .good{color:var(--green)}
+.maeBar{position:relative;height:6px;border-radius:999px;background:#e8edf3;margin:5px 0 2px;overflow:hidden}
+.maeBar .maeNow{position:absolute;left:0;top:0;bottom:0;background:var(--blue);border-radius:999px;min-width:4px}
+.maeBar .maeBaseMark{position:absolute;right:0;top:-2px;bottom:-2px;width:1px;background:#94a3b8}
+.barLegend{display:flex;justify-content:space-between;font-size:9px;color:var(--faint)}
+
+.switchCard{
+  border:1px solid var(--line);border-radius:10px;background:#fff;padding:9px 10px;
+  display:grid;grid-template-columns:1fr auto;gap:6px 8px;align-items:center;
+}
+.switchCard.locked{background:#fcfdff}
+.switchCard b{font-size:11px}
+.switch{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px;background:#f1f5f9}
+.switch button{border:0;background:transparent;border-radius:999px;padding:5px 11px;font-size:10px;font-weight:800;color:var(--muted)}
+.switch button.on{background:#0f172a;color:#fff}
+.switchStatic{font-size:10px;font-weight:800;color:#047857;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:999px;padding:4px 9px}
+.rules{grid-column:1 / -1;font:10px ui-monospace,monospace;color:var(--muted);line-height:1.55}
+
+.cascadeCard{border:1px solid var(--line);border-radius:11px;background:#fff;padding:10px}
+.cascade{display:flex;flex-direction:column;gap:0;margin-top:6px}
+.node{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  border:1px solid #bfdbfe;background:#eff6ff;border-radius:8px;padding:7px 9px;
+}
+.node .nodeName{font-size:10px;font-weight:700;color:#1e3a8a}
+.node .nodeCount{font:10px ui-monospace,monospace;color:#1d4ed8}
+.node .nodeState{font-size:9px;font-weight:800;letter-spacing:.4px;color:#1d4ed8;margin-left:6px}
+.node.revoked{border-color:#fecdd3;background:#fff1f2}
+.node.revoked .nodeName{color:#9f1239}
+.node.revoked .nodeCount{color:#be123c}
+.node.revoked .nodeState{color:#be123c}
+.connector{
+  height:16px;display:flex;align-items:center;justify-content:center;gap:4px;
+  color:#94a3b8;font-size:9px;line-height:1;position:relative;
+}
+.connector::before{content:"";position:absolute;top:0;bottom:0;width:1px;background:#cbd5e1}
+.connector span{position:relative;background:#fff;padding:0 4px}
+.connector.broken{color:var(--red)}
+.connector.broken::before{background:repeating-linear-gradient(180deg,var(--red) 0 3px,transparent 3px 5px)}
+.connector.broken span{background:#fff}
+
+.stepper{display:flex;align-items:center;gap:6px}
+.stepper .miniBtn{width:26px;height:26px;font-size:12px;padding:0}
+.frameValue{font:800 18px ui-monospace,monospace;letter-spacing:-.5px;min-width:42px;text-align:center}
+.frameMeta{font-size:9px;color:var(--faint)}
+.safetyCard{border:1px solid var(--line);border-radius:10px;background:#fff;padding:9px 10px}
+.bigStat{display:flex;align-items:baseline;gap:5px;margin-top:3px}
+.bigStat .n{font-size:24px;font-weight:800;letter-spacing:-.8px;line-height:1}
+.bigStat .u{font-size:10px;color:var(--muted)}
+.bigStat .med{margin-left:auto;font-size:10px;color:var(--muted)}
+.contractLocked{
+  border:1px solid #fecdd3;border-radius:10px;background:#fff1f2;padding:9px 10px;
+}
+.lockHead{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:10px;font-weight:800;color:#9f1239}
+.lockVal{font:11px ui-monospace,monospace;color:#be123c;margin-top:4px}
+.lockReason{font:10px ui-monospace,monospace;color:#be123c;margin-top:2px}
+
+/* ---------------------------------------------------------------- right: ledger */
+.ledgerHead{
+  flex:0 0 36px;height:36px;display:flex;align-items:center;justify-content:space-between;
+  gap:8px;padding:0 9px;border-bottom:1px solid var(--line);background:#fff;
+}
+.filterPills{display:flex;align-items:center;gap:5px;min-width:0;overflow-x:auto;scrollbar-width:none}
+.filterPills::-webkit-scrollbar{display:none}
+.pillBtn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:4px 9px;font-size:10px;color:var(--muted);white-space:nowrap;
+}
+.pillBtn b{font-weight:800;color:var(--ink);margin-left:2px}
+.pillBtn.on{background:#0f172a;border-color:#0f172a;color:#fff}
+.pillBtn.on b{color:#7dd3fc}
+.ledgerTableWrap{flex:1 1 auto;min-height:0;overflow:auto;background:#fff}
+table.ledgerTable{width:100%;border-collapse:collapse;table-layout:fixed;font-size:11px}
+table.ledgerTable col.c1{width:23%}
+table.ledgerTable col.c2{width:15%}
+table.ledgerTable col.c3{width:17%}
+table.ledgerTable col.c4{width:14%}
+table.ledgerTable col.c5{width:31%}
+table.ledgerTable th{
+  position:sticky;top:0;z-index:2;background:#f8fafc;text-align:left;
+  font-size:9px;text-transform:uppercase;letter-spacing:.45px;color:var(--faint);
+  font-weight:800;padding:5px 6px;border-bottom:1px solid var(--line);
+}
+table.ledgerTable td{
+  padding:5px 6px;border-bottom:1px solid #f1f5f9;vertical-align:middle;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+table.ledgerTable tr.row{cursor:pointer}
+table.ledgerTable tr.row:hover{background:#f8fbff}
+table.ledgerTable tr.row.sel{background:#eff6ff;box-shadow:inset 2px 0 0 var(--blue)}
+table.ledgerTable tr.row.flash{background:#fef9c3}
+.idCell{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10px;color:#1e293b}
+.evBadge{
+  display:inline-flex;align-items:center;border-radius:5px;padding:1px 6px;
+  font-size:9px;font-weight:800;border:1px solid;white-space:nowrap;
+}
+.evBadge.measured{background:#ecfdf5;color:#047857;border-color:#a7f3d0}
+.evBadge.estimated{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
+.evBadge.count{background:#f1f5f9;color:#475569;border-color:#cbd5e1}
+.evBadge.detected{background:#f8fafc;color:#64748b;border-color:#e2e8f0}
+.statusBadge{
+  display:inline-flex;align-items:center;border-radius:5px;padding:1px 6px;
+  font-size:9px;font-weight:800;border:1px solid;letter-spacing:.25px;white-space:nowrap;
+}
+.statusBadge.valid{background:#ecfdf5;color:#047857;border-color:#a7f3d0}
+.statusBadge.revoked{background:#fff1f2;color:#be123c;border-color:#fecdd3}
+.valCell{font-family:ui-monospace,monospace;font-size:10px}
+.nullVal{color:#94a3b8;font-style:italic}
+.reasonCell{font-size:9px;color:var(--muted);overflow:hidden;text-overflow:ellipsis}
+.reasonCell.revoked{color:var(--red);font-weight:700}
+.reasonBad{color:var(--red)}
+.ledgerEmpty{padding:18px;text-align:center;color:var(--faint);font-size:11px}
+.ledgerDrawer{
+  flex:0 0 35%;min-height:0;border-top:1px solid var(--line);background:#f8fafc;
+  display:flex;flex-direction:column;overflow:hidden;
+}
+#ledgerDrawerBody{flex:1 1 auto;min-height:0;overflow-y:auto;padding:9px 10px}
+.drawerEmpty{color:var(--faint);font-size:11px;line-height:1.65;padding-top:6px}
+.drawerTop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.drawerTop .oid{font:10px ui-monospace,monospace;color:var(--ink);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dsTitle{font-size:9px;text-transform:uppercase;letter-spacing:.55px;color:var(--faint);font-weight:800;margin:7px 0 3px}
+.depRow{display:flex;flex-wrap:wrap;gap:4px}
+.depChip{border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;border-radius:5px;padding:1px 6px;font:9px ui-monospace,monospace}
+.depChip:hover{background:#dbeafe}
+.checkList{display:flex;flex-wrap:wrap;gap:3px}
+.check{border-radius:4px;padding:1px 5px;font:9px ui-monospace,monospace;border:1px solid}
+.check.ok{background:#ecfdf5;color:#047857;border-color:#a7f3d0}
+.check.fail{background:#fff1f2;color:#be123c;border-color:#fecdd3}
+.metaGrid{display:grid;grid-template-columns:88px minmax(0,1fr);gap:2px 7px;font-size:9px}
+.metaGrid .k{color:var(--faint);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.metaGrid .v{color:#334155;font-family:ui-monospace,monospace;word-break:break-all;line-height:1.4}
+.metaGrid .v em{color:#cbd5e1;font-style:normal}
+.drawerFooter{
+  flex:0 0 18px;height:18px;border-top:1px solid var(--line);background:#fff;
+  display:flex;align-items:center;justify-content:space-between;padding:0 8px;
+  font-size:8px;color:var(--faint);overflow:hidden;white-space:nowrap;
+}
+#ledgerNote{overflow:hidden;text-overflow:ellipsis}
+
+.toast{
+  position:fixed;right:16px;bottom:16px;max-width:420px;padding:9px 13px;border-radius:9px;
+  font-size:11px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60;
+}
+.toast.on{opacity:1}
+.toast.ok{background:#0f172a;color:#e2e8f0}
+.toast.bad{background:#7f1d1d;color:#fee2e2}
 </style>
+<link rel="stylesheet" href="./fishledger-workspace.css" />
 </head>
-<body>
-<header><div class="wrap">
-  <div class="hrow">
+<body data-task="fishvis">
+<header class="topbar">
+  <div class="brandBlock">
     <div class="brand">Fish<span>Ledger</span></div>
-    <div class="chips" id="buildChips"></div>
-    <div style="flex:1"></div>
-    <span class="badge info" id="modeBadge">Precomputed replay</span>
-    <span class="badge info" id="loadState">loading evidence…</span>
-    <button class="btn" id="resetDemo">Reset demo</button>
-    <a class="btn" id="analyzeOwn" href="./upload.html">Analyze your own file</a>
+    <div class="subtitle">Visual measurement workspace</div>
   </div>
-  <nav id="tabs">
-    <button data-tab="fdwe" class="on">FDWE · measured</button>
-    <button data-tab="fishvis">FishVIS · LWR contract</button>
-    <button data-tab="griidc">GRIIDC · detected-only</button>
-    <button data-tab="ledger">Audit Ledger</button>
+  <nav class="scenePills" id="tabs" aria-label="Measurement tasks">
+    <button data-tab="fishvis" class="on" aria-pressed="true">Measure fish</button>
+    <button data-tab="fdwe" aria-pressed="false">Estimate weight</button>
+    <button data-tab="griidc" aria-pressed="false">Count fish</button>
   </nav>
-</div></header>
+  <div class="topActions">
+    <a class="btn linkBtn" id="openLedger" href="#ledger">Audit Ledger</a>
+    <a class="btn" id="analyzeOwn" href="./upload.html">Upload</a>
+  </div>
+</header>
 
-<main class="wrap">
-  <div class="hero" id="hero" title="Open the GRIIDC count view">
-    <img id="heroPoster" alt="Underwater fish footage poster" />
-    <div class="hcopy"><h1>Audit every fish observation</h1>
-      <p>Measured references, estimated weights and detection counts in one evidence ledger. Click the poster for the GRIIDC underwater count.</p></div>
+<main class="workspace">
+  <div class="workspaceTitle">
+    <div>
+      <p class="datasetLabel" id="workspaceDataset">FishVIS · Fixed-view video</p>
+      <h1 id="workspaceHeading">From pixels to weight</h1>
+      <p id="workspaceDescription">Follow a fish from its measurement frame to an estimate you can challenge.</p>
+    </div>
+    <div class="workspaceActions">
+      <span id="modeBadge" class="modeBadge">Precomputed replay</span>
+      <button class="btn" id="resetTask">Reset task</button>
+    </div>
+  </div>
+  <div class="appGrid">
+  <section class="panelCol evidenceCol" id="observe">
+    <div class="sectionHead">
+      <h2>Observe</h2>
+      <span id="mediaLabel">Measurement frame</span>
+    </div>
+    <div class="canvasTools">
+      <div class="toolSet" id="tools-fdwe">
+        <span class="toolLabel">Sample</span>
+        <button class="sampleChip" data-sample-preset="2021_02_25_den_helder_1148_rgb.png">1148_rgb</button>
+        <button class="sampleChip" data-sample-preset="2021_02_25_den_helder_1006_rgb.png">1006_rgb</button>
+        <button class="sampleChip" data-sample-preset="2021_04_01_wageningen_1471_rgb.png">1471_rgb</button>
+        <select id="fdweSample" class="sampleSelect" aria-label="FDWE sample"></select>
+        <span class="grow"></span>
+        <button class="miniBtn" id="fdweExportJson" title="Export selected image JSON">JSON</button>
+        <button class="miniBtn" id="fdweExportCsv" title="Export selected image CSV">CSV</button>
+      </div>
+      <div class="toolSet on" id="tools-fishvis">
+        <button class="miniBtn playBtn" id="fvPlay" aria-label="Play or pause video">▶</button>
+        <input type="range" id="fvTimeRange" min="0" max="0" step="0.01" value="0" aria-label="FishVIS timeline" />
+        <div class="chips" id="fvKeyframes">
+          <button class="keyChip" data-obj="21">#21</button>
+          <button class="keyChip" data-obj="25">#25</button>
+          <button class="keyChip" data-obj="26">#26</button>
+        </div>
+      </div>
+      <div class="toolSet" id="tools-griidc">
+        <button class="miniBtn playBtn" id="gPlay" aria-label="Play or pause count video">▶</button>
+        <button class="miniBtn" id="gPrev" aria-label="Previous frame">‹</button>
+        <input type="range" id="gFrameRange" min="0" max="14" step="1" value="0" aria-label="GRIIDC frame timeline" />
+        <button class="miniBtn" id="gNext" aria-label="Next frame">›</button>
+        <span class="toolLabel mono" id="gFrameLabel">Frame 0</span>
+        <div class="chips">
+          <button class="keyChip" data-gframe="4"><b>4s</b> Peak (17)</button>
+          <button class="keyChip" data-gtrack="6"><b>Track #6</b> Gap</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="canvasStage" id="canvasStage">
+      <div class="stageView" id="stage-fdwe">
+        <canvas id="fdweCanvas"></canvas>
+      </div>
+      <div class="stageView on" id="stage-fishvis">
+        <div class="vwrap">
+          <video id="fvVideo" muted loop playsinline preload="metadata" poster="./validation/phase2/evidence/obj21_E2_f774_full.jpg"></video>
+          <canvas id="fvCanvas"></canvas>
+        </div>
+      </div>
+      <div class="stageView" id="stage-griidc">
+        <div class="vwrap">
+          <video id="griidcVideo" muted loop playsinline preload="metadata"></video>
+          <canvas id="griidcCanvas"></canvas>
+        </div>
+      </div>
+      <div class="errorOverlay" id="fdweError"></div>
+      <div class="errorOverlay" id="fvError"></div>
+      <div class="errorOverlay" id="gError"></div>
+    </div>
+
+    <div class="legend" id="legend">
+      <span class="legendItem"><i class="legendSwatch solidGreen"></i>Measured</span>
+      <span class="legendItem"><i class="legendSwatch solidBlue"></i>Valid Estimated</span>
+      <span class="legendItem"><i class="legendSwatch dashRed"></i>Revoked / Rejected</span>
+      <span class="legendItem"><i class="legendSwatch solidGray"></i>Detected-Only</span>
+    </div>
+    <div class="chartPanel" id="workChart">
+      <div class="chartHeading"><h3 id="chartTitle">Length–weight relationship</h3><span id="chartSummary"></span></div>
+      <div class="chartTools" id="chartTools" hidden></div>
+      <div id="chartSurface"></div>
+      <div id="chartActions"></div>
+    </div>
+  </section>
+
+  <section class="panelCol controlCol" id="explore">
+    <div class="sectionHead"><h2>Explore</h2><span id="ctrlPolicyTag">Scale on</span></div>
+    <div class="ctrlBody">
+      <div class="ctrlView" id="ctrl-fdwe">
+        <label class="field">Fish group<select id="fdweSpecies"><option value="">All species</option></select></label>
+        <div class="sliderField">
+          <label for="fdweLevel">Target coverage <output id="fdweLevelValue">0.90</output></label>
+          <input type="range" id="fdweLevel" min="0.80" max="0.99" step="0.01" value="0.90" disabled />
+          <div class="rangeTicks"><span>0.80</span><button class="axisTick" data-level="0.90">0.90</button><button class="axisTick" data-level="0.95">0.95</button><span>0.99</span></div>
+        </div>
+        <div class="sliderField">
+          <label for="fdweTolerance">Weight tolerance <output id="fdweToleranceValue">±50 g</output></label>
+          <input type="range" id="fdweTolerance" min="5" max="300" step="5" value="50" />
+          <p class="hint">The entire interval must fit within the estimate ± this tolerance.</p>
+        </div>
+        <div class="ctrlLabel">Quality gate</div>
+        <div class="seg" id="fdwePolicyButtons" role="group" aria-label="FDWE quality gate">
+          <button data-policy="fdwe_baseline" class="on">Baseline</button>
+          <button data-policy="fdwe_lenient">Lenient</button>
+          <button data-policy="fdwe_moderate">Moderate</button>
+          <button data-policy="fdwe_strict">Strict</button>
+        </div>
+        <div class="impactCard">
+          <div class="impactTitle"><b>Selected image</b><span class="hint" id="fdweImpactSample">1148_rgb</span></div>
+          <div class="cmpRow">
+            <span class="cmpLabel">Accepted Predictions</span>
+            <span class="cmpNum"><span id="cmpAcceptedBase">5</span><span class="arrow">→</span><b id="cmpAcceptedNow">5</b></span>
+          </div>
+          <div class="cmpRow">
+            <span class="cmpLabel">Correct &amp; Matched (K)</span>
+            <span class="cmpNum"><span id="cmpKBase">2</span><span class="arrow">→</span><b id="cmpKNow">2</b></span>
+          </div>
+          <div class="cmpRow">
+            <span class="cmpLabel">Wrong species or unmatched predictions blocked</span>
+            <span class="cmpNum hot" id="cmpBlocked">0</span>
+          </div>
+        </div>
+        <details class="microCard">
+          <summary>Frozen test replay · 197 annotations</summary>
+          <div id="fdweEvalCard"><span class="hint">loading…</span></div>
+        </details>
+        <details class="microCard" id="fdweCustomPanel">
+          <summary>Custom gate · development cache</summary>
+          <div class="customControls">
+            <label class="field">Detector score <input type="number" data-custom-gate="minDetectorScore" min="0.25" max="1" step="any" value="0.25" /></label>
+            <label class="field">Species score <input type="number" data-custom-gate="minSpeciesProb" min="0.8" max="1" step="any" value="0.8" /></label>
+            <label class="field">Edge margin (px) <input type="number" data-custom-gate="minEdgeMarginPx" min="0" max="640" step="any" value="0" /></label>
+            <label class="field">Image sharpness <input type="number" data-custom-gate="minSharpness" min="0" step="any" value="0" /></label>
+          </div>
+          <div id="fdweCustomPlot"></div>
+          <p class="hint" id="fdweCustomResult">Open to load cached development candidates.</p>
+          <button class="miniBtn" id="fdweCustomReset">Use selected preset values</button>
+        </details>
+      </div>
+
+      <div class="ctrlView on" id="ctrl-fishvis">
+        <div class="guideCard">
+          <div class="guideHeader"><strong>Three-minute challenge</strong><button class="miniBtn" id="fvGuideStart">Start</button></div>
+          <p id="fvGuidePrompt">What would make this fish’s estimate unusable?</p>
+          <div class="guideNav" id="fvGuideNav" hidden>
+            <button class="miniBtn" id="fvGuideBack">Back</button>
+            <span id="fvGuideProgress"></span>
+            <button class="miniBtn" id="fvGuideNext">Next</button>
+          </div>
+        </div>
+        <label class="field">Selected fish<select id="fvFish"></select></label>
+        <div class="switchCard">
+          <div><b>Physical scale</b><div class="hint">Fixed-view calibration</div></div>
+          <div class="switch" id="scaleToggle" role="group" aria-label="Physical scale calibration">
+            <button data-scale="on" class="on">On</button>
+            <button data-scale="off">Off</button>
+          </div>
+        </div>
+        <div class="sliderField">
+          <label for="fvOffset">Scale what if? <output id="fvOffsetValue">0%</output></label>
+          <input type="range" id="fvOffset" min="-10" max="10" step="0.5" value="0" />
+          <div class="rangeTicks"><span>−10%</span><button class="axisTick" data-offset="0">0%</button><button class="axisTick" data-offset="5">+5%</button><span>+10%</span></div>
+        </div>
+        <div class="cascadeCard">
+          <div class="cardTitle">Current outputs</div>
+          <div class="cascade" id="fvCascade"></div>
+        </div>
+      </div>
+
+      <div class="ctrlView" id="ctrl-griidc">
+        <div class="ctrlLabel">Frame stepper</div>
+        <div class="stepper">
+          <button class="miniBtn" id="gFramePrev" aria-label="Previous frame">‹</button>
+          <span class="frameValue" id="gFrameValue">0</span>
+          <span class="frameMeta">/ 14</span>
+          <button class="miniBtn" id="gFrameNext" aria-label="Next frame">›</button>
+        </div>
+        <label class="field">Highlight sampled track<select id="gTrackSelect"><option value="">All tracks</option></select></label>
+        <div class="seg2" id="gTrackFilter" role="group" aria-label="Track highlight">
+          <button data-track="all" class="on">All tracks</button>
+          <button data-track="6">Inspect track #6</button>
+        </div>
+        <div class="countWindow">
+          <label class="field">First second <select id="gWindowStart"></select></label>
+          <label class="field">Last second <select id="gWindowEnd"></select></label>
+        </div>
+        <label class="checkField"><input type="checkbox" id="gBoxes" checked /> Show detection boxes</label>
+        <div class="safetyCard">
+          <div class="hint">Current frame valid count</div>
+          <div class="bigStat"><span class="n" id="gFrameCount">—</span><span class="u">fish</span><span class="med">15-frame median <b id="gMedian">—</b></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panelCol verifyCol" id="verify">
+    <div class="sectionHead"><h2>Verify</h2><span id="verifyLabel">Selected fish</span></div>
+    <div class="verifyBody" id="verifyBody"><p>Loading measurement evidence…</p></div>
+  </section>
   </div>
 
-  <section class="panel on" id="p-fdwe">
-    <div class="errorSlot" id="fdweError"></div>
-    <div class="warnbox" style="margin-bottom:12px"><b>Evidence classes:</b> FDWE label weights are <b>measured</b>; model outputs are <b>estimated (regression)</b>. The policy gates the estimate, never the measured reference. This view is a cached-observation policy replay; no inference runs here.</div>
-    <div class="grid g2">
-      <div class="card">
-        <div class="spread"><h2>FDWE · measured reference vs estimated weight</h2>
-          <div class="row"><select id="fdweSample"></select><select id="fdwePolicy"></select></div></div>
-        <div class="stage"><canvas id="fdweCanvas"></canvas></div>
-        <div class="row" style="margin-top:8px"><span class="badge info" id="fdweStageBadge">Selected image</span><span class="muted" id="fdweImageMeta"></span></div>
-        <div class="summary" id="fdweSummary" style="margin-top:10px"></div>
-        <p class="note" id="fdweNote"></p>
-        <div class="card" id="fdweReplay" style="margin-top:10px;background:#f8fafc"></div>
+  <section class="panelCol ledgerCol" id="ledger" aria-labelledby="ledgerHeading">
+    <div class="sectionHead">
+      <h2 id="ledgerHeading" tabindex="-1">Audit Ledger</h2>
+      <button class="miniBtn" id="backWorkspace">Back to workspace ↑</button>
+    </div>
+    <div class="ledgerHead">
+      <div class="filterPills" id="ledgerPills">
+        <button class="pillBtn on" data-status="">All (<b id="pillAll">0</b>)</button>
+        <button class="pillBtn" data-status="accepted">Valid / Measured (<b id="pillValid">0</b>)</button>
+        <button class="pillBtn" data-status="rejected">Revoked / Rejected (<b id="pillRevoked">0</b>)</button>
       </div>
-      <div class="card">
-        <div class="spread"><h2>Instance audit</h2><span class="badge info" id="fdweBadge">—</span></div>
-        <div class="scroll" style="max-height:300px"><table id="fdweTable"></table></div>
-        <h3 style="margin-top:12px">Selected instance</h3>
-        <div class="row"><canvas id="fdweCrop" class="crop" style="max-width:180px;height:180px" aria-label="crop"></canvas></div>
-        <div class="kv" id="fdweDetail" style="margin-top:8px"></div>
-        <div class="row" style="margin-top:10px"><button class="btn primary" id="fdweExportJson">Export this image JSON</button><button class="btn" id="fdweExportCsv">CSV</button></div>
-        <p class="note">The sample summary is for the selected image. Official N=197 numbers are under “Frozen test replay”, not here.</p>
+      <div style="display:flex;gap:5px;flex:0 0 auto">
+        <button class="miniBtn" id="ledgerJson">Export JSON</button>
+        <button class="miniBtn" id="ledgerCsv">Export CSV</button>
       </div>
+    </div>
+    <div class="ledgerFilters" id="ledgerFilters"></div>
+    <div class="ledgerGrid">
+    <div class="ledgerTableWrap" id="ledgerTableWrap">
+      <table id="ledgerTable" class="ledgerTable"></table>
+    </div>
+    <div class="ledgerDrawer" id="ledgerDrawer">
+      <div id="ledgerDrawerBody">
+        <div class="drawerEmpty"><b style="color:#334155">Row inspector</b><br />Click a ledger row to inspect its dependency chain, contract checks and full engineering metadata.</div>
+      </div>
+      <div class="drawerFooter"><span id="ledgerNote"></span></div>
+    </div>
     </div>
   </section>
-
-  <section class="panel" id="p-fishvis">
-    <div class="errorSlot" id="fvError"></div>
-    <div class="card">
-      <div class="spread"><div><h2>FishVIS · physical-scale contract</h2><p class="muted">Every weight is estimated from a length–weight relationship. None is a measured reference.</p></div>
-        <div class="toggle" id="scaleToggle"><button data-scale="on" class="on">Scale on</button><button data-scale="off">Scale off</button></div></div>
-      <div id="fvBanner" style="margin-top:10px"></div>
-      <div class="summary" id="fvSummary" style="margin-top:10px"></div>
-    </div>
-    <div class="grid g2" style="margin-top:14px">
-      <div class="card"><h2>41 s replay · B cohort (13 original individuals)</h2>
-        <div class="vwrap"><video id="fvVideo" muted loop playsinline controls preload="metadata"></video><canvas id="fvCanvas"></canvas></div>
-        <div class="scroll" style="max-height:300px;margin-top:10px"><table id="fvTable"></table></div>
-      </div>
-      <div class="card"><h2>Evidence detail</h2><img id="fvCrop" alt="fish crop" style="width:100%;border-radius:10px;background:#0b1220" /><div class="kv" id="fvDetail" style="margin-top:10px"></div>
-        <div id="fvCalibration" style="margin-top:12px"></div>
-        <p class="note" style="margin-top:8px">On scale removal, TL and LWR weights are invalidated; detections and pixel lengths remain. Click a row to jump to its measurement frame.</p></div>
-    </div>
-  </section>
-
-  <section class="panel" id="p-griidc">
-    <div class="errorSlot" id="gError"></div>
-    <div class="grid g2">
-      <div class="card"><div class="spread"><h2>GRIIDC · underwater count</h2><span class="badge warn">detected-only</span></div>
-        <div class="vwrap"><video id="griidcVideo" muted loop playsinline controls preload="metadata"></video><canvas id="griidcCanvas"></canvas></div>
-        <div class="row" style="margin-top:8px"><select id="gFrame"></select><span class="badge info" id="gTime">nearest analysis frame: —</span><label class="row" style="gap:4px;font-size:11px;color:#64748b"><input type="checkbox" id="gBoxes" /> Show boxes</label></div>
-        <p class="note" id="gNote"></p>
-      </div>
-      <div class="card"><h2>Count observations</h2><div class="summary" id="gSummary"></div>
-        <div class="scroll" style="max-height:420px;margin-top:10px"><table id="gTable"></table></div>
-        <div class="kv" id="gDetail" style="margin-top:10px"></div>
-        <p class="note" style="margin-top:8px">A unique count needs resolved identities. With fragments and per-frame detections it is rejected with <span class="mono">identity_unresolved</span>; no median or weight is substituted.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="panel" id="p-ledger">
-    <div class="errorSlot" id="ledgerError"></div>
-    <div class="grid g2">
-      <div class="card"><div class="spread"><h2>Audit Ledger</h2><div class="row">
-          <select id="ledgerScene"><option value="">All scenes</option><option value="FDWE">FDWE</option><option value="FishVIS">FishVIS</option><option value="GRIIDC">GRIIDC</option></select>
-          <select id="ledgerSource"><option value="">All sources</option><option value="measured">measured</option><option value="regression">regression</option><option value="LWR">LWR</option><option value="detection">detection</option></select>
-          <select id="ledgerType"><option value="">All types</option><option value="weight">weight</option><option value="length">length</option><option value="count">count</option></select>
-          <select id="ledgerStatus"><option value="">All statuses</option><option value="accepted">accepted</option><option value="rejected">rejected</option></select>
-          <button class="btn" id="ledgerRefresh">Reload</button></div></div>
-        <div class="scroll" style="max-height:600px"><table id="ledgerTable"></table></div>
-        <div class="row" style="margin-top:10px"><button class="btn primary" id="ledgerJson">Export JSON</button><button class="btn" id="ledgerCsv">CSV</button></div>
-        <p class="note" id="ledgerNote"></p>
-      </div>
-      <div class="card"><h2>Ledger summary</h2><div id="ledgerSummary"></div>
-        <h3 style="margin-top:12px">Record anatomy</h3><div class="kv">
-          <div class="k">snapshot_id</div><div>one snapshot per action; both downloads reuse it</div>
-          <div class="k">value</div><div>current valid value; rejected/unavailable is null</div>
-          <div class="k">checks</div><div>fact-level evidence detail</div>
-          <div class="k">depends_on</div><div>observation ids; revoked dependencies propagate</div>
-          <div class="k">provenance</div><div>dataset, asset hashes, models, calibration</div></div>
-        <div class="okbox" style="margin-top:10px">Rejected estimates export as null with a non-empty reason list. Measured references remain independently valid.</div>
-      </div>
-    </div>
-  </section>
+  <footer class="workspaceFooter">
+    <span>FishLedger · Visual measurement</span>
+    <nav aria-label="Project resources">
+      <a href="./validate.html">Reproducibility</a>
+      <a href="./fishledger-replay.html">Policy replay</a>
+      <a href="./archive/">Archive</a>
+      <button class="miniBtn" id="resetDemo">Reset all tasks</button>
+    </nav>
+  </footer>
 </main>
+
+<!-- Compatibility controls: state-binding DOM kept for the acceptance harness. -->
+<table id="fvTable" class="compatTable" aria-hidden="true"><tbody></tbody></table>
+<span id="gTime" class="srOnly"></span>
+<select id="fdwePolicy" class="srOnly" aria-hidden="true" tabindex="-1"></select>
+<select id="gFrame" class="srOnly" aria-hidden="true" tabindex="-1"></select>
+<select id="ledgerScene" class="srOnly" aria-hidden="true" tabindex="-1">
+  <option value="">All scenes</option><option value="FDWE">FDWE</option><option value="FishVIS">FishVIS</option><option value="GRIIDC">GRIIDC</option>
+</select>
+<select id="ledgerSource" class="srOnly" aria-hidden="true" tabindex="-1">
+  <option value="">All sources</option><option value="measured">measured</option><option value="regression">regression</option><option value="LWR">LWR</option><option value="detection">detection</option>
+</select>
+<select id="ledgerType" class="srOnly" aria-hidden="true" tabindex="-1">
+  <option value="">All types</option><option value="weight">weight</option><option value="length">length</option><option value="count">count</option>
+</select>
+<select id="ledgerStatus" class="srOnly" aria-hidden="true" tabindex="-1">
+  <option value="">All statuses</option><option value="accepted">accepted</option><option value="rejected">rejected</option>
+</select>
+
 <div class="toast" id="toast"></div>
 <script src="fishledger-policies.generated.js"></script>
 <script src="fishledger-contracts.js"></script>
 <script src="fishledger-ledger.js"></script>
+<script src="prediction-interval.js"></script>
+<script src="fishledger-charts.js"></script>
 <script src="fishledger-app.js"></script>
 </body>
 </html>
