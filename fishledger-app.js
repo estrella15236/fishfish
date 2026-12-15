@@ -1548,7 +1548,11 @@
     canvas.width = canvas.width;
     canvas.onclick = null;
     $("#fdweError").classList.remove("show");
-    $("#fdweCanvas").setAttribute("aria-label", "Loading fish photo");
+    canvas.setAttribute("aria-label", "Loading fish photo");
+    if (state.tab === "fdwe") {
+      paintChart("Loading photo", "", '<p class="chartHint">Loading the selected photo and results…</p>');
+      paintVerify("<p>Loading the selected photo and results…</p>");
+    }
     const sel = $("#fdweSample"); if (sel) sel.value = value;
     syncSampleChips();
     try {
@@ -1560,7 +1564,15 @@
       if (!s.gallery) buildGallery();
       renderFdwe();
       refreshLedger();
-    } catch (err) { if (my === s.seq) sceneError("fdwe", err); }
+    } catch (err) {
+      if (my !== s.seq) return;
+      canvas.setAttribute("aria-label", "Fish photo unavailable");
+      if (state.tab === "fdwe") {
+        paintChart("Photo unavailable", "", '<p class="chartHint">Retry or choose another photo.</p>');
+        paintVerify("<p>Results are unavailable for this photo.</p>");
+      }
+      sceneError("fdwe", err);
+    }
   }
   function resetDevelopmentGate() {
     const policy = C.POLICIES[state.scenes.fdwe.policy];

@@ -24,6 +24,7 @@ const root = path.resolve(__dirname, '..');
 const port = 8031;
 const base = `http://127.0.0.1:${port}/fishfish/`;
 const results = [];
+const serveOnly = process.argv.includes("--serve");
 function check(id, expected, actual, pass) {
   const row = { id, expected, actual, pass: !!pass };
   results.push(row);
@@ -34,7 +35,8 @@ function section(name) { results.push({ id: name, section: true, pass: true }); 
 
 /* Static server that exposes the site at /fishfish/ exactly like Pages. */
 function startServer() {
-  const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css",
+  const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".mjs": "text/javascript",
+    ".wasm": "application/wasm", ".css": "text/css",
     ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg", ".webm": "video/webm",
     ".mp4": "video/mp4", ".onnx": "application/octet-stream", ".csv": "text/csv" };
   const server = http.createServer((req, res) => {
@@ -158,6 +160,10 @@ async function setFilters(page, f) {
 
 (async () => {
   const server = await startServer();
+  if (serveOnly) {
+    console.log(base);
+    return;
+  }
   const browser = await chromium.launch({ channel: "chrome", headless: true });
   const context = await browser.newContext({ viewport: { width: 1600, height: 1000 } });
   await context.route(/^https:\/\/(cdn\.tailwindcss\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//, r => r.abort());
