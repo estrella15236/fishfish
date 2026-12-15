@@ -31,6 +31,43 @@
     return Array.from({ length: Math.max(0, last - first + 1) }, (_, i) =>
       Number(((first + i) * step).toFixed(3)));
   }
+  function weightPairs(rows, selected) {
+    if (!rows.length) return '<p class="chartEmpty">No matched fish to compare in this image with the current filters.</p>';
+    const left = 42, right = 460, top = 21, bottom = 151;
+    const max = Math.ceil(Math.max(50, ...rows.flatMap(row =>
+      [row.actual, row.accepted ? row.estimate : 0, row.interval?.upper ?? 0])) / 50) * 50;
+    const y = scale(0, max, bottom, top);
+    const slot = (right - left) / rows.length;
+    const bar = Math.min(26, slot * 0.25);
+    const grid = weightTicks([0, max]).map(value => line(left, y(value), right, y(value), 'class="chartGrid"') +
+      text(left - 6, y(value) + 4, value, 'text-anchor="end"')).join("");
+    const comparison = rows.map((row, index) => {
+      const cx = left + slot * (index + 0.5);
+      const estimateX = cx + 3 + bar / 2;
+      const actual = `${number(row.actual, 1)} g weighed`;
+      const estimate = row.accepted ? `${number(row.estimate, 1)} g estimated` : "estimate rejected";
+      const interval = row.interval;
+      const label = `Fish #${row.fishId}, ${actual}, ${estimate}${interval ? `, interval ${number(interval.lower, 1)} to ${number(interval.upper, 1)} g` : ""}`;
+      const column = (x, value, tone) =>
+        `<rect class="${tone}" x="${x}" y="${y(value)}" width="${bar}" height="${bottom - y(value)}"/>`;
+      const errorBar = interval ? [
+        line(estimateX, y(interval.lower), estimateX, y(interval.upper)),
+        line(estimateX - 4, y(interval.lower), estimateX + 4, y(interval.lower)),
+        line(estimateX - 4, y(interval.upper), estimateX + 4, y(interval.upper))
+      ].join("") : "";
+      return `<g ${pointAttrs("weight", row.id, label)} aria-pressed="${row.id === selected}">
+        ${title(label)}
+        <rect class="pairHit" x="${cx - slot / 2 + 1}" y="9" width="${slot - 2}" height="164" rx="3"/>
+        ${column(cx - bar - 3, row.actual, "chartMeasured")}
+        ${row.accepted ? column(cx + 3, row.estimate, "chartEstimate") :
+          text(estimateX, bottom - 5, "×", 'text-anchor="middle" data-rejected=""')}
+        <g class="pairInterval">${errorBar}</g>
+        ${text(cx, bottom + 16, "#" + row.fishId, 'text-anchor="middle"')}
+      </g>`;
+    }).join("");
+    return `<svg id="fdwePairs" viewBox="0 0 478 175" aria-label="Scale readings and model estimates by fish">
+      ${grid}${text(17, 13, "g")}${comparison}</svg>`;
+  }
   function drawWeightScatter(rows, selected, brushed, view) {
     const x = scale(...view.x, L, R), y = scale(...view.y, B, T);
     const low = Math.max(view.x[0], view.y[0]), high = Math.min(view.x[1], view.y[1]);
@@ -40,7 +77,8 @@
     const marks = rows.map(r => {
       if (r.actual < view.x[0] || r.actual > view.x[1]) return "";
       const px = x(r.actual), py = y(r.estimate);
-      const color = !r.accepted ? "#798e99" : !r.interval ? "#468696" : r.within ? "#126c78" : "#9b4826";
+      const color = !r.accepted ? "var(--chart-neutral)" : !r.interval ? "var(--chart-estimate)" :
+        r.within ? "var(--chart-measured)" : "var(--chart-warning)";
       const focused = r.id === selected;
       const faded = brushed && !brushed.has(r.id);
       const bar = r.accepted && r.interval ? line(px, y(r.interval.lower), px, y(r.interval.upper),
@@ -50,8 +88,8 @@
       const label = `${r.label}, ${number(r.actual, 1)} g weighed, ${number(r.estimate, 1)} g ${r.accepted ? "estimated" : "candidate rejected"}`;
       return `<g opacity="${faded ? 0.25 : 1}">
         ${bar}
-        ${focused ? `<circle cx="${px}" cy="${py}" r="8" fill="none" stroke="#142d39" stroke-width="2" pointer-events="none" />` : ""}
-        <circle ${pointAttrs("weight", r.id, label)} cx="${px}" cy="${py}" r="4.5" stroke="${color}" stroke-width="2" fill="${r.accepted && r.within ? color : "#fff"}">${title(label)}</circle>
+        ${focused ? `<circle cx="${px}" cy="${py}" r="8" fill="none" stroke="var(--ink)" stroke-width="2" pointer-events="none" />` : ""}
+        <circle ${pointAttrs("weight", r.id, label)} cx="${px}" cy="${py}" r="4.5" stroke="${color}" stroke-width="2" fill="${r.accepted && r.within ? color : "var(--card)"}">${title(label)}</circle>
       </g>`;
     }).join("");
     return { markup: raw + `<g clip-path="url(#fdwePlotClip)">${marks}</g>`, points };
@@ -190,24 +228,24 @@
       const v = spread(from, to, i, 40);
       return `${x(v)},${y(weight(v))}`;
     }).join(" ");
-    const band = `<rect x="${x(minMm)}" y="${T}" width="${x(maxMm) - x(minMm)}" height="${B - T}" fill="#e7f3f4"/>`;
+    const band = `<rect x="${x(minMm)}" y="${T}" width="${x(maxMm) - x(minMm)}" height="${B - T}" fill="var(--accent-light)"/>`;
     const raw = axes(x, y, xTicks, yTicks, "Total length (mm)", "Estimated weight (g)") +
       line(x(minMm), B, x(minMm), T, 'class="chartReference"') + line(x(maxMm), B, x(maxMm), T, 'class="chartReference"') +
-      `<polyline points="${path(minMm, maxMm)}" fill="none" stroke="#126c78" stroke-width="2.5"/>`;
+      `<polyline points="${path(minMm, maxMm)}" fill="none" stroke="var(--accent)" stroke-width="2.5"/>`;
     const other = records.filter(r => r.length >= min && r.length <= max).map(r => {
       const label = `Fish #${r.id}, ${number(r.length, 1)} mm, ${number(r.weight, 1)} g`;
-      return `<circle ${pointAttrs("fish", r.id, label)} cx="${x(r.length)}" cy="${y(r.weight)}" r="4" fill="#fff" stroke="#126c78" stroke-width="2">${title(label)}</circle>`;
+      return `<circle ${pointAttrs("fish", r.id, label)} cx="${x(r.length)}" cy="${y(r.weight)}" r="4" fill="var(--card)" stroke="var(--accent)" stroke-width="2">${title(label)}</circle>`;
     }).join("");
     const baseline = active.baselineWeight != null && active.length !== active.baseline
-      ? `<circle cx="${x(active.baseline)}" cy="${y(active.baselineWeight)}" r="5" fill="#fff" stroke="#677e8b" stroke-width="2"><title>Baseline estimate</title></circle>`
+      ? `<circle cx="${x(active.baseline)}" cy="${y(active.baselineWeight)}" r="5" fill="var(--card)" stroke="var(--chart-neutral)" stroke-width="2"><title>Baseline estimate</title></circle>`
       : "";
     let mark = "";
     if (active.length != null) {
       const px = x(active.length), label = `Fish #${active.id}, ${number(active.length, 1)} mm`;
       mark = active.weight != null
-        ? `<circle cx="${px}" cy="${y(active.weight)}" r="6" fill="#126c78" stroke="#fff" stroke-width="2">${title(label)}</circle>`
-        : line(px, B, px, T, 'stroke="#9b4826" stroke-dasharray="5 4" stroke-width="2"') +
-          `<circle cx="${px}" cy="${B}" r="4.5" fill="#9b4826">${title(label + ", weight unavailable")}</circle>`;
+        ? `<circle cx="${px}" cy="${y(active.weight)}" r="6" fill="var(--accent)" stroke="var(--card)" stroke-width="2">${title(label)}</circle>`
+        : line(px, B, px, T, 'stroke="var(--chart-warning)" stroke-dasharray="5 4" stroke-width="2"') +
+          `<circle cx="${px}" cy="${B}" r="4.5" fill="var(--chart-warning)">${title(label + ", weight unavailable")}</circle>`;
     }
     return svg("fishvisPlot", "Length–weight curve with supported lengths shaded", band + raw + baseline + other + mark);
   }
@@ -215,12 +253,12 @@
     const max = 20, x = scale(-0.65, frames.length - 0.35, L, R), y = scale(0, max, B, T);
     const yTicks = divisions.map(i => i * 5);
     const xTicks = frames.map((_, i) => i).filter(i => i % 2 === 0 || i === frame);
-    const window = `<rect x="${x(start - .5)}" y="${T}" width="${x(end + .5) - x(start - .5)}" height="${B - T}" fill="#e7f3f4"/>`;
+    const window = `<rect x="${x(start - .5)}" y="${T}" width="${x(end + .5) - x(start - .5)}" height="${B - T}" fill="var(--accent-light)"/>`;
     const raw = axes(x, y, xTicks, yTicks, "Seconds in demo clip", "Detections");
     const bars = frames.map((f, i) => {
       const label = `${f.demoTimeS} seconds, ${f.count} detections`;
-      return `<rect class="chartBar" data-chart-action="frame" data-chart-id="${i}" role="button" tabindex="0" aria-label="${label}" x="${x(i) - 9}" y="${y(f.count)}" width="18" height="${B - y(f.count)}" rx="3" fill="${i === frame ? "#126c78" : i >= start && i <= end ? "#71a5ad" : "#bbcbd1"}">${title(label)}</rect>` +
-        (track != null && f.trackIds.includes(track) ? `<circle cx="${x(i)}" cy="${y(f.count) - 6}" r="4" fill="#9a512b" pointer-events="none" />` : "");
+      return `<rect class="chartBar" data-chart-action="frame" data-chart-id="${i}" role="button" tabindex="0" aria-label="${label}" x="${x(i) - 9}" y="${y(f.count)}" width="18" height="${B - y(f.count)}" rx="3" fill="${i === frame ? "var(--accent)" : i >= start && i <= end ? "var(--chart-estimate)" : "var(--chart-neutral)"}">${title(label)}</rect>` +
+        (track != null && f.trackIds.includes(track) ? `<circle cx="${x(i)}" cy="${y(f.count) - 6}" r="4" fill="var(--chart-warning)" pointer-events="none" />` : "");
     }).join("");
     return svg("countPlot", "Detection counts at 15 audited seconds. Select any bar to seek the video.", window + raw + bars);
   }
@@ -234,10 +272,10 @@
       const px = x(row.x), py = y(row.y);
       const label = `${row.label}: K/N ${number(100 * row.x, 1)}%, K/A ${number(100 * row.y, 1)}%`;
       const id = row.action == null ? "" : pointAttrs("policy", row.action, label);
-      return `<circle ${id} cx="${px}" cy="${py}" r="${row.id === selected ? 5 : 4}" fill="${row.id === selected ? "#126c78" : "#fff"}" stroke="#126c78" stroke-width="2">${title(label)}</circle>`;
+      return `<circle ${id} cx="${px}" cy="${py}" r="${row.id === selected ? 5 : 4}" fill="${row.id === selected ? "var(--accent)" : "var(--card)"}" stroke="var(--accent)" stroke-width="2">${title(label)}</circle>`;
     }).join("");
     return `<svg class="gatePlot" viewBox="0 0 246 133" aria-label="Quality versus coverage plot">
       ${grid}${text(36, 10, "K/A")}${text(130, 128, "K/N", 'text-anchor="middle"')}${dots}</svg>`;
   }
-  window.FishLedgerCharts = { mountWeightScatter, lengthWeight, countTimeline, qualityTradeoff };
+  window.FishLedgerCharts = { weightPairs, mountWeightScatter, lengthWeight, countTimeline, qualityTradeoff };
 })();

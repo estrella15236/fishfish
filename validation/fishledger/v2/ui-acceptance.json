@@ -859,8 +859,8 @@
     },
     {
       "id": "09_snapshot_stable",
-      "expected": "ledger-b4fdac12",
-      "actual": "ledger-b4fdac12",
+      "expected": "ledger-89d63c7b",
+      "actual": "ledger-89d63c7b",
       "pass": true
     },
     {
@@ -960,12 +960,123 @@
         "tabs": [
           "fishvis",
           "griidc",
-          "ledger",
           "fdwe",
           "fishvis",
           "griidc"
         ],
         "errors": 0
+      },
+      "pass": true
+    },
+    {
+      "id": "FDWE chart views and scatter gestures",
+      "section": true,
+      "pass": true
+    },
+    {
+      "id": "Z00_paired_default",
+      "expected": "current-image data, keyboard selection and visible selected pair",
+      "actual": {
+        "pairsMatch": true,
+        "pairId": "pred:2021_02_25_den_helder_1148_rgb:1"
+      },
+      "pass": true
+    },
+    {
+      "id": "Z01_box_zoom",
+      "expected": "zoomed subset and active pan mode",
+      "actual": {
+        "zoomed": {
+          "x": [
+            52.00000593942224,
+            212.00000391461919
+          ],
+          "y": [
+            16.000079406025293,
+            208.00008467051325
+          ]
+        },
+        "zoomedCount": 17,
+        "originalCount": 20,
+        "panMode": "true"
+      },
+      "pass": true
+    },
+    {
+      "id": "Z02_drag_pan",
+      "expected": "x range moves without changing its width",
+      "actual": {
+        "x": [
+          77.60000375263499,
+          237.60000172783194
+        ],
+        "y": [
+          16.000079406025293,
+          208.00008467051325
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "Z03_select_in_zoom",
+      "expected": {
+        "x": [
+          77.60000375263499,
+          237.60000172783194
+        ],
+        "y": [
+          16.000079406025293,
+          208.00008467051325
+        ]
+      },
+      "actual": {
+        "x": [
+          77.60000375263499,
+          237.60000172783194
+        ],
+        "y": [
+          16.000079406025293,
+          208.00008467051325
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "Z04_reset_view",
+      "expected": null,
+      "actual": null,
+      "pass": true
+    },
+    {
+      "id": "Z05_group_selection_preserved",
+      "expected": "selected subset without zoom",
+      "actual": 17,
+      "pass": true
+    },
+    {
+      "id": "Z06_touch_zoom_and_pan",
+      "expected": "touch zoom switches to pan and the viewport moves",
+      "actual": {
+        "zoom": {
+          "x": [
+            51.53930039426224,
+            212.02695523306215
+          ],
+          "y": [
+            15.721555797891881,
+            205.79062159214888
+          ]
+        },
+        "pan": {
+          "x": [
+            75.54939877665511,
+            236.03705361545502
+          ],
+          "y": [
+            15.721555797891881,
+            205.79062159214888
+          ]
+        }
       },
       "pass": true
     },
@@ -976,8 +1087,8 @@
       "pass": true
     }
   ],
-  "passed": 52,
-  "total": 52,
+  "passed": 59,
+  "total": 59,
   "allPassed": true,
   "errors": []
 }

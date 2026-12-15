@@ -337,8 +337,8 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
 <body data-task="fishvis">
 <header class="topbar">
   <div class="brandBlock">
-    <div class="brand">Fish<span>Ledger</span></div>
-    <div class="subtitle">Visual measurement workspace</div>
+    <span class="brandMark" aria-hidden="true"></span>
+    <div><div class="brand">FishLedger</div><div class="subtitle">Fish measurement and audit</div></div>
   </div>
   <nav class="scenePills" id="tabs" aria-label="Measurement tasks">
     <button data-tab="fishvis" class="on" aria-pressed="true">Measure fish</button>
@@ -353,10 +353,10 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
 
 <main class="workspace">
   <div class="workspaceTitle">
-    <div>
+    <div class="titleCopy">
       <p class="datasetLabel" id="workspaceDataset">FishVIS · Fixed-view video</p>
-      <h1 id="workspaceHeading">From pixels to weight</h1>
-      <p id="workspaceDescription">Follow a fish from its measurement frame to an estimate you can challenge.</p>
+      <h1 id="workspaceHeading">Can you trust this weight?</h1>
+      <p id="workspaceDescription">Switch off the physical scale to see which measurements still hold.</p>
     </div>
     <div class="workspaceActions">
       <span id="modeBadge" class="modeBadge">Precomputed replay</span>
@@ -494,7 +494,7 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
 
       <div class="ctrlView on" id="ctrl-fishvis">
         <div class="guideCard">
-          <div class="guideHeader"><strong>Three-minute challenge</strong><button class="miniBtn" id="fvGuideStart">Start</button></div>
+          <div class="guideHeader"><strong>Three-minute challenge</strong><button class="miniBtn" id="fvGuideStart">Start challenge</button></div>
           <p id="fvGuidePrompt">What would make this fish’s estimate unusable?</p>
           <div class="guideNav" id="fvGuideNav" hidden>
             <button class="miniBtn" id="fvGuideBack">Back</button>
@@ -576,7 +576,7 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
     </div>
     <div class="ledgerDrawer" id="ledgerDrawer">
       <div id="ledgerDrawerBody">
-        <div class="drawerEmpty"><b style="color:#334155">Row inspector</b><br />Click a ledger row to inspect its dependency chain, contract checks and full engineering metadata.</div>
+        <div class="drawerEmpty"><b>Row inspector</b><br />Select a row to see its evidence, checks and metadata.</div>
       </div>
       <div class="drawerFooter"><span id="ledgerNote"></span></div>
     </div>

@@ -23,7 +23,7 @@
     simulation: "Scale simulation"
   };
   const copy = {
-    fishvis: ["FishVIS · Fixed-view video", "From pixels to weight", "Follow a fish from its measurement frame to an estimate you can challenge.", "Measurement video", "Selected fish"],
+    fishvis: ["FishVIS · Fixed-view video", "Can you trust this weight?", "Switch off the physical scale to see which measurements still hold.", "Measurement video", "Selected fish"],
     fdwe: ["FDWE · Weighed reference images", "How reliable is the estimate?", "Compare weight predictions with scale readings, then change the rules for using them.", "Weight plot and source image", "Selected prediction"],
     griidc: ["GRIIDC · Underwater video", "From detections to counts", "Inspect sample frames and follow track fragments through the clip.", "Underwater video", "Selected frame"]
   };
@@ -45,7 +45,7 @@
     scenes: {
       fdwe: { sampleId: null, sample: null, policy: "fdwe_baseline", mode: "precomputed", selected: null, snapshot: null, seq: 0, loaded: false, samples: {},
         gallery: null, dev: null, scores: [], galleryRows: [], candidateRows: new Map(), species: "", level: 0.9, tolerance: 50, brush: null,
-        plot: { mode: "group", viewport: null }, changed: new Set(), onlyChanged: false, reason: "" },
+        plot: { mode: "group", viewport: null }, weightChart: "paired", changed: new Set(), onlyChanged: false, reason: "" },
       fishvis: { scale: "on", offset: 0, mode: "precomputed", entities: null, config: null, selected: "21", snapshot: null,
         loaded: false, error: null, videoReady: false, step: "weight", layer: "evidence", guide: -1, previous: null, onlyChanged: false },
       griidc: { frame: 0, start: 0, end: 14, showBoxes: true, highlightTrack: null, scene: null, counts: null, tracks: null,
@@ -443,7 +443,7 @@
       const interval = accepted ? predictionInterval(estimate, q, s.level) : null;
       return {
         id: row.id, imageId, label: shortSample(imageId) + " · " + human(row.meta.species), species: row.meta.species,
-        actual, estimate, accepted, interval,
+        fishId: String(row.entityId).split(":").pop(), actual, estimate, accepted, interval,
         within: !!interval && interval.lower <= actual && actual <= interval.upper,
         fits: !!interval && interval.lower >= estimate - s.tolerance && interval.upper <= estimate + s.tolerance
       };
@@ -467,30 +467,41 @@
     const points = weightPoints().filter(p => !s.species || p.species === s.species);
     const visible = s.onlyChanged ? points.filter(p => s.changed.has(p.id)) : points;
     const brushed = s.brush ? new Set(s.brush) : null;
-    const displayed = visible.filter(p => !brushed || brushed.has(p.id));
+    const paired = s.weightChart === "paired";
+    const displayed = visible.filter(p => (!paired || p.imageId === s.sampleId) && (!brushed || brushed.has(p.id)));
     const eligible = displayed.filter(p => p.interval);
     const covered = eligible.filter(p => p.within).length, usable = eligible.filter(p => p.fits).length;
     const selection = s.selected || predStats(fdweEvalRows()).preds[0]?.id;
-    paintChart("Weighed vs. estimated", `${displayed.length} matched pairs · ${s.gallery?.length || 1} source images`, "",
-      `<div class="chartLegend"><span><i style="color:#126c78">●</i>Covered</span><span><i style="color:#9b4826">○</i>Outside interval</span><span><i style="color:#798e99">○</i>Quality gate rejected</span></div>
-        <div class="chartButtons"><span class="chartHint" id="weightPlotHint"></span>
+    const summary = paired
+      ? `${displayed.length} matched pairs · ${shortSample(s.sampleId)}`
+      : `${displayed.length} matched pairs · ${s.gallery?.length || 1} source images`;
+    const legend = paired
+      ? '<span><i class="chartMeasured">■</i>Scale reading</span><span><i class="chartEstimate">■</i>Estimate</span><span><i class="chartWarning">┆</i>Prediction interval</span><span><i class="chartWarning">×</i>Estimate rejected</span>'
+      : '<span><i class="chartMeasured">●</i>Covered</span><span><i class="chartWarning">○</i>Outside interval</span><span><i>○</i>Quality gate rejected</span>';
+    const views = `<div class="plotModes weightChartModes" role="group" aria-label="Weight chart view">
+        <button class="miniBtn" data-weight-chart="paired" aria-pressed="${paired}">By fish</button>
+        <button class="miniBtn" data-weight-chart="scatter" aria-pressed="${!paired}">Across images</button></div>`;
+    paintChart(paired ? "Weighed and estimated by fish" : "Weighed vs. estimated", summary,
+      paired ? charts.weightPairs(displayed, selection) : "",
+      `<div class="chartLegend">${legend}</div>
+        <div class="chartButtons"><span class="chartHint" id="weightPlotHint">${paired ? "Select a pair to inspect the fish." : ""}</span>
         ${brushed ? '<button class="miniBtn" data-weight-action="clear-group">Clear group</button>' : ""}
         ${s.reason ? `<button class="miniBtn ${s.onlyChanged ? "on" : ""}" data-weight-action="toggle-changed" aria-pressed="${s.onlyChanged}">Only changed (${points.filter(p => s.changed.has(p.id)).length})</button>` : ""}</div>`,
-      `<div class="plotModes" role="group" aria-label="Scatter plot drag mode">
+      views + (paired ? "" : `<div class="plotModes" role="group" aria-label="Scatter plot drag mode">
         <button class="miniBtn" data-plot-mode="zoom">Zoom area</button>
         <button class="miniBtn" data-plot-mode="pan">Pan</button>
         <button class="miniBtn" data-plot-mode="group">Select group</button></div>
       <div class="plotMagnification" role="group" aria-label="Scatter plot zoom">
         <button class="miniBtn" data-plot-zoom="in" aria-label="Zoom in">+</button>
         <button class="miniBtn" data-plot-zoom="out" aria-label="Zoom out">−</button>
-        <button class="miniBtn" data-plot-zoom="reset">Reset view</button></div>`);
+        <button class="miniBtn" data-plot-zoom="reset">Reset view</button></div>`));
     const hints = {
       group: "Click a point to inspect a fish, or drag a box to select a group.",
       zoom: "Drag a box around the area to magnify.",
       pan: "Drag to move around the zoomed view. Click a point to inspect a fish."
     };
     let controlsState;
-    weightPlotControls = charts.mountWeightScatter($("#chartSurface"), visible, {
+    weightPlotControls = paired ? null : charts.mountWeightScatter($("#chartSurface"), visible, {
       selected: selection, brushed, viewState: s.plot,
       onGroup: ids => { s.brush = new Set(ids); renderWeightWorkspace(); },
       onView: atHome => {
@@ -526,7 +537,7 @@
       pairedPoint?.interval ? "The reference weight is outside the current interval." :
       candidate.meta?.matched ? "This candidate has a reference match. Coverage uses correctly classified pairs." : "This candidate has no one-to-one weight reference.";
     paintVerify(`
-      <div class="resultHeader"><div><div class="resultName">Target ${pct(s.level)} · gallery evaluation</div>
+      <div class="resultHeader"><div><div class="resultName">Target ${pct(s.level)} · ${paired ? "current image" : "gallery evaluation"}</div>
         <div class="resultNumber">${eligible.length ? covered + "/" + eligible.length : "—"}</div></div>
         <button class="miniBtn" data-open="mainWhy" data-focus="why">Why?</button></div>
       <p class="statusText">${eligible.length ? `References covered · ${pct(covered / eligible.length)} observed` : "Coverage needs accepted, paired intervals."}</p>
@@ -537,7 +548,7 @@
         <p>${esc(evidenceNote)}${pairedPoint?.interval ? (pairedPoint.fits ? " Its interval fits the tolerance." : " Its interval exceeds the tolerance.") : ""}</p>
         ${candidate?.evidenceSource === "regression" ? "<p>The camera crop feeds a fish-image feature model and a ridge regression on log kilograms. Exponentiating the head output and multiplying by 1,000 gives grams.</p>" : ""}
         <code class="equation">error = |ln(predicted / weighed)|<br>interval = estimate × [exp(−q), exp(q)]${q != null ? ` · q = ${num(q, 3)}` : ""}</code>
-        <p class="hint">${esc(developmentNote)} Coverage is shown for the selected gallery pairs, with no guarantee for a filtered species.</p>
+        <p class="hint">${esc(developmentNote)} Observed coverage applies to the displayed pairs.</p>
         ${candidate?.evidenceSource === "regression" ? `<div class="measureChain">${gateChecks.map(([label, key, rule, digits]) =>
           `<div class="metricRow"><span>${label}</span><b>${facts[key] >= policy[rule] ? "✓" : "×"} ${num(facts[key], digits)} / ≥ ${num(policy[rule], digits)}</b></div>`).join("")}</div>` : ""}
       </details>
@@ -804,7 +815,7 @@
     const active = { id: e.objectId, baseline: e.lengthMm, baselineWeight: e.weightG, length: tl.effectiveValue, weight: w.effectiveValue };
     const formula = `W = ${e.formula.a} × (TL / 10)^${e.formula.b}`;
     paintChart("Length–weight relationship", `${model.commonName} · ${e.range.minMm}–${e.range.maxMm} mm`, charts.lengthWeight(model, active, records),
-      '<div class="chartLegend"><span><i style="color:#126c78">■</i>Supported length range</span><span>○ Other estimates or baseline</span><span><i style="color:#9b4826">┆</i>Length with no valid weight</span></div>' +
+      '<div class="chartLegend"><span><i class="chartAccent">■</i>Supported length range</span><span>○ Other estimates or baseline</span><span><i class="chartWarning">┆</i>Length with no valid weight</span></div>' +
       '<div class="chartButtons"><button class="miniBtn" data-layer="original">Original video</button><button class="miniBtn" data-layer="evidence">Measurement frame boxes</button></div>');
     $$("[data-layer]").forEach(b => {
       b.classList.toggle("on", b.dataset.layer === s.layer);
@@ -872,7 +883,7 @@
   ];
   function renderGuide() {
     const { guide } = state.scenes.fishvis;
-    $("#fvGuideStart").textContent = guide < 0 ? "Start" : "Exit";
+    $("#fvGuideStart").textContent = guide < 0 ? "Start challenge" : "Exit challenge";
     $("#fvGuidePrompt").textContent = guide < 0 ? "What would make this fish’s estimate unusable?" : challenge[guide];
     $("#fvGuideNav").hidden = guide < 0;
     $("#fvGuideProgress").textContent = `${guide + 1} of ${challenge.length}`;
@@ -1203,7 +1214,7 @@
     const body = $("#ledgerDrawerBody");
     if (!body) return;
     if (!rec) {
-      body.innerHTML = `<div class="drawerEmpty"><b style="color:#334155">Row inspector</b><br />Click a ledger row to inspect its dependency chain, contract checks and full engineering metadata.</div>`;
+      body.innerHTML = '<div class="drawerEmpty"><b>Row inspector</b><br />Select a row to see its evidence, checks and metadata.</div>';
       return;
     }
     const checks = normalizeChecks(rec.checks);
@@ -1355,6 +1366,8 @@
       b.setAttribute("aria-pressed", b.dataset.tab === tab);
     });
     $$(".stageView").forEach(p => p.classList.toggle("on", p.id === "stage-" + tab));
+    if (tab === "fdwe") $("#canvasStage").before($("#workChart"));
+    else $("#legend").after($("#workChart"));
     $$(".toolSet").forEach(p => p.classList.toggle("on", p.id === "tools-" + tab));
     $$(".ctrlView").forEach(p => p.classList.toggle("on", p.id === "ctrl-" + tab));
     ["#workspaceDataset", "#workspaceHeading", "#workspaceDescription", "#mediaLabel", "#verifyLabel"].forEach((selector, i) => {
@@ -1393,7 +1406,7 @@
     s.mode = "precomputed";
     if (tab === "fdwe" && state.fdweIndex) {
       Object.assign(s, { policy: "fdwe_baseline", selected: null, species: "", level: 0.9, tolerance: 50, brush: null,
-        plot: { mode: "group", viewport: null }, changed: new Set(), onlyChanged: false, reason: "", previous: null, ruleOrigin: null });
+        plot: { mode: "group", viewport: null }, weightChart: "paired", changed: new Set(), onlyChanged: false, reason: "", previous: null, ruleOrigin: null });
       $("#fdweSpecies").value = "";
       resetDevelopmentGate();
       buildGallery();
@@ -1513,7 +1526,14 @@
     $("#chartTools").onclick = event => {
       const button = event.target.closest("button");
       if (!button || state.tab !== "fdwe") return;
-      if (button.dataset.plotMode) weightPlotControls.setMode(button.dataset.plotMode);
+      if (button.dataset.weightChart) {
+        const mode = button.dataset.weightChart;
+        if (state.scenes.fdwe.weightChart === mode) return;
+        state.scenes.fdwe.weightChart = mode;
+        renderWeightWorkspace();
+        $(`[data-weight-chart="${mode}"]`).focus({ preventScroll: true });
+      } else if (!weightPlotControls) return;
+      else if (button.dataset.plotMode) weightPlotControls.setMode(button.dataset.plotMode);
       else if (button.dataset.plotZoom === "reset") weightPlotControls.reset();
       else weightPlotControls.zoom(button.dataset.plotZoom === "in" ? 0.65 : 1 / 0.65);
     };

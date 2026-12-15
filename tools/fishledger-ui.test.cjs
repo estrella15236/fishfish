@@ -509,9 +509,22 @@ async function setFilters(page, f) {
     await page.waitForTimeout(600);
     check("X_rapid_switch", true, { tabs: rapid, errors: errors.length }, errors.length === 0);
 
-    section("FDWE scatter · zoom, pan, and group selection");
+    section("FDWE chart views and scatter gestures");
     await openTab(page, "fdwe");
     await page.click("#resetTask");
+    const pairs = page.locator('#fdwePairs [data-chart-action="weight"]');
+    await pairs.first().waitFor();
+    const pairsMatch = await pairs.evaluateAll(marks => {
+      const state = window.__fishledger.state.scenes.fdwe;
+      return marks.every(mark => state.candidateRows.get(mark.dataset.chartId)?.imageId === state.sampleId);
+    });
+    const lastPair = pairs.last();
+    const pairId = await lastPair.getAttribute("data-chart-id");
+    await lastPair.press("Enter");
+    await page.waitForFunction(id => window.__fishledger.state.scenes.fdwe.selected === id, pairId);
+    check("Z00_paired_default", "current-image data, keyboard selection and visible selected pair",
+      { pairsMatch, pairId }, pairsMatch && await lastPair.getAttribute("aria-pressed") === "true");
+    await page.click('[data-weight-chart="scatter"]');
     await page.waitForFunction(() => window.__fishledger.state.scenes.fdwe.gallery?.length &&
       !!document.querySelector("#fdwePlot"));
     const plotArea = page.locator("#fdwePlot .scatterHitArea");
@@ -561,6 +574,7 @@ async function setFilters(page, f) {
       const touchPage = await touchContext.newPage();
       touchPage.on("pageerror", e => errors.push(e.message));
       await touchPage.goto(base + "index.html#fdwe");
+      await touchPage.locator('[data-weight-chart="scatter"]').tap();
       await touchPage.waitForFunction(() => window.__fishledger?.state.scenes.fdwe.gallery?.length &&
         !!document.querySelector("#fdwePlot"));
       await touchPage.locator('[data-plot-mode="zoom"]').tap();
