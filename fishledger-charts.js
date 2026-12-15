@@ -68,6 +68,16 @@
     return `<svg id="fdwePairs" viewBox="0 0 478 175" aria-label="Scale readings and model estimates by fish">
       ${grid}${text(17, 13, "g")}${comparison}</svg>`;
   }
+  const scatterMarks = {
+    covered: { label: "Covered", color: "measured", shape: '<circle r="4.5" fill="currentColor"/>' },
+    outside: { label: "Outside interval", color: "warning", shape: '<circle r="4.5" fill="var(--card)" stroke="currentColor" stroke-width="2"/>' },
+    rejected: { label: "Quality gate rejected", color: "neutral", shape: '<path d="M-4,-4 L4,4 M-4,4 L4,-4" stroke="currentColor" stroke-width="2"/>' },
+    unavailable: { label: "No prediction interval", color: "estimate", shape: '<rect x="-4" y="-4" width="8" height="8" fill="var(--card)" stroke="currentColor" stroke-width="2"/>' }
+  };
+  function weightScatterLegend() {
+    return Object.values(scatterMarks).map(mark =>
+      `<span><svg class="scatterLegendMark" viewBox="-8 -8 16 16" aria-hidden="true" style="color:var(--chart-${mark.color})">${mark.shape}</svg>${mark.label}</span>`).join("");
+  }
   function drawWeightScatter(rows, selected, brushed, view) {
     const x = scale(...view.x, L, R), y = scale(...view.y, B, T);
     const low = Math.max(view.x[0], view.y[0]), high = Math.min(view.x[1], view.y[1]);
@@ -77,19 +87,24 @@
     const marks = rows.map(r => {
       if (r.actual < view.x[0] || r.actual > view.x[1]) return "";
       const px = x(r.actual), py = y(r.estimate);
-      const color = !r.accepted ? "var(--chart-neutral)" : !r.interval ? "var(--chart-estimate)" :
-        r.within ? "var(--chart-measured)" : "var(--chart-warning)";
+      const status = !r.accepted ? "rejected" : !r.interval ? "unavailable" : r.within ? "covered" : "outside";
+      const mark = scatterMarks[status];
+      const color = `var(--chart-${mark.color})`;
       const focused = r.id === selected;
       const faded = brushed && !brushed.has(r.id);
       const bar = r.accepted && r.interval ? line(px, y(r.interval.lower), px, y(r.interval.upper),
         `stroke="${color}" opacity=".43" stroke-width="${focused ? 3 : 1.5}" pointer-events="none"`) : "";
       if (r.estimate < view.y[0] || r.estimate > view.y[1]) return bar;
       points.push({ r, x: px, y: py });
-      const label = `${r.label}, ${number(r.actual, 1)} g weighed, ${number(r.estimate, 1)} g ${r.accepted ? "estimated" : "candidate rejected"}`;
+      const label = `${r.label}, ${number(r.actual, 1)} g weighed, ${number(r.estimate, 1)} g estimated, ${mark.label}`;
       return `<g opacity="${faded ? 0.25 : 1}">
         ${bar}
-        ${focused ? `<circle cx="${px}" cy="${py}" r="8" fill="none" stroke="var(--ink)" stroke-width="2" pointer-events="none" />` : ""}
-        <circle ${pointAttrs("weight", r.id, label)} cx="${px}" cy="${py}" r="4.5" stroke="${color}" stroke-width="2" fill="${r.accepted && r.within ? color : "var(--card)"}">${title(label)}</circle>
+        <g ${pointAttrs("weight", r.id, label)} data-interval-status="${status}" aria-pressed="${focused}" transform="translate(${px} ${py})" style="color:${color}">
+          ${title(label)}
+          <circle r="8" fill="transparent" stroke="none" />
+          <g pointer-events="none">${mark.shape}</g>
+          <circle class="scatterFocus" r="8" fill="none" stroke="var(--ink)" stroke-width="2" pointer-events="none" />
+        </g>
       </g>`;
     }).join("");
     return { markup: raw + `<g clip-path="url(#fdwePlotClip)">${marks}</g>`, points };
@@ -277,5 +292,5 @@
     return `<svg class="gatePlot" viewBox="0 0 246 133" aria-label="Quality versus coverage plot">
       ${grid}${text(36, 10, "K/A")}${text(130, 128, "K/N", 'text-anchor="middle"')}${dots}</svg>`;
   }
-  window.FishLedgerCharts = { weightPairs, mountWeightScatter, lengthWeight, countTimeline, qualityTradeoff };
+  window.FishLedgerCharts = { weightPairs, weightScatterLegend, mountWeightScatter, lengthWeight, countTimeline, qualityTradeoff };
 })();

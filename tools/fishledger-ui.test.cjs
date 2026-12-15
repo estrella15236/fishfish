@@ -519,6 +519,18 @@ async function setFilters(page, f) {
       return marks.every(mark => state.candidateRows.get(mark.dataset.chartId)?.imageId === state.sampleId);
     });
     const lastPair = pairs.last();
+    await page.waitForFunction(() => !document.querySelector("#fdweLevel").disabled);
+    await setPolicy(page, "fdwe_strict");
+    check("FDWE_empty_matched_intervals", "enabled target with no accepted pairs in this image",
+      await page.locator("#fdweCoverageHint").innerText(),
+      await page.locator("#fdweLevel").isEnabled() &&
+      /No accepted, matched estimates/.test(await page.locator("#fdweCoverageHint").innerText()));
+    await setPolicy(page, "fdwe_baseline");
+    await page.click('[data-level="0.95"]');
+    check("FDWE_target_and_observed_coverage", "95% target with observed coverage for accepted pairs",
+      await page.locator("#verifyBody").innerText(),
+      await page.locator("#fdweLevel").inputValue() === "0.95" &&
+      /observed in the displayed pairs/.test(await page.locator("#verifyBody").innerText()));
     const pairId = await lastPair.getAttribute("data-chart-id");
     await lastPair.press("Enter");
     await page.waitForFunction(id => window.__fishledger.state.scenes.fdwe.selected === id, pairId);
@@ -531,6 +543,15 @@ async function setFilters(page, f) {
     const plotMarks = page.locator('#fdwePlot [data-chart-action="weight"]');
     const originalCount = await plotMarks.count();
     const originalSummary = await page.locator("#chartSummary").innerText();
+    await setPolicy(page, "fdwe_strict");
+    const rejected = page.locator('#fdwePlot [data-interval-status="rejected"]').first();
+    const rejectedLabel = await rejected.getAttribute("aria-label");
+    check("FDWE_scatter_rejected_shape", "20 pairs from 12 images with a named rejection marker",
+      { originalCount, originalSummary, rejectedLabel }, originalCount === 20 &&
+      /12 source images/.test(originalSummary) && /Quality gate rejected/.test(rejectedLabel) &&
+      await rejected.locator("path").count() === 1);
+    await setPolicy(page, "fdwe_baseline");
+    await page.click('[data-level="0.90"]');
     async function dragPlot(from, to) {
       const box = await plotArea.boundingBox();
       await page.mouse.move(box.x + box.width * from[0], box.y + box.height * from[1]);
@@ -573,6 +594,25 @@ async function setFilters(page, f) {
     try {
       const touchPage = await touchContext.newPage();
       touchPage.on("pageerror", e => errors.push(e.message));
+      await touchPage.goto(base + "index.html");
+      const jump = touchPage.locator("#fvScaleJump");
+      const off = touchPage.locator('#scaleToggle [data-scale="off"]');
+      await touchPage.waitForFunction(() => /270\.7 g/.test(document.querySelector("#verifyBody").textContent));
+      const jumpBox = await jump.boundingBox();
+      await jump.press("Enter");
+      const focusedOff = await off.evaluate(el => document.activeElement === el);
+      await off.press("Enter");
+      const scaleFeedback = await touchPage.locator("#fvScaleStatus").innerText();
+      const feedbackBox = await touchPage.locator("#fvScaleStatus").boundingBox();
+      const unavailable = /Unavailable/.test(await touchPage.locator("#verifyBody").innerText());
+      const disabledWeight = await touchPage.locator("#fvCascade .nodeCount").last().innerText();
+      await touchPage.click("#resetTask");
+      await touchPage.waitForFunction(() => /270\.7 g/.test(document.querySelector("#verifyBody").textContent));
+      check("FishVIS_mobile_scale", "first-screen entry, focused control, visible status, and baseline reset",
+        { jumpBox, feedbackBox, scaleFeedback, disabledWeight },
+        jumpBox.y + jumpBox.height < 844 && focusedOff && feedbackBox.y >= 0 &&
+        feedbackBox.y + feedbackBox.height < 844 && /Detections \(13\/13\) and pixel lengths \(13\/13\)/.test(scaleFeedback) &&
+        unavailable && disabledWeight === "0/13" && await touchPage.locator("#fvCascade .nodeCount").last().innerText() === "8/13");
       await touchPage.goto(base + "index.html#fdwe");
       await touchPage.locator('[data-weight-chart="scatter"]').tap();
       await touchPage.waitForFunction(() => window.__fishledger?.state.scenes.fdwe.gallery?.length &&

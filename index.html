@@ -357,6 +357,7 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
       <p class="datasetLabel" id="workspaceDataset">FishVIS · Fixed-view video</p>
       <h1 id="workspaceHeading">Can you trust this weight?</h1>
       <p id="workspaceDescription">Switch off the physical scale to see which measurements still hold.</p>
+      <button class="btn" id="fvScaleJump" type="button">Go to physical scale controls</button>
     </div>
     <div class="workspaceActions">
       <span id="modeBadge" class="modeBadge">Precomputed replay</span>
@@ -444,8 +445,9 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
         <label class="field">Fish group<select id="fdweSpecies"><option value="">All species</option></select></label>
         <div class="sliderField">
           <label for="fdweLevel">Target coverage <output id="fdweLevelValue">0.90</output></label>
-          <input type="range" id="fdweLevel" min="0.80" max="0.99" step="0.01" value="0.90" disabled />
-          <div class="rangeTicks"><span>0.80</span><button class="axisTick" data-level="0.90">0.90</button><button class="axisTick" data-level="0.95">0.95</button><span>0.99</span></div>
+          <input type="range" id="fdweLevel" min="0.80" max="0.99" step="0.01" value="0.90" aria-describedby="fdweCoverageHint" disabled />
+          <div class="rangeTicks"><span>0.80</span><button class="axisTick" data-level="0.90" disabled>0.90</button><button class="axisTick" data-level="0.95" disabled>0.95</button><span>0.99</span></div>
+          <p class="hint" id="fdweCoverageHint" role="status">Loading calibration evidence…</p>
         </div>
         <div class="sliderField">
           <label for="fdweTolerance">Weight tolerance <output id="fdweToleranceValue">±50 g</output></label>
@@ -505,10 +507,11 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
         <label class="field">Selected fish<select id="fvFish"></select></label>
         <div class="switchCard">
           <div><b>Physical scale</b><div class="hint">Fixed-view calibration</div></div>
-          <div class="switch" id="scaleToggle" role="group" aria-label="Physical scale calibration">
+          <div class="switch" id="scaleToggle" role="group" aria-label="Physical scale calibration" aria-describedby="fvScaleStatus">
             <button data-scale="on" class="on">On</button>
             <button data-scale="off">Off</button>
           </div>
+          <p class="hint" id="fvScaleStatus" role="status"></p>
         </div>
         <div class="sliderField">
           <label for="fvOffset">Scale what if? <output id="fvOffsetValue">0%</output></label>

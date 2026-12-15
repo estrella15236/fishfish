@@ -407,12 +407,12 @@
   function loadFdweDevelopment() {
     const s = state.scenes.fdwe;
     if (s.devJob) return;
+    s.devError = null;
     s.devJob = loadJSON("validation/fishledger/fdwe-observations-val.json").then(cache => {
       s.dev = cache;
       const rows = C.evaluateContracts(cache.observations, "fdwe_baseline").observations;
       s.scores = rows.filter(o => paired(o) && o.status === "accepted" && o.effectiveValue > 0)
         .map(o => Math.abs(Math.log(o.effectiveValue / o.meta.trueW))).sort((a, b) => a - b);
-      $("#fdweLevel").disabled = !s.scores.length;
       $("#fdweCustomResult").textContent = "";
       if (state.tab === "fdwe") renderWeightWorkspace();
       if ($("#fdweCustomPanel").open) renderDevelopmentGate();
@@ -422,6 +422,7 @@
       $("#fdweCustomResult").textContent = "Development cache unavailable. Reopen to retry.";
       if (state.tab === "fdwe") renderWeightWorkspace();
     });
+    if (state.tab === "fdwe") renderWeightWorkspace();
   }
   function buildGallery() {
     const s = state.scenes.fdwe;
@@ -459,25 +460,42 @@
   function renderWeightWorkspace() {
     const s = state.scenes.fdwe;
     if (!s.snapshot) return;
-    $("#fdweLevel").value = String(s.level);
+    const level = $("#fdweLevel");
+    const maxLevel = Math.min(0.99, Math.floor(100 * s.scores.length / (s.scores.length + 1)) / 100);
+    const calibrationAvailable = maxLevel >= Number(level.min);
+    level.disabled = !calibrationAvailable;
+    level.max = calibrationAvailable ? String(maxLevel) : "0.99";
+    if (calibrationAvailable) s.level = Math.min(s.level, maxLevel);
+    level.value = String(s.level);
     $("#fdweLevelValue").textContent = num(s.level, 2);
     $("#fdweTolerance").value = String(s.tolerance);
     $("#fdweToleranceValue").textContent = `±${s.tolerance} g`;
-    $$("[data-level]").forEach(b => { b.disabled = !s.scores.length; });
+    $$("[data-level]").forEach(b => { b.disabled = !calibrationAvailable || Number(b.dataset.level) > maxLevel; });
     const points = weightPoints().filter(p => !s.species || p.species === s.species);
     const visible = s.onlyChanged ? points.filter(p => s.changed.has(p.id)) : points;
     const brushed = s.brush ? new Set(s.brush) : null;
     const paired = s.weightChart === "paired";
     const displayed = visible.filter(p => (!paired || p.imageId === s.sampleId) && (!brushed || brushed.has(p.id)));
     const eligible = displayed.filter(p => p.interval);
-    const covered = eligible.filter(p => p.within).length, usable = eligible.filter(p => p.fits).length;
+    const covered = eligible.filter(p => p.within).length;
+    const usable = eligible.filter(p => p.fits).length;
+    const accepted = displayed.filter(p => p.accepted).length;
+    const calibrationMessage = s.devError ? "Calibration evidence could not load. Reopen this view to retry." :
+      s.dev ? "No usable calibration evidence for the available targets." : "Loading calibration evidence…";
+    const observedMessage = !calibrationAvailable ? calibrationMessage : eligible.length ?
+      `${pct(covered / eligible.length)} observed in the displayed pairs.` :
+      paired ? "No accepted, matched estimates with intervals in this image. Choose a different sample or quality gate." :
+      "No accepted, matched estimates with intervals in this view. Adjust the filters or quality gate.";
+    const coverageHint = $("#fdweCoverageHint");
+    const hintText = calibrationAvailable && eligible.length ? "Sets how wide the prediction intervals are." : observedMessage;
+    if (coverageHint.textContent !== hintText) coverageHint.textContent = hintText;
     const selection = s.selected || predStats(fdweEvalRows()).preds[0]?.id;
     const summary = paired
       ? `${displayed.length} matched pairs · ${shortSample(s.sampleId)}`
       : `${displayed.length} matched pairs · ${s.gallery?.length || 1} source images`;
     const legend = paired
       ? '<span><i class="chartMeasured">■</i>Scale reading</span><span><i class="chartEstimate">■</i>Estimate</span><span><i class="chartWarning">┆</i>Prediction interval</span><span><i class="chartWarning">×</i>Estimate rejected</span>'
-      : '<span><i class="chartMeasured">●</i>Covered</span><span><i class="chartWarning">○</i>Outside interval</span><span><i>○</i>Quality gate rejected</span>';
+      : charts.weightScatterLegend();
     const views = `<div class="plotModes weightChartModes" role="group" aria-label="Weight chart view">
         <button class="miniBtn" data-weight-chart="paired" aria-pressed="${paired}">By fish</button>
         <button class="miniBtn" data-weight-chart="scatter" aria-pressed="${!paired}">Across images</button></div>`;
@@ -535,13 +553,15 @@
       candidate.status !== "accepted" ? `Rejected by the quality gate: ${reasonText(candidate)}.` :
       pairedPoint?.within ? "The reference weight is inside the current interval." :
       pairedPoint?.interval ? "The reference weight is outside the current interval." :
+      pairedPoint ? "This matched estimate has no prediction interval." :
       candidate.meta?.matched ? "This candidate has a reference match. Coverage uses correctly classified pairs." : "This candidate has no one-to-one weight reference.";
     paintVerify(`
-      <div class="resultHeader"><div><div class="resultName">Target ${pct(s.level)} · ${paired ? "current image" : "gallery evaluation"}</div>
+      <div class="resultHeader"><div><div class="resultName">Observed coverage · ${paired ? "current image" : "gallery evaluation"}</div>
         <div class="resultNumber">${eligible.length ? covered + "/" + eligible.length : "—"}</div></div>
         <button class="miniBtn" data-open="mainWhy" data-focus="why">Why?</button></div>
-      <p class="statusText">${eligible.length ? `References covered · ${pct(covered / eligible.length)} observed` : "Coverage needs accepted, paired intervals."}</p>
-      <dl class="resultGrid"><div><dt>Intervals within ±${s.tolerance} g</dt><dd>${eligible.length ? usable + "/" + eligible.length : "—"}</dd></div>
+      <p class="${eligible.length ? "statusText" : "hint"}">${observedMessage}</p>
+      <dl class="resultGrid"><div><dt>Accepted matched estimates</dt><dd>${accepted}/${displayed.length}</dd></div>
+        <div><dt>Intervals within ±${s.tolerance} g</dt><dd>${eligible.length ? usable + "/" + eligible.length : "—"}</dd></div>
         <div><dt>${candidate?.evidenceSource === "measured" ? "Selected scale reading" : "Selected estimate"}</dt><dd>${weightText(candidate?.effectiveValue)}</dd></div>
         <div><dt>Selected interval</dt><dd>${limits}</dd></div><div><dt>Pair reference</dt><dd>${weightText(candidate?.referenceValue ?? candidate?.meta?.trueW)}</dd></div></dl>
       <details id="mainWhy"><summary>How was it calculated?</summary>
@@ -711,6 +731,11 @@
     const tl = acc(o => o.evidenceSource === "regression" && o.observationType === "length");
     const lwr = acc(o => o.evidenceSource === "LWR");
     const total = s.entities.entities.length;
+    const status = $("#fvScaleStatus");
+    const feedback = s.scale === "off"
+      ? `Without scale, total length and weight are unavailable. Detections (${det}/${total}) and pixel lengths (${px}/${total}) remain available.`
+      : `Scale on. Total lengths ${tl}/${total}. Weight estimates ${lwr}/${total}.`;
+    if (status.textContent !== feedback) status.textContent = feedback;
     el.innerHTML = [["Detections", det], ["Pixel lengths", px], ["Total lengths", tl], ["Weight estimates", lwr]]
       .map(([label, count]) => `<div class="node ${count ? "valid" : "revoked"}"><span>${label}</span><strong class="nodeCount">${count}/${total}</strong></div>`).join("");
   }
@@ -1492,6 +1517,12 @@
     }
   }
   function bind() {
+    $("#fvScaleJump").onclick = () => {
+      const scale = state.scenes.fishvis.scale === "off" ? "on" : "off";
+      const control = $(`#scaleToggle [data-scale="${scale}"]`);
+      $("#scaleToggle").scrollIntoView({ block: "center" });
+      control.focus({ preventScroll: true });
+    };
     $$("#tabs button").forEach(b => b.onclick = () => navigateTo(b.dataset.tab));
     const handleHash = () => {
       if (location.hash === "#ledger") showLedger();
@@ -1564,7 +1595,8 @@
       } else if (b.dataset.whatIf) {
         $("#explore").scrollIntoView({ block: "nearest" });
         const control = document.getElementById(b.dataset.whatIf);
-        (control.disabled ? $("#scaleToggle button[data-scale=on]") : control).focus();
+        const fallback = control.id === "fdweLevel" ? $("#fdwePolicyButtons .on") : $("#scaleToggle button[data-scale=on]");
+        (control.disabled ? fallback : control).focus();
       } else if (b.dataset.audit) {
         focusLedgerRecord(b.dataset.audit, b.dataset.record);
         if (location.hash !== "#ledger") history.pushState(null, "", "#ledger");

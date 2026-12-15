@@ -69,6 +69,8 @@ body { font: 14px/1.5 "Segoe UI", system-ui, sans-serif; min-width: 0; }
 .workspaceTitle h1 { font: 400 clamp(38px, 4.9vw, 75px)/.99 var(--display-font); letter-spacing: -.055em; margin: 5px 0 12px; }
 .datasetLabel { margin: 0; font-size: 13px; font-weight: 650; color: var(--accent); }
 #workspaceDescription { margin: 0; color: var(--muted); max-width: 62ch; font-size: clamp(14px, 1.3vw, 17px); }
+#fvScaleJump { display: none; }
+#fvScaleStatus { grid-column: 1 / -1; margin: 0; }
 .workspaceActions { display: flex; gap: 7px; align-items: center; white-space: nowrap; }
 .modeBadge { border-left: 2px solid var(--accent); padding: 1px 8px; color: var(--muted); font-size: 12px; }
 .appGrid {
@@ -133,6 +135,9 @@ body[data-task="fdwe"] #workChart { border-top: 0; border-bottom: 1px solid var(
 .chartPoint:hover .pairHit { fill: #abe4df16; }
 .chartPoint[aria-pressed="true"] .pairHit { fill: #abe4df20; stroke: var(--line2); }
 .chartPoint:focus-visible .pairHit { stroke: var(--accent); stroke-width: 2px; }
+.scatterFocus { opacity: 0; }
+.chartPoint:focus-visible .scatterFocus, .chartPoint[aria-pressed="true"] .scatterFocus { opacity: 1; }
+#chartActions .scatterLegendMark { width: 15px; height: 15px; display: inline-block; vertical-align: middle; margin-right: 2px; }
 .chartPoint text, .pairInterval { pointer-events: none; }
 .pairInterval { stroke: var(--chart-warning); stroke-width: 1.65px; }
 .chartPoint [data-rejected] { fill: var(--chart-warning); font-weight: 700; }
@@ -241,6 +246,8 @@ table.ledgerTable tr.row.flash { background: #504437; }
   .seg { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 900px) {
+  body[data-task="fishvis"] #fvScaleJump { display: inline-flex; margin-top: 10px; }
+  #scaleToggle { scroll-margin-block: 90px 85px; }
   .topbar { height: auto; padding: 6px 12px; column-gap: 8px; row-gap: 5px; flex-wrap: wrap; }
   .scenePills { order: 3; flex: 0 0 100%; max-width: none; }
   .topActions { margin-left: auto; }
