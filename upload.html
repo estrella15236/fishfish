@@ -5,151 +5,243 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="data:," />
   <title>FishLedger · Upload analysis workbench</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./fishledger-workspace.css" />
   <style>
-    body { font-family: 'Inter', sans-serif; background: #f1f5f7; color: #152630; }
-    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
-    .canvas-stage-bg { background-color: #f1f5f9; background-image: linear-gradient(to right, rgba(148,163,184,.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,.16) 1px, transparent 1px); background-size: 24px 24px; }
+    .uploadPage { --deep:var(--dark); --edge:var(--line2); --accent-dark:var(--on-accent); --measured:var(--chart-measured); --warning:var(--chart-warning); --danger:#ed9b91; }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; scroll-behavior: smooth; }
+    body { margin:0; min-height:100vh; display:flex; flex-direction:column; background:var(--bg); color:var(--ink); font:14px/1.5 "Segoe UI",system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+    button,a,select,input { color:inherit; font:inherit; }
+    button { cursor:pointer; }
+    button:disabled { opacity:.4; cursor:not-allowed; }
+    a { color:var(--accent); text-decoration-thickness:1px; text-underline-offset:3px; }
+    :focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+    [hidden], .hidden { display:none !important; }
+    .canvas-stage-bg { background-color:var(--deep); background-image:linear-gradient(to right,rgba(135,205,236,.06) 1px,transparent 1px),linear-gradient(to bottom,rgba(135,205,236,.06) 1px,transparent 1px); background-size:28px 28px; }
     #upload-canvas { max-height: 64vh; width: 100%; object-fit: contain; }
-    input[type=range] { accent-color: #126c78; }
+    input[type=range],input[type=checkbox] { accent-color:var(--accent); }
+    .uploadPage .topbar { position:sticky; top:0; z-index:30; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px 24px; min-height:68px; padding:9px max(clamp(14px,3.4vw,56px),calc((100% - 1510px)/2)); background:var(--deep); border-bottom:1px solid var(--line); }
+    .brandLink { display:flex; align-items:center; gap:11px; color:var(--ink); text-decoration:none; }
+    .brandName { font:700 22px/1.05 Georgia,"Times New Roman",serif;letter-spacing:-.04em; }
+    .brandSub { display:block;margin-top:3px;color:var(--muted);font-size:.8125rem; }
+    .topLinks { display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px; }
+    .pageLink,.button { display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:6px 11px;border:1px solid var(--edge);border-radius:4px;background:var(--panel);color:var(--ink);font-size:.8125rem;font-weight:600;text-decoration:none; }
+    .pageLink:hover,.button:hover { background:#294958; }
+    .pageLink.active,.button.primary { background:var(--accent);border-color:var(--accent);color:var(--accent-dark); }
+    .pageLink.quiet { border-color:transparent;background:transparent;color:var(--muted); }
+    .status { max-width:min(100%,470px);overflow-wrap:anywhere;padding:5px 8px;border-left:2px solid var(--accent);color:var(--muted);font-size:.8125rem; }
+    .uploadHeading { grid-column:1 / -1;display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:12px; }
+    .uploadHeading h1 { margin:0;font:400 clamp(34px,4vw,60px)/1.06 var(--display-font);letter-spacing:-.045em; }
+    .uploadHeading p { margin:6px 0 0;color:var(--muted); }
+    .summaryHeading { display:flex;align-items:center;justify-content:space-between;gap:8px; }
+    .summaryHeading .panelTitle { margin:0; }
+    .dropzone:focus-within { outline:2px solid var(--accent);outline-offset:3px; }
+    .srOnly { position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap; }
+    .uploadMain { display:grid;grid-template-columns:minmax(245px,300px) minmax(0,1fr) minmax(270px,330px);align-items:start;gap:16px;width:100%;max-width:1640px;margin:0 auto;padding:22px clamp(14px,3vw,40px) 36px; }
+    .inputPanel,.rightPanel,.mediaCard,.timelineCard { min-width:0;border:1px solid var(--line);border-radius:5px;background:var(--card); }
+    .inputPanel,.rightPanel { padding:15px; }
+    .inputSection + .inputSection { margin-top:18px;padding-top:16px;border-top:1px solid var(--line); }
+    .panelTitle,.cardTitle { margin:0 0 10px;font-size:13px;font-weight:700; }
+    .panelTitle { color:var(--muted); }
+    .subtle { color:var(--muted); }
+    .dropzone { display:grid;place-items:center;gap:5px;min-height:112px;padding:14px;border:1px dashed var(--edge);border-radius:4px;background:var(--panel);text-align:center;cursor:pointer; }
+    .dropzone:hover { border-color:var(--accent);background:var(--accent-dark); }
+    .dropzone svg { width:22px;height:22px;color:var(--accent); }
+    .dropzone strong { font-size:13px; }
+    .dropzone span,.micro { font-size:.8125rem;color:var(--muted); }
+    .sampleButtons,.actionRow,.toolbar,.scrubRow,.rangeInputs,.entityActions { display:flex;align-items:center;flex-wrap:wrap;gap:7px; }
+    .sampleButtons { display:grid;grid-template-columns:1fr 1fr;margin-top:9px; }
+    .miniButton { min-height:29px;padding:4px 8px;border:1px solid var(--edge);border-radius:4px;background:var(--panel);font-size:.8125rem; }
+    .miniButton:hover { background:var(--accent-dark); }
+    .helpText { margin:8px 0 0;font-size:.8125rem;line-height:1.55;color:var(--muted); }
+    .fieldLabel { display:block;margin:8px 0 4px;font-size:.8125rem;color:var(--muted); }
+    .fieldControl { width:100%;min-width:0;min-height:34px;padding:6px 8px;border:1px solid var(--edge);border-radius:4px;background:var(--panel);font-size:.8125rem; }
+    .fieldControl:focus { border-color:var(--accent); }
+    .centerColumn { display:grid;gap:12px;min-width:0; }
+    .mediaCard { overflow:hidden; }
+    .mediaHeading,.timelineHeading { display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--panel);font-size:.8125rem; }
+    .toolbar { padding:9px 12px;border-bottom:1px solid var(--line); }
+    .toolbar input[type=number] { width:68px; }
+    .stage { position:relative;display:flex;align-items:center;justify-content:center;min-height:clamp(260px,42vh,510px);overflow:hidden; }
+    #upload-video { display:none;max-width:100%;max-height:64vh; }
+    #upload-canvas { display:block;height:auto;max-width:100%; }
+    .emptyMessage { position:absolute;padding:12px;color:var(--muted);text-align:center;pointer-events:none; }
+    .scrubRow { flex-wrap:nowrap;padding:8px 12px;border-top:1px solid var(--line); }
+    .scrubRow input[type=range] { min-width:50px;flex:1; }
+    .timeReadout { width:72px;text-align:right;font-variant-numeric:tabular-nums; }
+    .timelineCard { padding:12px; }
+    .timelineHeading { margin:-12px -12px 10px; }
+    #uw-timeline { display:grid;align-items:end;gap:3px;min-height:44px;grid-auto-rows:32px;padding:6px;background:var(--deep);border:1px solid var(--line);border-radius:3px; }
+    #uw-timeline button { width:100%;padding:0;border:0;cursor:pointer;border-radius:2px; }
+    .summaryCard + .summaryCard { margin-top:12px;padding-top:12px;border-top:1px solid var(--line); }
+    .summaryBody { font-size:.8125rem; }
+    .summaryBody p { color:var(--muted); }
+    .tableScroll { max-width:100%;overflow-x:auto; }
+    .badge { display:inline-flex;align-items:center;padding:3px 7px;border:1px solid var(--edge);border-radius:3px;background:var(--panel);color:var(--muted);font-size:.8125rem; }
+    .stateText { margin:7px 0 0;font-size:.8125rem;color:var(--muted); }
+    #uw-title,#uw-file-badge { overflow-wrap:anywhere;min-width:0; }
+    .summaryBody .flex { display:flex;align-items:flex-start;gap:8px;padding:4px 0; }
+    .summaryBody .justify-between { justify-content:space-between;border-bottom:1px solid var(--line); }
+    .summaryBody .text-right { text-align:right; }
+    .summaryBody .text-slate-400,.summaryBody .text-slate-500,.summaryBody .text-slate-600 { color:var(--muted); }
+    .summaryBody .text-amber-700 { color:var(--warning); }
+    .summaryBody .text-rose-700 { color:var(--danger); }
+    .summaryBody .text-emerald-700 { color:var(--measured); }
+    .summaryBody .rounded-full { width:7px;height:7px;flex:none;margin-top:6px;border-radius:50%;background:var(--measured); }
+    .summaryBody .bg-amber-500 { background:var(--warning); }
+    .summaryBody .bg-rose-500 { background:var(--danger); }
+    .tableScroll table { width:100%;border-collapse:collapse;white-space:nowrap;font-size:.8125rem; }
+    .tableScroll :is(th,td) { padding:6px 5px;border-bottom:1px solid var(--line);text-align:left; }
+    .tableScroll tr[data-i] { cursor:pointer; }
+    .tableScroll tr[data-i]:hover { background:var(--panel); }
+    .summaryHeading > span { padding:3px 7px;border:1px solid var(--edge);border-radius:3px;background:var(--panel);color:var(--muted);font-size:.8125rem; }
+    .summaryHeading > .text-emerald-700 { color:var(--measured); }
+    .summaryHeading > .text-amber-700 { color:var(--warning); }
+    .summaryHeading > .text-rose-700 { color:var(--danger); }
+    .footer { max-width:1640px;width:100%;margin:auto auto 0;padding:12px clamp(14px,3vw,40px);border-top:1px solid var(--line);color:var(--muted);font-size:.8125rem; }
+    .footerNav { display:flex;flex-wrap:wrap;gap:14px;margin-top:5px; }
+    @media(max-width:1120px) { .uploadMain { grid-template-columns:minmax(230px,280px) minmax(0,1fr); } .rightPanel { grid-column:1 / -1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px; } .summaryCard + .summaryCard { margin:0;padding:0;border:0; } .entityActions { grid-column:1 / -1; } }
+    @media(max-width:720px) { .uploadPage .topbar { padding:8px 14px;gap:7px; } .topLinks { justify-content:flex-start; } .status { order:2;max-width:100%; } .uploadMain { grid-template-columns:minmax(0,1fr);padding-top:15px; } .rightPanel { grid-column:auto;display:block; } .summaryCard + .summaryCard { margin-top:14px;padding-top:13px;border-top:1px solid var(--line); } .toolbar > span.rangeGroup { flex-wrap:wrap; } .stage { min-height:270px; } }
+    @media(max-width:420px) { .brandName { font-size:19px; } .brandMark { width:25px;flex:none; } .pageLink { padding-inline:8px;font-size:.8125rem; } .pageLink.quiet { display:none; } .toolbar { gap:6px; } .stage { min-height:230px; } }
+    .uploadPage :is(.brandSub,.pageLink,.status,.dropzone span,.micro,.miniButton,.helpText,.fieldLabel,.fieldControl,.mediaHeading,.timelineHeading,.summaryBody,.badge,.stateText,.tableScroll table,.summaryHeading > span,.footer) { font-size:.8125rem; }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important;transition-duration:.01ms !important;animation-duration:.01ms !important; } }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
-<header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 px-4 py-2.5">
-  <div class="max-w-[1680px] mx-auto flex flex-wrap items-center justify-between gap-3">
-    <div class="flex items-center gap-3">
-      <a href="index.html" class="w-9 h-9 rounded-lg bg-slate-900 text-white flex items-center justify-center shadow-sm shrink-0">
-        <svg class="w-5 h-5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12c3.5-5 9.5-5 14 0 1.5-2 3-2.5 4-2.5-.5 2.5-.5 2.5 0 5-1 0-2.5-.5-4-2.5-4.5 5-10.5 5-14 0z"/><circle cx="7" cy="11.5" r="1" fill="currentColor"/></svg>
-      </a>
-      <div><h1 class="text-base font-bold">FishLedger · Upload analysis</h1><p class="text-xs text-slate-500">Analyze an image or video locally in your browser.</p></div>
-    </div>
-    <div class="flex items-center gap-2 text-xs">
-      <span id="uw-status" class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 font-mono text-slate-600">waiting for a file</span>
-      <a href="index.html#fdwe" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-50">← Return to cached demo</a>
-      <a href="upload-classic.html" class="px-2.5 py-1.5 rounded-lg bg-slate-900 text-white hover:bg-slate-800">Classic full parameters</a>
-    </div>
-  </div>
+<body class="uploadPage">
+<header class="topbar">
+  <a class="brandLink" href="index.html">
+    <span class="brandMark" aria-hidden="true"></span>
+    <span><span class="brandName">FishLedger</span><span class="brandSub">Fish measurement and audit</span></span>
+  </a>
+  <nav class="topLinks" aria-label="FishLedger">
+    <a class="pageLink" href="index.html#fishvis">Measure fish</a>
+    <a class="pageLink" href="index.html#fdwe">Estimate weight</a>
+    <a class="pageLink" href="index.html#griidc">Count fish</a>
+    <a class="pageLink" href="index.html#ledger">Audit Ledger</a>
+    <a class="pageLink active" href="upload.html" aria-current="page">Upload</a>
+  </nav>
 </header>
 
-<main class="flex-1 max-w-[1680px] w-full mx-auto p-3 sm:p-4 grid grid-cols-1 lg:grid-cols-[310px_minmax(0,1fr)_360px] gap-4 items-start">
-  <aside class="bg-white rounded-xl border border-slate-200 shadow-sm p-3.5 space-y-4">
-    <div>
-      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Input</h2>
-      <label class="flex flex-col items-center justify-center w-full p-4 border border-dashed border-slate-300 rounded-lg bg-slate-50/70 hover:bg-slate-100 cursor-pointer text-center">
-        <svg class="w-5 h-5 text-slate-400 mb-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
-        <span class="text-xs font-medium text-slate-700">Choose an image or video</span>
-        <span class="text-[10px] text-slate-400 mt-0.5">JPG / PNG / MP4 / WebM · local only</span>
-        <input id="uw-file" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm" class="hidden" />
+<main class="uploadMain">
+  <div class="uploadHeading">
+    <div><h1>Analyze your own footage</h1><p>Choose an image or video. Analysis runs in this browser.</p></div>
+    <span id="uw-status" class="status" role="status">Waiting for a file</span>
+  </div>
+  <aside class="inputPanel" aria-label="Analysis settings">
+    <section class="inputSection">
+      <h2 class="panelTitle">Input</h2>
+      <label class="dropzone">
+        <strong>Choose an image or video</strong>
+        <span>JPG, PNG, WebP, MP4 or WebM</span>
+        <input id="uw-file" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm" class="srOnly" />
       </label>
-      <div id="uw-file-badge" class="hidden mt-2 px-2.5 py-1.5 rounded-md bg-slate-100 border border-slate-200 text-[11px] font-mono text-slate-700 truncate"></div>
-      <div class="mt-2 grid grid-cols-2 gap-2">
-        <button type="button" onclick="window.FishUploadWorkbench && window.FishUploadWorkbench.loadFromUrl('assets/demo-videos/fishvis-multispecies-10s.mp4','fishvis-multispecies-10s.mp4')" class="px-2 py-1.5 rounded-lg bg-white border border-slate-200 text-[10px] font-medium hover:bg-slate-50">FishVIS sample</button>
-        <button type="button" onclick="window.FishUploadWorkbench && window.FishUploadWorkbench.loadFromUrl('assets/demo-videos/griidc-mahi-15s.mp4','griidc-mahi-15s.mp4')" class="px-2 py-1.5 rounded-lg bg-white border border-slate-200 text-[10px] font-medium hover:bg-slate-50">GRIIDC sample</button>
+      <p id="uw-file-badge" class="hidden stateText"></p>
+      <div class="sampleButtons">
+        <button type="button" class="miniButton" onclick="window.FishUploadWorkbench && window.FishUploadWorkbench.loadFromUrl('assets/demo-videos/fishvis-multispecies-10s.mp4','fishvis-multispecies-10s.mp4')">FishVIS sample</button>
+        <button type="button" class="miniButton" onclick="window.FishUploadWorkbench && window.FishUploadWorkbench.loadFromUrl('assets/demo-videos/griidc-mahi-15s.mp4','griidc-mahi-15s.mp4')">GRIIDC sample</button>
       </div>
-      <p class="text-[10px] text-slate-400 mt-1">Samples and uploads use the same analysis. Length-based weight needs a usable scale.</p>
-    </div>
+      <p class="helpText">These samples run through the same analysis as your files.</p>
+    </section>
 
-    <hr class="border-slate-100" />
-    <div>
-      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Scale calibration</h2>
-      <select id="uw-scale-mode" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs">
+    <section class="inputSection">
+      <h2 class="panelTitle"><label for="uw-scale-mode">Scale calibration</label></h2>
+      <select id="uw-scale-mode" class="fieldControl">
         <option value="none">No physical reference</option>
-        <option value="aruco">ArUco card · automatic corners + homography</option>
-        <option value="manual">Two-point · known distance</option>
+        <option value="aruco">ArUco marker</option>
+        <option value="manual">Two points with known distance</option>
       </select>
-      <p class="text-[10px] text-slate-400 mt-2 leading-snug"><b>ArUco:</b> record the known edge length, four corners, valid homography, confirmed plane and calibration version. <b>Two-point:</b> record both points, the known distance, and confirm same plane, near-frontal view and locally uniform scale. Degenerate points, unknown scale, an unconfirmed plane or changed material clear dependent lengths and weights while detections and pixel lengths remain.</p>
-      <div id="uw-aruco-box" class="mt-2 hidden">
-        <label for="uw-marker" class="text-[11px] text-slate-500">Actual marker edge length (mm)</label>
-        <input id="uw-marker" type="number" min="1" step="0.1" value="50" class="w-full mt-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-mono" />
-        <p class="text-[10px] text-slate-400 mt-1">Enter the size of the printed marker.</p>
+      <div id="uw-aruco-box" class="hidden">
+        <label for="uw-marker" class="fieldLabel">Marker edge length (mm)</label>
+        <input id="uw-marker" type="number" min="1" step="0.1" value="50" class="fieldControl" />
       </div>
-      <div id="uw-manual-box" class="mt-2 hidden">
-        <label for="uw-mm" class="text-[11px] text-slate-500">Distance between points (mm)</label>
-        <input id="uw-mm" type="number" min="1" step="0.1" value="100" class="w-full mt-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-mono" />
-        <button id="uw-manual-start" type="button" class="mt-2 w-full py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-medium">Select two points in the image</button>
-        <p id="uw-manual-info" class="text-[10px] text-slate-400 mt-1">Use endpoints in the same plane.</p>
+      <div id="uw-manual-box" class="hidden">
+        <label for="uw-mm" class="fieldLabel">Distance between points (mm)</label>
+        <input id="uw-mm" type="number" min="1" step="0.1" value="100" class="fieldControl" />
+        <button id="uw-manual-start" type="button" class="miniButton fieldLabel">Select two points in the image</button>
+        <p id="uw-manual-info" class="helpText">Use endpoints in the same plane.</p>
       </div>
-      <p id="uw-scale-info" class="text-[10px] text-slate-400 mt-2 leading-snug">Pixel measurements are available without a physical scale.</p>
-    </div>
+      <p id="uw-scale-info" class="helpText">Pixel measurements are available without a physical scale.</p>
+    </section>
 
-    <hr class="border-slate-100" />
-    <div>
-      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Species</h2>
-      <div id="uw-species-status" class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-[11px] text-slate-600 leading-snug">Select a fish to review its classification.</div>
-      <select id="uw-species" class="mt-2 w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs">
-        <option value="">Unknown · automatic</option>
+    <section class="inputSection">
+      <h2 class="panelTitle"><label for="uw-species">Species</label></h2>
+      <select id="uw-species" class="fieldControl">
+        <option value="">Unknown or automatic</option>
       </select>
-      <p class="text-[10px] text-slate-400 mt-1">Manual selection applies to the current fish.</p>
-      <label for="uw-domain" class="block mt-2 text-[11px] text-slate-500">Estimation domain</label>
-      <select id="uw-domain" class="mt-1 w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs">
-        <option value="general">General · scale and length–weight formula</option>
-        <option value="fdwe">FDWE · fixed conveyor camera</option>
-        <option value="fishvis">FishVIS v1.02 · overhead conveyor</option>
-        <option value="rockfish">Rockfish BY · calibrated overhead bucket</option>
+      <p id="uw-species-status" class="helpText">Select a fish to review its classification.</p>
+      <label for="uw-domain" class="fieldLabel">Estimation domain</label>
+      <select id="uw-domain" class="fieldControl">
+        <option value="general">General / length–weight formula</option>
+        <option value="fdwe">FDWE / fixed conveyor camera</option>
+        <option value="fishvis">FishVIS v1.02 / overhead conveyor</option>
+        <option value="rockfish">Rockfish BY / calibrated overhead bucket</option>
       </select>
-      <p id="uw-domain-info" class="text-[10px] text-slate-400 mt-1">Use the FDWE domain for a matching fixed camera setup.</p>
-    </div>
+      <p id="uw-domain-info" class="helpText">Choose a specialized domain only when the camera setup matches.</p>
+    </section>
   </aside>
 
-  <section class="flex flex-col gap-3 min-w-0">
-    <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-      <div class="px-3.5 py-2 border-b border-slate-200 bg-slate-50/70 flex items-center justify-between gap-2 text-xs">
-        <div class="flex items-center gap-2 min-w-0"><span class="font-semibold text-slate-800 truncate" id="uw-title">No file loaded</span><span class="text-slate-300">|</span><span class="font-mono text-[11px] text-slate-500" id="uw-scale-label">—</span></div>
-        <div class="flex gap-2 items-center">
-          <label class="flex items-center gap-1 text-[10px] text-slate-500"><input id="uw-tiled" type="checkbox" class="rounded border-slate-300" /> 3×3 tiles for small targets</label>
-          <button id="uw-detect" type="button" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-medium hover:bg-slate-800">Analyze frame</button>
-          <button id="uw-analyze" type="button" class="px-3 py-1.5 rounded-lg bg-sky-600 text-white text-xs font-medium hover:bg-sky-700">Analyze video</button>
-          <span class="flex items-center gap-1 text-[10px] text-slate-500">Time range
-            <input id="uw-range-start" type="number" step="0.1" min="0" value="0" class="w-14 rounded border border-slate-200 px-1 py-0.5" />
-            <span>–</span>
-            <input id="uw-range-end" type="number" step="0.1" min="0" value="" class="w-14 rounded border border-slate-200 px-1 py-0.5" />
-            <button id="uw-analyze-range" type="button" class="px-2 py-1 rounded bg-slate-700 text-white">Analyze range</button>
-          </span>
-        </div>
+  <section class="centerColumn" aria-label="Source media and timeline">
+    <div class="mediaCard">
+      <div class="mediaHeading"><strong id="uw-title">No file loaded</strong><span id="uw-scale-label" class="subtle">—</span></div>
+      <div class="toolbar">
+        <button id="uw-detect" type="button" class="button primary">Find fish in this photo</button>
+        <button id="uw-analyze" type="button" class="button">Analyze video</button>
+        <label class="micro"><input id="uw-tiled" type="checkbox" /> 3×3 tiles for small targets</label>
       </div>
-      <div id="uw-stage" class="relative canvas-stage-bg overflow-hidden flex items-center justify-center" style="min-height:340px;">
+      <div class="toolbar">
+        <span class="rangeInputs">
+          <span class="micro">Time range (s)</span>
+          <input id="uw-range-start" type="number" step="0.1" min="0" value="0" class="fieldControl" aria-label="Start time in seconds" />
+          <span aria-hidden="true">–</span>
+          <input id="uw-range-end" type="number" step="0.1" min="0" class="fieldControl" aria-label="End time in seconds" />
+          <button id="uw-analyze-range" type="button" class="miniButton">Analyze range</button>
+        </span>
+      </div>
+      <div id="uw-stage" class="stage canvas-stage-bg">
         <video id="upload-video" class="hidden" muted playsinline loop></video>
-        <canvas id="upload-canvas" class="block"></canvas>
-        <div id="uw-empty" class="absolute text-center text-slate-400 text-sm">Choose a file to begin.</div>
+        <canvas id="upload-canvas"></canvas>
+        <p id="uw-empty" class="emptyMessage">Choose a file to see it here.</p>
       </div>
-      <div class="px-3.5 py-2 border-t border-slate-200 flex items-center gap-3">
-        <button id="uw-play" type="button" class="w-8 h-8 rounded-lg bg-slate-900 text-white text-xs">▶</button>
-        <input id="uw-scrub" type="range" min="0" max="1000" value="0" class="flex-1" />
-        <span id="uw-time" class="text-[11px] font-mono text-slate-500 w-24 text-right">0.00 s</span>
+      <div class="scrubRow">
+        <button id="uw-play" type="button" class="miniButton" aria-label="Play or pause video">▶</button>
+        <input id="uw-scrub" type="range" min="0" max="1000" value="0" aria-label="Video timeline" />
+        <span id="uw-time" class="timeReadout micro">0.00 s</span>
       </div>
     </div>
-    <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-3.5">
-      <div class="flex items-center justify-between mb-2"><h3 class="text-xs font-bold text-slate-800">Sampling timeline</h3><span id="uw-tl-badge" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-500">—</span></div>
-      <div id="uw-timeline" class="grid gap-1 h-10 items-end bg-slate-50 p-1.5 rounded-lg border border-slate-200/80" style="grid-template-columns:repeat(20,minmax(0,1fr));"></div>
-      <p class="text-[10px] text-slate-400 mt-1">Click a bar to jump to that sampled frame. Blue = valid measurement, amber = all blocked, red = no detection. The subtotal only adds valid entities; blocked, no-scale and unknown fish stay pending. This is an independent upload run and is never mixed with the cached demo counts.</p>
-      <p class="text-[10px] text-slate-500 mt-2 rounded-lg bg-amber-50 border border-amber-200 p-2">If a model fails, the failure reason is shown in the status chip above. Use <a class="underline font-semibold" href="index.html#fdwe">Return to cached demo</a> to go back to the cached evidence path; the sample source is labelled there.</p>
-    </div>
+    <section class="timelineCard">
+      <div class="timelineHeading"><strong>Sampling timeline</strong><span id="uw-tl-badge" class="badge">—</span></div>
+      <div id="uw-timeline"></div>
+      <p class="helpText">Select a bar to see that sampled frame. Blue indicates valid measurements, amber indicates detections without valid measurements, and red indicates an empty frame.</p>
+      <p class="helpText"><a id="uw-return" href="index.html#fdwe">Return to Estimate weight</a></p>
+    </section>
   </section>
 
-  <aside class="space-y-4">
-    <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
-      <div class="flex items-center justify-between mb-2"><h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">Run summary</h2><span id="uw-summary-badge" class="px-2 py-1 rounded text-[10px] font-mono bg-slate-100 border border-slate-200 text-slate-500">—</span></div>
-      <div id="uw-summary" class="space-y-2 text-xs"><p class="text-slate-400 text-[11px]">Waiting for analysis.</p></div>
-      <div id="uw-entity-table" class="mt-3 overflow-x-auto"></div>
-    </div>
-    <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
-      <div class="flex items-center justify-between mb-2"><h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">Selected fish</h2><span id="uw-entity-badge" class="px-2 py-1 rounded text-[10px] font-mono bg-slate-100 border border-slate-200 text-slate-500">—</span></div>
-      <div id="uw-entity" class="space-y-2 text-xs"><p class="text-slate-400 text-[11px]">Select a fish after analysis.</p></div>
-    </div>
-    <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
-      <div class="flex items-center justify-between mb-2"><h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">Why? · Quality checks</h2><span id="uw-gate-badge" class="px-2 py-1 rounded text-[10px] font-mono bg-slate-100 border border-slate-200 text-slate-500">—</span></div>
-      <div id="uw-gate" class="space-y-2 text-xs"><p class="text-slate-400 text-[11px]">Select a fish to inspect recorded checks.</p></div>
-    </div>
-    <div class="grid grid-cols-2 gap-2">
-      <button id="uw-export" type="button" class="w-full py-2 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-semibold">Export entity JSON</button>
-      <button id="uw-export-csv" type="button" class="w-full py-2 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-semibold">Export fish CSV</button>
+  <aside class="rightPanel" aria-label="Analysis results">
+    <section class="summaryCard">
+      <div class="summaryHeading"><h2 class="panelTitle">Run summary</h2><span id="uw-summary-badge" class="badge">—</span></div>
+      <div id="uw-summary" class="summaryBody"><p>Waiting for analysis.</p></div>
+      <div id="uw-entity-table" class="tableScroll"></div>
+    </section>
+    <section class="summaryCard">
+      <div class="summaryHeading"><h2 class="panelTitle">Selected fish</h2><span id="uw-entity-badge" class="badge">—</span></div>
+      <div id="uw-entity" class="summaryBody"><p>Select a fish after analysis.</p></div>
+    </section>
+    <section class="summaryCard">
+      <div class="summaryHeading"><h2 class="panelTitle">Quality checks</h2><span id="uw-gate-badge" class="badge">—</span></div>
+      <div id="uw-gate" class="summaryBody"><p>Select a fish to inspect its quality checks.</p></div>
+    </section>
+    <div class="entityActions">
+      <button id="uw-export" type="button" class="miniButton">Export entity JSON</button>
+      <button id="uw-export-csv" type="button" class="miniButton">Export fish CSV</button>
     </div>
   </aside>
 </main>
-
+<footer class="footer">
+  <nav class="footerNav" aria-label="Project resources">
+    <a href="validate.html">Reproducibility</a>
+    <a href="archive/">Archive</a>
+  </nav>
+</footer>
 <!-- FishCore 需要的隐藏控件（新版 UI 不直接使用，避免初始化缺失） -->
 <div id="fishcore-sandbox" style="display:none">
   <input id="file-input" type="file" /><div id="dropzone"></div><div id="upload-workspace"></div><div id="upload-status"></div><div id="upload-results"></div>

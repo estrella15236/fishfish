@@ -1,6 +1,6 @@
 {
   "schemaVersion": "fishledger-entry-manifest-v2",
-  "buildId": "b7fdd4cf8ae1",
+  "buildId": "chi-demo-media-review",
   "policyVersion": "fishledger-fdwe-policies-v1",
   "contractPolicyVersion": "fishledger-contracts-config-v1",
   "contractVersion": "fishledger-contracts-v2",
@@ -14,10 +14,12 @@
     "fishvisCache": "validation/fishledger/v2/fishvis-entities.json",
     "fishvisConfig": "configs/fishledger-fishvis-v2.json",
     "fishvisVideo": "assets/phase2/fishvis-b04-760-1087.webm",
+    "fishvisPlayback": "assets/phase2/fishvis-b04-760-1087-playback.mp4",
     "griidcScene": "assets/demo-videos/griidc-scene.json",
     "griidcCounts": "validation/fishledger/v2/griidc-counts-v2.json",
     "griidcTracks": "validation/fishledger/v2/griidc-tracks-24fps.json",
     "griidcVideo": "assets/demo-videos/griidc-mahi-15s.mp4",
+    "griidcPlayback": "assets/demo-videos/griidc-mahi-15s-playback.mp4",
     "griidcPoster": "assets/demo-videos/griidc-poster.jpg",
     "captureManifest": "assets/demo-videos/capture-manifest.json"
   },

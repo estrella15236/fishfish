@@ -135,6 +135,10 @@
 
   /* ---------------------------------------------------------------- boot */
   async function boot() {
+    if (location.protocol === "file:") {
+      paintVerify('<p>Open this workspace over HTTP to load its videos and evidence. <a href="https://estrella15236.github.io/fishfish/">Open the hosted demo</a>.</p>');
+      return;
+    }
     try {
       state.entry = await fetch("validation/fishledger/v2/entry-manifest.json", { cache: "no-store" })
         .then(r => { if (!r.ok) throw new Error("entry-manifest → HTTP " + r.status); return r.json(); });
@@ -384,7 +388,7 @@
           if (state.tab === "fdwe") renderWeightWorkspace();
         }
       };
-    }).catch(e => sceneError("fdwe", e));
+    }).catch(e => { if (my === s.seq) sceneError("fdwe", e); });
   }
 
   function loadWeightGallery() {
@@ -394,7 +398,7 @@
       s.gallery = results.flatMap(r => r.status === "fulfilled" ? [r.value] : []);
       s.galleryMissing = results.length - s.gallery.length;
       const species = [...new Set(s.gallery.flatMap(sample => sample.observations.map(o => o.meta?.trueSpecies).filter(Boolean)))].sort();
-      $("#fdweSpecies").innerHTML = '<option value="">All species</option>' +
+      $("#fdweSpecies").innerHTML = '<option value="">Include every reference species</option>' +
         species.map(v => `<option value="${esc(v)}">${esc(human(v))}</option>`).join("");
       $("#fdweSpecies").value = s.species;
       buildGallery();
@@ -489,7 +493,10 @@
     const coverageHint = $("#fdweCoverageHint");
     const hintText = calibrationAvailable && eligible.length ? "Sets how wide the prediction intervals are." : observedMessage;
     if (coverageHint.textContent !== hintText) coverageHint.textContent = hintText;
-    const selection = s.selected || predStats(fdweEvalRows()).preds[0]?.id;
+    const filtered = Boolean(s.species || s.onlyChanged || brushed);
+    const selection = filtered
+      ? (displayed.find(p => p.id === s.selected) || displayed[0])?.id
+      : s.selected || predStats(fdweEvalRows()).preds[0]?.id;
     const summary = paired
       ? `${displayed.length} matched pairs · ${shortSample(s.sampleId)}`
       : `${displayed.length} matched pairs · ${s.gallery?.length || 1} source images`;
@@ -537,7 +544,10 @@
     const { rank, q } = quantile(s.scores, s.level);
     const pairedPoint = points.find(p => p.id === selection);
     const before = s.previous?.get(selection);
-    const interval = candidate?.status === "accepted" ? predictionInterval(candidate.value, q, s.level) : null;
+    const interval = candidate?.evidenceSource === "regression" && candidate.status === "accepted" ? predictionInterval(candidate.value, q, s.level) : null;
+    const measured = candidate?.evidenceSource === "measured" ? candidate.effectiveValue : candidate?.referenceValue ?? candidate?.meta?.trueW;
+    const estimate = candidate?.evidenceSource === "regression" ? candidate.effectiveValue : null;
+    const difference = estimate == null || measured == null ? "Unavailable" : `${estimate >= measured ? "+" : "−"}${weightText(Math.abs(estimate - measured))}`;
     const limits = interval ? `${num(interval.lower)}–${num(interval.upper)} g` : "—";
     const facts = candidate?.facts || {};
     const gateChecks = [
@@ -556,14 +566,17 @@
       pairedPoint ? "This matched estimate has no prediction interval." :
       candidate.meta?.matched ? "This candidate has a reference match. Coverage uses correctly classified pairs." : "This candidate has no one-to-one weight reference.";
     paintVerify(`
+      <dl class="resultGrid"><div><dt>Scale reading</dt><dd>${measured == null ? "Unavailable" : weightText(measured)}</dd></div>
+        <div><dt>Estimated weight</dt><dd>${estimate == null ? "Unavailable" : weightText(estimate)}</dd></div>
+        <div><dt>Estimate minus scale reading</dt><dd>${difference}</dd></div>
+        <div><dt>Prediction interval</dt><dd>${interval ? limits : "Unavailable"}</dd></div></dl>
+      <p class="hint">${esc(evidenceNote)}</p>
       <div class="resultHeader"><div><div class="resultName">Observed coverage · ${paired ? "current image" : "gallery evaluation"}</div>
         <div class="resultNumber">${eligible.length ? covered + "/" + eligible.length : "—"}</div></div>
         <button class="miniBtn" data-open="mainWhy" data-focus="why">Why?</button></div>
       <p class="${eligible.length ? "statusText" : "hint"}">${observedMessage}</p>
       <dl class="resultGrid"><div><dt>Accepted matched estimates</dt><dd>${accepted}/${displayed.length}</dd></div>
-        <div><dt>Intervals within ±${s.tolerance} g</dt><dd>${eligible.length ? usable + "/" + eligible.length : "—"}</dd></div>
-        <div><dt>${candidate?.evidenceSource === "measured" ? "Selected scale reading" : "Selected estimate"}</dt><dd>${weightText(candidate?.effectiveValue)}</dd></div>
-        <div><dt>Selected interval</dt><dd>${limits}</dd></div><div><dt>Pair reference</dt><dd>${weightText(candidate?.referenceValue ?? candidate?.meta?.trueW)}</dd></div></dl>
+        <div><dt>Intervals within ±${s.tolerance} g</dt><dd>${eligible.length ? usable + "/" + eligible.length : "Unavailable"}</dd></div></dl>
       <details id="mainWhy"><summary>How was it calculated?</summary>
         <p>${esc(evidenceNote)}${pairedPoint?.interval ? (pairedPoint.fits ? " Its interval fits the tolerance." : " Its interval exceeds the tolerance.") : ""}</p>
         ${candidate?.evidenceSource === "regression" ? "<p>The camera crop feeds a fish-image feature model and a ridge regression on log kilograms. Exponentiating the head output and multiplying by 1,000 gives grams.</p>" : ""}
@@ -756,11 +769,21 @@
     if (!v || !c || !v.videoWidth || !c.clientWidth) return;
     const rect = contentRect(v, c);
     const near = fishvisFrameEntities(v.currentTime);
+    const hint = s.layer === "original" ? "Switch to measurement boxes to select a fish." :
+      near.length ? "Select a marked fish in the video." : "This frame has no selectable measurements.";
+    $("#fvFrameHint").textContent = hint;
+    const choices = $("#fvChoices");
+    const frameKey = s.layer === "original" ? "" : near.map(e => e.objectId).join(" ");
+    if (choices.dataset.frame !== frameKey) {
+      choices.dataset.frame = frameKey;
+      choices.innerHTML = frameKey ? near.map((e, i) =>
+        `<button class="miniBtn" data-frame-fish="${esc(e.objectId)}"><img src="${esc(e.evidence.full)}" alt="" />Select fish ${i + 1}</button>`).join("") : "";
+    }
     const boxes = s.layer === "original" ? [] : near.map(e => {
       const hot = e.objectId === s.selected;
       return {
         bbox: e.detection.bbox.map((value, i) => value / (i % 2 ? rect.vh : rect.vw)),
-        label: hot && s.step === "pixel" ? `#${e.objectId} · ${num(e.pxLength)} px` : `#${e.objectId}`,
+        label: hot ? `Selected · ${num(e.pxLength)} px` : "Select fish",
         color: hot ? "#5ee0e7" : "#e2e8f0",
         fill: hot ? "rgba(18,108,120,.15)" : null
       };
@@ -789,8 +812,52 @@
     });
     v.addEventListener("play", () => { const b = $("#fvPlay"); if (b) b.textContent = "❚❚"; });
     v.addEventListener("pause", () => { const b = $("#fvPlay"); if (b) b.textContent = "▶"; });
-    v.addEventListener("error", () => sceneError("fishvis", new Error("Measurement video could not be loaded.")));
-    v.src = state.entry.assets.fishvisVideo;
+    bindVideoStatus(v, $("#fvPlay"), $("#fvTimeRange"));
+    v.src = state.entry.assets.fishvisPlayback && v.canPlayType("video/mp4") ? state.entry.assets.fishvisPlayback : state.entry.assets.fishvisVideo;
+  }
+  function bindVideoStatus(video, play, timeline) {
+    const stage = video.closest(".canvasStage");
+    const status = document.createElement("p");
+    status.className = "mediaStatus";
+    status.setAttribute("role", "status");
+    stage.after(status);
+    status.hidden = true;
+    const syncVisibility = () => {
+      status.hidden = !status.textContent || !video.closest(".stageView").classList.contains("on");
+    };
+    new MutationObserver(syncVisibility).observe(video.closest(".stageView"), { attributes: true, attributeFilter: ["class"] });
+    const report = (message, retry = false) => {
+      status.textContent = message;
+      if (retry) {
+        const button = document.createElement("button");
+        button.className = "miniBtn";
+        button.textContent = "Retry video";
+        button.onclick = () => {
+          video.load();
+          play.focus();
+        };
+        status.append(button);
+      }
+      syncVisibility();
+    };
+    const fail = () => {
+      const overlay = video.parentElement.querySelector("canvas");
+      overlay?.getContext("2d").clearRect(0, 0, overlay.width, overlay.height);
+      report("Video could not play. Retry to load this clip again.", true);
+    };
+    video.addEventListener("loadstart", () => report("Loading video…"));
+    video.addEventListener("waiting", () => report("Buffering video…"));
+    video.addEventListener("canplay", () => report("Video ready."));
+    video.addEventListener("playing", () => report(""));
+    video.addEventListener("error", fail);
+    play.onclick = () => {
+      if (!video.getAttribute("src")) { report("Loading video…"); return; }
+      if (video.error) { video.load(); return; }
+      if (!video.paused) { video.pause(); return; }
+      report("Starting video…");
+      video.play().catch(error => { if (error.name !== "AbortError") fail(); });
+    };
+    if (timeline) timeline.setAttribute("aria-label", "Video timeline");
   }
   function selectFishvisEntity(objectId) {
     const s = state.scenes.fishvis;
@@ -870,7 +937,7 @@
         <div class="resultNumber ${valid ? "" : "badResult"}">${valid ? weightText(w.effectiveValue) : "Unavailable"}</div></div>
         <button class="miniBtn" data-open="mainWhy" data-focus="why">Why?</button></div>
       <p class="statusText ${valid ? "" : "changed"}">${esc(description)}</p>
-      <dl class="resultGrid"><div><dt>Baseline</dt><dd>${weightText(e.weightG)}</dd></div><div><dt>${s.offset ? "Simulated length" : "Total length"}</dt><dd>${lengthText(tl.effectiveValue)}</dd></div></dl>
+      <dl class="resultGrid"><div><dt>Length in the image</dt><dd>${num(e.pxLength)} px</dd></div><div><dt>${s.offset ? "Simulated length" : "Total length"}</dt><dd>${tl.effectiveValue == null ? "Unavailable" : lengthText(tl.effectiveValue)}</dd></div></dl>
       <details id="mainWhy"><summary>How was it calculated?</summary>
         <div class="measureChain">${steps.map(([id, name, value]) =>
           `<button class="miniBtn ${id === s.step ? "on" : ""}" data-step="${id}" data-focus="step-${id}" aria-pressed="${id === s.step}"><span>${name}</span><strong>${value}</strong></button>`).join("")}</div>
@@ -940,7 +1007,7 @@
     const v = $("#griidcVideo");
     if (!v.getAttribute("src")) {
       v.poster = state.entry.assets.griidcPoster;
-      v.src = state.entry.assets.griidcVideo;
+      v.src = state.entry.assets.griidcPlayback || state.entry.assets.griidcVideo;
     }
   }
   function griidcCtx() {
@@ -1101,6 +1168,7 @@
       <div class="resultHeader"><div><div class="resultName">Audited frame · ${selected.demoTimeS} s</div><div class="resultNumber">${selected.count} detections</div></div>
         <button class="miniBtn" data-open="mainWhy" data-focus="why">Why?</button></div>
       <dl class="resultGrid"><div><dt>Window median (${values.length} samples)</dt><dd>${median}</dd></div><div><dt>Reference inventory</dt><dd>${s.counts.inventory.count} fish</dd></div></dl>
+      <p class="hint">The frame count is a snapshot. Identifying every fish across the clip requires evidence that links tracks across gaps.</p>
       <details id="mainWhy"><summary>How were they counted?</summary>
         <p>The ${selected.count} accepted boxes are from audited analysis frame ${selected.analysisFrame} (original frame ${selected.originalFrameIndex}). The shaded window takes the median of one audited count per second.</p>
         <code class="equation">median([${values.join(", ")}]) = ${median}</code>
@@ -1398,6 +1466,7 @@
     ["#workspaceDataset", "#workspaceHeading", "#workspaceDescription", "#mediaLabel", "#verifyLabel"].forEach((selector, i) => {
       $(selector).textContent = copy[tab][i];
     });
+    $("#analyzeOwn").href = `./upload.html?from=${tab}`;
     updateCtrlTag();
     paintMode();
     if (!state.entry) return;
@@ -1474,12 +1543,19 @@
     const s = state.scenes.fdwe, my = ++s.seq;
     s.sampleId = value;
     s.snapshot = null;
+    s.sample = null;
+    const canvas = $("#fdweCanvas");
+    canvas.width = canvas.width;
+    canvas.onclick = null;
+    $("#fdweError").classList.remove("show");
+    $("#fdweCanvas").setAttribute("aria-label", "Loading fish photo");
     const sel = $("#fdweSample"); if (sel) sel.value = value;
     syncSampleChips();
     try {
       const sample = await loadFdweSample(value);
       if (my !== s.seq) return;
       s.sample = sample; s.loaded = true; s.selected = selected;
+      canvas.setAttribute("aria-label", "Fish photo with weight annotations");
       buildFdweSnapshot();
       if (!s.gallery) buildGallery();
       renderFdwe();
@@ -1671,16 +1747,25 @@
       const rect = contentRect(video, canvas), frame = canvas.getBoundingClientRect();
       const x = (e.clientX - frame.left - rect.x) * rect.vw / rect.w;
       const y = (e.clientY - frame.top - rect.y) * rect.vh / rect.h;
-      const hit = fishvisFrameEntities(video.currentTime).find(f => {
+      const hits = fishvisFrameEntities(video.currentTime).filter(f => {
         const [a, b, c, d] = f.detection.bbox;
         return x >= a && x <= c && y >= b && y <= d;
       });
-      if (hit) selectFishvisEntity(hit.objectId);
+      if (hits.length === 1) selectFishvisEntity(hits[0].objectId);
+      if (hits.length > 1) {
+        video.pause();
+        $("#fvFrameHint").textContent = "The boxes overlap. Choose one of the fish below.";
+        $("#fvChoices button").focus();
+      }
     };
-    const play = $("#fvPlay"); if (play) play.onclick = () => {
-      const v = $("#fvVideo"); if (!v) return;
-      if (v.paused) v.play().catch(() => {}); else v.pause();
+    $("#fvJumpFrame").onclick = () => {
+      state.scenes.fishvis.layer = "evidence";
+      selectFishvisEntity(state.scenes.fishvis.selected);
     };
+    $("#fvChoices").addEventListener("click", event => {
+      const choice = event.target.closest("[data-frame-fish]");
+      if (choice) selectFishvisEntity(choice.dataset.frameFish);
+    });
     const fvRange = $("#fvTimeRange"); if (fvRange) fvRange.oninput = e => {
       const v = $("#fvVideo"); if (v && v.duration) { v.currentTime = Number(e.target.value); drawFishvisOverlay(); }
     };
@@ -1731,7 +1816,7 @@
 
     const gv = $("#griidcVideo");
     if (gv) {
-      $("#gPlay").onclick = () => { if (gv.paused) gv.play().catch(() => {}); else gv.pause(); };
+      bindVideoStatus(gv, $("#gPlay"));
       gv.addEventListener("timeupdate", () => {
         drawGriidcOverlay();
         const s = state.scenes.griidc;
@@ -1742,7 +1827,6 @@
       gv.addEventListener("seeked", drawGriidcOverlay);
       gv.addEventListener("play", () => { $("#gPlay").textContent = "❚❚"; startGriidcLoop(); });
       gv.addEventListener("pause", () => { $("#gPlay").textContent = "▶"; drawGriidcOverlay(); });
-      gv.addEventListener("error", () => sceneError("griidc", new Error("Count video could not be loaded.")));
     }
     let resizeTimer = null;
     window.addEventListener("resize", () => {

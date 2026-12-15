@@ -12,6 +12,7 @@
   const $ = s => document.querySelector(s);
   const video = $("#upload-video"), canvas = $("#upload-canvas"), ctx = canvas.getContext("2d");
   let mediaUrl = null;
+  let sampleRequest;
   const S = {
     file: null, kind: null, img: null, dets: [], selected: -1,
     scale: null, scaleSource: null, calibVersion: 0, manual: [],
@@ -339,6 +340,8 @@
   }
 
   function loadFile(file) {
+    sampleRequest?.abort();
+    sampleRequest = null;
     cancelTask();
     S.file = file; S.img = null; S.dets = []; S.selected = -1; S.scale = null; S.scaleSource = null;
     S.manual = []; S.entities = []; S.sample = []; S.summary = null; S.frames = [];
@@ -350,6 +353,10 @@
     $("#uw-empty").classList.add("hidden");
     $("#uw-species").value = "";
     const isVideo = file.type.startsWith("video/");
+    $("#uw-detect").textContent = isVideo ? "Find fish at this moment" : "Find fish in this photo";
+    renderSummary(); renderSelected(); renderGate(); renderTimeline();
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    status("Opening file…");
     video.pause();
     video.removeAttribute("src");
     video.load();
@@ -1015,7 +1022,12 @@
     if (!rows.length) { box.innerHTML = ""; return; }
     box.innerHTML = `<table class="w-full text-[10px] border-collapse"><thead><tr class="text-slate-400 text-left border-b border-slate-200"><th class="py-1">实体</th><th>鱼种</th><th>体长</th><th>估重</th><th>帧</th></tr></thead><tbody>` +
       rows.map(r => `<tr class="border-b border-slate-100 cursor-pointer hover:bg-sky-50" data-i="${r.i}" data-t="${r.t == null ? "" : r.t}"><td class="py-1 font-mono">${esc(r.entityId)}</td><td class="truncate max-w-[90px]" title="${esc(r.species)}">${esc(r.species)}${r.accepted ? " ✓" : ""}</td><td>${esc(r.len)}</td><td>${esc(r.mass)}</td><td>${r.frames}</td></tr>`).join("") + `</tbody></table>`;
-    box.querySelectorAll("tr[data-i]").forEach(row => row.addEventListener("click", () => {
+    box.querySelectorAll("tr[data-i]").forEach(row => {
+      row.tabIndex = 0;
+      row.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") { event.preventDefault(); row.click(); }
+      });
+      row.addEventListener("click", () => {
       const i = Number(row.dataset.i), t = row.dataset.t;
       if (S.kind === "video" && S.entities[i]) {
         const tr = S.entities[i];
@@ -1024,7 +1036,8 @@
           S.dets = [tr.best.box]; S.selected = 0; drawOverlay(); renderSelected(); renderGate();
         }
       } else if (S.dets[i]) { S.selected = i; drawOverlay(); renderSelected(); renderGate(); }
-    }));
+      });
+    });
   }
 
   function renderSummary() {
@@ -1742,18 +1755,30 @@
     state() { return S; },
     summary() { return S.summary; },
     async loadFromUrl(url, name) {
-      status("正在载入公开样例…");
-      const resp = await fetch(url);
-      if (!resp.ok) throw new Error(url + " HTTP " + resp.status);
-      const blob = await resp.blob();
-      const f = new File([blob], name || url.split("/").pop(), { type: blob.type && blob.type.startsWith("video/") ? blob.type : "video/mp4" });
-      await loadFile(f);
-      if (/fishvis/i.test(url) || /fishvis/i.test(name || "")) {
-        const dom = $("#uw-domain"); if (dom) { dom.value = "fishvis"; dom.dispatchEvent(new Event("change")); }
+      sampleRequest?.abort();
+      const request = new AbortController();
+      sampleRequest = request;
+      status("Loading sample…");
+      try {
+        const response = await fetch(url, { signal: request.signal });
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        const blob = await response.blob();
+        if (sampleRequest !== request) return;
+        sampleRequest = null;
+        await loadFile(new File([blob], name || url.split("/").pop(), { type: blob.type }));
+      } catch (error) {
+        if (request.signal.aborted) return;
+        sampleRequest = null;
+        status(`Sample could not load (${error.message}). Select it again or choose a local file.`);
       }
-      status("公开样例已载入 · 点击“分析整段”自动分析");
     }
   };
 
+  const returnTask = new URLSearchParams(location.search).get("from");
+  const taskLabels = { fishvis: "Measure fish", fdwe: "Estimate weight", griidc: "Count fish" };
+  if (Object.hasOwn(taskLabels, returnTask)) {
+    $("#uw-return").href = "index.html#" + returnTask;
+    $("#uw-return").textContent = "Return to " + taskLabels[returnTask];
+  }
   initSpecies();
 })();

@@ -39,16 +39,28 @@ function startServer() {
     ".mp4": "video/mp4", ".onnx": "application/octet-stream", ".csv": "text/csv" };
   const server = http.createServer((req, res) => {
     let url = decodeURIComponent((req.url || "/").split("?")[0]);
-    if (url === "/" || url === "/fishfish") { res.writeHead(302, { Location: "/fishfish/index.html" }); return res.end(); }
+    if (url === "/" || url === "/fishfish" || url === "/fishfish/") { res.writeHead(302, { Location: "/fishfish/index.html" }); return res.end(); }
     if (!url.startsWith("/fishfish/")) { res.writeHead(404); return res.end("not under /fishfish/"); }
     const rel = url.slice("/fishfish/".length);
     const file = path.resolve(root, rel);
     if (!file.startsWith(root + path.sep) && file !== root) { res.writeHead(403); return res.end("forbidden"); }
     fs.stat(file, (err, st) => {
       if (err || !st.isFile()) { res.writeHead(404); return res.end("not found"); }
-      res.writeHead(200, { "Content-Type": types[path.extname(file).toLowerCase()] || "application/octet-stream",
-        "Cache-Control": "no-store" });
-      fs.createReadStream(file).pipe(res);
+      const headers = { "Content-Type": types[path.extname(file).toLowerCase()] || "application/octet-stream",
+        "Cache-Control": "no-store", "Accept-Ranges": "bytes", "Content-Length": st.size };
+      const range = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range || "");
+      if (range) {
+        const start = Number(range[1]);
+        const end = range[2] ? Math.min(Number(range[2]), st.size - 1) : st.size - 1;
+        if (start > end) {
+          res.writeHead(416, { "Content-Range": `bytes */${st.size}` });
+          return res.end();
+        }
+        res.writeHead(206, { ...headers, "Content-Length": end - start + 1, "Content-Range": `bytes ${start}-${end}/${st.size}` });
+        return req.method === "HEAD" ? res.end() : fs.createReadStream(file, { start, end }).pipe(res);
+      }
+      res.writeHead(200, headers);
+      return req.method === "HEAD" ? res.end() : fs.createReadStream(file).pipe(res);
     });
   });
   return new Promise((resolve, reject) => {
@@ -643,6 +655,38 @@ async function setFilters(page, f) {
         !!touchZoom.viewport && !!touchPan.viewport && touchPan.viewport.x[0] > touchZoom.viewport.x[0]);
     } finally { await touchContext.close(); }
 
+    section("Playback and scene navigation");
+    for (const width of [1600, 750, 390]) {
+      await page.setViewportSize({ width, height: 844 });
+      for (const [tab, video, play, range, label] of [
+        ["fishvis", "#fvVideo", "#fvPlay", "#fvTimeRange", "#fvFrameHint"],
+        ["griidc", "#griidcVideo", "#gPlay", "#gFrameRange", "#gTime"]
+      ]) {
+        await openTab(page, tab);
+        await page.waitForFunction(sel => document.querySelector(sel).readyState >= 2, video);
+        const position = await page.locator(video).evaluate(el => el.currentTime);
+        await page.click(play);
+        await page.waitForFunction(([sel, time]) => Math.abs(document.querySelector(sel).currentTime - time) > 0.2, [video, position]);
+        await page.click(play);
+        await page.waitForFunction(sel => document.querySelector(sel).paused, video);
+        await page.locator(range).press(tab === "fishvis" ? "Home" : "End");
+        const target = tab === "fishvis" ? 0 : 14;
+        await page.waitForFunction(([sel, time]) => Math.abs(document.querySelector(sel).currentTime - time) < 0.1 &&
+          !document.querySelector(sel).seeking, [video, target]);
+        const result = await page.locator(label).innerText();
+        check(`video_${tab}_${width}`, "decoded, played, paused, and sought with annotation feedback",
+          result, tab === "fishvis" ? /no selectable/.test(result) : /video 14/.test(result));
+      }
+      for (const tab of ["fishvis", "fdwe", "griidc"]) {
+        await openTab(page, tab);
+        await page.locator("#analyzeOwn").click();
+        await page.waitForURL(`**/upload.html?from=${tab}`);
+        const back = await page.locator("#uw-return").getAttribute("href");
+        await page.locator("#uw-return").click();
+        await page.waitForURL(`**/index.html#${tab}`);
+        check(`upload_${tab}_${width}`, `return to #${tab}`, back, back.endsWith(`#${tab}`));
+      }
+    }
     check("X_no_page_errors", 0, errors.length, errors.length === 0);
   } catch (e) {
     check("X_fatal", "no exception", e.message, false);

@@ -259,8 +259,7 @@
       const px = x(active.length), label = `Fish #${active.id}, ${number(active.length, 1)} mm`;
       mark = active.weight != null
         ? `<circle cx="${px}" cy="${y(active.weight)}" r="6" fill="var(--accent)" stroke="var(--card)" stroke-width="2">${title(label)}</circle>`
-        : line(px, B, px, T, 'stroke="var(--chart-warning)" stroke-dasharray="5 4" stroke-width="2"') +
-          `<circle cx="${px}" cy="${B}" r="4.5" fill="var(--chart-warning)">${title(label + ", weight unavailable")}</circle>`;
+        : line(px, B, px, T, 'stroke="var(--chart-warning)" stroke-dasharray="5 4" stroke-width="2"');
     }
     return svg("fishvisPlot", "Length–weight curve with supported lengths shaded", band + raw + baseline + other + mark);
   }
