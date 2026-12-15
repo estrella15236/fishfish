@@ -304,14 +304,14 @@
     const plot = charts.qualityTradeoff(state.fdweEval.test.map(item => ({ id: item.policy.id, action: item.policy.id,
       label: shortPolicy(item.policy.id), x: item.coverageCorrect, y: item.acceptedPrecision })), pid);
     el.innerHTML = plot + `
-      <div class="metricRow"><span>K/A precision</span><b>${pct(row.acceptedPrecision)}</b></div>
-      <div class="metricRow"><span>K/N coverage</span><b>${pct(row.coverageCorrect)}</b></div>
-      <div class="metricRow"><span>MAE (K)</span><b>${num(baseMae, 2)} → <span class="${mae < baseMae ? "good" : ""}">${num(mae, 2)} g</span></b></div>
+      <div class="metricRow"><span>Share of accepted estimates matched and correctly classified</span><b>${pct(row.acceptedPrecision)}</b></div>
+      <div class="metricRow"><span>Share of annotated fish matched, correctly classified and accepted</span><b>${pct(row.coverageCorrect)}</b></div>
+      <div class="metricRow"><span>Average absolute weight error for those fish</span><b>${mae == null ? "Unavailable" : `${num(baseMae, 2)} → <span class="${mae < baseMae ? "good" : ""}">${num(mae, 2)} g</span>`}</b></div>
       <div class="maeBar"><span class="maeNow" style="width:${width}%"></span><span class="maeBaseMark"></span></div>
-      <div class="barLegend"><span>baseline ${num(baseMae, 2)} g</span><span>${esc(shortPolicy(pid))}</span></div>`;
+      <div class="barLegend"><span>Default checks · ${num(baseMae, 2)} g</span><span>${esc(shortPolicy(pid))}</span></div>`;
   }
   function shortPolicy(id) {
-    return ({ fdwe_baseline: "Baseline", fdwe_lenient: "Lenient", fdwe_moderate: "Moderate", fdwe_strict: "Strict" })[id] || id;
+    return ({ fdwe_baseline: "Default checks", fdwe_lenient: "Added checks", fdwe_moderate: "Tighter checks", fdwe_strict: "Strict checks" })[id] || id;
   }
   function renderFdweCanvas() {
     const s = state.scenes.fdwe, sample = s.sample;

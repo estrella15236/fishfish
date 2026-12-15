@@ -19,7 +19,6 @@ function loadPlaywright() {
   for (const x of c) { try { return require(x); } catch (e) {} }
   throw new Error('playwright not found');
 }
-const { chromium } = loadPlaywright();
 const root = path.resolve(__dirname, '..');
 const port = 8031;
 const base = `http://127.0.0.1:${port}/fishfish/`;
@@ -164,6 +163,7 @@ async function setFilters(page, f) {
     console.log(base);
     return;
   }
+  const { chromium } = loadPlaywright();
   const browser = await chromium.launch({ channel: "chrome", headless: true });
   const context = await browser.newContext({ viewport: { width: 1600, height: 1000 } });
   await context.route(/^https:\/\/(cdn\.tailwindcss\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//, r => r.abort());
