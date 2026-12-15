@@ -5,7 +5,6 @@
   const esc = value => String(value).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const number = (value, digits = 0) => Number(value).toFixed(digits);
   const spread = (min, max, i, count) => min + (max - min) * i / (count - 1);
-  const divisions = Array.from({ length: 5 }, (_, i) => i);
   const scale = (min, max, start, end) => value => start + (end - start) * (value - min) / (max - min);
   const text = (x, y, text, extra = "") => `<text class="chartText" x="${x}" y="${y}" ${extra}>${esc(text)}</text>`;
   const line = (x1, y1, x2, y2, extra = "") => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${extra}/>`;
@@ -232,20 +231,24 @@
   }
   function lengthWeight(species, active, records) {
     const { minMm, maxMm, a, b } = species;
+    const left = 36, right = 301, top = 23, bottom = 149;
     const weight = length => a * (length / 10) ** b;
     const min = Math.max(0, Math.floor(Math.min(active.baseline, active.length ?? maxMm, minMm) / 25) * 25 - 25);
     const max = Math.ceil(Math.max(active.baseline, active.length ?? 0, maxMm) / 25) * 25 + 25;
     const yMax = Math.ceil(weight(max) / 40) * 40;
-    const x = scale(min, max, L, R), y = scale(0, yMax, B, T);
-    const xTicks = divisions.map(i => Math.round(spread(min, max, i, 5)));
-    const yTicks = divisions.map(i => spread(0, yMax, i, 5));
+    const x = scale(min, max, left, right), y = scale(0, yMax, bottom, top);
+    const xTicks = [min, Math.round((min + max) / 2), max];
+    const yTicks = [0, yMax / 2, yMax];
     const path = (from, to) => Array.from({ length: 40 }, (_, i) => {
       const v = spread(from, to, i, 40);
       return `${x(v)},${y(weight(v))}`;
     }).join(" ");
-    const band = `<rect x="${x(minMm)}" y="${T}" width="${x(maxMm) - x(minMm)}" height="${B - T}" fill="var(--accent-light)"/>`;
-    const raw = axes(x, y, xTicks, yTicks, "Total length (mm)", "Estimated weight (g)") +
-      line(x(minMm), B, x(minMm), T, 'class="chartReference"') + line(x(maxMm), B, x(maxMm), T, 'class="chartReference"') +
+    const band = `<rect x="${x(minMm)}" y="${top}" width="${x(maxMm) - x(minMm)}" height="${bottom - top}" fill="var(--accent-light)"/>`;
+    const raw = yTicks.map(v => line(left, y(v), right, y(v), 'class="chartGrid"') +
+      text(left - 6, y(v) + 4, v, 'text-anchor="end"')).join("") +
+      xTicks.map(v => text(x(v), bottom + 15, v, 'text-anchor="middle"')).join("") +
+      text(left, 14, "Estimated weight (g)") + text(right, bottom + 30, "Total length (mm)", 'text-anchor="end"') +
+      line(x(minMm), bottom, x(minMm), top, 'class="chartReference"') + line(x(maxMm), bottom, x(maxMm), top, 'class="chartReference"') +
       `<polyline points="${path(minMm, maxMm)}" fill="none" stroke="var(--accent)" stroke-width="2.5"/>`;
     const other = records.filter(r => r.length >= min && r.length <= max).map(r => {
       const label = `Fish #${r.id}, ${number(r.length, 1)} mm, ${number(r.weight, 1)} g`;
@@ -259,23 +262,35 @@
       const px = x(active.length), label = `Fish #${active.id}, ${number(active.length, 1)} mm`;
       mark = active.weight != null
         ? `<circle cx="${px}" cy="${y(active.weight)}" r="6" fill="var(--accent)" stroke="var(--card)" stroke-width="2">${title(label)}</circle>`
-        : line(px, B, px, T, 'stroke="var(--chart-warning)" stroke-dasharray="5 4" stroke-width="2"') +
-          `<circle cx="${px}" cy="${B}" r="4.5" fill="var(--chart-warning)">${title(label + ", weight unavailable")}</circle>`;
+        : line(px, bottom, px, top, 'stroke="var(--chart-warning)" stroke-dasharray="5 4" stroke-width="2"');
     }
-    return svg("fishvisPlot", "Length–weight curve with supported lengths shaded", band + raw + baseline + other + mark);
+    return `<svg id="fishvisPlot" viewBox="0 0 320 182" aria-label="Length–weight curve with supported lengths shaded">${band + raw + baseline + other + mark}</svg>`;
   }
   function countTimeline(frames, frame, start, end, track) {
-    const max = 20, x = scale(-0.65, frames.length - 0.35, L, R), y = scale(0, max, B, T);
-    const yTicks = divisions.map(i => i * 5);
-    const xTicks = frames.map((_, i) => i).filter(i => i % 2 === 0 || i === frame);
-    const window = `<rect x="${x(start - .5)}" y="${T}" width="${x(end + .5) - x(start - .5)}" height="${B - T}" fill="var(--accent-light)"/>`;
-    const raw = axes(x, y, xTicks, yTicks, "Seconds in demo clip", "Detections");
-    const bars = frames.map((f, i) => {
+    const first = frames[0].demoTimeS, last = frames.at(-1).demoTimeS;
+    const max = Math.max(5, Math.ceil(Math.max(...frames.map(f => f.count)) / 5) * 5);
+    const x = scale(first - .65, last + .65, L, R), y = scale(0, max, B, T);
+    const yTicks = Array.from({ length: max / 5 + 1 }, (_, i) => i * 5);
+    const xTicks = frames.filter((_, i) => i % 2 === 0).map(f => f.demoTimeS);
+    const windowStart = x(frames[start].demoTimeS - .5), windowEnd = x(frames[end].demoTimeS + .5);
+    const band = `<rect data-count-window x="${windowStart}" y="${T}" width="${windowEnd - windowStart}" height="${B - T}" fill="var(--accent-light)"/>`;
+    const raw = axes(x, y, xTicks, yTicks, "Time in clip (s)", "Detections");
+    const trace = (samples, color) => `<polyline class="countLine" points="${samples.map(f => `${x(f.demoTimeS)},${y(f.count)}`).join(" ")}" fill="none" stroke="${color}" stroke-width="2"/>`;
+    const current = x(frames[frame].demoTimeS);
+    const cursor = line(current, T, current, B, 'class="chartReference"');
+    const points = frames.map((f, i) => {
       const label = `${f.demoTimeS} seconds, ${f.count} detections`;
-      return `<rect class="chartBar" data-chart-action="frame" data-chart-id="${i}" role="button" tabindex="0" aria-label="${label}" x="${x(i) - 9}" y="${y(f.count)}" width="18" height="${B - y(f.count)}" rx="3" fill="${i === frame ? "var(--accent)" : i >= start && i <= end ? "var(--chart-estimate)" : "var(--chart-neutral)"}">${title(label)}</rect>` +
-        (track != null && f.trackIds.includes(track) ? `<circle cx="${x(i)}" cy="${y(f.count) - 6}" r="4" fill="var(--chart-warning)" pointer-events="none" />` : "");
+      const cx = x(f.demoTimeS), cy = y(f.count);
+      const selected = i === frame, highlighted = track != null && f.trackIds.includes(track);
+      const color = selected ? "var(--accent)" : i >= start && i <= end ? "var(--chart-estimate)" : "var(--chart-neutral)";
+      return `<g ${pointAttrs("frame", i, label)} aria-pressed="${selected}">
+        <rect class="countHit" x="${cx - 14}" y="${T}" width="28" height="${B - T}" rx="3" fill="transparent" />
+        <circle cx="${cx}" cy="${cy}" r="${selected ? 7 : 4.5}" fill="${color}" stroke="var(--card)" stroke-width="1.5"/>
+        ${highlighted ? `<circle cx="${cx}" cy="${cy - 11}" r="3.5" fill="var(--chart-warning)"/>` : ""}
+        ${title(label)}</g>`;
     }).join("");
-    return svg("countPlot", "Detection counts at 15 audited seconds. Select any bar to seek the video.", window + raw + bars);
+    return svg("countPlot", "Detection counts by second. Select a dot to jump to that time.",
+      band + raw + trace(frames, "var(--chart-neutral)") + trace(frames.slice(start, end + 1), "var(--chart-estimate)") + cursor + points);
   }
   function qualityTradeoff(rows, selected) {
     const x = scale(0, 1, 32, 230), y = scale(0, 1, 100, 12);

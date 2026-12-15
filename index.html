@@ -16,14 +16,14 @@
 html,body{height:100%;overflow:hidden}
 body{
   margin:0;background:var(--bg);color:var(--ink);
-  font:12px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font:.8125rem/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   -webkit-font-smoothing:antialiased;
 }
 button,a,select,input{font:inherit;color:inherit}
 button{cursor:pointer}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .muted{color:var(--muted)}
-.hint{color:var(--muted);font-size:10px;line-height:1.45}
+.hint{color:var(--muted);font-size:.8125rem;line-height:1.45}
 .grow{flex:1 1 auto}
 .srOnly{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 /* Invisible 1px hooks for the existing automated evidence/perf harnesses. */
@@ -43,11 +43,11 @@ button{cursor:pointer}
 .brandBlock{display:flex;flex-direction:column;justify-content:center;min-width:190px}
 .brand{font-size:17px;font-weight:800;letter-spacing:-.35px;line-height:1.1}
 .brand span{color:var(--blue)}
-.subtitle{font-size:9px;letter-spacing:.55px;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.subtitle{font-size:.8125rem;letter-spacing:.55px;text-transform:uppercase;color:var(--faint);white-space:nowrap}
 .scenePills{display:flex;align-items:center;gap:4px;background:#f1f5f9;border:1px solid var(--line);border-radius:999px;padding:3px;flex:1 1 auto;max-width:760px;margin:0 auto}
 .scenePills button{
   border:0;background:transparent;border-radius:999px;padding:6px 13px;
-  font-size:11px;color:var(--muted);white-space:nowrap;flex:1 1 0;text-align:center;
+  font-size:.8125rem;color:var(--muted);white-space:nowrap;flex:1 1 0;text-align:center;
 }
 .scenePills button b{font-weight:800;color:var(--faint);margin-right:2px}
 .scenePills button.on{background:#0f172a;color:#fff;font-weight:700;box-shadow:0 1px 3px rgba(15,23,42,.22)}
@@ -55,7 +55,7 @@ button{cursor:pointer}
 .topActions{display:flex;align-items:center;gap:8px;justify-content:flex-end;min-width:210px}
 .btn{
   border:1px solid var(--line2);background:#fff;border-radius:8px;
-  padding:6px 11px;font-size:11px;text-decoration:none;color:var(--ink);
+  padding:6px 11px;font-size:.8125rem;text-decoration:none;color:var(--ink);
   display:inline-flex;align-items:center;justify-content:center;
 }
 .btn:hover{background:#f8fafc}
@@ -64,7 +64,7 @@ button{cursor:pointer}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 .miniBtn{
   border:1px solid var(--line2);background:#fff;border-radius:6px;
-  padding:3px 7px;font-size:10px;color:var(--muted);white-space:nowrap;
+  padding:3px 7px;font-size:.8125rem;color:var(--muted);white-space:nowrap;
 }
 .miniBtn:hover{background:#f8fafc;color:var(--ink)}
 .miniBtn:disabled{opacity:.4;cursor:not-allowed}
@@ -89,28 +89,28 @@ button{cursor:pointer}
 }
 .toolSet{display:none;align-items:center;gap:6px;width:100%;height:100%;min-width:0}
 .toolSet.on{display:flex}
-.toolLabel{font-size:9px;text-transform:uppercase;letter-spacing:.5px;color:var(--faint);white-space:nowrap}
+.toolLabel{font-size:.8125rem;text-transform:uppercase;letter-spacing:.5px;color:var(--faint);white-space:nowrap}
 .sampleChip{
   border:1px solid var(--line);background:#f8fafc;border-radius:999px;
-  padding:3px 8px;font:10px ui-monospace,monospace;color:var(--muted);white-space:nowrap;
+  padding:3px 8px;font:.8125rem ui-monospace,monospace;color:var(--muted);white-space:nowrap;
 }
 .sampleChip.on{background:#0f172a;border-color:#0f172a;color:#fff}
 select.sampleSelect{
   border:1px solid var(--line);border-radius:6px;background:#fff;
-  padding:3px 6px;font-size:10px;max-width:150px;color:var(--ink);
+  padding:3px 6px;font-size:.8125rem;max-width:150px;color:var(--ink);
 }
 .chips{display:flex;align-items:center;gap:4px;min-width:0;overflow-x:auto;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .keyChip{
   border:1px solid var(--line);background:#fff;border-radius:999px;
-  padding:3px 8px;font-size:10px;color:var(--muted);white-space:nowrap;
+  padding:3px 8px;font-size:.8125rem;color:var(--muted);white-space:nowrap;
 }
 .keyChip b{font-weight:800;color:var(--ink)}
 .keyChip:hover{background:#f8fafc}
 .keyChip.on{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}
 input[type=range]{accent-color:#0f172a;height:14px;min-width:60px}
 #fvTimeRange,#gFrameRange{flex:1 1 auto;min-width:50px}
-.playBtn{width:26px;height:22px;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:9px}
+.playBtn{width:26px;height:22px;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:.8125rem}
 
 .canvasStage{flex:1 1 auto;min-height:0;position:relative;background:var(--dark);overflow:hidden}
 .stageView{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:8px}
@@ -126,7 +126,7 @@ input[type=range]{accent-color:#0f172a;height:14px;min-width:60px}
 .legend{
   flex:0 0 28px;height:28px;display:flex;align-items:center;gap:14px;
   padding:0 10px;border-top:1px solid var(--line);background:#fff;
-  font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;
+  font-size:.8125rem;color:var(--muted);white-space:nowrap;overflow:hidden;
 }
 .legendItem{display:inline-flex;align-items:center;gap:5px}
 .legendSwatch{width:18px;height:0;border-top:2px solid;display:inline-block}
@@ -139,31 +139,31 @@ input[type=range]{accent-color:#0f172a;height:14px;min-width:60px}
 .errorOverlay.show{display:block}
 .errCard{
   border:1px solid #fecdd3;background:#fff1f2;color:#9f1239;border-radius:9px;
-  padding:8px 10px;font-size:11px;box-shadow:0 4px 18px rgba(15,23,42,.18);
+  padding:8px 10px;font-size:.8125rem;box-shadow:0 4px 18px rgba(15,23,42,.18);
 }
 
 /* ---------------------------------------------------------------- middle: controls */
 .ctrlHead{
   flex:0 0 36px;height:36px;display:flex;align-items:center;justify-content:space-between;
   padding:0 12px;border-bottom:1px solid var(--line);background:#fff;
-  font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);
+  font-size:.8125rem;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);
 }
 .ctrlBody{flex:1 1 auto;min-height:0;overflow-y:auto;padding:12px;background:var(--panel)}
 .ctrlView{display:none;flex-direction:column;gap:10px}
 .ctrlView.on{display:flex}
-.ctrlLabel{font-size:9px;text-transform:uppercase;letter-spacing:.55px;color:var(--faint);font-weight:700}
-.cardTitle{font-size:12px;font-weight:800;letter-spacing:-.1px}
+.ctrlLabel{font-size:.8125rem;text-transform:uppercase;letter-spacing:.55px;color:var(--faint);font-weight:700}
+.cardTitle{font-size:.8125rem;font-weight:800;letter-spacing:-.1px}
 .seg{
   display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;
   border:1px solid var(--line);border-radius:9px;padding:3px;background:#fff;
 }
 .seg button{
   border:0;background:transparent;border-radius:6px;padding:7px 3px;
-  font-size:10px;color:var(--muted);white-space:nowrap;
+  font-size:.8125rem;color:var(--muted);white-space:nowrap;
 }
 .seg button.on{background:#0f172a;color:#fff;font-weight:700}
 .seg2{display:grid;grid-template-columns:1fr 1.35fr;gap:3px;border:1px solid var(--line);border-radius:9px;padding:3px;background:#fff}
-.seg2 button{border:0;background:transparent;border-radius:6px;padding:6px 4px;font-size:10px;color:var(--muted)}
+.seg2 button{border:0;background:transparent;border-radius:6px;padding:6px 4px;font-size:.8125rem;color:var(--muted)}
 .seg2 button.on{background:#0f172a;color:#fff;font-weight:700}
 
 .impactCard{
@@ -171,37 +171,37 @@ input[type=range]{accent-color:#0f172a;height:14px;min-width:60px}
   padding:10px 11px;box-shadow:0 1px 2px rgba(15,23,42,.04);
 }
 .impactTitle{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
-.impactTitle b{font-size:11px}
+.impactTitle b{font-size:.8125rem}
 .cmpRow{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px dashed #e8edf3}
 .cmpRow:last-child{border-bottom:0}
-.cmpLabel{font-size:10px;color:var(--muted);line-height:1.3}
+.cmpLabel{font-size:.8125rem;color:var(--muted);line-height:1.3}
 .cmpNum{font-size:18px;font-weight:800;letter-spacing:-.4px;white-space:nowrap}
-.cmpNum .arrow{color:var(--faint);font-weight:500;font-size:12px;margin:0 2px}
+.cmpNum .arrow{color:var(--faint);font-weight:500;font-size:.8125rem;margin:0 2px}
 .cmpNum b.down{color:var(--red)}
 .cmpNum b.up{color:var(--green)}
 .cmpNum.hot{color:var(--red)}
-.cmpSub{font-size:9px;color:var(--faint);margin-top:1px}
+.cmpSub{font-size:.8125rem;color:var(--faint);margin-top:1px}
 .microCard{border:1px solid var(--line);border-radius:10px;background:#fff;padding:9px 10px}
-.microHead{font-size:9px;text-transform:uppercase;letter-spacing:.5px;color:var(--faint);font-weight:800;margin-bottom:5px}
-.metricRow{display:flex;align-items:baseline;justify-content:space-between;font-size:10px;padding:3px 0;color:var(--muted)}
-.metricRow b{color:var(--ink);font-size:11px}
+.microHead{font-size:.8125rem;text-transform:uppercase;letter-spacing:.5px;color:var(--faint);font-weight:800;margin-bottom:5px}
+.metricRow{display:flex;align-items:baseline;justify-content:space-between;font-size:.8125rem;padding:3px 0;color:var(--muted)}
+.metricRow b{color:var(--ink);font-size:.8125rem}
 .metricRow .good{color:var(--green)}
 .maeBar{position:relative;height:6px;border-radius:999px;background:#e8edf3;margin:5px 0 2px;overflow:hidden}
 .maeBar .maeNow{position:absolute;left:0;top:0;bottom:0;background:var(--blue);border-radius:999px;min-width:4px}
 .maeBar .maeBaseMark{position:absolute;right:0;top:-2px;bottom:-2px;width:1px;background:#94a3b8}
-.barLegend{display:flex;justify-content:space-between;font-size:9px;color:var(--faint)}
+.barLegend{display:flex;justify-content:space-between;font-size:.8125rem;color:var(--faint)}
 
 .switchCard{
   border:1px solid var(--line);border-radius:10px;background:#fff;padding:9px 10px;
   display:grid;grid-template-columns:1fr auto;gap:6px 8px;align-items:center;
 }
 .switchCard.locked{background:#fcfdff}
-.switchCard b{font-size:11px}
+.switchCard b{font-size:.8125rem}
 .switch{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px;background:#f1f5f9}
-.switch button{border:0;background:transparent;border-radius:999px;padding:5px 11px;font-size:10px;font-weight:800;color:var(--muted)}
+.switch button{border:0;background:transparent;border-radius:999px;padding:5px 11px;font-size:.8125rem;font-weight:800;color:var(--muted)}
 .switch button.on{background:#0f172a;color:#fff}
-.switchStatic{font-size:10px;font-weight:800;color:#047857;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:999px;padding:4px 9px}
-.rules{grid-column:1 / -1;font:10px ui-monospace,monospace;color:var(--muted);line-height:1.55}
+.switchStatic{font-size:.8125rem;font-weight:800;color:#047857;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:999px;padding:4px 9px}
+.rules{grid-column:1 / -1;font:.8125rem ui-monospace,monospace;color:var(--muted);line-height:1.55}
 
 .cascadeCard{border:1px solid var(--line);border-radius:11px;background:#fff;padding:10px}
 .cascade{display:flex;flex-direction:column;gap:0;margin-top:6px}
@@ -209,16 +209,16 @@ input[type=range]{accent-color:#0f172a;height:14px;min-width:60px}
   display:flex;align-items:center;justify-content:space-between;gap:8px;
   border:1px solid #bfdbfe;background:#eff6ff;border-radius:8px;padding:7px 9px;
 }
-.node .nodeName{font-size:10px;font-weight:700;color:#1e3a8a}
-.node .nodeCount{font:10px ui-monospace,monospace;color:#1d4ed8}
-.node .nodeState{font-size:9px;font-weight:800;letter-spacing:.4px;color:#1d4ed8;margin-left:6px}
+.node .nodeName{font-size:.8125rem;font-weight:700;color:#1e3a8a}
+.node .nodeCount{font:.8125rem ui-monospace,monospace;color:#1d4ed8}
+.node .nodeState{font-size:.8125rem;font-weight:800;letter-spacing:.4px;color:#1d4ed8;margin-left:6px}
 .node.revoked{border-color:#fecdd3;background:#fff1f2}
 .node.revoked .nodeName{color:#9f1239}
 .node.revoked .nodeCount{color:#be123c}
 .node.revoked .nodeState{color:#be123c}
 .connector{
   height:16px;display:flex;align-items:center;justify-content:center;gap:4px;
-  color:#94a3b8;font-size:9px;line-height:1;position:relative;
+  color:#94a3b8;font-size:.8125rem;line-height:1;position:relative;
 }
 .connector::before{content:"";position:absolute;top:0;bottom:0;width:1px;background:#cbd5e1}
 .connector span{position:relative;background:#fff;padding:0 4px}
@@ -227,20 +227,20 @@ input[type=range]{accent-color:#0f172a;height:14px;min-width:60px}
 .connector.broken span{background:#fff}
 
 .stepper{display:flex;align-items:center;gap:6px}
-.stepper .miniBtn{width:26px;height:26px;font-size:12px;padding:0}
+.stepper .miniBtn{width:26px;height:26px;font-size:.8125rem;padding:0}
 .frameValue{font:800 18px ui-monospace,monospace;letter-spacing:-.5px;min-width:42px;text-align:center}
-.frameMeta{font-size:9px;color:var(--faint)}
+.frameMeta{font-size:.8125rem;color:var(--faint)}
 .safetyCard{border:1px solid var(--line);border-radius:10px;background:#fff;padding:9px 10px}
 .bigStat{display:flex;align-items:baseline;gap:5px;margin-top:3px}
 .bigStat .n{font-size:24px;font-weight:800;letter-spacing:-.8px;line-height:1}
-.bigStat .u{font-size:10px;color:var(--muted)}
-.bigStat .med{margin-left:auto;font-size:10px;color:var(--muted)}
+.bigStat .u{font-size:.8125rem;color:var(--muted)}
+.bigStat .med{margin-left:auto;font-size:.8125rem;color:var(--muted)}
 .contractLocked{
   border:1px solid #fecdd3;border-radius:10px;background:#fff1f2;padding:9px 10px;
 }
-.lockHead{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:10px;font-weight:800;color:#9f1239}
-.lockVal{font:11px ui-monospace,monospace;color:#be123c;margin-top:4px}
-.lockReason{font:10px ui-monospace,monospace;color:#be123c;margin-top:2px}
+.lockHead{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:.8125rem;font-weight:800;color:#9f1239}
+.lockVal{font:.8125rem ui-monospace,monospace;color:#be123c;margin-top:4px}
+.lockReason{font:.8125rem ui-monospace,monospace;color:#be123c;margin-top:2px}
 
 /* ---------------------------------------------------------------- right: ledger */
 .ledgerHead{
@@ -251,13 +251,13 @@ input[type=range]{accent-color:#0f172a;height:14px;min-width:60px}
 .filterPills::-webkit-scrollbar{display:none}
 .pillBtn{
   border:1px solid var(--line);background:#fff;border-radius:999px;
-  padding:4px 9px;font-size:10px;color:var(--muted);white-space:nowrap;
+  padding:4px 9px;font-size:.8125rem;color:var(--muted);white-space:nowrap;
 }
 .pillBtn b{font-weight:800;color:var(--ink);margin-left:2px}
 .pillBtn.on{background:#0f172a;border-color:#0f172a;color:#fff}
 .pillBtn.on b{color:#7dd3fc}
 .ledgerTableWrap{flex:1 1 auto;min-height:0;overflow:auto;background:#fff}
-table.ledgerTable{width:100%;border-collapse:collapse;table-layout:fixed;font-size:11px}
+table.ledgerTable{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.8125rem}
 table.ledgerTable col.c1{width:23%}
 table.ledgerTable col.c2{width:15%}
 table.ledgerTable col.c3{width:17%}
@@ -265,7 +265,7 @@ table.ledgerTable col.c4{width:14%}
 table.ledgerTable col.c5{width:31%}
 table.ledgerTable th{
   position:sticky;top:0;z-index:2;background:#f8fafc;text-align:left;
-  font-size:9px;text-transform:uppercase;letter-spacing:.45px;color:var(--faint);
+  font-size:.8125rem;text-transform:uppercase;letter-spacing:.45px;color:var(--faint);
   font-weight:800;padding:5px 6px;border-bottom:1px solid var(--line);
 }
 table.ledgerTable td{
@@ -276,10 +276,10 @@ table.ledgerTable tr.row{cursor:pointer}
 table.ledgerTable tr.row:hover{background:#f8fbff}
 table.ledgerTable tr.row.sel{background:#eff6ff;box-shadow:inset 2px 0 0 var(--blue)}
 table.ledgerTable tr.row.flash{background:#fef9c3}
-.idCell{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10px;color:#1e293b}
+.idCell{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.8125rem;color:#1e293b}
 .evBadge{
   display:inline-flex;align-items:center;border-radius:5px;padding:1px 6px;
-  font-size:9px;font-weight:800;border:1px solid;white-space:nowrap;
+  font-size:.8125rem;font-weight:800;border:1px solid;white-space:nowrap;
 }
 .evBadge.measured{background:#ecfdf5;color:#047857;border-color:#a7f3d0}
 .evBadge.estimated{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
@@ -287,46 +287,46 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
 .evBadge.detected{background:#f8fafc;color:#64748b;border-color:#e2e8f0}
 .statusBadge{
   display:inline-flex;align-items:center;border-radius:5px;padding:1px 6px;
-  font-size:9px;font-weight:800;border:1px solid;letter-spacing:.25px;white-space:nowrap;
+  font-size:.8125rem;font-weight:800;border:1px solid;letter-spacing:.25px;white-space:nowrap;
 }
 .statusBadge.valid{background:#ecfdf5;color:#047857;border-color:#a7f3d0}
 .statusBadge.revoked{background:#fff1f2;color:#be123c;border-color:#fecdd3}
-.valCell{font-family:ui-monospace,monospace;font-size:10px}
+.valCell{font-family:ui-monospace,monospace;font-size:.8125rem}
 .nullVal{color:#94a3b8;font-style:italic}
-.reasonCell{font-size:9px;color:var(--muted);overflow:hidden;text-overflow:ellipsis}
+.reasonCell{font-size:.8125rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis}
 .reasonCell.revoked{color:var(--red);font-weight:700}
 .reasonBad{color:var(--red)}
-.ledgerEmpty{padding:18px;text-align:center;color:var(--faint);font-size:11px}
+.ledgerEmpty{padding:18px;text-align:center;color:var(--faint);font-size:.8125rem}
 .ledgerDrawer{
   flex:0 0 35%;min-height:0;border-top:1px solid var(--line);background:#f8fafc;
   display:flex;flex-direction:column;overflow:hidden;
 }
 #ledgerDrawerBody{flex:1 1 auto;min-height:0;overflow-y:auto;padding:9px 10px}
-.drawerEmpty{color:var(--faint);font-size:11px;line-height:1.65;padding-top:6px}
+.drawerEmpty{color:var(--faint);font-size:.8125rem;line-height:1.65;padding-top:6px}
 .drawerTop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
-.drawerTop .oid{font:10px ui-monospace,monospace;color:var(--ink);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.dsTitle{font-size:9px;text-transform:uppercase;letter-spacing:.55px;color:var(--faint);font-weight:800;margin:7px 0 3px}
+.drawerTop .oid{font:.8125rem ui-monospace,monospace;color:var(--ink);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dsTitle{font-size:.8125rem;text-transform:uppercase;letter-spacing:.55px;color:var(--faint);font-weight:800;margin:7px 0 3px}
 .depRow{display:flex;flex-wrap:wrap;gap:4px}
-.depChip{border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;border-radius:5px;padding:1px 6px;font:9px ui-monospace,monospace}
+.depChip{border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;border-radius:5px;padding:1px 6px;font:.8125rem ui-monospace,monospace}
 .depChip:hover{background:#dbeafe}
 .checkList{display:flex;flex-wrap:wrap;gap:3px}
-.check{border-radius:4px;padding:1px 5px;font:9px ui-monospace,monospace;border:1px solid}
+.check{border-radius:4px;padding:1px 5px;font:.8125rem ui-monospace,monospace;border:1px solid}
 .check.ok{background:#ecfdf5;color:#047857;border-color:#a7f3d0}
 .check.fail{background:#fff1f2;color:#be123c;border-color:#fecdd3}
-.metaGrid{display:grid;grid-template-columns:88px minmax(0,1fr);gap:2px 7px;font-size:9px}
+.metaGrid{display:grid;grid-template-columns:88px minmax(0,1fr);gap:2px 7px;font-size:.8125rem}
 .metaGrid .k{color:var(--faint);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .metaGrid .v{color:#334155;font-family:ui-monospace,monospace;word-break:break-all;line-height:1.4}
 .metaGrid .v em{color:#cbd5e1;font-style:normal}
 .drawerFooter{
   flex:0 0 18px;height:18px;border-top:1px solid var(--line);background:#fff;
   display:flex;align-items:center;justify-content:space-between;padding:0 8px;
-  font-size:8px;color:var(--faint);overflow:hidden;white-space:nowrap;
+  font-size:.8125rem;color:var(--faint);overflow:hidden;white-space:nowrap;
 }
 #ledgerNote{overflow:hidden;text-overflow:ellipsis}
 
 .toast{
   position:fixed;right:16px;bottom:16px;max-width:420px;padding:9px 13px;border-radius:9px;
-  font-size:11px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60;
+  font-size:.8125rem;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60;
 }
 .toast.on{opacity:1}
 .toast.ok{background:#0f172a;color:#e2e8f0}
@@ -372,11 +372,8 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
     </div>
     <div class="canvasTools">
       <div class="toolSet" id="tools-fdwe">
-        <span class="toolLabel">Sample</span>
-        <button class="sampleChip" data-sample-preset="2021_02_25_den_helder_1148_rgb.png">1148_rgb</button>
-        <button class="sampleChip" data-sample-preset="2021_02_25_den_helder_1006_rgb.png">1006_rgb</button>
-        <button class="sampleChip" data-sample-preset="2021_04_01_wageningen_1471_rgb.png">1471_rgb</button>
-        <select id="fdweSample" class="sampleSelect" aria-label="FDWE sample"></select>
+        <div id="fdwePhotoShortcuts" role="group" aria-label="Featured photos"></div>
+        <label class="photoSelect">All photos <select id="fdweSample" class="sampleSelect" aria-label="Choose a fish photo"></select></label>
         <span class="grow"></span>
         <button class="miniBtn" id="fdweExportJson" title="Export selected image JSON">JSON</button>
         <button class="miniBtn" id="fdweExportCsv" title="Export selected image CSV">CSV</button>
@@ -423,6 +420,14 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
       <div class="errorOverlay" id="fvError"></div>
       <div class="errorOverlay" id="gError"></div>
     </div>
+    <div id="fvFrameTools"><p class="hint" id="fvFrameHint">Measurements are available at marked times.</p>
+      <button class="miniBtn" id="fvJumpFrame" type="button">Jump to a measurement frame</button>
+      <div id="fvChoices" aria-label="Selectable fish"></div>
+      <div class="chartButtons" id="fvVideoLayers" role="group" aria-label="Video view">
+        <button class="miniBtn" data-layer="original" type="button">Original video</button>
+        <button class="miniBtn" data-layer="evidence" type="button">Measurement frame boxes</button>
+      </div>
+    </div>
 
     <div class="legend" id="legend">
       <span class="legendItem"><i class="legendSwatch solidGreen"></i>Measured</span>
@@ -430,19 +435,20 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
       <span class="legendItem"><i class="legendSwatch dashRed"></i>Revoked / Rejected</span>
       <span class="legendItem"><i class="legendSwatch solidGray"></i>Detected-Only</span>
     </div>
-    <div class="chartPanel" id="workChart">
-      <div class="chartHeading"><h3 id="chartTitle">Length–weight relationship</h3><span id="chartSummary"></span></div>
-      <div class="chartTools" id="chartTools" hidden></div>
-      <div id="chartSurface"></div>
-      <div id="chartActions"></div>
-    </div>
+  </section>
+
+  <section class="panelCol verifyCol" id="verify">
+    <div class="sectionHead"><h2>Verify</h2><span id="verifyLabel">Selected fish</span></div>
+    <div class="verifyBody" id="verifyBody"><p>Loading measurement evidence…</p></div>
   </section>
 
   <section class="panelCol controlCol" id="explore">
     <div class="sectionHead"><h2>Explore</h2><span id="ctrlPolicyTag">Scale on</span></div>
     <div class="ctrlBody">
       <div class="ctrlView" id="ctrl-fdwe">
-        <label class="field">Fish group<select id="fdweSpecies"><option value="">All species</option></select></label>
+        <details class="microCard"><summary>Filter by reference species</summary>
+          <label class="field">Species in dataset annotations<select id="fdweSpecies"><option value="">Include every reference species</option></select></label>
+        </details>
         <div class="sliderField">
           <label for="fdweLevel">Target coverage <output id="fdweLevelValue">0.90</output></label>
           <input type="range" id="fdweLevel" min="0.80" max="0.99" step="0.01" value="0.90" aria-describedby="fdweCoverageHint" disabled />
@@ -456,19 +462,19 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
         </div>
         <div class="ctrlLabel">Quality gate</div>
         <div class="seg" id="fdwePolicyButtons" role="group" aria-label="FDWE quality gate">
-          <button data-policy="fdwe_baseline" class="on">Baseline</button>
-          <button data-policy="fdwe_lenient">Lenient</button>
-          <button data-policy="fdwe_moderate">Moderate</button>
-          <button data-policy="fdwe_strict">Strict</button>
+          <button data-policy="fdwe_baseline" class="on">Default checks</button>
+          <button data-policy="fdwe_lenient">Added checks</button>
+          <button data-policy="fdwe_moderate">Tighter checks</button>
+          <button data-policy="fdwe_strict">Strict checks</button>
         </div>
         <div class="impactCard">
-          <div class="impactTitle"><b>Selected image</b><span class="hint" id="fdweImpactSample">1148_rgb</span></div>
+          <div class="impactTitle"><b>Selected photo</b><span class="hint" id="fdweImpactSample">Photo 1</span></div>
           <div class="cmpRow">
             <span class="cmpLabel">Accepted Predictions</span>
             <span class="cmpNum"><span id="cmpAcceptedBase">5</span><span class="arrow">→</span><b id="cmpAcceptedNow">5</b></span>
           </div>
           <div class="cmpRow">
-            <span class="cmpLabel">Correct &amp; Matched (K)</span>
+            <span class="cmpLabel">Matched and correctly classified</span>
             <span class="cmpNum"><span id="cmpKBase">2</span><span class="arrow">→</span><b id="cmpKNow">2</b></span>
           </div>
           <div class="cmpRow">
@@ -522,6 +528,12 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
           <div class="cardTitle">Current outputs</div>
           <div class="cascade" id="fvCascade"></div>
         </div>
+        <div class="chartPanel" id="workChart">
+          <div class="chartHeading"><h3 id="chartTitle">Length–weight relationship</h3><span id="chartSummary"></span></div>
+          <div class="chartTools" id="chartTools" hidden></div>
+          <div id="chartSurface"></div>
+          <div id="chartActions"></div>
+        </div>
       </div>
 
       <div class="ctrlView" id="ctrl-griidc">
@@ -537,23 +549,27 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
           <button data-track="all" class="on">All tracks</button>
           <button data-track="6">Inspect track #6</button>
         </div>
-        <div class="countWindow">
-          <label class="field">First second <select id="gWindowStart"></select></label>
-          <label class="field">Last second <select id="gWindowEnd"></select></label>
-        </div>
+        <fieldset class="countWindow" id="gWindow" disabled>
+          <legend>Time range for the median</legend>
+          <div class="countWindowValues">
+            <label for="gWindowStart">Start <span id="gStartTime">0 s</span></label>
+            <label for="gWindowEnd">End <span id="gEndTime">14 s</span></label>
+          </div>
+          <div class="countWindowTrack">
+            <div class="countWindowRail" aria-hidden="true"></div>
+            <input id="gWindowStart" type="range" min="0" max="14" step="1" value="0" aria-label="Start second" aria-valuetext="0 seconds" />
+            <input id="gWindowEnd" type="range" min="0" max="14" step="1" value="14" aria-label="End second" aria-valuetext="14 seconds" />
+          </div>
+        </fieldset>
         <label class="checkField"><input type="checkbox" id="gBoxes" checked /> Show detection boxes</label>
         <div class="safetyCard">
           <div class="hint">Current frame valid count</div>
-          <div class="bigStat"><span class="n" id="gFrameCount">—</span><span class="u">fish</span><span class="med">15-frame median <b id="gMedian">—</b></span></div>
+          <div class="bigStat"><span class="n" id="gFrameCount">—</span><span class="u">fish</span><span class="med">Range median <b id="gMedian">—</b></span></div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="panelCol verifyCol" id="verify">
-    <div class="sectionHead"><h2>Verify</h2><span id="verifyLabel">Selected fish</span></div>
-    <div class="verifyBody" id="verifyBody"><p>Loading measurement evidence…</p></div>
-  </section>
   </div>
 
   <section class="panelCol ledgerCol" id="ledger" aria-labelledby="ledgerHeading">
