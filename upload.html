@@ -50,7 +50,13 @@
     .dropzone strong { font-size:13px; }
     .dropzone span,.micro { font-size:.8125rem;color:var(--muted); }
     .sampleButtons,.actionRow,.toolbar,.scrubRow,.rangeInputs,.entityActions { display:flex;align-items:center;flex-wrap:wrap;gap:7px; }
-    .sampleButtons { display:grid;grid-template-columns:1fr 1fr;margin-top:9px; }
+    .sampleButtons { grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px; }
+    .sampleButtons button { display:grid;gap:6px;padding:0 0 6px;text-align:left;background:none;border:0;border-bottom:2px solid var(--line);font-weight:600; }
+    .sampleButtons img { width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:4px; }
+    .sampleButtons small { color:var(--muted);font-weight:400; }
+    .sampleButtons button:is(:hover,[aria-pressed=true]) { color:var(--accent);border-color:var(--accent); }
+    .mediaCard { scroll-margin-top:140px; }
+    @media(max-width:760px) { .sampleButtons { grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;font-size:13px; } }
     .miniButton { min-height:29px;padding:4px 8px;border:1px solid var(--edge);border-radius:4px;background:var(--panel);font-size:.8125rem; }
     .miniButton:hover { background:var(--accent-dark); }
     .helpText { margin:8px 0 0;font-size:.8125rem;line-height:1.55;color:var(--muted); }
@@ -124,8 +130,14 @@
 
 <main class="uploadMain">
   <div class="uploadHeading">
-    <div><h1>Analyze your own footage</h1><p>Choose an image or video. Analysis runs in this browser.</p></div>
+    <div><h1>Analyze a photo or video</h1><p>Pick a clip below or open your own file. Analysis runs in this browser.</p></div>
     <span id="uw-status" class="status" role="status">Waiting for a file</span>
+  </div>
+  <div class="sampleButtons" role="group" aria-label="Example videos">
+    <button type="button" aria-pressed="false" data-clip="assets/demo-videos/ifremer-trawl-10s.mp4"><img alt="" src="assets/demo-videos/ifremer-trawl-poster.jpg"><span>Crowded trawl <small>· 10 s</small></span></button>
+    <button type="button" aria-pressed="false" data-clip="assets/brackish/bigfish640.mp4"><img alt="" src="assets/brackish/poster.jpg"><span>Low visibility <small>· 6 s</small></span></button>
+    <button type="button" aria-pressed="false" data-clip="assets/demo-videos/fishvis-multispecies-10s.mp4"><img alt="" src="assets/demo-videos/fishvis-poster.jpg"><span>Mixed species <small>· 10 s</small></span></button>
+    <button type="button" aria-pressed="false" data-clip="assets/demo-videos/griidc-mahi-15s.mp4"><img alt="" src="assets/demo-videos/griidc-poster.jpg"><span>Fish in a tank <small>· 15 s</small></span></button>
   </div>
   <aside class="inputPanel" aria-label="Analysis settings">
     <section class="inputSection">
@@ -136,11 +148,6 @@
         <input id="uw-file" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm" class="srOnly" />
       </label>
       <p id="uw-file-badge" class="hidden stateText"></p>
-      <div class="sampleButtons">
-        <button type="button" class="miniButton" onclick="window.FishUploadWorkbench && window.FishUploadWorkbench.loadFromUrl('assets/demo-videos/fishvis-multispecies-10s.mp4','fishvis-multispecies-10s.mp4')">FishVIS sample</button>
-        <button type="button" class="miniButton" onclick="window.FishUploadWorkbench && window.FishUploadWorkbench.loadFromUrl('assets/demo-videos/griidc-mahi-15s.mp4','griidc-mahi-15s.mp4')">GRIIDC sample</button>
-      </div>
-      <p class="helpText">These samples run through the same analysis as your files.</p>
     </section>
 
     <section class="inputSection">
@@ -183,6 +190,7 @@
   <section class="centerColumn" aria-label="Source media and timeline">
     <div class="mediaCard">
       <div class="mediaHeading"><strong id="uw-title">No file loaded</strong><span id="uw-scale-label" class="subtle">—</span></div>
+      <p id="clipNote" class="helpText" style="padding-inline:12px" hidden></p>
       <div class="toolbar">
         <button id="uw-detect" type="button" class="button primary">Find fish in this photo</button>
         <button id="uw-analyze" type="button" class="button">Analyze video</button>
@@ -237,6 +245,7 @@
   </aside>
 </main>
 <footer class="footer">
+      <p class="helpText">Crowded trawl from Ifremer Game of Trawls via FishTrack23 (CC BY 4.0). Low visibility from the Brackish Dataset, Aalborg University (CC BY-SA 4.0). Both are excerpts. <a href="./CREDITS.md">Source details</a></p>
   <nav class="footerNav" aria-label="Project resources">
     <a href="validate.html">Reproducibility</a>
     <a href="archive/">Archive</a>

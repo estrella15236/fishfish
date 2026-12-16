@@ -340,6 +340,10 @@
   }
 
   function loadFile(file) {
+    for (const choice of document.querySelectorAll("[data-clip]")) {
+      choice.setAttribute("aria-pressed", "false");
+    }
+    $("#clipNote").hidden = true;
     sampleRequest?.abort();
     sampleRequest = null;
     cancelTask();
@@ -1765,7 +1769,9 @@
         const blob = await response.blob();
         if (sampleRequest !== request) return;
         sampleRequest = null;
-        await loadFile(new File([blob], name || url.split("/").pop(), { type: blob.type }));
+        const file = new File([blob], name || url.split("/").pop(), { type: blob.type });
+        await loadFile(file);
+        return S.file === file && S.kind === "video";
       } catch (error) {
         if (request.signal.aborted) return;
         sampleRequest = null;
@@ -1775,6 +1781,26 @@
   };
 
   const returnTask = new URLSearchParams(location.search).get("from");
+  if (new URLSearchParams(location.search).has("examples")) {
+    document.title = "FishLedger · Example videos";
+    $(".uploadHeading h1").textContent = "Choose a video";
+    status("4 videos available");
+    $("#uw-empty").textContent = "Pick a video above to see it here.";
+    $(".inputPanel h2").textContent = "Or use your own file";
+    $(".uploadHeading p").textContent = "Pick a clip to play it or find fish at any moment. No upload needed.";
+  }
+  for (const choice of document.querySelectorAll("[data-clip]")) {
+    choice.onclick = async () => {
+      const label = choice.querySelector("span").textContent.split(" ·")[0];
+      if (!await window.FishUploadWorkbench.loadFromUrl(choice.dataset.clip)) return;
+      choice.setAttribute("aria-pressed", "true");
+      $("#uw-title").textContent = label;
+      $("#clipNote").hidden = false;
+      $("#clipNote").textContent = "Press play or pick a moment, then find fish. A detection counts a sighting, not a unique fish.";
+      $("#uw-detect").focus({preventScroll:true});
+      $(".mediaCard").scrollIntoView({block:"start", behavior:"instant"});
+    };
+  }
   const taskLabels = { fishvis: "Measure fish", fdwe: "Estimate weight", griidc: "Count fish" };
   if (Object.hasOwn(taskLabels, returnTask)) {
     $("#uw-return").href = "index.html#" + returnTask;

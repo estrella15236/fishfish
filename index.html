@@ -360,7 +360,6 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
       <button class="btn" id="fvScaleJump" type="button">Go to physical scale controls</button>
     </div>
     <div class="workspaceActions">
-      <span id="modeBadge" class="modeBadge">Precomputed replay</span>
       <button class="btn" id="resetTask">Reset task</button>
     </div>
   </div>
@@ -368,12 +367,13 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
   <section class="panelCol evidenceCol" id="observe">
     <div class="sectionHead">
       <h2>Observe</h2>
+      <a class="clipLibrary" href="./upload.html?examples&amp;from=fishvis">Try other videos</a>
+      <a class="clipLibrary" href="./upload.html?examples&amp;from=griidc">Try other videos</a>
       <span id="mediaLabel">Measurement frame</span>
     </div>
     <div class="canvasTools">
       <div class="toolSet" id="tools-fdwe">
-        <div id="fdwePhotoShortcuts" role="group" aria-label="Featured photos"></div>
-        <label class="photoSelect">All photos <select id="fdweSample" class="sampleSelect" aria-label="Choose a fish photo"></select></label>
+        <label class="photoSelect">Choose a photo <select id="fdweSample" class="sampleSelect" aria-label="Choose a fish photo"></select><span id="fdwePhotoCount" class="hint"></span></label>
         <span class="grow"></span>
         <button class="miniBtn" id="fdweExportJson" title="Export selected image JSON">JSON</button>
         <button class="miniBtn" id="fdweExportCsv" title="Export selected image CSV">CSV</button>
@@ -381,11 +381,6 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
       <div class="toolSet on" id="tools-fishvis">
         <button class="miniBtn playBtn" id="fvPlay" aria-label="Play or pause video">▶</button>
         <input type="range" id="fvTimeRange" min="0" max="0" step="0.01" value="0" aria-label="FishVIS timeline" />
-        <div class="chips" id="fvKeyframes">
-          <button class="keyChip" data-obj="21">#21</button>
-          <button class="keyChip" data-obj="25">#25</button>
-          <button class="keyChip" data-obj="26">#26</button>
-        </div>
       </div>
       <div class="toolSet" id="tools-griidc">
         <button class="miniBtn playBtn" id="gPlay" aria-label="Play or pause count video">▶</button>
@@ -421,7 +416,7 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
       <div class="errorOverlay" id="gError"></div>
     </div>
     <div id="fvFrameTools"><p class="hint" id="fvFrameHint">Measurements are available at marked times.</p>
-      <button class="miniBtn" id="fvJumpFrame" type="button">Jump to a measurement frame</button>
+      <button class="miniBtn" id="fvJumpFrame" type="button">Find next measurable fish</button>
       <div id="fvChoices" aria-label="Selectable fish"></div>
       <div class="chartButtons" id="fvVideoLayers" role="group" aria-label="Video view">
         <button class="miniBtn" data-layer="original" type="button">Original video</button>
@@ -443,7 +438,7 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
   </section>
 
   <section class="panelCol controlCol" id="explore">
-    <div class="sectionHead"><h2>Explore</h2><span id="ctrlPolicyTag">Scale on</span></div>
+    <div class="sectionHead"><h2>Explore</h2><span id="ctrlPolicyTag">Scale on</span><span id="modeBadge" class="modeBadge">Precomputed replay</span></div>
     <div class="ctrlBody">
       <div class="ctrlView" id="ctrl-fdwe">
         <details class="microCard"><summary>Filter by reference species</summary>
@@ -460,13 +455,14 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
           <input type="range" id="fdweTolerance" min="5" max="300" step="5" value="50" />
           <p class="hint">The entire interval must fit within the estimate ± this tolerance.</p>
         </div>
-        <div class="ctrlLabel">Quality gate</div>
-        <div class="seg" id="fdwePolicyButtons" role="group" aria-label="FDWE quality gate">
-          <button data-policy="fdwe_baseline" class="on">Default checks</button>
-          <button data-policy="fdwe_lenient">Added checks</button>
-          <button data-policy="fdwe_moderate">Tighter checks</button>
-          <button data-policy="fdwe_strict">Strict checks</button>
+        <div class="ctrlLabel">Which estimates to keep</div>
+        <div class="seg" id="fdwePolicyButtons" role="group" aria-label="Checks for keeping weight estimates">
+          <button data-policy="fdwe_baseline" class="on" aria-describedby="gateExplanation">Standard</button>
+          <button data-policy="fdwe_lenient" aria-describedby="gateExplanation">Clear photo</button>
+          <button data-policy="fdwe_moderate" aria-describedby="gateExplanation">Sharp photo and edge</button>
+          <button data-policy="fdwe_strict" aria-describedby="gateExplanation">Species and edge</button>
         </div>
+        <p class="hint gateExplanation" id="gateExplanation" aria-live="polite">Accepts predictions that meet the detector and species score cutoffs.</p>
         <div class="impactCard">
           <div class="impactTitle"><b>Selected photo</b><span class="hint" id="fdweImpactSample">Photo 1</span></div>
           <div class="cmpRow">

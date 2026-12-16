@@ -102,14 +102,14 @@
           ${title(label)}
           <circle r="8" fill="transparent" stroke="none" />
           <g pointer-events="none">${mark.shape}</g>
-          <circle class="scatterFocus" r="8" fill="none" stroke="var(--ink)" stroke-width="2" pointer-events="none" />
+      <circle class="scatterFocus" r="8" fill="none" stroke="var(--ink)" stroke-width="2" pointer-events="none" />
         </g>
       </g>`;
     }).join("");
     return { markup: raw + `<g clip-path="url(#fdwePlotClip)">${marks}</g>`, points };
   }
 
-  function mountWeightScatter(container, rows, { selected, brushed, viewState, onGroup, onView }) {
+  function mountWeightScatter(container, rows, { selected, brushed, viewState, onPoint, onGroup, onView }) {
     const full = Math.ceil(Math.max(100, ...rows.flatMap(row => [row.actual, row.estimate, row.interval?.upper ?? 0])) / 100) * 100;
     const home = { x: [0, full], y: [0, full] };
     container.innerHTML = svg("fdwePlot", "Measured and estimated fish weights",
@@ -121,7 +121,7 @@
     plot.setAttribute("aria-describedby", "weightPlotHint");
     const content = plot.querySelector(".scatterContent");
     const brush = plot.querySelector(".chartBrush");
-    let gesture = null, suppressClick = false, points = [];
+    let gesture = null, suppressClick = false, points = [], hovered = null;
     const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
     const boundedRange = ([min, max]) => {
       const width = clamp(max - min, full / 32, full);
@@ -140,6 +140,7 @@
       const frame = drawWeightScatter(rows, selected, brushed, viewport());
       points = frame.points;
       content.innerHTML = frame.markup;
+      showHoveredPoint(null);
       setMode(viewState.mode);
     }
     function zoom(factor) {
@@ -152,6 +153,26 @@
       draw({ x: resized(view.x), y: resized(view.y) });
     }
     const mouse = e => new DOMPoint(e.clientX, e.clientY).matrixTransform(plot.getScreenCTM().inverse());
+    function nearestPoint(event) {
+      const p = mouse(event);
+      if (p.x < L || p.x > R || p.y < T || p.y > B) return null;
+      const transform = plot.getScreenCTM();
+      let nearest = null, bestDistance = event.pointerType === "touch" ? 22 : 14;
+      for (const point of points) {
+        const screen = new DOMPoint(point.x, point.y).matrixTransform(transform);
+        const distance = Math.hypot(event.clientX - screen.x, event.clientY - screen.y);
+        if (distance > bestDistance || (nearest && distance === bestDistance)) continue;
+        nearest = point;
+        bestDistance = distance;
+      }
+      return nearest;
+    }
+    function showHoveredPoint(point) {
+      hovered?.removeAttribute("data-near");
+      hovered = point ? content.querySelector(`[data-chart-id="${CSS.escape(point.r.id)}"]`) : null;
+      hovered?.setAttribute("data-near", "");
+      plot.toggleAttribute("data-over-point", Boolean(hovered));
+    }
     function boxTo(p) {
       const x = clamp(p.x, L, R), y = clamp(p.y, T, B);
       return { x: Math.min(gesture.x, x), y: Math.min(gesture.y, y),
@@ -174,10 +195,14 @@
       gesture = { x: p.x, y: p.y, id: e.pointerId, mode: viewState.mode, view: viewport(), dragged: false };
     });
     plot.addEventListener("pointermove", e => {
-      if (gesture?.id !== e.pointerId || !(e.buttons & 1)) return;
+      if (gesture?.id !== e.pointerId || !(e.buttons & 1)) {
+        if (e.pointerType !== "touch") showHoveredPoint(nearestPoint(e));
+        return;
+      }
       const p = mouse(e), dx = p.x - gesture.x, dy = p.y - gesture.y;
       if (!gesture.dragged && Math.hypot(dx, dy) < 5) return;
       if (!gesture.dragged) {
+        showHoveredPoint(null);
         plot.setPointerCapture(e.pointerId);
         gesture.dragged = true;
         plot.dataset.dragging = "";
@@ -210,7 +235,14 @@
       if (e.target === plot && gesture?.id === e.pointerId) finishGesture();
     });
     plot.addEventListener("pointercancel", e => { if (gesture?.id === e.pointerId) finishGesture(); });
-    plot.addEventListener("click", e => { if (suppressClick) e.stopPropagation(); }, true);
+    plot.addEventListener("pointerleave", () => showHoveredPoint(null));
+    plot.addEventListener("click", e => {
+      if (suppressClick) { e.stopPropagation(); return; }
+      if (e.detail === 0) return;
+      const point = nearestPoint(e);
+      e.stopPropagation();
+      if (point) onPoint(point.r.id);
+    }, true);
     const reset = () => {
       if (viewState.mode === "pan") viewState.mode = "zoom";
       draw(home);
@@ -278,19 +310,26 @@
     const trace = (samples, color) => `<polyline class="countLine" points="${samples.map(f => `${x(f.demoTimeS)},${y(f.count)}`).join(" ")}" fill="none" stroke="${color}" stroke-width="2"/>`;
     const current = x(frames[frame].demoTimeS);
     const cursor = line(current, T, current, B, 'class="chartReference"');
+    const trackPresence = track == null ? null : frames.map(f => f.trackIds.includes(track));
+    const trackY = H + 9;
     const points = frames.map((f, i) => {
-      const label = `${f.demoTimeS} seconds, ${f.count} detections`;
+      const label = `${f.demoTimeS} seconds, ${f.count} detections${trackPresence ? `, track ${track} ${trackPresence[i] ? "recorded" : "missing from this sample"}` : ""}`;
       const cx = x(f.demoTimeS), cy = y(f.count);
-      const selected = i === frame, highlighted = track != null && f.trackIds.includes(track);
+      const selected = i === frame;
       const color = selected ? "var(--accent)" : i >= start && i <= end ? "var(--chart-estimate)" : "var(--chart-neutral)";
+      const strip = !trackPresence ? "" : `<circle data-track-present="${trackPresence[i]}" cx="${cx}" cy="${trackY}" r="${trackPresence[i] ? 4.5 : 3.5}" fill="${trackPresence[i] ? "var(--chart-warning)" : "var(--card)"}" stroke="${trackPresence[i] ? "var(--chart-warning)" : "var(--chart-neutral)"}"${selected ? ' stroke-width="2.5"' : ""}/>`;
       return `<g ${pointAttrs("frame", i, label)} aria-pressed="${selected}">
         <rect class="countHit" x="${cx - 14}" y="${T}" width="28" height="${B - T}" rx="3" fill="transparent" />
         <circle cx="${cx}" cy="${cy}" r="${selected ? 7 : 4.5}" fill="${color}" stroke="var(--card)" stroke-width="1.5"/>
-        ${highlighted ? `<circle cx="${cx}" cy="${cy - 11}" r="3.5" fill="var(--chart-warning)"/>` : ""}
+        ${trackPresence ? `<rect x="${cx - 14}" y="${trackY - 10}" width="28" height="20" fill="transparent"/>${strip}` : ""}
         ${title(label)}</g>`;
     }).join("");
-    return svg("countPlot", "Detection counts by second. Select a dot to jump to that time.",
-      band + raw + trace(frames, "var(--chart-neutral)") + trace(frames.slice(start, end + 1), "var(--chart-estimate)") + cursor + points);
+    const stripLine = trackPresence ? line(L, trackY, R, trackY, 'class="chartGrid"') : "";
+    const segments = trackPresence ? frames.slice(1).map((f, index) => trackPresence[index] && trackPresence[index + 1]
+      ? line(x(frames[index].demoTimeS), trackY, x(f.demoTimeS), trackY, 'stroke="var(--chart-warning)" stroke-width="2"')
+      : "").join("") : "";
+    const label = trackPresence ? `Detection counts by second and presence of track ${track}. Select a mark to jump to that time.` : "Detection counts by second. Select a dot to jump to that time.";
+    return `<svg id="countPlot" viewBox="0 0 ${W} ${trackPresence ? H + 21 : H}" aria-label="${esc(label)}">${band + raw + trace(frames, "var(--chart-neutral)") + trace(frames.slice(start, end + 1), "var(--chart-estimate)") + cursor + stripLine + segments + points}</svg>`;
   }
   function qualityTradeoff(rows, selected) {
     const x = scale(0, 1, 32, 230), y = scale(0, 1, 100, 12);
