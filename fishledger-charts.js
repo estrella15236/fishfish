@@ -10,13 +10,13 @@
   const line = (x1, y1, x2, y2, extra = "") => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${extra}/>`;
   const title = value => `<title>${esc(value)}</title>`;
   const svg = (id, label, inner) => `<svg id="${id}" viewBox="0 0 ${W} ${H}" aria-label="${esc(label)}">${inner}</svg>`;
-  function axes(x, y, xTicks, yTicks, xLabel, yLabel) {
-    return yTicks.map(v => line(L, y(v), R, y(v), 'class="chartGrid"') +
+  function axes(x, y, xTicks, yTicks, xLabel, yLabel, right = R, bottom = B, height = H) {
+    return yTicks.map(v => line(L, y(v), right, y(v), 'class="chartGrid"') +
       text(L - 7, y(v) + 4, v, 'text-anchor="end"')).join("") +
-      xTicks.map(v => text(x(v), B + 16, v, 'text-anchor="middle"')).join("") +
-      line(L, B, R, B, 'class="chartGrid"') +
-      text((L + R) / 2, H - 5, xLabel, 'text-anchor="middle"') +
-      text(13, (B + T) / 2, yLabel, `text-anchor="middle" transform="rotate(-90 13 ${(B + T) / 2})"`);
+      xTicks.map(v => text(x(v), bottom + 16, v, 'text-anchor="middle"')).join("") +
+      line(L, bottom, right, bottom, 'class="chartGrid"') +
+      text((L + right) / 2, height - 5, xLabel, 'text-anchor="middle"') +
+      text(13, (bottom + T) / 2, yLabel, `text-anchor="middle" transform="rotate(-90 13 ${(bottom + T) / 2})"`);
   }
   function pointAttrs(action, id, label) {
     return `class="chartPoint" data-chart-action="${action}" data-chart-id="${esc(id)}" role="button" tabindex="0" aria-label="${esc(label)}"`;
@@ -32,7 +32,7 @@
   }
   function weightPairs(rows, selected) {
     if (!rows.length) return '<p class="chartEmpty">No matched fish to compare in this image with the current filters.</p>';
-    const left = 42, right = 460, top = 21, bottom = 151;
+    const left = 56, right = 460, top = 21, bottom = 151;
     const max = Math.ceil(Math.max(50, ...rows.flatMap(row =>
       [row.actual, row.accepted ? row.estimate : 0, row.interval?.upper ?? 0])) / 50) * 50;
     const y = scale(0, max, bottom, top);
@@ -65,12 +65,12 @@
       </g>`;
     }).join("");
     return `<svg id="fdwePairs" viewBox="0 0 478 175" aria-label="Scale readings and model estimates by fish">
-      ${grid}${text(17, 13, "g")}${comparison}</svg>`;
+      ${grid}${text(14, (top + bottom) / 2, "Weight (g)", `text-anchor="middle" transform="rotate(-90 14 ${(top + bottom) / 2})"`)}${comparison}</svg>`;
   }
   const scatterMarks = {
     covered: { label: "Covered", color: "measured", shape: '<circle r="4.5" fill="currentColor"/>' },
     outside: { label: "Outside interval", color: "warning", shape: '<circle r="4.5" fill="var(--card)" stroke="currentColor" stroke-width="2"/>' },
-    rejected: { label: "Quality gate rejected", color: "neutral", shape: '<path d="M-4,-4 L4,4 M-4,4 L4,-4" stroke="currentColor" stroke-width="2"/>' },
+    rejected: { label: "Estimate withheld", color: "withheld", shape: '<path d="M-4,-4 L4,4 M-4,4 L4,-4" stroke="currentColor" stroke-width="2"/>' },
     unavailable: { label: "No prediction interval", color: "estimate", shape: '<rect x="-4" y="-4" width="8" height="8" fill="var(--card)" stroke="currentColor" stroke-width="2"/>' }
   };
   function weightScatterLegend() {
@@ -109,7 +109,7 @@
     return { markup: raw + `<g clip-path="url(#fdwePlotClip)">${marks}</g>`, points };
   }
 
-  function mountWeightScatter(container, rows, { selected, brushed, viewState, onPoint, onGroup, onView }) {
+  function mountWeightScatter(container, rows, { selected, brushed, viewState, onPoint, onGroup, onClearGroup, onView }) {
     const full = Math.ceil(Math.max(100, ...rows.flatMap(row => [row.actual, row.estimate, row.interval?.upper ?? 0])) / 100) * 100;
     const home = { x: [0, full], y: [0, full] };
     container.innerHTML = svg("fdwePlot", "Measured and estimated fish weights",
@@ -117,11 +117,11 @@
       <rect class="scatterHitArea" x="${L}" y="${T}" width="${R - L}" height="${B - T}" fill="transparent"/>
       <g class="scatterContent"></g><rect class="chartBrush" hidden x="0" y="0" width="0" height="0"/>`);
     const plot = container.querySelector("#fdwePlot");
-    plot.setAttribute("tabindex", "0");
     plot.setAttribute("aria-describedby", "weightPlotHint");
+    plot.setAttribute("tabindex", "0");
     const content = plot.querySelector(".scatterContent");
     const brush = plot.querySelector(".chartBrush");
-    let gesture = null, suppressClick = false, points = [], hovered = null;
+    let gesture = null, points = [], hovered = null;
     const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
     const boundedRange = ([min, max]) => {
       const width = clamp(max - min, full / 32, full);
@@ -130,7 +130,7 @@
     };
     const viewport = () => viewState.viewport || home;
     function setMode(mode) {
-      viewState.mode = mode === "pan" && !viewState.viewport ? "zoom" : mode;
+      viewState.mode = mode === "pan" && viewState.viewport ? "pan" : "group";
       plot.dataset.mode = viewState.mode;
       onView(!viewState.viewport);
     }
@@ -149,13 +149,13 @@
         return [mid - radius, mid + radius];
       };
       const view = viewport();
-      if (factor < 1) viewState.mode = "pan";
       draw({ x: resized(view.x), y: resized(view.y) });
     }
     const mouse = e => new DOMPoint(e.clientX, e.clientY).matrixTransform(plot.getScreenCTM().inverse());
+    const inPlot = p => p.x >= L && p.x <= R && p.y >= T && p.y <= B;
     function nearestPoint(event) {
       const p = mouse(event);
-      if (p.x < L || p.x > R || p.y < T || p.y > B) return null;
+      if (!inPlot(p)) return null;
       const transform = plot.getScreenCTM();
       let nearest = null, bestDistance = event.pointerType === "touch" ? 22 : 14;
       for (const point of points) {
@@ -191,8 +191,7 @@
     plot.addEventListener("pointerdown", e => {
       if (e.button !== 0 || !e.isPrimary) return;
       const p = mouse(e);
-      if (p.x < L || p.x > R || p.y < T || p.y > B) return;
-      gesture = { x: p.x, y: p.y, id: e.pointerId, mode: viewState.mode, view: viewport(), dragged: false };
+      gesture = { x: p.x, y: p.y, id: e.pointerId, mode: viewState.mode, view: viewport(), startedInPlot: inPlot(p), dragged: false };
     });
     plot.addEventListener("pointermove", e => {
       if (gesture?.id !== e.pointerId || !(e.buttons & 1)) {
@@ -201,6 +200,10 @@
       }
       const p = mouse(e), dx = p.x - gesture.x, dy = p.y - gesture.y;
       if (!gesture.dragged && Math.hypot(dx, dy) < 5) return;
+      if (!gesture.startedInPlot) {
+        finishGesture();
+        return;
+      }
       if (!gesture.dragged) {
         showHoveredPoint(null);
         plot.setPointerCapture(e.pointerId);
@@ -217,16 +220,14 @@
     plot.addEventListener("pointerup", e => {
       if (gesture?.id !== e.pointerId) return;
       if (gesture.dragged) {
-        const { x, y, width, height } = boxTo(mouse(e));
-        suppressClick = true;
-        setTimeout(() => { suppressClick = false; }, 0);
-        if (gesture.mode === "zoom" && width >= 8 && height >= 8) {
-          const toX = scale(L, R, ...gesture.view.x), toY = scale(B, T, ...gesture.view.y);
-          viewState.mode = "pan";
-          draw({ x: [toX(x), toX(x + width)], y: [toY(y + height), toY(y)] });
-        } else if (gesture.mode === "group") {
+        if (gesture.mode === "group") {
+          const { x, y, width, height } = boxTo(mouse(e));
           onGroup(points.filter(p => p.x >= x && p.x <= x + width && p.y >= y && p.y <= y + height).map(p => p.r.id));
         }
+      } else {
+        const point = nearestPoint(e);
+        if (point) onPoint(point.r.id);
+        else if (brushed) onClearGroup();
       }
       finishGesture();
     });
@@ -237,18 +238,20 @@
     plot.addEventListener("pointercancel", e => { if (gesture?.id === e.pointerId) finishGesture(); });
     plot.addEventListener("pointerleave", () => showHoveredPoint(null));
     plot.addEventListener("click", e => {
-      if (suppressClick) { e.stopPropagation(); return; }
-      if (e.detail === 0) return;
-      const point = nearestPoint(e);
-      e.stopPropagation();
-      if (point) onPoint(point.r.id);
+      // Pointer gestures have already been handled on pointerup. Keep keyboard clicks.
+      if (e.detail !== 0) e.stopPropagation();
     }, true);
     const reset = () => {
-      if (viewState.mode === "pan") viewState.mode = "zoom";
       draw(home);
     };
     plot.addEventListener("keydown", e => {
       const deltas = { ArrowLeft: [-50, 0], ArrowRight: [50, 0], ArrowUp: [0, 35], ArrowDown: [0, -35] };
+      if (e.key === "Escape" && brushed) {
+        e.preventDefault();
+        onClearGroup();
+        container.querySelector("#fdwePlot").focus({ preventScroll: true });
+        return;
+      }
       if (e.key === "+" || e.key === "=") zoom(0.65);
       else if (e.key === "-") zoom(1 / 0.65);
       else if (e.key === "0") reset();
@@ -298,38 +301,81 @@
     }
     return `<svg id="fishvisPlot" viewBox="0 0 320 182" aria-label="Length–weight curve with supported lengths shaded">${band + raw + baseline + other + mark}</svg>`;
   }
-  function countTimeline(frames, frame, start, end, track) {
+  function countScatter(frames, frame, start, end, track, { low, median, high }, { upload = false, photo = false, duration = 0 } = {}) {
+    const video = upload && duration > 0;
+    const bottom = video ? 139 : B, height = video ? 178 : H;
+    const showSummary = !upload || frames.length > 1;
+    const right = showSummary ? 546 : R, summaryX = 583;
     const first = frames[0].demoTimeS, last = frames.at(-1).demoTimeS;
-    const max = Math.max(5, Math.ceil(Math.max(...frames.map(f => f.count)) / 5) * 5);
-    const x = scale(first - .65, last + .65, L, R), y = scale(0, max, B, T);
-    const yTicks = Array.from({ length: max / 5 + 1 }, (_, i) => i * 5);
-    const xTicks = frames.filter((_, i) => i % 2 === 0).map(f => f.demoTimeS);
-    const windowStart = x(frames[start].demoTimeS - .5), windowEnd = x(frames[end].demoTimeS + .5);
-    const band = `<rect data-count-window x="${windowStart}" y="${T}" width="${windowEnd - windowStart}" height="${B - T}" fill="var(--accent-light)"/>`;
-    const raw = axes(x, y, xTicks, yTicks, "Time in clip (s)", "Detections");
-    const trace = (samples, color) => `<polyline class="countLine" points="${samples.map(f => `${x(f.demoTimeS)},${y(f.count)}`).join(" ")}" fill="none" stroke="${color}" stroke-width="2"/>`;
+    const largest = Math.max(...frames.map(f => f.count));
+    const step = Math.max(1, Math.ceil(largest / 25)) * 5;
+    const max = Math.max(step, Math.ceil(largest / step) * step);
+    const x = scale(video ? 0 : first - .65, video ? duration : last + .65, L, right), y = scale(0, max, bottom, T);
+    const yTicks = Array.from({ length: max / step + 1 }, (_, i) => i * step);
+    const xTicks = video ? Array.from({length:5}, (_, i) => +((duration * i / 4).toPrecision(4)))
+      : frames.filter((_, i) => !photo && i % 2 === 0).map(f => f.demoTimeS);
+    const windowStart = video ? L : x(frames[start].demoTimeS - .5);
+    const windowEnd = video ? right : x(frames[end].demoTimeS + .5);
+    const band = `<rect data-count-window x="${windowStart}" y="${T}" width="${windowEnd - windowStart}" height="${bottom - T}" fill="var(--accent-light)"/>`;
+    const raw = axes(x, y, xTicks, yTicks, photo ? "Analyzed photo" : "Time in clip (s)", "Detections", right, bottom, height);
+    const centerY = y(median);
+    const bound = (stat, value) => `<circle data-count-stat="${stat}" data-value="${value}" cx="${summaryX}" cy="${y(value)}" r="5.5" class="countBound"/>`;
+    const rangeLabel = `${video ? "Whole video" : "Selected time range"}. Lowest ${low}, median ${median}, highest ${high} detections per sample.`;
+    const summary = `<g role="img" aria-label="${rangeLabel}">${title(rangeLabel)}
+      ${line(right + 9, T, right + 9, bottom, 'class="chartGrid"')}
+      ${line(summaryX, y(high), summaryX, y(low), 'class="countRangeStem"')}
+      ${bound("highest", high)}${bound("lowest", low)}
+      <path data-count-stat="median" data-value="${median}" class="countMedian" d="M${summaryX} ${centerY - 4.5} l4.5 4.5 -4.5 4.5 -4.5 -4.5 z"/>
+      ${video ? "" : text(summaryX, bottom + 16, "Range", 'text-anchor="middle"')}</g>`;
     const current = x(frames[frame].demoTimeS);
-    const cursor = line(current, T, current, B, 'class="chartReference"');
+    const cursor = line(current, T, current, bottom, `class="chartReference"${video ? ` data-count-playhead="${right}"` : ""}`);
     const trackPresence = track == null ? null : frames.map(f => f.trackIds.includes(track));
     const trackY = H + 9;
     const points = frames.map((f, i) => {
-      const label = `${f.demoTimeS} seconds, ${f.count} detections${trackPresence ? `, track ${track} ${trackPresence[i] ? "recorded" : "missing from this sample"}` : ""}`;
+      const sampleTime = video ? +f.demoTimeS.toFixed(3) : f.demoTimeS;
+      const label = `${sampleTime} seconds, ${f.count} detections${trackPresence ? `, track ${track} ${trackPresence[i] ? "recorded" : "missing from this sample"}` : ""}`;
       const cx = x(f.demoTimeS), cy = y(f.count);
       const selected = i === frame;
       const color = selected ? "var(--accent)" : i >= start && i <= end ? "var(--chart-estimate)" : "var(--chart-neutral)";
       const strip = !trackPresence ? "" : `<circle data-track-present="${trackPresence[i]}" cx="${cx}" cy="${trackY}" r="${trackPresence[i] ? 4.5 : 3.5}" fill="${trackPresence[i] ? "var(--chart-warning)" : "var(--card)"}" stroke="${trackPresence[i] ? "var(--chart-warning)" : "var(--chart-neutral)"}"${selected ? ' stroke-width="2.5"' : ""}/>`;
-      return `<g ${pointAttrs("frame", i, label)} aria-pressed="${selected}">
-        <rect class="countHit" x="${cx - 14}" y="${T}" width="28" height="${B - T}" rx="3" fill="transparent" />
-        <circle cx="${cx}" cy="${cy}" r="${selected ? 7 : 4.5}" fill="${color}" stroke="var(--card)" stroke-width="1.5"/>
+      const attrs = photo ? `role="img" aria-label="${esc(`Analyzed photo, ${f.count} detections`)}"` : `${pointAttrs("frame", i, label)} aria-pressed="${selected}"`;
+      const leftHit = Math.max(cx - 11, i > 0 ? (cx + x(frames[i - 1].demoTimeS)) / 2 : L);
+      const rightHit = Math.min(cx + 11, i < frames.length - 1 ? (cx + x(frames[i + 1].demoTimeS)) / 2 : right);
+      const hit = video
+        ? `<rect class="countHit" x="${leftHit}" y="${cy - 12}" width="${rightHit - leftHit}" height="24" fill="transparent"/>`
+        : `<circle class="countHit" cx="${cx}" cy="${cy}" r="10" fill="transparent"/>`;
+      return `<g ${attrs}>
+        ${hit}
+        <circle data-count-observation="${f.count}" cx="${cx}" cy="${cy}" r="${selected ? 7 : 4.5}" fill="${color}" stroke="var(--card)" stroke-width="1.5"${video ? ' pointer-events="none"' : ""}/>
         ${trackPresence ? `<rect x="${cx - 14}" y="${trackY - 10}" width="28" height="20" fill="transparent"/>${strip}` : ""}
         ${title(label)}</g>`;
     }).join("");
-    const stripLine = trackPresence ? line(L, trackY, R, trackY, 'class="chartGrid"') : "";
-    const segments = trackPresence ? frames.slice(1).map((f, index) => trackPresence[index] && trackPresence[index + 1]
-      ? line(x(frames[index].demoTimeS), trackY, x(f.demoTimeS), trackY, 'stroke="var(--chart-warning)" stroke-width="2"')
-      : "").join("") : "";
-    const label = trackPresence ? `Detection counts by second and presence of track ${track}. Select a mark to jump to that time.` : "Detection counts by second. Select a dot to jump to that time.";
-    return `<svg id="countPlot" viewBox="0 0 ${W} ${trackPresence ? H + 21 : H}" aria-label="${esc(label)}">${band + raw + trace(frames, "var(--chart-neutral)") + trace(frames.slice(start, end + 1), "var(--chart-estimate)") + cursor + stripLine + segments + points}</svg>`;
+    const stripLine = trackPresence ? line(L, trackY, right, trackY, 'class="chartGrid"') : "";
+    const label = `Sampled detection counts and selected range summary.${trackPresence ? ` The lower row shows presence of track ${track}.` : ""} Select a dot to jump to that second.`;
+    return `<svg id="countPlot" viewBox="0 0 ${W} ${trackPresence ? height + 21 : height}" aria-label="${esc(upload ? "Fish detections across the video" : label)}"${video ? ` data-count-duration="${duration}" data-count-nearest="0" data-count-pressed="0"` : ""}>${(showSummary ? band + raw + cursor + summary : raw + (video ? cursor : "")) + stripLine + points}</svg>`;
+  }
+
+  function syncCountScatter(container, time, index, selected) {
+    const svg = container.querySelector("[data-count-duration]");
+    if (!svg) return;
+    const {countDuration, countNearest, countPressed} = svg.dataset;
+    const cursor = svg.querySelector("[data-count-playhead]");
+    const position = L + (Number(cursor.dataset.countPlayhead) - L) * Math.max(0, Math.min(time / Number(countDuration), 1));
+    cursor.setAttribute("x1", position);
+    cursor.setAttribute("x2", position);
+    if (String(index) !== countNearest) {
+      svg.querySelector(`[data-chart-id="${countNearest}"] circle`).setAttribute("r", 4.5);
+      svg.querySelector(`[data-chart-id="${countNearest}"] circle`).setAttribute("fill", "var(--chart-estimate)");
+      svg.querySelector(`[data-chart-id="${index}"] circle`).setAttribute("r", 7);
+      svg.querySelector(`[data-chart-id="${index}"] circle`).setAttribute("fill", "var(--accent)");
+      svg.dataset.countNearest = index;
+    }
+    const pressed = selected ? String(index) : "";
+    if (pressed !== countPressed) {
+      if (countPressed !== "") svg.querySelector(`[data-chart-id="${countPressed}"]`).setAttribute("aria-pressed", "false");
+      if (pressed !== "") svg.querySelector(`[data-chart-id="${pressed}"]`).setAttribute("aria-pressed", "true");
+      svg.dataset.countPressed = pressed;
+    }
   }
   function qualityTradeoff(rows, selected) {
     const x = scale(0, 1, 32, 230), y = scale(0, 1, 100, 12);
@@ -346,5 +392,5 @@
     return `<svg class="gatePlot" viewBox="0 0 246 133" aria-label="Quality versus coverage plot">
       ${grid}${text(36, 10, "K/A")}${text(130, 128, "K/N", 'text-anchor="middle"')}${dots}</svg>`;
   }
-  window.FishLedgerCharts = { weightPairs, weightScatterLegend, mountWeightScatter, lengthWeight, countTimeline, qualityTradeoff };
+  window.FishLedgerCharts = { weightPairs, weightScatterLegend, mountWeightScatter, lengthWeight, countScatter, syncCountScatter, qualityTradeoff };
 })();

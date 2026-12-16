@@ -15,6 +15,7 @@
     "fishvisConfig": "configs/fishledger-fishvis-v2.json",
     "fishvisVideo": "assets/phase2/fishvis-b04-760-1087.webm",
     "fishvisPlayback": "assets/phase2/fishvis-b04-760-1087-playback.mp4",
+    "fishvisPlaybackBoxes": "validation/fishledger/v2/fishvis-playback-boxes.json",
     "griidcScene": "assets/demo-videos/griidc-scene.json",
     "griidcCounts": "validation/fishledger/v2/griidc-counts-v2.json",
     "griidcTracks": "validation/fishledger/v2/griidc-tracks-24fps.json",

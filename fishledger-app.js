@@ -35,8 +35,9 @@
   const photoNames = new Map();
 
   const COLORS = {
-    measured: "#16A34A", estimated: "#2563EB", revoked: "#DC2626", detected: "#64748B"
+    measured: "#ace0ae", estimated: "#87cdec", revoked: "#f87171", detected: "#9bb0bb"
   };
+  const FISHVIS_COLORS = { available: "#86e09e", withheld: "#ff7979", detected: "#72c9f4" };
 
   const state = {
     entry: null,
@@ -46,9 +47,9 @@
     scenes: {
       fdwe: { sampleId: null, sample: null, policy: "fdwe_baseline", mode: "precomputed", selected: null, snapshot: null, seq: 0, loaded: false, samples: {},
         gallery: null, dev: null, scores: [], galleryRows: [], candidateRows: new Map(), species: "", level: 0.9, tolerance: 50, brush: null,
-        plot: { mode: "group", viewport: null }, weightChart: "paired", changed: new Set(), onlyChanged: false, reason: "" },
+        plot: { mode: "group", viewport: null }, weightChart: "scatter", changed: new Set(), onlyChanged: false, reason: "" },
       fishvis: { scale: "on", offset: 0, mode: "precomputed", entities: null, config: null, selected: "21", snapshot: null,
-        loaded: false, error: null, videoReady: false, step: "weight", layer: "evidence", guide: -1, previous: null, onlyChanged: false },
+        loaded: false, error: null, videoReady: false, step: "weight", layer: "original", guide: -1, previous: null, playback: null },
       griidc: { frame: 0, start: 0, end: 14, showBoxes: true, highlightTrack: null, scene: null, counts: null, tracks: null,
         mode: "precomputed", snapshot: null, loaded: false, error: null }
     },
@@ -118,6 +119,13 @@
       g.save();
       g.strokeStyle = b.color || style.color || COLORS.detected;
       g.setLineDash(b.dash === undefined ? (style.dash ? [6, 4] : []) : (b.dash ? [6, 4] : []));
+      if (b.outline) {
+        g.strokeStyle = "#081520";
+        g.lineWidth = 5;
+        g.strokeRect(X, Y, W, H);
+        g.strokeStyle = b.color;
+        g.lineWidth = 2.5;
+      }
       if (b.fill) { g.fillStyle = b.fill; g.fillRect(X, Y, W, H); }
       g.strokeRect(X, Y, W, H);
       if (b.label) {
@@ -276,10 +284,10 @@
       b.setAttribute("aria-pressed", active);
     });
     $("#gateExplanation").textContent = ({
-      fdwe_baseline: "Uses the model’s standard checks for detecting a fish and identifying its species.",
-      fdwe_lenient: "Requires higher detection and species scores and checks that the photo is sharp.",
-      fdwe_moderate: "Also checks that fish are away from the photo edges and asks for a sharper photo.",
-      fdwe_strict: "Requires more certainty about the species and more space from the photo edges. The photo sharpness cutoff is lower than in Sharp photo and edge."
+      fdwe_baseline: "Keep estimates that meet the basic fish and species confidence cutoffs.",
+      fdwe_lenient: "Ask for a clear image and higher confidence that the fish and species were identified correctly.",
+      fdwe_moderate: "Ask for a sharper image and leave room between the fish and the edge of the photo.",
+      fdwe_strict: "Give more weight to species confidence and space at the edge. This check allows a slightly less sharp image."
     })[s.policy];
   }
   function renderFdweImpact() {
@@ -321,7 +329,7 @@
       <div class="barLegend"><span>Starting estimate error · ${num(baseMae, 2)} g</span><span>${esc(shortPolicy(pid))}</span></div>`;
   }
   function shortPolicy(id) {
-    return ({ fdwe_baseline: "Standard", fdwe_lenient: "Clear photo", fdwe_moderate: "Sharp photo and edge", fdwe_strict: "Species and edge" })[id] || id;
+    return ({ fdwe_baseline: "Basic checks", fdwe_lenient: "Clear photo", fdwe_moderate: "Clear photo + edge", fdwe_strict: "Species + edge" })[id] || id;
   }
   function renderFdweCanvas() {
     const s = state.scenes.fdwe, sample = s.sample;
@@ -332,22 +340,34 @@
     imageSize(sample.imagePath).then(im => {
       if (my !== s.seq || state.scenes.fdwe.sample !== sample) return;
       const rotate = im.naturalHeight >= im.naturalWidth;
-      cvs.width = rotate ? im.naturalHeight : im.naturalWidth;
-      cvs.height = rotate ? im.naturalWidth : im.naturalHeight;
+      const width = rotate ? im.naturalHeight : im.naturalWidth;
+      const height = rotate ? im.naturalWidth : im.naturalHeight;
+      const rows = fdweEvalRows();
+      const rotateBox = ([left, top, right, bottom]) => rotate
+        ? [im.naturalHeight - bottom, left, im.naturalHeight - top, right]
+        : [left, top, right, bottom];
+      // Trim empty belt above and below the fish, keeping every annotated box.
+      const allBoxes = rows.filter(row => row.meta?.box).map(row => rotateBox(row.meta.box));
+      const top = allBoxes.length ? Math.max(0, Math.min(...allBoxes.map(box => box[1])) - 74) : 0;
+      const bottom = allBoxes.length ? Math.min(height, Math.max(...allBoxes.map(box => box[3])) + 55) : height;
+      const cropHeight = Math.min(height, Math.ceil(Math.max(width * 0.62, bottom - top)));
+      const cropY = Math.round(Math.max(0, Math.min(height - cropHeight, (top + bottom - cropHeight) / 2)));
+      cvs.width = width;
+      cvs.height = cropHeight;
+      cvs.dataset.cropY = cropY;
+      cvs.dataset.rotated = String(rotate);
       const g = cvs.getContext("2d");
       g.save();
-      if (rotate) { g.translate(cvs.width, 0); g.rotate(Math.PI / 2); }
+      g.translate(0, -cropY);
+      if (rotate) { g.translate(width, 0); g.rotate(Math.PI / 2); }
       g.drawImage(im, 0, 0);
       g.restore();
       // Keep labels horizontal and use the same rotated boxes for drawing and clicking.
-      const displayBox = ([left, top, right, bottom]) => rotate
-        ? [im.naturalHeight - bottom, left, im.naturalHeight - top, right]
-        : [left, top, right, bottom];
+      const displayBox = box => rotateBox(box).map((value, i) => i % 2 ? value - cropY : value);
       const disp = cvs.clientWidth || 640;
       const k = Math.max(1, cvs.width / disp);
       const lw = 2 * k;
       const font = 11 * k;
-      const rows = fdweEvalRows();
       const refs = rows.filter(o => o.evidenceSource === "measured");
       const preds = rows.filter(o => o.evidenceSource === "regression");
       const areaOf = b => Math.max(1, (b[2] - b[0]) * (b[3] - b[1]));
@@ -358,9 +378,10 @@
         const bh = font + 5 * k;
         const ly = y - bh > 0 ? y - bh : y + bh;
         g.fillStyle = bg;
-        g.fillRect(x, ly, tw, bh);
+        const lx = Math.max(0, Math.min(x, cvs.width - tw));
+        g.fillRect(lx, ly, tw, bh);
         g.fillStyle = "#f8fafc";
-        g.fillText(text, x + 4 * k, ly + bh - 5 * k);
+        g.fillText(text, lx + 4 * k, ly + bh - 5 * k);
       };
 
       refs.forEach(r => {
@@ -380,13 +401,12 @@
           g.strokeRect(b[0], b[1], b[2] - b[0], b[3] - b[1]);
           label(`#${idx} ${num(p.effectiveValue, 0)}g`, b[0], b[1], "rgba(37,99,235,.94)");
         } else {
-          const code = p.reasons && p.reasons[0] ? p.reasons[0].code : "rejected";
           g.strokeStyle = COLORS.revoked; g.lineWidth = p.id === s.selected ? lw * 2 : lw; g.setLineDash([6 * k, 4 * k]);
           g.fillStyle = "rgba(220,38,38,0.08)";
           g.fillRect(b[0], b[1], b[2] - b[0], b[3] - b[1]);
           g.strokeRect(b[0], b[1], b[2] - b[0], b[3] - b[1]);
           g.setLineDash([]);
-          label(`#${idx} REVOKED (${code})`, b[0], b[1], "rgba(220,38,38,.94)");
+          label(`#${idx} Withheld`, b[0], b[1], "rgba(220,38,38,.94)");
         }
       });
 
@@ -519,45 +539,42 @@
     const selection = s.selected || displayed[0]?.id || predStats(fdweEvalRows()).preds[0]?.id;
     const summary = paired
       ? `${displayed.length} matched pairs · ${photoName(s.sampleId)}`
-      : `${displayed.length} matched pairs · ${s.gallery?.length || 1} source images`;
+      : `${displayed.length} fish with a scale reading · ${s.gallery?.length || 1} photos`;
     const legend = paired
-      ? '<span><i class="chartMeasured">■</i>Scale reading</span><span><i class="chartEstimate">■</i>Estimate</span><span><i class="chartWarning">┆</i>Prediction interval</span><span><i class="chartWarning">×</i>Estimate rejected</span>'
+      ? '<span><i class="chartMeasured">■</i>Scale reading</span><span><i class="chartEstimate">■</i>Estimate</span><span><i class="chartWarning">┆</i>Prediction interval</span><span><i class="chartWithheld">×</i>Estimate withheld</span>'
       : charts.weightScatterLegend();
     const views = `<div class="plotModes weightChartModes" role="group" aria-label="Weight chart view">
-        <button class="miniBtn" data-weight-chart="paired" aria-pressed="${paired}">By fish</button>
-        <button class="miniBtn" data-weight-chart="scatter" aria-pressed="${!paired}">Across images</button></div>`;
+        <button class="miniBtn" data-weight-chart="scatter" aria-pressed="${!paired}">Across photos</button>
+        <button class="miniBtn" data-weight-chart="paired" aria-pressed="${paired}">This photo</button></div>`;
     paintChart(paired ? "Weighed and estimated by fish" : "Weighed vs. estimated", summary,
       paired ? charts.weightPairs(displayed, selection) : "",
       `<div class="chartLegend">${legend}</div>
         <div class="chartButtons"><span class="chartHint" id="weightPlotHint">${paired ? "Select a pair to inspect the fish." : ""}</span>
         ${brushed ? '<button class="miniBtn" data-weight-action="clear-group">Clear group</button>' : ""}
-        ${s.reason ? `<button class="miniBtn ${s.onlyChanged ? "on" : ""}" data-weight-action="toggle-changed" aria-pressed="${s.onlyChanged}">Only changed (${points.filter(p => s.changed.has(p.id)).length})</button>` : ""}</div>`,
-      views + (paired ? "" : `<div class="plotModes" role="group" aria-label="Scatter plot drag mode">
-        <button class="miniBtn" data-plot-mode="zoom">Zoom area</button>
-        <button class="miniBtn" data-plot-mode="pan">Pan</button>
-        <button class="miniBtn" data-plot-mode="group">Select group</button></div>
-      <div class="plotMagnification" role="group" aria-label="Scatter plot zoom">
+        ${s.reason ? `<button class="miniBtn ${s.onlyChanged ? "on" : ""}" data-weight-action="toggle-changed" aria-pressed="${s.onlyChanged}">${s.onlyChanged ? "Show all fish" : `Show fish affected by last change (${visible.filter(p => (!paired || p.imageId === s.sampleId) && s.changed.has(p.id)).length})`}</button>` : ""}</div>`,
+      views + (paired ? "" : `<div class="plotMagnification" role="group" aria-label="Scatter plot zoom">
         <button class="miniBtn" data-plot-zoom="in" aria-label="Zoom in">+</button>
         <button class="miniBtn" data-plot-zoom="out" aria-label="Zoom out">−</button>
-        <button class="miniBtn" data-plot-zoom="reset">Reset view</button></div>`));
-    const hints = {
-      group: "Click a point to inspect a fish, or drag a box to select a group.",
-      zoom: "Drag a box around the area to magnify.",
-      pan: "Drag to move around the zoomed view. Click a point to inspect a fish."
-    };
+        <button class="miniBtn" data-plot-zoom="reset">Reset view</button>
+        <button class="miniBtn" data-plot-mode="pan" aria-pressed="false" hidden>Move plot</button></div>`));
     let controlsState;
     weightPlotControls = paired ? null : charts.mountWeightScatter($("#chartSurface"), visible, {
       selected: selection, brushed, viewState: s.plot,
       onPoint: selectWeightPoint,
-      onGroup: ids => { s.brush = new Set(ids); renderWeightWorkspace(); },
+      onGroup: ids => { if (ids.length) { s.brush = new Set(ids); renderWeightWorkspace(); } },
+      onClearGroup: () => { s.brush = null; renderWeightWorkspace(); },
       onView: atHome => {
         const key = s.plot.mode + atHome;
         if (key === controlsState) return;
         controlsState = key;
-        $$("[data-plot-mode]").forEach(button => button.setAttribute("aria-pressed", button.dataset.plotMode === s.plot.mode));
-        $('[data-plot-mode="pan"]').disabled = atHome;
+        const movePlot = $('[data-plot-mode="pan"]');
+        const moving = s.plot.mode === "pan";
+        movePlot.hidden = atHome;
+        movePlot.setAttribute("aria-pressed", moving);
         $$('[data-plot-zoom="out"], [data-plot-zoom="reset"]').forEach(button => { button.disabled = atHome; });
-        $("#weightPlotHint").textContent = (s.galleryMissing ? s.galleryMissing + " images unavailable. " : "") + hints[s.plot.mode];
+        const hint = moving ? "Drag to move the zoomed plot." : "Select a point to inspect a fish, or drag to select several.";
+        $("#weightPlotHint").textContent = (s.galleryMissing ? s.galleryMissing + " images unavailable. " : "") +
+          hint + (brushed ? " Click empty space to clear the group." : "");
       }
     });
     const info = s.candidateRows.get(selection);
@@ -581,7 +598,7 @@
       s.devError ? "The development residuals could not be loaded." : "Loading development residuals…";
     const evidenceNote = candidate?.evidenceSource === "measured" ? "This reference comes from the dataset’s scale reading." :
       !candidate ? "Select a matching point or a fish in the source image." :
-      candidate.status !== "accepted" ? `Rejected by the quality gate: ${reasonText(candidate)}.` :
+      candidate.status !== "accepted" ? `Estimate withheld. ${reasonText(candidate)}.` :
       pairedPoint?.within ? "The reference weight is inside the current interval." :
       pairedPoint?.interval ? "The reference weight is outside the current interval." :
       pairedPoint ? "This matched estimate has no prediction interval." :
@@ -607,8 +624,8 @@
         ${candidate?.evidenceSource === "regression" ? `<div class="measureChain">${gateChecks.map(([label, key, rule, digits]) =>
           `<div class="metricRow"><span>${label}</span><b>${facts[key] >= policy[rule] ? "✓" : "×"} ${num(facts[key], digits)} / ≥ ${num(policy[rule], digits)}</b></div>`).join("")}</div>` : ""}
       </section>
-      <section class="resultExplanation" id="weightChanges"><h3>Why did it change?${s.reason ? " · " + s.changed.size + " pairs" : ""}</h3>
-        <p>${esc(s.reason || "Move the coverage or tolerance control, or apply a different quality gate.")}${before?.interval && interval ? ` Selected interval: ${num(before.interval.lower)}–${num(before.interval.upper)} g → ${limits}.` : ""}</p>
+      <section class="resultExplanation" id="weightChanges"><h3>What changed?</h3>
+        <p>${esc(s.reason || "Change a check to see which weight estimates are kept.")}${s.reason ? ` ${s.changed.size} of ${weightPoints().length} comparable fish across all photos changed status.` : ""}${before?.interval && interval && (before.interval.lower !== interval.lower || before.interval.upper !== interval.upper) ? ` This fish’s range was ${num(before.interval.lower)}–${num(before.interval.upper)} g. It is now ${limits}.` : ""}</p>
       </section>
       <div class="inlineActions"><button class="miniBtn" data-what-if="fdweLevel">What if?</button>${candidate ? `<button class="miniBtn" data-audit="FDWE" data-record="${esc(candidate.id)}">Audit record</button>` : ""}</div>`);
   }
@@ -633,6 +650,17 @@
   function loadFishvis() {
     const s = state.scenes.fishvis;
     if (s.loaded) return;
+    if (!s.playbackLoading) {
+      s.playbackLoading = loadJSON(state.entry.assets.fishvisPlaybackBoxes || "validation/fishledger/v2/fishvis-playback-boxes.json").then(cache => {
+        if (Array.isArray(cache.frames) && cache.fps > 0 && cache.width > 0 && cache.height > 0) {
+          s.playback = cache;
+          drawFishvisOverlay();
+        }
+      }).catch(() => {
+        s.playbackUnavailable = true;
+        drawFishvisOverlay();
+      });
+    }
     if (!s.init) s.init = Promise.all([
         loadJSON(state.entry.assets.fishvisConfig),
         loadJSON(state.entry.assets.fishvisCache)
@@ -745,6 +773,9 @@
     $("#fvFish").value = s.selected;
     $("#fvOffset").value = String(s.offset);
     $("#fvOffset").disabled = s.scale === "off";
+    $("#fvScaleHint").textContent = s.scale === "off"
+      ? "Turn the scale on to adjust the pixel-to-millimetre conversion."
+      : "Change how much distance a pixel represents to see which weights change.";
     $$("[data-offset]").forEach(b => { b.disabled = s.scale === "off"; });
     $("#fvOffsetValue").textContent = (s.offset > 0 ? "+" : "") + s.offset + "%";
     renderCascade();
@@ -766,9 +797,14 @@
     const lwr = acc(o => o.evidenceSource === "LWR");
     const total = s.entities.entities.length;
     const status = $("#fvScaleStatus");
+    const fish = s.entities.entities.find(e => e.objectId === s.selected);
+    const length = ev.find(o => o.entityId === fish?.entityId && o.evidenceSource === "regression");
+    const weight = ev.find(o => o.entityId === fish?.entityId && o.evidenceSource === "LWR");
     const feedback = s.scale === "off"
-      ? `Without scale, total length and weight are unavailable. Detections (${det}/${total}) and pixel lengths (${px}/${total}) remain available.`
-      : `Scale on. Total lengths ${tl}/${total}. Weight estimates ${lwr}/${total}.`;
+      ? `${fish && !s.inspectedDetection ? `Fish #${fish.objectId} is still detected and measures ${num(fish.pxLength)} px. ` : ""}Without scale, total length and weight are unavailable. The weight formula needs a real-world length. Detections (${det}/${total}) and pixel lengths (${px}/${total}) remain available.`
+      : fish && !s.inspectedDetection && length?.effectiveValue != null
+        ? `Fish #${fish.objectId} measures ${num(fish.pxLength)} px in the image and ${lengthText(length.effectiveValue)} with the camera scale. ${weight?.effectiveValue != null ? `Estimated weight is ${weightText(weight.effectiveValue)}.` : "A weight estimate also needs a supported species and length."}`
+        : "The camera scale converts pixel length to millimetres. The weight formula uses that real-world length.";
     if (status.textContent !== feedback) status.textContent = feedback;
     el.innerHTML = [["Detections", det], ["Pixel lengths", px], ["Total lengths", tl], ["Weight estimates", lwr]]
       .map(([label, count]) => `<div class="node ${count ? "valid" : "revoked"}"><span>${label}</span><strong class="nodeCount">${count}/${total}</strong></div>`).join("");
@@ -783,32 +819,45 @@
     try { v.currentTime = Math.max(0, e.detection.timeS); } catch (err) { /* metadata not ready */ }
     setTimeout(() => drawFishvisOverlay(), 120);
   }
-  function drawFishvisOverlay() {
+  function fishvisBoxes(time, paused) {
+    const s = state.scenes.fishvis, cache = s.playback;
+    const sampled = cache?.frames[Math.max(0, Math.min(cache.frames.length - 1, Math.floor((time + .0001) * cache.fps)))] || [];
+    const measured = paused ? fishvisFrameEntities(time) : [];
+    const measuredIds = new Set(measured.map(e => e.objectId));
+    return [
+      ...sampled.filter(box => !measuredIds.has(box.objectId)),
+      ...measured.map(e => ({ objectId: e.objectId, bbox: e.detection.bbox, measurement: true }))
+    ];
+  }
+  function drawFishvisOverlay(mediaTime) {
     const s = state.scenes.fishvis;
     if (!s.loaded || !s.snapshot) return;
     const v = $("#fvVideo"), c = $("#fvCanvas");
     if (!v || !c || !v.videoWidth || !c.clientWidth) return;
     const rect = contentRect(v, c);
-    const near = fishvisFrameEntities(v.currentTime);
-    const hint = s.layer === "original" ? "Switch to measurement boxes to select a fish." :
-      !v.paused ? "Find a measurable fish to pause at its measurement frame." :
-      near.length ? "Select a marked fish in the video." : "This frame has no selectable measurements.";
-    $("#fvFrameHint").textContent = hint;
-    const choices = $("#fvChoices");
-    const choicesAtTime = s.entities.entities.filter(e => e.objectId === s.selected);
-    const frameKey = choicesAtTime.map(e => e.objectId).join(" ");
-    if (choices.dataset.frame !== frameKey) {
-      choices.dataset.frame = frameKey;
-      choices.innerHTML = frameKey ? choicesAtTime.map(e =>
-        `<button class="miniBtn" data-frame-fish="${esc(e.objectId)}"><img src="${esc(e.evidence.full)}" alt="" />Return to selected fish at ${num(e.detection.timeS, 2)} s</button>`).join("") : "";
+    const time = typeof mediaTime === "number" ? mediaTime : v.currentTime;
+    const near = v.seeking ? [] : fishvisBoxes(time, v.paused);
+    s.displayBoxes = near;
+    if (!s.inspectedDetection) {
+      const hint = s.playbackUnavailable ? "Detections could not load. Use Previous fish or Next fish for saved measurements." :
+        "Click a fish to inspect it. Use Previous fish and Next fish to step through saved measurements.";
+      const frameHint = $("#fvFrameHint");
+      if (frameHint.textContent !== hint) frameHint.textContent = hint;
     }
-    const boxes = s.layer === "original" || !v.paused ? [] : near.map(e => {
-      const hot = e.objectId === s.selected;
+    const weights = s.snapshot.evaluation.observations;
+    const visible = s.layer === "evidence" ? near : s.layer === "selected" ? near.filter(e =>
+      s.inspectedDetection ? e === s.inspectedDetection : e.measurement && e.objectId === s.selected) : [];
+    const boxes = visible.map(e => {
+      const hot = e.objectId === s.selected && e.measurement;
+      const inspected = e === s.inspectedDetection;
+      const entry = e.measurement && s.entities.entities.find(fish => fish.objectId === e.objectId);
+      const available = entry && weights.find(row => row.evidenceSource === "LWR" && row.entityId === entry.entityId)?.status === "accepted";
       return {
-        bbox: e.detection.bbox.map((value, i) => value / (i % 2 ? rect.vh : rect.vw)),
-        label: hot ? `Selected · ${num(e.pxLength)} px` : "Select fish",
-        color: hot ? "#5ee0e7" : "#e2e8f0",
-        fill: hot ? "rgba(18,108,120,.15)" : null
+        bbox: e.bbox.map((value, i) => value / (i % 2 ? rect.vh : rect.vw)),
+        label: hot ? `Fish #${e.objectId} · ${num(entry.pxLength)} px` : inspected ? "Detection only" : "",
+        color: entry ? (available ? FISHVIS_COLORS.available : FISHVIS_COLORS.withheld) : FISHVIS_COLORS.detected,
+        outline: true,
+        dash: Boolean(entry && !available)
       };
     });
     drawBoxes(c, boxes, rect);
@@ -823,12 +872,27 @@
     if (!v || s.videoReady) return;
     s.videoReady = true;
     v.addEventListener("seeked", drawFishvisOverlay);
-    v.addEventListener("play", drawFishvisOverlay);
+    const clearDetection = () => {
+      if (s.inspectedDetection) {
+        s.inspectedDetection = null;
+        if (state.tab === "fishvis") renderMeasurementWorkspace();
+      }
+      drawFishvisOverlay();
+    };
+    v.addEventListener("seeking", clearDetection);
+    v.addEventListener("play", clearDetection);
     v.addEventListener("pause", drawFishvisOverlay);
+    if (typeof v.requestVideoFrameCallback === "function") {
+      const onFrame = (_now, frame) => {
+        if (state.tab === "fishvis") drawFishvisOverlay(frame.mediaTime);
+        v.requestVideoFrameCallback(onFrame);
+      };
+      v.requestVideoFrameCallback(onFrame);
+    }
     v.addEventListener("timeupdate", () => {
       const r = $("#fvTimeRange");
       if (r && document.activeElement !== r) r.value = String(v.currentTime || 0);
-      drawFishvisOverlay();
+      if (v.paused || !v.requestVideoFrameCallback) drawFishvisOverlay();
     });
     v.addEventListener("loadedmetadata", () => {
       const r = $("#fvTimeRange");
@@ -888,6 +952,8 @@
     const s = state.scenes.fishvis;
     if (!s.loaded || !s.entities.entities.some(x => x.objectId === String(objectId))) return;
     s.selected = String(objectId);
+    s.inspectedDetection = null;
+    if (s.layer !== "evidence") s.layer = "selected";
     if (s.loaded) { renderFishvis(); seekFishvis(); }
   }
 
@@ -917,13 +983,22 @@
   function renderMeasurementWorkspace() {
     const s = state.scenes.fishvis, e = s.entities.entities.find(x => x.objectId === s.selected);
     if (!e) return;
+    $$("[data-layer]").forEach(b => {
+      b.classList.toggle("on", b.dataset.layer === s.layer);
+      b.setAttribute("aria-pressed", b.dataset.layer === s.layer);
+    });
+    if (s.inspectedDetection) {
+      paintVerify('<div class="resultName">Selected fish</div><h3>Detection only</h3><p>This fish has no saved length or weight. Use Previous fish or Next fish to see a recorded measurement.</p>');
+      paintChart("Length and weight", "", '<p class="chartHint">Select a recorded measurement to see its length and weight.</p>');
+      return;
+    }
     const by = fvByEntity();
     const rows = by[e.entityId], tl = rows["regression:length"], w = rows["LWR:weight"];
     const model = s.config.species[e.species];
     const old = s.previous?.get(w.id);
     const valid = w.effectiveValue != null;
     const { ratio } = fishvisScale(s);
-    const description = s.scale === "off" ? "Physical scale has been withdrawn." : !e.speciesAccepted ? "Species review did not support this weight formula." :
+    const description = s.scale === "off" ? `Still detected at ${num(e.pxLength)} px. Turn the camera scale on to calculate length in millimetres. The weight formula needs that length.` : !e.speciesAccepted ? "Species review did not support this weight formula." :
       !w.facts.lengthInRange ? `The current length is outside ${e.range.minMm}–${e.range.maxMm} mm.` : "Scale, species review and length range support this estimate.";
     const records = s.entities.entities.filter(other => other.species === e.species && other !== e).map(other => ({
       id: other.objectId, length: by[other.entityId]["regression:length"].effectiveValue,
@@ -932,12 +1007,8 @@
     const active = { id: e.objectId, baseline: e.lengthMm, baselineWeight: e.weightG, length: tl.effectiveValue, weight: w.effectiveValue };
     paintChart("Length–weight relationship", `${model.commonName} · ${e.range.minMm}–${e.range.maxMm} mm`, charts.lengthWeight(model, active, records),
       '<div class="chartLegend"><span><i class="chartAccent">■</i>Supported length range</span><span>○ Other estimates or baseline</span><span><i class="chartWarning">┆</i>Length with no valid weight</span></div>');
-    $$("[data-layer]").forEach(b => {
-      b.classList.toggle("on", b.dataset.layer === s.layer);
-      b.setAttribute("aria-pressed", b.dataset.layer === s.layer);
-    });
     const steps = [
-      ["frame", "Detection", `Frame ${e.detection.frameIndex}`, `The selected fish was measured at ${num(e.detection.timeS, 2)} s in the 41 s clip. Boxes are drawn on their cached measurement frames.`],
+      ["frame", "Detection", `Frame ${e.detection.frameIndex}`, `This fish was measured at ${num(e.detection.timeS, 2)} s. Playback boxes show saved model detections.`],
       ["pixel", "Pixel length", `${num(e.pxLength)} px`, "Feret length is the maximum span of the measured silhouette. The cached frame contains a detection box and a pixel length. Measurement endpoints are unavailable in this replay."],
       ["length", "Physical length", lengthText(tl.effectiveValue), s.scale === "on" ? `${num(e.pxLength)} px × ${num(ratio, 4)} mm/px = ${lengthText(tl.effectiveValue)}. The baseline ratio is the median of labeled length divided by pixel length in the fixed-view development data.` : "A pixel length needs a valid physical scale to become millimetres."],
       ["weight", "Length–weight model", weightText(w.effectiveValue), `The formula uses coefficients for ${model.commonName.toLowerCase()}.`]
@@ -951,10 +1022,12 @@
         before && Math.abs(before.value - o.effectiveValue) > 0.0001 ? "Changed" : "Still usable" : "Already unavailable" };
     });
     const impacted = changes.filter(x => ["Restored", "Newly unavailable", "Changed"].includes(x.label));
-    const changeList = (s.onlyChanged ? impacted : changes).map(({ row, label }) => {
-      const object = s.entities.entities.find(other => other.entityId === row.entityId).objectId;
-      return `<button class="miniBtn" data-fish="${esc(object)}" data-focus="affected-${esc(object)}">#${esc(object)} · ${label}</button>`;
-    }).join("");
+    const keptWeight = impacted.filter(change => change.label === "Changed").length;
+    const lostWeight = impacted.filter(change => change.label === "Newly unavailable").length;
+    const restoredWeight = impacted.filter(change => change.label === "Restored").length;
+    const impactSummary = [lostWeight && `${lostWeight} became unavailable`, restoredWeight && `${restoredWeight} restored`, keptWeight && `${keptWeight} changed value`].filter(Boolean).join(" · ");
+    const selectedChange = old?.value == null && !valid ? "This fish’s weight was already unavailable." :
+      `Selected estimate: ${old?.value == null ? "Unavailable" : weightText(old.value)} → ${valid ? weightText(w.effectiveValue) : "Unavailable"}.`;
     paintVerify(`
       <div class="resultHeader"><div><div class="resultName">#${esc(e.objectId)} · ${esc(model.commonName)} · estimated weight at ${num(e.detection.timeS, 2)} s</div>
         <div class="resultNumber ${valid ? "" : "badResult"}">${valid ? weightText(w.effectiveValue) : "Unavailable"}</div></div></div>
@@ -969,9 +1042,8 @@
           <a href="${esc(e.evidence.full)}" target="_blank" rel="noopener">Cached frame ↗</a></div>
       </section>
       <section class="resultExplanation" aria-labelledby="fishChanges"><h3 id="fishChanges">Why did it change?</h3>
-        ${s.previous ? `<p>Selected estimate: ${old?.value == null ? "Unavailable" : weightText(old.value)} → ${valid ? weightText(w.effectiveValue) : "Unavailable"}. ${esc(description)}</p>
-          <p>${impacted.length} of ${allWeights.length} weights changed. ${s.scale === "off" ? "Detections and pixel lengths remain available." : "Use Current outputs to compare the available measurements."}</p>
-          <label class="checkField"><input type="checkbox" id="fvChangedOnly" ${s.onlyChanged ? "checked" : ""} /> Only affected weights</label><div class="compareList">${changeList || "No weight changed."}</div>` :
+        ${s.previous ? `<p>${selectedChange} ${esc(description)}</p>
+          <p>${impactSummary || "No weights changed."} ${s.scale === "off" ? "Detections and pixel lengths remain available." : ""}</p>` :
           "<p>Try changing or withdrawing the scale to compare results.</p>"}
       </section>
       <div class="inlineActions"><button class="miniBtn" data-what-if="fvOffset">What if?</button><button class="miniBtn" data-audit="FishVIS" data-record="${esc(w.id)}">Audit record</button></div>`);
@@ -1017,7 +1089,7 @@
     ]).then(([scene, counts, tracks]) => {
       s.scene = scene; s.counts = counts; s.tracks = tracks; s.loaded = true; s.error = null;
       $("#gWindow").disabled = false;
-      $("#gTrackSelect").innerHTML = '<option value="">All tracks</option>' +
+      $("#gTrackSelect").innerHTML = '<option value="">No track selected</option>' +
         counts.tracks.map(track => `<option value="${esc(track.trackId)}">Track #${esc(track.trackId)} · ${track.times.length} samples</option>`).join("");
       buildGriidcSnapshot();
       renderGriidc();
@@ -1091,8 +1163,6 @@
     if (frameValue) frameValue.textContent = String(s.frame);
     const count = $("#gFrameCount");
     if (count) count.textContent = String(frames[s.frame].count);
-    $$("#gTrackFilter button").forEach(b => b.classList.toggle("on", (b.dataset.track === "6" ? 6 : null) === s.highlightTrack));
-    $$("[data-gtrack]").forEach(b => b.classList.toggle("on", s.highlightTrack === 6));
     $$("[data-gframe]").forEach(b => b.classList.toggle("on", s.frame === +b.dataset.gframe));
     const gb = $("#gBoxes"); if (gb) gb.checked = s.showBoxes;
     const last = frames.length - 1;
@@ -1197,28 +1267,28 @@
     const values = frames.slice(s.start, s.end + 1).map(f => f.count).sort((a, b) => a - b);
     const center = (values.length - 1) / 2;
     const median = (values[Math.floor(center)] + values[Math.ceil(center)]) / 2;
+    const low = values[0], high = values.at(-1);
     $("#gMedian").textContent = String(median);
     const samples = s.highlightTrack == null ? [] : frames.flatMap((f, i) => f.trackIds.includes(s.highlightTrack) ? [i] : []);
-    paintChart("Detections by sampled second", `${frames[s.start].demoTimeS}–${frames[s.end].demoTimeS} s · median ${median}`,
-      charts.countTimeline(frames, s.frame, s.start, s.end, s.highlightTrack),
-      `<div class="chartLegend"><span><i class="chartEstimate">━</i>Detections at each sampled second</span>
+    paintChart("Fish detections in sampled frames", `${frames[s.start].demoTimeS}–${frames[s.end].demoTimeS} s · lowest ${low} · median ${median} · highest ${high}`,
+      charts.countScatter(frames, s.frame, s.start, s.end, s.highlightTrack, { low, median, high }),
+      `<div class="chartLegend"><span><i class="chartEstimate">●</i>Detections in one frame</span><span><i class="chartEstimate">○</i>Lowest and highest in range</span><span><i class="chartMeasured">◆</i>Median in range</span>
       ${s.highlightTrack != null ? `<span><i class="chartWarning">●</i>Track #${s.highlightTrack} recorded</span><span>○ Track not recorded</span>` : ""}</div>
-      <p class="chartHint">${s.highlightTrack != null ? `Track #${s.highlightTrack} was recorded in ${samples.length} of ${frames.length} samples. A track links sightings that may belong to the same fish. An empty circle means there was no match at that time. ` : ""}Select a mark to jump to that second in the video.</p>`);
+      <p class="chartHint">${s.highlightTrack != null ? `Track #${s.highlightTrack} was recorded in ${samples.length} of ${frames.length} sampled frames. ` : ""}Select a time dot to jump to that frame. A fish can be detected in more than one frame.</p>`);
     paintVerify(`
       <div class="resultHeader"><div><div class="resultName">Audited frame · ${selected.demoTimeS} s</div><div class="resultNumber">${selected.count} detections</div></div>
         <button class="miniBtn" data-explain="mainWhy" aria-controls="mainWhy" data-focus="why">Why?</button></div>
       <dl class="resultGrid"><div><dt>Window median (${values.length} ${values.length === 1 ? "sample" : "samples"})</dt><dd>${median}</dd></div><div><dt>Reference inventory</dt><dd>${s.counts.inventory.count} fish</dd></div></dl>
       <p class="hint">The same fish can appear in several snapshots.</p>
       <section class="resultExplanation" tabindex="-1" id="mainWhy"><h3>How were they counted?</h3>
-        <p>We count the marked fish once per second in the shaded range.</p>
+        <p>Each blue dot counts detections in one frame, sampled once per second. The range shows the lowest and highest of these counts in the shaded window.</p>
         <p><strong>Median · ${median}</strong> — ${values.length === 1 ? "The range contains just one count." : values.length % 2 ? "This is the middle count after sorting." : `The two middle counts are ${values[Math.floor(center)]} and ${values[Math.ceil(center)]}. Their average is ${median}.`}</p>
-        <p class="hint">The inventory covers the entire pool, including fish outside the camera view.</p>
+        <p class="hint">The reference inventory lists ${s.counts.inventory.count} fish in the pool. Each chart point counts detections at that second.</p>
         <button class="miniBtn" data-audit="GRIIDC" data-record="frame:${selected.analysisFrame}">Audit frame record</button>
       </section>
       <section class="resultExplanation" tabindex="-1" id="countIdentity"><h3>Unique fish count · unavailable</h3>
         <p>When a fish disappears and comes back, we can’t always tell if it’s the same fish.</p>
-        ${samples.length ? `<p>Track #${s.highlightTrack} appears at ${samples.map(i => frames[i].demoTimeS + " s").join(", ")}.</p>` :
-          '<button class="miniBtn" data-count-track="6">Trace the gap in track #6</button>'}
+        ${samples.length ? `<p>Track #${s.highlightTrack} appears at ${samples.map(i => frames[i].demoTimeS + " s").join(", ")}.</p>` : ""}
         <button class="miniBtn" data-audit="GRIIDC" data-record="unique">Audit identity decision</button>
       </section>`);
   }
@@ -1494,13 +1564,18 @@
     }
     state.tab = tab;
     document.body.dataset.task = tab;
+    $("#legend").innerHTML = {
+      fishvis: '<span class="legendItem"><i class="legendSwatch fvAvailable"></i>Weight estimate available</span><span class="legendItem"><i class="legendSwatch fvWithheld"></i>Weight estimate withheld</span><span class="legendItem"><i class="legendSwatch fvDetected"></i>Detection only</span>',
+      fdwe: '<span class="legendItem"><i class="legendSwatch solidGreen"></i>Weighed</span><span class="legendItem"><i class="legendSwatch solidBlue"></i>Estimate kept</span><span class="legendItem"><i class="legendSwatch dashRed"></i>Estimate withheld</span>',
+      griidc: '<span class="legendItem"><i class="legendSwatch solidGray"></i>Detection</span><span class="legendItem"><i class="legendSwatch gTrackColor"></i>Selected track</span>'
+    }[tab];
     $$("#tabs button").forEach(b => {
       b.classList.toggle("on", b.dataset.tab === tab);
       b.setAttribute("aria-pressed", b.dataset.tab === tab);
     });
     $$(".stageView").forEach(p => p.classList.toggle("on", p.id === "stage-" + tab));
     if (tab === "fishvis") $("#ctrl-fishvis").append($("#workChart"));
-    else $("#legend").after($("#workChart"));
+    else $("#observe").append($("#workChart"));
     $$(".toolSet").forEach(p => p.classList.toggle("on", p.id === "tools-" + tab));
     $$(".ctrlView").forEach(p => p.classList.toggle("on", p.id === "ctrl-" + tab));
     ["#workspaceDataset", "#workspaceHeading", "#workspaceDescription", "#mediaLabel", "#verifyLabel"].forEach((selector, i) => {
@@ -1549,13 +1624,13 @@
     s.mode = "precomputed";
     if (tab === "fdwe" && state.fdweIndex) {
       Object.assign(s, { policy: "fdwe_baseline", selected: null, species: "", level: 0.9, tolerance: 50, brush: null,
-        plot: { mode: "group", viewport: null }, weightChart: "paired", changed: new Set(), onlyChanged: false, reason: "", previous: null, ruleOrigin: null });
+        plot: { mode: "group", viewport: null }, weightChart: "scatter", changed: new Set(), onlyChanged: false, reason: "", previous: null, ruleOrigin: null });
       $("#fdweSpecies").value = "";
       resetDevelopmentGate();
       buildGallery();
       await changeFdweSample(state.fdweIndex.defaultSampleId);
     } else if (tab === "fishvis" && s.loaded) {
-      Object.assign(s, { scale: "on", offset: 0, selected: "21", layer: "evidence", step: "weight", previous: null, guide: -1, onlyChanged: false, scrubOrigin: null });
+      Object.assign(s, { scale: "on", offset: 0, selected: "21", layer: "original", step: "weight", previous: null, guide: -1, scrubOrigin: null, inspectedDetection: null });
       buildFishvisSnapshot(); renderFishvis(); seekFishvis();
     } else if (tab === "griidc" && s.loaded) {
       Object.assign(s, { frame: 0, start: 0, end: s.counts.frames.length - 1, highlightTrack: null, showBoxes: true });
@@ -1581,7 +1656,7 @@
     if (s.sample) {
       buildFdweSnapshot();
       buildGallery();
-      compareWeightPoints(before, `Quality gate: ${shortPolicy(old)} → ${shortPolicy(id)}.`);
+      compareWeightPoints(before, `Switched from ${shortPolicy(old)} to ${shortPolicy(id)}. The checks change which estimates are kept.`);
       renderFdwe();
       refreshLedger();
       paintMode();
@@ -1637,8 +1712,8 @@
     if (level != null) s.level = level;
     if (tolerance != null) s.tolerance = tolerance;
     s.mode = "cached";
-    compareWeightPoints(origin.points, level == null ? `Allowed tolerance: ±${origin.tolerance} → ±${s.tolerance} g.` :
-      `Target coverage: ${pct(origin.level)} → ${pct(s.level)}. The interval endpoints follow the selected development residual rank.`);
+    compareWeightPoints(origin.points, level == null ? `Tolerable error changed from ±${origin.tolerance} to ±${s.tolerance} g.` :
+      `Target coverage changed from ${pct(origin.level)} to ${pct(s.level)}. This changes the width of the estimated ranges.`);
     if (s.sample && s.snapshot?.mode !== s.mode) { buildFdweSnapshot(); refreshLedger(); }
     paintMode();
     renderWeightWorkspace();
@@ -1704,7 +1779,10 @@
         renderWeightWorkspace();
         $(`[data-weight-chart="${mode}"]`).focus({ preventScroll: true });
       } else if (!weightPlotControls) return;
-      else if (button.dataset.plotMode) weightPlotControls.setMode(button.dataset.plotMode);
+      else if (button.dataset.plotMode) {
+        const moving = state.scenes.fdwe.plot.mode === "pan";
+        weightPlotControls.setMode(moving ? "group" : "pan");
+      }
       else if (button.dataset.plotZoom === "reset") weightPlotControls.reset();
       else weightPlotControls.zoom(button.dataset.plotZoom === "in" ? 0.65 : 1 / 0.65);
     };
@@ -1738,7 +1816,7 @@
       } else if (b.dataset.step) {
         const s = state.scenes.fishvis;
         s.step = b.dataset.step;
-        s.layer = "evidence";
+        if (s.layer !== "evidence") s.layer = "selected";
         renderFishvis();
         if (s.step === "frame" || s.step === "pixel") seekFishvis();
       } else if (b.dataset.fish) {
@@ -1754,13 +1832,6 @@
         if (location.hash !== "#ledger") history.pushState(null, "", "#ledger");
         showLedger();
       } else if (b.dataset.countTrack) setGriidcTrack(b.dataset.countTrack);
-    };
-    $("#verifyBody").onchange = event => {
-      if (event.target.id === "fvChangedOnly") {
-        state.scenes.fishvis.onlyChanged = event.target.checked;
-        renderMeasurementWorkspace();
-        $("#fvChangedOnly").focus({ preventScroll: true });
-      }
     };
 
     const sample = $("#fdweSample");
@@ -1834,36 +1905,48 @@
     };
     $("#fvVideo").onclick = e => {
       const s = state.scenes.fishvis, video = e.currentTarget, canvas = $("#fvCanvas");
-      if (!s.loaded || s.layer === "original" || !video.paused) return;
+      if (!s.loaded || video.seeking || !video.videoWidth) return;
       const rect = contentRect(video, canvas), frame = canvas.getBoundingClientRect();
       const x = (e.clientX - frame.left - rect.x) * rect.vw / rect.w;
       const y = (e.clientY - frame.top - rect.y) * rect.vh / rect.h;
-      const hits = fishvisFrameEntities(video.currentTime).filter(f => {
-        const [a, b, c, d] = f.detection.bbox;
-        return x >= a && x <= c && y >= b && y <= d;
-      });
-      if (hits.length === 1) selectFishvisEntity(hits[0].objectId);
-      if (hits.length > 1) {
+      if (x < 0 || y < 0 || x > rect.vw || y > rect.vh) return;
+      // FishVIS supplies detections as rectangles. Use an oval inside each
+      // detection to favor the visible fish body over an overlapping corner.
+      const hits = (s.displayBoxes || []).map(f => {
+        const [a, b, c, d] = f.bbox;
+        const dx = (x - (a + c) / 2) / Math.max(1, (c - a) / 2);
+        const dy = (y - (b + d) / 2) / Math.max(1, (d - b) / 2);
+        return { fish: f, distance: dx * dx + dy * dy };
+      }).filter(hit => hit.distance <= 1).sort((a, b) => a.distance - b.distance);
+      if (!hits.length) return;
+      const hit = hits[0].fish;
+      if (s.entities.entities.some(fish => fish.objectId === hit.objectId)) {
+        selectFishvisEntity(hit.objectId);
+      } else {
         video.pause();
-        $("#fvFrameHint").textContent = "The boxes overlap. Choose one of the fish below.";
-        $("#fvChoices button").focus();
+        if (s.layer !== "evidence") s.layer = "selected";
+        s.inspectedDetection = hit;
+        $("#fvFrameHint").textContent = "Fish detected here. Use Previous fish or Next fish to see a recorded measurement.";
+        drawFishvisOverlay();
+        renderCascade();
+        renderMeasurementWorkspace();
       }
     };
-    $("#fvJumpFrame").onclick = () => {
-      if (!state.scenes.fishvis.loaded) return;
-      state.scenes.fishvis.layer = "evidence";
-      const video = $("#fvVideo");
-      const ordered = state.scenes.fishvis.entities.entities.slice().sort((a, b) => a.detection.timeS - b.detection.timeS);
-      const next = ordered.find(e => e.detection.timeS > video.currentTime + 0.0625) || ordered[0];
-      if (next) selectFishvisEntity(next.objectId);
+    const stepFish = direction => {
+      const scene = state.scenes.fishvis;
+      if (!scene.loaded) return;
+      scene.inspectedDetection = null;
+      const ordered = scene.entities.entities.slice().sort((a, b) => a.detection.timeS - b.detection.timeS);
+      const current = ordered.findIndex(fish => fish.objectId === scene.selected);
+      if (current < 0 || !ordered.length) return;
+      const next = (current + direction + ordered.length) % ordered.length;
+      selectFishvisEntity(ordered[next].objectId);
     };
-    $("#fvChoices").addEventListener("click", event => {
-      const choice = event.target.closest("[data-frame-fish]");
-      if (choice) {
-        state.scenes.fishvis.layer = "evidence";
-        selectFishvisEntity(choice.dataset.frameFish);
-      }
-    });
+    $("#fvJumpFrame").onclick = () => stepFish(1);
+    $("#fvPrevFish").onclick = () => stepFish(-1);
+    for (const [control, video] of [["#fvSpeed", "#fvVideo"], ["#gSpeed", "#griidcVideo"]]) {
+      $(control).onchange = event => { $(video).playbackRate = Number(event.target.value); };
+    }
     const fvRange = $("#fvTimeRange"); if (fvRange) fvRange.oninput = e => {
       const v = $("#fvVideo"); if (v && v.duration) { v.currentTime = Number(e.target.value); drawFishvisOverlay(); }
     };
@@ -1875,8 +1958,6 @@
     const gfn = $("#gFrameNext"); if (gfn) gfn.onclick = () => setGriidcFrame(state.scenes.griidc.frame + 1);
     const gsel = $("#gFrame"); if (gsel) gsel.onchange = e => setGriidcFrame(e.target.value);
     $$("[data-gframe]").forEach(b => b.onclick = () => setGriidcFrame(+b.dataset.gframe));
-    $$("[data-gtrack]").forEach(b => b.onclick = () => setGriidcTrack(6));
-    $$("#gTrackFilter button").forEach(b => b.onclick = () => setGriidcTrack(b.dataset.track));
     $("#gTrackSelect").onchange = e => setGriidcTrack(e.target.value);
     $("#gWindowStart").oninput = e => setCountBound("start", e.target.valueAsNumber);
     $("#gWindowEnd").oninput = e => setCountBound("end", e.target.valueAsNumber);

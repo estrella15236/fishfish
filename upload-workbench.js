@@ -12,22 +12,23 @@
   const $ = s => document.querySelector(s);
   const video = $("#upload-video"), canvas = $("#upload-canvas"), ctx = canvas.getContext("2d");
   let mediaUrl = null;
-  let sampleRequest;
   const S = {
     file: null, kind: null, img: null, dets: [], selected: -1,
     scale: null, scaleSource: null, calibVersion: 0, manual: [],
     entities: [], sample: [], busy: false, playing: false, summary: null,
-    task: 0, display: null, lastFrameT: 0, frames: [], timeline: [],
+    task: 0, display: null, frames: [], timeline: [],
     classifierError: null, pipelineError: null, analyzed: false, speciesStatus: "",
     run: null, openObs: 0,
     capture: null, inputHash: null, timeOffset: 0, profileEpoch: 0,
-    captureManifest: null
+    captureManifest: null, ready: false, countOnly: false, previewRequest: null,
+    currentFrameTime: null, currentFrameDets: null, inspection: 0
   };
   const fmt = (v, n = 1) => v == null || !isFinite(v) ? "—" : Number(v).toFixed(n);
   const pct = v => v == null || !isFinite(v) ? "—" : (v * 100).toFixed(1) + "%";
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const kv = (k, v) => `<div class="flex items-start justify-between gap-3 border-b border-slate-100 last:border-0 pb-1.5"><span class="text-slate-500">${esc(k)}</span><span class="font-mono text-slate-900 text-right">${esc(v)}</span></div>`;
   const status = msg => { $("#uw-status").textContent = msg; };
+  const englishError = error => /[\u3400-\u9fff]/.test(String(error || "")) ? "" : String(error || "");
   const median = a => { if (!a || !a.length) return null; const b = [...a].sort((x, y) => x - y), m = Math.floor(b.length / 2); return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
   function setExportEnabled(v) {
     for (const id of ["uw-export", "uw-export-csv"]) {
@@ -36,23 +37,35 @@
     }
   }
   const domain = () => { const el = $("#uw-domain"); return el && el.value ? el.value : "general"; };
+  const hasFixedScale = () => domain() === "fishvis" && !!window.FISHFISH_FISHVIS_LENGTH?.mm_per_feret_px;
+  const uploadMain = $(".uploadMain");
+
+  function updateControls() {
+    const videoReady = S.kind === "video" && video.readyState >= 2;
+    $("#uw-play").disabled = !videoReady || S.busy;
+    $("#uw-scrub").disabled = !videoReady || S.busy;
+    $("#uw-detect").disabled = !S.ready || S.busy;
+    $("#uw-detect").textContent = S.busy ? "Analyzing…" : S.kind === "image" ? "Analyze photo" : "Analyze video";
+    if (S.kind) uploadMain.dataset.mediaKind = S.kind;
+    else delete uploadMain.dataset.mediaKind;
+    uploadMain.dataset.analysisState = S.busy ? "running" : S.analyzed ? "complete" : "empty";
+  }
 
   // R5 scheduling policy. The old controller stopped at 12 frames; now the
   // number of processed frames follows wall-clock time and a declared policy.
   const RUN = {
-    policyVersion: "r5-time-v1",
-    shortSec: 20, shortFps: 4, longFps: 2,
+    policyVersion: "r6-whole-clip-v1",
+    shortSec: 20, shortFps: 4, longFps: 2, countFps: 1,
     minFrames: 6, maxFrames: 240,
     confirmHits: 3, lostToleranceSec: 3.0, matchIoU: 0.05
   };
-  function planFrameTimes(dur, start = 0) {
-    const d = Math.max(0.04, Number(dur) || 0.04);
-    const fps = d <= RUN.shortSec ? RUN.shortFps : RUN.longFps;
+  function planFrameTimes(d, countOnly = false, fixedView = false) {
+    const fps = countOnly ? RUN.countFps : fixedView || d > RUN.shortSec ? RUN.longFps : RUN.shortFps;
     let n = Math.max(RUN.minFrames, Math.round(d * fps));
-    n = Math.min(n, RUN.maxFrames, Math.max(1, Math.floor(d * 30)));
+    n = Math.min(n, RUN.maxFrames, Math.max(1, Math.ceil(d * 30)));
     const times = [];
-    for (let k = 0; k < n; k++) times.push(start + (k + 0.5) * d / n);
-    return { times, step: d / n, fps: n / d, policy: `range:${start.toFixed(1)}-${(start+d).toFixed(1)};dur<=${RUN.shortSec}s:${RUN.shortFps}fps;long:${RUN.longFps}fps;cap=${RUN.maxFrames}` };
+    for (let k = 0; k < n; k++) times.push((k + 0.5) * d / n);
+    return { times, step: d / n, fps: n / d, policy: `whole-video:0-${d.toFixed(3)};target:${fps}fps;cap=${RUN.maxFrames}` };
   }
   function boxIoU(a, b) {
     const ix = Math.max(0, Math.min(a.x2, b.x2) - Math.max(a.x1, b.x1));
@@ -101,10 +114,10 @@
   }
   /* Bind by content hash, never by aspect ratio or duration.  Unknown uploads
    * keep the user's selected profile and are explicitly marked unbound. */
-  async function bindCaptureProfile(file) {
+  async function bindCaptureProfile(file, source = file) {
     const hash = await sha256OfFile(file);
     const manifest = await loadCaptureManifest();
-    if (S.file !== file) return;
+    if (S.file !== source) return;
     S.inputHash = hash;
     let entry = null;
     if (manifest && manifest.media && hash) {
@@ -133,7 +146,7 @@
         dom.dispatchEvent(new Event("change"));
         note = "unbound_fixed_profile_reset_to_general";
         const info = $("#uw-domain-info");
-        if (info) info.textContent = "未找到该视频的拍摄配置绑定，已切回通用；若确为同一固定机位，请手动选择对应 profile 并重新标定。";
+        if (info) info.textContent = "This file was not linked to a fixed camera. General settings are active.";
       }
       S.capture = {
         source: hash ? "unbound_content_hash" : "unbound_no_hash",
@@ -239,13 +252,13 @@
   function initSpecies() {
     const sel = $("#uw-species");
     for (const x of (window.FISHFISH_LWR || [])) {
-      const o = document.createElement("option"); o.value = x.sci; o.textContent = `${x.zh}（${x.sci}）`; sel.appendChild(o);
+      const o = document.createElement("option"); o.value = x.sci; o.textContent = x.sci; sel.appendChild(o);
     }
     const direct = window.FISHFISH_DIRECT_WEIGHT;
     if (direct && direct.species) {
       for (const [sci, info] of Object.entries(direct.species)) {
         if ((window.FISHFISH_LWR || []).some(x => x.sci === sci)) continue;
-        const o = document.createElement("option"); o.value = sci; o.textContent = `${info.zh || sci}（${sci}）· 直接估重`; sel.appendChild(o);
+        const o = document.createElement("option"); o.value = sci; o.textContent = sci; sel.appendChild(o);
       }
     }
     // Species list follows the deployed head, not a hand-maintained table.
@@ -255,7 +268,7 @@
         const sci = fvDom.scientificNames ? fvDom.scientificNames[i] : null;
         if (!sci) return;
         if ([...sel.options].some(o => o.value === sci)) return;
-        const o = document.createElement("option"); o.value = sci; o.textContent = `${common}（${sci}）· 头内类别，无长重`; sel.appendChild(o);
+        const o = document.createElement("option"); o.value = sci; o.textContent = `${common} (${sci})`; sel.appendChild(o);
       });
     }
     sel.addEventListener("change", () => {
@@ -280,31 +293,33 @@
 
   function cancelTask() { S.task++; S.busy = false; }
 
-  async function ensurePipeline() {
+  async function ensurePipeline({ countOnly = false, classifier = true } = {}) {
     S.pipelineError = null; S.classifierError = null;
     try {
       if (window.FishCore.setDetectorMode) window.FishCore.setDetectorMode(domain() === "fishvis" ? "fishvis" : "fishial");
-      await window.FishCore.ensureModels();
+      if (countOnly && window.FishCore.ensureBoxDetector) await window.FishCore.ensureBoxDetector();
+      else await window.FishCore.ensureModels();
       if (domain() === "fishvis" && window.FishCore.ensureFishvisDetector) {
         const fv = await window.FishCore.ensureFishvisDetector();
         if (!fv) {
           window.FishCore.setDetectorMode("fishial");
-          $("#uw-species-status").textContent = "FishVIS 目标域检测模型加载失败，已回退 Fishial。";
+          $("#uw-species-status").textContent = "The conveyor detector could not load. Using the general detector.";
         }
       }
       const st = window.FishCore.pipelineStatus ? window.FishCore.pipelineStatus() : {};
       if (!st.detector) {
-        S.pipelineError = "检测模型未就绪" + (st.modelError ? "：" + st.modelError : "");
+        S.pipelineError = "The detector could not load." + (englishError(st.modelError) ? " " + englishError(st.modelError) : "");
       }
-      const ok = await window.FishCore.ensureClassifier();
-      if (!ok) {
-        const st2 = window.FishCore.pipelineStatus ? window.FishCore.pipelineStatus() : {};
-        S.classifierError = (st2 && st2.classifierError) || "分类模型加载失败";
-      }
+      if (classifier && !S.pipelineError) await prepareClassifier();
     } catch (e) {
       S.pipelineError = e && e.message ? e.message : String(e);
     }
     return !S.pipelineError;
+  }
+
+  async function prepareClassifier() {
+    const ready = await window.FishCore.ensureClassifier();
+    if (!ready) S.classifierError = window.FishCore.pipelineStatus?.().classifierError || "The species model could not load.";
   }
 
   function snapshotCanvas() {
@@ -317,9 +332,12 @@
     return new Promise(resolve => {
       const requested = t;
       if (S.kind !== "video" || !video.duration) { resolve({ t: null, requested, decoded: false }); return; }
-      const target = Math.min(Math.max(0, t), Math.max(0, video.duration - 0.02));
-      const doneNow = () => resolve({ t: video.currentTime, requested, decoded: video.readyState >= 2 });
-      if (Math.abs(video.currentTime - target) < 1e-3 && video.readyState >= 2) { doneNow(); return; }
+      const target = Math.min(Math.max(0, t), video.duration);
+      const doneNow = () => resolve({
+        t: video.currentTime, requested,
+        decoded: !video.seeking && video.readyState >= 2 && Math.abs(video.currentTime - target) < .004
+      });
+      if (!video.seeking && Math.abs(video.currentTime - target) < 1e-3 && video.readyState >= 2) { doneNow(); return; }
       let done = false;
       const finish = () => {
         if (done) return;
@@ -339,40 +357,61 @@
     });
   }
 
-  function loadFile(file) {
+  function loadFile(file, sample = null) {
+    S.example = sample ? (sample.countOnly ? "trawl" : "conveyor") : null;
     for (const choice of document.querySelectorAll("[data-clip]")) {
       choice.setAttribute("aria-pressed", "false");
     }
     $("#clipNote").hidden = true;
-    sampleRequest?.abort();
-    sampleRequest = null;
+    S.previewRequest?.abort();
+    S.previewRequest = null;
     cancelTask();
     S.file = file; S.img = null; S.dets = []; S.selected = -1; S.scale = null; S.scaleSource = null;
     S.manual = []; S.entities = []; S.sample = []; S.summary = null; S.frames = [];
     S.display = null; S.analyzed = false; S.classifierError = null; S.pipelineError = null;
     S.capture = null; S.inputHash = null; S.timeOffset = 0; S.run = null; S.lastProfileId = null;
+    S.ready = false; S.countOnly = !!sample?.countOnly;
+    S.currentFrameTime = null; S.currentFrameDets = null;
+    S.timeline = []; S.analysisComplete = false; S.rejectedFrames = []; S.inspection++;
+    $("#uw-scale-mode").value = "none";
+    $("#uw-aruco-box").classList.add("hidden");
+    $("#uw-manual-box").classList.add("hidden");
+    $("#uw-scale-info").textContent = "Counting works without a scale. Use a known distance to measure in centimetres.";
+    $("#uw-species-status").textContent = "Analyze your media to review species suggestions.";
+    const label = sample?.title || file.name;
+    $("#uw-title").textContent = label;
+    $("#uw-scale-label").textContent = "—";
+    if (sample) {
+      sample.choice.setAttribute("aria-pressed", "true");
+      $("#clipNote").hidden = false;
+      $("#clipNote").textContent = S.countOnly ?
+        "Sample detections across the whole video. This clip has no verified scale." :
+        "Sample the whole video, then select a fish. The fixed camera supports length estimates.";
+      if (matchMedia("(max-width:820px)").matches) $(".mediaCard").scrollIntoView({block:"start", behavior:"instant"});
+    }
     S.calibVersion++;
     setExportEnabled(false);
-    $("#uw-file-badge").classList.remove("hidden"); $("#uw-file-badge").textContent = file.name;
+    $("#uw-file-badge").classList.toggle("hidden", !!sample); $("#uw-file-badge").textContent = file.name;
     $("#uw-empty").classList.add("hidden");
     $("#uw-species").value = "";
-    const isVideo = file.type.startsWith("video/");
-    $("#uw-detect").textContent = isVideo ? "Find fish at this moment" : "Find fish in this photo";
+    const isVideo = file.type.startsWith("video/") || (!file.type && /\.(mp4|webm)$/i.test(file.name));
     renderSummary(); renderSelected(); renderGate(); renderTimeline();
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    status("Opening file…");
+    status(sample ? "Opening video…" : "Opening file…");
     video.pause();
     video.removeAttribute("src");
     video.load();
     if (mediaUrl) URL.revokeObjectURL(mediaUrl);
-    mediaUrl = URL.createObjectURL(file);
+    mediaUrl = sample ? null : URL.createObjectURL(file);
     S.kind = isVideo ? "video" : "image";
+    updateControls();
     $("#uw-play").classList.toggle("opacity-40", !isVideo);
     const cannotDecode = () => {
       S.kind = null;
-      $("#uw-title").textContent = file.name;
+      $("#uw-title").textContent = label;
       $("#uw-scale-label").textContent = "—";
       status("Unreadable file. Choose a valid image or video.");
+      updateControls();
       renderSummary(); renderSelected(); renderGate(); renderTimeline(); drawOverlay();
     };
     const loaded = (async () => {
@@ -382,25 +421,45 @@
             clearTimeout(timeout);
             video.removeEventListener("loadedmetadata", finish);
             video.removeEventListener("error", finish);
-            resolve(video.readyState >= 1 && video.videoWidth > 0 && video.videoHeight > 0);
+            resolve(video.readyState >= 1 && video.videoWidth > 0 && video.videoHeight > 0 &&
+              Number.isFinite(video.duration) && video.duration > 0);
           };
           const timeout = setTimeout(finish, 4000);
           video.addEventListener("loadedmetadata", finish);
           video.addEventListener("error", finish);
-          video.src = mediaUrl;
+          video.src = sample?.url || mediaUrl;
         });
         if (S.file !== file) return;
         if (!decoded) { cannotDecode(); return; }
         canvas.width = video.videoWidth; canvas.height = video.videoHeight;
-        // Capture binding comes from the content-hash manifest.  The old
-        // aspect-ratio/duration heuristic silently put arbitrary 678×542
-        // clips on the FishVIS fixed-camera scale and is deliberately gone.
-        await bindCaptureProfile(file);
+        $("#uw-scale-label").textContent = `${canvas.width}×${canvas.height} · ${fmt(video.duration, 1)} s`;
+        await seekVideo(Math.min(.01, video.duration / 2));
         if (S.file !== file) return;
-        $("#uw-title").textContent = file.name; $("#uw-scale-label").textContent = `${canvas.width}×${canvas.height} · ${fmt(video.duration, 1)} s`;
-        await seekVideo(0.01);
+        drawFrame(); updateControls();
+        // Play the built-in video over HTTP while the copy for capture verification loads.
+        // A user-provided file still binds only by content hash.
+        let verifiedFile = file;
+        if (sample) {
+          status("Video ready. Checking its camera settings…");
+          const request = new AbortController();
+          S.previewRequest = request;
+          try {
+            const response = await fetch(sample.url, { signal: request.signal });
+            if (!response.ok) throw new Error("HTTP " + response.status);
+            verifiedFile = new File([await response.blob()], file.name, { type: file.type });
+          } catch (error) {
+            if (request.signal.aborted || S.file !== file) return;
+            status("The video can play, but its analysis settings could not load. Select the clip to retry.");
+            return;
+          } finally {
+            if (S.previewRequest === request) S.previewRequest = null;
+          }
+        }
         if (S.file !== file) return;
-        drawFrame(); status("Video ready. Analyze a frame, the clip, or a time range.");
+        await bindCaptureProfile(verifiedFile, file);
+        if (S.file !== file) return;
+        S.file = verifiedFile;
+        status("Video ready. Analysis samples the full clip.");
       } else {
         const img = new Image();
         const decoded = await new Promise(resolve => {
@@ -415,9 +474,12 @@
         await bindCaptureProfile(file);
         if (S.file !== file) return;
         $("#uw-title").textContent = file.name; $("#uw-scale-label").textContent = `${canvas.width}×${canvas.height}`;
-        drawFrame(); status("Image ready. Analyze the frame.");
+        drawFrame(); status("Photo ready to analyze.");
       }
+      S.ready = true;
+      updateControls();
       renderSummary(); renderSelected(); renderGate(); renderTimeline(); drawOverlay();
+      if (!sample && matchMedia("(max-width:820px)").matches) $(".mediaCard").scrollIntoView({block:"start", behavior:"instant"});
     })();
     return loaded;
   }
@@ -431,28 +493,34 @@
   function drawOverlay() {
     if (S.display && S.display.canvas) ctx.drawImage(S.display.canvas, 0, 0, canvas.width, canvas.height);
     else drawFrame();
-    const W = canvas.width, H = canvas.height, fs = Math.max(12, W / 80);
+    const W = canvas.width, H = canvas.height;
+    const displayedWidth = canvas.getBoundingClientRect().width;
+    const displayRatio = displayedWidth > 0 ? displayedWidth / W : 1;
+    const fs = Math.max(12, 12 / displayRatio);
     if (S.scale && S.scale.mmPerPx) {
       ctx.save(); ctx.strokeStyle = "rgba(2,132,199,.4)"; ctx.setLineDash([8, 6]); ctx.strokeRect(W * 0.03, H * 0.03, W * 0.94, H * 0.94); ctx.restore();
     }
-    S.dets.forEach((d, i) => {
+    function drawFish(d, i) {
       const sel = i === S.selected;
       const x = d.x1, y = d.y1, w = d.x2 - d.x1, h = d.y2 - d.y1;
-      ctx.strokeStyle = d._blocked ? "rgba(244,63,94,.9)" : sel ? "rgba(2,132,199,.98)" : "rgba(16,185,129,.8)";
-      ctx.lineWidth = sel ? Math.max(2, W / 500) : Math.max(1, W / 900);
+      ctx.strokeStyle = "#0c1920";
+      ctx.lineWidth = (sel ? 5.5 : 4) / displayRatio;
       ctx.strokeRect(x, y, w, h);
-      let label = `#${i + 1}`;
-      const res = resultFor(d);
-      if (res.species && res.species.scientificName) label = res.species.scientificName;
-      if (res.mass && res.mass.g != null) label += ` · ${fmt(res.mass.g, 0)} g`;
-      else if (d._m && d._m.lenMm != null) label += ` · ${fmt(d._m.lenMm / 10, 1)} cm`;
-      if (d._blocked) label += " · BLOCKED";
+      ctx.strokeStyle = d._blocked ? "#ff9ca9" : sel ? "#7ad7ff" : "#98efc4";
+      ctx.lineWidth = (sel ? 3 : 2) / displayRatio;
+      ctx.strokeRect(x, y, w, h);
+      const label = d._tr ? "E" + d._tr.id : `#${i + 1}`;
       ctx.font = `600 ${fs}px 'JetBrains Mono', monospace`;
-      const tw = ctx.measureText(label).width + 10;
-      ctx.fillStyle = sel ? "rgba(2,132,199,.95)" : d._blocked ? "rgba(244,63,94,.9)" : "rgba(255,255,255,.92)";
-      ctx.fillRect(x, Math.max(0, y - fs - 6), tw, fs + 6);
-      ctx.fillStyle = sel || d._blocked ? "#fff" : "#0f172a"; ctx.fillText(label, x + 5, Math.max(fs, y - 6));
-    });
+      const gap = 5 / displayRatio;
+      const tw = ctx.measureText(label).width + gap * 2;
+      const left = Math.max(0, Math.min(x, W - tw));
+      const top = Math.max(0, y - fs - gap);
+      ctx.fillStyle = sel ? "#7ad7ff" : d._blocked ? "#ff9ca9" : "#c2f7dc";
+      ctx.fillRect(left, top, tw, fs + gap);
+      ctx.fillStyle = "#0f172a"; ctx.fillText(label, left + gap, top + fs);
+    }
+    S.dets.forEach((d, i) => { if (i !== S.selected) drawFish(d, i); });
+    if (current()) drawFish(current(), S.selected);
     S.manual.forEach(p => {
       const x = p[0] * W, y = p[1] * H;
       ctx.fillStyle = "#f59e0b"; ctx.beginPath(); ctx.arc(x, y, Math.max(4, W / 300), 0, 7); ctx.fill();
@@ -463,35 +531,27 @@
     }
   }
 
-  function setDisplayFrame(idx) {
-    const fr = S.frames[idx];
-    if (!fr) return;
-    S.display = null;
-    S.dets = []; S.selected = -1;   // never show the last frame's boxes on another time
-    S.lastFrameT = fr.t;
-    video.currentTime = fr.t;
-    drawFrame();
-  }
-
   async function getScale(sourceCanvas, opts) {
     const mode = $("#uw-scale-mode").value;
     const keep = !!(opts && opts.keepOnMiss);
     if (mode === "none") {
       S.scale = null; S.scaleSource = null;
-      $("#uw-scale-info").textContent = "无尺度：只输出像素体长；重量待确认。";
-      $("#uw-scale-label").textContent = "无物理尺度";
+      $("#uw-scale-info").textContent = hasFixedScale()
+        ? "This conveyor camera provides a scale for length."
+        : "A known distance is needed for physical measurements.";
+      $("#uw-scale-label").textContent = hasFixedScale() ? "Fixed camera scale" : "No physical scale";
       return null;
     }
     if (mode === "manual") {
-      if (S.scale && S.scale.source === "manual") { $("#uw-scale-info").textContent = `手动两点：${fmt(S.scale.mmPerPx, 4)} mm/px`; return S.scale; }
-      $("#uw-scale-info").textContent = "请先在画面上点两个点，并填写它们之间的实际长度。";
+      if (S.scale && S.scale.source === "manual") { $("#uw-scale-info").textContent = `Two-point scale · ${fmt(S.scale.mmPerPx, 4)} mm per pixel`; return S.scale; }
+      $("#uw-scale-info").textContent = "Select two points and enter the distance between them.";
       return null;
     }
     const raw = $("#uw-marker").value.trim(), mm = Number(raw);
     if (!raw || !isFinite(mm) || mm <= 0) {
       if (keep && S.scale) return S.scale;
       S.scale = null; S.scaleSource = null;
-      $("#uw-scale-info").textContent = "请填写 ArUco 标定卡的实际边长（mm）；不确认尺寸不会输出绝对长度。";
+      $("#uw-scale-info").textContent = "Enter the printed marker’s edge length in millimetres.";
       return null;
     }
     const cv = sourceCanvas || canvas;
@@ -504,11 +564,11 @@
       if (keep && S.scale && S.scale.source === "aruco") return S.scale;
       if (keep && S.scale) return S.scale;
       S.scale = null; S.scaleSource = null;
-      $("#uw-scale-info").textContent = "未检测到 ArUco；请换清晰画面或改用手动两点。"; return null;
+      $("#uw-scale-info").textContent = "Marker not found. Try a clearer frame or select two known points."; return null;
     }
     S.scale = { H: a.H, mmPerPx: a.mmPerPx, source: "aruco", version: S.calibVersion };
     S.scaleSource = "aruco";
-    $("#uw-scale-info").textContent = `ArUco 四角单应：${fmt(a.mmPerPx, 4)} mm/px`;
+    $("#uw-scale-info").textContent = `Printed-marker scale · ${fmt(a.mmPerPx, 4)} mm per pixel`;
     $("#uw-scale-label").textContent = `ArUco ${mm} mm · ${fmt(a.mmPerPx, 4)} mm/px`;
     return S.scale;
   }
@@ -591,9 +651,10 @@
     });
   }
   function speciesStatusFor(list, scope) {
-    const decs = (list || []).map(decisionFor);
-    if (!window.FishSpeciesDecision) return `自动分类：${decs.filter(d => d && d.accepted).length}/${decs.length}`;
-    return window.FishSpeciesDecision.statusText(decs, scope) + "；当前帧状态条、逐鱼详情与导出读取同一决定。";
+    const decisions = (list || []).map(decisionFor);
+    const accepted = decisions.filter(d => d?.accepted && d.source !== "human_override").length;
+    const suggestions = decisions.filter(d => d?.scientificName && !d.accepted).length;
+    return `${scope} accepted ${accepted} of ${decisions.length} identifications. ${suggestions ? suggestions + " still need review. " : ""}This is acceptance under the model’s rules.`;
   }
   function speciesFor(d) {
     const dec = decisionFor(d);
@@ -758,52 +819,152 @@
 
   function current() { return S.selected >= 0 ? S.dets[S.selected] : null; }
 
+  const weightLimits = {
+    geometry_blocked: "The fish overlaps another fish or touches the edge.",
+    measurement_blocked: "A reliable length is needed.",
+    no_physical_scale: "A known scale is needed.",
+    species_not_accepted: "The species suggestion needs confirmation.",
+    species_below_threshold: "The species suggestion needs confirmation.",
+    species_unknown: "The species is unknown.",
+    no_weight_model: "There is no supported weight formula for this species.",
+    length_type_mismatch: "The measured length does not match the weight formula.",
+    length_below_formula_range: "This fish is shorter than the formula’s supported range.",
+    length_above_formula_range: "This fish is longer than the formula’s supported range."
+  };
+
+  function lengthLabel(res, d) {
+    if (res.length.mm != null) return fmt(res.length.mm / 10, 2) + " cm";
+    if (d._blocked) return "Length withheld because the fish overlaps or is partly out of view.";
+    if (d._m?.lenPx != null) return fmt(d._m.lenPx, 1) + " px. Use a scale for centimetres.";
+    return "No reliable length for this fish.";
+  }
+
+  function weightLabel(res) {
+    const mass = res.mass;
+    if (mass.g == null) return weightLimits[mass.reasons?.[0]] || "No supported estimate.";
+    const prefix = mass.status === "experimental" ? "Experimental estimate: " : "Estimated ";
+    const range = mass.lo != null && mass.hi != null ? ` (range ${fmt(mass.lo, 0)}–${fmt(mass.hi, 0)} g)` : "";
+    return prefix + fmt(mass.g, 1) + " g" + range;
+  }
+
+  function renderOverview() {
+    const count = $("#uw-result-count"), length = $("#uw-result-length"), weight = $("#uw-result-weight");
+    if (S.currentFrameTime != null) {
+      const where = S.kind === "video" ? " at " + fmt(S.currentFrameTime, 2) + " s" : " in this photo";
+      count.textContent = `${S.currentFrameDets.length} fish detections${where}.`;
+    } else if (S.analyzed) {
+      count.textContent = `${S.sample.length} frames sampled. Select a dot to inspect its detections.`;
+    } else {
+      count.textContent = "Analyze your media to see fish detections.";
+    }
+    const d = current();
+    const result = d && (d._tr?.result || resultFor(d));
+    length.textContent = S.countOnly ? "No verified scale for this clip." : result
+      ? lengthLabel(result, d)
+      : "Select a detected fish to see its length.";
+    weight.textContent = S.countOnly ? "This clip supports counting only." : result
+      ? weightLabel(result)
+      : "An estimate needs a supported species and length or camera setup.";
+  }
+
   function renderSelected() {
+    renderOverview();
+    renderFishResultPlots();
     const d = current(), body = $("#uw-entity"), badge = $("#uw-entity-badge");
     if (!d) {
-      badge.textContent = "未选中"; badge.className = "px-2 py-1 rounded text-[10px] font-mono bg-slate-100 border border-slate-200 text-slate-500";
-      body.innerHTML = `<p class="text-slate-400 text-[11px]">检测后点击画面中的鱼。</p>`; return;
+      badge.textContent = "—"; badge.className = "badge";
+      body.innerHTML = "<p>Select a box or a row after analysis.</p>"; return;
     }
     const res = (d._tr && d._tr.result) ? d._tr.result : resultFor(d);
-    const statusText = d._blocked ? "BLOCKED" : res.mass.status === "valid" ? "PASS" : res.mass.status === "experimental" ? "EXPERIMENTAL" : "PENDING";
+    const statusText = S.countOnly ? "Detected" : d._blocked ? "BLOCKED" : res.mass.status === "valid" ? "PASS" : res.mass.status === "experimental" ? "EXPERIMENTAL" : "PENDING";
     badge.textContent = statusText;
-    badge.className = `px-2 py-1 rounded text-[10px] font-mono font-bold border ${statusText === "PASS" ? "bg-emerald-50 text-emerald-700 border-emerald-200" : statusText === "BLOCKED" ? "bg-rose-50 text-rose-700 border-rose-200" : "bg-amber-50 text-amber-700 border-amber-200"}`;
+    badge.className = `px-2 py-1 rounded text-[10px] font-mono font-bold border ${S.countOnly || statusText === "PASS" ? "bg-emerald-50 text-emerald-700 border-emerald-200" : statusText === "BLOCKED" ? "bg-rose-50 text-rose-700 border-rose-200" : "bg-amber-50 text-amber-700 border-amber-200"}`;
     const sp = speciesFor(d);
-    let html = `<div><div class="text-[10px] uppercase text-slate-400 font-semibold">检测 #${S.selected + 1}${d._tr ? " · 轨迹 #" + d._tr.id : ""}</div><div class="font-semibold text-slate-900 text-sm">${sp && sp.name ? esc(sp.name) : "鱼种未识别"}</div>${sp && sp.prob != null ? `<div class="text-[10px] text-slate-500">top-1 ${pct(sp.prob)} · top-2 ${pct(sp.top && sp.top[1] && sp.top[1].prob)}</div>` : ""}</div>`;
-    html += kv("像素体长", d._m && d._m.lenPx != null ? fmt(d._m.lenPx, 1) + " px" : "—");
-    html += kv("绝对体长", res.length.mm != null ? fmt(res.length.mm / 10, 2) + " cm（" + res.length.definition + "）" : (d._blocked ? "被质量门禁拦截" : "待确认（缺尺度）"));
-    html += kv("估重", res.mass.g != null ? `${fmt(res.mass.g, 1)} g` : "待确认");
-    if (res.mass.g != null) html += kv("90% 区间", `${fmt(res.mass.lo, 0)} – ${fmt(res.mass.hi, 0)} g`);
     const dec = decisionFor(d);
-    const spText = dec ? (dec.source === "human_override" ? "人工修正（独立来源）"
-      : dec.accepted ? `自动接受（${dec.source}）`
-      : dec.decision === "unknown" ? `未知（${dec.reason}）`
-      : `候选，未接受（${dec.reason}）`) : "未知";
-    html += kv("鱼种状态", spText);
-    if (dec) html += kv("决定来源 / 版本", `${dec.source} · ${dec.modelVersion}`);
-    html += kv("检测", res.detectionValid === false ? "几何无效" : "有效");
-    if (res.identityStatus) html += kv("身份", res.identityStatus);
-    if (res.length) html += kv("长度状态", res.length.status + (res.length.reason ? "（" + res.length.reason + "）" : ""));
-    html += kv("估重状态", res.mass.status + (res.mass.reasons && res.mass.reasons.length ? "（" + res.mass.reasons.join(", ") + "）" : ""));
-    html += kv("估重方法", res.mass.g != null ? (res.mass.method === "length_weight" ? "长重公式" : "固定机位直接回归") : "—");
-    if (res.mass.g != null && res.mass.modelVersion) html += kv("模型版本", res.mass.modelVersion);
-    if (res.mass.reasons && res.mass.reasons.length) html += kv("待确认原因", res.mass.reasons.join(", "));
-    if (d._q && d._q.length) html += `<div class="pt-1 text-[10px] text-slate-500 leading-snug">${d._q.map(x => esc(x.text)).join("；")}</div>`;
-    body.innerHTML = html;
+    const detection = d._tr ? "Fish E" + d._tr.id : "Detection #" + (d._detIndex != null ? d._detIndex + 1 : S.selected + 1);
+    const species = sp?.name || "Species unknown";
+    const description = dec?.source === "human_override" ? "User-confirmed label" : dec?.accepted ? "Accepted model suggestion" : sp?.name ? "Suggestion needs review" : "No accepted suggestion";
+    body.innerHTML = kv("Selection", detection) + (S.countOnly
+      ? kv("Detector score", pct(d.score))
+      : kv("Species", species) + kv("Label status", description) +
+        (sp?.prob != null ? kv("Model score", pct(sp.prob)) : ""));
     const sel = $("#uw-species"); if (sp && sp.name && [...sel.options].some(o => o.value === sp.name)) sel.value = sp.name; else if (!(d._override || (d._tr && d._tr.override))) sel.value = "";
   }
 
+  function renderFishResultPlots() {
+    const results = S.countOnly ? [] : S.dets.map((fish, index) => ({
+      index,
+      result: fish._tr?.result || resultFor(fish)
+    }));
+    const acrossVideo = Boolean(S.dets[0]?._tr?.result);
+    const lengthItems = results.flatMap(({index, result}) =>
+      Number.isFinite(result.length.mm) ? [{ index, value: result.length.mm / 10 }] : []);
+    renderFishResultPlot($("#uw-length-plot"), lengthItems, "cm", acrossVideo);
+    const weightItems = results.flatMap(({index, result}) => {
+      const mass = result.mass;
+      return Number.isFinite(mass.g) ? [{ index, value: mass.g, low: mass.lo, high: mass.hi,
+        experimental: mass.status === "experimental" }] : [];
+    });
+    renderFishResultPlot($("#uw-weight-plot"), weightItems, "g", acrossVideo);
+  }
+
+  function renderFishResultPlot(container, items, unit, acrossVideo = false) {
+    if (!items.length) { container.replaceChildren(); return; }
+    const weight = unit === "g";
+    const subset = `${items.length} of ${S.dets.length} detections have ${weight ? "weight estimates" : "measured lengths"}.`;
+    const max = Math.max(1, ...items.map(item => Math.max(item.value, item.high ?? 0)));
+    const position = value => 100 * Math.min(1, Math.max(0, value / max));
+    const wasFocused = container.contains(document.activeElement);
+    const scroll = container.querySelector(".fishResultPlot")?.scrollTop || 0;
+    container.innerHTML = `<p>${subset}${acrossVideo ? " Values summarize each track across analyzed frames." : ""}</p><div class="fishResultPlot" role="group" aria-label="${weight ? "Weight estimates by fish" : "Lengths by fish"}">
+      ${items.map(item => {
+        const {index,value,low,high,experimental} = item;
+        const amount = `${fmt(value, weight ? 1 : 2)} ${unit}`;
+        const range = Number.isFinite(low) && Number.isFinite(high) && high >= low;
+        const caption = `${experimental ? "Experimental estimate, " : weight ? "Estimated weight, " : "Length, "}${amount}`;
+        const marker = weight
+          ? `${range ? `<span class="plotInterval" style="left:${position(low)}%;width:${position(high)-position(low)}%"></span>` : ""}<span class="plotDot" style="left:${position(value)}%"></span>`
+          : `<span class="plotBar" style="left:0;width:${position(value)}%"></span>`;
+        const source = acrossVideo ? weight ? " Estimate from selected video track." : " Length from selected video track." : "";
+        const fishLabel = S.dets[index]._tr ? "Fish E" + S.dets[index]._tr.id : "Fish " + (index + 1);
+        const label = `${fishLabel}. ${caption}.${source}${range ? ` Estimate range ${fmt(low, 0)} to ${fmt(high, 0)} g.` : ""}`;
+        return `<button type="button" data-fish-result="${index}" aria-pressed="${index === S.selected}" aria-label="${esc(label)}" title="${esc(label)}">
+          <span>${fishLabel}</span><span class="plotTrack" aria-hidden="true">${marker}</span>
+          <span class="plotValue">${experimental ? "≈ " : ""}${amount}</span></button>`;
+      }).join("")}</div>
+      ${weight && items.some(item => Number.isFinite(item.low) && Number.isFinite(item.high)) ? '<p>Dots show estimates. Orange lines show their estimated ranges.</p>' : ""}`;
+    const plot = container.querySelector(".fishResultPlot");
+    if (!plot) return;
+    plot.scrollTop = scroll;
+    const active = plot.querySelector('[aria-pressed="true"]');
+    if (active) {
+      const row = active.getBoundingClientRect(), view = plot.getBoundingClientRect();
+      if (row.top < view.top) plot.scrollTop += row.top - view.top;
+      if (row.bottom > view.bottom) plot.scrollTop += row.bottom - view.bottom;
+    }
+    if (wasFocused) (active || plot.firstElementChild)?.focus({preventScroll:true});
+  }
+
+  $(".resultOverview").addEventListener("click", event => {
+    const button = event.target.closest("[data-fish-result]");
+    if (!button) return;
+    const index = Number(button.dataset.fishResult);
+    selectFish(index);
+  });
+
   function renderGate() {
     const d = current(), body = $("#uw-gate"), badge = $("#uw-gate-badge");
-    if (!d) { badge.textContent = "—"; badge.className = "px-2 py-1 rounded text-[10px] font-mono bg-slate-100 border border-slate-200 text-slate-500"; body.innerHTML = `<p class="text-slate-400 text-[11px]">选中鱼后显示。</p>`; return; }
-    const rows = (d._q || []).map(x => `<div class="flex items-start gap-2"><span class="mt-1 w-2 h-2 rounded-full ${x.level === "block" ? "bg-rose-500" : x.level === "warn" ? "bg-amber-500" : "bg-emerald-500"} shrink-0"></span><span class="text-[11px] ${x.level === "block" ? "text-rose-700" : x.level === "warn" ? "text-amber-700" : "text-slate-600"}">${esc(x.text)}</span></div>`).join("");
+    if (!d) { badge.textContent = "—"; badge.className = "badge"; body.innerHTML = "<p>Select a fish to see its checks.</p>"; return; }
+    const checks = { score: "Low detector score.", boundary: "The fish touches the crop boundary.", overlap: "Fish overlap in the frame.", edge: "The fish touches the image edge.", fallback: "A lower-resolution outline was used.", blur: "Image blur may reduce measurement quality.", contrast: "Low image contrast.", center: "Lens distortion may affect length near the image edge.", scale: "The scale is far from the fish." };
+    const rows = (d._q || []).map(check => checks[check.kind] || "Review the image before using this measurement.");
     const extras = [];
-    if (!S.scale) extras.push(`<div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-amber-500"></span><span class="text-[11px] text-amber-700">无物理尺度：绝对体长/重量待确认</span></div>`);
+    if (!S.scale && !hasFixedScale()) extras.push("No verified scale.");
     const res = (d._tr && d._tr.result) ? d._tr.result : resultFor(d);
-    if (res.mass.reasons && (res.mass.reasons.includes("species_not_accepted") || res.mass.reasons.includes("species_below_threshold"))) extras.push(`<div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-amber-500"></span><span class="text-[11px] text-amber-700">鱼种候选未接受：不套用重量模型</span></div>`);
-    if (res.mass.reasons && res.mass.reasons.includes("no_weight_model")) extras.push(`<div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-amber-500"></span><span class="text-[11px] text-amber-700">该鱼种暂无适用重量模型</span></div>`);
-    if (res.mass.reasons && res.mass.reasons.includes("geometry_blocked")) extras.push(`<div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-rose-500"></span><span class="text-[11px] text-rose-700">几何门禁拦截：该测量不进入任何汇总</span></div>`);
-    body.innerHTML = (rows + extras.join("")) || `<p class="text-[11px] text-emerald-700">未发现门禁问题。</p>`;
+    if (!S.countOnly && res.mass.g == null && res.mass.reasons?.[0] && !d._blocked) {
+      const limit = weightLimits[res.mass.reasons[0]];
+      if (limit && res.mass.reasons[0] !== "no_physical_scale") extras.push(limit);
+    }
+    body.innerHTML = rows.concat(extras).map(message => `<p>${esc(message)}</p>`).join("") || "<p>No issues flagged.</p>";
     const st = d._blocked ? "BLOCKED" : (extras.length) ? "WARN" : "PASS";
     badge.textContent = st;
     badge.className = `px-2 py-1 rounded text-[10px] font-mono font-bold border ${st === "PASS" ? "bg-emerald-50 text-emerald-700 border-emerald-200" : st === "WARN" ? "bg-amber-50 text-amber-700 border-amber-200" : "bg-rose-50 text-rose-700 border-rose-200"}`;
@@ -1007,115 +1168,225 @@
 
   function renderEntityTable() {
     const box = $("#uw-entity-table"); if (!box || typeof box.querySelectorAll !== "function") return;
+    const showTracks = S.kind === "video" && S.entities.length > 0;
     const rows = [];
-    if (S.kind === "video" && S.entities.length) {
+    if (showTracks) {
       S.entities.forEach((tr, i) => {
         const r = tr.result || {};
         rows.push({ i, entityId: r.entityId || ("E" + tr.id), species: r.species && r.species.scientificName ? r.species.scientificName : "unknown",
           accepted: r.species && r.species.decision === "accepted", len: r.length && r.length.mm != null ? (r.length.mm / 10).toFixed(2) + " cm" : "—",
-          mass: r.mass && r.mass.g != null ? (r.mass.status === "experimental" ? "~" : "") + r.mass.g.toFixed(1) + " g" : "—", frames: tr.hits, status: r.mass ? r.mass.status : "unavailable", t: tr.best ? tr.best.t : null });
+          mass: r.mass && r.mass.g != null ? (r.mass.status === "experimental" ? "~" : "") + r.mass.g.toFixed(1) + " g" : "—", frames: tr.hits, selected: current()?._tr === tr });
       });
     } else {
       S.dets.forEach((d, i) => {
         const r = resultFor(d);
         rows.push({ i, entityId: "D" + (i + 1), species: r.species.scientificName || "unknown", accepted: r.species.decision === "accepted",
           len: r.length.mm != null ? (r.length.mm / 10).toFixed(2) + " cm" : "—", mass: r.mass.g != null ? r.mass.g.toFixed(1) + " g" : "—",
-          frames: 1, status: r.mass.status, t: null });
+          frames: 1, selected: i === S.selected });
       });
     }
     if (!rows.length) { box.innerHTML = ""; return; }
-    box.innerHTML = `<table class="w-full text-[10px] border-collapse"><thead><tr class="text-slate-400 text-left border-b border-slate-200"><th class="py-1">实体</th><th>鱼种</th><th>体长</th><th>估重</th><th>帧</th></tr></thead><tbody>` +
-      rows.map(r => `<tr class="border-b border-slate-100 cursor-pointer hover:bg-sky-50" data-i="${r.i}" data-t="${r.t == null ? "" : r.t}"><td class="py-1 font-mono">${esc(r.entityId)}</td><td class="truncate max-w-[90px]" title="${esc(r.species)}">${esc(r.species)}${r.accepted ? " ✓" : ""}</td><td>${esc(r.len)}</td><td>${esc(r.mass)}</td><td>${r.frames}</td></tr>`).join("") + `</tbody></table>`;
+    const focused = box.contains(document.activeElement) ? document.activeElement.dataset.i : null;
+    box.innerHTML = `<table class="w-full text-[10px] border-collapse"><thead><tr class="text-slate-400 text-left border-b border-slate-200"><th class="py-1">Fish</th>${S.countOnly ? "<th>Detector score</th>" : "<th>Species</th><th>Length</th><th>Weight</th><th>Frames</th>"}</tr></thead><tbody>` +
+      rows.map(r => `<tr class="border-b border-slate-100 cursor-pointer hover:bg-sky-50" data-i="${r.i}" data-selected="${r.selected}"><td class="py-1 font-mono"><button type="button" class="miniButton" data-i="${r.i}" aria-pressed="${r.selected}">${esc(r.entityId)}</button></td>${S.countOnly ? `<td>${pct(S.dets[r.i]?.score)}</td>` : `<td class="truncate max-w-[90px]" title="${esc(r.species)}">${esc(r.species)}${r.accepted ? " ✓" : ""}</td><td>${esc(r.len)}</td><td>${esc(r.mass)}</td><td>${r.frames}</td>`}</tr>`).join("") + `</tbody></table>`;
     box.querySelectorAll("tr[data-i]").forEach(row => {
-      row.tabIndex = 0;
-      row.addEventListener("keydown", event => {
-        if (event.key === "Enter" || event.key === " ") { event.preventDefault(); row.click(); }
-      });
       row.addEventListener("click", () => {
-      const i = Number(row.dataset.i), t = row.dataset.t;
-      if (S.kind === "video" && S.entities[i]) {
-        const tr = S.entities[i];
-        if (tr.best && tr.best.box) {
-          if (t !== "") { S.display = null; video.currentTime = Number(t); drawFrame(); }
-          S.dets = [tr.best.box]; S.selected = 0; drawOverlay(); renderSelected(); renderGate();
-        }
-      } else if (S.dets[i]) { S.selected = i; drawOverlay(); renderSelected(); renderGate(); }
+        const i = Number(row.dataset.i);
+        if (showTracks) jumpToFish(S.entities[i]);
+        else selectFish(i);
       });
     });
+    if (focused != null) box.querySelector(`button[data-i="${focused}"]`)?.focus({preventScroll:true});
   }
 
   function renderSummary() {
     const body = $("#uw-summary"), badge = $("#uw-summary-badge");
+    if (S.countOnly && S.analyzed && S.currentFrameTime == null) {
+      badge.textContent = `${S.sample.length} sampled frames`;
+      body.textContent = "Select a dot below the video to see detections in that frame.";
+      renderEntityTable();
+      return;
+    }
+    if (S.currentFrameTime != null) {
+      badge.textContent = S.currentFrameDets.length + " detections";
+      badge.className = "badge";
+      body.innerHTML = S.currentFrameDets.length ? "<p>Select a detection to review its results.</p>" : "<p>No fish detected in this frame.</p>";
+      renderEntityTable();
+      return;
+    }
     if (S.summary) {
       const s = S.summary;
       badge.textContent = s.status === "complete" ? "COMPLETE" : s.status === "partial" ? "PARTIAL" : "—";
       badge.className = `px-2 py-1 rounded text-[10px] font-mono font-bold border ${s.status === "complete" ? "bg-emerald-50 text-emerald-700 border-emerald-200" : s.status === "partial" ? "bg-amber-50 text-amber-700 border-amber-200" : "bg-slate-100 text-slate-500 border-slate-200"}`;
-      body.innerHTML = kv("采样帧 / 已发现实体", `${s.frames} / ${s.observedEntityCount}`) + kv("已确认身份", String(s.confirmedIdentityCount)) + kv("有效 / 实验性 / 待确认", `${s.validWeightCount} / ${s.experimentalWeightCount} / ${s.pendingWeightCount}`) + kv("tentative 估值", s.tentativeEstimateCount ? s.tentativeEstimateCount + " 个（不计入汇总）" : "无") + kv("已合并/排除轨迹片段", String(s.excludedTrackletCount)) + kv("已发现个体有效估重比例", s.observedWeightCoverage == null ? "—" : pct(s.observedWeightCoverage)) + kv("有效重量小计", s.validSubtotalG == null ? "待确认" : fmt(s.validSubtotalG, 0) + " g") + kv("实验性重量小计（不计入总数）", s.experimentalSubtotalG == null ? "—" : fmt(s.experimentalSubtotalG, 0) + " g") + kv("完整批次总重量", s.completeTotalG == null ? "待确认" : fmt(s.completeTotalG, 0) + " g") + (s.completeReasons && s.completeReasons.length ? kv("未完整原因", s.completeReasons.join(", ")) : "") + (Object.keys(s.pendingReasons || {}).length ? kv("待确认原因", Object.entries(s.pendingReasons).map(([k, v]) => k + "×" + v).join(", ")) : "") + `<p class="text-[10px] text-slate-400 leading-snug">每个个体只汇总一次；tentative 估值可查看但不进入正式汇总；被拦截、无尺度、未识别或无可适用模型的个体保留待确认，不按 0。没有实称真值时这不是准确率。</p>`;
+      body.innerHTML = S.analyzed ?
+        kv("Frames sampled", s.frames) + kv("Tracks found", s.observedEntityCount) +
+        kv("Tracks with repeated sightings", s.confirmedIdentityCount) +
+        kv("Supported weight estimates", s.validWeightCount) +
+        kv("Supported weight subtotal", s.validSubtotalG == null ? "Unavailable" : fmt(s.validSubtotalG, 0) + " g") +
+        "<p>Tracks may include the same fish. Missing estimates do not contribute to the subtotal.</p>" :
+        "<p>Select a detection to review its results.</p>";
       renderEntityTable();
       return;
     }
     badge.textContent = "—"; badge.className = "px-2 py-1 rounded text-[10px] font-mono bg-slate-100 border border-slate-200 text-slate-500";
-    body.innerHTML = `<p class="text-slate-400 text-[11px]">尚未分析。</p>`;
+    body.innerHTML = "<p>Analyze your media to see its results.</p>";
     renderEntityTable();
   }
 
   function renderTimeline() {
-    const cont = $("#uw-timeline"); cont.innerHTML = "";
-    const items = S.sample.length ? S.sample : S.dets.map(d => ({ t: video.currentTime || 0, n: 1, valid: d._blocked ? 0 : 1 }));
-    const n = Math.max(1, items.length);
-    cont.style.gridTemplateColumns = `repeat(${Math.min(20, n)}, minmax(0,1fr))`;
-    items.forEach((it, i) => {
-      const v = it.valid != null ? it.valid : it.n;
-      const b = document.createElement("button"); b.type = "button";
-      b.className = "w-full rounded-sm"; b.style.height = (it.n === 0 ? 22 : 25 + Math.min(1, v / Math.max(1, it.n)) * 75) + "%";
-      b.style.background = it.n === 0 ? "#fb7185" : (v === 0 ? "#f59e0b" : "#38bdf8");
-      b.title = `t=${fmt(it.t, 2)} s · ${it.n} 检测 · ${v} 有效`;
-      b.addEventListener("click", () => {
-        if (S.frames[i]) { setDisplayFrame(i); drawOverlay(); renderSelected(); renderGate(); }
-        else { video.currentTime = it.t || 0; drawFrame(); }
-      });
-      cont.appendChild(b);
-    });
-    $("#uw-tl-badge").textContent = S.sample.length ? `${S.sample.length} 采样帧` : S.dets.length ? "当前帧" : "—";
+    const cont = $("#uw-timeline");
+    const series = S.analyzed ? S.sample : [];
+    $("#uw-timeline-panel").hidden = !series.length;
+    if (!series.length) { cont.innerHTML = ""; syncVideoControls(); return; }
+    const frames = series.map(({t,n}) => ({demoTimeS:t,count:n}));
+    const values = frames.map(frame => frame.count);
+    const low = Math.min(...values), high = Math.max(...values), middle = median(values);
+    cont.innerHTML = window.FishLedgerCharts.countScatter(frames, 0, 0, frames.length-1, null,
+      {low,median:middle,high}, {upload:true,duration:video.duration});
+    $("#uw-tl-badge").textContent = `Lowest ${low} · Median ${middle} · Highest ${high}`;
+    $("#uw-tl-help").textContent = series.length === 1
+      ? "Select the analyzed frame to inspect its detections."
+      : "Select a dot or scrub to inspect a sampled frame. The diamond marks the median. A fish can appear in several frames.";
+    syncVideoControls();
   }
 
-  async function detectCurrent() {
+  function nearestSampleIndex(time) {
+    let index = -1;
+    let distance = Infinity;
+    for (let i = 0; i < S.frames.length; i++) {
+      const gap = Math.abs(S.frames[i].t - time);
+      if (gap < distance) { index = i; distance = gap; }
+    }
+    return index;
+  }
+
+  function syncVideoControls() {
+    const time = S.kind === "video" ? video.currentTime : 0;
+    const scrub = $("#uw-scrub");
+    const step = S.analyzed && S.frames.length ? nearestSampleIndex(time) : -1;
+    $("#uw-time").textContent = fmt(time, 2) + " s";
+    scrub.max = String(step < 0 ? 1000 : Math.max(1, S.frames.length - 1));
+    scrub.value = String(step < 0 ? Math.round(time / (video.duration || 1) * 1000) : step);
+    scrub.setAttribute("aria-valuetext", fmt(time, 2) + " seconds");
+    const prev = $("#uw-prev-frame"), next = $("#uw-next-frame");
+    const timeControls = $("#uw-time-controls");
+    if (timeControls) timeControls.hidden = step < 0 || S.frames.length < 2;
+    if (prev) prev.disabled = S.busy || step <= 0;
+    if (next) next.disabled = S.busy || step < 0 || step >= S.frames.length - 1;
+    if (step >= 0) window.FishLedgerCharts.syncCountScatter($("#uw-timeline"), time, step, !S.playing && !video.seeking && S.currentFrameTime === S.frames[step].t);
+  }
+
+  function showSample(frame, fish) {
+    const previous = current()?._tr;
+    S.display = null;
+    S.dets = frame ? frame.dets : [];
+    S.currentFrameDets = frame?.dets ?? null;
+    S.currentFrameTime = frame?.t ?? null;
+    const selected = fish ? S.dets.indexOf(fish) : previous ? S.dets.findIndex(d => d._tr === previous) : -1;
+    S.selected = selected >= 0 ? selected : S.dets.length ? 0 : -1;
+    drawOverlay(); renderSelected(); renderGate(); renderSummary(); syncVideoControls();
+  }
+
+  async function inspectSample(frame, fish) {
+    if (!frame) return;
+    const token = ++S.inspection;
+    video.pause();
+    const result = await seekVideo(frame.t);
+    if (token !== S.inspection) return;
+    showSample(result.decoded ? frame : null, fish);
+  }
+
+  async function jumpToFish(track) {
+    if (!track) return;
+    const measurement = track.result?.evidence?.measurementFrameTimes;
+    const observation = track.observations.find(o => o.t === measurement?.[0]);
+    const box = observation?.d || track.best?.box;
+    const time = observation?.t ?? track.best?.t;
+    const frame = S.frames.find(f => f.t === time && f.dets.includes(box));
+    if (!frame) return;
+    const source = S.file;
+    const origin = document.activeElement?.closest("#uw-length-plot, #uw-weight-plot, #uw-entity-table");
+    await inspectSample(frame, box);
+    if (S.file !== source || current() !== box) return;
+    origin?.querySelector('button[aria-pressed="true"]')?.focus({preventScroll:true});
+    revealMediaPreview();
+  }
+
+  function revealMediaPreview() {
+    if (!matchMedia("(max-width:820px)").matches) return;
+    const stage = canvas.getBoundingClientRect();
+    if (stage.bottom < 96 || stage.top > innerHeight - 60) $(".mediaCard").scrollIntoView({block:"start", behavior:"instant"});
+  }
+
+  function selectFish(index) {
+    const d = S.dets[index];
+    if (!d || S.busy || video.seeking) return;
+    if (d._tr && S.analyzed) { jumpToFish(d._tr); return; }
+    S.selected = index;
+    drawOverlay(); renderSelected(); renderGate(); renderEntityTable();
+    revealMediaPreview();
+  }
+
+  function chooseCountDot(event) {
+    const point = event.target.closest("[data-chart-id]");
+    if (!point || S.busy || (event.type === "keydown" && !["Enter"," "].includes(event.key))) return;
+    event.preventDefault();
+    inspectSample(S.frames[Number(point.dataset.chartId)]);
+  }
+  $("#uw-timeline").addEventListener("click", chooseCountDot);
+  $("#uw-timeline").addEventListener("keydown", chooseCountDot);
+
+  async function analyzePhoto() {
     if (S.busy || !S.file) return;
-    const tok = ++S.task; S.busy = true; status("加载模型 / 检测…");
+    const tok = ++S.task;
+    video.pause();
+    S.busy = true; updateControls(); status("Loading the detector…");
     try {
-      const ok = await ensurePipeline();
+      const ok = await ensurePipeline({ countOnly: S.countOnly, classifier: false });
       if (tok !== S.task) return;
-      if (!ok) { status("检测模型失败：" + S.pipelineError); return; }
+      if (!ok) { status("The detector could not load. Select Analyze to retry."); return; }
       drawFrame();
       const snap = snapshotCanvas();
-      const dets = await window.FishCore.detectOnCanvas(canvas);
+      status("Finding fish in the photo…");
+      const time = 0;
+      const dets = S.countOnly ? await window.FishCore.detectBoxesOnCanvas(snap) : await window.FishCore.detectOnCanvas(snap);
       if (tok !== S.task) return;
-      for (const d of dets) d._t = video.currentTime || 0;
+      for (const d of dets) d._t = time;
       const scale = await getScale(snap);
+      if (tok !== S.task) return;
       for (let i = 0; i < dets.length; i++) measureDetection(dets[i], i, dets, scale);
       S.dets = dets; S.selected = dets.length ? 0 : -1;
-      // Current-frame detection is a second view of the same run; it must not
-      // delete the whole-video entity ledger or its export.
       S.currentFrameDets = dets;
-      S.display = { canvas: snap, dets, t: video.currentTime || 0 };
-      if (dets.length) await classifyAll(snap, dets, tok);
+      S.currentFrameTime = time;
+      S.display = { canvas: snap, dets, t: time };
+      drawOverlay(); renderSelected(); renderGate(); renderSummary();
+      if (dets.length && !S.countOnly) {
+        status("Fish found. Checking species and measurements…");
+        await prepareClassifier();
+        if (tok !== S.task) return;
+        await classifyAll(snap, dets, tok);
+      }
       if (tok !== S.task) return;
-      S.analyzed = false;
       recomputeSummary();
-      status(`当前帧：${dets.length} 条检测` + (S.classifierError ? "；分类模型不可用：" + S.classifierError : ""));
+      S.analyzed = true;
+      status(!dets.length ? "Photo analyzed. No fish detected." :
+        S.classifierError ? "Photo analyzed. Species suggestions are unavailable." :
+        "Photo analyzed. Select a box or a row to inspect a fish.");
       drawOverlay(); renderSelected(); renderGate(); renderSummary(); renderTimeline();
       setExportEnabled(dets.length > 0);
-    } catch (e) { console.error(e); status("检测失败：" + e.message); }
-    finally { if (tok === S.task) S.busy = false; }
+    } catch (e) { if (tok === S.task) status("Analysis failed. " + englishError(e.message)); }
+    finally { if (tok === S.task) { S.busy = false; updateControls(); } }
   }
 
   async function classifyAll(snap, dets, tok) {
     if (!dets.length || S.classifierError) return;
-    $("#uw-species-status").textContent = "自动分类…";
-    for (const d of dets) {
+    $("#uw-species-status").textContent = "Checking species…";
+    for (let i = 0; i < dets.length; i++) {
+      const d = dets[i];
       if (tok !== S.task) return;
       try {
         const probs = await window.FishCore.classifyCrop(snap, d);
+        if (tok !== S.task) return;
         d._probs = probs; d._sp = window.FishCore.speciesDecision(probs);
         d._fdwe = probs && probs.logits ? fdweFromLogits(probs.logits, bboxDimsFor(d)) : null;
         d._fishvis = probs && probs.logits ? fishvisFromLogits(probs.logits) : null;
@@ -1125,11 +1396,16 @@
           domain: domain(), override: d._override || null,
           general: d._sp, fdwe: d._fdwe, fishvis: d._fishvis
         }) : null;
-      } catch (e) { d._sp = null; S.classifierError = e.message || String(e); }
+      } catch (e) {
+        if (tok !== S.task) return;
+        d._sp = null; S.classifierError = e.message || String(e);
+      }
+      if (i === S.selected) { drawOverlay(); renderSelected(); renderGate(); }
+      status(`Checking species · ${i + 1} of ${dets.length} fish`);
     }
-    if (S.classifierError) $("#uw-species-status").textContent = `分类失败：${S.classifierError}`;
+    if (S.classifierError) $("#uw-species-status").textContent = "Species suggestions are unavailable.";
     else {
-      const scope = domain() === "fishvis" ? "FishVIS 目标域头" : domain() === "fdwe" ? "FDWE 线性头" : "通用分类";
+      const scope = domain() === "fishvis" ? "The FishVIS model" : domain() === "fdwe" ? "The FDWE model" : "The general model";
       $("#uw-species-status").textContent = speciesStatusFor(dets, scope);
     }
     S.speciesStatus = $("#uw-species-status").textContent;
@@ -1244,34 +1520,81 @@
     return picks.sort((a, b) => a.t - b.t);
   }
 
-  async function analyzeVideo(rangeStart = null, rangeEnd = null) {
-    if (S.busy || !S.file) return;
-    if (S.kind !== "video") { await detectCurrent(); return; }
+  // Only the gallery may replay saved detections. An uploaded copy of the
+  // same file still runs inference, as do changes to the analysis settings.
+  async function loadExampleRun() {
+    if (!S.example || !S.inputHash || $("#uw-scale-mode").value !== "none" || $("#uw-tiled")?.checked) return null;
+    const response = await fetch("assets/video-examples/" + S.example + ".json?v=chi6");
+    if (!response.ok) return null;
+    const {frames, tracks, entities, run, summary} = await response.json();
+    if (run.inputSha256 !== S.inputHash || run.policyVersion !== RUN.policyVersion ||
+        run.modelDomain !== domain() || run.captureProfileId !== profileRecord().profileId ||
+        !run.analysisComplete || frames.length !== run.framesPlanned ||
+        Math.abs(run.fullVideoDurationSec - video.duration) > .025 ||
+        $("#uw-scale-mode").value !== "none" || $("#uw-tiled")?.checked) return null;
+    // Rebuild shared references, so a plot selection and a video click resolve
+    // to the same observation. Masks are stored as runs of foreground pixels.
+    for (const f of frames) for (const d of f.dets) {
+      if (d.edges) {
+        d.mask = new Uint8Array(d.bw * d.bh);
+        for (let i = 0; i < d.edges.length; i += 2) d.mask.fill(1, d.edges[i], d.edges[i+1]);
+        delete d.edges;
+      }
+      if (d.track >= 0) { d._tr = tracks[d.track]; d._frameDets = f.dets; }
+      delete d.track;
+    }
+    const boxes = frames.flatMap(f => f.dets);
+    for (const tr of tracks) {
+      tr.box = boxes[tr.box];
+      if (tr.best) tr.best.box = boxes[tr.best.box];
+      for (const o of tr.observations) { o.d = boxes[o.d]; o.profile = rawProfile(); }
+    }
+    const sample = frames.map(({dets,...entry}) => entry);
+    return {frames, sample, timeline:sample.slice(), entities:entities.map(i => tracks[i]), summary,
+      run:{...run, precomputed:true}, lastProfileId:run.captureProfileId, analysisComplete:true};
+  }
+
+  async function analyzeVideo() {
+    if (S.busy || !S.file || S.kind !== "video" || !Number.isFinite(video.duration) || video.duration <= 0) return;
     const tok = ++S.task;
+    S.inspection++;
     const nowMs = () => ((window.performance && performance.now) ? performance.now() : Date.now());
     const timing = { modelLoadMs: 0, decodeMs: 0, detectMs: 0, scaleMs: 0, trackMs: 0, classifyMs: 0, segmentMs: 0, measureMs: 0, aggregateMs: 0 };
     async function timed(key, fn) { const t = nowMs(); const v = await fn(); timing[key] += nowMs() - t; return v; }
+    video.pause();
     S.busy = true; S.summary = null; S.entities = []; S.frames = []; S.sample = []; S.timeline = []; S.analyzed = false; S.run = null;
     S.rejectedFrames = []; S.timeOffset = 0; S.analysisComplete = false;
+    showSample(null);
+    renderTimeline(); updateControls(); setExportEnabled(false);
+    status(S.example ? "Checking for saved analysis…" : "Loading models for video analysis…");
     try {
+      const saved = await loadExampleRun().catch(() => null);
+      if (tok !== S.task) return;
+      if (saved) {
+        Object.assign(S, saved, {analyzed:true});
+        renderTimeline();
+        await openResultFrame();
+        if (tok !== S.task) return;
+        $("#uw-species-status").textContent = S.countOnly ? "This clip supports counting only." :
+          speciesStatusFor(S.entities, "The FishVIS model");
+        status(`Saved analysis · ${S.frames.length} samples across the full video. Drag the timeline or select a fish.`);
+        setExportEnabled(S.entities.length > 0);
+        return;
+      }
+      status(S.countOnly ? "Loading the detector…" : "Loading models for video analysis…");
       const loadT = nowMs();
-      const ok = await ensurePipeline();
+      const ok = await ensurePipeline({countOnly:S.countOnly, classifier:!S.countOnly});
       timing.modelLoadMs += nowMs() - loadT;
       if (tok !== S.task) return;
-      if (!ok) { status("检测模型失败：" + S.pipelineError); return; }
+      if (!ok) { status("The detector could not load. Select Analyze to retry."); return; }
       const startedAt = new Date().toISOString(), t0 = (window.performance && performance.now) ? performance.now() : Date.now();
-      const fullDur = video.duration || 1;
-      const hasStart = rangeStart !== null && rangeStart !== undefined && rangeStart !== "";
-      const hasEnd = rangeEnd !== null && rangeEnd !== undefined && rangeEnd !== "";
-      const a = Math.max(0, Math.min(hasStart && Number.isFinite(Number(rangeStart)) ? Number(rangeStart) : 0, fullDur));
-      const b = Math.max(a + 0.04, Math.min(hasEnd && Number.isFinite(Number(rangeEnd)) ? Number(rangeEnd) : fullDur, fullDur));
-      const dur = b - a;
-      const plan = planFrameTimes(dur, a);
+      const fullDur = video.duration;
       const runId = "run-" + Date.now().toString(36);
       const prof = captureProfile();
       const tracks = []; let nextId = 1;
       const fixedView = domain() === "fishvis" && !!(window.FISHFISH_FISHVIS_LENGTH && window.FISHFISH_FISHVIS_LENGTH.mm_per_feret_px);
-      let lastDets = [], lastFrameCanvas = null, lastT = 0, processed = 0;
+      const plan = planFrameTimes(fullDur, S.countOnly, fixedView);
+      let processed = 0;
       for (let k = 0; k < plan.times.length; k++) {
         if (tok !== S.task) return;
         const tRequested = plan.times[k];
@@ -1283,13 +1606,19 @@
         }
         const t = seek.t != null ? seek.t : tRequested;
         drawFrame();
-        const snap = snapshotCanvas();
         const elapsed = (((window.performance && performance.now) ? performance.now() : Date.now()) - t0) / 1000;
         const eta = k > 0 ? elapsed / k * (plan.times.length - k) : null;
-        status(`整段分析 ${k + 1}/${plan.times.length}（t=${fmt(t, 1)} s，${fmt(plan.fps, 1)} fps 采样）` + (eta != null ? ` · 预计剩余 ${Math.ceil(eta)} s` : "…"));
+        status(`Analyzing sampled frame ${k + 1} of ${plan.times.length}` + (eta != null ? ` · about ${Math.ceil(eta)} s left for detection` : "…"));
         const masksNeeded = !fixedView && $("#uw-scale-mode").value !== "none";
-        const dets = await timed("detectMs", () => masksNeeded ? window.FishCore.detectOnCanvas(canvas) : window.FishCore.detectBoxesOnCanvas(canvas));
+        const dets = await timed("detectMs", () => !S.countOnly && masksNeeded ? window.FishCore.detectOnCanvas(canvas) : window.FishCore.detectBoxesOnCanvas(canvas));
         if (tok !== S.task) return;
+        if (S.countOnly) {
+          const entry = { t, n:dets.length };
+          S.sample.push(entry); S.frames.push({...entry, dets}); S.timeline.push(entry);
+          processed++;
+          continue;
+        }
+        const snap = dets.length ? snapshotCanvas() : canvas;
         const scale = await timed("scaleMs", () => getScale(snap, { keepOnMiss: true }));
         if (tok !== S.task) return;
         const cal = makeCalibration(scale);
@@ -1332,10 +1661,10 @@
         }
         for (const tr of tracks) if (tr.hits >= RUN.confirmHits) { tr.state = tr.state === "lost" ? "lost" : "confirmed"; }
         const validCount = dets.filter(d => !d._blocked).length;
-        S.frames.push({ t, n: dets.length, valid: validCount });
+        S.frames.push({ t, n: dets.length, valid: validCount, dets });
         S.sample.push({ t, n: dets.length, valid: validCount });
         S.timeline.push({ t, n: dets.length, valid: validCount });
-        lastDets = dets; lastFrameCanvas = snap; lastT = t; processed++;
+        processed++;
         timing.trackMs += nowMs() - trackT;
       }
       for (const tr of tracks) {
@@ -1351,9 +1680,12 @@
       // Classification uses each entity's best-frame canvas; the video is never
       // left on a classification seek.  We start with three spaced frames and
       // only spend two more crops on entities that are still doubtful.
-      for (const tr of tracks) {
+      for (const [index, tr] of tracks.entries()) {
         if (tok !== S.task) return;
         if (!tr.best || !tr.best.canvas || S.classifierError) continue;
+        status(`Checking species for fish track ${index + 1} of ${tracks.length}…`);
+        await new Promise(resolve => setTimeout(resolve, 0));
+        if (tok !== S.task) return;
         try {
           // Whole-track classification candidates: detUsable frames, ranked by
           // measurement validity then detection score, then spread in time.
@@ -1365,6 +1697,7 @@
           const agg = { logitSum: null, logitN: 0, topAgg: new Map(), topN: 0, codPs: [], usedT: [] };
           async function addPicks(list) {
             for (const o of list) {
+              if (tok !== S.task) return;
               const probs = await timed("classifyMs", () => window.FishCore.classifyCrop(o.canvas, o.d));
               if (!probs) continue;
               agg.usedT.push(o.t);
@@ -1394,9 +1727,11 @@
             return { sp, fdwe, fishvis, decision };
           }
           await addPicks(picks.slice(0, 3));
+          if (tok !== S.task) return;
           let res = finalize();
           if ((!res.decision || !res.decision.accepted) && picks.length > 3) {
             await addPicks(picks.slice(3));
+            if (tok !== S.task) return;
             res = finalize();
           }
           tr.sp = res.sp; tr.fdwe = res.fdwe; tr.fishvis = res.fishvis;
@@ -1404,7 +1739,7 @@
           tr.best.box._fdwe = tr.fdwe; tr.best.box._fishvis = tr.fishvis;
           tr.speciesDecision = res.decision;
           tr.best.box._speciesDecision = tr.speciesDecision;
-        } catch (e) { tr.sp = null; S.classifierError = e.message || String(e); }
+        } catch (e) { if (tok !== S.task) return; tr.sp = null; S.classifierError = e.message || String(e); }
       }
 
       // Fixed-view measurement runs after classification: one representative
@@ -1412,9 +1747,12 @@
       // species was accepted (a pending entity cannot contribute a weight, so
       // extra segmentation there adds latency without adding output).
       if (fixedView) {
-        for (const tr of tracks) {
+        for (const [index, tr] of tracks.entries()) {
           if (tok !== S.task) return;
           if (!tr.best || !tr.best.box) continue;
+          status(`Measuring fish track ${index + 1} of ${tracks.length}…`);
+          await new Promise(resolve => setTimeout(resolve, 0));
+          if (tok !== S.task) return;
           const cands = tr.observations.filter(o => o.canvas && o.measureValid !== false)
             .sort((a, b) => ((b.d.score || 0) + (b.d._detUsable ? 0.1 : 0)) - ((a.d.score || 0) + (a.d._detUsable ? 0.1 : 0)));
           const measureFrames = Math.max(1, Math.min(5, Number(window.FISHFISH_MEASURE_FRAMES) || 1));
@@ -1433,6 +1771,7 @@
             if (!d.mask) {
               try {
                 const seg = await timed("segmentMs", () => window.FishCore.segmentFishial(d, o.canvas, o.frameWidth || canvas.width, o.frameHeight || canvas.height));
+                if (tok !== S.task) return;
                 if (seg) Object.assign(d, seg);
                 else o.measurementRejectReason = "segmentation_empty";
               } catch (e) { o.measurementRejectReason = "segmentation_failed"; console.warn("fixed-view segmentation failed", e); }
@@ -1450,11 +1789,8 @@
       // and never contributes a second count or a second weight.
       mergeTrackFragments(tracks);
       S.entities = tracks.filter(tr => tr.best && !tr.superseded && (tr.state !== "ended" || tr.hits >= RUN.confirmHits));
-      // A full batch requires the requested analysis range to have been fully
-      // decoded and processed; a partial range can never yield a complete total.
-      const analysisComplete = processed === plan.times.length && a <= 0.01 && b >= fullDur - 0.05;
+      const analysisComplete = processed === plan.times.length;
       S.analysisComplete = analysisComplete;
-      S.timeOffset = a;
       const rec = profileRecord();
       S.lastProfileId = rec.profileId;
       const manifestModels = (window.FISHFISH_MODEL_MANIFEST && window.FISHFISH_MODEL_MANIFEST.models) || {};
@@ -1465,7 +1801,7 @@
         captureBinding: S.capture || null,
         modelDomain: domain(),
         originalFps: null, trackingFps: plan.fps, samplingPolicy: plan.policy,
-        rangeSec: [a, b], timeOffsetSec: a, fullVideoDurationSec: fullDur,
+        rangeSec: [0, fullDur], timeOffsetSec: 0, fullVideoDurationSec: fullDur,
         analysisComplete,
         framesPlanned: plan.times.length, framesProcessed: processed,
         rejectedFrames: S.rejectedFrames.slice(),
@@ -1490,22 +1826,44 @@
         tr.calibration = (tr.observations.find(o => o.calibration) || {}).calibration || null;
         recomputeEntity(tr);
       }
-      S.summary = computeSummaryFromResults(S.entities.map(tr => tr.result), S.sample.length, false, { analysisComplete });
+      S.summary = S.countOnly ? null : computeSummaryFromResults(S.entities.map(tr => tr.result), S.sample.length, false, { analysisComplete });
       timing.aggregateMs += nowMs() - aggT;
-      // Restore the displayed frame to the last analysed frame; no stale overlay from a classification seek.
-      if (S.frames.length) { S.display = null; S.dets = lastDets; S.selected = lastDets.length ? 0 : -1; await seekVideo(lastT); drawOverlay(); }
+      for (const tr of tracks) {
+        for (const observation of tr.observations) observation.canvas = null;
+        if (tr.best) tr.best.canvas = null;
+      }
+      if (!S.frames.length) { status("No frames could be analyzed. Select Analyze to retry."); return; }
       S.analyzed = true;
-      if (S.classifierError) $("#uw-species-status").textContent = `分类失败：${S.classifierError}`;
+      renderTimeline();
+      await openResultFrame();
+      if (tok !== S.task) return;
+      if (S.countOnly) $("#uw-species-status").textContent = "This clip is configured for counting.";
+      else if (S.classifierError) $("#uw-species-status").textContent = "Species suggestions are unavailable.";
       else {
-        const scope = domain() === "fishvis" ? "FishVIS 目标域头" : domain() === "fdwe" ? "FDWE 线性头" : "通用分类";
+        const scope = domain() === "fishvis" ? "The FishVIS model" : domain() === "fdwe" ? "The FDWE model" : "The general model";
         $("#uw-species-status").textContent = speciesStatusFor(S.entities, scope);
       }
-      const ledger = S.summary || {};
-      status(`整段完成：已发现 ${ledger.observedEntityCount} · 已确认 ${ledger.confirmedIdentityCount} · 有效估重 ${ledger.validWeightCount} · 实验性 ${ledger.experimentalWeightCount} · 待确认 ${ledger.pendingEntityCount}；处理 ${processed}/${plan.times.length} 帧（${fmt(plan.fps, 1)} fps）` + (S.classifierError ? "；分类模型不可用：" + S.classifierError : ""));
-      drawOverlay(); renderSelected(); renderGate(); renderSummary(); renderTimeline();
+      status(`${analysisComplete ? "Analysis complete." : "Analysis incomplete."} Processed ${processed} of ${plan.times.length} sampled frames.`);
       setExportEnabled(S.entities.length > 0);
-    } catch (e) { console.error(e); status("整段分析失败：" + e.message); }
-    finally { if (tok === S.task) S.busy = false; }
+    } catch (e) {
+      if (tok !== S.task) return;
+      S.analyzed = S.frames.length > 0;
+      renderTimeline();
+      await openResultFrame();
+      if (tok === S.task) status("Video analysis stopped early. " + englishError(e.message));
+    }
+    finally { if (tok === S.task) { S.busy = false; updateControls(); syncVideoControls(); } }
+  }
+
+  function openResultFrame() {
+    const rank = d => Number.isFinite(d._tr?.result?.mass?.g) ? 3 : Number.isFinite(d._tr?.result?.length?.mm) ? 2 : 1;
+    let best = null, bestScore = -1;
+    for (const frame of S.frames) {
+      const score = frame.dets.reduce((sum, d) => sum + (rank(d) === 3 ? 1e6 : rank(d) === 2 ? 1e3 : 1), 0);
+      if (score > bestScore) { best = frame; bestScore = score; }
+    }
+    const fish = best?.dets.reduce((candidate, d) => !candidate || rank(d) > rank(candidate) ? d : candidate, null);
+    return inspectSample(best, fish);
   }
 
   function remeasureDets() {
@@ -1537,7 +1895,7 @@
     $("#uw-manual-box").classList.toggle("hidden", m !== "manual");
     S.scale = null; S.scaleSource = m === "none" ? null : m; S.manual = [];
     S.calibVersion++;
-    $("#uw-scale-info").textContent = m === "none" ? "无尺度：只输出像素体长；重量待确认。" : m === "aruco" ? "填写标定卡实际边长后检测。" : "点两个点并填写实际长度。";
+    $("#uw-scale-info").textContent = m === "none" ? "A known distance is needed for physical measurements." : m === "aruco" ? "Enter the marker’s edge length before analyzing." : "Select two points and enter the distance between them.";
     if (S.analyzed || S.dets.length) {
       if (m === "aruco") { const snap = S.display && S.display.canvas ? S.display.canvas : snapshotCanvas(); await getScale(snap); }
       remeasureDets();
@@ -1566,10 +1924,10 @@
   const domEl = $("#uw-domain");
   if (domEl) domEl.addEventListener("change", () => {
     const info = $("#uw-domain-info");
-    if (info) info.textContent = domEl.value === "fdwe" ? "FDWE 固定机位模式：使用 FDWE train+val 线性头直接估重；仅限同域传送带俯拍，其他场景请切回通用。"
-      : domEl.value === "fishvis" ? "FishVIS 目标域：在 Fishial 639 维 logits 上使用 R5 鱼种头；自动确认精度未达 95%，输出仅作候选。"
-      : domEl.value === "rockfish" ? "Rockfish BY：已核验物种长重（Sebastes melanops/flavidus），需真实尺度或标定卡；俯拍检测器尚未达标。"
-      : "通用场景：鱼种需通过支持矩阵；绝对重量需要物理尺度与适用长重公式。";
+    if (info) info.textContent = domEl.value === "fdwe" ? "Estimates weight for footage from the matching overhead conveyor camera."
+      : domEl.value === "fishvis" ? "Uses the matching conveyor camera to measure length. Review each species suggestion."
+      : domEl.value === "rockfish" ? "Supports weight estimates for black and yellowtail rockfish when a physical scale is available."
+      : "Weight estimates require a known scale and a supported species.";
     const now = profileRecord().profileId;
     if (S.analyzed && S.lastProfileId && S.lastProfileId !== now) {
       // The user has declared a different capture setup: old fixed-view
@@ -1578,7 +1936,7 @@
         tr.invalidated = { from: S.lastProfileId, to: now, reason: "capture_profile_changed", atSec: null };
         for (const o of tr.observations || []) o.profile = rawProfile();
       }
-      status(`拍摄配置已从 ${S.lastProfileId} 切换到 ${now}：旧尺度与派生结果已失效并重算。`);
+      status("Camera settings updated. Measurements from the previous settings have been cleared.");
     }
     recomputeSummary(); S.lastProfileId = now; drawOverlay(); renderSelected(); renderGate(); renderSummary();
   });
@@ -1586,24 +1944,53 @@
   const tiledEl = $("#uw-tiled");
   if (tiledEl) tiledEl.addEventListener("change", () => {
     if (window.FishCore && window.FishCore.setTiled) window.FishCore.setTiled(tiledEl.checked);
-    status(tiledEl.checked ? "已启用 3×3 分块检测（适合小目标，耗时约 9 倍）" : "已关闭分块检测");
+    status(tiledEl.checked ? "Small-fish search is on. Analysis takes longer." : "Standard fish search is on.");
   });
 
   // events
   $("#uw-file").addEventListener("change", e => { const f = e.target.files[0]; if (f) loadFile(f); });
-  $("#uw-detect").addEventListener("click", detectCurrent);
-  $("#uw-analyze").addEventListener("click", () => analyzeVideo(0, video.duration || null));
-  const rangeBtn = $("#uw-analyze-range");
-  if (rangeBtn) rangeBtn.addEventListener("click", () => {
-    const a = Number($("#uw-range-start").value || 0);
-    const bEl = $("#uw-range-end"); const b = bEl && bEl.value !== "" ? Number(bEl.value) : (video.duration || null);
-    analyzeVideo(a, b);
+  $("#uw-detect").addEventListener("click", () => S.kind === "video" ? analyzeVideo() : analyzePhoto());
+  $("#uw-play").addEventListener("click", () => {
+    if (S.kind !== "video" || S.busy) return;
+    if (video.paused) video.play().catch(() => status("The video could not play. Select Play to retry."));
+    else {
+      video.pause();
+      if (S.analyzed) inspectSample(S.frames[nearestSampleIndex(video.currentTime)]);
+    }
   });
-  $("#uw-play").addEventListener("click", () => { if (S.kind !== "video") return; if (video.paused) video.play(); else video.pause(); });
-  video.addEventListener("play", () => { S.playing = true; $("#uw-play").textContent = "❚❚"; S.display = null; S.dets = []; drawLoop(); });
-  video.addEventListener("pause", () => { S.playing = false; $("#uw-play").textContent = "▶"; drawFrame(); });
-  video.addEventListener("timeupdate", () => { $("#uw-time").textContent = fmt(video.currentTime, 2) + " s"; $("#uw-scrub").value = String(Math.round(video.currentTime / (video.duration || 1) * 1000)); if (!S.playing) drawFrame(); });
-  $("#uw-scrub").addEventListener("input", () => { if (S.kind !== "video") return; video.pause(); S.display = null; video.currentTime = Number($("#uw-scrub").value) / 1000 * (video.duration || 1); drawFrame(); });
+  video.addEventListener("play", () => {
+    S.playing = true;
+    S.inspection++;
+    $("#uw-play").textContent = "❚❚";
+    if (!S.busy) showSample(null);
+    drawLoop();
+  });
+  video.addEventListener("pause", () => {
+    S.playing = false;
+    $("#uw-play").textContent = "▶";
+    if (!S.busy) drawOverlay();
+  });
+  video.addEventListener("seeking", () => {
+    if (!S.busy && S.currentFrameTime != null) showSample(null);
+  });
+  video.addEventListener("seeked", () => {
+    if (!S.busy && !S.playing && S.currentFrameTime == null) drawOverlay();
+    syncVideoControls();
+  });
+  video.addEventListener("timeupdate", syncVideoControls);
+  $("#uw-scrub").addEventListener("input", () => {
+    if (S.kind !== "video" || S.busy) return;
+    const position = Number($("#uw-scrub").value);
+    if (S.analyzed && S.frames.length) {
+      inspectSample(S.frames[Math.min(position, S.frames.length - 1)]);
+      return;
+    }
+    S.inspection++;
+    video.pause();
+    video.currentTime = position / 1000 * video.duration;
+  });
+  $("#uw-prev-frame")?.addEventListener("click", () => inspectSample(S.frames[nearestSampleIndex(video.currentTime) - 1]));
+  $("#uw-next-frame")?.addEventListener("click", () => inspectSample(S.frames[nearestSampleIndex(video.currentTime) + 1]));
   function drawLoop() { if (!S.playing) return; drawFrame(); requestAnimationFrame(drawLoop); }
 
   $("#uw-scale-mode").addEventListener("change", onScaleModeChange);
@@ -1611,18 +1998,18 @@
   $("#uw-marker").addEventListener("change", onScaleParamChange);
   $("#uw-mm").addEventListener("input", onScaleParamChange);
   $("#uw-mm").addEventListener("change", onScaleParamChange);
-  $("#uw-manual-start").addEventListener("click", () => { S.manual = []; S.scale = null; S.calibVersion++; $("#uw-manual-info").textContent = "点击起点…"; drawOverlay(); });
+  $("#uw-manual-start").addEventListener("click", () => { S.manual = []; S.scale = null; S.calibVersion++; $("#uw-manual-info").textContent = "Select the first point."; drawOverlay(); });
   canvas.addEventListener("click", e => {
     if ($("#uw-scale-mode").value === "manual" && S.manual.length < 2) {
       const r = canvas.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
       S.manual.push([x, y]);
-      if (S.manual.length === 1) $("#uw-manual-info").textContent = "再点击终点…";
+      if (S.manual.length === 1) $("#uw-manual-info").textContent = "Select the second point.";
       if (S.manual.length === 2) {
         const mm = Number($("#uw-mm").value); const dx = (S.manual[0][0] - S.manual[1][0]) * canvas.width, dy = (S.manual[0][1] - S.manual[1][1]) * canvas.height;
         const px = Math.hypot(dx, dy); S.calibVersion++;
         S.scale = px > 8 && mm > 0 ? { mmPerPx: mm / px, source: "manual", version: S.calibVersion } : null;
         S.scaleSource = S.scale ? "manual" : null;
-        $("#uw-manual-info").textContent = S.scale ? `两点 ${fmt(px, 1)} px / ${fmt(mm, 1)} mm → ${fmt(S.scale.mmPerPx, 4)} mm/px；已使旧测量失效并重算。` : "两点太近或长度无效。";
+        $("#uw-manual-info").textContent = S.scale ? `Scale set to ${fmt(S.scale.mmPerPx, 4)} mm per pixel. Measurements updated.` : "Select two distinct points and enter a positive distance.";
         rebindObservations();
         recomputeSummary(); renderSelected(); renderGate(); renderSummary();
       }
@@ -1631,7 +2018,7 @@
     const r = canvas.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width * canvas.width, y = (e.clientY - r.top) / r.height * canvas.height;
     let best = -1, bd = 1e9;
     S.dets.forEach((d, i) => { if (x >= d.x1 && x <= d.x2 && y >= d.y1 && y <= d.y2) { const c = Math.hypot(x - (d.x1 + d.x2) / 2, y - (d.y1 + d.y2) / 2); if (c < bd) { bd = c; best = i; } } });
-    if (best >= 0) { S.selected = best; drawOverlay(); renderSelected(); renderGate(); }
+    if (best >= 0) selectFish(best);
   });
 
   function exportPayload() {
@@ -1757,54 +2144,32 @@
     exportPayload,
     toCSV,
     state() { return S; },
-    summary() { return S.summary; },
-    async loadFromUrl(url, name) {
-      sampleRequest?.abort();
-      const request = new AbortController();
-      sampleRequest = request;
-      status("Loading sample…");
-      try {
-        const response = await fetch(url, { signal: request.signal });
-        if (!response.ok) throw new Error("HTTP " + response.status);
-        const blob = await response.blob();
-        if (sampleRequest !== request) return;
-        sampleRequest = null;
-        const file = new File([blob], name || url.split("/").pop(), { type: blob.type });
-        await loadFile(file);
-        return S.file === file && S.kind === "video";
-      } catch (error) {
-        if (request.signal.aborted) return;
-        sampleRequest = null;
-        status(`Sample could not load (${error.message}). Select it again or choose a local file.`);
-      }
-    }
+    summary() { return S.summary; }
   };
 
   const returnTask = new URLSearchParams(location.search).get("from");
   if (new URLSearchParams(location.search).has("examples")) {
+    uploadMain.dataset.examples = "true";
     document.title = "FishLedger · Example videos";
     $(".uploadHeading h1").textContent = "Choose a video";
-    status("4 videos available");
-    $("#uw-empty").textContent = "Pick a video above to see it here.";
-    $(".inputPanel h2").textContent = "Or use your own file";
-    $(".uploadHeading p").textContent = "Pick a clip to play it or find fish at any moment. No upload needed.";
+    status("Choose a clip to preview it.");
+    $("#uw-empty").textContent = "Choose an example video or open your own file.";
+    $(".uploadHeading p").textContent = "Choose a video. Analysis samples it from start to finish so you can inspect fish at different times.";
   }
   for (const choice of document.querySelectorAll("[data-clip]")) {
-    choice.onclick = async () => {
-      const label = choice.querySelector("span").textContent.split(" ·")[0];
-      if (!await window.FishUploadWorkbench.loadFromUrl(choice.dataset.clip)) return;
-      choice.setAttribute("aria-pressed", "true");
-      $("#uw-title").textContent = label;
-      $("#clipNote").hidden = false;
-      $("#clipNote").textContent = "Press play or pick a moment, then find fish. A detection counts a sighting, not a unique fish.";
-      $("#uw-detect").focus({preventScroll:true});
-      $(".mediaCard").scrollIntoView({block:"start", behavior:"instant"});
+    choice.onclick = () => {
+      const url = choice.dataset.clip;
+      const file = new File([], url.split("/").pop(), { type: "video/mp4" });
+      loadFile(file, { choice, url, title: choice.querySelector(".clipTitle").firstChild.textContent.trim(),
+        countOnly: choice.hasAttribute("data-count-only") });
     };
   }
   const taskLabels = { fishvis: "Measure fish", fdwe: "Estimate weight", griidc: "Count fish" };
   if (Object.hasOwn(taskLabels, returnTask)) {
+    $("#uw-return").hidden = false;
     $("#uw-return").href = "index.html#" + returnTask;
     $("#uw-return").textContent = "Return to " + taskLabels[returnTask];
   }
+  updateControls();
   initSpecies();
 })();

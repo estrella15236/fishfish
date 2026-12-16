@@ -15,10 +15,11 @@
   --chart-measured: #ace0ae;
   --chart-estimate: #87cdec;
   --chart-warning: #f4b28f;
+  --chart-withheld: #f87171;
   --chart-neutral: #9bb0bb;
   --green: var(--chart-measured);
   --blue: var(--chart-estimate);
-  --red: var(--chart-warning);
+  --red: var(--chart-withheld);
   --gray: var(--chart-neutral);
   --on-accent: #102d37;
   --display-font: Georgia, "Times New Roman", serif;
@@ -82,9 +83,6 @@ body[data-task="fdwe"] #workspaceDescription { max-width: none; }
 #fvFrameTools { display: none; padding: 10px 12px; }
 body[data-task="fishvis"] #fvFrameTools { display: block; }
 #fvFrameHint { margin: 0 0 6px; }
-#fvChoices { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 7px; }
-#fvChoices button { display: inline-flex; align-items: center; gap: 6px; }
-#fvChoices img { width: 56px; height: 34px; object-fit: cover; }
 .photoSelect { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; color: var(--muted); font-size: .8125rem; }
 .photoSelect select { min-height: 34px; }
 .workspace :is(.hint,.toolLabel,.miniBtn,.sampleChip,.keyChip,.chartHint,.chartLegend,.rangeTicks,.ctrlLabel,.switch button,.switchCard b,.seg button,.seg2 button,.cmpLabel,.metricRow,.metricRow b,.node,.resultName,.resultGrid dt,.reasonCell,.valCell,.idCell,.evBadge,.statusBadge,.drawerFooter,.metaGrid,.check,.dsTitle,.depChip,.modeBadge,.legend,#chartSummary,.sectionHead > span) {
@@ -142,7 +140,9 @@ body:not([data-task="griidc"]) #gError { display: none; }
 .vwrap, .vwrap video { background: var(--dark); border-radius: 0; }
 #stage-fdwe { background: var(--dark); }
 #fdweCanvas { border-radius: 0; }
-.legend { flex-wrap: wrap; padding: 5px 10px; height: auto; min-height: 27px; flex-basis: auto; gap: 5px 13px; }
+.legend { flex-wrap: wrap; padding: 5px 10px; height: auto; min-height: 27px; flex-basis: auto; gap: 5px 13px; justify-content: flex-end; }
+.toolSet > .sampleSelect { min-width: 55px; min-height: 34px; }
+.gateIntro { margin: -5px 0 0; }
 .chartPanel { padding: 14px 13px 12px; background: var(--card); border-top: 1px solid var(--line); }
 .chartHeading { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
 .chartHeading h3 { font-size: 15px; margin: 0; }
@@ -155,6 +155,10 @@ body:not([data-task="griidc"]) #gError { display: none; }
 .chartTools [aria-pressed="true"] { color: var(--on-accent); background: var(--accent); border-color: var(--accent); font-weight: 650; }
 .plotMagnification button[aria-label] { min-width: 28px; font-weight: 750; }
 #chartSurface svg { display: block; width: 100%; max-height: 265px; }
+#observe #chartSurface :is(#fdwePlot, #countPlot) { max-height: none; }
+body[data-task="fdwe"] .canvasStage { height: auto; min-height: 185px; }
+body[data-task="fdwe"] #stage-fdwe { position: relative; }
+body[data-task="fdwe"] #fdweCanvas { width: 100%; height: auto; }
 .chartHint { color: var(--muted); margin: 2px 0; font-size: .8125rem; }
 .chartLegend, .chartButtons, .inlineActions { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
 .chartButtons { margin-top: 7px; }
@@ -168,11 +172,14 @@ body:not([data-task="griidc"]) #gError { display: none; }
 #countPlot .chartPoint:focus-visible .countHit,
 #countPlot .chartPoint:hover .countHit { fill: var(--accent-light); stroke: var(--accent); }
 #countPlot .countHit { stroke-width: 1; }
-#countPlot .countLine { vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+#countPlot .countRangeStem { stroke: var(--chart-estimate); stroke-width: 1.4; }
+#countPlot .countBound { fill: var(--card); stroke: var(--chart-estimate); stroke-width: 1.5; }
+#countPlot .countMedian { fill: var(--chart-measured); stroke: var(--card); stroke-width: .6; }
 .chartBrush { fill: #abe4df26; stroke: var(--accent); stroke-dasharray: 3 2; pointer-events: none; }
 .chartMeasured { color: var(--chart-measured); fill: currentColor; }
 .chartEstimate { color: var(--chart-estimate); fill: currentColor; }
 .chartWarning { color: var(--chart-warning); fill: currentColor; }
+.chartWithheld { color: var(--chart-withheld); fill: currentColor; }
 .chartAccent { color: var(--accent); }
 .pairHit { fill: transparent; stroke: none; }
 .chartPoint:hover .pairHit { fill: #abe4df16; }
@@ -183,7 +190,7 @@ body:not([data-task="griidc"]) #gError { display: none; }
 #chartActions .scatterLegendMark { width: 15px; height: 15px; display: inline-block; vertical-align: middle; margin-right: 2px; }
 .chartPoint text, .pairInterval { pointer-events: none; }
 .pairInterval { stroke: var(--chart-warning); stroke-width: 1.65px; }
-.chartPoint [data-rejected] { fill: var(--chart-warning); font-weight: 700; }
+.chartPoint [data-rejected] { fill: var(--chart-withheld); font-weight: 700; }
 .chartEmpty { margin: 24px 0; color: var(--muted); }
 .gatePlot { width: 100%; max-height: 135px; margin-top: 4px; }
 .gatePlot .chartText { font-size: .8125rem; }

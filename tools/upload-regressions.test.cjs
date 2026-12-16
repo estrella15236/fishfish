@@ -9,7 +9,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
 
-const root = process.argv[2] ? path.resolve(process.argv[2]) : path.resolve(__dirname, '..', 'site');
+const root = process.argv[2] ? path.resolve(process.argv[2]) : path.resolve(__dirname, '..');
 const frontend = fs.readFileSync(path.join(root, 'upload-workbench.js'), 'utf8');
 const core = fs.readFileSync(path.join(root, 'upload-infer.js'), 'utf8');
 const lwr = fs.readFileSync(path.join(root, 'lwr-data.js'), 'utf8');
@@ -22,7 +22,7 @@ const qualitySource = between(core, '  function qualityChecksFor(', '  function 
 const iouSource = between(core, '  function boxIoU(', '  function quantile(');
 const decisionSource = between(core, '  function speciesDecision(', '  async function analyzeVideo(');
 const exposed = frontend.replace(/\r\n/g, '\n').replace('  initSpecies();\n})();',
-  '  globalThis.__audit = { S, analyzeVideo, weightFor, speciesFor, decisionFor, speciesStatusFor, exportPayload, massFor, renderSelected, renderSummary, renderGate, recomputeSummary, loadFile, planFrameTimes, computeSummaryFromResults, recomputeEntity, associate, mergeTrackFragments };\n  initSpecies();\n})();');
+  '  globalThis.__audit = { S, analyzeVideo, jumpToFish, weightFor, speciesFor, decisionFor, speciesStatusFor, exportPayload, massFor, renderSelected, renderSummary, renderGate, recomputeSummary, loadFile, planFrameTimes, computeSummaryFromResults, recomputeEntity, associate, mergeTrackFragments };\n  initSpecies();\n})();');
 assert(exposed.includes('globalThis.__audit'), 'instrumentation anchor must match exactly');
 
 function makeCtx() {
@@ -36,11 +36,15 @@ function makeCtx() {
 function makeElement(id) {
   const listeners = {};
   const el = {
-    id, listeners, value: '', textContent: '', innerHTML: '', style: {}, options: [], checked: false, width: 0, height: 0,
+    id, listeners, value: '', textContent: '', innerHTML: '', style: {}, dataset: {}, options: [], checked: false, width: 0, height: 0,
     classList: { add() {}, remove() {}, toggle() {} },
     addEventListener(type, fn) { (listeners[type] ||= []).push(fn); },
     removeEventListener(type, fn) { listeners[type] = (listeners[type] || []).filter(x => x !== fn); },
     appendChild(child) { this.options.push(child); },
+    replaceChildren() { this.innerHTML = ''; },
+    contains() { return false; },
+    setAttribute() {},
+    querySelector() { return null; },
     getBoundingClientRect() { return { left: 0, top: 0, width: 1000, height: 600 }; },
     getContext() { return (this._ctx ||= makeCtx()); },
     pause() {}, play() { return Promise.resolve(); }, load() {}, removeAttribute() {},
@@ -60,16 +64,16 @@ function harness({ classifierLoaded = true, ensureClassifierResult = true, detFa
   get('#uw-scale-mode').value = 'none';
   const calls = { ensureModels: 0, ensureClassifier: 0, classifyDet: 0, qualityIndices: [], classificationWithLoadedModel: [], classifyOnCanvas: 0 };
   const context = {
-    console, Uint8Array, Uint8ClampedArray, Float32Array, Set, Map, Math, Date, JSON, Object, Array, String, Number, isFinite, Infinity,
-    document: { querySelector: get, createElement: tag => makeElement(tag) },
-    setTimeout(fn) { queueMicrotask(fn); return 0; }, requestAnimationFrame() {},
+    console, URLSearchParams, location: { search: '' }, Uint8Array, Uint8ClampedArray, Float32Array, Set, Map, Math, Date, JSON, Object, Array, String, Number, isFinite, Infinity,
+    document: { querySelector: get, querySelectorAll: () => [], createElement: tag => makeElement(tag) },
+    setTimeout(fn) { queueMicrotask(fn); return 0; }, requestAnimationFrame() {}, matchMedia: () => ({matches:false}),
     lastQuality: null, refCenter: null, detLengthPx: () => 100,
   };
   context.window = context;
   vm.createContext(context);
   vm.runInContext(lwr, context, { filename: 'lwr-data.js' });
   context.LWR = context.FISHFISH_LWR;
-  for (const f of ['species-decision.js', 'entity-ledger.js', 'prediction-interval.js', 'capture-geometry.js']) {
+  for (const f of ['species-decision.js', 'entity-ledger.js', 'prediction-interval.js', 'capture-geometry.js', 'fishledger-charts.js']) {
     vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), context, { filename: f });
   }
   vm.runInContext(iouSource + qualitySource + decisionSource, context, { filename: 'core-exact-functions.js' });
@@ -96,7 +100,7 @@ function harness({ classifierLoaded = true, ensureClassifierResult = true, detFa
   vm.runInContext(exposed, context, { filename: 'upload-workbench.js' });
   context.__audit.S.kind = 'video'; context.__audit.S.file = { name: 'controlled-stub-video.mp4', type: 'video/mp4' };
   return { ...context.__audit, context, calls, get, video, target,
-    dispatch(id, type) { for (const fn of get(id).listeners[type] || []) fn({}); } };
+    dispatch(id, type, event = {}) { return Promise.all((get(id).listeners[type] || []).map(fn => fn(event))); } };
 }
 
 (async () => {
@@ -107,7 +111,7 @@ function harness({ classifierLoaded = true, ensureClassifierResult = true, detFa
     await h.analyzeVideo();
     assert(h.calls.ensureClassifier >= 1, 'ensureClassifier must be called');
     assert.equal(h.calls.classifyDet, 0, 'classifyDet must not run when the classifier failed to load');
-    assert.match(h.get('#uw-status').textContent, /分类模型不可用/);
+    assert.match(h.get('#uw-species-status').textContent, /Species suggestions are unavailable/);
     cases.push({ id: 'B01_pipeline_loads_and_reports_classifier_failure', pass: true, observed: { ensureClassifier: h.calls.ensureClassifier, classifyDet: h.calls.classifyDet, status: h.get('#uw-status').textContent } });
   }
   // B02: actual index passed; second fish not blocked by self-overlap
@@ -183,10 +187,18 @@ function harness({ classifierLoaded = true, ensureClassifierResult = true, detFa
   {
     const h = harness({ detFactory: t => [{ ...fish(100 + t * 10, 100), sampledAt: t, score: t < 1 ? 1 : 0.5 }] });
     await h.analyzeVideo();
-    const last = h.S.frames[h.S.frames.length - 1];
-    assert(Math.abs(h.video.currentTime - last.t) < 1e-6, 'video must be restored to the displayed analysis frame');
-    assert(h.S.dets.every(d => Math.abs(d._t - last.t) < 1e-6), 'displayed boxes must come from the displayed frame');
-    cases.push({ id: 'B07_seek_restores_matching_frame', pass: true, observed: { videoTime: h.video.currentTime, displayTime: h.S.lastFrameT, detTimes: h.S.dets.map(d => d._t) } });
+    const first = h.S.frames[0], last = h.S.frames.at(-1);
+    assert.equal(h.video.currentTime, first.t, 'open on a sampled frame with fish');
+    assert.equal(h.S.dets, first.dets, 'initial boxes come from the displayed frame');
+    h.get('#uw-scrub').value = String(h.S.frames.length - 1);
+    await h.dispatch('#uw-scrub', 'input');
+    await new Promise(r => setTimeout(r, 0));
+    assert.equal(h.video.currentTime, last.t);
+    assert.equal(h.S.dets, last.dets, 'scrubbing uses boxes from the closest actual sample');
+    await h.jumpToFish(h.S.entities[0]);
+    assert.equal(h.video.currentTime, h.S.entities[0].best.t);
+    assert.equal(h.S.dets[h.S.selected], h.S.entities[0].best.box);
+    cases.push({ id: 'B07_seek_restores_matching_frame', pass: true, observed: { videoTime: h.video.currentTime, displayTime: h.S.currentFrameTime, detTimes: h.S.dets.map(d => d._t) } });
   }
   // Direct fixed-camera model: grams and experimental status (not silently complete)
   {
@@ -213,10 +225,15 @@ function harness({ classifierLoaded = true, ensureClassifierResult = true, detFa
   {
     const h = harness();
     const a = h.planFrameTimes(15), b = h.planFrameTimes(30), c = h.planFrameTimes(60);
+    const brief = h.planFrameTimes(0.05), long = h.planFrameTimes(600);
     assert(a.times.length <= 240 && b.times.length > 12 && c.times.length > b.times.length,
       'longer videos must be sampled more densely');
     assert(b.times.every(t => t > 0 && t < 30), 'sample times stay inside the clip');
-    cases.push({ id: 'B08_time_based_frame_scheduler', pass: true, observed: { s15: a.times.length, s30: b.times.length, s60: c.times.length, policy: a.policy } });
+    assert.equal(brief.times.length, 2);
+    assert(brief.times.every(t => t > 0 && t < 0.05));
+    assert.equal(long.times.length, 240);
+    assert(long.times[0] < 2 && long.times.at(-1) > 598);
+    cases.push({ id: 'B08_time_based_frame_scheduler', pass: true, observed: { s15: a.times.length, s30: b.times.length, s60: c.times.length, brief: brief.times, longEnd: long.times.at(-1), policy: a.policy } });
   }
   // R5 B09: a registered fixed-camera profile yields per-entity weight without mm scale
   {
@@ -297,15 +314,16 @@ function harness({ classifierLoaded = true, ensureClassifierResult = true, detFa
     h.recomputeSummary(); h.renderSelected();
     const sp = h.speciesFor(d);
     const out = h.exportPayload();
-    const status = h.speciesStatusFor([d], 'FishVIS 目标域头');
+    const status = h.speciesStatusFor([d], 'The FishVIS model');
     const detail = h.get('#uw-entity').innerHTML;
     const expEnt = out.entities[0];
     assert.equal(sp.name, 'Gadus morhua', 'FishVIS accepted result must win over a rejected general result');
     assert.equal(sp.accepted, true);
     assert.equal(expEnt.speciesDecision.accepted, true, 'export must use the same decision');
     assert.equal(out.summary.acceptedSpecies, 1);
-    assert.match(status, /1\/1 自动接受/, 'status bar must count the accepted FishVIS entity');
-    assert.match(detail, /fishvis_head/, 'detail panel must name the FishVIS source');
+    assert.match(status, /accepted 1 of 1/, 'status bar must count the accepted FishVIS entity');
+    assert.equal(expEnt.speciesDecision.source, 'fishvis_head', 'export must preserve the FishVIS source');
+    assert.match(detail, /Gadus morhua.*Accepted model suggestion/, 'detail panel must show the accepted FishVIS species');
     cases.push({ id: 'P1A_unified_species_decision_fishvis_wins', pass: true, observed: { status, source: sp.decision.source, exportAccepted: expEnt.speciesDecision.accepted } });
   }
   // ---------------------------------------------------------------------
@@ -428,14 +446,16 @@ function harness({ classifierLoaded = true, ensureClassifierResult = true, detFa
   }
   {
     const h = harness();
-    await h.analyzeVideo(1.0, 2.0);
+    h.video.currentTime = 1.5;
+    await h.dispatch('#uw-detect', 'click');
     const e = h.S.entities[0].result;
-    assert(h.S.run.timeOffsetSec === 1);
-    assert(e.evidence.timeOffsetSec === 1);
-    assert(e.evidence.bestFrameTime >= 1, 'evidence time keeps the source-video offset');
-    assert(h.S.run.analysisComplete === false, 'a sub-range is not a complete-batch analysis');
-    assert.equal(h.S.summary.completeTotalG, null);
-    cases.push({ id: 'P1E_time_offset_and_analysis_range', pass: true, observed: { offset: e.evidence.timeOffsetSec, complete: h.S.run.analysisComplete } });
+    assert.equal(h.S.run.timeOffsetSec, 0);
+    assert.equal(e.evidence.timeOffsetSec, 0);
+    assert(h.S.run.analysisComplete, 'Analyze from mid-video covers the whole batch');
+    assert.equal(h.S.run.rangeSec[0], 0);
+    assert.equal(h.S.run.rangeSec[1], 2);
+    assert(h.S.frames[0].t < 0.25 && h.S.frames.at(-1).t > 1.75);
+    cases.push({ id: 'P1E_analyze_from_mid_video_covers_whole_clip', pass: true, observed: { offset: e.evidence.timeOffsetSec, complete: h.S.run.analysisComplete } });
   }
   // ---------------------------------------------------------------------
   // Phase 1 checks: model / class / support matrix versions (F)
@@ -468,7 +488,7 @@ function harness({ classifierLoaded = true, ensureClassifierResult = true, detFa
   }
 
   const out = { commit: 'working-tree', cases, allPassed: cases.every(c => c.pass) };
-  const outPath = path.join(__dirname, 'upload-regressions-results.json');
+  const outPath = process.env.FISHLEDGER_UPLOAD_REGRESSIONS_OUT || path.join(__dirname, 'upload-regressions-results.json');
   fs.writeFileSync(outPath, JSON.stringify(out, null, 2));
   console.log(JSON.stringify({ allPassed: out.allPassed, cases: out.cases.map(c => c.id) }, null, 2));
 })().catch(e => { console.error(e); process.exitCode = 1; });

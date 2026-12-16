@@ -388,6 +388,16 @@
   }
 
   let modelsPromise = null;
+  let boxDetectorPromise = null;
+  function ensureBoxDetector() {
+    if (detSession) return Promise.resolve(detSession);
+    if (!boxDetectorPromise) {
+      boxDetectorPromise = loadOnnx("models/fishial-det-fp16.onnx", "Fishial detector")
+        .then(session => { detSession = session; return session; })
+        .finally(() => { boxDetectorPromise = null; });
+    }
+    return boxDetectorPromise;
+  }
   // 模型只在进入「上传视频」页时加载，避免首页播放时被 45MB 推理模型阻塞主线程
   function ensureModels() {
     if (!modelsPromise) modelsPromise = loadModel();
@@ -399,7 +409,7 @@
   async function loadModel() {
     try {
       status.textContent = "加载 Fishial 检测模型（约 19MB）…";
-      detSession = await loadOnnx("models/fishial-det-fp16.onnx", "Fishial 检测");
+      await ensureBoxDetector();
       status.textContent = "加载 Fishial 分割模型（约 26MB）…";
       segSession = await loadOnnx("models/fishial-seg-fp16.onnx", "Fishial 分割");
       status.textContent = "模型预热中…";
@@ -2146,7 +2156,7 @@
   }
 
   // 供演示页“用实时算法重跑”调用
-  window.FishCore = { ensureModels, ensureClassifier, classifyCrop, classifyLogits, classifyDet, speciesDecision, pipelineStatus, setTiled, setDetectorMode, ensureFishvisDetector, qualityChecksFor, resetCalibration, detectOnCanvas, detectBoxesOnCanvas, segmentFishial, findAruco, homographyFromRect, measure, LWR, applyHomography, solveHomography, fitRuler, traceContour, fishGeometry, shapeMetrics, detLengthMm, scaleErrorFrac };
+  window.FishCore = { ensureModels, ensureBoxDetector, ensureClassifier, classifyCrop, classifyLogits, classifyDet, speciesDecision, pipelineStatus, setTiled, setDetectorMode, ensureFishvisDetector, qualityChecksFor, resetCalibration, detectOnCanvas, detectBoxesOnCanvas, segmentFishial, findAruco, homographyFromRect, measure, LWR, applyHomography, solveHomography, fitRuler, traceContour, fishGeometry, shapeMetrics, detLengthMm, scaleErrorFrac };
   window.FishUpload = {
     async loadFromUrl(url, name) {
       status.textContent = "正在载入演示视频…";

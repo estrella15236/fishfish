@@ -87,11 +87,11 @@ async function ready(page) {
     await p2.setInputFiles("#uw-file", path.join(root, "assets/demo-videos/fishvis-b02-840-10s.mp4"));
     await p2.waitForFunction(() => window.FishUploadWorkbench.state().capture?.matched, null, { timeout: 60000 });
     await p2.route("**/*.onnx*", r => { failed.push(new URL(r.request().url()).pathname); return r.fulfill({ status: 503, body: "offline preflight" }); });
-    await p2.click("#uw-analyze");
-    await p2.waitForFunction(() => !window.FishUploadWorkbench.state().busy && /失败|错误|不可|异常/.test(document.querySelector("#uw-status").textContent), null, { timeout: 60000 });
+    await p2.click("#uw-detect");
+    await p2.waitForFunction(() => !window.FishUploadWorkbench.state().busy && /detector could not load|analysis failed/i.test(document.querySelector("#uw-status").textContent), null, { timeout: 60000 });
     const fault = await p2.evaluate(() => ({ status: document.querySelector("#uw-status").textContent, entities: window.FishUploadWorkbench.state().entities.length, hasReturn: !!document.querySelector('a[href="index.html#fdwe"]') }));
     check("U03_onnx_503_reason", { failed: true, entities: 0, hasReturn: true }, { failed: failed.length > 0, entities: fault.entities, hasReturn: fault.hasReturn },
-      failed.length > 0 && fault.entities === 0 && fault.hasReturn && /失败|错误|不可|异常/.test(fault.status));
+      failed.length > 0 && fault.entities === 0 && fault.hasReturn && /detector could not load|analysis failed/i.test(fault.status));
     await p2.click('a[href="index.html#fdwe"]');
     await p2.waitForFunction(() => window.__fishledger && window.__fishledger.state.scenes.fdwe.snapshot, null, { timeout: 60000 });
     const back = await p2.evaluate(() => ({ policy: window.__fishledger.state.scenes.fdwe.snapshot.policy.id, refs: window.__fishledger.state.scenes.fdwe.sample.references.length }));
@@ -153,8 +153,9 @@ async function ready(page) {
   } finally {
     const passed = results.filter(r => r.pass).length, total = results.length;
     const report = { schemaVersion: "fishledger-upload-errors-v2", target: base, checks: results, passed, total, allPassed: passed === total, errors };
-    fs.mkdirSync(path.join(root, "validation/fishledger/v2"), { recursive: true });
-    fs.writeFileSync(path.join(root, "validation/fishledger/v2/upload-errors.json"), JSON.stringify(report, null, 2));
+    const outputPath = process.env.FISHLEDGER_UPLOAD_ERRORS_OUT || path.join(root, "validation/fishledger/v2/upload-errors.json");
+    fs.mkdirSync(path.dirname(outputPath), { recursive: true });
+    fs.writeFileSync(outputPath, JSON.stringify(report, null, 2));
     console.log(JSON.stringify({ passed, total, allPassed: report.allPassed }, null, 1));
     await browser.close();
     server.close();
