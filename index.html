@@ -123,21 +123,6 @@ input[type=range]{accent-color:#0f172a;height:14px;min-width:60px}
 .vwrap video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
 .vwrap canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 
-.legend{
-  flex:0 0 28px;height:28px;display:flex;align-items:center;gap:14px;
-  padding:0 10px;border-top:1px solid var(--line);background:#fff;
-  font-size:.8125rem;color:var(--muted);white-space:nowrap;overflow:hidden;
-}
-.legendItem{display:inline-flex;align-items:center;gap:5px}
-.legendSwatch{width:18px;height:0;border-top:2px solid;display:inline-block}
-.legendSwatch.solidGreen{border-color:var(--green)}
-.legendSwatch.solidBlue{border-color:var(--blue)}
-.legendSwatch.dashRed{border-top-style:dashed;border-color:var(--red)}
-.legendSwatch.solidGray{border-color:var(--gray)}
-.legendSwatch.fvAvailable{border-color:#86e09e}
-.legendSwatch.fvWithheld{border-color:#ff7979;border-top-style:dashed}
-.legendSwatch.fvDetected{border-color:#72c9f4}
-.legendSwatch.gTrackColor{border-color:#f59e0b}
 
 .errorOverlay{position:absolute;left:12px;right:12px;bottom:12px;z-index:4;display:none}
 .errorOverlay.show{display:block}
@@ -336,7 +321,7 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
 .toast.ok{background:#0f172a;color:#e2e8f0}
 .toast.bad{background:#7f1d1d;color:#fee2e2}
 </style>
-<link rel="stylesheet" href="./fishledger-workspace.css?v=chi6" />
+<link rel="stylesheet" href="./fishledger-workspace.css?v=chi7" />
 </head>
 <body data-task="fishvis">
 <header class="topbar">
@@ -386,7 +371,7 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
       <div class="toolSet on" id="tools-fishvis">
         <button class="miniBtn playBtn" id="fvPlay" aria-label="Play or pause video">▶</button>
         <input type="range" id="fvTimeRange" min="0" max="0" step="0.01" value="0" aria-label="FishVIS timeline" />
-        <select class="sampleSelect" id="fvSpeed" aria-label="Measurement video speed"><option value="0.5">½×</option><option value="1" selected>1×</option><option value="1.5">1½×</option><option value="2">2×</option></select>
+        <select class="sampleSelect" id="fvSpeed" aria-label="Measurement video speed"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="3">3×</option></select>
       </div>
       <div class="toolSet" id="tools-griidc">
         <button class="miniBtn playBtn" id="gPlay" aria-label="Play or pause count video">▶</button>
@@ -394,7 +379,7 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
         <input type="range" id="gFrameRange" min="0" max="14" step="1" value="0" aria-label="GRIIDC frame timeline" />
         <button class="miniBtn" id="gNext" aria-label="Next frame">›</button>
         <span class="toolLabel mono" id="gFrameLabel">Frame 0</span>
-        <select class="sampleSelect" id="gSpeed" aria-label="Count video speed"><option value="0.5">½×</option><option value="1" selected>1×</option><option value="1.5">1½×</option><option value="2">2×</option></select>
+        <select class="sampleSelect" id="gSpeed" aria-label="Count video speed"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="3">3×</option></select>
       </div>
     </div>
 
@@ -424,8 +409,8 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
         <button class="miniBtn" id="fvJumpFrame" type="button">Next fish</button>
       </div>
       <div class="chartButtons" id="fvVideoLayers" role="group" aria-label="Video view">
-        <button class="miniBtn" data-layer="evidence" type="button">Show all boxes</button>
-        <button class="miniBtn" data-layer="original" type="button">Hide boxes</button>
+        <button class="miniBtn on" data-layer="evidence" type="button" aria-pressed="true">Show all boxes</button>
+        <button class="miniBtn" data-layer="original" type="button" aria-pressed="false">Hide boxes</button>
       </div>
     </div>
 
@@ -498,8 +483,8 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
 
       <div class="ctrlView on" id="ctrl-fishvis">
         <div class="guideCard">
-          <div class="guideHeader"><strong>Three-minute challenge</strong><button class="miniBtn" id="fvGuideStart">Start challenge</button></div>
-          <p id="fvGuidePrompt">What would make this fish’s estimate unusable?</p>
+          <div class="guideHeader"><strong>Optional, three-minute challenge</strong><button class="miniBtn" id="fvGuideStart">Start challenge</button></div>
+          <p id="fvGuidePrompt" aria-live="polite">What would make this fish’s estimate unusable?</p>
           <div class="guideNav" id="fvGuideNav" hidden>
             <button class="miniBtn" id="fvGuideBack">Back</button>
             <span id="fvGuideProgress"></span>
@@ -524,6 +509,7 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
         <div class="cascadeCard">
           <div class="cardTitle">Current outputs</div>
           <div class="cascade" id="fvCascade"></div>
+          <p class="hint"><a id="fvCompareReference" href="#fdwe">Compare estimates with scale readings</a> using fish photos from FDWE.</p>
         </div>
         <div class="chartPanel" id="workChart">
           <div class="chartHeading"><h3 id="chartTitle">Length–weight relationship</h3><span id="chartSummary"></span></div>
@@ -629,7 +615,7 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
 <script src="fishledger-contracts.js"></script>
 <script src="fishledger-ledger.js"></script>
 <script src="prediction-interval.js"></script>
-<script src="fishledger-charts.js?v=chi6"></script>
-<script src="fishledger-app.js?v=chi6"></script>
+<script src="fishledger-charts.js?v=chi7"></script>
+<script src="fishledger-app.js?v=chi7"></script>
 </body>
 </html>

@@ -301,58 +301,84 @@
     }
     return `<svg id="fishvisPlot" viewBox="0 0 320 182" aria-label="Length–weight curve with supported lengths shaded">${band + raw + baseline + other + mark}</svg>`;
   }
-  function countScatter(frames, frame, start, end, track, { low, median, high }, { upload = false, photo = false, duration = 0 } = {}) {
-    const video = upload && duration > 0;
-    const bottom = video ? 139 : B, height = video ? 178 : H;
-    const showSummary = !upload || frames.length > 1;
-    const right = showSummary ? 546 : R, summaryX = 583;
-    const first = frames[0].demoTimeS, last = frames.at(-1).demoTimeS;
+  function countWindowMarks(frames, duration, windows, x, y) {
+    const width = duration / windows;
+    const bins = Array.from({ length: windows }, () => []);
+    for (const frame of frames) {
+      const index = Math.min(windows - 1, Math.max(0, Math.floor(frame.demoTimeS / width)));
+      bins[index].push(frame);
+    }
+    let path = "", previous = false;
+    const marks = bins.map((bin, index) => {
+      if (!bin.length) {
+        previous = false;
+        return "";
+      }
+      const values = bin.map(frame => frame.count);
+      const low = Math.min(...values), high = Math.max(...values);
+      const mean = values.reduce((sum, count) => sum + count, 0) / values.length;
+      const first = bin[0].demoTimeS, last = bin.at(-1).demoTimeS;
+      const cx = x((first + last) / 2), cy = y(mean);
+      path += `${previous ? "L" : "M"}${cx},${cy} `;
+      previous = true;
+      const whisker = low === high ? "" : [
+        line(cx, y(high), cx, y(low)),
+        line(cx - 5, y(high), cx + 5, y(high)),
+        line(cx - 5, y(low), cx + 5, y(low))
+      ].join("");
+      const rangeStart = +(index * width).toFixed(3);
+      const rangeEnd = +((index + 1) * width).toFixed(3);
+      const label = `${rangeStart} to ${rangeEnd} second window, ${values.length} sampled ${values.length === 1 ? "frame" : "frames"} included, mean ${+mean.toFixed(2)}, observed minimum ${low}, observed maximum ${high} detections`;
+      return `<g data-count-bin="${index}" data-count-samples="${values.length}" data-count-mean="${mean}" data-count-min="${low}" data-count-max="${high}" role="img" aria-label="${esc(label)}">
+        <g class="countRangeStem">${whisker}</g>
+        <circle class="countMeanMark" cx="${cx}" cy="${cy}" r="6.7"/>
+        ${title(label)}</g>`;
+    }).join("");
+    return `<path class="countMeanLine" d="${path}" aria-hidden="true"/>${marks}`;
+  }
+  function countScatterLegend(track) {
+    return `<span><i class="chartEstimate" aria-hidden="true">●</i>Sampled frame</span>
+      <span><i class="chartMeasured" aria-hidden="true">─</i>Window mean</span>
+      <span><i class="chartMeasured" aria-hidden="true">↕</i>Window minimum and maximum</span>
+      ${track == null ? "" : `<span><i class="chartWarning" aria-hidden="true">●</i>Track #${track} recorded</span><span>○ Track not recorded</span>`}`;
+  }
+  function countScatter(frames, frame, start, end, track, { upload = false, duration, windows }) {
+    const bottom = upload ? 139 : B, height = upload ? 178 : H;
     const largest = Math.max(...frames.map(f => f.count));
     const step = Math.max(1, Math.ceil(largest / 25)) * 5;
     const max = Math.max(step, Math.ceil(largest / step) * step);
-    const x = scale(video ? 0 : first - .65, video ? duration : last + .65, L, right), y = scale(0, max, bottom, T);
+    const x = scale(upload ? 0 : -0.5, duration, L, R), y = scale(0, max, bottom, T);
     const yTicks = Array.from({ length: max / step + 1 }, (_, i) => i * step);
-    const xTicks = video ? Array.from({length:5}, (_, i) => +((duration * i / 4).toPrecision(4)))
-      : frames.filter((_, i) => !photo && i % 2 === 0).map(f => f.demoTimeS);
-    const windowStart = video ? L : x(frames[start].demoTimeS - .5);
-    const windowEnd = video ? right : x(frames[end].demoTimeS + .5);
-    const band = `<rect data-count-window x="${windowStart}" y="${T}" width="${windowEnd - windowStart}" height="${bottom - T}" fill="var(--accent-light)"/>`;
-    const raw = axes(x, y, xTicks, yTicks, photo ? "Analyzed photo" : "Time in clip (s)", "Detections", right, bottom, height);
-    const centerY = y(median);
-    const bound = (stat, value) => `<circle data-count-stat="${stat}" data-value="${value}" cx="${summaryX}" cy="${y(value)}" r="5.5" class="countBound"/>`;
-    const rangeLabel = `${video ? "Whole video" : "Selected time range"}. Lowest ${low}, median ${median}, highest ${high} detections per sample.`;
-    const summary = `<g role="img" aria-label="${rangeLabel}">${title(rangeLabel)}
-      ${line(right + 9, T, right + 9, bottom, 'class="chartGrid"')}
-      ${line(summaryX, y(high), summaryX, y(low), 'class="countRangeStem"')}
-      ${bound("highest", high)}${bound("lowest", low)}
-      <path data-count-stat="median" data-value="${median}" class="countMedian" d="M${summaryX} ${centerY - 4.5} l4.5 4.5 -4.5 4.5 -4.5 -4.5 z"/>
-      ${video ? "" : text(summaryX, bottom + 16, "Range", 'text-anchor="middle"')}</g>`;
+    const xTicks = upload ? Array.from({ length: 5 }, (_, i) => +((duration * i / 4).toPrecision(4)))
+      : frames.filter((_, i) => i % 2 === 0).map(f => f.demoTimeS);
+    const windowStart = x(frames[start].demoTimeS - .5), windowEnd = x(frames[end].demoTimeS + .5);
+    const band = upload ? "" : `<rect data-count-window x="${windowStart}" y="${T}" width="${windowEnd - windowStart}" height="${bottom - T}" fill="var(--accent-light)"/>`;
+    const raw = axes(x, y, xTicks, yTicks, "Time in clip (s)", "Detections", R, bottom, height);
+    const summaries = countWindowMarks(frames.slice(start, end + 1), duration, windows, x, y);
     const current = x(frames[frame].demoTimeS);
-    const cursor = line(current, T, current, bottom, `class="chartReference"${video ? ` data-count-playhead="${right}"` : ""}`);
+    const cursor = line(current, T, current, bottom, `class="chartReference"${upload ? ` data-count-playhead="${R}"` : ""}`);
     const trackPresence = track == null ? null : frames.map(f => f.trackIds.includes(track));
     const trackY = H + 9;
     const points = frames.map((f, i) => {
-      const sampleTime = video ? +f.demoTimeS.toFixed(3) : f.demoTimeS;
+      const sampleTime = +f.demoTimeS.toFixed(3);
       const label = `${sampleTime} seconds, ${f.count} detections${trackPresence ? `, track ${track} ${trackPresence[i] ? "recorded" : "missing from this sample"}` : ""}`;
       const cx = x(f.demoTimeS), cy = y(f.count);
       const selected = i === frame;
       const color = selected ? "var(--accent)" : i >= start && i <= end ? "var(--chart-estimate)" : "var(--chart-neutral)";
       const strip = !trackPresence ? "" : `<circle data-track-present="${trackPresence[i]}" cx="${cx}" cy="${trackY}" r="${trackPresence[i] ? 4.5 : 3.5}" fill="${trackPresence[i] ? "var(--chart-warning)" : "var(--card)"}" stroke="${trackPresence[i] ? "var(--chart-warning)" : "var(--chart-neutral)"}"${selected ? ' stroke-width="2.5"' : ""}/>`;
-      const attrs = photo ? `role="img" aria-label="${esc(`Analyzed photo, ${f.count} detections`)}"` : `${pointAttrs("frame", i, label)} aria-pressed="${selected}"`;
-      const leftHit = Math.max(cx - 11, i > 0 ? (cx + x(frames[i - 1].demoTimeS)) / 2 : L);
-      const rightHit = Math.min(cx + 11, i < frames.length - 1 ? (cx + x(frames[i + 1].demoTimeS)) / 2 : right);
-      const hit = video
-        ? `<rect class="countHit" x="${leftHit}" y="${cy - 12}" width="${rightHit - leftHit}" height="24" fill="transparent"/>`
-        : `<circle class="countHit" cx="${cx}" cy="${cy}" r="10" fill="transparent"/>`;
-      return `<g ${attrs}>
+      const leftHit = Math.max(cx - 18, i > 0 ? (cx + x(frames[i - 1].demoTimeS)) / 2 : cx - 18);
+      const rightHit = Math.min(cx + 18, i < frames.length - 1 ? (cx + x(frames[i + 1].demoTimeS)) / 2 : cx + 18);
+      const hit = `<rect class="countHit" x="${leftHit}" y="${cy - 15}" width="${rightHit - leftHit}" height="30" fill="transparent"/>`;
+      return `<g ${pointAttrs("frame", i, label)} aria-pressed="${selected}">
         ${hit}
-        <circle data-count-observation="${f.count}" cx="${cx}" cy="${cy}" r="${selected ? 7 : 4.5}" fill="${color}" stroke="var(--card)" stroke-width="1.5"${video ? ' pointer-events="none"' : ""}/>
+        <circle data-count-observation="${f.count}" cx="${cx}" cy="${cy}" r="${selected ? 6 : 3.5}" fill="${color}" stroke="var(--card)" stroke-width="1.2" pointer-events="none"/>
         ${trackPresence ? `<rect x="${cx - 14}" y="${trackY - 10}" width="28" height="20" fill="transparent"/>${strip}` : ""}
         ${title(label)}</g>`;
     }).join("");
-    const stripLine = trackPresence ? line(L, trackY, right, trackY, 'class="chartGrid"') : "";
-    const label = `Sampled detection counts and selected range summary.${trackPresence ? ` The lower row shows presence of track ${track}.` : ""} Select a dot to jump to that second.`;
-    return `<svg id="countPlot" viewBox="0 0 ${W} ${trackPresence ? height + 21 : height}" aria-label="${esc(upload ? "Fish detections across the video" : label)}"${video ? ` data-count-duration="${duration}" data-count-nearest="0" data-count-pressed="0"` : ""}>${(showSummary ? band + raw + cursor + summary : raw + (video ? cursor : "")) + stripLine + points}</svg>`;
+    const stripLine = trackPresence ? line(L, trackY, R, trackY, 'class="chartGrid"') : "";
+    const label = `Sampled detections by time, with window means and observed ranges.${trackPresence ? ` The lower row shows presence of track ${track}.` : ""}`;
+    return `<svg id="countPlot" viewBox="0 0 ${W} ${trackPresence ? height + 21 : height}" aria-label="${esc(label)}"
+      aria-describedby="${upload ? "uw-tl-help" : "countPlotHint"}"${upload ? ` data-count-duration="${duration}" data-count-nearest="${frame}" data-count-pressed="${frame}"` : ""}>${band + raw + cursor + summaries + stripLine + points}</svg>`;
   }
 
   function syncCountScatter(container, time, index, selected) {
@@ -364,10 +390,12 @@
     cursor.setAttribute("x1", position);
     cursor.setAttribute("x2", position);
     if (String(index) !== countNearest) {
-      svg.querySelector(`[data-chart-id="${countNearest}"] circle`).setAttribute("r", 4.5);
-      svg.querySelector(`[data-chart-id="${countNearest}"] circle`).setAttribute("fill", "var(--chart-estimate)");
-      svg.querySelector(`[data-chart-id="${index}"] circle`).setAttribute("r", 7);
-      svg.querySelector(`[data-chart-id="${index}"] circle`).setAttribute("fill", "var(--accent)");
+      const previous = svg.querySelector(`[data-chart-id="${countNearest}"] [data-count-observation]`);
+      const current = svg.querySelector(`[data-chart-id="${index}"] [data-count-observation]`);
+      previous.setAttribute("r", 3.5);
+      previous.setAttribute("fill", "var(--chart-estimate)");
+      current.setAttribute("r", 6);
+      current.setAttribute("fill", "var(--accent)");
       svg.dataset.countNearest = index;
     }
     const pressed = selected ? String(index) : "";
@@ -392,5 +420,5 @@
     return `<svg class="gatePlot" viewBox="0 0 246 133" aria-label="Quality versus coverage plot">
       ${grid}${text(36, 10, "K/A")}${text(130, 128, "K/N", 'text-anchor="middle"')}${dots}</svg>`;
   }
-  window.FishLedgerCharts = { weightPairs, weightScatterLegend, mountWeightScatter, lengthWeight, countScatter, syncCountScatter, qualityTradeoff };
+  window.FishLedgerCharts = { weightPairs, weightScatterLegend, mountWeightScatter, lengthWeight, countScatter, countScatterLegend, syncCountScatter, qualityTradeoff };
 })();

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="data:," />
   <title>FishLedger · Upload analysis workbench</title>
-  <link rel="stylesheet" href="./fishledger-workspace.css?v=chi6" />
+  <link rel="stylesheet" href="./fishledger-workspace.css?v=chi7" />
   <style>
     .uploadPage { --deep:var(--dark); --edge:var(--line2); --accent-dark:var(--on-accent); --measured:var(--chart-measured); --warning:var(--chart-warning); --danger:#ed9b91; }
     * { box-sizing: border-box; }
@@ -64,8 +64,6 @@
     .fishResultPlot .plotInterval { position:absolute;top:5px;height:2px;background:var(--chart-warning); }
     .fishResultPlot .plotDot { position:absolute;top:2px;width:8px;height:8px;border-radius:50%;transform:translateX(-50%);background:var(--chart-estimate); }
     .fishResultPlot .plotValue { font-variant-numeric:tabular-nums; }
-    .extraSettings summary,.inspectionDetails summary { cursor:pointer;color:var(--ink);font-weight:600; }
-    .extraSettings[open] > summary,.inspectionDetails[open] > summary { margin-bottom:9px;color:var(--accent); }
     .workbenchStatus { margin:0;min-height:33px;padding:6px 12px;border-top:1px solid var(--line);color:var(--accent);font-size:.8125rem;overflow-wrap:anywhere; }
     .workbenchStatus:empty { display:none; }
     .exampleReturn { display:inline-flex;min-height:36px;align-items:center;margin-top:2px; }
@@ -105,15 +103,14 @@
     #uw-timeline .chartText { font-size:clamp(13px,1.38vw,19px); }
     #uw-timeline .chartPoint { cursor:pointer; }
     #uw-timeline .chartPoint:focus-visible circle[data-count-observation] { stroke:var(--ink);stroke-width:3px; }
-    #uw-tl-badge { padding:0;border:0;background:none;color:var(--accent); }
-    .countCard:has(#uw-timeline-panel[hidden]) #uw-tl-badge { display:none; }
     #uw-tl-help { margin-top:3px; }
     .sampleNavigation { display:flex;flex-wrap:wrap;gap:5px; }
     .sampleNavigation button { min-height:34px; }
     .summaryHeading .panelTitle { margin:0; }
     .summaryBody { font-size:.8125rem; }
     .summaryBody p { margin:5px 0 0;color:var(--muted); }
-    .tableScroll { max-width:100%;max-height:176px;overflow:auto; }
+    .fishPicker { margin-top:8px; }
+    .qualityIssues { display:grid;gap:8px;margin:6px 0 0;padding-left:18px; }
     .badge { display:inline-flex;align-items:center;padding:3px 7px;border:1px solid var(--edge);border-radius:3px;background:var(--panel);color:var(--muted);font-size:.8125rem; }
     .stateText { margin:7px 0 0;font-size:.8125rem;color:var(--muted); }
     #uw-title,#uw-file-badge { overflow-wrap:anywhere;min-width:0; }
@@ -127,10 +124,6 @@
     .summaryBody .rounded-full { width:7px;height:7px;flex:none;margin-top:6px;border-radius:50%;background:var(--measured); }
     .summaryBody .bg-amber-500 { background:var(--warning); }
     .summaryBody .bg-rose-500 { background:var(--danger); }
-    .tableScroll table { width:100%;border-collapse:collapse;white-space:nowrap;font-size:.8125rem; }
-    .tableScroll :is(th,td) { padding:6px 5px;border-bottom:1px solid var(--line);text-align:left; }
-    .tableScroll tr[data-i] { cursor:pointer; }
-    .tableScroll tr[data-i]:hover,.tableScroll tr[data-selected="true"] { background:var(--accent-light); }
     :is(.summaryHeading,.inspectionDetails) > span { display:inline-flex;padding:3px 7px;border:1px solid var(--edge);border-radius:3px;background:var(--panel);color:var(--muted);font-size:.8125rem; }
     :is(.summaryHeading,.inspectionDetails) > .text-emerald-700 { color:var(--measured); }
     :is(.summaryHeading,.inspectionDetails) > .text-amber-700 { color:var(--warning); }
@@ -227,13 +220,23 @@
       <p id="uw-file-badge" class="hidden stateText"></p>
     </section>
 
-    <details class="extraSettings">
-      <summary>Analysis settings</summary>
+    <section aria-labelledby="uw-settings-title">
+      <h2 class="panelTitle" id="uw-settings-title">Analysis settings</h2>
       <section class="inputSection">
-        <h3>Scale for length and weight</h3>
-        <label for="uw-scale-mode" class="fieldLabel">How do you know the size?</label>
-        <select id="uw-scale-mode" class="fieldControl">
-          <option value="none">No manual scale</option>
+        <label for="uw-domain" class="fieldLabel"><strong>Camera setup</strong></label>
+        <select id="uw-domain" class="fieldControl" aria-describedby="uw-domain-info">
+          <option value="general">General camera</option>
+          <option value="fdwe">Fixed conveyor · FDWE dataset</option>
+          <option value="fishvis">Overhead conveyor · FishVIS dataset</option>
+          <option value="rockfish">Overhead bucket · black and yellowtail rockfish</option>
+        </select>
+        <p id="uw-domain-info" class="helpText">Use this for ordinary footage. Add a known scale to measure length.</p>
+      </section>
+
+      <section class="inputSection">
+        <label for="uw-scale-mode" class="fieldLabel"><strong>Measurement scale</strong></label>
+        <select id="uw-scale-mode" class="fieldControl" aria-describedby="uw-scale-info">
+          <option value="none">No added scale</option>
           <option value="aruco">Printed square marker (ArUco)</option>
           <option value="manual">Two points with a known distance</option>
         </select>
@@ -247,32 +250,22 @@
           <button id="uw-manual-start" type="button" class="miniButton fieldLabel">Select two points in the image</button>
           <p id="uw-manual-info" class="helpText">Use endpoints in the same plane.</p>
         </div>
-        <p id="uw-scale-info" class="helpText">Counting works without a scale. To measure in centimetres, use a known distance in the same plane as the fish.</p>
+        <p id="uw-scale-info" class="helpText">Counting works without a scale. Add a known distance to measure in centimetres.</p>
       </section>
 
       <section class="inputSection">
-        <h3>Species and camera setup</h3>
-        <label for="uw-species" class="fieldLabel">Confirm the selected fish’s species</label>
-        <select id="uw-species" class="fieldControl">
-          <option value="">Let the model suggest species</option>
+        <label for="uw-species" class="fieldLabel"><strong>Species for the selected fish</strong></label>
+        <select id="uw-species" class="fieldControl" aria-describedby="uw-species-status" disabled>
+          <option value="">Use the model’s suggestion</option>
         </select>
-        <p class="helpText">Confirm a label if you know the species. Model scores appear with each suggestion after analysis.</p>
         <p id="uw-species-status" class="helpText">Analyze the file to review species suggestions.</p>
-        <label for="uw-domain" class="fieldLabel">Camera setup</label>
-        <select id="uw-domain" class="fieldControl">
-          <option value="general">Any camera</option>
-          <option value="fdwe">Fixed conveyor · FDWE dataset</option>
-          <option value="fishvis">Overhead conveyor · FishVIS dataset</option>
-          <option value="rockfish">Overhead bucket · black and yellowtail rockfish</option>
-        </select>
-        <p id="uw-domain-info" class="helpText">Choose a fixed setup only for footage from the matching camera.</p>
       </section>
 
       <section class="inputSection">
         <h3>Small fish detection</h3>
         <label class="micro"><input id="uw-tiled" type="checkbox" /> Search in nine smaller image areas. This takes longer.</label>
       </section>
-    </details>
+    </section>
     <a class="exampleReturn" id="uw-return" href="index.html#fdwe" hidden>Return to Estimate weight</a>
   </aside>
 
@@ -291,21 +284,27 @@
         <button id="uw-play" type="button" class="miniButton" aria-label="Play or pause video" disabled>▶</button>
         <input id="uw-scrub" type="range" min="0" max="1000" value="0" aria-label="Video timeline" disabled />
         <span id="uw-time" class="timeReadout micro">0.00 s</span>
+        <select class="sampleSelect" id="uw-speed" aria-label="Upload video speed" disabled><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="3">3×</option></select>
+      </div>
+      <div class="legend" id="uw-legend" aria-label="Box colors" hidden>
+        <span class="legendItem" id="uw-overlay-available"><i class="legendSwatch overlayAvailable"></i>Weight estimate available</span>
+        <span class="legendItem" id="uw-overlay-withheld"><i class="legendSwatch overlayWithheld"></i>Weight estimate withheld</span>
+        <span class="legendItem"><i class="legendSwatch overlayDetected"></i>Detection only</span>
       </div>
       <p id="uw-status" class="workbenchStatus" role="status"></p>
     </div>
     <section class="countCard" aria-labelledby="uw-count-title">
       <div class="countHeading">
         <h2 id="uw-count-title">Fish detections</h2>
-        <span id="uw-tl-badge" class="badge"></span>
         <div class="sampleNavigation" id="uw-time-controls" aria-label="Sample navigation" role="group" hidden>
           <button type="button" class="miniButton" id="uw-prev-frame" aria-label="Previous sampled frame">Previous</button>
           <button type="button" class="miniButton" id="uw-next-frame" aria-label="Next sampled frame">Next</button>
         </div>
       </div>
-      <p id="uw-result-count">Analyze a video to see detections over time.</p>
+      <p id="uw-result-count">Analyze a photo or video to see fish detections.</p>
       <div id="uw-timeline-panel" hidden>
         <div id="uw-timeline"></div>
+        <div class="chartLegend" id="uw-tl-legend"></div>
         <p class="helpText" id="uw-tl-help"></p>
       </div>
     </section>
@@ -314,23 +313,24 @@
   <aside class="rightPanel" aria-label="Fish measurements and inspection">
     <section class="summaryCard">
       <div class="summaryHeading"><h2 class="panelTitle">Selected fish</h2><span id="uw-entity-badge" class="badge">—</span></div>
+      <div id="uw-entity-table" class="fishPicker" hidden>
+        <label for="uw-fish-picker" class="fieldLabel">Choose a fish to inspect</label>
+        <select id="uw-fish-picker" class="fieldControl"></select>
+      </div>
       <div id="uw-entity" class="summaryBody"><p>Select a fish after analysis.</p></div>
     </section>
     <div class="resultOverview">
       <section><h3>Length</h3><p id="uw-result-length">Select a detected fish. Centimetres require a known scale.</p><div id="uw-length-plot"></div></section>
       <section><h3>Weight estimate</h3><p id="uw-result-weight">Estimates depend on the species and scale or camera setup.</p><div id="uw-weight-plot"></div></section>
     </div>
-    <details class="inspectionDetails">
-      <summary>Quality checks</summary>
-      <span id="uw-gate-badge" class="badge">—</span>
+    <section class="inspectionDetails" aria-labelledby="uw-quality-title">
+      <div class="summaryHeading"><h2 id="uw-quality-title" class="panelTitle">Quality checks</h2><span id="uw-gate-badge" class="badge" hidden></span></div>
       <div id="uw-gate" class="summaryBody"><p>Select a fish to inspect its quality checks.</p></div>
-    </details>
-    <details class="inspectionDetails">
-      <summary>Run summary and detections</summary>
-      <span id="uw-summary-badge" class="badge">—</span>
+    </section>
+    <section class="inspectionDetails" aria-labelledby="uw-summary-title">
+      <div class="summaryHeading"><h2 id="uw-summary-title" class="panelTitle">Run summary</h2><span id="uw-summary-badge" class="badge" hidden></span></div>
       <div id="uw-summary" class="summaryBody"><p>Waiting for analysis.</p></div>
-      <div id="uw-entity-table" class="tableScroll"></div>
-    </details>
+    </section>
     <div class="entityActions">
       <button id="uw-export" type="button" class="miniButton" disabled>Export entity JSON</button>
       <button id="uw-export-csv" type="button" class="miniButton" disabled>Export fish CSV</button>
@@ -376,7 +376,7 @@
 <script src="prediction-interval.js"></script>
 <script src="capture-geometry.js"></script>
 <script src="upload-infer.js?v=chi6"></script>
-<script src="fishledger-charts.js?v=chi6"></script>
-<script src="upload-workbench.js?v=chi6"></script>
+<script src="fishledger-charts.js?v=chi7"></script>
+<script src="upload-workbench.js?v=chi7"></script>
 </body>
 </html>

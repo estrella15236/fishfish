@@ -34,10 +34,13 @@
   const human = value => String(value || "").replace(/_/g, " ");
   const photoNames = new Map();
 
+  const overlayStyle = getComputedStyle(document.documentElement);
   const COLORS = {
-    measured: "#ace0ae", estimated: "#87cdec", revoked: "#f87171", detected: "#9bb0bb"
+    measured: overlayStyle.getPropertyValue("--overlay-measured").trim() || "#ace0ae",
+    available: overlayStyle.getPropertyValue("--overlay-available").trim() || "#86e09e",
+    withheld: overlayStyle.getPropertyValue("--overlay-withheld").trim() || "#ffb15c",
+    detected: overlayStyle.getPropertyValue("--overlay-detected").trim() || "#72c9f4"
   };
-  const FISHVIS_COLORS = { available: "#86e09e", withheld: "#ff7979", detected: "#72c9f4" };
 
   const state = {
     entry: null,
@@ -49,7 +52,7 @@
         gallery: null, dev: null, scores: [], galleryRows: [], candidateRows: new Map(), species: "", level: 0.9, tolerance: 50, brush: null,
         plot: { mode: "group", viewport: null }, weightChart: "scatter", changed: new Set(), onlyChanged: false, reason: "" },
       fishvis: { scale: "on", offset: 0, mode: "precomputed", entities: null, config: null, selected: "21", snapshot: null,
-        loaded: false, error: null, videoReady: false, step: "weight", layer: "original", guide: -1, previous: null, playback: null },
+        loaded: false, error: null, videoReady: false, step: "weight", layer: "evidence", guide: -1, previous: null, playback: null },
       griidc: { frame: 0, start: 0, end: 14, showBoxes: true, highlightTrack: null, scene: null, counts: null, tracks: null,
         mode: "precomputed", snapshot: null, loaded: false, error: null }
     },
@@ -121,10 +124,10 @@
       g.setLineDash(b.dash === undefined ? (style.dash ? [6, 4] : []) : (b.dash ? [6, 4] : []));
       if (b.outline) {
         g.strokeStyle = "#081520";
-        g.lineWidth = 5;
+        g.lineWidth = b.selected ? 7 : 5;
         g.strokeRect(X, Y, W, H);
         g.strokeStyle = b.color;
-        g.lineWidth = 2.5;
+        g.lineWidth = b.selected ? 4 : 2.5;
       }
       if (b.fill) { g.fillStyle = b.fill; g.fillRect(X, Y, W, H); }
       g.strokeRect(X, Y, W, H);
@@ -397,16 +400,16 @@
         const b = displayBox(p.meta.box);
         const idx = String(p.entityId).split(":").pop();
         if (p.status === "accepted") {
-          g.strokeStyle = COLORS.estimated; g.lineWidth = p.id === s.selected ? lw * 2 : lw; g.setLineDash([]);
+          g.strokeStyle = COLORS.available; g.lineWidth = p.id === s.selected ? lw * 2 : lw; g.setLineDash([]);
           g.strokeRect(b[0], b[1], b[2] - b[0], b[3] - b[1]);
-          label(`#${idx} ${num(p.effectiveValue, 0)}g`, b[0], b[1], "rgba(37,99,235,.94)");
+          label(`#${idx} ${num(p.effectiveValue, 0)}g`, b[0], b[1], "rgba(21,128,61,.94)");
         } else {
-          g.strokeStyle = COLORS.revoked; g.lineWidth = p.id === s.selected ? lw * 2 : lw; g.setLineDash([6 * k, 4 * k]);
-          g.fillStyle = "rgba(220,38,38,0.08)";
+          g.strokeStyle = COLORS.withheld; g.lineWidth = p.id === s.selected ? lw * 2 : lw; g.setLineDash([6 * k, 4 * k]);
+          g.fillStyle = "rgba(234,88,12,0.08)";
           g.fillRect(b[0], b[1], b[2] - b[0], b[3] - b[1]);
           g.strokeRect(b[0], b[1], b[2] - b[0], b[3] - b[1]);
           g.setLineDash([]);
-          label(`#${idx} Withheld`, b[0], b[1], "rgba(220,38,38,.94)");
+          label(`#${idx} Withheld`, b[0], b[1], "rgba(154,52,18,.94)");
         }
       });
 
@@ -837,7 +840,6 @@
     const rect = contentRect(v, c);
     const time = typeof mediaTime === "number" ? mediaTime : v.currentTime;
     const near = v.seeking ? [] : fishvisBoxes(time, v.paused);
-    s.displayBoxes = near;
     if (!s.inspectedDetection) {
       const hint = s.playbackUnavailable ? "Detections could not load. Use Previous fish or Next fish for saved measurements." :
         "Click a fish to inspect it. Use Previous fish and Next fish to step through saved measurements.";
@@ -847,19 +849,22 @@
     const weights = s.snapshot.evaluation.observations;
     const visible = s.layer === "evidence" ? near : s.layer === "selected" ? near.filter(e =>
       s.inspectedDetection ? e === s.inspectedDetection : e.measurement && e.objectId === s.selected) : [];
+    s.displayBoxes = visible;
     const boxes = visible.map(e => {
-      const hot = e.objectId === s.selected && e.measurement;
       const inspected = e === s.inspectedDetection;
-      const entry = e.measurement && s.entities.entities.find(fish => fish.objectId === e.objectId);
-      const available = entry && weights.find(row => row.evidenceSource === "LWR" && row.entityId === entry.entityId)?.status === "accepted";
+      const hot = !s.inspectedDetection && e.objectId === s.selected;
+      const entry = s.entities.entities.find(fish => fish.objectId === e.objectId);
+      const weight = entry && weights.find(row => row.evidenceSource === "LWR" && row.entityId === entry.entityId);
+      const status = weight ? (weight.status === "accepted" ? "available" : "withheld") : "detected";
       return {
         bbox: e.bbox.map((value, i) => value / (i % 2 ? rect.vh : rect.vw)),
-        label: hot ? `Fish #${e.objectId} · ${num(entry.pxLength)} px` : inspected ? "Detection only" : "",
-        color: entry ? (available ? FISHVIS_COLORS.available : FISHVIS_COLORS.withheld) : FISHVIS_COLORS.detected,
+        label: hot && entry ? `Fish #${e.objectId}${e.measurement ? ` · ${num(entry.pxLength)} px` : ""}` : inspected ? "Detection only" : "",
+        color: COLORS[status],
         outline: true,
-        dash: Boolean(entry && !available)
+        selected: hot || inspected,
+        dash: status === "withheld"
       };
-    });
+    }).sort((a, b) => Number(a.selected) - Number(b.selected));
     drawBoxes(c, boxes, rect);
   }
   function fishvisFrameEntities(time) {
@@ -1063,15 +1068,17 @@
     paintMode();
   }
   const challenge = [
-    "Fish #21 weighs an estimated 270.7 g. Find the measurement frame and the three assumptions under How was it calculated?",
-    "Predict what happens to the estimate when each pixel represents more length. Drag the scale to +5%, then read Why did it change?",
-    "Return the slider to 0%, then turn the physical scale off. Check which of the four output counts change.",
-    "Restore the scale and select #25. Use How was it calculated? to explain why #21 has a weight while #25 still has none."
+    "Find fish #21’s 270.7 g estimate. It needs a camera scale, a supported species and a length within the formula’s range.",
+    "Set the scale adjustment to +5%. Read the message below the scale switch to see why the estimate is withheld.",
+    "Reset the adjustment to 0%, then switch the camera scale off. Check the message below the switch for what the camera still measures.",
+    "Switch the scale back on and select fish #25. Check why its weight is still unavailable. For a different dataset with measured weights, compare estimates with scale readings."
   ];
   function renderGuide() {
     const { guide } = state.scenes.fishvis;
     $("#fvGuideStart").textContent = guide < 0 ? "Start challenge" : "Exit challenge";
-    $("#fvGuidePrompt").textContent = guide < 0 ? "What would make this fish’s estimate unusable?" : challenge[guide];
+    const prompt = $("#fvGuidePrompt");
+    const message = guide < 0 ? "What would make this fish’s estimate unusable?" : challenge[guide];
+    if (prompt.textContent !== message) prompt.textContent = message;
     $("#fvGuideNav").hidden = guide < 0;
     $("#fvGuideProgress").textContent = `${guide + 1} of ${challenge.length}`;
     $("#fvGuideBack").disabled = guide <= 0;
@@ -1232,10 +1239,11 @@
       return {
         bbox: b.bbox,
         label: hot ? "T" + b.trackId : null,
-        color: hot ? "#F59E0B" : COLORS.detected,
-        labelBg: "rgba(180,83,9,.95)"
+        color: COLORS.detected,
+        outline: hot,
+        selected: hot
       };
-    });
+    }).sort((a, b) => Number(a.selected) - Number(b.selected));
     drawBoxes(c, styled, rect, { color: COLORS.detected });
   }
   function setGriidcFrame(value) {
@@ -1267,21 +1275,20 @@
     const values = frames.slice(s.start, s.end + 1).map(f => f.count).sort((a, b) => a - b);
     const center = (values.length - 1) / 2;
     const median = (values[Math.floor(center)] + values[Math.ceil(center)]) / 2;
-    const low = values[0], high = values.at(-1);
     $("#gMedian").textContent = String(median);
     const samples = s.highlightTrack == null ? [] : frames.flatMap((f, i) => f.trackIds.includes(s.highlightTrack) ? [i] : []);
-    paintChart("Fish detections in sampled frames", `${frames[s.start].demoTimeS}–${frames[s.end].demoTimeS} s · lowest ${low} · median ${median} · highest ${high}`,
-      charts.countScatter(frames, s.frame, s.start, s.end, s.highlightTrack, { low, median, high }),
-      `<div class="chartLegend"><span><i class="chartEstimate">●</i>Detections in one frame</span><span><i class="chartEstimate">○</i>Lowest and highest in range</span><span><i class="chartMeasured">◆</i>Median in range</span>
-      ${s.highlightTrack != null ? `<span><i class="chartWarning">●</i>Track #${s.highlightTrack} recorded</span><span>○ Track not recorded</span>` : ""}</div>
-      <p class="chartHint">${s.highlightTrack != null ? `Track #${s.highlightTrack} was recorded in ${samples.length} of ${frames.length} sampled frames. ` : ""}Select a time dot to jump to that frame. A fish can be detected in more than one frame.</p>`);
+    const duration = frames.at(-1).demoTimeS + 1;
+    paintChart("Fish detections in sampled frames", `${frames[s.start].demoTimeS}–${frames[s.end].demoTimeS} s · ${values.length} selected ${values.length === 1 ? "frame" : "frames"}`,
+      charts.countScatter(frames, s.frame, s.start, s.end, s.highlightTrack, { duration, windows: Math.ceil(duration / 3) }),
+      `<div class="chartLegend">${charts.countScatterLegend(s.highlightTrack)}</div>
+      <p class="chartHint" id="countPlotHint">Select a dot to jump to its frame. The line joins the means in 3-second windows. Whiskers show the lowest and highest selected counts in each window and collapse to the mean when those counts match.${s.highlightTrack != null ? ` Track #${s.highlightTrack} was recorded in ${samples.length} of ${frames.length} sampled frames.` : ""}</p>`);
     paintVerify(`
       <div class="resultHeader"><div><div class="resultName">Audited frame · ${selected.demoTimeS} s</div><div class="resultNumber">${selected.count} detections</div></div>
         <button class="miniBtn" data-explain="mainWhy" aria-controls="mainWhy" data-focus="why">Why?</button></div>
       <dl class="resultGrid"><div><dt>Window median (${values.length} ${values.length === 1 ? "sample" : "samples"})</dt><dd>${median}</dd></div><div><dt>Reference inventory</dt><dd>${s.counts.inventory.count} fish</dd></div></dl>
       <p class="hint">The same fish can appear in several snapshots.</p>
       <section class="resultExplanation" tabindex="-1" id="mainWhy"><h3>How were they counted?</h3>
-        <p>Each blue dot counts detections in one frame, sampled once per second. The range shows the lowest and highest of these counts in the shaded window.</p>
+        <p>Each blue dot counts detections in one frame, sampled once per second. The line and whiskers summarize the selected frames in consecutive 3-second windows.</p>
         <p><strong>Median · ${median}</strong> — ${values.length === 1 ? "The range contains just one count." : values.length % 2 ? "This is the middle count after sorting." : `The two middle counts are ${values[Math.floor(center)]} and ${values[Math.ceil(center)]}. Their average is ${median}.`}</p>
         <p class="hint">The reference inventory lists ${s.counts.inventory.count} fish in the pool. Each chart point counts detections at that second.</p>
         <button class="miniBtn" data-audit="GRIIDC" data-record="frame:${selected.analysisFrame}">Audit frame record</button>
@@ -1564,11 +1571,17 @@
     }
     state.tab = tab;
     document.body.dataset.task = tab;
-    $("#legend").innerHTML = {
-      fishvis: '<span class="legendItem"><i class="legendSwatch fvAvailable"></i>Weight estimate available</span><span class="legendItem"><i class="legendSwatch fvWithheld"></i>Weight estimate withheld</span><span class="legendItem"><i class="legendSwatch fvDetected"></i>Detection only</span>',
-      fdwe: '<span class="legendItem"><i class="legendSwatch solidGreen"></i>Weighed</span><span class="legendItem"><i class="legendSwatch solidBlue"></i>Estimate kept</span><span class="legendItem"><i class="legendSwatch dashRed"></i>Estimate withheld</span>',
-      griidc: '<span class="legendItem"><i class="legendSwatch solidGray"></i>Detection</span><span class="legendItem"><i class="legendSwatch gTrackColor"></i>Selected track</span>'
-    }[tab];
+    const boxLegends = {
+      available: ["overlayAvailable", "Weight estimate available"],
+      withheld: ["overlayWithheld", "Weight estimate withheld"],
+      detected: ["overlayDetected", "Detection only"],
+      measured: ["overlayMeasured", "Weighed reference"]
+    };
+    const legendKeys = { fishvis: ["available", "withheld", "detected"], fdwe: ["available", "withheld", "measured"], griidc: ["detected"] };
+    $("#legend").innerHTML = legendKeys[tab].map(key => {
+      const [swatch, label] = boxLegends[key];
+      return `<span class="legendItem"><i class="legendSwatch ${swatch}"></i>${label}</span>`;
+    }).join("");
     $$("#tabs button").forEach(b => {
       b.classList.toggle("on", b.dataset.tab === tab);
       b.setAttribute("aria-pressed", b.dataset.tab === tab);
@@ -1630,7 +1643,7 @@
       buildGallery();
       await changeFdweSample(state.fdweIndex.defaultSampleId);
     } else if (tab === "fishvis" && s.loaded) {
-      Object.assign(s, { scale: "on", offset: 0, selected: "21", layer: "original", step: "weight", previous: null, guide: -1, scrubOrigin: null, inspectedDetection: null });
+      Object.assign(s, { scale: "on", offset: 0, selected: "21", layer: "evidence", step: "weight", previous: null, guide: -1, scrubOrigin: null, inspectedDetection: null });
       buildFishvisSnapshot(); renderFishvis(); seekFishvis();
     } else if (tab === "griidc" && s.loaded) {
       Object.assign(s, { frame: 0, start: 0, end: s.counts.frames.length - 1, highlightTrack: null, showBoxes: true });
@@ -1737,6 +1750,12 @@
       const control = $(`#scaleToggle [data-scale="${scale}"]`);
       $("#scaleToggle").scrollIntoView({ block: "center" });
       control.focus({ preventScroll: true });
+    };
+    $("#fvCompareReference").onclick = event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      $("#tabs [data-tab=fdwe]").focus({ preventScroll: true });
+      navigateTo("fdwe");
     };
     $$("#tabs button").forEach(b => b.onclick = () => navigateTo(b.dataset.tab));
     const handleHash = () => {
@@ -1897,15 +1916,23 @@
       } else s.guide = -1;
       renderGuide();
     };
-    $("#fvGuideBack").onclick = () => { state.scenes.fishvis.guide--; renderGuide(); };
+    $("#fvGuideBack").onclick = () => {
+      const s = state.scenes.fishvis;
+      s.guide = Math.max(0, s.guide - 1);
+      renderGuide();
+      $("#fvGuideNext").focus();
+    };
     $("#fvGuideNext").onclick = () => {
       const s = state.scenes.fishvis;
       s.guide = s.guide === challenge.length - 1 ? -1 : s.guide + 1;
       renderGuide();
+      if (s.guide < 0) $("#fvGuideStart").focus();
+      else $("#fvGuideNext").focus();
     };
     $("#fvVideo").onclick = e => {
       const s = state.scenes.fishvis, video = e.currentTarget, canvas = $("#fvCanvas");
       if (!s.loaded || video.seeking || !video.videoWidth) return;
+      if (s.layer === "original") return;
       const rect = contentRect(video, canvas), frame = canvas.getBoundingClientRect();
       const x = (e.clientX - frame.left - rect.x) * rect.vw / rect.w;
       const y = (e.clientY - frame.top - rect.y) * rect.vh / rect.h;
@@ -1945,7 +1972,11 @@
     $("#fvJumpFrame").onclick = () => stepFish(1);
     $("#fvPrevFish").onclick = () => stepFish(-1);
     for (const [control, video] of [["#fvSpeed", "#fvVideo"], ["#gSpeed", "#griidcVideo"]]) {
-      $(control).onchange = event => { $(video).playbackRate = Number(event.target.value); };
+      const player = $(video);
+      $(control).onchange = event => {
+        const rate = Number(event.target.value);
+        player.defaultPlaybackRate = player.playbackRate = rate;
+      };
     }
     const fvRange = $("#fvTimeRange"); if (fvRange) fvRange.oninput = e => {
       const v = $("#fvVideo"); if (v && v.duration) { v.currentTime = Number(e.target.value); drawFishvisOverlay(); }
