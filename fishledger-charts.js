@@ -406,7 +406,7 @@
     }
   }
   function qualityTradeoff(rows, selected) {
-    const x = scale(0, 1, 39, 226), y = scale(0, 1, 100, 15);
+    const x = scale(0, 1, 39, 226), y = scale(0, 1, 100, 28);
     const grid = [0, 0.5, 1].map(value =>
       line(x(0), y(value), x(1), y(value), 'class="chartGrid"') +
       text(x(0) - 3, y(value) + 3, Math.round(value * 100) + "%", 'text-anchor="end"') +
@@ -418,7 +418,7 @@
       return `<circle ${id} cx="${px}" cy="${py}" r="${row.id === selected ? 5 : 4}" fill="${row.id === selected ? "var(--accent)" : "var(--card)"}" stroke="var(--accent)" stroke-width="2">${title(label)}</circle>`;
     }).join("");
     return `<svg class="gatePlot" viewBox="0 0 246 133" aria-label="Correct matches among kept estimates versus coverage of marked fish">
-      ${grid}${text(x(0) + 4, 10, "Correct matches")}${text(x(0.5), 128, "Fish covered", 'text-anchor="middle"')}${dots}</svg>`;
+      ${grid}${text(x(0) + 4, 17, "Correct matches")}${text(x(0.5), 128, "Fish covered", 'text-anchor="middle"')}${dots}</svg>`;
   }
   window.FishLedgerCharts = { weightPairs, weightScatterLegend, mountWeightScatter, lengthWeight, countScatter, countScatterLegend, syncCountScatter, qualityTradeoff };
 })();
