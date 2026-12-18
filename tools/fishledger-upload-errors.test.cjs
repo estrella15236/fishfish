@@ -109,8 +109,8 @@ async function ready(page) {
       task: window.__fishledger.state.tab, chart: !!document.querySelector("#fishvisPlot"),
       mode: document.querySelector("#modeBadge").textContent
     }));
-    check("U05_offline_entry", { task: "fishvis", chart: true, mode: "Precomputed replay" }, offline,
-      offline.task === "fishvis" && offline.chart && offline.mode === "Precomputed replay");
+    check("U05_offline_entry", { task: "fishvis", chart: true, mode: "Saved example results" }, offline,
+      offline.task === "fishvis" && offline.chart && offline.mode === "Saved example results");
     await off.close();
 
     /* retry after a failed scene resource */

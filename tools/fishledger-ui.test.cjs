@@ -389,8 +389,8 @@ async function setFilters(page, f) {
       return { sample: s.scenes.fdwe.sampleId, policy: s.scenes.fdwe.policy, scale: s.scenes.fishvis.scale,
         frame: s.scenes.griidc.frame, mode: document.querySelector("#modeBadge").innerText };
     });
-    check("08_reset_defaults", { sample: "2021_02_25_den_helder_1148_rgb.png", policy: "fdwe_baseline", scale: "on", frame: 0, mode: "Precomputed replay" },
-      reset, reset.sample === "2021_02_25_den_helder_1148_rgb.png" && reset.policy === "fdwe_baseline" && reset.scale === "on" && reset.frame === 0 && reset.mode === "Precomputed replay");
+    check("08_reset_defaults", { sample: "2021_02_25_den_helder_1148_rgb.png", policy: "fdwe_baseline", scale: "on", frame: 0, mode: "Saved example results" },
+      reset, reset.sample === "2021_02_25_den_helder_1148_rgb.png" && reset.policy === "fdwe_baseline" && reset.scale === "on" && reset.frame === 0 && reset.mode === "Saved example results");
 
     // Unknown upload -> general, not an inherited sample contract.
     const up = await context.newPage();
@@ -594,7 +594,7 @@ async function setFilters(page, f) {
     check("FDWE_empty_matched_intervals", "enabled target with no accepted pairs in this image",
       await page.locator("#fdweCoverageHint").innerText(),
       await page.locator("#fdweLevel").isEnabled() &&
-      /No accepted, matched estimates/.test(await page.locator("#fdweCoverageHint").innerText()));
+      /No matching estimates with a weight range passed the checks/.test(await page.locator("#fdweCoverageHint").innerText()));
     await setPolicy(page, "fdwe_baseline");
     await page.click('[data-level="0.95"]');
     check("FDWE_target_and_observed_coverage", "95% target with observed coverage for accepted pairs",
@@ -761,12 +761,23 @@ async function setFilters(page, f) {
       const values = counts.frames.slice(start, end + 1).map(f => f.count).sort((a, b) => a - b);
       const median = (values[Math.floor((values.length - 1) / 2)] + values[Math.ceil((values.length - 1) / 2)]) / 2;
       const plot = document.querySelector("#countPlot");
-      const statistics = Object.fromEntries([...plot.querySelectorAll("[data-count-stat]")].map(mark =>
-        [mark.dataset.countStat, Number(mark.dataset.value)]));
+      const bins = [...plot.querySelectorAll("[data-count-bin]")].map(mark => ({
+        index: Number(mark.dataset.countBin),
+        frames: Number(mark.dataset.countSamples),
+        minimum: Number(mark.dataset.countMin),
+        mean: Number(mark.dataset.countMean),
+        maximum: Number(mark.dataset.countMax),
+        whisker: mark.querySelector(".countRangeStem line") !== null
+      }));
       const observations = [...plot.querySelectorAll("[data-count-observation]")].map(dot => Number(dot.dataset.countObservation));
-      return { start, end, median, shown: Number(document.querySelector("#gMedian").textContent), statistics, observations,
-        expectedObservations: counts.frames.map(f => f.count), traces: plot.querySelectorAll("polyline").length };
+      return { start, end, median, shown: Number(document.querySelector("#gMedian").textContent), bins, observations,
+        expectedObservations: counts.frames.map(f => f.count), segments: plot.querySelector(".countMeanLine").getAttribute("d").match(/L/g)?.length ?? 0 };
     });
+    const fullRange = await rangeSummary();
+    check("Count_window_means", "5 groups of 3 sampled counts, with a mean line joining the five windows", fullRange,
+      fullRange.bins.length === 5 && fullRange.segments === 4 &&
+      fullRange.bins.map(bin => bin.frames).join() === "3,3,3,3,3" &&
+      fullRange.bins.map(bin => bin.mean).join() === [35/3,44/3,41/3,12,11].join());
     async function dragBound(targetPage, id, from, to, dispatch) {
       const input = targetPage.locator(id);
       await input.scrollIntoViewIfNeeded();
@@ -783,24 +794,26 @@ async function setFilters(page, f) {
       });
     }
     const dragged = await rangeSummary();
-    check("Count_range_mouse_and_median", "4–5 s, lowest 14, median 15.5, highest 17 and one unconnected dot per observed count", dragged,
-      dragged.start === 4 && dragged.end === 5 && dragged.median === dragged.shown && dragged.statistics.lowest === 14 &&
-      dragged.statistics.median === 15.5 && dragged.statistics.highest === 17 && dragged.traces === 0 &&
+    const windowBin = dragged.bins[0];
+    check("Count_range_mouse_and_mean", "4–5 s, minimum 14, mean 15.5, maximum 17 and one dot per observed count", dragged,
+      dragged.start === 4 && dragged.end === 5 && dragged.median === dragged.shown && dragged.bins.length === 1 &&
+      windowBin.frames === 2 && windowBin.minimum === 14 && windowBin.mean === 15.5 && windowBin.maximum === 17 &&
+      windowBin.whisker && dragged.segments === 0 &&
       dragged.observations.join() === dragged.expectedObservations.join());
     await page.locator(countBounds[0]).press("ArrowRight");
     await page.locator(countBounds[0]).press("ArrowRight");
     const equal = await countRange();
     const equalMedian = await page.locator("#verifyBody .resultGrid dt").first().innerText();
-    const equalStats = (await rangeSummary()).statistics;
+    const equalBins = (await rangeSummary()).bins;
     await page.locator(countBounds[1]).press("ArrowRight");
     const evenText = await page.locator("#mainWhy").innerText();
     check("Count_even_explanation", "the middle two counts are numbers", evenText, /middle counts are \d+ and \d+/.test(evenText));
     await page.locator('#countPlot [data-chart-id="4"]').press("Enter");
     await page.waitForFunction(() => Math.abs(document.querySelector("#griidcVideo").currentTime - 4) < 0.1);
     check("Count_range_keyboard_and_seek", "bounds stop at equality, can separate again, and chart dot seeks video", {
-      equal, equalMedian, equalStats, range: await countRange(), time: await page.locator("#griidcVideo").evaluate(el => el.currentTime)
+      equal, equalMedian, equalBins, range: await countRange(), time: await page.locator("#griidcVideo").evaluate(el => el.currentTime)
     }, equal.join(",") === "5,5" && equalMedian === "Window median (1 sample)" && (await countRange()).join(",") === "5,6" &&
-      Object.values(equalStats).length === 3 && Object.values(equalStats).every(value => value === 14) &&
+      equalBins.length === 1 && equalBins[0].frames === 1 && equalBins[0].mean === 14 && !equalBins[0].whisker &&
       await page.locator('#countPlot [data-chart-id="4"]').getAttribute("aria-pressed") === "true");
 
     const touchContext = await browser.newContext({ viewport: { width: 390, height: 850 }, isMobile: true, hasTouch: true });
@@ -889,8 +902,9 @@ async function setFilters(page, f) {
         await openTab(page, tab);
         await page.waitForFunction(sel => document.querySelector(sel).readyState >= 2, video);
         const speed = tab === "fishvis" ? "#fvSpeed" : "#gSpeed";
-        await page.selectOption(speed, "1.5");
-        const faster = await page.locator(video).evaluate(el => el.playbackRate === 1.5);
+        const rates = await page.locator(speed).evaluate(select => [...select.options].map(option => +option.value));
+        await page.selectOption(speed, "3");
+        const faster = await page.locator(video).evaluate(el => el.playbackRate === 3);
         const position = await page.locator(video).evaluate(el => el.currentTime);
         await page.click(play);
         await page.waitForFunction(([sel, time]) => Math.abs(document.querySelector(sel).currentTime - time) > 0.2, [video, position]);
@@ -911,7 +925,8 @@ async function setFilters(page, f) {
           });
         }
         check(`video_${tab}_${width}`, "decoded, played, paused, and sought with annotation feedback",
-          { result, boxesMatch, faster }, faster && (tab === "fishvis" ? boxesMatch : /video 14/.test(result)));
+          { result, boxesMatch, faster, rates }, faster && rates.join(",") === "0.5,0.75,1,1.25,1.5,2,3" &&
+            (tab === "fishvis" ? boxesMatch : /video 14/.test(result)));
         await page.selectOption(speed, "1");
       }
       for (const tab of ["fishvis", "fdwe", "griidc"]) {

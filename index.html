@@ -422,7 +422,7 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
   </section>
 
   <section class="panelCol controlCol" id="explore">
-    <div class="sectionHead"><h2>Explore</h2><span id="ctrlPolicyTag">Scale on</span><span id="modeBadge" class="modeBadge">Precomputed replay</span></div>
+    <div class="sectionHead"><h2>Explore</h2><span id="ctrlPolicyTag">Scale on</span><span id="modeBadge" class="modeBadge">Saved example results</span></div>
     <div class="ctrlBody">
       <div class="ctrlView" id="ctrl-fdwe">
         <details class="microCard"><summary>Filter by reference species</summary>
@@ -440,14 +440,14 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
           <p class="hint">The entire interval must fit within the estimate ± this tolerance.</p>
         </div>
         <div class="ctrlLabel">Which estimates should count?</div>
-        <p class="hint gateIntro">A check keeps or withholds existing estimates. Red boxes mark withheld estimates.</p>
+        <p class="hint gateIntro">Choose which estimates to keep. Orange dashed boxes mark estimates that did not pass the checks.</p>
         <div class="seg" id="fdwePolicyButtons" role="group" aria-label="Checks for keeping weight estimates">
           <button data-policy="fdwe_baseline" class="on" aria-describedby="gateExplanation">Basic checks</button>
           <button data-policy="fdwe_lenient" aria-describedby="gateExplanation">Clear photo</button>
           <button data-policy="fdwe_moderate" aria-describedby="gateExplanation">Clear photo + edge</button>
           <button data-policy="fdwe_strict" aria-describedby="gateExplanation">Species + edge</button>
         </div>
-        <p class="hint gateExplanation" id="gateExplanation" aria-live="polite">Accepts predictions that meet the detector and species score cutoffs.</p>
+        <p class="hint gateExplanation" id="gateExplanation" aria-live="polite">Keeps estimates when the model is confident enough about finding the fish and identifying its species.</p>
         <div class="impactCard">
           <div class="impactTitle"><b>Selected photo</b><span class="hint" id="fdweImpactSample">Photo 1</span></div>
           <div class="cmpRow">
@@ -464,19 +464,21 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
           </div>
         </div>
         <details class="microCard">
-          <summary>Frozen test replay · 197 annotations</summary>
+          <summary>Compare four sets of checks on 197 marked fish</summary>
+          <p class="hint">Select a dot to apply those checks. The test uses the same fish for every dot.</p>
+          <p class="hint">Read across for the share of marked fish successfully matched, identified and kept. Read up for the share of kept estimates that matched a fish and got its species right.</p>
           <div id="fdweEvalCard"><span class="hint">loading…</span></div>
         </details>
         <details class="microCard" id="fdweCustomPanel">
-          <summary>Custom gate · development cache</summary>
+          <summary>Try your own checks on practice photos</summary>
           <div class="customControls">
-            <label class="field">Detector score <input type="number" data-custom-gate="minDetectorScore" min="0.25" max="1" step="any" value="0.25" /></label>
-            <label class="field">Species score <input type="number" data-custom-gate="minSpeciesProb" min="0.8" max="1" step="any" value="0.8" /></label>
-            <label class="field">Edge margin (px) <input type="number" data-custom-gate="minEdgeMarginPx" min="0" max="640" step="any" value="0" /></label>
-            <label class="field">Image sharpness <input type="number" data-custom-gate="minSharpness" min="0" step="any" value="0" /></label>
+            <label class="field">Minimum fish detection score <input type="number" data-custom-gate="minDetectorScore" min="0.25" max="1" step="any" value="0.25" /></label>
+            <label class="field">Minimum fish species score <input type="number" data-custom-gate="minSpeciesProb" min="0.8" max="1" step="any" value="0.8" /></label>
+            <label class="field">Minimum distance from photo edge (px) <input type="number" data-custom-gate="minEdgeMarginPx" min="0" max="640" step="any" value="0" /></label>
+            <label class="field">Minimum photo sharpness <input type="number" data-custom-gate="minSharpness" min="0" step="any" value="0" /></label>
           </div>
           <div id="fdweCustomPlot"></div>
-          <p class="hint" id="fdweCustomResult">Open to load cached development candidates.</p>
+          <p class="hint" id="fdweCustomResult">Loading practice results…</p>
           <button class="miniBtn" id="fdweCustomReset">Use selected preset values</button>
         </details>
       </div>
@@ -585,7 +587,7 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
     <span>FishLedger · Visual measurement</span>
     <nav aria-label="Project resources">
       <a href="./validate.html">Reproducibility</a>
-      <a href="./fishledger-replay.html">Policy replay</a>
+      <a href="./fishledger-replay.html">Detailed results for 12 photos</a>
       <a href="./archive/">Archive</a>
       <button class="miniBtn" id="resetDemo">Reset all tasks</button>
     </nav>
@@ -615,7 +617,7 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
 <script src="fishledger-contracts.js"></script>
 <script src="fishledger-ledger.js"></script>
 <script src="prediction-interval.js"></script>
-<script src="fishledger-charts.js?v=chi7"></script>
-<script src="fishledger-app.js?v=chi7"></script>
+<script src="fishledger-charts.js?v=plain-language-2"></script>
+<script src="fishledger-app.js?v=plain-language-2"></script>
 </body>
 </html>

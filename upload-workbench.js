@@ -925,17 +925,16 @@
       body.innerHTML = "<p>Select a fish after analysis.</p>"; return;
     }
     const res = (d._tr && d._tr.result) ? d._tr.result : resultFor(d);
-    const statusText = S.countOnly ? "Detected" : d._blocked ? "BLOCKED" : res.mass.status === "valid" ? "PASS" : res.mass.status === "experimental" ? "EXPERIMENTAL" : "PENDING";
+    const statusText = S.countOnly ? "Detected" : d._blocked ? "Measurement blocked" : res.mass.status === "valid" ? "Weight available" : res.mass.status === "experimental" ? "Experimental estimate" : "Weight unavailable";
     badge.textContent = statusText;
-    badge.className = `px-2 py-1 rounded text-[10px] font-mono font-bold border ${S.countOnly || statusText === "PASS" ? "bg-emerald-50 text-emerald-700 border-emerald-200" : statusText === "BLOCKED" ? "bg-rose-50 text-rose-700 border-rose-200" : "bg-amber-50 text-amber-700 border-amber-200"}`;
+    badge.className = `px-2 py-1 rounded text-[10px] font-mono font-bold border ${S.countOnly || res.mass.status === "valid" ? "bg-emerald-50 text-emerald-700 border-emerald-200" : d._blocked ? "bg-rose-50 text-rose-700 border-rose-200" : "bg-amber-50 text-amber-700 border-amber-200"}`;
     const sp = speciesFor(d);
     const dec = decisionFor(d);
     const detection = d._tr ? "Fish E" + d._tr.id : "Detection #" + (d._detIndex != null ? d._detIndex + 1 : S.selected + 1);
     const species = sp?.name || "Species unknown";
     const description = dec?.source === "human_override" ? "User-confirmed label" : dec?.accepted ? "Accepted model suggestion" : sp?.name ? "Suggestion needs review" : "No accepted suggestion";
     body.innerHTML = kv("Selection", detection) +
-      (S.countOnly ? "" : kv("Species", species) + kv("Label status", description) +
-        (sp?.prob != null ? kv("Species model score", pct(sp.prob)) : "")) +
+      (S.countOnly ? "" : kv("Species", species) + kv("Label status", description)) +
       (Number.isFinite(d.score) ? kv("Detector score", fmt(d.score, 2)) +
         "<p>Higher scores on this 0–1 scale rank boxes that look more like fish to the detector. Verify the detection in the image.</p>" : "");
     sel.value = S.countOnly ? "" : (d._tr?.override || d._override || "");
@@ -1252,9 +1251,9 @@
     box.hidden = !S.dets.length && !S.entities.length;
     const option = (key, label, detail) => `<option value="${key}">${esc(detail ? label + " · " + detail : label)}</option>`;
     const tracks = S.entities.map((tr, i) =>
-      option("t" + i, "Fish E" + tr.id, tr.result?.species?.scientificName));
+      option("t" + i, "Fish E" + tr.id + " · jump to evidence", tr.result?.species?.scientificName));
     const detections = S.dets.map((d, i) =>
-      option("d" + i, d._tr ? "Fish E" + d._tr.id : "Detection " + (i + 1),
+      option("d" + i, d._tr ? "Fish E" + d._tr.id + " · stay in this frame" : "Detection " + (i + 1),
         S.countOnly ? "detector score " + fmt(d.score, 2) : speciesFor(d)?.name));
     const options = '<option value="" disabled>Choose a fish…</option>' +
       (tracks.length ? `<optgroup label="Tracks across the video">${tracks.join("")}</optgroup>` : "") +

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>FishLedger · Policy Replay</title>
+<title>FishLedger · Detailed Results for 12 Photos</title>
 <link rel="icon" href="data:," />
 <style>
 body{margin:0;background:#f6f7f9;color:#0f172a;font-family:Inter,system-ui,sans-serif;font-size:13px}
@@ -21,18 +21,18 @@ th{color:#64748b}select{padding:6px;border:1px solid #cbd5e1;border-radius:8px}
 <body>
 <main>
   <div class="card">
-    <h1>FishLedger · Cached-Observation Policy Replay</h1>
-    <p class="muted">This page evaluates cached FDWE observations with the same pure contract module used offline. It does not run inference or read test truth into the policy.</p>
+    <h1>Compare estimate checks on 12 photos</h1>
+    <p class="muted">Choose a set of checks to see which saved estimates it keeps. The checks use the model’s own results and photo quality. The recorded fish labels and weights are used to score the results afterward.</p>
     <p><span class="badge" id="status">loading…</span></p>
   </div>
   <div class="card">
-    <h2>Policy</h2>
-    <select id="policy"></select>
+    <h2>Checks to apply</h2>
+    <select id="policy" aria-label="Checks to apply"></select>
     <table id="summary"></table>
     <p class="muted" id="note"></p>
   </div>
   <div class="card">
-    <h2>Records</h2>
+    <h2>First 40 estimate records</h2>
     <table id="records"></table>
   </div>
 </main>
@@ -61,14 +61,15 @@ th{color:#64748b}select{padding:6px;border:1px solid #cbd5e1;border-radius:8px}
     return {accepted,correct,matched,precision:accepted?correct/accepted:null,mae,rows};
   }
   const results={};
-  for(const p of cfg.policies){ sel.appendChild(new Option(p.label,p.id)); results[p.id]=metrics(p); }
+  const names = { fdwe_baseline: 'Basic checks', fdwe_lenient: 'Clear photo', fdwe_moderate: 'Clear photo + edge', fdwe_strict: 'Species + edge' };
+  for(const p of cfg.policies){ sel.appendChild(new Option(names[p.id] || p.label,p.id)); results[p.id]=metrics(p); }
   function render(id){
     const x=results[id];
-    document.querySelector('#summary').innerHTML=`<tr><th>accepted</th><th>correct species</th><th>accepted precision</th><th>MAE g</th><th>samples</th></tr>
+    document.querySelector('#summary').innerHTML=`<tr><th>Estimates kept</th><th>Matched and identified correctly</th><th>Share of kept estimates matched and identified correctly</th><th>Average absolute weight error (g)</th><th>Photos</th></tr>
       <tr><td>${x.accepted}</td><td>${x.correct}</td><td>${x.precision==null?'—':(100*x.precision).toFixed(1)+'%'}</td><td>${x.mae==null?'—':x.mae.toFixed(2)}</td><td>${cache.samples.length}</td></tr>`;
     document.querySelector('#records').innerHTML=`<tr><th>image</th><th>object</th><th>status</th><th>value</th><th>reasons</th></tr>`+
       x.rows.slice(0,40).map(r=>`<tr><td>${r.image}</td><td>${r.id}</td><td>${r.status}</td><td>${r.value==null?'null':r.value.toFixed(1)}</td><td>${r.reasons||''}</td></tr>`).join('');
-    document.querySelector('#note').textContent='Representative 12-image cache only; full evaluation is in validation/fishledger/fdwe-policy-eval.json.';
+    document.querySelector('#note').textContent='The weight error uses kept estimates with a matched scale reading.';
   }
   sel.addEventListener('change',()=>render(sel.value));
   render(sel.value);

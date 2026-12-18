@@ -406,19 +406,19 @@
     }
   }
   function qualityTradeoff(rows, selected) {
-    const x = scale(0, 1, 32, 230), y = scale(0, 1, 100, 12);
+    const x = scale(0, 1, 39, 226), y = scale(0, 1, 100, 15);
     const grid = [0, 0.5, 1].map(value =>
-      line(32, y(value), 230, y(value), 'class="chartGrid"') +
-      text(29, y(value) + 3, Math.round(value * 100) + "%", 'text-anchor="end"') +
+      line(x(0), y(value), x(1), y(value), 'class="chartGrid"') +
+      text(x(0) - 3, y(value) + 3, Math.round(value * 100) + "%", 'text-anchor="end"') +
       text(x(value), 112, Math.round(value * 100) + "%", 'text-anchor="middle"')).join("");
     const dots = rows.filter(row => row.x != null && row.y != null).map(row => {
       const px = x(row.x), py = y(row.y);
-      const label = `${row.label}: K/N ${number(100 * row.x, 1)}%, K/A ${number(100 * row.y, 1)}%`;
+      const label = `${row.label}. ${number(100 * row.x, 1)}% of marked fish were matched, identified correctly and kept. ${number(100 * row.y, 1)}% of kept estimates were matched and identified correctly.`;
       const id = row.action == null ? "" : pointAttrs("policy", row.action, label);
       return `<circle ${id} cx="${px}" cy="${py}" r="${row.id === selected ? 5 : 4}" fill="${row.id === selected ? "var(--accent)" : "var(--card)"}" stroke="var(--accent)" stroke-width="2">${title(label)}</circle>`;
     }).join("");
-    return `<svg class="gatePlot" viewBox="0 0 246 133" aria-label="Quality versus coverage plot">
-      ${grid}${text(36, 10, "K/A")}${text(130, 128, "K/N", 'text-anchor="middle"')}${dots}</svg>`;
+    return `<svg class="gatePlot" viewBox="0 0 246 133" aria-label="Correct matches among kept estimates versus coverage of marked fish">
+      ${grid}${text(x(0) + 4, 10, "Correct matches")}${text(x(0.5), 128, "Fish covered", 'text-anchor="middle"')}${dots}</svg>`;
   }
   window.FishLedgerCharts = { weightPairs, weightScatterLegend, mountWeightScatter, lengthWeight, countScatter, countScatterLegend, syncCountScatter, qualityTradeoff };
 })();
