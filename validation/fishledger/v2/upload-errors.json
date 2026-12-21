@@ -24,7 +24,7 @@
         "status": "unreadable"
       },
       "actual": {
-        "status": "无法解码该文件：不是有效的图片或视频",
+        "status": "Unreadable file. Choose a valid image or video.",
         "entities": 0,
         "kind": null
       },
@@ -59,12 +59,14 @@
     {
       "id": "U05_offline_entry",
       "expected": {
-        "canvas": 1280,
-        "mode": "Precomputed replay"
+        "task": "fishvis",
+        "chart": true,
+        "mode": "Saved example results"
       },
       "actual": {
-        "canvas": 1280,
-        "mode": "Precomputed replay"
+        "task": "fishvis",
+        "chart": true,
+        "mode": "Saved example results"
       },
       "pass": true
     },

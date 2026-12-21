@@ -23,9 +23,9 @@
     simulation: "Trying a different scale"
   };
   const copy = {
-    fishvis: ["FishVIS · Fixed-view video", "Can you trust this weight?", "Switch off the physical scale to see which measurements still hold.", "Measurement video", "Selected fish"],
-    fdwe: ["FDWE · Weighed reference images", "How reliable is the estimate?", "Select a fish in the photo to compare its estimated weight with its scale reading.", "Fish photo", "Selected fish"],
-    griidc: ["GRIIDC · Underwater video", "From detections to counts", "Choose a frame to see which fish the model found. Follow linked sightings through the clip.", "Underwater video", "Selected frame"]
+    fishvis: ["FishVIS · Fixed-view video", "Measure fish from video", "Select a fish, then change the camera scale to see what happens to its length and weight.", "Measurement video", "Selected fish"],
+    fdwe: ["FDWE · Photos with recorded weights", "Compare fish weights", "Select a fish to compare its estimated weight with its scale reading.", "Fish photo", "Selected fish"],
+    griidc: ["GRIIDC · Underwater video", "Count fish in video", "Select a frame to see how many fish the model found.", "Underwater video", "Selected frame"]
   };
   const quantile = (sorted, level) => {
     const rank = Math.ceil((sorted.length + 1) * level);
@@ -50,7 +50,7 @@
     scenes: {
       fdwe: { sampleId: null, sample: null, policy: "fdwe_baseline", mode: "precomputed", selected: null, snapshot: null, seq: 0, loaded: false, samples: {},
         gallery: null, dev: null, scores: [], galleryRows: [], candidateRows: new Map(), species: "", level: 0.9, tolerance: 50, brush: null,
-        plot: { mode: "group", viewport: null }, weightChart: "scatter", changed: new Set(), onlyChanged: false, reason: "" },
+        plot: { mode: "pan", viewport: null }, weightChart: "scatter", changed: new Set(), onlyChanged: false, reason: "" },
       fishvis: { scale: "on", offset: 0, mode: "precomputed", entities: null, config: null, selected: "21", snapshot: null,
         loaded: false, error: null, videoReady: false, step: "weight", layer: "evidence", guide: -1, previous: null, playback: null },
       griidc: { frame: 0, start: 0, end: 14, showBoxes: true, highlightTrack: null, scene: null, counts: null, tracks: null,
@@ -319,21 +319,21 @@
   function renderFdweEvalCard() {
     const el = $("#fdweEvalCard");
     if (!el) return;
-    if (!state.fdweEval) { el.innerHTML = '<span class="hint">loading…</span>'; return; }
+    if (!state.fdweEval) return;
     const pid = state.scenes.fdwe.policy;
     const row = state.fdweEval.test.find(x => x.policy.id === pid);
     const base = state.fdweEval.test.find(x => x.policy.id === "fdwe_baseline");
-    if (!row || !base) { el.innerHTML = '<span class="hint">policy metrics unavailable</span>'; return; }
+    if (!row || !base) { el.textContent = "Test results are unavailable for these checks."; return; }
     const mae = row.weightCorrectMaeG, baseMae = base.weightCorrectMaeG;
     const width = baseMae ? Math.max(4, Math.min(100, 100 * mae / baseMae)) : 100;
     const plot = charts.qualityTradeoff(state.fdweEval.test.map(item => ({ id: item.policy.id, action: item.policy.id,
       label: shortPolicy(item.policy.id), x: item.coverageCorrect, y: item.acceptedPrecision })), pid);
-    el.innerHTML = plot + `
-      <div class="metricRow"><span>Of estimates kept, share matched to a fish of the right species</span><b>${pct(row.acceptedPrecision)}</b></div>
-      <div class="metricRow"><span>Of all marked fish, share with a kept estimate and the right species</span><b>${pct(row.coverageCorrect)}</b></div>
+    el.innerHTML = plot + `<div class="fdweTestMetrics">
+      <div class="metricRow"><span>Of estimates kept, share with the right fish and species</span><b>${pct(row.acceptedPrecision)}</b></div>
+      <div class="metricRow"><span>Of ${row.N} marked fish, share matched and identified correctly with an estimate kept</span><b>${pct(row.coverageCorrect)}</b></div>
       <div class="metricRow"><span>Average absolute weight error for those fish</span><b>${mae == null ? "Unavailable" : `${num(baseMae, 2)} → <span class="${mae < baseMae ? "good" : ""}">${num(mae, 2)} g</span>`}</b></div>
       <div class="maeBar"><span class="maeNow" style="width:${width}%"></span><span class="maeBaseMark"></span></div>
-      <div class="barLegend"><span>Starting estimate error · ${num(baseMae, 2)} g</span><span>${esc(shortPolicy(pid))}</span></div>`;
+      <div class="barLegend"><span>Starting estimate error · ${num(baseMae, 2)} g</span><span>${esc(shortPolicy(pid))}</span></div></div>`;
   }
   function shortPolicy(id) {
     return ({ fdwe_baseline: "Basic checks", fdwe_lenient: "Clear photo", fdwe_moderate: "Clear photo + edge", fdwe_strict: "Species + edge" })[id] || id;
@@ -448,9 +448,10 @@
       s.gallery = results.flatMap(r => r.status === "fulfilled" ? [r.value] : []);
       s.galleryMissing = results.length - s.gallery.length;
       const species = [...new Set(s.gallery.flatMap(sample => sample.observations.map(o => o.meta?.trueSpecies).filter(Boolean)))].sort();
-      $("#fdweSpecies").innerHTML = '<option value="">Include every reference species</option>' +
+      $("#fdweSpecies").innerHTML = '<option value="">All species</option>' +
         species.map(v => `<option value="${esc(v)}">${esc(human(v))}</option>`).join("");
       $("#fdweSpecies").value = s.species;
+      $("#fdweSpecies").disabled = species.length === 0;
       buildGallery();
       if (state.tab === "fdwe") renderWeightWorkspace();
     });
@@ -462,18 +463,20 @@
     const s = state.scenes.fdwe;
     if (s.devJob) return;
     s.devError = null;
+    $("#fdweCustomResult").textContent = "Loading practice results…";
+    $("#fdweCustomRetry").hidden = true;
     s.devJob = loadJSON("validation/fishledger/fdwe-observations-val.json").then(cache => {
       s.dev = cache;
       const rows = C.evaluateContracts(cache.observations, "fdwe_baseline").observations;
       s.scores = rows.filter(o => paired(o) && o.status === "accepted" && o.effectiveValue > 0)
         .map(o => Math.abs(Math.log(o.effectiveValue / o.meta.trueW))).sort((a, b) => a - b);
-      $("#fdweCustomResult").textContent = "";
       if (state.tab === "fdwe") renderWeightWorkspace();
-      if ($("#fdweCustomPanel").open) renderDevelopmentGate();
+      renderDevelopmentGate();
     }).catch(error => {
       s.devJob = null;
       s.devError = error;
-      $("#fdweCustomResult").textContent = "The practice results could not load. Reopen this section to try again.";
+      $("#fdweCustomResult").textContent = "The practice results could not load.";
+      $("#fdweCustomRetry").hidden = false;
       if (state.tab === "fdwe") renderWeightWorkspace();
     });
     if (state.tab === "fdwe") renderWeightWorkspace();
@@ -534,7 +537,7 @@
     const covered = eligible.filter(p => p.within).length;
     const usable = eligible.filter(p => p.fits).length;
     const accepted = displayed.filter(p => p.accepted).length;
-    const calibrationMessage = s.devError ? "The data used to calculate weight ranges could not load. Reopen this view to try again." :
+    const calibrationMessage = s.devError ? "The weight ranges could not load. Use Retry loading practice photos below the chart." :
       s.dev ? "Weight ranges are unavailable with the data we have." : "Loading data for the weight ranges…";
     const observedMessage = !calibrationAvailable ? calibrationMessage : eligible.length ?
       `${pct(covered / eligible.length)} observed in the displayed pairs.` :
@@ -562,8 +565,11 @@
       views + (paired ? "" : `<div class="plotMagnification" role="group" aria-label="Scatter plot zoom">
         <button class="miniBtn" data-plot-zoom="in" aria-label="Zoom in">+</button>
         <button class="miniBtn" data-plot-zoom="out" aria-label="Zoom out">−</button>
-        <button class="miniBtn" data-plot-zoom="reset">Reset view</button>
-        <button class="miniBtn" data-plot-mode="pan" aria-pressed="false" hidden>Move plot</button></div>`));
+        <button class="miniBtn" data-plot-zoom="reset">Reset view</button></div>
+        <div class="plotModes" role="group" aria-label="Scatter plot drag mode">
+          <button class="miniBtn" data-plot-mode="pan" aria-pressed="${s.plot.mode === "pan"}">Pan</button>
+          <button class="miniBtn" data-plot-mode="group" aria-pressed="${s.plot.mode === "group"}">Select area</button>
+        </div>`));
     let controlsState;
     weightPlotControls = paired ? null : charts.mountWeightScatter($("#chartSurface"), visible, {
       selected: selection, brushed, viewState: s.plot,
@@ -574,12 +580,10 @@
         const key = s.plot.mode + atHome;
         if (key === controlsState) return;
         controlsState = key;
-        const movePlot = $('[data-plot-mode="pan"]');
-        const moving = s.plot.mode === "pan";
-        movePlot.hidden = atHome;
-        movePlot.setAttribute("aria-pressed", moving);
+        $$('[data-plot-mode]').forEach(button => button.setAttribute("aria-pressed", button.dataset.plotMode === s.plot.mode));
         $$('[data-plot-zoom="out"], [data-plot-zoom="reset"]').forEach(button => { button.disabled = atHome; });
-        const hint = moving ? "Drag to move the zoomed plot." : "Select a point to inspect a fish, or drag to select several.";
+        const hint = s.plot.mode === "group" ? "Drag to select fish in an area. Select a point to inspect one fish." :
+          atHome ? "Zoom in to pan. Select a point to inspect a fish." : "Drag to pan. Select a point to inspect a fish.";
         $("#weightPlotHint").textContent = (s.galleryMissing ? s.galleryMissing + " images unavailable. " : "") +
           hint + (brushed ? " Click empty space to clear the group." : "");
       }
@@ -638,19 +642,22 @@
   }
   function renderDevelopmentGate() {
     const s = state.scenes.fdwe;
-    if (!s.dev) { loadFdweDevelopment(); return; }
+    if (!s.dev) return;
     const inputs = $$("[data-custom-gate]");
     if (inputs.some(input => !input.validity.valid || input.value === "")) return;
     const overrides = Object.fromEntries(inputs.map(input => [input.dataset.customGate, Number(input.value)]));
     const result = C.evaluateFdweDevelopment(s.dev.observations, overrides);
     const m = C.fdweMetrics(result.observations.filter(row => row.evidenceSource === "regression"));
     const selected = C.fdweMetrics(C.evaluateContracts(s.dev.observations, s.policy).observations.filter(row => row.evidenceSource === "regression"));
+    const samePoint = m.acceptedN && selected.acceptedN && m.K === selected.K && m.K / m.acceptedN === selected.K / selected.acceptedN;
+    const legend = samePoint ? `Your checks and ${shortPolicy(s.policy)} land on the same point.` :
+      [m.acceptedN && "The filled dot shows your checks.", selected.acceptedN && `The open dot shows ${shortPolicy(s.policy)}.`].filter(Boolean).join(" ");
     $("#fdweCustomPlot").innerHTML = charts.qualityTradeoff([
       { id: "preset", label: shortPolicy(s.policy), x: selected.K / s.dev.denominator, y: selected.acceptedN ? selected.K / selected.acceptedN : null },
       { id: "custom", label: "Custom", x: m.K / s.dev.denominator, y: m.acceptedN ? m.K / m.acceptedN : null }
-    ], "custom") + '<p class="hint">The filled dot shows your checks. The empty dot shows the selected preset. Both use the same practice photos.</p>';
+    ], "custom") + `<p class="hint">${esc(legend)} Both use the same practice photos.</p>`;
     $("#fdweCustomResult").textContent = !m.acceptedN
-      ? `No estimates passed the checks for these ${s.dev.denominator} marked fish. There is no share of kept estimates or average weight error to report.`
+      ? `No estimates passed for the ${s.dev.denominator} marked fish in the practice photos. The share of kept estimates and weight error are unavailable.`
       : `${m.acceptedN} estimates passed. Of ${s.dev.denominator} marked fish, ${m.K} were matched, identified correctly and passed the checks (${pct(m.K / s.dev.denominator)}). They made up ${pct(m.K / m.acceptedN)} of the estimates that passed. ${m.weightCorrectMaeG == null ? "There is no average weight error to report for those fish." : `Their average absolute weight error was ${weightText(m.weightCorrectMaeG)}.`}`;
   }
 
@@ -991,6 +998,9 @@
     return [...new Set((row?.reasons || []).map(x => human(x.code)).filter(x => x !== "dependency rejected"))].join(", ") || "upstream evidence unavailable";
   }
   function renderMeasurementWorkspace() {
+    const chart = $("#workChart");
+    const chartDestination = compactWorkspace.matches ? $("#fvOutputs") : $("#fvExploreChart");
+    if (chart.parentElement !== chartDestination) chartDestination.append(chart);
     const s = state.scenes.fishvis, e = s.entities.entities.find(x => x.objectId === s.selected);
     if (!e) return;
     $$("[data-layer]").forEach(b => {
@@ -1018,10 +1028,10 @@
     paintChart("Length–weight relationship", `${model.commonName} · ${e.range.minMm}–${e.range.maxMm} mm`, charts.lengthWeight(model, active, records),
       '<div class="chartLegend"><span><i class="chartAccent">■</i>Supported length range</span><span>○ Other estimates or baseline</span><span><i class="chartWarning">┆</i>Length with no valid weight</span></div>');
     const steps = [
-      ["frame", "Detection", `Frame ${e.detection.frameIndex}`, `This fish was measured at ${num(e.detection.timeS, 2)} s. Playback boxes show saved model detections.`],
-      ["pixel", "Length in the image", `${num(e.pxLength)} px`, "This is the longest distance across the fish’s outline, measured in pixels. The saved image shows the detection box."],
-      ["length", "Length in millimetres", lengthText(tl.effectiveValue), s.scale === "on" ? `${num(e.pxLength)} px × ${num(ratio, 4)} mm/px = ${lengthText(tl.effectiveValue)}. To set the default scale, we compared lengths in the image with recorded fish lengths from the same camera setup.` : "Turn the camera scale on to convert pixels to millimetres."],
-      ["weight", "Estimated weight", weightText(w.effectiveValue), `This formula uses the fish’s length to estimate the weight of a ${model.commonName.toLowerCase()}.`]
+      ["frame", "Frame", "Frame where this fish was detected", `This fish was measured in frame ${e.detection.frameIndex} at ${num(e.detection.timeS, 2)} s. The boxes show saved detections.`],
+      ["pixel", "Pixels", "Pixels measured across the fish’s outline", "This is the longest distance across the fish’s outline, measured in pixels."],
+      ["length", "Length", "Length in millimetres", s.scale === "on" ? `${num(e.pxLength)} px × ${num(ratio, 4)} mm/px = ${lengthText(tl.effectiveValue)}. The default scale comes from comparing pixel and recorded lengths for fish in this camera setup.` : "Turn the camera scale on to convert pixels to millimetres."],
+      ["weight", "Weight", "Weight estimated from the fish’s length", "The formula uses the fish’s length and species to estimate its weight."]
     ];
     const step = steps.find(x => x[0] === s.step);
     const allWeights = s.snapshot.evaluation.observations.filter(o => o.evidenceSource === "LWR");
@@ -1044,8 +1054,8 @@
       <p class="statusText ${valid ? "" : "changed"}">${esc(description)}</p>
       <dl class="resultGrid"><div><dt>Length in the image</dt><dd>${num(e.pxLength)} px</dd></div><div><dt>${s.offset ? "Simulated length" : "Total length"}</dt><dd>${tl.effectiveValue == null ? "Unavailable" : lengthText(tl.effectiveValue)}</dd></div></dl>
       <section class="resultExplanation" aria-labelledby="mainWhy"><h3 id="mainWhy">How was it calculated?</h3>
-        <div class="measureChain">${steps.map(([id, name, value]) =>
-          `<button class="miniBtn ${id === s.step ? "on" : ""}" data-step="${id}" data-focus="step-${id}" aria-pressed="${id === s.step}"><span>${name}</span><strong>${value}</strong></button>`).join("")}</div>
+        <div class="measureChain measureSteps" role="group" aria-label="Measurement steps">${steps.map(([id, name, label]) =>
+          `<button class="miniBtn ${id === s.step ? "on" : ""}" data-step="${id}" data-focus="step-${id}" aria-label="${label}" aria-pressed="${id === s.step}">${name}</button>`).join("")}</div>
         <p class="stepText">${esc(step[3])}</p>
         ${s.step === "weight" ? `<div class="mathFormula" role="math" aria-label="Estimated weight in grams equals ${e.formula.a} multiplied by total length in centimetres to the power of ${e.formula.b}"><span class="formulaWeight">W</span><span class="formulaEquals">=</span><span class="formulaCoefficient">${e.formula.a}</span><span class="formulaTimes">×</span><span class="formulaLength"><span>Total length (cm)</span><sup>${e.formula.b}</sup></span>${valid ? `<span class="formulaResult">${weightText(w.effectiveValue)}</span>` : ""}</div><p class="hint">The formula uses length in centimetres and estimates weight in grams. This clip has no recorded weight from a scale.</p><p class="hint">The formula comes from FishBase. The shaded band covers lengths recorded for this species in ${model.n} FishVIS observations.</p>` : ""}
         <div class="inlineActions"><button class="miniBtn" data-fish="${esc(e.objectId)}" data-focus="frame">Go to measurement frame</button>
@@ -1567,6 +1577,19 @@
     window.scrollTo({ top: 0 });
     return switchTab(tab);
   }
+  const compactWorkspace = matchMedia("(max-width: 900px)");
+  function placeResponsiveEvidence() {
+    const isMeasurement = state.tab === "fishvis";
+    if (!isMeasurement && state.tab !== "fdwe") return;
+    const content = $(isMeasurement ? "#workChart" : "#fdwePractice");
+    const destinations = isMeasurement ? ["#fvOutputs", "#fvExploreChart"] : ["#fdweChecks", "#ctrl-fdwe"];
+    const destination = $(destinations[compactWorkspace.matches ? 0 : 1]);
+    if (content.parentElement === destination) return;
+    const focused = document.activeElement;
+    destination.append(content);
+    if (content.contains(focused)) focused.focus({ preventScroll: true });
+  }
+
   async function switchTab(tab) {
     if (!Object.hasOwn(copy, tab)) return;
     const previous = state.tab;
@@ -1592,23 +1615,17 @@
       b.setAttribute("aria-pressed", b.dataset.tab === tab);
     });
     $$(".stageView").forEach(p => p.classList.toggle("on", p.id === "stage-" + tab));
-    if (tab === "fishvis") $("#ctrl-fishvis").append($("#workChart"));
-    else $("#observe").append($("#workChart"));
+    $("#fvOutputs").hidden = tab !== "fishvis";
+    $("#fdweChecks").hidden = tab !== "fdwe";
+    $("#fdweSpeciesFilter").hidden = tab !== "fdwe";
+    if (tab !== "fishvis") $("#fdweChecks").before($("#workChart"));
+    placeResponsiveEvidence();
     $$(".toolSet").forEach(p => p.classList.toggle("on", p.id === "tools-" + tab));
     $$(".ctrlView").forEach(p => p.classList.toggle("on", p.id === "ctrl-" + tab));
     ["#workspaceDataset", "#workspaceHeading", "#workspaceDescription", "#mediaLabel", "#verifyLabel"].forEach((selector, i) => {
       $(selector).textContent = copy[tab][i];
     });
     $("#analyzeOwn").href = `./upload.html?from=${tab}`;
-    if (tab === "fdwe") {
-      const compact = document.createElement("span");
-      compact.className = "compactDescription";
-      compact.textContent = "Select a fish to compare weights.";
-      const full = document.createElement("span");
-      full.className = "fullDescription";
-      full.textContent = copy.fdwe[2];
-      $("#workspaceDescription").replaceChildren(full, compact);
-    }
     updateCtrlTag();
     paintMode();
     if (!state.entry) return;
@@ -1642,7 +1659,7 @@
     s.mode = "precomputed";
     if (tab === "fdwe" && state.fdweIndex) {
       Object.assign(s, { policy: "fdwe_baseline", selected: null, species: "", level: 0.9, tolerance: 50, brush: null,
-        plot: { mode: "group", viewport: null }, weightChart: "scatter", changed: new Set(), onlyChanged: false, reason: "", previous: null, ruleOrigin: null });
+        plot: { mode: "pan", viewport: null }, weightChart: "scatter", changed: new Set(), onlyChanged: false, reason: "", previous: null, ruleOrigin: null });
       $("#fdweSpecies").value = "";
       resetDevelopmentGate();
       buildGallery();
@@ -1679,7 +1696,7 @@
       renderFdwe();
       refreshLedger();
       paintMode();
-      if ($("#fdweCustomPanel").open) renderDevelopmentGate();
+      renderDevelopmentGate();
     }
   }
   async function changeFdweSample(value, selected = null) {
@@ -1722,7 +1739,7 @@
   function resetDevelopmentGate() {
     const policy = C.POLICIES[state.scenes.fdwe.policy];
     $$("[data-custom-gate]").forEach(input => { input.value = String(policy[input.dataset.customGate]); });
-    if ($("#fdweCustomPanel").open) renderDevelopmentGate();
+    renderDevelopmentGate();
   }
   function changeWeightOptions({ level, tolerance, dragging = false }) {
     const s = state.scenes.fdwe;
@@ -1751,6 +1768,7 @@
     else changeFdweSample(pair.imageId, id);
   }
   function bind() {
+    compactWorkspace.addEventListener("change", placeResponsiveEvidence);
     $("#fvScaleJump").onclick = () => {
       const scale = state.scenes.fishvis.scale === "off" ? "on" : "off";
       const control = $(`#scaleToggle [data-scale="${scale}"]`);
@@ -1806,10 +1824,7 @@
         renderWeightWorkspace();
         $(`[data-weight-chart="${mode}"]`).focus({ preventScroll: true });
       } else if (!weightPlotControls) return;
-      else if (button.dataset.plotMode) {
-        const moving = state.scenes.fdwe.plot.mode === "pan";
-        weightPlotControls.setMode(moving ? "group" : "pan");
-      }
+      else if (button.dataset.plotMode) weightPlotControls.setMode(button.dataset.plotMode);
       else if (button.dataset.plotZoom === "reset") weightPlotControls.reset();
       else weightPlotControls.zoom(button.dataset.plotZoom === "in" ? 0.65 : 1 / 0.65);
     };
@@ -1875,9 +1890,9 @@
     $("#fdweTolerance").oninput = e => changeWeightOptions({ tolerance: Number(e.target.value), dragging: true });
     $("#fdweLevel").onchange = $("#fdweTolerance").onchange = () => { state.scenes.fdwe.ruleOrigin = null; };
     $$("[data-level]").forEach(b => { b.onclick = () => changeWeightOptions({ level: Number(b.dataset.level) }); });
-    $("#fdweCustomPanel").ontoggle = () => { if ($("#fdweCustomPanel").open) renderDevelopmentGate(); };
     $$("[data-custom-gate]").forEach(input => { input.oninput = renderDevelopmentGate; });
     $("#fdweCustomReset").onclick = resetDevelopmentGate;
+    $("#fdweCustomRetry").onclick = loadFdweDevelopment;
 
     const fj = $("#fdweExportJson"); if (fj) fj.onclick = () => {
       const s = state.scenes.fdwe;

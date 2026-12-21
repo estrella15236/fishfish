@@ -17,7 +17,7 @@ const mode = process.argv[3] || 'trawl';
     if (mode === 'file') {
       await page.setInputFiles('#uw-file',path.join(__dirname,'../assets/demo-videos/fishvis-multispecies-10s.mp4'));
     } else {
-      await page.locator(mode === 'trawl' ? '[data-count-only]' : '[data-clip]:not([data-count-only])').click();
+      await page.locator(`[data-example="${mode}"]`).click();
     }
     const start = Date.now();
     await page.locator('#uw-detect').click();
@@ -33,6 +33,14 @@ const mode = process.argv[3] || 'trawl';
     assert(info.points > 1 && info.points === info.frames);
     assert.equal(info.saved, mode !== 'file');
     assert(info.first < info.duration*.15 && info.last > info.duration*.85);
+    const timelineMode = name => page.locator(`[data-timeline-mode="${name}"]`);
+    assert.equal(await timelineMode('detections').getAttribute('aria-pressed'), 'true');
+    if (mode === 'trawl' || mode === 'tank') {
+      assert(await timelineMode('length').isDisabled());
+      assert(await timelineMode('weight').isDisabled());
+      assert.match(await page.locator('#uw-tl-unavailable').innerText(), /detection counts only/);
+      assert.equal(await page.locator('[data-fish-result]').count(), 0);
+    }
     const slider = await page.locator('#uw-scrub').boundingBox();
     await page.mouse.move(slider.x+slider.width*.2,slider.y+slider.height/2);
     await page.mouse.down();
@@ -47,17 +55,114 @@ const mode = process.argv[3] || 'trawl';
     await page.locator('#uw-timeline [data-chart-id="1"]').press('Enter');
     await checkTime(1.5/info.frames);
     if (mode === 'conveyor') {
-      await page.locator('#uw-weight-plot button').filter({hasText:/Fish E2\b/}).click();
-      await page.waitForFunction(() => {
+      const row = (kind, fish) => page.locator(`#uw-${kind}-plot button`).filter({hasText:new RegExp(`Fish E${fish}\\b`)});
+      const waitForSelection = (fish, time) => page.waitForFunction(({fish, time}) => {
         const s = window.FishUploadWorkbench.state();
-        return s.dets[s.selected]?._tr?.id === 2 && Math.abs(s.currentFrameTime-2.25)<.025;
-      },null,{timeout:8000});
+        return s.dets[s.selected]?._tr?.id === fish && Math.abs(s.currentFrameTime - time) < .025;
+      }, {fish, time}, {timeout:8000});
+      const lengthRows = page.locator('#uw-length-plot button');
+      const weightRows = page.locator('#uw-weight-plot button');
+      assert.equal(await lengthRows.count(), 12);
+      assert.equal(await weightRows.count(), 4);
+      const firstLengthRow = await lengthRows.first().elementHandle();
+      const secondWeightRow = row('weight', 2);
+      await row('length', 3).press('Enter');
+      await waitForSelection(3, 1.75);
+      assert.equal(await row('length', 3).getAttribute('aria-pressed'), 'true');
+      await secondWeightRow.press('Enter');
+      await waitForSelection(2, 2.25);
+      assert.equal(await secondWeightRow.getAttribute('aria-pressed'), 'true');
+      assert.equal(await row('length', 2).getAttribute('aria-pressed'), 'true');
+      assert(await secondWeightRow.evaluate(el => document.activeElement === el));
       assert.match(await page.locator('#uw-result-weight').innerText(),/211\.1 g/);
+
+      for (const kind of ['length', 'weight']) {
+        for (const [from, to, time] of [[2, 7, 3.25], [7, 4, 4.25], [4, 7, 3.25]]) {
+          const duringSeek = page.evaluate(() => new Promise(resolve => {
+            document.querySelector('#upload-video').addEventListener('seeking', () => {
+              const s = window.FishUploadWorkbench.state();
+              resolve({fish: s.dets[s.selected]?._tr?.id, time: s.currentFrameTime});
+            }, {once:true});
+          }));
+          await row(kind, to).press('Enter');
+          assert.deepEqual(await duringSeek, {fish: from, time: from === 2 ? 2.25 : from === 4 ? 4.25 : 3.25});
+          await waitForSelection(to, time);
+        }
+        await secondWeightRow.press('Enter');
+        await waitForSelection(2, 2.25);
+      }
+
+      await timelineMode('length').click();
+      const lengthBins = await page.locator('[data-measurement-bin]').evaluateAll(rows => rows.map(row => ({
+        n: Number(row.dataset.values), min: Number(row.dataset.min),
+        mean: Number(row.dataset.mean), max: Number(row.dataset.max)
+      })));
+      assert.equal(lengthBins.reduce((sum, bin) => sum + bin.n, 0), 12);
+      assert(lengthBins.some(bin => bin.min < bin.mean && bin.mean < bin.max));
+      await timelineMode('weight').click();
+      const weightMarks = await page.locator('[data-measurement-observation][data-missing="false"]').evaluateAll(rows => {
+        const frames = window.FishUploadWorkbench.state().frames;
+        return rows.map(row => [frames[Number(row.parentElement.dataset.chartId)].t, +row.dataset.measurementObservation]);
+      });
+      assert.deepEqual(weightMarks.map(([time]) => time), [2.25, 2.75, 3.25, 4.25]);
+      assert(Math.abs(weightMarks[0][1] - 211.1480993736553) < .0001);
+      assert.equal(await secondWeightRow.getAttribute('aria-pressed'), 'true');
+      const missing = page.locator('#uw-timeline [data-chart-id="19"]');
+      assert.equal(await missing.locator('[data-missing]').getAttribute('data-missing'), 'true');
+      await missing.press('Enter');
+      await checkTime(.975);
+      assert.equal(await secondWeightRow.getAttribute('aria-pressed'), 'true');
+      await row('length', 1).press('Enter');
+      await waitForSelection(1, 1.25);
+      await missing.press('Space');
+      await checkTime(.975);
+      assert.equal(await row('length', 1).getAttribute('aria-pressed'), 'true');
+      assert.match(await page.locator('#uw-entity-badge').innerText(),/Outside this frame/);
+      assert(await firstLengthRow.evaluate(el => el.isConnected));
+      await page.setViewportSize({width:390,height:940});
+      await row('length', 4).press('Enter');
+      await waitForSelection(4, 4.25);
+      await row('length', 4).scrollIntoViewIfNeeded();
+      await page.evaluate(() => {
+        const plot = document.querySelector('#uw-length-plot .fishResultPlot');
+        const row = [...plot.querySelectorAll('button')].find(button => button.textContent.includes('Fish E4'));
+        plot.scrollTop += row.getBoundingClientRect().top - plot.getBoundingClientRect().top;
+      });
+      const plotPosition = () => page.evaluate(() => ({
+        y: scrollY, top: document.querySelector('#uw-length-plot .fishResultPlot').getBoundingClientRect().top
+      }));
+      const beforeMobileSwitch = await plotPosition();
+      await row('length', 7).click();
+      await waitForSelection(7, 3.25);
+      assert.deepEqual(await plotPosition(), beforeMobileSwitch);
+      await page.setViewportSize({width:320,height:800});
+      const labelsFit = await page.locator('#uw-timeline svg').evaluate(svg => [...svg.querySelectorAll('text')].every(label => {
+        const box = label.getBBox(), view = svg.viewBox.baseVal;
+        return box.x >= 0 && box.y >= 0 && box.x + box.width <= view.width && box.y + box.height <= view.height;
+      }));
+      assert(labelsFit, 'measurement chart labels fit at 320 px');
+      await page.setViewportSize({width:1366,height:768});
+      await timelineMode('detections').click();
+    }
+    if (mode === 'lab') {
+      assert(await timelineMode('weight').isDisabled());
+      assert(await page.locator('#uw-result-weight').isHidden());
+      assert(await timelineMode('length').isEnabled());
+      await timelineMode('length').click();
+      assert.match(await page.locator('#uw-timeline').innerText(), /px/);
+      assert.equal(await page.locator('[data-measurement-observation][data-missing="false"]').count(), 8);
+      assert.match(await page.locator('#uw-length-plot').innerText(), /156\.43 px/);
+      assert.equal(await page.locator('#uw-length-plot button').count(), 1);
     }
     if (process.env.PREVIEW_PNG) await page.screenshot({path:process.env.PREVIEW_PNG,fullPage:true});
     for (const width of [1366,1024,750,390,320]) {
       await page.setViewportSize({width,height:800});
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'overflow at '+width);
+    }
+    if (mode === 'conveyor') {
+      await page.locator('[data-example="trawl"]').click();
+      assert(await page.locator('#uw-timeline-panel').isHidden());
+      assert.equal(await page.locator('[data-fish-result]').count(), 0);
     }
     assert.deepEqual(errors,[]);
     console.log('Whole clip, drag, point selection and widths passed');

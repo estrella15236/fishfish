@@ -9,7 +9,8 @@
   const text = (x, y, text, extra = "") => `<text class="chartText" x="${x}" y="${y}" ${extra}>${esc(text)}</text>`;
   const line = (x1, y1, x2, y2, extra = "") => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${extra}/>`;
   const title = value => `<title>${esc(value)}</title>`;
-  const svg = (id, label, inner) => `<svg id="${id}" viewBox="0 0 ${W} ${H}" aria-label="${esc(label)}">${inner}</svg>`;
+  // The rotated title needs room for the larger text used on phones.
+  const svg = (id, label, inner) => `<svg id="${id}" viewBox="-12 0 ${W + 12} ${H + 4}" aria-label="${esc(label)}">${inner}</svg>`;
   function axes(x, y, xTicks, yTicks, xLabel, yLabel, right = R, bottom = B, height = H) {
     return yTicks.map(v => line(L, y(v), right, y(v), 'class="chartGrid"') +
       text(L - 7, y(v) + 4, v, 'text-anchor="end"')).join("") +
@@ -130,7 +131,7 @@
     };
     const viewport = () => viewState.viewport || home;
     function setMode(mode) {
-      viewState.mode = mode === "pan" && viewState.viewport ? "pan" : "group";
+      viewState.mode = mode === "group" ? "group" : "pan";
       plot.dataset.mode = viewState.mode;
       onView(!viewState.viewport);
     }
@@ -211,7 +212,7 @@
         plot.dataset.dragging = "";
       }
       if (gesture.mode === "pan") {
-        translate(gesture.view, -dx, dy);
+        if (viewState.viewport) translate(gesture.view, -dx, dy);
       } else {
         brush.removeAttribute("hidden");
         for (const [key, value] of Object.entries(boxTo(p))) brush.setAttribute(key, value);
@@ -255,7 +256,9 @@
       if (e.key === "+" || e.key === "=") zoom(0.65);
       else if (e.key === "-") zoom(1 / 0.65);
       else if (e.key === "0") reset();
-      else if (viewState.viewport && Object.hasOwn(deltas, e.key)) translate(viewport(), ...deltas[e.key]);
+      else if (Object.hasOwn(deltas, e.key)) {
+        if (viewState.mode === "pan" && viewState.viewport) translate(viewport(), ...deltas[e.key]);
+      }
       else return;
       e.preventDefault();
       // Zoom and pan redraw the points. Keep keyboard focus on the plot.
@@ -266,7 +269,7 @@
   }
   function lengthWeight(species, active, records) {
     const { minMm, maxMm, a, b } = species;
-    const left = 36, right = 301, top = 23, bottom = 149;
+    const left = 54, right = 296, top = 32, bottom = 154;
     const weight = length => a * (length / 10) ** b;
     const min = Math.max(0, Math.floor(Math.min(active.baseline, active.length ?? maxMm, minMm) / 25) * 25 - 25);
     const max = Math.ceil(Math.max(active.baseline, active.length ?? 0, maxMm) / 25) * 25 + 25;
@@ -280,9 +283,9 @@
     }).join(" ");
     const band = `<rect x="${x(minMm)}" y="${top}" width="${x(maxMm) - x(minMm)}" height="${bottom - top}" fill="var(--accent-light)"/>`;
     const raw = yTicks.map(v => line(left, y(v), right, y(v), 'class="chartGrid"') +
-      text(left - 6, y(v) + 4, v, 'text-anchor="end"')).join("") +
-      xTicks.map(v => text(x(v), bottom + 15, v, 'text-anchor="middle"')).join("") +
-      text(left, 14, "Estimated weight (g)") + text(right, bottom + 30, "Total length (mm)", 'text-anchor="end"') +
+      text(left - 6, y(v) + 5, v, 'text-anchor="end"')).join("") +
+      xTicks.map(v => text(x(v), bottom + 19, v, 'text-anchor="middle"')).join("") +
+      text(left, 21, "Estimated weight (g)") + text(right, bottom + 41, "Total length (mm)", 'text-anchor="end"') +
       line(x(minMm), bottom, x(minMm), top, 'class="chartReference"') + line(x(maxMm), bottom, x(maxMm), top, 'class="chartReference"') +
       `<polyline points="${path(minMm, maxMm)}" fill="none" stroke="var(--accent)" stroke-width="2.5"/>`;
     const other = records.filter(r => r.length >= min && r.length <= max).map(r => {
@@ -299,7 +302,7 @@
         ? `<circle cx="${px}" cy="${y(active.weight)}" r="6" fill="var(--accent)" stroke="var(--card)" stroke-width="2">${title(label)}</circle>`
         : line(px, bottom, px, top, 'stroke="var(--chart-warning)" stroke-dasharray="5 4" stroke-width="2"');
     }
-    return `<svg id="fishvisPlot" viewBox="0 0 320 182" aria-label="Length–weight curve with supported lengths shaded">${band + raw + baseline + other + mark}</svg>`;
+    return `<svg id="fishvisPlot" viewBox="0 0 320 200" aria-label="Length–weight curve with supported lengths shaded">${band + raw + baseline + other + mark}</svg>`;
   }
   function countWindowMarks(frames, duration, windows, x, y) {
     const width = duration / windows;
@@ -410,15 +413,15 @@
     const grid = [0, 0.5, 1].map(value =>
       line(x(0), y(value), x(1), y(value), 'class="chartGrid"') +
       text(x(0) - 3, y(value) + 3, Math.round(value * 100) + "%", 'text-anchor="end"') +
-      text(x(value), 112, Math.round(value * 100) + "%", 'text-anchor="middle"')).join("");
+      text(x(value), 118, Math.round(value * 100) + "%", 'text-anchor="middle"')).join("");
     const dots = rows.filter(row => row.x != null && row.y != null).map(row => {
       const px = x(row.x), py = y(row.y);
       const label = `${row.label}. ${number(100 * row.x, 1)}% of marked fish were matched, identified correctly and kept. ${number(100 * row.y, 1)}% of kept estimates were matched and identified correctly.`;
       const id = row.action == null ? "" : pointAttrs("policy", row.action, label);
       return `<circle ${id} cx="${px}" cy="${py}" r="${row.id === selected ? 5 : 4}" fill="${row.id === selected ? "var(--accent)" : "var(--card)"}" stroke="var(--accent)" stroke-width="2">${title(label)}</circle>`;
     }).join("");
-    return `<svg class="gatePlot" viewBox="0 0 246 133" aria-label="Correct matches among kept estimates versus coverage of marked fish">
-      ${grid}${text(x(0) + 4, 17, "Correct matches")}${text(x(0.5), 128, "Fish covered", 'text-anchor="middle"')}${dots}</svg>`;
+    return `<svg class="gatePlot" viewBox="0 0 246 143" aria-label="Correct matches among kept estimates versus coverage of marked fish">
+      ${grid}${text(x(0) + 4, 17, "Correct matches")}${text(x(0.5), 137, "Fish covered", 'text-anchor="middle"')}${dots}</svg>`;
   }
   window.FishLedgerCharts = { weightPairs, weightScatterLegend, mountWeightScatter, lengthWeight, countScatter, countScatterLegend, syncCountScatter, qualityTradeoff };
 })();

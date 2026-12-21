@@ -75,18 +75,36 @@ body { font: 14px/1.5 "Segoe UI", system-ui, sans-serif; min-width: 0; }
 .datasetLabel { margin: 0; font-size: 13px; font-weight: 650; color: var(--accent); }
 #workspaceDescription { margin: 0; color: var(--muted); max-width: 62ch; font-size: clamp(14px, 1.3vw, 17px); }
 body[data-task="fdwe"] #workspaceDescription { max-width: none; }
-.compactDescription { display: none; }
-@media (max-width: 620px) {
-  .compactDescription { display: inline; }
-  .fullDescription { display: none; }
-}
 #fvScaleJump { display: none; }
 #fvScaleStatus { grid-column: 1 / -1; margin: 0; }
 .mediaStatus { margin: 0; padding: 7px 12px; font-size: .875rem; color: var(--muted); overflow-wrap: anywhere; }
 .mediaStatus button { margin-inline-start: 8px; }
 #fvFrameTools { display: none; padding: 10px 12px; }
-body[data-task="fishvis"] #fvFrameTools { display: block; }
-#fvFrameHint { margin: 0 0 6px; }
+body[data-task="fishvis"] #fvFrameTools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+#fvFrameHint { flex: 1 1 16rem; margin: 0; }
+#fvFrameTools .chartButtons, #fvVideoLayers {
+  gap: 6px;
+  margin: 0;
+}
+#fvVideoLayers {
+  border-inline-start: 1px solid var(--line);
+  padding-inline-start: 8px;
+}
+@media (max-width: 540px) {
+  #fvFrameTools .chartButtons, #fvVideoLayers {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    flex-basis: 100%;
+  }
+  #fvVideoLayers { border-inline-start: 0; padding-inline-start: 0; }
+  #fvFrameTools .miniBtn, #fvVideoLayers .miniBtn { min-width: 0; min-height: 44px; white-space: normal; }
+}
 .photoSelect { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; color: var(--muted); font-size: .8125rem; }
 .photoSelect select { min-height: 34px; }
 .workspace :is(.hint,.toolLabel,.miniBtn,.sampleChip,.keyChip,.chartHint,.chartLegend,.rangeTicks,.ctrlLabel,.switch button,.switchCard b,.seg button,.seg2 button,.cmpLabel,.metricRow,.metricRow b,.node,.resultName,.resultGrid dt,.reasonCell,.valCell,.idCell,.evBadge,.statusBadge,.drawerFooter,.metaGrid,.check,.dsTitle,.depChip,.modeBadge,.legend,#chartSummary,.sectionHead > span) {
@@ -154,12 +172,40 @@ body:not([data-task="griidc"]) #gError { display: none; }
 #uw-legend { justify-content: flex-start; padding-inline: 12px; }
 #uw-speed { width: auto; min-width: 65px; min-height: 34px; }
 .toolSet > .sampleSelect { min-width: 55px; min-height: 34px; }
-.gateIntro { margin: -5px 0 0; }
 .chartPanel { padding: 14px 13px 12px; background: var(--card); border-top: 1px solid var(--line); }
 .chartHeading { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
 .chartHeading h3 { font-size: 15px; margin: 0; }
-#ctrl-fishvis .chartHeading { flex-wrap: wrap; }
-#ctrl-fishvis #chartSummary { text-align: left; }
+.measureOutputs, .estimateChecks {
+  display: grid;
+  gap: 12px;
+  padding: 12px;
+  border-top: 1px solid var(--line);
+}
+.measureOutputs { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+.estimateChecks { grid-template-columns: minmax(0, 1fr); }
+.measureOutputs > *, .estimateChecks > * { min-width: 0; }
+.measureOutputs > .chartPanel, .measureOutputs > .cascadeCard, .estimateChecks > .microCard, #fvExploreChart > .chartPanel {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.measureOutputs .chartHeading, #fvExploreChart .chartHeading { flex-wrap: wrap; gap: 2px 8px; }
+.measureOutputs #chartSummary, #fvExploreChart #chartSummary { text-align: left; }
+#fvExploreChart .chartLegend { gap: 2px 10px; }
+.measureOutputs h3, .estimateChecks h3, #fdwePractice h3 { margin: 0; font-size: 15px; }
+.estimateChecks :is(h3, .hint), #fdwePractice :is(h3, .hint) { margin-bottom: 6px; }
+.estimateChecks > section > .hint { margin-top: 6px; }
+#fdweEvalCard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.14fr);
+  align-items: center;
+  gap: 12px;
+}
+#fdwePractice .miniBtn { white-space: normal; }
+.estimateChecks .fdweTestMetrics { min-width: 0; }
+.estimateChecks .metricRow { align-items: flex-start; }
+.estimateChecks .metricRow > b { flex-shrink: 0; white-space: nowrap; }
+.estimateChecks .barLegend { flex-wrap: wrap; }
 #fishvisPlot .chartText { font-size: 14px; }
 #chartSummary { font-size: .8125rem; color: var(--muted); text-align: right; }
 .chartTools, .plotModes, .plotMagnification { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
@@ -208,9 +254,9 @@ body[data-task="fdwe"] #fdweCanvas { width: 100%; height: auto; }
 .pairInterval { stroke: var(--chart-warning); stroke-width: 1.65px; }
 .chartPoint [data-rejected] { fill: var(--chart-withheld); font-weight: 700; }
 .chartEmpty { margin: 24px 0; color: var(--muted); }
-.gatePlot { width: 100%; max-height: 135px; margin-top: 4px; }
+.gatePlot { display: block; width: 100%; max-width: 350px; height: auto; margin: 4px auto; }
 .gatePlot .chartText { font-size: .8125rem; }
-#fdwePlot { touch-action: none; }
+#fdwePlot { touch-action: none; -webkit-user-select: none; user-select: none; }
 #fdwePlot .scatterHitArea { cursor: crosshair; }
 #fdwePlot[data-mode="pan"] .scatterHitArea { cursor: grab; }
 #fdwePlot[data-over-point] { cursor: pointer; }
@@ -232,6 +278,8 @@ body[data-task="fdwe"] #fdweCanvas { width: 100%; height: auto; }
 .field select, .field input[type=number], .ledgerFilters select {
   background: var(--card); border: 1px solid var(--line2); border-radius: 4px; padding: 5px 7px; width: 100%; min-width: 0;
 }
+.chartSpeciesFilter { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.chartSpeciesFilter select { width: auto; max-width: 100%; }
 .customControls { display: grid; gap: 7px; grid-template-columns: 1fr 1fr; margin: 8px 0 1px; }
 .countWindow { min-width: 0; margin: 0; padding: 6px 9px 4px; border: 1px solid var(--line2); border-radius: 4px; }
 .countWindow legend { padding: 0 4px; font-size: .875rem; font-weight: 650; }
@@ -303,6 +351,8 @@ summary { font-weight: 650; cursor: pointer; }
 .gateExplanation { margin: 0; grid-column: 1 / -1; }
 .measureChain { display: grid; gap: 5px; margin: 8px 0; }
 .measureChain button { display: flex; justify-content: space-between; text-align: left; gap: 5px; }
+.measureSteps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; }
+.measureSteps button { justify-content: center; align-items: center; padding: 4px 1px; min-height: 32px; font-size: .8125rem; }
 .measureChain button.on, .chartButtons button.on { background: var(--accent-light); color: var(--accent); border-color: var(--line2); }
 .stepText { border-left: 2px solid var(--accent); padding-left: 7px; }
 .compareList { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; }
@@ -353,6 +403,21 @@ table.ledgerTable tr.row.flash { background: #504437; }
   .appGrid { grid-template-columns: minmax(180px, 1fr) minmax(0, 2.25fr) minmax(225px, 1.1fr); gap: 10px; }
   .seg { grid-template-columns: repeat(2, 1fr); }
 }
+@media (min-width: 901px) {
+  .measureOutputs { grid-template-columns: minmax(0, 1fr); }
+  #fvCascade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+  #fvCascade .node { margin-top: 0; gap: 4px; }
+}
+/* Keep the policy chart readable while the three-column desktop layout narrows. */
+@media (min-width: 901px) and (max-width: 1280px) {
+  #fvExploreChart #fishvisPlot .chartText { font-size: 18px; }
+  #fdweEvalCard { grid-template-columns: minmax(0, 1fr); }
+  #fdweEvalCard .gatePlot { max-width: 460px; }
+}
+/* At wide desktop widths the practice checks have room for their labels in one column. */
+@media (min-width: 1500px) {
+  #fdwePractice .customControls { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 900px) {
   body[data-task="fishvis"] #fvScaleJump { display: inline-flex; margin-top: 10px; }
   #scaleToggle { scroll-margin-block: 90px 85px; }
@@ -373,6 +438,7 @@ table.ledgerTable tr.row.flash { background: #504437; }
   .scenePills button { font-size: .8125rem; padding-inline: 3px; }
   .canvasStage { height: clamp(215px, 68vw, 320px); }
   .chartHeading { flex-wrap: wrap; }
+  .measureOutputs, #fdweEvalCard { grid-template-columns: minmax(0, 1fr); }
   #chartSummary { text-align: left; }
   #fdwePairs .chartText { font-size: 14px; }
   #countPlot .chartText, #fdwePlot .chartText { font-size: 19px; }

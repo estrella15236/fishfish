@@ -321,7 +321,7 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
 .toast.ok{background:#0f172a;color:#e2e8f0}
 .toast.bad{background:#7f1d1d;color:#fee2e2}
 </style>
-<link rel="stylesheet" href="./fishledger-workspace.css?v=chi7" />
+<link rel="stylesheet" href="./fishledger-workspace.css?v=chi9-layout" />
 </head>
 <body data-task="fishvis">
 <header class="topbar">
@@ -344,9 +344,9 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
   <div class="workspaceTitle">
     <div class="titleCopy">
       <p class="datasetLabel" id="workspaceDataset">FishVIS · Fixed-view video</p>
-      <h1 id="workspaceHeading">Can you trust this weight?</h1>
-      <p id="workspaceDescription">Switch off the physical scale to see which measurements still hold.</p>
-      <button class="btn" id="fvScaleJump" type="button">Go to physical scale controls</button>
+      <h1 id="workspaceHeading">Measure fish from video</h1>
+      <p id="workspaceDescription">Select a fish, then change the camera scale to see what happens to its length and weight.</p>
+      <button class="btn" id="fvScaleJump" type="button">Go to camera scale</button>
     </div>
     <div class="workspaceActions">
       <button class="btn" id="resetTask">Reset task</button>
@@ -372,6 +372,10 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
         <button class="miniBtn playBtn" id="fvPlay" aria-label="Play or pause video">▶</button>
         <input type="range" id="fvTimeRange" min="0" max="0" step="0.01" value="0" aria-label="FishVIS timeline" />
         <select class="sampleSelect" id="fvSpeed" aria-label="Measurement video speed"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="3">3×</option></select>
+        <div class="chartButtons" id="fvVideoLayers" role="group" aria-label="Detection boxes">
+          <button class="miniBtn on" data-layer="evidence" type="button" aria-pressed="true">Show all boxes</button>
+          <button class="miniBtn" data-layer="original" type="button" aria-pressed="false">Hide boxes</button>
+        </div>
       </div>
       <div class="toolSet" id="tools-griidc">
         <button class="miniBtn playBtn" id="gPlay" aria-label="Play or pause count video">▶</button>
@@ -408,10 +412,28 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
         <button class="miniBtn" id="fvPrevFish" type="button">Previous fish</button>
         <button class="miniBtn" id="fvJumpFrame" type="button">Next fish</button>
       </div>
-      <div class="chartButtons" id="fvVideoLayers" role="group" aria-label="Video view">
-        <button class="miniBtn on" data-layer="evidence" type="button" aria-pressed="true">Show all boxes</button>
-        <button class="miniBtn" data-layer="original" type="button" aria-pressed="false">Hide boxes</button>
+    </div>
+
+    <div id="fvOutputs" class="measureOutputs">
+      <section class="cascadeCard" aria-labelledby="fvOutputsHeading">
+        <h3 id="fvOutputsHeading">Current outputs</h3>
+        <div class="cascade" id="fvCascade"></div>
+        <p class="hint"><a id="fvCompareReference" href="#fdwe">Compare estimates with scale readings</a> using fish photos from FDWE.</p>
+      </section>
+      <div class="chartPanel" id="workChart">
+        <div class="chartHeading"><h3 id="chartTitle">Length–weight relationship</h3><span id="chartSummary"></span></div>
+        <label class="field chartSpeciesFilter" id="fdweSpeciesFilter" hidden>Filter by species<select id="fdweSpecies" disabled><option value="">All species</option></select></label>
+        <div class="chartTools" id="chartTools" hidden></div>
+        <div id="chartSurface"></div>
+        <div id="chartActions"></div>
       </div>
+    </div>
+    <div id="fdweChecks" class="estimateChecks" hidden>
+      <section class="microCard" aria-labelledby="fdweTestHeading">
+        <h3 id="fdweTestHeading">Compare checks on 197 marked fish</h3>
+        <p class="hint">Select 1 of 4 dots to apply its checks. Every dot uses the same test photos.</p>
+        <div id="fdweEvalCard"><span class="hint">Loading test results…</span></div>
+      </section>
     </div>
 
   </section>
@@ -425,22 +447,18 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
     <div class="sectionHead"><h2>Explore</h2><span id="ctrlPolicyTag">Scale on</span><span id="modeBadge" class="modeBadge">Saved example results</span></div>
     <div class="ctrlBody">
       <div class="ctrlView" id="ctrl-fdwe">
-        <details class="microCard"><summary>Filter by reference species</summary>
-          <label class="field">Species in dataset annotations<select id="fdweSpecies"><option value="">Include every reference species</option></select></label>
-        </details>
         <div class="sliderField">
           <label for="fdweLevel">Target coverage <output id="fdweLevelValue">0.90</output></label>
           <input type="range" id="fdweLevel" min="0.80" max="0.99" step="0.01" value="0.90" aria-describedby="fdweCoverageHint" disabled />
           <div class="rangeTicks"><span>0.80</span><button class="axisTick" data-level="0.90" disabled>0.90</button><button class="axisTick" data-level="0.95" disabled>0.95</button><span>0.99</span></div>
-          <p class="hint" id="fdweCoverageHint" role="status">Loading calibration evidence…</p>
+          <p class="hint" id="fdweCoverageHint" role="status">Loading weight ranges…</p>
         </div>
         <div class="sliderField">
           <label for="fdweTolerance">Weight tolerance <output id="fdweToleranceValue">±50 g</output></label>
           <input type="range" id="fdweTolerance" min="5" max="300" step="5" value="50" />
           <p class="hint">The entire interval must fit within the estimate ± this tolerance.</p>
         </div>
-        <div class="ctrlLabel">Which estimates should count?</div>
-        <p class="hint gateIntro">Choose which estimates to keep. Orange dashed boxes mark estimates that did not pass the checks.</p>
+        <div class="ctrlLabel">Checks for keeping estimates</div>
         <div class="seg" id="fdwePolicyButtons" role="group" aria-label="Checks for keeping weight estimates">
           <button data-policy="fdwe_baseline" class="on" aria-describedby="gateExplanation">Basic checks</button>
           <button data-policy="fdwe_lenient" aria-describedby="gateExplanation">Clear photo</button>
@@ -463,24 +481,19 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
             <span class="cmpNum hot" id="cmpBlocked">0</span>
           </div>
         </div>
-        <details class="microCard">
-          <summary>Compare four sets of checks on 197 marked fish</summary>
-          <p class="hint">Select a dot to apply those checks. The test uses the same fish for every dot.</p>
-          <p class="hint">Read across for the share of marked fish successfully matched, identified and kept. Read up for the share of kept estimates that matched a fish and got its species right.</p>
-          <div id="fdweEvalCard"><span class="hint">loading…</span></div>
-        </details>
-        <details class="microCard" id="fdweCustomPanel">
-          <summary>Try your own checks on practice photos</summary>
+        <section class="microCard" id="fdwePractice" aria-labelledby="fdweCustomHeading">
+          <h3 id="fdweCustomHeading">Try your own checks on practice photos</h3>
           <div class="customControls">
-            <label class="field">Minimum fish detection score <input type="number" data-custom-gate="minDetectorScore" min="0.25" max="1" step="any" value="0.25" /></label>
-            <label class="field">Minimum fish species score <input type="number" data-custom-gate="minSpeciesProb" min="0.8" max="1" step="any" value="0.8" /></label>
-            <label class="field">Minimum distance from photo edge (px) <input type="number" data-custom-gate="minEdgeMarginPx" min="0" max="640" step="any" value="0" /></label>
+            <label class="field">Minimum detection score <input type="number" data-custom-gate="minDetectorScore" min="0.25" max="1" step="any" value="0.25" /></label>
+            <label class="field">Minimum species score <input type="number" data-custom-gate="minSpeciesProb" min="0.8" max="1" step="any" value="0.8" /></label>
+            <label class="field">Distance from the edge (px) <input type="number" data-custom-gate="minEdgeMarginPx" min="0" max="640" step="any" value="0" /></label>
             <label class="field">Minimum photo sharpness <input type="number" data-custom-gate="minSharpness" min="0" step="any" value="0" /></label>
           </div>
           <div id="fdweCustomPlot"></div>
-          <p class="hint" id="fdweCustomResult">Loading practice results…</p>
+          <p class="hint" id="fdweCustomResult" role="status">Loading practice results…</p>
           <button class="miniBtn" id="fdweCustomReset">Use selected preset values</button>
-        </details>
+          <button class="miniBtn" id="fdweCustomRetry" hidden>Retry loading practice photos</button>
+        </section>
       </div>
 
       <div class="ctrlView on" id="ctrl-fishvis">
@@ -508,17 +521,7 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
           <div class="rangeTicks"><span>−10%</span><button class="axisTick" data-offset="0">0%</button><button class="axisTick" data-offset="5">+5%</button><span>+10%</span></div>
           <p class="hint" id="fvScaleHint">Try a different size conversion and see which weights change.</p>
         </div>
-        <div class="cascadeCard">
-          <div class="cardTitle">Current outputs</div>
-          <div class="cascade" id="fvCascade"></div>
-          <p class="hint"><a id="fvCompareReference" href="#fdwe">Compare estimates with scale readings</a> using fish photos from FDWE.</p>
-        </div>
-        <div class="chartPanel" id="workChart">
-          <div class="chartHeading"><h3 id="chartTitle">Length–weight relationship</h3><span id="chartSummary"></span></div>
-          <div class="chartTools" id="chartTools" hidden></div>
-          <div id="chartSurface"></div>
-          <div id="chartActions"></div>
-        </div>
+        <div id="fvExploreChart"></div>
       </div>
 
       <div class="ctrlView" id="ctrl-griidc">
@@ -617,7 +620,7 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
 <script src="fishledger-contracts.js"></script>
 <script src="fishledger-ledger.js"></script>
 <script src="prediction-interval.js"></script>
-<script src="fishledger-charts.js?v=plain-language-3"></script>
-<script src="fishledger-app.js?v=plain-language-2"></script>
+<script src="fishledger-charts.js?v=chi9-layout"></script>
+<script src="fishledger-app.js?v=chi9-layout"></script>
 </body>
 </html>

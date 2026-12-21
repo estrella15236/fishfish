@@ -81,6 +81,12 @@
     .mediaHeading { padding:7px 11px;border-bottom:1px solid var(--line); }
     .mediaHeading .button { flex:none; }
     #uw-scale-label { display:block;font-size:.8125rem; }
+    .distanceBar, #uw-manual-box { display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:.825rem; }
+    .distanceBar { background:var(--accent-light);padding:8px 12px;justify-content:space-between; }
+    #uw-manual-info { margin:0;flex:1 1 215px; }
+    #uw-mm { width:6rem;padding:6px;border:1px solid var(--edge);border-radius:4px; }
+    #uw-apply { background:var(--accent);color:white; }
+    .uploadMain[data-calibrating] #upload-canvas { cursor:crosshair;touch-action:manipulation; }
     .stage { --stage-height:clamp(225px,39vh,475px);position:relative;display:flex;align-items:center;justify-content:center;height:var(--stage-height);overflow:hidden; }
     #upload-video { display:none; }
     #upload-canvas { display:block;width:auto;height:auto;max-width:100%;max-height:100%; }
@@ -102,7 +108,12 @@
     #uw-timeline svg { display:block;width:100%;height:auto; }
     #uw-timeline .chartText { font-size:clamp(13px,1.38vw,19px); }
     #uw-timeline .chartPoint { cursor:pointer; }
-    #uw-timeline .chartPoint:focus-visible circle[data-count-observation] { stroke:var(--ink);stroke-width:3px; }
+    #uw-timeline .chartPoint:focus-visible circle { stroke:var(--ink);stroke-width:3px; }
+    .timelineModes { display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 2px; }
+    .timelineModes button[aria-pressed="true"] { color:var(--ink);background:var(--accent-light);border-color:var(--accent);font-weight:700; }
+    .timelineModes button:disabled { color:var(--muted);opacity:.7; }
+    .timelineRanges { fill:none;stroke:var(--chart-measured);stroke-width:2.25;pointer-events:none; }
+    .timelineMissing { fill:var(--card);stroke:var(--chart-neutral);stroke-width:1.6; }
     #uw-tl-help { margin-top:3px; }
     .sampleNavigation { display:flex;flex-wrap:wrap;gap:5px; }
     .sampleNavigation button { min-height:34px; }
@@ -196,15 +207,25 @@
     <section>
       <h2 class="panelTitle">Example videos</h2>
       <div class="sampleButtons" role="group" aria-label="Example videos">
-        <button type="button" aria-pressed="false" data-count-only data-clip="assets/demo-videos/ifremer-trawl-10s.mp4">
+        <button type="button" aria-pressed="false" data-example="trawl" data-count-only data-clip="assets/demo-videos/ifremer-trawl-10s.mp4">
           <img decoding="async" alt="" src="assets/demo-videos/ifremer-trawl-poster.jpg">
           <span class="clipTitle">Trawl camera <small>10 s</small></span>
           <span class="clipPurpose">Count fish in an Ifremer clip.</span>
         </button>
-        <button type="button" aria-pressed="false" data-conveyor-crop data-clip="assets/demo-videos/fishvis-multispecies-10s.mp4">
+        <button type="button" aria-pressed="false" data-example="conveyor" data-conveyor-crop data-clip="assets/demo-videos/fishvis-multispecies-10s.mp4">
           <img decoding="async" alt="" src="assets/demo-videos/fishvis-poster.jpg">
           <span class="clipTitle">Conveyor camera <small>10 s</small></span>
           <span class="clipPurpose">Measure fish in a FishVIS clip.</span>
+        </button>
+        <button type="button" aria-pressed="false" data-example="tank" data-count-only data-clip="assets/demo-videos/griidc-mahi-15s.mp4">
+          <img decoding="async" alt="" src="assets/demo-videos/griidc-poster.jpg">
+          <span class="clipTitle">Rearing tank <small>15 s</small></span>
+          <span class="clipPurpose">Count a school from above.</span>
+        </button>
+        <button type="button" aria-pressed="false" data-example="lab" data-clip="assets/demo-videos/killifish-lab-8s.mp4">
+          <img decoding="async" alt="" src="assets/demo-videos/killifish-lab.jpg">
+          <span class="clipTitle">Behavior lab <small>8 s</small></span>
+          <span class="clipPurpose">Follow a killifish in profile.</span>
         </button>
       </div>
       <p id="clipNote" class="clipNote helpText" hidden></p>
@@ -223,34 +244,10 @@
     <section aria-labelledby="uw-settings-title">
       <h2 class="panelTitle" id="uw-settings-title">Analysis settings</h2>
       <section class="inputSection">
-        <label for="uw-domain" class="fieldLabel"><strong>Camera setup</strong></label>
-        <select id="uw-domain" class="fieldControl" aria-describedby="uw-domain-info">
-          <option value="general">General camera</option>
-          <option value="fdwe">Fixed conveyor · FDWE dataset</option>
-          <option value="fishvis">Overhead conveyor · FishVIS dataset</option>
-          <option value="rockfish">Overhead bucket · black and yellowtail rockfish</option>
-        </select>
-        <p id="uw-domain-info" class="helpText">Use this for ordinary footage. Add a known scale to measure length.</p>
-      </section>
-
-      <section class="inputSection">
-        <label for="uw-scale-mode" class="fieldLabel"><strong>Measurement scale</strong></label>
-        <select id="uw-scale-mode" class="fieldControl" aria-describedby="uw-scale-info">
-          <option value="none">No added scale</option>
-          <option value="aruco">Printed square marker (ArUco)</option>
-          <option value="manual">Two points with a known distance</option>
-        </select>
-        <div id="uw-aruco-box" class="hidden">
-          <label for="uw-marker" class="fieldLabel">Marker edge length (mm)</label>
-          <input id="uw-marker" type="number" min="1" step="0.1" value="50" class="fieldControl" />
-        </div>
-        <div id="uw-manual-box" class="hidden">
-          <label for="uw-mm" class="fieldLabel">Distance between points (mm)</label>
-          <input id="uw-mm" type="number" min="1" step="0.1" value="100" class="fieldControl" />
-          <button id="uw-manual-start" type="button" class="miniButton fieldLabel">Select two points in the image</button>
-          <p id="uw-manual-info" class="helpText">Use endpoints in the same plane.</p>
-        </div>
-        <p id="uw-scale-info" class="helpText">Counting works without a scale. Add a known distance to measure in centimetres.</p>
+        <input id="uw-domain" type="hidden" value="general">
+        <input id="uw-scale-mode" type="hidden" value="none">
+        <p id="uw-domain-info" class="fieldLabel">Automatic scale</p>
+        <p id="uw-scale-info" class="helpText" role="status">Open a file to check for a known scale.</p>
       </section>
 
       <section class="inputSection">
@@ -263,7 +260,7 @@
 
       <section class="inputSection">
         <h3>Small fish detection</h3>
-        <label class="micro"><input id="uw-tiled" type="checkbox" /> Search in nine smaller image areas. This takes longer.</label>
+        <label class="micro"><input id="uw-tiled" type="checkbox" /> Search in tiles (slower)</label>
       </section>
     </section>
     <a class="exampleReturn" id="uw-return" href="index.html#fdwe" hidden>Return to Estimate weight</a>
@@ -274,6 +271,19 @@
       <div class="mediaHeading">
         <div><strong id="uw-title">Preview</strong><span id="uw-scale-label" class="subtle"></span></div>
         <button id="uw-detect" type="button" class="button primary" disabled>Analyze now</button>
+      </div>
+      <div class="distanceBar" id="uw-distance" hidden>
+        <span id="uw-distance-label"></span>
+        <button id="uw-manual-start" type="button" class="miniButton">Add known distance</button>
+        <button id="uw-clear-distance" type="button" class="miniButton" hidden>Remove distance</button>
+        <form id="uw-manual-box" hidden>
+          <p id="uw-manual-info" role="status"></p>
+          <label id="uw-mm-field" hidden>Distance (mm)
+            <input id="uw-mm" type="number" inputmode="decimal" min="0" step="any" required>
+          </label>
+          <button id="uw-apply" class="miniButton" type="submit" hidden>Apply distance</button>
+          <button id="uw-cancel" class="miniButton" type="button">Cancel</button>
+        </form>
       </div>
       <div id="uw-stage" class="stage canvas-stage-bg">
         <video id="upload-video" class="hidden" muted playsinline loop></video>
@@ -303,6 +313,12 @@
       </div>
       <p id="uw-result-count">Analyze a photo or video to see fish detections.</p>
       <div id="uw-timeline-panel" hidden>
+        <div class="timelineModes" role="group" aria-label="Video chart">
+          <button type="button" class="miniButton" data-timeline-mode="detections" aria-controls="uw-timeline" aria-pressed="true">Detections</button>
+          <button type="button" class="miniButton" data-timeline-mode="length" aria-controls="uw-timeline" aria-pressed="false">Length</button>
+          <button type="button" class="miniButton" data-timeline-mode="weight" aria-controls="uw-timeline" aria-pressed="false">Weight</button>
+        </div>
+        <p id="uw-tl-unavailable" class="helpText" hidden></p>
         <div id="uw-timeline"></div>
         <div class="chartLegend" id="uw-tl-legend"></div>
         <p class="helpText" id="uw-tl-help"></p>
@@ -338,7 +354,7 @@
   </aside>
 </main>
 <footer class="footer">
-  <p class="helpText">The Ifremer and FishVIS clips are excerpts. <a href="./CREDITS.md">Sources and licenses</a></p>
+  <p class="helpText">Video excerpts from Ifremer, FishVIS, GRIIDC and Dryad. <a href="./CREDITS.md">Sources and licenses</a></p>
   <nav class="footerNav" aria-label="Project resources">
     <a href="validate.html">Reproducibility</a>
     <a href="archive/">Archive</a>
@@ -375,8 +391,9 @@
 <script src="entity-ledger.js"></script>
 <script src="prediction-interval.js"></script>
 <script src="capture-geometry.js"></script>
-<script src="upload-infer.js?v=chi6"></script>
-<script src="fishledger-charts.js?v=plain-language-3"></script>
-<script src="upload-workbench.js?v=plain-language-2"></script>
+<script src="upload-infer.js?v=chi8"></script>
+<script src="fishledger-charts.js?v=chi9-layout"></script>
+<script src="upload-timeline-charts.js?v=chi8"></script>
+<script src="upload-workbench.js?v=chi9"></script>
 </body>
 </html>

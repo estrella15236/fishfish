@@ -609,6 +609,16 @@ async function setFilters(page, f) {
     await page.click('[data-weight-chart="scatter"]');
     await page.waitForFunction(() => window.__fishledger.state.scenes.fdwe.gallery?.length &&
       !!document.querySelector("#fdwePlot"));
+    const speciesSelect = page.locator("#fdweSpecies");
+    const speciesNames = await speciesSelect.locator("option").evaluateAll(options => options.map(option => option.value).filter(Boolean));
+    await speciesSelect.selectOption(speciesNames[0]);
+    const speciesFilter = await page.evaluate(() => {
+      const scene = window.__fishledger.state.scenes.fdwe;
+      const ids = [...document.querySelectorAll('#fdwePlot [data-chart-action="weight"]')].map(point => point.dataset.chartId);
+      return { count: ids.length, allMatch: ids.every(id => scene.candidateRows.get(id).row.meta.trueSpecies === scene.species) };
+    });
+    check("FDWE_species_filter_direct", "the visible species selector filters the chart", speciesFilter, speciesFilter.count > 0 && speciesFilter.allMatch);
+    await speciesSelect.selectOption("");
     const plotArea = page.locator("#fdwePlot .scatterHitArea");
     const plotMarks = page.locator('#fdwePlot [data-chart-action="weight"]');
     const originalCount = await plotMarks.count();
@@ -622,6 +632,7 @@ async function setFilters(page, f) {
       await rejected.locator("path").count() === 1);
     await setPolicy(page, "fdwe_baseline");
     await page.click('[data-level="0.90"]');
+    await plotArea.evaluate(el => el.scrollIntoView({ block: "center" }));
     const near = await plotMarks.evaluateAll(points => {
       const matrix = points[0].ownerSVGElement.getScreenCTM();
       const coordinates = points.map(point => {
@@ -638,6 +649,7 @@ async function setFilters(page, f) {
     await page.waitForFunction(id => window.__fishledger.state.scenes.fdwe.selected === id, near.id);
     check("FDWE_scatter_nearby_pick", "a click 12 CSS pixels from a point selects the hovered fish", { hover, id: near.id }, hover === near.id);
     async function dragPlot(from, to) {
+      await plotArea.evaluate(el => el.scrollIntoView({ block: "center" }));
       const box = await plotArea.boundingBox();
       await page.mouse.move(box.x + box.width * from[0], box.y + box.height * from[1]);
       await page.mouse.down();
@@ -646,20 +658,29 @@ async function setFilters(page, f) {
     }
     const readView = () => page.evaluate(() => window.__fishledger.state.scenes.fdwe.plot.viewport);
     const movePlot = page.locator('[data-plot-mode="pan"]');
-    const moveHiddenAtHome = await movePlot.isHidden();
+    const selectArea = page.locator('[data-plot-mode="group"]');
+    const panAtHome = await movePlot.isVisible() && await movePlot.getAttribute("aria-pressed") === "true";
+    await dragPlot([0.13, 0.48], [0.53, 0.96]);
+    const homeDrag = await page.evaluate(() => window.__fishledger.state.scenes.fdwe.brush);
     await page.click('[data-plot-zoom="in"]');
     const zoomed = await readView();
     const zoomedCount = await plotMarks.count();
-    check("Z01_button_zoom", "zoom shows a narrower view and makes moving the plot available", { zoomed, zoomedCount, originalCount, moveHiddenAtHome },
-      !!zoomed && zoomedCount > 0 && zoomedCount < originalCount && moveHiddenAtHome && await movePlot.isVisible() &&
-      await movePlot.getAttribute("aria-pressed") === "false" &&
+    check("Z01_button_zoom", "Pan is the default, and zoom narrows the view so it can move", { zoomed, zoomedCount, originalCount, panAtHome, homeDrag },
+      !!zoomed && zoomedCount > 0 && zoomedCount < originalCount && panAtHome && homeDrag === null &&
+      await movePlot.getAttribute("aria-pressed") === "true" &&
       await page.locator("#chartSummary").innerText() === originalSummary);
 
-    await movePlot.click();
     await dragPlot([0.40, 0.35], [0.24, 0.35]);
     const panned = await readView();
     check("Z02_drag_pan", "x range moves without changing its width", panned, !!zoomed && !!panned &&
       panned.x[0] > zoomed.x[0] && Math.abs((panned.x[1] - panned.x[0]) - (zoomed.x[1] - zoomed.x[0])) < 1e-6);
+    const plotTextSelection = await page.evaluate(() => ({
+      selection: getSelection().toString(),
+      axis: getComputedStyle(document.querySelector("#fdwePlot .chartText")).userSelect,
+      hint: getComputedStyle(document.querySelector("#weightPlotHint")).userSelect
+    }));
+    check("FDWE_drag_preserves_page_selection", "pan leaves no highlighted text, with selection disabled only in the scatter plot", plotTextSelection,
+      plotTextSelection.selection === "" && plotTextSelection.axis === "none" && plotTextSelection.hint !== "none");
     const point = plotMarks.first();
     const id = await point.getAttribute("data-chart-id");
     await point.press("Enter");
@@ -668,9 +689,22 @@ async function setFilters(page, f) {
     check("Z03_select_in_zoom", panned, afterSelection, !!panned && !!afterSelection &&
       panned.x.every((n, i) => Math.abs(n - afterSelection.x[i]) < 1e-6));
 
+    await selectArea.click();
+    await page.locator("#fdwePlot").press("ArrowLeft");
+    const lockedWithKeyboard = await readView();
+    await dragPlot([0.02, 0.05], [0.15, 0.2]);
+    const lockedWithPointer = await readView();
+    check("Z10_select_area_locks_pan", "Select area keeps the same view during pointer drags and arrow keys", { panned, lockedWithKeyboard, lockedWithPointer },
+      JSON.stringify(lockedWithKeyboard) === JSON.stringify(afterSelection) &&
+      JSON.stringify(lockedWithPointer) === JSON.stringify(afterSelection));
+    await movePlot.click();
+    await page.locator("#fdwePlot").press("ArrowLeft");
+    const keyboardPan = await readView();
+    check("Z11_pan_keyboard", "an arrow key moves the view in Pan mode", { panned, keyboardPan }, keyboardPan.x[0] < panned.x[0]);
     await page.click('[data-plot-zoom="reset"]');
     const resetView = await readView();
     check("Z04_reset_view", null, resetView, resetView === null && await plotMarks.count() === originalCount);
+    await selectArea.click();
     await dragPlot([0.13, 0.48], [0.53, 0.96]);
     const group = await page.evaluate(() => window.__fishledger.state.scenes.fdwe.brush.size);
     check("Z05_group_selection_preserved", "selected subset without zoom", group,
@@ -695,6 +729,26 @@ async function setFilters(page, f) {
     check("Z08_escape_clears_group", "Escape clears the group and keeps keyboard focus on the plot", keyboardClear,
       keyboardClear.brush === null && keyboardClear.focus === "fdwePlot");
 
+    const testDots = page.locator('#fdweEvalCard [data-chart-action="policy"]');
+    const testIds = await testDots.evaluateAll(dots => dots.map(dot => dot.dataset.chartId));
+    const testFocus = [];
+    for (const policy of testIds) {
+      const dot = page.locator(`#fdweEvalCard [data-chart-id="${policy}"]`);
+      await dot.press("Enter");
+      testFocus.push(await dot.evaluate(el => el === document.activeElement && el.dataset.chartId === window.__fishledger.state.scenes.fdwe.policy));
+    }
+    const testResults = await page.locator("#fdweEvalCard").innerText();
+    check("FDWE_visible_test_dots", "all four dots are keyboard-operable and Species + edge shows the original results", { testIds, testFocus, testResults },
+      testIds.length === 4 && testFocus.every(Boolean) && /197 marked fish/.test(testResults) && testResults.includes("94.9%"));
+    const customSharpness = page.locator('[data-custom-gate="minSharpness"]');
+    await customSharpness.fill("10000000");
+    const noKeptResult = await page.locator("#fdweCustomResult").innerText();
+    const noKeptLegend = await page.locator("#fdweCustomPlot").innerText();
+    await page.click("#fdweCustomReset");
+    check("FDWE_visible_practice_zero", "practice results use 424 marked fish and describe an absent custom dot", { noKeptResult, noKeptLegend },
+      /No estimates passed for the 424 marked fish/.test(noKeptResult) && !noKeptLegend.includes("filled dot") &&
+      (await page.locator("#fdweCustomPlot").innerText()).includes("land on the same point"));
+
     section("Media layout and count range");
     for (const width of [1600, 750, 390, 320]) {
       await page.setViewportSize({ width, height: 844 });
@@ -705,15 +759,37 @@ async function setFilters(page, f) {
             const { x, y, width, height } = document.getElementById(id).getBoundingClientRect();
             return { x, y, width, height };
           };
+          const videoButtons = selector => [...document.querySelectorAll(selector)].map(b => ({
+            y: b.getBoundingClientRect().y, fits: b.scrollWidth <= b.clientWidth && b.scrollHeight <= b.clientHeight
+          }));
+          const steps = [...document.querySelectorAll(".measureSteps button")];
           return { observe: bounds("observe"), media: bounds("canvasStage"), explore: bounds("explore"), verify: bounds("verify"),
             chart: bounds("workChart"), chartParent: document.querySelector("#workChart").parentElement.id,
+            outputs: bounds("fvOutputsHeading"), test: bounds("fdweTestHeading"), practice: bounds("fdweCustomHeading"),
+            practiceParent: document.getElementById("fdwePractice").parentElement.id,
+            fishButtons: videoButtons("#fvFrameTools button"), boxButtons: videoButtons("#tools-fishvis #fvVideoLayers button"),
+            steps: steps.map(button => ({ label: button.getAttribute("aria-label"), y: button.getBoundingClientRect().y, fits: button.scrollWidth <= button.clientWidth })),
             overflow: document.documentElement.scrollWidth > innerWidth };
         });
-        check(`media_${tab}_${width}`, "largest media area with later chart or right-side chart", layout,
+        const sameRow = buttons => buttons.length === 2 && buttons.every(b => b.fits && b.y === buttons[0].y);
+        const measureChartLayout = width > 900
+          ? layout.chartParent === "fvExploreChart" && layout.chart.x > layout.observe.x + layout.observe.width
+          : layout.chartParent === "fvOutputs" && (width > 515
+            ? layout.outputs.x < layout.chart.x && Math.abs(layout.outputs.y - layout.chart.y) < 15
+            : layout.outputs.y < layout.chart.y);
+        const measurementLayout = measureChartLayout && layout.outputs.y > layout.media.y + layout.media.height && layout.steps.length === 4 &&
+          layout.steps.every(step => step.y === layout.steps[0].y && step.fits && step.label) &&
+          sameRow(layout.fishButtons) && layout.fishButtons[0].y > layout.media.y + layout.media.height &&
+          sameRow(layout.boxButtons) && layout.boxButtons[0].y < layout.media.y;
+        const estimateLayout = layout.test.y > layout.media.y + layout.media.height && (width > 900
+          ? layout.practiceParent === "ctrl-fdwe" && layout.practice.x > layout.observe.x + layout.observe.width
+          : layout.practiceParent === "fdweChecks" && layout.practice.y > layout.test.y);
+        check(`media_${tab}_${width}`, "media and controls fit their responsive locations", layout,
           !layout.overflow && (width > 900 ?
             layout.verify.x < layout.observe.x && layout.observe.x < layout.explore.x && layout.observe.width > layout.explore.width :
             layout.media.y < Math.min(layout.explore.y, layout.verify.y)) &&
-          (tab === "fishvis" ? layout.chartParent === "ctrl-fishvis" : layout.chart.y >= layout.media.y + layout.media.height));
+          (tab === "fishvis" && width > 900 || layout.chart.y >= layout.media.y + layout.media.height) &&
+          (tab !== "fishvis" || measurementLayout) && (tab !== "fdwe" || estimateLayout));
       }
     }
     await page.setViewportSize({ width: 1600, height: 844 });
@@ -847,7 +923,7 @@ async function setFilters(page, f) {
       await area.scrollIntoViewIfNeeded();
       const touch = await touchContext.newCDPSession(touchPage);
       async function dragTouch(from, to) {
-        await area.scrollIntoViewIfNeeded();
+        await area.evaluate(el => el.scrollIntoView({ block: "center" }));
         const box = await area.boundingBox();
         const point = (ratio) => ({
           x: Math.round(box.x + (from[0] + (to[0] - from[0]) * ratio) * box.width),
@@ -860,6 +936,7 @@ async function setFilters(page, f) {
         await touch.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
       }
       const touchView = () => touchPage.evaluate(() => window.__fishledger.state.scenes.fdwe.plot);
+      await touchPage.locator('[data-plot-mode="group"]').tap();
       await dragTouch([0.13, 0.48], [0.53, 0.96]);
       const touchGroup = await touchPage.evaluate(() => window.__fishledger.state.scenes.fdwe.brush?.size);
       const touchArea = await area.boundingBox();
@@ -869,12 +946,20 @@ async function setFilters(page, f) {
         { touchGroup, touchClear }, touchGroup > 0 && touchClear === null);
       await touchPage.locator('[data-plot-zoom="in"]').tap();
       const touchZoom = await touchView();
-      await touchPage.locator('[data-plot-mode="pan"]').tap();
+      await dragTouch([0.50, 0.40], [0.35, 0.40]);
+      const touchLocked = await touchView();
+      // Test the default Pan gesture in a fresh view to isolate the two CDP gestures.
+      await touchPage.reload();
+      await touchPage.waitForFunction(() => window.__fishledger?.state.scenes.fdwe.gallery?.length);
+      await touchPage.locator('[data-plot-zoom="in"]').tap();
+      const defaultTouchZoom = await touchView();
       await dragTouch([0.50, 0.40], [0.35, 0.40]);
       const touchPan = await touchView();
-      check("Z06_touch_zoom_and_pan", "zoom and Move plot make the touch viewport move",
-        { zoom: touchZoom.viewport, pan: touchPan.viewport }, touchZoom.mode === "group" && touchPan.mode === "pan" &&
-        !!touchZoom.viewport && !!touchPan.viewport && touchPan.viewport.x[0] > touchZoom.viewport.x[0]);
+      check("Z06_touch_zoom_and_pan", "the zoomed view moves by touch in Pan mode and stays fixed in Select area mode",
+        { zoom: touchZoom, locked: touchLocked, defaultZoom: defaultTouchZoom, pan: touchPan }, touchZoom.mode === "group" &&
+        defaultTouchZoom.mode === "pan" && touchPan.mode === "pan" &&
+        JSON.stringify(touchZoom.viewport) === JSON.stringify(touchLocked.viewport) &&
+        !!defaultTouchZoom.viewport && !!touchPan.viewport && touchPan.viewport.x[0] > defaultTouchZoom.viewport.x[0]);
       await touchPage.goto(base + "index.html#griidc");
       await touchPage.waitForFunction(() => !document.querySelector("#gWindow").disabled);
       const countTouch = await touchContext.newCDPSession(touchPage);

@@ -84,7 +84,8 @@
 - FishVIS：Zenodo 21682300 v1.02，CC BY 4.0；10 s 窗口 2532–2611，80 帧，7 鱼种 + 1 鱿鱼。视频 SHA-256 `975c9382...6656`。
 - GRIIDC：R6.x804.000:0048，DOI 10.7266/P99AAVCN，CC0；原片 `GOPR0080.MP4` SHA-256 `7e2f883e...56d1`；15 s 样例 SHA-256 `cfba3187...e7da`；参考总重 5473.6 g 来自同批实称组均值。
 - Rockfish：Dryad 10.5061/dryad.ghx3ffbnk，CC0；四张作者 CSV 已核验；视频文件尚未取得（file_stream 403）。
-- killifish：Dryad 10.5061/dryad.xwdbrv1pt，CC0；预览 15 个体/30 段；完整视频 14 GB 尚未取得（403）。
+- Behavior lab 使用 [Dryad Predator Cue Experiments](https://doi.org/10.5061/dryad.xwdbrv1pt) 的 CC0 源视频 `AMHP13pre.MP4`。截取 28–36 秒，裁切至 512 × 288（左上角 448, 416），缩放至 768 × 432，转码为无声 15 fps H.264。画面为侧拍特立尼达鳉鱼。未使用实测鱼长、重量或物种标签作为模型的输出。
+- Rearing tank 沿用上方 GRIIDC 的 CC0 原始 15 秒片段和 Count 页的 15 组检测框，展示逐帧检出数。
 - 用途：真实视频展示、参考标签/长度评估、计数/总量基线；不得把官方标签或参考总重写入推理。
 
 ## 外部独立验证：Smartbay / DIGI4ECO

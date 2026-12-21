@@ -538,7 +538,8 @@
   scrub.addEventListener("input", () => {
     video.currentTime = Number(scrub.value) / 100;
   });
-  video.addEventListener("seeked", () => { if (analyzing) return; drawFrame(); clearDetections(); });
+  // The new workbench owns media drawing, including still photos.
+  if (!$("#uw-stage")) video.addEventListener("seeked", () => { if (analyzing) return; drawFrame(); clearDetections(); });
 
   function clearDetections() { detections = []; selectedFish = null; lastTracks = null; lastTrackN = 0; results.innerHTML = ""; drawOverlay(); }
 
@@ -1547,7 +1548,7 @@
     drawOverlay();
   }
 
-  canvas.addEventListener("click", (e) => {
+  if (!$("#uw-stage")) canvas.addEventListener("click", (e) => {
     if (rectMode) { handleRectClick(e); return; }
     if (rulerMode) { handleRulerClick(e); return; }
     if (laserMode) { handleLaserClick(e); return; }

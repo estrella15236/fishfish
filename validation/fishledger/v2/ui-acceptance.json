@@ -1,6 +1,6 @@
 {
   "schemaVersion": "fishledger-ui-acceptance-v2",
-  "target": "http://127.0.0.1:8031/fishfish/",
+  "target": "http://127.0.0.1:8202/fishfish/",
   "checks": [
     {
       "id": "01 撤销 · scale off",
@@ -715,14 +715,14 @@
         "policy": "fdwe_baseline",
         "scale": "on",
         "frame": 0,
-        "mode": "Precomputed replay"
+        "mode": "Saved example results"
       },
       "actual": {
         "sample": "2021_02_25_den_helder_1148_rgb.png",
         "policy": "fdwe_baseline",
         "scale": "on",
         "frame": 0,
-        "mode": "Precomputed replay"
+        "mode": "Saved example results"
       },
       "pass": true
     },
@@ -859,8 +859,8 @@
     },
     {
       "id": "09_snapshot_stable",
-      "expected": "ledger-89d63c7b",
-      "actual": "ledger-89d63c7b",
+      "expected": "ledger-5de74a07",
+      "actual": "ledger-5de74a07",
       "pass": true
     },
     {
@@ -974,7 +974,107 @@
       "pass": true
     },
     {
-      "id": "Z00_paired_default",
+      "id": "FDWE_all_photos_interaction",
+      "expected": "all 12 labelled photos in one menu, with the selected photo and result in sync",
+      "actual": {
+        "options": [
+          "Photo 1",
+          "Photo 2",
+          "Photo 3",
+          "Photo 4",
+          "Photo 5",
+          "Photo 6",
+          "Photo 7",
+          "Photo 8",
+          "Photo 9",
+          "Photo 10",
+          "Photo 11",
+          "Photo 12"
+        ],
+        "selections": [
+          "Photo 5",
+          "Photo 5",
+          "Photo 12",
+          "Photo 12",
+          "Photo 1",
+          "Photo 1"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "FDWE_rotated_photo_hit_test",
+      "expected": "clicking the transformed fish box selects the same underlying audit record",
+      "actual": {
+        "rotated": true,
+        "selected": "pred:2021_02_25_den_helder_1148_rgb:4",
+        "expected": "pred:2021_02_25_den_helder_1148_rgb:4"
+      },
+      "pass": true
+    },
+    {
+      "id": "FDWE_math_fit_320",
+      "expected": "fraction and powers fit the result column",
+      "actual": {
+        "width": 268,
+        "content": 268,
+        "fraction": true,
+        "powers": 2
+      },
+      "pass": true
+    },
+    {
+      "id": "FDWE_math_fit_1121",
+      "expected": "fraction and powers fit the result column",
+      "actual": {
+        "width": 196,
+        "content": 196,
+        "fraction": true,
+        "powers": 2
+      },
+      "pass": true
+    },
+    {
+      "id": "FDWE_math_fit_1440",
+      "expected": "fraction and powers fit the result column",
+      "actual": {
+        "width": 249,
+        "content": 249,
+        "fraction": true,
+        "powers": 2
+      },
+      "pass": true
+    },
+    {
+      "id": "FDWE_primary_scatter",
+      "expected": "across-photo comparison shown first",
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "id": "FDWE_pair_weight_unit_clear",
+      "expected": "weight unit has its own vertical-axis space",
+      "actual": {
+        "unitText": "Weight (g)",
+        "unitRight": 449.08258056640625,
+        "tickLeft": 466.76873779296875
+      },
+      "pass": true
+    },
+    {
+      "id": "FDWE_empty_matched_intervals",
+      "expected": "enabled target with no accepted pairs in this image",
+      "actual": "No matching estimates with a weight range passed the checks in this photo. Try another photo or set of checks.",
+      "pass": true
+    },
+    {
+      "id": "FDWE_target_and_observed_coverage",
+      "expected": "95% target with observed coverage for accepted pairs",
+      "actual": "Photo 1 · Fish #4\nScale reading\nUnavailable\nEstimated weight\n28.0 g\nEstimate minus scale reading\nUnavailable\nPrediction interval\n16.6–47.5 g\n\nThis candidate has no one-to-one weight reference.\n\nObserved coverage · current image\n2/2\nWhy?\n\n100.0% observed in the displayed pairs.\n\nAccepted matched estimates\n2/2\nIntervals within ±50 g\n0/2\nHow was it calculated?\n\nThis candidate has no one-to-one weight reference.\n\nThe model estimates weight from the fish in the photo. We compare that estimate with the scale reading.\n\nError\n=\n|\nln\n(\n𝐸\n𝑆\n)\n|\nRange\n=\n𝐸\n×\n[\n𝑒\n−\n𝑞\n,\n𝑒\n𝑞\n]\n\nE is the estimate and S is the scale reading. The cutoff q = 0.527 sets the width of the range.\n\nThe same fish helped train the model and set these ranges. Coverage on new fish may differ. Observed coverage applies to the displayed pairs.\n\nDetector score\n✓ 0.251 / ≥ 0.250\nFish species score\n✓ 1.000 / ≥ 0.800\nMargin to nearest edge\n✓ 238.8 / ≥ 0.0\nWhole-image sharpness\n✓ 230.7 / ≥ 0.0\nWhat changed?\n\nTarget coverage changed from 90.0% to 95.0%. This changes the width of the estimated ranges. 10 of 20 comparable fish across all photos changed status.\n\nWhat if?\nAudit record",
+      "pass": true
+    },
+    {
+      "id": "Z00_paired_secondary",
       "expected": "current-image data, keyboard selection and visible selected pair",
       "actual": {
         "pairsMatch": true,
@@ -983,22 +1083,51 @@
       "pass": true
     },
     {
-      "id": "Z01_box_zoom",
-      "expected": "zoomed subset and active pan mode",
+      "id": "FDWE_species_filter_direct",
+      "expected": "the visible species selector filters the chart",
+      "actual": {
+        "count": 1,
+        "allMatch": true
+      },
+      "pass": true
+    },
+    {
+      "id": "FDWE_scatter_rejected_shape",
+      "expected": "20 pairs from 12 images with a named rejection marker",
+      "actual": {
+        "originalCount": 20,
+        "originalSummary": "20 fish with a scale reading · 12 photos",
+        "rejectedLabel": "Photo 1 · plaice, 136.0 g weighed, 93.9 g estimated, Estimate withheld"
+      },
+      "pass": true
+    },
+    {
+      "id": "FDWE_scatter_nearby_pick",
+      "expected": "a click 12 CSS pixels from a point selects the hovered fish",
+      "actual": {
+        "hover": "pred:2021_04_30_harlingen_105_rgb:0",
+        "id": "pred:2021_04_30_harlingen_105_rgb:0"
+      },
+      "pass": true
+    },
+    {
+      "id": "Z01_button_zoom",
+      "expected": "Pan is the default, and zoom narrows the view so it can move",
       "actual": {
         "zoomed": {
           "x": [
-            52.00000593942224,
-            212.00000391461919
+            70,
+            330
           ],
           "y": [
-            16.000079406025293,
-            208.00008467051325
+            70,
+            330
           ]
         },
-        "zoomedCount": 17,
+        "zoomedCount": 14,
         "originalCount": 20,
-        "panMode": "true"
+        "panAtHome": true,
+        "homeDrag": null
       },
       "pass": true
     },
@@ -1007,13 +1136,23 @@
       "expected": "x range moves without changing its width",
       "actual": {
         "x": [
-          77.60000375263499,
-          237.60000172783194
+          111.5999995845541,
+          371.5999995845541
         ],
         "y": [
-          16.000079406025293,
-          208.00008467051325
+          70,
+          330
         ]
+      },
+      "pass": true
+    },
+    {
+      "id": "FDWE_drag_preserves_page_selection",
+      "expected": "pan leaves no highlighted text, with selection disabled only in the scatter plot",
+      "actual": {
+        "selection": "",
+        "axis": "none",
+        "hint": "auto"
       },
       "pass": true
     },
@@ -1021,23 +1160,87 @@
       "id": "Z03_select_in_zoom",
       "expected": {
         "x": [
-          77.60000375263499,
-          237.60000172783194
+          111.5999995845541,
+          371.5999995845541
         ],
         "y": [
-          16.000079406025293,
-          208.00008467051325
+          70,
+          330
         ]
       },
       "actual": {
         "x": [
-          77.60000375263499,
-          237.60000172783194
+          111.5999995845541,
+          371.5999995845541
         ],
         "y": [
-          16.000079406025293,
-          208.00008467051325
+          70,
+          330
         ]
+      },
+      "pass": true
+    },
+    {
+      "id": "Z10_select_area_locks_pan",
+      "expected": "Select area keeps the same view during pointer drags and arrow keys",
+      "actual": {
+        "panned": {
+          "x": [
+            111.5999995845541,
+            371.5999995845541
+          ],
+          "y": [
+            70,
+            330
+          ]
+        },
+        "lockedWithKeyboard": {
+          "x": [
+            111.5999995845541,
+            371.5999995845541
+          ],
+          "y": [
+            70,
+            330
+          ]
+        },
+        "lockedWithPointer": {
+          "x": [
+            111.5999995845541,
+            371.5999995845541
+          ],
+          "y": [
+            70,
+            330
+          ]
+        }
+      },
+      "pass": true
+    },
+    {
+      "id": "Z11_pan_keyboard",
+      "expected": "an arrow key moves the view in Pan mode",
+      "actual": {
+        "panned": {
+          "x": [
+            111.5999995845541,
+            371.5999995845541
+          ],
+          "y": [
+            70,
+            330
+          ]
+        },
+        "keyboardPan": {
+          "x": [
+            87.7904757750303,
+            347.7904757750303
+          ],
+          "y": [
+            70,
+            330
+          ]
+        }
       },
       "pass": true
     },
@@ -1054,30 +1257,1586 @@
       "pass": true
     },
     {
+      "id": "Z07_blank_plot_clears_group",
+      "expected": "clicking empty plot space clears the group and preserves the current fish and view",
+      "actual": {
+        "brush": null,
+        "selected": "pred:2021_02_25_den_helder_1148_rgb:0",
+        "viewport": null
+      },
+      "pass": true
+    },
+    {
+      "id": "Z08_escape_clears_group",
+      "expected": "Escape clears the group and keeps keyboard focus on the plot",
+      "actual": {
+        "brush": null,
+        "focus": "fdwePlot"
+      },
+      "pass": true
+    },
+    {
+      "id": "FDWE_visible_test_dots",
+      "expected": "all four dots are keyboard-operable and Species + edge shows the original results",
+      "actual": {
+        "testIds": [
+          "fdwe_baseline",
+          "fdwe_lenient",
+          "fdwe_moderate",
+          "fdwe_strict"
+        ],
+        "testFocus": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "testResults": "0%\n0%\n50%\n50%\n100%\n100%\nCorrect matches\nFish covered\nOf estimates kept, share with the right fish and species\n94.9%\nOf 197 marked fish, share matched and identified correctly with an estimate kept\n18.8%\nAverage absolute weight error for those fish\n38.56 → 24.30 g\nStarting estimate error · 38.56 g\nSpecies + edge"
+      },
+      "pass": true
+    },
+    {
+      "id": "FDWE_visible_practice_zero",
+      "expected": "practice results use 424 marked fish and describe an absent custom dot",
+      "actual": {
+        "noKeptResult": "No estimates passed for the 424 marked fish in the practice photos. The share of kept estimates and weight error are unavailable.",
+        "noKeptLegend": "0%\n0%\n50%\n50%\n100%\n100%\nCorrect matches\nFish covered\n\nThe open dot shows Species + edge. Both use the same practice photos."
+      },
+      "pass": true
+    },
+    {
+      "id": "Media layout and count range",
+      "section": true,
+      "pass": true
+    },
+    {
+      "id": "media_fdwe_1600",
+      "expected": "media and controls fit their responsive locations",
+      "actual": {
+        "observe": {
+          "x": 374.390625,
+          "y": 260.25,
+          "width": 820.8125,
+          "height": 1411.734375
+        },
+        "media": {
+          "x": 375.390625,
+          "y": 376.25,
+          "width": 818.8125,
+          "height": 507.90625
+        },
+        "explore": {
+          "x": 1211.203125,
+          "y": 260.25,
+          "width": 334.40625,
+          "height": 1369.671875
+        },
+        "verify": {
+          "x": 54.390625,
+          "y": 260.25,
+          "width": 304,
+          "height": 1148.421875
+        },
+        "chart": {
+          "x": 375.390625,
+          "y": 884.15625,
+          "width": 818.8125,
+          "height": 471.03125
+        },
+        "chartParent": "observe",
+        "outputs": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "test": {
+          "x": 400.390625,
+          "y": 1381.1875,
+          "width": 768.8125,
+          "height": 22.5
+        },
+        "practice": {
+          "x": 1234.203125,
+          "y": 971.375,
+          "width": 288.40625,
+          "height": 22.5
+        },
+        "practiceParent": "ctrl-fdwe",
+        "fishButtons": [
+          {
+            "y": 0,
+            "fits": true
+          },
+          {
+            "y": 0,
+            "fits": true
+          }
+        ],
+        "boxButtons": [
+          {
+            "y": 0,
+            "fits": true
+          },
+          {
+            "y": 0,
+            "fits": true
+          }
+        ],
+        "steps": [],
+        "overflow": false
+      },
+      "pass": true
+    },
+    {
+      "id": "media_fishvis_1600",
+      "expected": "media and controls fit their responsive locations",
+      "actual": {
+        "observe": {
+          "x": 374.390625,
+          "y": 285.75,
+          "width": 820.8125,
+          "height": 790.015625
+        },
+        "media": {
+          "x": 375.390625,
+          "y": 410.25,
+          "width": 818.8125,
+          "height": 396.671875
+        },
+        "explore": {
+          "x": 1211.203125,
+          "y": 285.75,
+          "width": 334.40625,
+          "height": 908.34375
+        },
+        "verify": {
+          "x": 54.390625,
+          "y": 285.75,
+          "width": 304,
+          "height": 859.890625
+        },
+        "chart": {
+          "x": 1223.203125,
+          "y": 871.84375,
+          "width": 310.40625,
+          "height": 310.25
+        },
+        "chartParent": "fvExploreChart",
+        "outputs": {
+          "x": 400.390625,
+          "y": 917.421875,
+          "width": 768.8125,
+          "height": 22.5
+        },
+        "test": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "practice": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "practiceParent": "ctrl-fdwe",
+        "fishButtons": [
+          {
+            "y": 851.921875,
+            "fits": true
+          },
+          {
+            "y": 851.921875,
+            "fits": true
+          }
+        ],
+        "boxButtons": [
+          {
+            "y": 372.5,
+            "fits": true
+          },
+          {
+            "y": 372.5,
+            "fits": true
+          }
+        ],
+        "steps": [
+          {
+            "label": "Frame where this fish was detected",
+            "y": 567.75,
+            "fits": true
+          },
+          {
+            "label": "Pixels measured across the fish’s outline",
+            "y": 567.75,
+            "fits": true
+          },
+          {
+            "label": "Length in millimetres",
+            "y": 567.75,
+            "fits": true
+          },
+          {
+            "label": "Weight estimated from the fish’s length",
+            "y": 567.75,
+            "fits": true
+          }
+        ],
+        "overflow": false
+      },
+      "pass": true
+    },
+    {
+      "id": "media_griidc_1600",
+      "expected": "media and controls fit their responsive locations",
+      "actual": {
+        "observe": {
+          "x": 374.390625,
+          "y": 260.25,
+          "width": 820.8125,
+          "height": 960.71875
+        },
+        "media": {
+          "x": 375.390625,
+          "y": 384.75,
+          "width": 818.8125,
+          "height": 396.671875
+        },
+        "explore": {
+          "x": 1211.203125,
+          "y": 260.25,
+          "width": 334.40625,
+          "height": 518.53125
+        },
+        "verify": {
+          "x": 54.390625,
+          "y": 260.25,
+          "width": 304,
+          "height": 663.390625
+        },
+        "chart": {
+          "x": 375.390625,
+          "y": 816.421875,
+          "width": 818.8125,
+          "height": 403.546875
+        },
+        "chartParent": "observe",
+        "outputs": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "test": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "practice": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "practiceParent": "ctrl-fdwe",
+        "fishButtons": [
+          {
+            "y": 0,
+            "fits": true
+          },
+          {
+            "y": 0,
+            "fits": true
+          }
+        ],
+        "boxButtons": [
+          {
+            "y": 0,
+            "fits": true
+          },
+          {
+            "y": 0,
+            "fits": true
+          }
+        ],
+        "steps": [],
+        "overflow": false
+      },
+      "pass": true
+    },
+    {
+      "id": "media_fdwe_750",
+      "expected": "media and controls fit their responsive locations",
+      "actual": {
+        "observe": {
+          "x": 25.5,
+          "y": 293.609375,
+          "width": 699,
+          "height": 1764.453125
+        },
+        "media": {
+          "x": 26.5,
+          "y": 409.609375,
+          "width": 697,
+          "height": 432.34375
+        },
+        "explore": {
+          "x": 380,
+          "y": 2068.0625,
+          "width": 344.5,
+          "height": 683.28125
+        },
+        "verify": {
+          "x": 25.5,
+          "y": 2068.0625,
+          "width": 344.5,
+          "height": 1110.078125
+        },
+        "chart": {
+          "x": 26.5,
+          "y": 841.953125,
+          "width": 697,
+          "height": 426.3125
+        },
+        "chartParent": "observe",
+        "outputs": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "test": {
+          "x": 51.5,
+          "y": 1294.265625,
+          "width": 647,
+          "height": 22.5
+        },
+        "practice": {
+          "x": 51.5,
+          "y": 1566.078125,
+          "width": 647,
+          "height": 22.5
+        },
+        "practiceParent": "fdweChecks",
+        "fishButtons": [
+          {
+            "y": 0,
+            "fits": true
+          },
+          {
+            "y": 0,
+            "fits": true
+          }
+        ],
+        "boxButtons": [
+          {
+            "y": 0,
+            "fits": true
+          },
+          {
+            "y": 0,
+            "fits": true
+          }
+        ],
+        "steps": [],
+        "overflow": false
+      },
+      "pass": true
+    },
+    {
+      "id": "media_fishvis_750",
+      "expected": "media and controls fit their responsive locations",
+      "actual": {
+        "observe": {
+          "x": 25.5,
+          "y": 360.109375,
+          "width": 699,
+          "height": 962.96875
+        },
+        "media": {
+          "x": 26.5,
+          "y": 484.609375,
+          "width": 697,
+          "height": 396.671875
+        },
+        "explore": {
+          "x": 380,
+          "y": 1333.078125,
+          "width": 344.5,
+          "height": 598.09375
+        },
+        "verify": {
+          "x": 25.5,
+          "y": 1333.078125,
+          "width": 344.5,
+          "height": 812.890625
+        },
+        "chart": {
+          "x": 314.890625,
+          "y": 986.96875,
+          "width": 396.59375,
+          "height": 323.109375
+        },
+        "chartParent": "fvOutputs",
+        "outputs": {
+          "x": 51.5,
+          "y": 999.96875,
+          "width": 238.390625,
+          "height": 22.5
+        },
+        "test": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "practice": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "practiceParent": "fdweChecks",
+        "fishButtons": [
+          {
+            "y": 930.375,
+            "fits": true
+          },
+          {
+            "y": 930.375,
+            "fits": true
+          }
+        ],
+        "boxButtons": [
+          {
+            "y": 446.859375,
+            "fits": true
+          },
+          {
+            "y": 446.859375,
+            "fits": true
+          }
+        ],
+        "steps": [
+          {
+            "label": "Frame where this fish was detected",
+            "y": 1615.078125,
+            "fits": true
+          },
+          {
+            "label": "Pixels measured across the fish’s outline",
+            "y": 1615.078125,
+            "fits": true
+          },
+          {
+            "label": "Length in millimetres",
+            "y": 1615.078125,
+            "fits": true
+          },
+          {
+            "label": "Weight estimated from the fish’s length",
+            "y": 1615.078125,
+            "fits": true
+          }
+        ],
+        "overflow": false
+      },
+      "pass": true
+    },
+    {
+      "id": "media_griidc_750",
+      "expected": "media and controls fit their responsive locations",
+      "actual": {
+        "observe": {
+          "x": 25.5,
+          "y": 293.609375,
+          "width": 699,
+          "height": 915.921875
+        },
+        "media": {
+          "x": 26.5,
+          "y": 418.109375,
+          "width": 697,
+          "height": 396.671875
+        },
+        "explore": {
+          "x": 380,
+          "y": 1219.53125,
+          "width": 344.5,
+          "height": 518.53125
+        },
+        "verify": {
+          "x": 25.5,
+          "y": 1219.53125,
+          "width": 344.5,
+          "height": 644.546875
+        },
+        "chart": {
+          "x": 26.5,
+          "y": 849.78125,
+          "width": 697,
+          "height": 358.75
+        },
+        "chartParent": "observe",
+        "outputs": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "test": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "practice": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "practiceParent": "fdweChecks",
+        "fishButtons": [
+          {
+            "y": 0,
+            "fits": true
+          },
+          {
+            "y": 0,
+            "fits": true
+          }
+        ],
+        "boxButtons": [
+          {
+            "y": 0,
+            "fits": true
+          },
+          {
+            "y": 0,
+            "fits": true
+          }
+        ],
+        "steps": [],
+        "overflow": false
+      },
+      "pass": true
+    },
+    {
+      "id": "media_fdwe_390",
+      "expected": "media and controls fit their responsive locations",
+      "actual": {
+        "observe": {
+          "x": 14,
+          "y": 297.609375,
+          "width": 362,
+          "height": 1920.40625
+        },
+        "media": {
+          "x": 15,
+          "y": 471.609375,
+          "width": 360,
+          "height": 223.3125
+        },
+        "explore": {
+          "x": 14,
+          "y": 3288.09375,
+          "width": 362,
+          "height": 669.5
+        },
+        "verify": {
+          "x": 14,
+          "y": 2228.015625,
+          "width": 362,
+          "height": 1050.078125
+        },
+        "chart": {
+          "x": 15,
+          "y": 694.921875,
+          "width": 360,
+          "height": 436.09375
+        },
+        "chartParent": "observe",
+        "outputs": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "test": {
+          "x": 40,
+          "y": 1157.015625,
+          "width": 310,
+          "height": 22.5
+        },
+        "practice": {
+          "x": 40,
+          "y": 1634.90625,
+          "width": 310,
+          "height": 22.5
+        },
+        "practiceParent": "fdweChecks",
+        "fishButtons": [
+          {
+            "y": 0,
+            "fits": true
+          },
+          {
+            "y": 0,
+            "fits": true
+          }
+        ],
+        "boxButtons": [
+          {
+            "y": 0,
+            "fits": true
+          },
+          {
+            "y": 0,
+            "fits": true
+          }
+        ],
+        "steps": [],
+        "overflow": false
+      },
+      "pass": true
+    },
+    {
+      "id": "media_fishvis_390",
+      "expected": "media and controls fit their responsive locations",
+      "actual": {
+        "observe": {
+          "x": 14,
+          "y": 343.109375,
+          "width": 362,
+          "height": 1213.3125
+        },
+        "media": {
+          "x": 15,
+          "y": 540.109375,
+          "width": 360,
+          "height": 265.1875
+        },
+        "explore": {
+          "x": 14,
+          "y": 2389.3125,
+          "width": 362,
+          "height": 598.09375
+        },
+        "verify": {
+          "x": 14,
+          "y": 1566.421875,
+          "width": 362,
+          "height": 812.890625
+        },
+        "chart": {
+          "x": 27,
+          "y": 1213.171875,
+          "width": 336,
+          "height": 330.25
+        },
+        "chartParent": "fvOutputs",
+        "outputs": {
+          "x": 40,
+          "y": 973.984375,
+          "width": 310,
+          "height": 22.5
+        },
+        "test": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "practice": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "practiceParent": "fdweChecks",
+        "fishButtons": [
+          {
+            "y": 893.984375,
+            "fits": true
+          },
+          {
+            "y": 893.984375,
+            "fits": true
+          }
+        ],
+        "boxButtons": [
+          {
+            "y": 490.109375,
+            "fits": true
+          },
+          {
+            "y": 490.109375,
+            "fits": true
+          }
+        ],
+        "steps": [
+          {
+            "label": "Frame where this fish was detected",
+            "y": 1848.421875,
+            "fits": true
+          },
+          {
+            "label": "Pixels measured across the fish’s outline",
+            "y": 1848.421875,
+            "fits": true
+          },
+          {
+            "label": "Length in millimetres",
+            "y": 1848.421875,
+            "fits": true
+          },
+          {
+            "label": "Weight estimated from the fish’s length",
+            "y": 1848.421875,
+            "fits": true
+          }
+        ],
+        "overflow": false
+      },
+      "pass": true
+    },
+    {
+      "id": "media_griidc_390",
+      "expected": "media and controls fit their responsive locations",
+      "actual": {
+        "observe": {
+          "x": 14,
+          "y": 276.609375,
+          "width": 362,
+          "height": 788.5
+        },
+        "media": {
+          "x": 15,
+          "y": 439.109375,
+          "width": 360,
+          "height": 265.1875
+        },
+        "explore": {
+          "x": 14,
+          "y": 1708.65625,
+          "width": 362,
+          "height": 499.6875
+        },
+        "verify": {
+          "x": 14,
+          "y": 1075.109375,
+          "width": 362,
+          "height": 623.546875
+        },
+        "chart": {
+          "x": 15,
+          "y": 739.296875,
+          "width": 360,
+          "height": 324.8125
+        },
+        "chartParent": "observe",
+        "outputs": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "test": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "practice": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "practiceParent": "fdweChecks",
+        "fishButtons": [
+          {
+            "y": 0,
+            "fits": true
+          },
+          {
+            "y": 0,
+            "fits": true
+          }
+        ],
+        "boxButtons": [
+          {
+            "y": 0,
+            "fits": true
+          },
+          {
+            "y": 0,
+            "fits": true
+          }
+        ],
+        "steps": [],
+        "overflow": false
+      },
+      "pass": true
+    },
+    {
+      "id": "media_fdwe_320",
+      "expected": "media and controls fit their responsive locations",
+      "actual": {
+        "observe": {
+          "x": 14,
+          "y": 366.21875,
+          "width": 292,
+          "height": 1961.34375
+        },
+        "media": {
+          "x": 15,
+          "y": 564.71875,
+          "width": 290,
+          "height": 185
+        },
+        "explore": {
+          "x": 14,
+          "y": 3514.828125,
+          "width": 292,
+          "height": 702.125
+        },
+        "verify": {
+          "x": 14,
+          "y": 2337.5625,
+          "width": 292,
+          "height": 1167.265625
+        },
+        "chart": {
+          "x": 15,
+          "y": 749.71875,
+          "width": 290,
+          "height": 469.40625
+        },
+        "chartParent": "observe",
+        "outputs": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "test": {
+          "x": 40,
+          "y": 1245.125,
+          "width": 240,
+          "height": 45
+        },
+        "practice": {
+          "x": 40,
+          "y": 1743.8125,
+          "width": 240,
+          "height": 45
+        },
+        "practiceParent": "fdweChecks",
+        "fishButtons": [
+          {
+            "y": 0,
+            "fits": true
+          },
+          {
+            "y": 0,
+            "fits": true
+          }
+        ],
+        "boxButtons": [
+          {
+            "y": 0,
+            "fits": true
+          },
+          {
+            "y": 0,
+            "fits": true
+          }
+        ],
+        "steps": [],
+        "overflow": false
+      },
+      "pass": true
+    },
+    {
+      "id": "media_fishvis_320",
+      "expected": "media and controls fit their responsive locations",
+      "actual": {
+        "observe": {
+          "x": 14,
+          "y": 411.71875,
+          "width": 292,
+          "height": 1165.3125
+        },
+        "media": {
+          "x": 15,
+          "y": 633.21875,
+          "width": 290,
+          "height": 217.59375
+        },
+        "explore": {
+          "x": 14,
+          "y": 2456.921875,
+          "width": 292,
+          "height": 636.4375
+        },
+        "verify": {
+          "x": 14,
+          "y": 1587.03125,
+          "width": 292,
+          "height": 859.890625
+        },
+        "chart": {
+          "x": 27,
+          "y": 1277.53125,
+          "width": 266,
+          "height": 286.5
+        },
+        "chartParent": "fvOutputs",
+        "outputs": {
+          "x": 40,
+          "y": 1038.34375,
+          "width": 240,
+          "height": 22.5
+        },
+        "test": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "practice": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "practiceParent": "fdweChecks",
+        "fishButtons": [
+          {
+            "y": 958.34375,
+            "fits": true
+          },
+          {
+            "y": 958.34375,
+            "fits": true
+          }
+        ],
+        "boxButtons": [
+          {
+            "y": 583.21875,
+            "fits": true
+          },
+          {
+            "y": 583.21875,
+            "fits": true
+          }
+        ],
+        "steps": [
+          {
+            "label": "Frame where this fish was detected",
+            "y": 1869.03125,
+            "fits": true
+          },
+          {
+            "label": "Pixels measured across the fish’s outline",
+            "y": 1869.03125,
+            "fits": true
+          },
+          {
+            "label": "Length in millimetres",
+            "y": 1869.03125,
+            "fits": true
+          },
+          {
+            "label": "Weight estimated from the fish’s length",
+            "y": 1869.03125,
+            "fits": true
+          }
+        ],
+        "overflow": false
+      },
+      "pass": true
+    },
+    {
+      "id": "media_griidc_320",
+      "expected": "media and controls fit their responsive locations",
+      "actual": {
+        "observe": {
+          "x": 14,
+          "y": 328.609375,
+          "width": 292,
+          "height": 734.671875
+        },
+        "media": {
+          "x": 15,
+          "y": 491.109375,
+          "width": 290,
+          "height": 217.59375
+        },
+        "explore": {
+          "x": 14,
+          "y": 1794.1875,
+          "width": 292,
+          "height": 518.53125
+        },
+        "verify": {
+          "x": 14,
+          "y": 1073.28125,
+          "width": 292,
+          "height": 710.90625
+        },
+        "chart": {
+          "x": 15,
+          "y": 743.703125,
+          "width": 290,
+          "height": 318.578125
+        },
+        "chartParent": "observe",
+        "outputs": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "test": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "practice": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "practiceParent": "fdweChecks",
+        "fishButtons": [
+          {
+            "y": 0,
+            "fits": true
+          },
+          {
+            "y": 0,
+            "fits": true
+          }
+        ],
+        "boxButtons": [
+          {
+            "y": 0,
+            "fits": true
+          },
+          {
+            "y": 0,
+            "fits": true
+          }
+        ],
+        "steps": [],
+        "overflow": false
+      },
+      "pass": true
+    },
+    {
+      "id": "FishVIS_visible_result_explanations",
+      "expected": "calculation and scale-change explanations are visible after toggling scale",
+      "actual": [
+        "How was it calculated?\nFrame\nPixels\nLength\nWeight\n\nThe formula uses the fish’s length and species to estimate its weight.\n\nW\n=\n0.00661\n×\nTotal length (cm)3.08\n\nThe formula uses length in centimetres and estimates weight in grams. This clip has no recorded weight from a scale.\n\nThe formula comes from FishBase. The shaded band covers lengths recorded for this species in 108 FishVIS observations.\n\nGo to measurement frame\nView saved frame",
+        "Why did it change?\n\nSelected estimate: 270.7 g → Unavailable. Still detected at 199.8 px. Turn the camera scale on to calculate length in millimetres. The weight formula needs that length.\n\n8 became unavailable Detections and pixel lengths remain available."
+      ],
+      "pass": true
+    },
+    {
+      "id": "FishVIS_scale_keyboard_comparison",
+      "expected": "ten right arrows withdraw the estimate from 270.7 g and ten left arrows restore it",
+      "actual": {
+        "plusFive": "5",
+        "withdrawn": "Why did it change?\n\nSelected estimate: 270.7 g → Unavailable. The current length is outside 222–325 mm.\n\n1 became unavailable · 7 changed value",
+        "restored": "Why did it change?\n\nSelected estimate: Unavailable → 270.7 g. Scale, species review and length range support this estimate.\n\n1 restored · 7 changed value"
+      },
+      "pass": true
+    },
+    {
+      "id": "FishVIS_scale_pointer_comparison",
+      "expected": "one mouse drag compares the final estimate with the drag starting value",
+      "actual": {
+        "scale": "5.5",
+        "pointerChange": "Why did it change?\n\nSelected estimate: 270.7 g → Unavailable. The current length is outside 222–325 mm.\n\n1 became unavailable · 7 changed value"
+      },
+      "pass": true
+    },
+    {
+      "id": "Count_track_presence_strip",
+      "expected": "orange marks align with recorded samples at 0, 2 and 3 s",
+      "actual": [
+        "true",
+        "false",
+        "true",
+        "true",
+        "false",
+        "false",
+        "false",
+        "false",
+        "false",
+        "false",
+        "false",
+        "false",
+        "false",
+        "false",
+        "false"
+      ],
+      "pass": true
+    },
+    {
+      "id": "Count_window_means",
+      "expected": "5 groups of 3 sampled counts, with a mean line joining the five windows",
+      "actual": {
+        "start": 0,
+        "end": 14,
+        "median": 12,
+        "shown": 12,
+        "bins": [
+          {
+            "index": 0,
+            "frames": 3,
+            "minimum": 11,
+            "mean": 11.666666666666666,
+            "maximum": 13,
+            "whisker": true
+          },
+          {
+            "index": 1,
+            "frames": 3,
+            "minimum": 13,
+            "mean": 14.666666666666666,
+            "maximum": 17,
+            "whisker": true
+          },
+          {
+            "index": 2,
+            "frames": 3,
+            "minimum": 12,
+            "mean": 13.666666666666666,
+            "maximum": 16,
+            "whisker": true
+          },
+          {
+            "index": 3,
+            "frames": 3,
+            "minimum": 12,
+            "mean": 12,
+            "maximum": 12,
+            "whisker": false
+          },
+          {
+            "index": 4,
+            "frames": 3,
+            "minimum": 11,
+            "mean": 11,
+            "maximum": 11,
+            "whisker": false
+          }
+        ],
+        "observations": [
+          11,
+          13,
+          11,
+          13,
+          17,
+          14,
+          13,
+          16,
+          12,
+          12,
+          12,
+          12,
+          11,
+          11,
+          11
+        ],
+        "expectedObservations": [
+          11,
+          13,
+          11,
+          13,
+          17,
+          14,
+          13,
+          16,
+          12,
+          12,
+          12,
+          12,
+          11,
+          11,
+          11
+        ],
+        "segments": 4
+      },
+      "pass": true
+    },
+    {
+      "id": "Count_range_mouse_and_mean",
+      "expected": "4–5 s, minimum 14, mean 15.5, maximum 17 and one dot per observed count",
+      "actual": {
+        "start": 4,
+        "end": 5,
+        "median": 15.5,
+        "shown": 15.5,
+        "bins": [
+          {
+            "index": 1,
+            "frames": 2,
+            "minimum": 14,
+            "mean": 15.5,
+            "maximum": 17,
+            "whisker": true
+          }
+        ],
+        "observations": [
+          11,
+          13,
+          11,
+          13,
+          17,
+          14,
+          13,
+          16,
+          12,
+          12,
+          12,
+          12,
+          11,
+          11,
+          11
+        ],
+        "expectedObservations": [
+          11,
+          13,
+          11,
+          13,
+          17,
+          14,
+          13,
+          16,
+          12,
+          12,
+          12,
+          12,
+          11,
+          11,
+          11
+        ],
+        "segments": 0
+      },
+      "pass": true
+    },
+    {
+      "id": "Count_even_explanation",
+      "expected": "the middle two counts are numbers",
+      "actual": "How were they counted?\n\nEach blue dot counts detections in one frame, sampled once per second. The line and whiskers summarize the selected frames in consecutive 3-second windows.\n\nMedian · 13.5 — The two middle counts are 13 and 14. Their average is 13.5.\n\nRecords list 16 fish in the pool. Each chart point shows how many fish the model found at that moment.\n\nAudit frame record",
+      "pass": true
+    },
+    {
+      "id": "Count_range_keyboard_and_seek",
+      "expected": "bounds stop at equality, can separate again, and chart dot seeks video",
+      "actual": {
+        "equal": [
+          "5",
+          "5"
+        ],
+        "equalMedian": "Window median (1 sample)",
+        "equalBins": [
+          {
+            "index": 1,
+            "frames": 1,
+            "minimum": 14,
+            "mean": 14,
+            "maximum": 14,
+            "whisker": false
+          }
+        ],
+        "range": [
+          "5",
+          "6"
+        ],
+        "time": 4
+      },
+      "pass": true
+    },
+    {
+      "id": "FishVIS_mobile_scale",
+      "expected": "first-screen entry, focused control, visible status, and baseline reset",
+      "actual": {
+        "jumpBox": {
+          "x": 14,
+          "y": 242.109375,
+          "width": 135.65625,
+          "height": 35.5
+        },
+        "feedbackBox": {
+          "x": 37,
+          "y": 533.5,
+          "width": 316,
+          "height": 94.21875
+        },
+        "scaleFeedback": "Fish #21 is still detected and measures 199.8 px. Without scale, total length and weight are unavailable. The weight formula needs a real-world length. Detections (13/13) and pixel lengths (13/13) remain available.",
+        "disabledWeight": "0/13"
+      },
+      "pass": true
+    },
+    {
+      "id": "Z09_touch_drag_then_tap_clears_group",
+      "expected": "touch drag selects a group and tapping empty plot space clears it",
+      "actual": {
+        "touchGroup": 17,
+        "touchClear": null
+      },
+      "pass": true
+    },
+    {
       "id": "Z06_touch_zoom_and_pan",
-      "expected": "touch zoom switches to pan and the viewport moves",
+      "expected": "the zoomed view moves by touch in Pan mode and stays fixed in Select area mode",
       "actual": {
         "zoom": {
-          "x": [
-            51.53930039426224,
-            212.02695523306215
-          ],
-          "y": [
-            15.721555797891881,
-            205.79062159214888
-          ]
+          "mode": "group",
+          "viewport": {
+            "x": [
+              70,
+              330
+            ],
+            "y": [
+              70,
+              330
+            ]
+          }
+        },
+        "locked": {
+          "mode": "group",
+          "viewport": {
+            "x": [
+              70,
+              330
+            ],
+            "y": [
+              70,
+              330
+            ]
+          }
+        },
+        "defaultZoom": {
+          "mode": "pan",
+          "viewport": {
+            "x": [
+              70,
+              330
+            ],
+            "y": [
+              70,
+              330
+            ]
+          }
         },
         "pan": {
-          "x": [
-            75.54939877665511,
-            236.03705361545502
-          ],
-          "y": [
-            15.721555797891881,
-            205.79062159214888
-          ]
+          "mode": "pan",
+          "viewport": {
+            "x": [
+              108.74974205843438,
+              368.7497420584344
+            ],
+            "y": [
+              70,
+              330
+            ]
+          }
         }
       },
+      "pass": true
+    },
+    {
+      "id": "Count_range_touch",
+      "expected": "both native bounds drag by touch and show seconds",
+      "actual": [
+        "3",
+        "8"
+      ],
+      "pass": true
+    },
+    {
+      "id": "Playback and scene navigation",
+      "section": true,
+      "pass": true
+    },
+    {
+      "id": "video_fishvis_1600",
+      "expected": "decoded, played, paused, and sought with annotation feedback",
+      "actual": {
+        "result": "Click a fish to inspect it. Use Previous fish and Next fish to step through saved measurements.",
+        "boxesMatch": true,
+        "faster": true,
+        "rates": [
+          0.5,
+          0.75,
+          1,
+          1.25,
+          1.5,
+          2,
+          3
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "video_griidc_1600",
+      "expected": "decoded, played, paused, and sought with annotation feedback",
+      "actual": {
+        "result": "nearest count frame: 14 s (analysis 70, 11 fish) · video 14.0 s",
+        "boxesMatch": false,
+        "faster": true,
+        "rates": [
+          0.5,
+          0.75,
+          1,
+          1.25,
+          1.5,
+          2,
+          3
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "upload_fishvis_1600",
+      "expected": "return to #fishvis",
+      "actual": "index.html#fishvis",
+      "pass": true
+    },
+    {
+      "id": "upload_fdwe_1600",
+      "expected": "return to #fdwe",
+      "actual": "index.html#fdwe",
+      "pass": true
+    },
+    {
+      "id": "upload_griidc_1600",
+      "expected": "return to #griidc",
+      "actual": "index.html#griidc",
+      "pass": true
+    },
+    {
+      "id": "video_fishvis_750",
+      "expected": "decoded, played, paused, and sought with annotation feedback",
+      "actual": {
+        "result": "Click a fish to inspect it. Use Previous fish and Next fish to step through saved measurements.",
+        "boxesMatch": true,
+        "faster": true,
+        "rates": [
+          0.5,
+          0.75,
+          1,
+          1.25,
+          1.5,
+          2,
+          3
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "video_griidc_750",
+      "expected": "decoded, played, paused, and sought with annotation feedback",
+      "actual": {
+        "result": "nearest count frame: 14 s (analysis 70, 11 fish) · video 14.0 s",
+        "boxesMatch": false,
+        "faster": true,
+        "rates": [
+          0.5,
+          0.75,
+          1,
+          1.25,
+          1.5,
+          2,
+          3
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "upload_fishvis_750",
+      "expected": "return to #fishvis",
+      "actual": "index.html#fishvis",
+      "pass": true
+    },
+    {
+      "id": "upload_fdwe_750",
+      "expected": "return to #fdwe",
+      "actual": "index.html#fdwe",
+      "pass": true
+    },
+    {
+      "id": "upload_griidc_750",
+      "expected": "return to #griidc",
+      "actual": "index.html#griidc",
+      "pass": true
+    },
+    {
+      "id": "video_fishvis_390",
+      "expected": "decoded, played, paused, and sought with annotation feedback",
+      "actual": {
+        "result": "Click a fish to inspect it. Use Previous fish and Next fish to step through saved measurements.",
+        "boxesMatch": true,
+        "faster": true,
+        "rates": [
+          0.5,
+          0.75,
+          1,
+          1.25,
+          1.5,
+          2,
+          3
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "video_griidc_390",
+      "expected": "decoded, played, paused, and sought with annotation feedback",
+      "actual": {
+        "result": "nearest count frame: 14 s (analysis 70, 11 fish) · video 14.0 s",
+        "boxesMatch": false,
+        "faster": true,
+        "rates": [
+          0.5,
+          0.75,
+          1,
+          1.25,
+          1.5,
+          2,
+          3
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "upload_fishvis_390",
+      "expected": "return to #fishvis",
+      "actual": "index.html#fishvis",
+      "pass": true
+    },
+    {
+      "id": "upload_fdwe_390",
+      "expected": "return to #fdwe",
+      "actual": "index.html#fdwe",
+      "pass": true
+    },
+    {
+      "id": "upload_griidc_390",
+      "expected": "return to #griidc",
+      "actual": "index.html#griidc",
       "pass": true
     },
     {
@@ -1087,8 +2846,8 @@
       "pass": true
     }
   ],
-  "passed": 59,
-  "total": 59,
+  "passed": 116,
+  "total": 116,
   "allPassed": true,
   "errors": []
 }
