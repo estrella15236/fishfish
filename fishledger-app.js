@@ -642,10 +642,26 @@
   }
   function renderDevelopmentGate() {
     const s = state.scenes.fdwe;
+    const scores = $$("#fdwePractice input[type=number]");
+    const invalid = scores.filter(input => {
+      input.setAttribute("aria-invalid", String(!input.validity.valid));
+      input.parentElement.querySelectorAll("[data-score-step]").forEach(btn => {
+        const bound = btn.dataset.scoreStep === "1" ? input.max : input.min;
+        btn.setAttribute("aria-disabled", String(input.validity.valid && input.valueAsNumber === Number(bound)));
+      });
+      return !input.validity.valid;
+    });
     if (!s.dev) return;
-    const inputs = $$("[data-custom-gate]");
-    if (inputs.some(input => !input.validity.valid || input.value === "")) return;
-    const overrides = Object.fromEntries(inputs.map(input => [input.dataset.customGate, Number(input.value)]));
+    if (invalid.length) {
+      $("#fdweCustomPlot").replaceChildren();
+      $("#fdweCustomResult").textContent = invalid.map(input =>
+        `Enter a ${input.id === "fdweCustomDetection" ? "detection" : "species"} score from ${input.min} to ${input.max}.`
+      ).join(" ");
+      return;
+    }
+    const overrides = Object.fromEntries($$("[data-custom-gate]").map(input => [
+      input.dataset.customGate, input.type === "checkbox" && !input.checked ? 0 : Number(input.value)
+    ]));
     const result = C.evaluateFdweDevelopment(s.dev.observations, overrides);
     const m = C.fdweMetrics(result.observations.filter(row => row.evidenceSource === "regression"));
     const selected = C.fdweMetrics(C.evaluateContracts(s.dev.observations, s.policy).observations.filter(row => row.evidenceSource === "regression"));
@@ -1110,6 +1126,7 @@
         state.entry.assets.griidcTracks ? loadJSON(state.entry.assets.griidcTracks).catch(() => null) : Promise.resolve(null)
     ]).then(([scene, counts, tracks]) => {
       s.scene = scene; s.counts = counts; s.tracks = tracks; s.loaded = true; s.error = null;
+      s.end = counts.frames.length - 1;
       $("#gWindow").disabled = false;
       $("#gTrackSelect").innerHTML = '<option value="">No track selected</option>' +
         counts.tracks.map(track => `<option value="${esc(track.trackId)}">Track #${esc(track.trackId)} · ${track.times.length} samples</option>`).join("");
@@ -1181,13 +1198,14 @@
     if (range) { range.max = String(frames.length - 1); range.value = String(s.frame); }
     const frameLabel = $("#gFrameLabel");
     if (frameLabel) frameLabel.textContent = "Frame " + s.frame;
-    const frameValue = $("#gFrameValue");
-    if (frameValue) frameValue.textContent = String(s.frame);
-    const count = $("#gFrameCount");
-    if (count) count.textContent = String(frames[s.frame].count);
+    const last = frames.length - 1;
+    $("#gFrameValue").textContent = frames[s.frame].demoTimeS + " s";
+    $("#gFrameCount").textContent = String(frames[s.frame].count);
+    $("#gFramePrev").setAttribute("aria-disabled", String(s.frame === 0));
+    $("#gFrameNext").setAttribute("aria-disabled", String(s.frame === last));
+    $("#gFrameOutside").hidden = s.frame >= s.start && s.frame <= s.end;
     $$("[data-gframe]").forEach(b => b.classList.toggle("on", s.frame === +b.dataset.gframe));
     const gb = $("#gBoxes"); if (gb) gb.checked = s.showBoxes;
-    const last = frames.length - 1;
     for (const [kind, index] of [["Start", s.start], ["End", s.end]]) {
       const input = $("#gWindow" + kind), seconds = frames[index].demoTimeS;
       input.max = String(last);
@@ -1265,7 +1283,10 @@
     const s = state.scenes.griidc;
     const n = s.counts ? s.counts.frames.length : 15;
     s.frame = Math.max(0, Math.min(n - 1, Math.round(Number(value) || 0)));
-    if (s.loaded) renderGriidc();
+    if (s.loaded) {
+      $("#griidcVideo").pause();
+      renderGriidc();
+    }
   }
   function setCountBound(bound, value) {
     const s = state.scenes.griidc;
@@ -1284,13 +1305,55 @@
     s.highlightTrack = track !== "" && track != null && s.counts?.tracks.some(item => item.trackId === Number(track)) ? Number(track) : null;
     if (s.loaded) { renderGriidc(false); drawGriidcOverlay(); }
   }
+  function renderCountFrequency(s, selectedFrames) {
+    const list = $("#gFrequency");
+    const range = s.start + "-" + s.end;
+    // Keep the focused button and the pointer target stable while stepping or playing.
+    if (list.dataset.range !== range) {
+      const groups = new Map();
+      selectedFrames.forEach(({count}, i) => {
+        if (!groups.has(count)) groups.set(count, []);
+        groups.get(count).push(s.start + i);
+      });
+      const peak = Math.max(...Array.from(groups.values(), indices => indices.length));
+      list.replaceChildren(...Array.from(groups.keys()).sort((a, b) => a - b).map(count => {
+        const indices = groups.get(count);
+        const button = document.createElement("button");
+        button.type = "button";
+        button.dataset.frequency = count;
+        button.style.setProperty("--frequency", (indices.length / peak * 100) + "%");
+        button.innerHTML = `<span>${count} fish</span><i aria-hidden="true"></i><span>${indices.length} ${indices.length === 1 ? "frame" : "frames"}</span>`;
+        button.onclick = () => setGriidcFrame(indices.find(i => i > s.frame) ?? indices[0]);
+        return button;
+      }));
+      list.dataset.range = range;
+    }
+    const current = selectedFrames[s.frame - s.start]?.count;
+    for (const button of list.children) {
+      button.setAttribute("aria-current", String(+button.dataset.frequency === current));
+    }
+  }
   function renderCountWorkspace() {
     const s = state.scenes.griidc, frames = s.counts.frames;
     const selected = frames[s.frame];
-    const values = frames.slice(s.start, s.end + 1).map(f => f.count).sort((a, b) => a - b);
+    const selectedFrames = frames.slice(s.start, s.end + 1);
+    renderCountFrequency(s, selectedFrames);
+    const values = selectedFrames.map(f => f.count).sort((a, b) => a - b);
     const center = (values.length - 1) / 2;
     const median = (values[Math.floor(center)] + values[Math.ceil(center)]) / 2;
+    const lowest = values[0], highest = values.at(-1);
+    const singleCount = lowest === highest;
+    $("#gSampleCount").textContent = `${values.length} sampled ${values.length === 1 ? "frame" : "frames"}`;
     $("#gMedian").textContent = String(median);
+    $("#gCountLowestLabel").textContent = values.length === 1 ? "Only sampled frame" : singleCount ? "First of tied frames" : "Fewest fish";
+    $("#gCountHighest").hidden = singleCount;
+    $("#gCountJumpHint").hidden = singleCount || (lowest !== values[1] && highest !== values.at(-2));
+    for (const [buttonId, count] of [["#gCountLowest", lowest], ["#gCountHighest", highest]]) {
+      const frame = selectedFrames.findIndex(f => f.count === count) + s.start;
+      const button = $(buttonId);
+      button.dataset.countFrame = String(frame);
+      button.querySelector("strong").textContent = `${count} fish · ${frames[frame].demoTimeS} s`;
+    }
     const samples = s.highlightTrack == null ? [] : frames.flatMap((f, i) => f.trackIds.includes(s.highlightTrack) ? [i] : []);
     const duration = frames.at(-1).demoTimeS + 1;
     paintChart("Fish detections in sampled frames", `${frames[s.start].demoTimeS}–${frames[s.end].demoTimeS} s · ${values.length} selected ${values.length === 1 ? "frame" : "frames"}`,
@@ -1298,7 +1361,7 @@
       `<div class="chartLegend">${charts.countScatterLegend(s.highlightTrack)}</div>
       <p class="chartHint" id="countPlotHint">Select a dot to jump to its frame. The line joins the means in 3-second windows. Whiskers show the lowest and highest selected counts in each window and collapse to the mean when those counts match.${s.highlightTrack != null ? ` Track #${s.highlightTrack} was recorded in ${samples.length} of ${frames.length} sampled frames.` : ""}</p>`);
     paintVerify(`
-      <div class="resultHeader"><div><div class="resultName">Video frame at ${selected.demoTimeS} s</div><div class="resultNumber">${selected.count} detections</div></div>
+      <div class="resultHeader"><div><div class="resultName">Video frame at ${selected.demoTimeS} s</div><div class="resultNumber">${selected.count} <span>detections</span></div></div>
         <button class="miniBtn" data-explain="mainWhy" aria-controls="mainWhy" data-focus="why">Why?</button></div>
       <dl class="resultGrid"><div><dt>Window median (${values.length} ${values.length === 1 ? "sample" : "samples"})</dt><dd>${median}</dd></div><div><dt>Recorded fish in the pool</dt><dd>${s.counts.inventory.count} fish</dd></div></dl>
       <p class="hint">The same fish can appear in several snapshots.</p>
@@ -1738,7 +1801,27 @@
   }
   function resetDevelopmentGate() {
     const policy = C.POLICIES[state.scenes.fdwe.policy];
-    $$("[data-custom-gate]").forEach(input => { input.value = String(policy[input.dataset.customGate]); });
+    $$("#fdwePractice input[type=number]").forEach(input => { input.value = String(policy[input.dataset.customGate]); });
+    const checkSources = [
+      ["minEdgeMarginPx", "fdwe_moderate"],
+      ["minSharpness", "fdwe_lenient"]
+    ].map(([key, fallback]) => {
+      const input = $(`[data-custom-gate="${key}"]`);
+      input.checked = policy[key] > 0;
+      const source = input.checked ? policy.id : fallback;
+      input.value = String(C.POLICIES[source][key]);
+      return shortPolicy(source);
+    });
+    $("#fdwePracticeCheckHint").textContent = `Edge uses ${checkSources[0]}. Blur uses ${checkSources[1]}.`;
+    renderDevelopmentGate();
+  }
+  function stepPracticeScore(input, direction) {
+    const preset = C.POLICIES[state.scenes.fdwe.policy][input.dataset.customGate];
+    const current = Number.isFinite(input.valueAsNumber) ? input.valueAsNumber : preset;
+    // Native stepping cannot preserve these presets' off-grid threshold values.
+    const decimalPlaces = String(current).split(".")[1]?.length ?? 0;
+    const next = Number((current + direction * 0.01).toFixed(Math.max(2, decimalPlaces)));
+    input.valueAsNumber = Math.max(Number(input.min), Math.min(Number(input.max), next));
     renderDevelopmentGate();
   }
   function changeWeightOptions({ level, tolerance, dragging = false }) {
@@ -1890,9 +1973,23 @@
     $("#fdweTolerance").oninput = e => changeWeightOptions({ tolerance: Number(e.target.value), dragging: true });
     $("#fdweLevel").onchange = $("#fdweTolerance").onchange = () => { state.scenes.fdwe.ruleOrigin = null; };
     $$("[data-level]").forEach(b => { b.onclick = () => changeWeightOptions({ level: Number(b.dataset.level) }); });
-    $$("[data-custom-gate]").forEach(input => { input.oninput = renderDevelopmentGate; });
+    $$("[data-custom-gate]").forEach(input => {
+      input.oninput = renderDevelopmentGate;
+      if (input.type !== "number") return;
+      input.onkeydown = event => {
+        if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
+        event.preventDefault();
+        stepPracticeScore(input, event.key === "ArrowUp" ? 1 : -1);
+      };
+      input.parentElement.querySelectorAll("[data-score-step]").forEach(button => {
+        button.onclick = () => {
+          if (button.getAttribute("aria-disabled") !== "true") stepPracticeScore(input, Number(button.dataset.scoreStep));
+        };
+      });
+    });
     $("#fdweCustomReset").onclick = resetDevelopmentGate;
     $("#fdweCustomRetry").onclick = loadFdweDevelopment;
+    resetDevelopmentGate();
 
     const fj = $("#fdweExportJson"); if (fj) fj.onclick = () => {
       const s = state.scenes.fdwe;
@@ -2008,8 +2105,15 @@
     const gRange = $("#gFrameRange"); if (gRange) gRange.oninput = e => setGriidcFrame(e.target.value);
     const gp = $("#gPrev"); if (gp) gp.onclick = () => setGriidcFrame(state.scenes.griidc.frame - 1);
     const gn = $("#gNext"); if (gn) gn.onclick = () => setGriidcFrame(state.scenes.griidc.frame + 1);
-    const gfp = $("#gFramePrev"); if (gfp) gfp.onclick = () => setGriidcFrame(state.scenes.griidc.frame - 1);
-    const gfn = $("#gFrameNext"); if (gfn) gfn.onclick = () => setGriidcFrame(state.scenes.griidc.frame + 1);
+    for (const [buttonId, direction] of [["#gFramePrev", -1], ["#gFrameNext", 1]]) {
+      const button = $(buttonId);
+      button.onclick = () => {
+        if (button.getAttribute("aria-disabled") !== "true") setGriidcFrame(state.scenes.griidc.frame + direction);
+      };
+    }
+    for (const button of $$("#gCountJumps button")) {
+      button.onclick = () => setGriidcFrame(button.dataset.countFrame);
+    }
     const gsel = $("#gFrame"); if (gsel) gsel.onchange = e => setGriidcFrame(e.target.value);
     $$("[data-gframe]").forEach(b => b.onclick = () => setGriidcFrame(+b.dataset.gframe));
     $("#gTrackSelect").onchange = e => setGriidcTrack(e.target.value);

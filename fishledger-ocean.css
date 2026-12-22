@@ -1,0 +1,170 @@
+/* Keep the light near the surface. The controls and data have their own
+   backplates so their contrast does not depend on the photograph. */
+body[data-task], body.uploadPage {
+  --shoal: url("./assets/fishledger-shoal.jpg");
+  --sea-line: #45697a;
+  --sea-panel: #0f2636;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top left, #144252, transparent 68%),
+              linear-gradient(#0a3144, #081d2d 78%, #071925);
+  isolation: isolate;
+}
+body[data-task]::before, body.uploadPage::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: clamp(390px, 35vw, 640px);
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(90deg, #051b2def, #082135b8 45%, #07213165 81%, #061a2b96),
+              var(--shoal) 52% 42% / cover;
+  mask-image: linear-gradient(black 40%, transparent);
+}
+.appGrid, .uploadMain { align-items: stretch; }
+.appGrid > .panelCol, .uploadMain > aside {
+  border: 1px solid var(--sea-line);
+  border-radius: 7px;
+}
+.appGrid > :is(.verifyCol,.controlCol), .uploadMain > aside {
+  background: var(--sea-panel);
+}
+.appGrid .sectionHead {
+  background: #132f40;
+  border-top: 0;
+}
+.uploadMain > aside { padding: 1px clamp(9px, .85vw, 14px) 6px; }
+.uploadMain > aside > :last-child { border-bottom: 0; }
+.uploadMain .centerColumn { grid-template-rows: auto 1fr; }
+.uploadMain .countCard { border-color: var(--sea-line); }
+.uploadMain .mediaCard, .uploadMain .countCard { border-radius: 7px; }
+.uploadMain .inputPanel { align-content: start; }
+.verifyCol .impactCard { margin: 0 12px 12px; }
+body:not([data-task="fdwe"]) .verifyCol .impactCard { display: none; }
+.verifyCol, .controlCol { container-type: inline-size; }
+.verifyCol .resultNumber span { font: 500 1rem/1.3 "Segoe UI", system-ui, sans-serif; letter-spacing: normal; }
+.verifyCol .inlineActions button { white-space: normal; }
+@container (max-width: 226px) {
+  .verifyBody .measureSteps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .verifyBody .formulaLength { white-space: normal; }
+  .impactCard .cmpRow, .impactCard .impactTitle { flex-wrap: wrap; gap: 3px 8px; }
+  .countFrameCard .bigStat { flex-wrap: wrap; }
+}
+.countFrequency { border-top: 1px dashed var(--sea-line); padding-top: 14px; }
+.countFrequency h3 { margin: 0; font-size: .9375rem; }
+.countFrequency p { margin: 4px 0 9px; }
+#gFrequency button {
+  display: grid;
+  grid-template-columns: auto 1fr 8ch;
+  align-items: center;
+  width: 100%;
+  min-height: 38px;
+  gap: 8px;
+  background: transparent;
+  padding: 3px 6px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-size: .8125rem;
+  color: var(--muted);
+  touch-action: manipulation;
+}
+#gFrequency i {
+  background: linear-gradient(90deg, var(--chart-estimate) var(--frequency), var(--line) 0);
+  height: 6px;
+  border-radius: 2px;
+}
+#gFrequency button[aria-current="true"] { background: var(--accent-light); color: var(--ink); }
+#gFrequency button:hover { border-color: var(--accent); color: var(--ink); }
+@media (pointer: coarse) { #gFrequency button { min-height: 44px; } }
+
+/* The short measuring rule ties the wordmark to the video tools. */
+.opening {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: #051927;
+  color: #f1fcf9;
+}
+.opening[open] {
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+}
+html:has(.opening[open]) { overflow: hidden; }
+.opening[open][data-entering] { animation: enterWorkspace .55s ease-in both; }
+.opening::backdrop { background: transparent; }
+.opening::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #01263715, #03172558 46%, #04182c60 68%, #031522d9),
+              var(--shoal) center / cover;
+  animation: surfaceLight 1.18s 1.44s ease-in-out both;
+}
+.wordmark {
+  position: relative;
+  font: 400 min(14vw, 21vh, 174px)/1 Georgia, serif;
+  letter-spacing: -.026em;
+  text-shadow: 0 3px 28px #0319279c;
+}
+.wordmark span {
+  display: inline-block;
+  animation: surfaceLetter .48s ease-out both;
+}
+.wordmark::after {
+  content: "";
+  position: absolute;
+  left: 24%;
+  right: 24%;
+  top: 124%;
+  height: clamp(9px, 1vw, 15px);
+  background: linear-gradient(90deg, currentColor 1px, transparent 1px) left top / 25% 100% repeat-x,
+              linear-gradient(90deg, currentColor 1px, transparent 1px) left top / 5% 45% repeat-x;
+  border-top: 1px solid;
+  border-right: 1px solid;
+  color: #c9fffa;
+  animation: drawScale 1.3s .12s ease-in-out both;
+}
+.opening button {
+  position: absolute;
+  bottom: max(9vh, 20px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: #061c2aba;
+  border: 1px solid #bee8edaf;
+  border-radius: 6px;
+  min-height: 48px;
+  padding: 10px 22px;
+  font-weight: 600;
+}
+.opening button:hover { background: #164555; }
+.opening button span { margin-left: 6px; }
+@keyframes surfaceLetter {
+  from { opacity: 0; transform: translateY(.08em); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes drawScale {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+@keyframes surfaceLight { from { opacity: 0; } to { opacity: 1; } }
+@keyframes enterWorkspace { to { opacity: 0; } }
+@media (max-width: 900px) {
+  body[data-task]::before, body.uploadPage::before {
+    background: linear-gradient(90deg, #061c2bef, #071f33c4), var(--shoal) 65% center / cover;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .opening[open][data-entering], .opening::before, .wordmark span, .wordmark::after { animation: none !important; }
+}

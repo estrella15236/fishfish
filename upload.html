@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="data:," />
   <title>FishLedger · Upload analysis workbench</title>
-  <link rel="stylesheet" href="./fishledger-workspace.css?v=chi7" />
+  <link rel="stylesheet" href="./fishledger-workspace.css?v=chi10" />
   <style>
     .uploadPage { --deep:var(--dark); --edge:var(--line2); --accent-dark:var(--on-accent); --measured:var(--chart-measured); --warning:var(--chart-warning); --danger:#ed9b91; }
     * { box-sizing: border-box; }
@@ -56,14 +56,26 @@
     .resultOverview h3 { margin:0;font-size:.9375rem; }
     .resultOverview p { margin:4px 0 0;color:var(--muted);font-size:.8125rem; }
     .fishResultPlot { margin-top:6px;display:grid;gap:1px;max-height:164px;overflow:auto;scrollbar-color:var(--edge) transparent;scrollbar-width:thin; }
-    .fishResultPlot button { display:grid;grid-template-columns:3.4rem minmax(18px,1fr) auto;align-items:center;gap:8px;text-align:left;min-height:31px;padding:4px 7px;border:1px solid transparent;border-radius:4px;background:none;font-size:.8125rem; }
+    .fishResultPlot button { display:grid;grid-template-columns:3.4rem minmax(18px,1fr) auto;align-items:center;gap:8px;text-align:left;min-height:31px;padding:4px 7px;border:1px solid transparent;border-radius:4px;background:none;font-size:.8125rem;cursor:pointer;touch-action:manipulation; }
     .fishResultPlot button:focus-visible { outline-offset:-2px; }
     .fishResultPlot button:hover,.fishResultPlot button[aria-pressed="true"] { background:var(--accent-light);border-color:var(--line2); }
+    .fishResultPlot button:is(:active,[data-seeking]) { background:var(--accent-light);border:1px dashed var(--accent); }
+    @media (pointer:coarse) { .fishResultPlot button { min-height:42px; } }
     .fishResultPlot .plotTrack { position:relative;height:12px;display:block;border-left:1px solid var(--line2);background:linear-gradient(var(--line),var(--line)) center / 100% 1px no-repeat; }
-    .fishResultPlot .plotBar { position:absolute;top:3px;height:6px;border-radius:0 2px 2px 0;background:var(--chart-measured); }
     .fishResultPlot .plotInterval { position:absolute;top:5px;height:2px;background:var(--chart-warning); }
     .fishResultPlot .plotDot { position:absolute;top:2px;width:8px;height:8px;border-radius:50%;transform:translateX(-50%);background:var(--chart-estimate); }
-    .fishResultPlot .plotValue { font-variant-numeric:tabular-nums; }
+    .lengthTrack .plotInterval { height:3px;top:10px;background:var(--chart-measured); }
+    .lengthTrack .plotInterval::before,.lengthTrack .plotInterval::after { content:"";position:absolute;top:-2px;width:1px;height:7px;background:inherit; }
+    .lengthTrack .plotInterval::before { left:0; }
+    .lengthTrack .plotInterval::after { right:0; }
+    .lengthTrack .plotDot { top:-1px;background:var(--ink); }
+    .resultOverview .rangeNote { color:var(--warning); }
+    @supports (grid-template-columns:subgrid) {
+      .fishResultPlot { grid-template-columns:max-content minmax(18px,1fr) max-content;column-gap:8px; }
+      .fishResultPlot button { grid-column:1 / -1;grid-template-columns:subgrid; }
+    }
+    .fishResultPlot .plotValue { text-align:right;font-variant-numeric:tabular-nums; }
+    #uw-seek-status { position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap; }
     .workbenchStatus { margin:0;min-height:33px;padding:6px 12px;border-top:1px solid var(--line);color:var(--accent);font-size:.8125rem;overflow-wrap:anywhere; }
     .workbenchStatus:empty { display:none; }
     .exampleReturn { display:inline-flex;min-height:36px;align-items:center;margin-top:2px; }
@@ -85,7 +97,7 @@
     .distanceBar { background:var(--accent-light);padding:8px 12px;justify-content:space-between; }
     #uw-manual-info { margin:0;flex:1 1 215px; }
     #uw-mm { width:6rem;padding:6px;border:1px solid var(--edge);border-radius:4px; }
-    #uw-apply { background:var(--accent);color:white; }
+    #uw-apply { background:var(--accent);color:var(--accent-dark); }
     .uploadMain[data-calibrating] #upload-canvas { cursor:crosshair;touch-action:manipulation; }
     .stage { --stage-height:clamp(225px,39vh,475px);position:relative;display:flex;align-items:center;justify-content:center;height:var(--stage-height);overflow:hidden; }
     #upload-video { display:none; }
@@ -105,10 +117,11 @@
     .countHeading { flex-wrap:wrap; }
     .countHeading h2 { margin:0;font-size:.9375rem; }
     #uw-result-count { margin:2px 0 0;color:var(--muted);font-size:.8125rem; }
-    #uw-timeline svg { display:block;width:100%;height:auto; }
+    #uw-timeline svg { display:block;width:100%;height:auto;touch-action:manipulation; }
     #uw-timeline .chartText { font-size:clamp(13px,1.38vw,19px); }
     #uw-timeline .chartPoint { cursor:pointer; }
     #uw-timeline .chartPoint:focus-visible circle { stroke:var(--ink);stroke-width:3px; }
+    #uw-timeline .chartPoint[data-seeking] circle { stroke:var(--accent);stroke-width:3px;stroke-dasharray:3 2; }
     .timelineModes { display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 2px; }
     .timelineModes button[aria-pressed="true"] { color:var(--ink);background:var(--accent-light);border-color:var(--accent);font-weight:700; }
     .timelineModes button:disabled { color:var(--muted);opacity:.7; }
@@ -182,6 +195,7 @@
     }
     @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important;transition-duration:.01ms !important;animation-duration:.01ms !important; } }
   </style>
+  <link rel="stylesheet" href="./fishledger-ocean.css?v=chi10" />
 </head>
 <body class="uploadPage">
 <header class="topbar">
@@ -336,6 +350,7 @@
       <div id="uw-entity" class="summaryBody"><p>Select a fish after analysis.</p></div>
     </section>
     <div class="resultOverview">
+      <span id="uw-seek-status" role="status"></span>
       <section><h3>Length</h3><p id="uw-result-length">Select a detected fish. Centimetres require a known scale.</p><div id="uw-length-plot"></div></section>
       <section><h3>Weight estimate</h3><p id="uw-result-weight">Estimates depend on the species and scale or camera setup.</p><div id="uw-weight-plot"></div></section>
     </div>
@@ -394,6 +409,6 @@
 <script src="upload-infer.js?v=chi8"></script>
 <script src="fishledger-charts.js?v=chi9-layout"></script>
 <script src="upload-timeline-charts.js?v=chi8"></script>
-<script src="upload-workbench.js?v=chi9"></script>
+<script src="upload-workbench.js?v=chi10"></script>
 </body>
 </html>

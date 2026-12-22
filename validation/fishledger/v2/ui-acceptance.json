@@ -1,6 +1,6 @@
 {
   "schemaVersion": "fishledger-ui-acceptance-v2",
-  "target": "http://127.0.0.1:8202/fishfish/",
+  "target": "http://127.0.0.1:8211/fishfish/",
   "checks": [
     {
       "id": "01 撤销 · scale off",
@@ -859,8 +859,8 @@
     },
     {
       "id": "09_snapshot_stable",
-      "expected": "ledger-5de74a07",
-      "actual": "ledger-5de74a07",
+      "expected": "ledger-f6aa33cc",
+      "actual": "ledger-f6aa33cc",
       "pass": true
     },
     {
@@ -1016,8 +1016,8 @@
       "id": "FDWE_math_fit_320",
       "expected": "fraction and powers fit the result column",
       "actual": {
-        "width": 268,
-        "content": 268,
+        "width": 266,
+        "content": 266,
         "fraction": true,
         "powers": 2
       },
@@ -1027,8 +1027,8 @@
       "id": "FDWE_math_fit_1121",
       "expected": "fraction and powers fit the result column",
       "actual": {
-        "width": 196,
-        "content": 196,
+        "width": 194,
+        "content": 194,
         "fraction": true,
         "powers": 2
       },
@@ -1038,8 +1038,8 @@
       "id": "FDWE_math_fit_1440",
       "expected": "fraction and powers fit the result column",
       "actual": {
-        "width": 249,
-        "content": 249,
+        "width": 247,
+        "content": 247,
         "fraction": true,
         "powers": 2
       },
@@ -1296,11 +1296,54 @@
       "pass": true
     },
     {
+      "id": "FDWE_practice_score_steppers",
+      "expected": "both score steppers change by 0.01 on mouse click and keyboard input",
+      "actual": {
+        "strictValues": [
+          "0.55810546875",
+          "0.9802879512258991"
+        ],
+        "stepped": [
+          "0.56810546875",
+          "0.9702879512258991"
+        ],
+        "keyboardStepped": [
+          "0.57810546875",
+          "0.960287951225899"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "FDWE_practice_score_bounds",
+      "expected": "invalid edits clear stale results and score steps stop at their limits",
+      "actual": {
+        "invalidScore": "Enter a detection score from 0.25 to 1.",
+        "clearedPracticePlot": true,
+        "atMax": "1",
+        "atMin": "0.8"
+      },
+      "pass": true
+    },
+    {
       "id": "FDWE_visible_practice_zero",
       "expected": "practice results use 424 marked fish and describe an absent custom dot",
       "actual": {
         "noKeptResult": "No estimates passed for the 424 marked fish in the practice photos. The share of kept estimates and weight error are unavailable.",
         "noKeptLegend": "0%\n0%\n50%\n50%\n100%\n100%\nCorrect matches\nFish covered\n\nThe open dot shows Species + edge. Both use the same practice photos."
+      },
+      "pass": true
+    },
+    {
+      "id": "FDWE_practice_quality_checkboxes",
+      "expected": "checkboxes reuse preset cutoffs, retain custom checks on policy switch, and reset explicitly",
+      "actual": {
+        "checkedAfterReset": true,
+        "noEdge": "152 estimates passed. Of 424 marked fish, 142 were matched, identified correctly and passed the checks (33.5%). They made up 93.4% of the estimates that passed. Their average absolute weight error was 29.8 g.",
+        "noBlur": "98 estimates passed. Of 424 marked fish, 93 were matched, identified correctly and passed the checks (21.9%). They made up 94.9% of the estimates that passed. Their average absolute weight error was 27.1 g.",
+        "retained": "98 estimates passed. Of 424 marked fish, 93 were matched, identified correctly and passed the checks (21.9%). They made up 94.9% of the estimates that passed. Their average absolute weight error was 27.1 g.",
+        "fallbackEdge": "247 estimates passed. Of 424 marked fish, 216 were matched, identified correctly and passed the checks (50.9%). They made up 87.4% of the estimates that passed. Their average absolute weight error was 33.4 g.",
+        "fallbackBlur": "240 estimates passed. Of 424 marked fish, 212 were matched, identified correctly and passed the checks (50.0%). They made up 88.3% of the estimates that passed. Their average absolute weight error was 31.1 g."
       },
       "pass": true
     },
@@ -1329,13 +1372,13 @@
           "x": 1211.203125,
           "y": 260.25,
           "width": 334.40625,
-          "height": 1369.671875
+          "height": 1411.734375
         },
         "verify": {
           "x": 54.390625,
           "y": 260.25,
           "width": 304,
-          "height": 1148.421875
+          "height": 1411.734375
         },
         "chart": {
           "x": 375.390625,
@@ -1357,9 +1400,9 @@
           "height": 22.5
         },
         "practice": {
-          "x": 1234.203125,
-          "y": 971.375,
-          "width": 288.40625,
+          "x": 1235.203125,
+          "y": 743.46875,
+          "width": 286.40625,
           "height": 22.5
         },
         "practiceParent": "ctrl-fdwe",
@@ -1396,7 +1439,7 @@
           "x": 374.390625,
           "y": 285.75,
           "width": 820.8125,
-          "height": 790.015625
+          "height": 908.09375
         },
         "media": {
           "x": 375.390625,
@@ -1408,19 +1451,19 @@
           "x": 1211.203125,
           "y": 285.75,
           "width": 334.40625,
-          "height": 908.34375
+          "height": 908.09375
         },
         "verify": {
           "x": 54.390625,
           "y": 285.75,
           "width": 304,
-          "height": 859.890625
+          "height": 908.09375
         },
         "chart": {
-          "x": 1223.203125,
+          "x": 1224.203125,
           "y": 871.84375,
-          "width": 310.40625,
-          "height": 310.25
+          "width": 308.40625,
+          "height": 309
         },
         "chartParent": "fvExploreChart",
         "outputs": {
@@ -1508,13 +1551,13 @@
           "x": 1211.203125,
           "y": 260.25,
           "width": 334.40625,
-          "height": 518.53125
+          "height": 960.71875
         },
         "verify": {
           "x": 54.390625,
           "y": 260.25,
           "width": 304,
-          "height": 663.390625
+          "height": 960.71875
         },
         "chart": {
           "x": 375.390625,
@@ -1575,7 +1618,7 @@
           "x": 25.5,
           "y": 293.609375,
           "width": 699,
-          "height": 1764.453125
+          "height": 1856.640625
         },
         "media": {
           "x": 26.5,
@@ -1585,15 +1628,15 @@
         },
         "explore": {
           "x": 380,
-          "y": 2068.0625,
+          "y": 2160.25,
           "width": 344.5,
-          "height": 683.28125
+          "height": 1321.140625
         },
         "verify": {
           "x": 25.5,
-          "y": 2068.0625,
+          "y": 2160.25,
           "width": 344.5,
-          "height": 1110.078125
+          "height": 1321.140625
         },
         "chart": {
           "x": 26.5,
@@ -1666,13 +1709,13 @@
           "x": 380,
           "y": 1333.078125,
           "width": 344.5,
-          "height": 598.09375
+          "height": 813.890625
         },
         "verify": {
           "x": 25.5,
           "y": 1333.078125,
           "width": 344.5,
-          "height": 812.890625
+          "height": 813.890625
         },
         "chart": {
           "x": 314.890625,
@@ -1766,13 +1809,13 @@
           "x": 380,
           "y": 1219.53125,
           "width": 344.5,
-          "height": 518.53125
+          "height": 928.90625
         },
         "verify": {
           "x": 25.5,
           "y": 1219.53125,
           "width": 344.5,
-          "height": 644.546875
+          "height": 928.90625
         },
         "chart": {
           "x": 26.5,
@@ -1833,7 +1876,7 @@
           "x": 14,
           "y": 297.609375,
           "width": 362,
-          "height": 1920.40625
+          "height": 2073.9375
         },
         "media": {
           "x": 15,
@@ -1843,15 +1886,15 @@
         },
         "explore": {
           "x": 14,
-          "y": 3288.09375,
+          "y": 3698.90625,
           "width": 362,
-          "height": 669.5
+          "height": 475.21875
         },
         "verify": {
           "x": 14,
-          "y": 2228.015625,
+          "y": 2381.546875,
           "width": 362,
-          "height": 1050.078125
+          "height": 1307.359375
         },
         "chart": {
           "x": 15,
@@ -1922,15 +1965,15 @@
         },
         "explore": {
           "x": 14,
-          "y": 2389.3125,
+          "y": 2390.3125,
           "width": 362,
-          "height": 598.09375
+          "height": 599.09375
         },
         "verify": {
           "x": 14,
           "y": 1566.421875,
           "width": 362,
-          "height": 812.890625
+          "height": 813.890625
         },
         "chart": {
           "x": 27,
@@ -2022,15 +2065,15 @@
         },
         "explore": {
           "x": 14,
-          "y": 1708.65625,
+          "y": 1709.65625,
           "width": 362,
-          "height": 499.6875
+          "height": 910.0625
         },
         "verify": {
           "x": 14,
           "y": 1075.109375,
           "width": 362,
-          "height": 623.546875
+          "height": 624.546875
         },
         "chart": {
           "x": 15,
@@ -2091,7 +2134,7 @@
           "x": 14,
           "y": 366.21875,
           "width": 292,
-          "height": 1961.34375
+          "height": 2171.40625
         },
         "media": {
           "x": 15,
@@ -2101,15 +2144,15 @@
         },
         "explore": {
           "x": 14,
-          "y": 3514.828125,
+          "y": 3975.796875,
           "width": 292,
-          "height": 702.125
+          "height": 494.0625
         },
         "verify": {
           "x": 14,
-          "y": 2337.5625,
+          "y": 2547.625,
           "width": 292,
-          "height": 1167.265625
+          "height": 1418.171875
         },
         "chart": {
           "x": 15,
@@ -2180,15 +2223,15 @@
         },
         "explore": {
           "x": 14,
-          "y": 2456.921875,
+          "y": 2457.921875,
           "width": 292,
-          "height": 636.4375
+          "height": 637.4375
         },
         "verify": {
           "x": 14,
           "y": 1587.03125,
           "width": 292,
-          "height": 859.890625
+          "height": 860.890625
         },
         "chart": {
           "x": 27,
@@ -2280,15 +2323,15 @@
         },
         "explore": {
           "x": 14,
-          "y": 1794.1875,
+          "y": 1766.515625,
           "width": 292,
-          "height": 518.53125
+          "height": 928.90625
         },
         "verify": {
           "x": 14,
           "y": 1073.28125,
           "width": 292,
-          "height": 710.90625
+          "height": 683.234375
         },
         "chart": {
           "x": 15,
@@ -2480,6 +2523,17 @@
       "pass": true
     },
     {
+      "id": "Count_extreme_jumps_and_step",
+      "expected": "extreme buttons seek within the full range, pause playback and break ties at the earliest frame",
+      "actual": {
+        "high": "4 s",
+        "low": "0 s",
+        "steppedFrame": "1 s",
+        "startBoundary": true
+      },
+      "pass": true
+    },
+    {
       "id": "Count_range_mouse_and_mean",
       "expected": "4–5 s, minimum 14, mean 15.5, maximum 17 and one dot per observed count",
       "actual": {
@@ -2536,6 +2590,22 @@
       "pass": true
     },
     {
+      "id": "Count_extreme_jumps_selected_range",
+      "expected": "changing the range updates the low and high buttons and keeps the current frame separate",
+      "actual": {
+        "outsideRange": true,
+        "low": "Fewest fish\n14 fish · 5 s",
+        "high": "Most fish\n17 fish · 4 s"
+      },
+      "pass": true
+    },
+    {
+      "id": "Count_single_frame_jump",
+      "expected": "a one-frame range has one jump button",
+      "actual": "Only sampled frame\n14 fish · 5 s",
+      "pass": true
+    },
+    {
       "id": "Count_even_explanation",
       "expected": "the middle two counts are numbers",
       "actual": "How were they counted?\n\nEach blue dot counts detections in one frame, sampled once per second. The line and whiskers summarize the selected frames in consecutive 3-second windows.\n\nMedian · 13.5 — The two middle counts are 13 and 14. Their average is 13.5.\n\nRecords list 16 fish in the pool. Each chart point shows how many fish the model found at that moment.\n\nAudit frame record",
@@ -2579,13 +2649,25 @@
           "height": 35.5
         },
         "feedbackBox": {
-          "x": 37,
+          "x": 38,
           "y": 533.5,
-          "width": 316,
+          "width": 314,
           "height": 94.21875
         },
         "scaleFeedback": "Fish #21 is still detected and measures 199.8 px. Without scale, total length and weight are unavailable. The weight formula needs a real-world length. Detections (13/13) and pixel lengths (13/13) remain available.",
         "disabledWeight": "0/13"
+      },
+      "pass": true
+    },
+    {
+      "id": "FDWE_practice_touch",
+      "expected": "both score steppers and the blur checkbox respond to touch",
+      "actual": {
+        "touchedScores": [
+          "0.26",
+          "0.81"
+        ],
+        "blur": true
       },
       "pass": true
     },
@@ -2664,6 +2746,15 @@
         "3",
         "8"
       ],
+      "pass": true
+    },
+    {
+      "id": "Count_jump_touch",
+      "expected": "touch jumps to the selected range's highest count and steps to the next frame",
+      "actual": {
+        "touchedHigh": "4 s",
+        "touchedNext": "5 s"
+      },
       "pass": true
     },
     {
@@ -2846,8 +2937,8 @@
       "pass": true
     }
   ],
-  "passed": 116,
-  "total": 116,
+  "passed": 124,
+  "total": 124,
   "allPassed": true,
   "errors": []
 }

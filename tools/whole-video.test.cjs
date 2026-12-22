@@ -64,6 +64,22 @@ const mode = process.argv[3] || 'trawl';
       const weightRows = page.locator('#uw-weight-plot button');
       assert.equal(await lengthRows.count(), 12);
       assert.equal(await weightRows.count(), 4);
+      const lengthEvidence = await page.evaluate(() => {
+        const state = FishUploadWorkbench.state();
+        const exported = FishUploadWorkbench.exportPayload();
+        const e9 = exported.entities.find(entity => entity.entityId === 'E9');
+        return {source: exported.run.lengthRangeSource, ranges: document.querySelectorAll('#uw-length-plot .plotInterval').length,
+          e9: {pointMm: e9.length.mm, originalTimes: e9.measurementFrameTimes, rangeMm: e9.observedLengthRange.mm},
+          supplementTimes: state.entities.find(track => track.id === 9).lengthRangeObservations?.map(obs => obs.t)};
+      });
+      assert(lengthEvidence.source && lengthEvidence.ranges > 0, 'conveyor has recorded repeat measurements');
+      assert.equal(lengthEvidence.e9.pointMm, 170.72334829766305);
+      assert.deepEqual(lengthEvidence.e9.originalTimes, [1.25]);
+      const {rangeMm, pointMm} = lengthEvidence.e9;
+      assert.deepEqual(rangeMm.frameTimesSec, [3.75,5.75,7.75,9.75]);
+      assert.deepEqual(rangeMm.frameTimesSec, lengthEvidence.supplementTimes);
+      assert(rangeMm.max < pointMm);
+      assert.match(await row('length', 9).getAttribute('aria-label'), /Observed range 14\.5–16\.2 cm across 4 frames.*crop edge/);
       const firstLengthRow = await lengthRows.first().elementHandle();
       const secondWeightRow = row('weight', 2);
       await row('length', 3).press('Enter');
@@ -75,6 +91,29 @@ const mode = process.argv[3] || 'trawl';
       assert.equal(await row('length', 2).getAttribute('aria-pressed'), 'true');
       assert(await secondWeightRow.evaluate(el => document.activeElement === el));
       assert.match(await page.locator('#uw-result-weight').innerText(),/211\.1 g/);
+      const burst = await page.evaluate(() => {
+        const button = (plot, fish) => [...document.querySelectorAll(`#uw-${plot}-plot button`)]
+          .find(el => el.firstElementChild.textContent === `Fish E${fish}`);
+        button('weight', 7).click();
+        button('length', 4).click();
+        button('weight', 4).click();
+        const state = FishUploadWorkbench.state();
+        return {committed:state.dets[state.selected]._tr.id, time:state.currentFrameTime,
+          pending7:button('weight', 7).hasAttribute('data-seeking'),
+          pending4:button('weight', 4).hasAttribute('data-seeking'),
+          live:document.querySelector('#uw-seek-status').textContent};
+      });
+      assert.deepEqual(burst, {committed:2, time:2.25, pending7:false, pending4:true, live:'Opening Fish E4…'});
+      await waitForSelection(4, 4.25);
+      assert.equal(await page.locator('.resultOverview [data-seeking]').count(), 0);
+      await page.evaluate(() => {
+        const rows = [...document.querySelectorAll('#uw-length-plot button')];
+        for (const fish of ['Fish E1', 'Fish E9']) rows.find(row => row.firstElementChild.firstChild.textContent === fish).click();
+      });
+      await waitForSelection(9, 1.25);
+      assert.match(await page.innerText('#uw-gate'), /crop edge/);
+      await secondWeightRow.press('Enter');
+      await waitForSelection(2, 2.25);
 
       for (const kind of ['length', 'weight']) {
         for (const [from, to, time] of [[2, 7, 3.25], [7, 4, 4.25], [4, 7, 3.25]]) {
@@ -132,7 +171,8 @@ const mode = process.argv[3] || 'trawl';
         y: scrollY, top: document.querySelector('#uw-length-plot .fishResultPlot').getBoundingClientRect().top
       }));
       const beforeMobileSwitch = await plotPosition();
-      await row('length', 7).click();
+      const mobileButton = await row('length', 7).boundingBox();
+      await page.mouse.click(mobileButton.x + mobileButton.width / 2, mobileButton.y + mobileButton.height / 2);
       await waitForSelection(7, 3.25);
       assert.deepEqual(await plotPosition(), beforeMobileSwitch);
       await page.setViewportSize({width:320,height:800});
@@ -141,6 +181,17 @@ const mode = process.argv[3] || 'trawl';
         return box.x >= 0 && box.y >= 0 && box.x + box.width <= view.width && box.y + box.height <= view.height;
       }));
       assert(labelsFit, 'measurement chart labels fit at 320 px');
+      const nearDot = page.locator('#uw-timeline [data-chart-id="4"] circle');
+      await nearDot.scrollIntoViewIfNeeded();
+      const near = await nearDot.evaluate(dot => {
+        const center = new DOMPoint(dot.cx.baseVal.value, dot.cy.baseVal.value).matrixTransform(dot.getScreenCTM());
+        const y = center.y + 12;
+        return {x:center.x,y,hit:!!document.elementFromPoint(center.x,y)?.closest('[data-chart-id]')};
+      });
+      assert.equal(near.hit,false,'test click lands outside the small SVG hit rectangle');
+      await page.mouse.click(near.x,near.y);
+      await checkTime(.225);
+      assert.equal(await nearDot.evaluate(dot => dot.parentElement.getAttribute('aria-pressed')), 'true');
       await page.setViewportSize({width:1366,height:768});
       await timelineMode('detections').click();
     }
@@ -151,7 +202,14 @@ const mode = process.argv[3] || 'trawl';
       await timelineMode('length').click();
       assert.match(await page.locator('#uw-timeline').innerText(), /px/);
       assert.equal(await page.locator('[data-measurement-observation][data-missing="false"]').count(), 8);
-      assert.match(await page.locator('#uw-length-plot').innerText(), /156\.43 px/);
+      assert.match(await page.locator('#uw-length-plot').innerText(), /136\.2–170\.9 px/);
+      assert.match(await page.locator('#uw-result-length').innerText(), /8 frames.*Centimetres require a scale/);
+      assert.match(await page.locator('#uw-length-plot button').getAttribute('aria-label'), /Median length 156\.4 px/);
+      const range = await page.evaluate(() => FishUploadWorkbench.exportPayload().entities[0].observedLengthRange);
+      assert.equal(range.mm, null);
+      assert.deepEqual(range.px.frameTimesSec, [.5,1.5,2.5,3.5,4.5,5.5,6.5,7.5]);
+      assert.equal(range.px.min, 136.23509092741122);
+      assert.equal(range.px.max, 170.85666507338834);
       assert.equal(await page.locator('#uw-length-plot button').count(), 1);
     }
     if (process.env.PREVIEW_PNG) await page.screenshot({path:process.env.PREVIEW_PNG,fullPage:true});

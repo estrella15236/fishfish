@@ -176,6 +176,8 @@ async function setFilters(page, f) {
 
   try {
     await page.goto(base + "index.html", { waitUntil: "load", timeout: 120000 });
+    await page.locator("#opening button").click();
+    await page.locator("#opening").waitFor({state:"hidden"});
     await page.waitForFunction(() => window.__fishledger && window.__fishledger.state.scenes.fdwe.snapshot, null, { timeout: 60000 });
 
     /* ---------------------------------------------------------------- 01 撤销 */
@@ -740,14 +742,70 @@ async function setFilters(page, f) {
     const testResults = await page.locator("#fdweEvalCard").innerText();
     check("FDWE_visible_test_dots", "all four dots are keyboard-operable and Species + edge shows the original results", { testIds, testFocus, testResults },
       testIds.length === 4 && testFocus.every(Boolean) && /197 marked fish/.test(testResults) && testResults.includes("94.9%"));
-    const customSharpness = page.locator('[data-custom-gate="minSharpness"]');
-    await customSharpness.fill("10000000");
+    const detectionScore = page.locator("#fdweCustomDetection");
+    const speciesScore = page.locator("#fdweCustomSpecies");
+    const customEdge = page.getByLabel("Exclude fish near the image edge");
+    const customBlur = page.getByLabel("Exclude blurry photos");
+    const practiceResult = page.locator("#fdweCustomResult");
+    const practicePlot = page.locator("#fdweCustomPlot");
+    await page.click("#fdweCustomReset");
+    const strict = C.POLICIES.fdwe_strict;
+    const strictValues = [await detectionScore.inputValue(), await speciesScore.inputValue()];
+    const detectionUp = page.getByRole("button", { name: "Increase minimum detection score" });
+    const speciesDown = page.getByRole("button", { name: "Decrease minimum species score" });
+    await detectionUp.click();
+    await speciesDown.press("Space");
+    const stepped = [await detectionScore.inputValue(), await speciesScore.inputValue()];
+    await detectionScore.press("ArrowUp");
+    await speciesScore.press("ArrowDown");
+    const keyboardStepped = [await detectionScore.inputValue(), await speciesScore.inputValue()];
+    check("FDWE_practice_score_steppers", "both score steppers change by 0.01 on mouse click and keyboard input",
+      { strictValues, stepped, keyboardStepped },
+      strictValues.join() === [strict.minDetectorScore, strict.minSpeciesProb].join() &&
+      Math.abs(Number(stepped[0]) - strict.minDetectorScore - 0.01) < 1e-12 &&
+      Math.abs(Number(stepped[1]) - strict.minSpeciesProb + 0.01) < 1e-12 &&
+      Math.abs(Number(keyboardStepped[0]) - Number(stepped[0]) - 0.01) < 1e-12 &&
+      Math.abs(Number(keyboardStepped[1]) - Number(stepped[1]) + 0.01) < 1e-12 &&
+      await page.locator("#fdweCustomDetectionHint").innerText() === "Require a more certain fish detection." &&
+      await page.locator("#fdweCustomSpeciesHint").innerText() === "Require a more certain species identification.");
+    await detectionScore.fill("");
+    const invalidScore = await practiceResult.innerText();
+    const clearedPracticePlot = await practicePlot.locator("svg").count() === 0;
+    await detectionScore.fill("0.998");
+    await detectionScore.press("ArrowUp");
+    const atMax = await detectionScore.inputValue();
+    await speciesScore.fill("0.801");
+    await speciesScore.press("ArrowDown");
+    const atMin = await speciesScore.inputValue();
+    check("FDWE_practice_score_bounds", "invalid edits clear stale results and score steps stop at their limits",
+      { invalidScore, clearedPracticePlot, atMax, atMin },
+      invalidScore === "Enter a detection score from 0.25 to 1." && clearedPracticePlot &&
+      atMax === "1" && atMin === "0.8" && await detectionUp.isDisabled() && await speciesDown.isDisabled());
+    await speciesScore.fill("1");
     const noKeptResult = await page.locator("#fdweCustomResult").innerText();
     const noKeptLegend = await page.locator("#fdweCustomPlot").innerText();
     await page.click("#fdweCustomReset");
     check("FDWE_visible_practice_zero", "practice results use 424 marked fish and describe an absent custom dot", { noKeptResult, noKeptLegend },
       /No estimates passed for the 424 marked fish/.test(noKeptResult) && !noKeptLegend.includes("filled dot") &&
       (await page.locator("#fdweCustomPlot").innerText()).includes("land on the same point"));
+    const checkedAfterReset = await customEdge.isChecked() && await customBlur.isChecked();
+    await customEdge.uncheck();
+    const noEdge = await practiceResult.innerText();
+    await customEdge.check();
+    await customBlur.uncheck();
+    const noBlur = await practiceResult.innerText();
+    await setPolicy(page, "fdwe_baseline");
+    const retained = await practiceResult.innerText();
+    await page.click("#fdweCustomReset");
+    await customEdge.check();
+    const fallbackEdge = await practiceResult.innerText();
+    await customEdge.uncheck();
+    await customBlur.check();
+    const fallbackBlur = await practiceResult.innerText();
+    check("FDWE_practice_quality_checkboxes", "checkboxes reuse preset cutoffs, retain custom checks on policy switch, and reset explicitly",
+      { checkedAfterReset, noEdge, noBlur, retained, fallbackEdge, fallbackBlur },
+      checkedAfterReset && noEdge.startsWith("152 estimates passed.") && noBlur.startsWith("98 estimates passed.") &&
+      noBlur === retained && fallbackEdge.startsWith("247 estimates passed.") && fallbackBlur.startsWith("240 estimates passed."));
 
     section("Media layout and count range");
     for (const width of [1600, 750, 390, 320]) {
@@ -854,6 +912,26 @@ async function setFilters(page, f) {
       fullRange.bins.length === 5 && fullRange.segments === 4 &&
       fullRange.bins.map(bin => bin.frames).join() === "3,3,3,3,3" &&
       fullRange.bins.map(bin => bin.mean).join() === [35/3,44/3,41/3,12,11].join());
+    const countVideo = page.locator("#griidcVideo");
+    await page.click("#gPlay");
+    await page.waitForFunction(() => !document.querySelector("#griidcVideo").paused);
+    const countHighest = page.locator("#gCountHighest");
+    const countLowest = page.locator("#gCountLowest");
+    await countHighest.click();
+    await page.waitForFunction(() => {
+      const v = document.querySelector("#griidcVideo");
+      return v.paused && !v.seeking && Math.abs(v.currentTime - 4) < 0.1;
+    });
+    const high = await page.locator("#gFrameValue").innerText();
+    await countLowest.press("Enter");
+    const low = await page.locator("#gFrameValue").innerText();
+    const startBoundary = await page.locator("#gFramePrev").isDisabled();
+    await page.locator("#gFrameNext").click();
+    const steppedFrame = await page.locator("#gFrameValue").innerText();
+    check("Count_extreme_jumps_and_step", "extreme buttons seek within the full range, pause playback and break ties at the earliest frame",
+      { high, low, steppedFrame, startBoundary }, high === "4 s" && low === "0 s" && steppedFrame === "1 s" && startBoundary &&
+      await countVideo.evaluate(el => el.paused) &&
+      (await countHighest.innerText()).includes("17 fish · 4 s") && (await countLowest.innerText()).includes("11 fish · 0 s"));
     async function dragBound(targetPage, id, from, to, dispatch) {
       const input = targetPage.locator(id);
       await input.scrollIntoViewIfNeeded();
@@ -876,11 +954,19 @@ async function setFilters(page, f) {
       windowBin.frames === 2 && windowBin.minimum === 14 && windowBin.mean === 15.5 && windowBin.maximum === 17 &&
       windowBin.whisker && dragged.segments === 0 &&
       dragged.observations.join() === dragged.expectedObservations.join());
+    const outsideRange = await page.locator("#gFrameOutside").isVisible();
+    await countLowest.click();
+    check("Count_extreme_jumps_selected_range", "changing the range updates the low and high buttons and keeps the current frame separate",
+      { outsideRange, low: await countLowest.innerText(), high: await countHighest.innerText() }, outsideRange &&
+      (await countLowest.innerText()).includes("14 fish · 5 s") && (await countHighest.innerText()).includes("17 fish · 4 s") &&
+      await page.locator("#gFrameValue").innerText() === "5 s" && !await page.locator("#gFrameOutside").isVisible());
     await page.locator(countBounds[0]).press("ArrowRight");
     await page.locator(countBounds[0]).press("ArrowRight");
     const equal = await countRange();
     const equalMedian = await page.locator("#verifyBody .resultGrid dt").first().innerText();
     const equalBins = (await rangeSummary()).bins;
+    check("Count_single_frame_jump", "a one-frame range has one jump button", await countLowest.innerText(),
+      (await countLowest.innerText()).includes("Only sampled frame") && !await countHighest.isVisible());
     await page.locator(countBounds[1]).press("ArrowRight");
     const evenText = await page.locator("#mainWhy").innerText();
     check("Count_even_explanation", "the middle two counts are numbers", evenText, /middle counts are \d+ and \d+/.test(evenText));
@@ -897,6 +983,8 @@ async function setFilters(page, f) {
       const touchPage = await touchContext.newPage();
       touchPage.on("pageerror", e => errors.push(e.message));
       await touchPage.goto(base + "index.html");
+      await touchPage.locator("#opening button").tap();
+      await touchPage.locator("#opening").waitFor({state:"hidden"});
       const jump = touchPage.locator("#fvScaleJump");
       const off = touchPage.locator('#scaleToggle [data-scale="off"]');
       await touchPage.waitForFunction(() => /270\.7 g/.test(document.querySelector("#verifyBody").textContent));
@@ -919,6 +1007,15 @@ async function setFilters(page, f) {
       await touchPage.locator('[data-weight-chart="scatter"]').tap();
       await touchPage.waitForFunction(() => window.__fishledger?.state.scenes.fdwe.gallery?.length &&
         !!document.querySelector("#fdwePlot"));
+      await touchPage.waitForFunction(() => window.__fishledger.state.scenes.fdwe.dev);
+      await touchPage.locator("#fdwePractice").evaluate(el => el.scrollIntoView({ block: "center" }));
+      await touchPage.getByRole("button", { name: "Increase minimum detection score" }).tap();
+      await touchPage.getByRole("button", { name: "Increase minimum species score" }).tap();
+      const touchedBlur = touchPage.getByLabel("Exclude blurry photos");
+      await touchedBlur.tap();
+      const touchedScores = await Promise.all(["#fdweCustomDetection", "#fdweCustomSpecies"].map(sel => touchPage.locator(sel).inputValue()));
+      check("FDWE_practice_touch", "both score steppers and the blur checkbox respond to touch",
+        { touchedScores, blur: await touchedBlur.isChecked() }, touchedScores.join() === "0.26,0.81" && await touchedBlur.isChecked());
       const area = touchPage.locator("#fdwePlot .scatterHitArea");
       await area.scrollIntoViewIfNeeded();
       const touch = await touchContext.newCDPSession(touchPage);
@@ -975,6 +1072,12 @@ async function setFilters(page, f) {
       check("Count_range_touch", "both native bounds drag by touch and show seconds", touchBounds,
         touchBounds.join(",") === "3,8" && await touchPage.locator("#gStartTime").innerText() === "3 s" &&
         await touchPage.locator("#gEndTime").innerText() === "8 s");
+      await touchPage.locator("#gCountHighest").tap();
+      const touchedHigh = await touchPage.locator("#gFrameValue").innerText();
+      await touchPage.locator("#gFrameNext").tap();
+      const touchedNext = await touchPage.locator("#gFrameValue").innerText();
+      check("Count_jump_touch", "touch jumps to the selected range's highest count and steps to the next frame",
+        { touchedHigh, touchedNext }, touchedHigh === "4 s" && touchedNext === "5 s");
     } finally { await touchContext.close(); }
 
     section("Playback and scene navigation");

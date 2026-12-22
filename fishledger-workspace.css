@@ -280,7 +280,23 @@ body[data-task="fdwe"] #fdweCanvas { width: 100%; height: auto; }
 }
 .chartSpeciesFilter { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
 .chartSpeciesFilter select { width: auto; max-width: 100%; }
-.customControls { display: grid; gap: 7px; grid-template-columns: 1fr 1fr; margin: 8px 0 1px; }
+.customControls { display: grid; gap: 8px 12px; grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); margin-block: 8px; }
+.practiceStepper { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 5px; max-width: 19rem; }
+.practiceStepper input { appearance: textfield; font-variant-numeric: tabular-nums; }
+.practiceStepper input::-webkit-inner-spin-button, .practiceStepper input::-webkit-outer-spin-button { appearance: none; margin: 0; }
+.practiceStepper input[aria-invalid=true] { border-color: var(--red); }
+.practiceStepper .miniBtn, .countFrameCard .stepper .miniBtn { width: 40px; height: 40px; font-size: 1.125rem; }
+.practiceStepper .miniBtn, .practiceChecks .checkField, .countFrameCard .miniBtn, .countJumpButtons .miniBtn { touch-action: manipulation; }
+.practiceStepper .miniBtn[aria-disabled=true], .countFrameCard .miniBtn[aria-disabled=true] { opacity: .55; cursor: default; }
+.customControls .hint, .practiceChecks .hint { font-weight: 400; }
+.practiceChecks { display: grid; gap: 2px; margin-block: 10px; }
+.practiceChecks .checkField { min-height: 36px; }
+.practiceChecks input { accent-color: var(--accent); }
+.practiceChecks .hint { margin: 0; }
+.countFrameCard { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 8px; }
+.countFrameCard > .hint { grid-column: 1 / -1; margin: 0; }
+.countFrameCard .stepper { gap: 4px; }
+.countFrameCard .frameValue { font: 700 .875rem system-ui, sans-serif; letter-spacing: normal; min-width: 38px; font-variant-numeric: tabular-nums; }
 .countWindow { min-width: 0; margin: 0; padding: 6px 9px 4px; border: 1px solid var(--line2); border-radius: 4px; }
 .countWindow legend { padding: 0 4px; font-size: .875rem; font-weight: 650; }
 .countWindowValues { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); font-size: .8125rem; }
@@ -302,6 +318,13 @@ body[data-task="fdwe"] #fdweCanvas { width: 100%; height: auto; }
 }
 #gWindowEnd::-webkit-slider-thumb { background: var(--accent); }
 #gWindowEnd::-moz-range-thumb { background: var(--accent); }
+.countSummary { display: grid; gap: 7px; padding-block: 7px; border-top: 1px solid var(--line); }
+.countSummaryStat { display: flex; justify-content: space-between; gap: 4px 8px; flex-wrap: wrap; font-size: .8125rem; }
+.countSummaryStat strong { color: var(--accent); font-variant-numeric: tabular-nums; }
+.countJumpButtons { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(5rem, 100%), 1fr)); gap: 6px; }
+.countJumpButtons .miniBtn { display: grid; justify-items: start; gap: 2px; min-height: 44px; white-space: normal; text-align: left; }
+.countJumpButtons strong { font-variant-numeric: tabular-nums; }
+.countSummary p { margin: 0; }
 .checkField { display: flex; gap: 5px; align-items: center; font-size: .8125rem; }
 .sliderField { border-block-start: 1px solid var(--line); padding: 9px 0 2px; }
 .sliderField label { display: flex; justify-content: space-between; align-items: center; gap: 5px; font-weight: 700; font-size: .8125rem; }
@@ -413,10 +436,6 @@ table.ledgerTable tr.row.flash { background: #504437; }
   #fvExploreChart #fishvisPlot .chartText { font-size: 18px; }
   #fdweEvalCard { grid-template-columns: minmax(0, 1fr); }
   #fdweEvalCard .gatePlot { max-width: 460px; }
-}
-/* At wide desktop widths the practice checks have room for their labels in one column. */
-@media (min-width: 1500px) {
-  #fdwePractice .customControls { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 900px) {
   body[data-task="fishvis"] #fvScaleJump { display: inline-flex; margin-top: 10px; }

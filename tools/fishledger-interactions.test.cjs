@@ -65,6 +65,23 @@ async function resultTransitions(page) {
   }, id);
   await row('length', 7).click();
   await ready(7);
+  await row('length', 9).click();
+  await ready(9);
+  await row('weight', 4).click();
+  await ready(4);
+  await row('weight', 7).evaluate(el => el.scrollIntoView({block:'center',behavior:'instant'}));
+  const coords = {};
+  for (const id of [4,7]) {
+    const rect = await row('weight', id).boundingBox();
+    coords[id] = [rect.x + 12, rect.y + rect.height / 2];
+  }
+  for (const [last, other] of [[7,4],[4,7],[7,4]]) {
+    for (const id of [last,other,last,other,last]) await page.mouse.click(...coords[id]);
+    await ready(last);
+    assert.doesNotMatch(await page.innerText('#uw-status'), /could not open/);
+    assert.equal(await page.locator('[data-seeking]').count(),0);
+  }
+  console.log('PASS  Repeated pointer bursts finish decoding the last choice');
   for (const width of [1440, 390]) {
     await page.setViewportSize({width, height:875});
     for (const plot of ['length', 'weight']) {
@@ -108,7 +125,7 @@ async function resultTransitions(page) {
     for (const id of [4, 7, 2, 6, 4]) buttons.find(b => b.textContent.includes('E'+id)).click();
   });
   await ready(4);
-  assert.match(await page.innerText('#uw-result-length'), /22\.45 cm/);
+  assert.match(await page.innerText('#uw-result-length'), /22\.5 cm.*22\.4–22\.6 cm/);
   assert.match(await page.innerText('#uw-result-weight'), /86\.1 g/);
   console.log('PASS  Rapid changes end at E4 with matching evidence');
 }

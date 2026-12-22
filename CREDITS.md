@@ -2,6 +2,10 @@
 
 本页列出站点使用的公开数据、模型与许可。除特别注明外，图片/视频只做了裁剪、缩放与转码，未做内容修改。
 
+## 工作区背景
+
+`assets/fishledger-shoal.jpg` 为 FishLedger 生成的水下鱼群装饰图，仅用于开场与工作区背景。检测、测量与评估均使用各场景注明的原始样本。
+
 ## 模型
 
 - **Fishial 鱼检测 / 分割**：Wye Foundation，MIT License。

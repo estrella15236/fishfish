@@ -321,9 +321,15 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
 .toast.ok{background:#0f172a;color:#e2e8f0}
 .toast.bad{background:#7f1d1d;color:#fee2e2}
 </style>
-<link rel="stylesheet" href="./fishledger-workspace.css?v=chi9-layout" />
+<link rel="stylesheet" href="./fishledger-workspace.css?v=chi10" />
+<link rel="stylesheet" href="./fishledger-ocean.css?v=enter11" />
 </head>
 <body data-task="fishvis">
+<dialog class="opening" id="opening" aria-label="FishLedger">
+  <div class="wordmark" aria-hidden="true">FishLedger</div>
+  <button type="button" autofocus>Enter workspace <span aria-hidden="true">→</span></button>
+</dialog>
+<script src="./fishledger-opening.js?v=enter11"></script>
 <header class="topbar">
   <div class="brandBlock">
     <span class="brandMark" aria-hidden="true"></span>
@@ -441,6 +447,21 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
   <section class="panelCol verifyCol" id="verify">
     <div class="sectionHead"><h2>Verify</h2><span id="verifyLabel">Selected fish</span></div>
     <div class="verifyBody" id="verifyBody"><p>Loading measurement evidence…</p></div>
+    <div class="impactCard">
+      <div class="impactTitle"><b>Selected photo</b><span class="hint" id="fdweImpactSample">Photo 1</span></div>
+      <div class="cmpRow">
+        <span class="cmpLabel">Estimates kept</span>
+        <span class="cmpNum"><b id="cmpAcceptedNow">—</b><span class="hint"> / <span id="cmpAcceptedBase">—</span> basic</span></span>
+      </div>
+      <div class="cmpRow">
+        <span class="cmpLabel">Kept with correct species and a scale reading</span>
+        <span class="cmpNum"><b id="cmpKNow">—</b><span class="hint"> / <span id="cmpKBase">—</span> basic</span></span>
+      </div>
+      <div class="cmpRow">
+        <span class="cmpLabel">Wrong species or unmatched predictions blocked</span>
+        <span class="cmpNum hot" id="cmpBlocked">0</span>
+      </div>
+    </div>
   </section>
 
   <section class="panelCol controlCol" id="explore">
@@ -466,28 +487,32 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
           <button data-policy="fdwe_strict" aria-describedby="gateExplanation">Species + edge</button>
         </div>
         <p class="hint gateExplanation" id="gateExplanation" aria-live="polite">Keeps estimates when the model is confident enough about finding the fish and identifying its species.</p>
-        <div class="impactCard">
-          <div class="impactTitle"><b>Selected photo</b><span class="hint" id="fdweImpactSample">Photo 1</span></div>
-          <div class="cmpRow">
-            <span class="cmpLabel">Estimates kept</span>
-            <span class="cmpNum"><b id="cmpAcceptedNow">—</b><span class="hint"> / <span id="cmpAcceptedBase">—</span> basic</span></span>
-          </div>
-          <div class="cmpRow">
-            <span class="cmpLabel">Kept with correct species and a scale reading</span>
-            <span class="cmpNum"><b id="cmpKNow">—</b><span class="hint"> / <span id="cmpKBase">—</span> basic</span></span>
-          </div>
-          <div class="cmpRow">
-            <span class="cmpLabel">Wrong species or unmatched predictions blocked</span>
-            <span class="cmpNum hot" id="cmpBlocked">0</span>
-          </div>
-        </div>
         <section class="microCard" id="fdwePractice" aria-labelledby="fdweCustomHeading">
           <h3 id="fdweCustomHeading">Try your own checks on practice photos</h3>
           <div class="customControls">
-            <label class="field">Minimum detection score <input type="number" data-custom-gate="minDetectorScore" min="0.25" max="1" step="any" value="0.25" /></label>
-            <label class="field">Minimum species score <input type="number" data-custom-gate="minSpeciesProb" min="0.8" max="1" step="any" value="0.8" /></label>
-            <label class="field">Distance from the edge (px) <input type="number" data-custom-gate="minEdgeMarginPx" min="0" max="640" step="any" value="0" /></label>
-            <label class="field">Minimum photo sharpness <input type="number" data-custom-gate="minSharpness" min="0" step="any" value="0" /></label>
+            <div class="field">
+              <label for="fdweCustomDetection">Minimum detection score</label>
+              <div class="practiceStepper">
+                <button type="button" class="miniBtn" data-score-step="-1" aria-label="Decrease minimum detection score">−</button>
+                <input type="number" id="fdweCustomDetection" data-custom-gate="minDetectorScore" min="0.25" max="1" step="any" value="0.25" inputmode="decimal" required aria-describedby="fdweCustomDetectionHint" />
+                <button type="button" class="miniBtn" data-score-step="1" aria-label="Increase minimum detection score">+</button>
+              </div>
+              <span class="hint" id="fdweCustomDetectionHint">Require a more certain fish detection.</span>
+            </div>
+            <div class="field">
+              <label for="fdweCustomSpecies">Minimum species score</label>
+              <div class="practiceStepper">
+                <button type="button" class="miniBtn" data-score-step="-1" aria-label="Decrease minimum species score">−</button>
+                <input type="number" id="fdweCustomSpecies" data-custom-gate="minSpeciesProb" min="0.8" max="1" step="any" value="0.8" inputmode="decimal" required aria-describedby="fdweCustomSpeciesHint" />
+                <button type="button" class="miniBtn" data-score-step="1" aria-label="Increase minimum species score">+</button>
+              </div>
+              <span class="hint" id="fdweCustomSpeciesHint">Require a more certain species identification.</span>
+            </div>
+          </div>
+          <div class="practiceChecks">
+            <label class="checkField"><input type="checkbox" data-custom-gate="minEdgeMarginPx" aria-describedby="fdwePracticeCheckHint" /> Exclude fish near the image edge</label>
+            <label class="checkField"><input type="checkbox" data-custom-gate="minSharpness" aria-describedby="fdwePracticeCheckHint" /> Exclude blurry photos</label>
+            <p class="hint" id="fdwePracticeCheckHint">Edge uses Clear photo + edge. Blur uses Clear photo.</p>
           </div>
           <div id="fdweCustomPlot"></div>
           <p class="hint" id="fdweCustomResult" role="status">Loading practice results…</p>
@@ -525,17 +550,18 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
       </div>
 
       <div class="ctrlView" id="ctrl-griidc">
-        <div class="ctrlLabel">Frame stepper</div>
-        <div class="stepper">
-          <button class="miniBtn" id="gFramePrev" aria-label="Previous frame">‹</button>
-          <span class="frameValue" id="gFrameValue">0</span>
-          <span class="frameMeta">/ 14</span>
-          <button class="miniBtn" id="gFrameNext" aria-label="Next frame">›</button>
+        <div class="safetyCard countFrameCard">
+          <div class="hint">Fish detected in this frame</div>
+          <div class="bigStat"><span class="n" id="gFrameCount">—</span><span class="u">fish</span></div>
+          <div class="stepper" role="group" aria-label="Step through sampled frames">
+            <button class="miniBtn" id="gFramePrev" aria-label="Previous sampled frame" aria-disabled="true">‹</button>
+            <span class="frameValue" id="gFrameValue">—</span>
+            <button class="miniBtn" id="gFrameNext" aria-label="Next sampled frame" aria-disabled="true">›</button>
+          </div>
+          <p class="hint" id="gFrameOutside" hidden>This frame is outside the selected time range.</p>
         </div>
-        <label class="field">Highlight a track<select id="gTrackSelect" aria-describedby="gTrackHint"><option value="">No track selected</option></select></label>
-        <p class="hint" id="gTrackHint">Pick a track to see which seconds contain linked sightings.</p>
         <fieldset class="countWindow" id="gWindow" disabled>
-          <legend>Time range for the median</legend>
+          <legend>Time range for the count summary</legend>
           <div class="countWindowValues">
             <label for="gWindowStart">Start <span id="gStartTime">0 s</span></label>
             <label for="gWindowEnd">End <span id="gEndTime">14 s</span></label>
@@ -545,12 +571,23 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
             <input id="gWindowStart" type="range" min="0" max="14" step="1" value="0" aria-label="Start second" aria-valuetext="0 seconds" />
             <input id="gWindowEnd" type="range" min="0" max="14" step="1" value="14" aria-label="End second" aria-valuetext="14 seconds" />
           </div>
+          <div class="countSummary">
+            <div class="countSummaryStat"><span id="gSampleCount" class="hint"></span><span>Median <strong id="gMedian">—</strong></span></div>
+            <div class="countJumpButtons" id="gCountJumps" role="group" aria-label="Jump to count extremes">
+              <button type="button" class="miniBtn" id="gCountLowest"><span id="gCountLowestLabel">Fewest fish</span><strong></strong></button>
+              <button type="button" class="miniBtn" id="gCountHighest"><span>Most fish</span><strong></strong></button>
+            </div>
+            <p class="hint" id="gCountJumpHint">If counts tie, each button jumps to the first matching frame.</p>
+          </div>
         </fieldset>
+        <label class="field">Highlight a track<select id="gTrackSelect" aria-describedby="gTrackHint"><option value="">No track selected</option></select></label>
+        <p class="hint" id="gTrackHint">Pick a track to see which seconds contain linked sightings.</p>
         <label class="checkField"><input type="checkbox" id="gBoxes" checked /> Show detection boxes</label>
-        <div class="safetyCard">
-          <div class="hint">Current frame valid count</div>
-          <div class="bigStat"><span class="n" id="gFrameCount">—</span><span class="u">fish</span><span class="med">Range median <b id="gMedian">—</b></span></div>
-        </div>
+        <section class="countFrequency" aria-labelledby="frequencyHeading">
+          <h3 id="frequencyHeading">Frames by fish count</h3>
+          <p class="hint">Select a bar to cycle through matching frames in the time range.</p>
+          <div id="gFrequency"></div>
+        </section>
       </div>
     </div>
   </section>
@@ -621,6 +658,6 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
 <script src="fishledger-ledger.js"></script>
 <script src="prediction-interval.js"></script>
 <script src="fishledger-charts.js?v=chi9-layout"></script>
-<script src="fishledger-app.js?v=chi9-layout"></script>
+<script src="fishledger-app.js?v=chi10"></script>
 </body>
 </html>
