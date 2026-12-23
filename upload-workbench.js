@@ -1385,7 +1385,7 @@
 
   function renderTimeline() {
     const duration = video.duration;
-    const series = S.kind === "video" && S.analyzed && Number.isFinite(duration) && duration > 0 ? S.sample : [];
+    const series = S.kind === "video" && S.analyzed && !S.busy && Number.isFinite(duration) && duration > 0 ? S.sample : [];
     $("#uw-timeline-panel").hidden = !series.length;
     if (!series.length) {
       timelineMode = "detections";
@@ -1955,7 +1955,6 @@
       if (tok !== S.task) return;
       if (saved) {
         Object.assign(S, saved, {analyzed:true});
-        renderTimeline();
         await openResultFrame();
         if (tok !== S.task) return;
         $("#uw-species-status").textContent = S.countOnly ? "This clip supports counting only." :
@@ -2218,7 +2217,6 @@
       }
       if (!S.frames.length) { status("No frames could be analyzed. Select Analyze to retry."); return; }
       S.analyzed = true;
-      renderTimeline();
       await openResultFrame();
       if (tok !== S.task) return;
       if (S.countOnly) $("#uw-species-status").textContent = "This clip supports counting only.";
@@ -2232,11 +2230,16 @@
     } catch (e) {
       if (tok !== S.task) return;
       S.analyzed = S.frames.length > 0;
-      renderTimeline();
       await openResultFrame();
       if (tok === S.task) status("Video analysis stopped early. " + englishError(e.message));
     }
-    finally { if (tok === S.task) { S.busy = false; updateControls(); syncVideoControls(); } }
+    finally {
+      if (tok === S.task) {
+        S.busy = false;
+        updateControls();
+        renderTimeline();
+      }
+    }
   }
 
   function openResultFrame() {

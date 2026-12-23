@@ -39,8 +39,20 @@ async function check(browser, width) {
   const activate = loc => touch ? loc.tap() : loc.click();
   const mode = name => page.locator('[data-timeline-mode="' + name + '"]');
   await activate(page.locator('[data-example="conveyor"]'));
+  // A delayed initial seek used to expose enabled tabs while their handler
+  // was still ignoring input. Observe first insertion, even on fast machines.
+  await page.evaluate(() => {
+    const panel = document.querySelector('#uw-timeline-panel');
+    const observer = new MutationObserver(() => {
+      if (!panel.querySelector('[data-count-observation]') || panel.hidden) return;
+      window.firstPlotReady = !FishUploadWorkbench.state().busy;
+      observer.disconnect();
+    });
+    observer.observe(panel, {childList:true,subtree:true,attributes:true});
+  });
   await activate(page.locator('#uw-detect'));
   await page.locator('#uw-timeline [data-count-observation]').first().waitFor({timeout:90000});
+  assert.equal(await page.evaluate(() => window.firstPlotReady),true,'chart must accept clicks as soon as it appears');
   const counts = () => page.locator('#uw-timeline [data-count-observation]').evaluateAll(els => els.map(el => el.dataset.countObservation));
   const before = await counts();
   assert.equal(before.length, clip.frames.length);
