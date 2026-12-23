@@ -16,6 +16,7 @@
   const L = window.FishLedger;
   const C = window.FishLedgerContracts;
   const charts = window.FishLedgerCharts;
+  const chartSpecies = "whiting";
   let weightPlotControls;
   const modes = {
     precomputed: "Saved example results",
@@ -32,6 +33,19 @@
     return { rank, q: sorted[rank - 1] };
   };
   const human = value => String(value || "").replace(/_/g, " ");
+  const resultReason = code => ({
+    dependency_rejected: "Required result withheld",
+    detector_below_threshold: "Detection score too low",
+    edge_margin_below_threshold: "Too close to the photo edge",
+    identity_resolved_missing: "Fish identities could not be confirmed",
+    identity_unresolved: "Fish identities could not be confirmed",
+    length_missing: "Length unavailable",
+    length_out_of_range: "Length outside the supported range",
+    scale_missing: "Camera scale unavailable",
+    sharpness_below_threshold: "Photo too blurry",
+    species_below_threshold: "Species score too low",
+    species_not_accepted: "Species identification uncertain"
+  })[code] || human(code);
   const photoNames = new Map();
 
   const overlayStyle = getComputedStyle(document.documentElement);
@@ -291,10 +305,10 @@
       b.setAttribute("aria-pressed", active);
     });
     $("#gateExplanation").textContent = ({
-      fdwe_baseline: "Keep an estimate when the model finds a fish and has enough evidence to suggest its species.",
-      fdwe_lenient: "Ask for a clear image and higher confidence that the fish and species were identified correctly.",
-      fdwe_moderate: "Ask for a sharper image and leave room between the fish and the edge of the photo.",
-      fdwe_strict: "Give more weight to species confidence and space at the edge. This check allows a slightly less sharp image."
+      fdwe_baseline: "Checks detection and species confidence.",
+      fdwe_lenient: "Raises both confidence cutoffs and checks photo sharpness.",
+      fdwe_moderate: "Requires a sharper photo and space from the edge.",
+      fdwe_strict: "Requires higher species confidence and more space from the edge. Allows slightly softer images."
     })[s.policy];
   }
   function renderFdweImpact() {
@@ -322,21 +336,27 @@
     if (!state.fdweEval) return;
     const pid = state.scenes.fdwe.policy;
     const row = state.fdweEval.test.find(x => x.policy.id === pid);
-    const base = state.fdweEval.test.find(x => x.policy.id === "fdwe_baseline");
-    if (!row || !base) { el.textContent = "Test results are unavailable for these checks."; return; }
-    const mae = row.weightCorrectMaeG, baseMae = base.weightCorrectMaeG;
-    const width = baseMae ? Math.max(4, Math.min(100, 100 * mae / baseMae)) : 100;
+    if (!row) { el.textContent = "Test results are unavailable for these checks."; return; }
+    const base = pid === "fdwe_baseline" ? null : state.fdweEval.test.find(x => x.policy.id === "fdwe_baseline");
     const plot = charts.qualityTradeoff(state.fdweEval.test.map(item => ({ id: item.policy.id, action: item.policy.id,
       label: shortPolicy(item.policy.id), x: item.coverageCorrect, y: item.acceptedPrecision })), pid);
-    el.innerHTML = plot + `<div class="fdweTestMetrics">
-      <div class="metricRow"><span>Of estimates kept, share with the right fish and species</span><b>${pct(row.acceptedPrecision)}</b></div>
-      <div class="metricRow"><span>Of ${row.N} marked fish, share matched and identified correctly with an estimate kept</span><b>${pct(row.coverageCorrect)}</b></div>
-      <div class="metricRow"><span>Average absolute weight error for those fish</span><b>${mae == null ? "Unavailable" : `${num(baseMae, 2)} → <span class="${mae < baseMae ? "good" : ""}">${num(mae, 2)} g</span>`}</b></div>
-      <div class="maeBar"><span class="maeNow" style="width:${width}%"></span><span class="maeBaseMark"></span></div>
-      <div class="barLegend"><span>Starting estimate error · ${num(baseMae, 2)} g</span><span>${esc(shortPolicy(pid))}</span></div></div>`;
+    el.innerHTML = plot + fdweMetricsMarkup(row.acceptedCorrect, row.accepted, row.N, row.weightCorrectMaeG, row.weightCorrectN, base?.weightCorrectMaeG);
+  }
+  function fdweMetricsMarkup(correct, kept, annotated, mae, weightN, baselineMae) {
+    return `<dl class="fdweMetrics">
+      <div><dt>Precision</dt><dd><b>${pct(kept ? correct / kept : null)}</b><span>${kept ? correct + " / " : ""}${kept} kept estimates</span></dd></div>
+      <div><dt>Recall</dt><dd><b>${pct(correct / annotated)}</b><span>${correct} / ${annotated} annotated fish</span></dd></div>
+      <div><dt>Weight MAE</dt><dd><b>${mae == null ? "—" : num(mae, 2) + " g"}</b><span>n = ${weightN} correct matches</span>
+        ${baselineMae == null ? "" : `<span class="fdweMetricBaseline">Basic checks ${num(baselineMae, 2)} g</span>`}</dd></div>
+      </dl><p class="hint fdweMetricKey">A correct match is kept and linked one-to-one to an annotated fish of the right species. MAE is mean absolute error.</p>`;
   }
   function shortPolicy(id) {
     return ({ fdwe_baseline: "Basic checks", fdwe_lenient: "Clear photo", fdwe_moderate: "Clear photo + edge", fdwe_strict: "Species + edge" })[id] || id;
+  }
+  // Unmatched predictions have their own numbering, independent of scale records.
+  function photoFishLabel(row) {
+    const unpaired = row.evidenceSource === "regression" && !row.meta?.matched;
+    return (unpaired ? "P" : "#") + String(row.entityId).split(":").pop();
   }
   function renderFdweCanvas() {
     const s = state.scenes.fdwe, sample = s.sample;
@@ -374,64 +394,96 @@
       const disp = cvs.clientWidth || 640;
       const k = Math.max(1, cvs.width / disp);
       const lw = 2 * k;
-      const font = 11 * k;
+      const font = (disp < 480 ? 10 : 11) * k;
       const refs = rows.filter(o => o.evidenceSource === "measured");
       const preds = rows.filter(o => o.evidenceSource === "regression");
-      const areaOf = b => Math.max(1, (b[2] - b[0]) * (b[3] - b[1]));
 
-      const label = (text, x, y, bg) => {
-        g.font = `700 ${font}px ui-monospace,monospace`;
-        const tw = g.measureText(text).width + 8 * k;
-        const bh = font + 5 * k;
-        const ly = y - bh > 0 ? y - bh : y + bh;
-        g.fillStyle = bg;
-        const lx = Math.max(0, Math.min(x, cvs.width - tw));
-        g.fillRect(lx, ly, tw, bh);
-        g.fillStyle = "#f8fafc";
-        g.fillText(text, lx + 4 * k, ly + bh - 5 * k);
-      };
+      const labels = [];
 
       refs.forEach(r => {
         if (!r.meta?.box) return;
         const b = displayBox(r.meta.box);
         g.strokeStyle = COLORS.measured; g.lineWidth = r.id === s.selected ? lw * 2 : lw; g.setLineDash([]);
         g.strokeRect(b[0], b[1], b[2] - b[0], b[3] - b[1]);
-        const idx = String(r.entityId).split(":").pop();
-        label(`#${idx} ${num(r.effectiveValue, 0)}g [Measured]`, b[0], b[1], "rgba(22,163,74,.94)");
+        labels.push({row:r, box:b, below:true, text:`Scale ${photoFishLabel(r)} · ${num(r.effectiveValue, 0)} g`, bg:"#183c35"});
       });
       preds.forEach(p => {
         if (!p.meta?.box) return;
         const b = displayBox(p.meta.box);
-        const idx = String(p.entityId).split(":").pop();
+        const idx = photoFishLabel(p);
         if (p.status === "accepted") {
           g.strokeStyle = COLORS.available; g.lineWidth = p.id === s.selected ? lw * 2 : lw; g.setLineDash([]);
           g.strokeRect(b[0], b[1], b[2] - b[0], b[3] - b[1]);
-          label(`#${idx} ${num(p.effectiveValue, 0)}g`, b[0], b[1], "rgba(21,128,61,.94)");
+          labels.push({row:p, box:b, text:`Est. ${idx} · ${num(p.effectiveValue, 0)} g`, bg:"#14673e"});
         } else {
           g.strokeStyle = COLORS.withheld; g.lineWidth = p.id === s.selected ? lw * 2 : lw; g.setLineDash([6 * k, 4 * k]);
           g.fillStyle = "rgba(234,88,12,0.08)";
           g.fillRect(b[0], b[1], b[2] - b[0], b[3] - b[1]);
           g.strokeRect(b[0], b[1], b[2] - b[0], b[3] - b[1]);
           g.setLineDash([]);
-          label(`#${idx} Withheld`, b[0], b[1], "rgba(154,52,18,.94)");
+          labels.push({row:p, box:b, text:`Est. ${idx} withheld`, bg:"#923410"});
         }
       });
+
+      // Reference and prediction IDs are independent. Paint captions last so
+      // another fish's outline cannot cut through the reading.
+      g.font = `600 ${font}px "Segoe UI", sans-serif`;
+      const placed = [], labelHeight = font + 5 * k;
+      const centres = labels.filter(label => !label.below).map(({box:[l,t,r,b]}) => [(l+r)/2, (t+b)/2]);
+      for (const {row, box:[left,top,right,bottom], below, text, bg} of labels) {
+        const width = g.measureText(text).width + 8 * k;
+        const clampX = x => Math.max(0, Math.min(x, cvs.width - width));
+        // On small screens the usual left, right and centred positions can
+        // all cover another fish. Slide along the box edge to clear it.
+        const xs = [...new Set([left, right - width, (left + right - width) / 2,
+          ...centres.flatMap(([cx]) => [cx - width - 4*k, cx + 4*k]),
+          ...placed.flatMap(p => [p.x - width - 2*k, p.right + 2*k])
+        ].map(clampX).filter(x => x + width >= left + 4*k && x <= right - 4*k))];
+        if (!xs.length) xs.push(clampX(left));
+        const edge = below ? bottom : top - labelHeight, direction = below ? 1 : -1;
+        const rows = [edge, edge + direction * (labelHeight + k), below ? bottom - labelHeight : top,
+          below ? top - labelHeight : bottom, below ? top : bottom - labelHeight,
+          edge + 2 * direction * (labelHeight + k), bottom + labelHeight + k,
+          ...centres.flatMap(([,cy]) => [cy - labelHeight - 4*k, cy + 4*k])
+            .filter(y => y >= top - labelHeight && y <= bottom)];
+        let best = null;
+        for (const y of rows) {
+          if (y < 0 || y + labelHeight > cvs.height) continue;
+          for (const x of xs) {
+            const coversFish = centres.some(([cx,cy]) =>
+              cx > x - 3*k && cx < x + width + 3*k && cy > y - 3*k && cy < y + labelHeight + 3*k);
+            const overlap = placed.reduce((sum, p) => sum +
+              Math.max(0, Math.min(p.right, x + width + k) - Math.max(p.x, x - k)) *
+              Math.max(0, Math.min(p.bottom, y + labelHeight + k) - Math.max(p.y, y - k)), coversFish ? k*k : 0);
+            if (!best || overlap < best.overlap) best = {x, y, overlap};
+          }
+          if (best?.overlap === 0) break;
+        }
+        const {x, y} = best || {x:xs[0], y:Math.max(0, Math.min(edge, cvs.height - labelHeight))};
+        placed.push({row, x, y, right:x + width, bottom:y + labelHeight});
+        g.fillStyle = bg;
+        g.fillRect(x, y, width, labelHeight);
+        g.fillStyle = "#f8fafc";
+        g.fillText(text, x + 4 * k, y + labelHeight - 4 * k);
+      }
 
       cvs.onclick = e => {
         const rect = cvs.getBoundingClientRect();
         const x = (e.clientX - rect.left) / rect.width * cvs.width;
         const y = (e.clientY - rect.top) / rect.height * cvs.height;
-        let best = null, bestArea = Infinity;
-        for (const p of preds) {
-          if (!p.meta?.box) continue;
-          const b = displayBox(p.meta.box);
-          if (x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3] && areaOf(b) < bestArea) { best = p; bestArea = areaOf(b); }
-        }
-        if (!best) for (const r of refs) {
-          if (!r.meta?.box) continue;
-          const b = displayBox(r.meta.box);
-          if (x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3]) { best = r; break; }
-        }
+        const caption = placed.find(p => x >= p.x && x < p.right && y >= p.y && y < p.bottom);
+        // A direct label hit identifies the exact record. In overlapping boxes
+        // prefer the closest detection centre, then fall back to scale records.
+        const nearest = measured => {
+          let closest, distance = Infinity;
+          for (const {row, box:[l,t,r,b], below} of labels) {
+            if (Boolean(below) !== measured || x < l || x > r || y < t || y > b) continue;
+            const d = Math.hypot(x - (l + r) / 2, y - (t + b) / 2);
+            if (d < distance) { closest = row; distance = d; }
+          }
+          return closest;
+        };
+        const best = caption?.row || nearest(false) || nearest(true);
         if (best) {
           s.selected = best.id;
           renderFdweCanvas();
@@ -447,12 +499,8 @@
     s.galleryJob = Promise.allSettled(state.fdweIndex.samples.map(entry => loadFdweSample(entry.imageId))).then(results => {
       s.gallery = results.flatMap(r => r.status === "fulfilled" ? [r.value] : []);
       s.galleryMissing = results.length - s.gallery.length;
-      const species = [...new Set(s.gallery.flatMap(sample => sample.observations.map(o => o.meta?.trueSpecies).filter(Boolean)))].sort();
-      $("#fdweSpecies").innerHTML = '<option value="">All species</option>' +
-        species.map(v => `<option value="${esc(v)}">${esc(human(v))}</option>`).join("");
-      $("#fdweSpecies").value = s.species;
-      $("#fdweSpecies").disabled = species.length === 0;
       buildGallery();
+      $("#fdweSpecies").disabled = !s.galleryRows.some(({ row }) => row.meta.trueSpecies === chartSpecies);
       if (state.tab === "fdwe") renderWeightWorkspace();
     });
   }
@@ -547,9 +595,13 @@
     const hintText = calibrationAvailable && eligible.length ? "Sets how wide the prediction intervals are." : observedMessage;
     if (coverageHint.textContent !== hintText) coverageHint.textContent = hintText;
     const selection = s.selected || displayed[0]?.id || predStats(fdweEvalRows()).preds[0]?.id;
+    const scope = s.species ? "Whiting" : "All species";
+    const photosShown = new Set(displayed.map(p => p.imageId)).size;
+    const photosLoaded = s.gallery?.length ?? 1;
+    const pairCount = `${displayed.length} matched ${displayed.length === 1 ? "pair" : "pairs"}`;
     const summary = paired
-      ? `${displayed.length} matched pairs · ${photoName(s.sampleId)}`
-      : `${displayed.length} fish with a scale reading · ${s.gallery?.length || 1} photos`;
+      ? `${scope} · ${pairCount} · ${photoName(s.sampleId)}`
+      : `${scope} · ${pairCount} · ${photosShown} of ${photosLoaded} photos`;
     const legend = paired
       ? '<span><i class="chartMeasured">■</i>Scale reading</span><span><i class="chartEstimate">■</i>Estimate</span><span><i class="chartWarning">┆</i>Prediction interval</span><span><i class="chartWithheld">×</i>Estimate withheld</span>'
       : charts.weightScatterLegend();
@@ -590,7 +642,7 @@
     });
     const info = s.candidateRows.get(selection);
     const candidate = info?.row || fdweEvalRows().find(o => o.id === selection);
-    const { rank, q } = quantile(s.scores, s.level);
+    const { q } = quantile(s.scores, s.level);
     const pairedPoint = points.find(p => p.id === selection);
     const before = s.previous?.get(selection);
     const interval = candidate?.evidenceSource === "regression" && candidate.status === "accepted" ? predictionInterval(candidate.value, q, s.level) : null;
@@ -605,32 +657,36 @@
     ];
     const policy = C.POLICIES[s.policy];
     const developmentNote = s.scores.length ?
-      "The same fish helped train the model and set these ranges. Coverage on new fish may differ." :
+      "Practice photos helped train the model and set these intervals. Coverage on new fish may differ." :
       s.devError ? "The development residuals could not be loaded." : "Loading development residuals…";
-    const evidenceNote = candidate?.evidenceSource === "measured" ? "This reference comes from the dataset’s scale reading." :
+    const speciesMismatch = candidate?.meta?.matched && candidate.meta.species !== candidate.meta.trueSpecies
+      ? `Predicted ${human(candidate.meta.species)}, labelled ${human(candidate.meta.trueSpecies)}. Excluded from chart pairs.` : "";
+    const evidenceNote = candidate?.evidenceSource === "measured" ? "Recorded scale reading." :
       !candidate ? "Select a matching point or a fish in the source image." :
-      candidate.status !== "accepted" ? `Estimate withheld. ${reasonText(candidate)}.` :
+      candidate.status !== "accepted" ? `Estimate withheld. ${reasonText(candidate)}.${speciesMismatch ? " " + speciesMismatch : ""}` :
+      speciesMismatch || (
       pairedPoint?.within ? "The reference weight is inside the current interval." :
       pairedPoint?.interval ? "The reference weight is outside the current interval." :
       pairedPoint ? "This matched estimate has no prediction interval." :
-      candidate.meta?.matched ? "This candidate has a reference match. Coverage uses correctly classified pairs." : "This candidate has no one-to-one weight reference.";
+      "This estimate has no paired scale reading.");
+    const selectedSpecies = candidate?.meta?.trueSpecies || (candidate?.meta?.species &&
+      candidate.meta.species + (candidate.evidenceSource === "measured" ? "" : " (predicted)"));
     paintVerify(`
-      <div class="resultName">${photoName(s.sampleId)}${candidate ? " · Fish #" + esc(String(candidate.entityId).split(":").pop()) : ""}</div>
+      <div class="resultName">${photoName(s.sampleId)}${candidate ? (candidate.evidenceSource === "regression" && !candidate.meta?.matched ? " · Unmatched " : " · Fish ") + esc(photoFishLabel(candidate)) : ""}${selectedSpecies ? " · " + esc(human(selectedSpecies)) : ""}</div>
       <dl class="resultGrid"><div><dt>Scale reading</dt><dd>${measured == null ? "Unavailable" : weightText(measured)}</dd></div>
         <div><dt>Estimated weight</dt><dd>${estimate == null ? "Unavailable" : weightText(estimate)}</dd></div>
         <div><dt>Estimate minus scale reading</dt><dd>${difference}</dd></div>
         <div><dt>Prediction interval</dt><dd>${interval ? limits : "Unavailable"}</dd></div></dl>
       <p class="hint">${esc(evidenceNote)}</p>
-      <div class="resultHeader"><div><div class="resultName">Observed coverage · ${paired ? "current image" : "gallery evaluation"}</div>
+      <div class="resultHeader"><div><div class="resultName">Observed interval coverage · ${scope} · ${paired ? photoName(s.sampleId) : "Across photos"}</div>
         <div class="resultNumber">${eligible.length ? covered + "/" + eligible.length : "—"}</div></div>
         <button class="miniBtn" data-explain="mainWhy" aria-controls="mainWhy" data-focus="why">Why?</button></div>
       <p class="${eligible.length ? "statusText" : "hint"}">${observedMessage}</p>
-      <dl class="resultGrid"><div><dt>Accepted matched estimates</dt><dd>${accepted}/${displayed.length}</dd></div>
+      <dl class="resultGrid"><div><dt>Displayed estimates kept</dt><dd>${accepted}/${displayed.length}</dd></div>
         <div><dt>Intervals within ±${s.tolerance} g</dt><dd>${eligible.length ? usable + "/" + eligible.length : "Unavailable"}</dd></div></dl>
       <section class="resultExplanation" tabindex="-1" id="mainWhy"><h3>How was it calculated?</h3>
-        <p>${esc(evidenceNote)}${pairedPoint?.interval ? (pairedPoint.fits ? " Its interval fits the tolerance." : " Its interval exceeds the tolerance.") : ""}</p>
-        ${candidate?.evidenceSource === "regression" ? "<p>The model estimates weight from the fish in the photo. We compare that estimate with the scale reading.</p>" : ""}
-        <div class="mathFormula weightMath"><math display="block"><mrow><mtext>Error</mtext><mo>=</mo><mrow><mo stretchy="true" symmetric="true" form="prefix">|</mo><mrow><mi>ln</mi><mo>(</mo><mfrac><mi>E</mi><mi>S</mi></mfrac><mo>)</mo></mrow><mo stretchy="true" symmetric="true" form="postfix">|</mo></mrow></mrow></math><math display="block"><mrow><mtext>Range</mtext><mo>=</mo><mi>E</mi><mo>×</mo><mo>[</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>q</mi></mrow></msup><mo>,</mo><msup><mi>e</mi><mi>q</mi></msup><mo>]</mo></mrow></math></div><p class="hint"><i>E</i> is the estimate and <i>S</i> is the scale reading. The cutoff <i>q</i>${q != null ? " = " + num(q, 3) : ""} sets the width of the range.</p>
+        ${pairedPoint?.interval ? `<p>This interval ${pairedPoint.fits ? "fits" : "exceeds"} the tolerance.</p>` : ""}
+        <div class="mathFormula weightMath"><math display="block"><mrow><mtext>Error</mtext><mo>=</mo><mrow><mo stretchy="true" symmetric="true" form="prefix">|</mo><mrow><mi>ln</mi><mo>(</mo><mfrac><mi>E</mi><mi>S</mi></mfrac><mo>)</mo></mrow><mo stretchy="true" symmetric="true" form="postfix">|</mo></mrow></mrow></math><math display="block"><mrow><mtext>Range</mtext><mo>=</mo><mi>E</mi><mo>×</mo><mo>[</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>q</mi></mrow></msup><mo>,</mo><msup><mi>e</mi><mi>q</mi></msup><mo>]</mo></mrow></math></div><p class="hint"><i>E</i> = estimate · <i>S</i> = scale reading · <i>q</i>${q != null ? " = " + num(q, 3) + " (interval cutoff)" : " = interval cutoff"}</p>
         <p class="hint">${esc(developmentNote)} Observed coverage applies to the displayed pairs.</p>
         ${candidate?.evidenceSource === "regression" ? `<div class="measureChain">${gateChecks.map(([label, key, rule, digits]) =>
           `<div class="metricRow"><span>${label}</span><b>${facts[key] >= policy[rule] ? "✓" : "×"} ${num(facts[key], digits)} / ≥ ${num(policy[rule], digits)}</b></div>`).join("")}</div>` : ""}
@@ -666,15 +722,14 @@
     const m = C.fdweMetrics(result.observations.filter(row => row.evidenceSource === "regression"));
     const selected = C.fdweMetrics(C.evaluateContracts(s.dev.observations, s.policy).observations.filter(row => row.evidenceSource === "regression"));
     const samePoint = m.acceptedN && selected.acceptedN && m.K === selected.K && m.K / m.acceptedN === selected.K / selected.acceptedN;
-    const legend = samePoint ? `Your checks and ${shortPolicy(s.policy)} land on the same point.` :
-      [m.acceptedN && "The filled dot shows your checks.", selected.acceptedN && `The open dot shows ${shortPolicy(s.policy)}.`].filter(Boolean).join(" ");
+    const legend = samePoint ? `Same point as ${shortPolicy(s.policy)}.` :
+      [m.acceptedN && "Filled dot · your checks", selected.acceptedN && `Open dot · ${shortPolicy(s.policy)}`].filter(Boolean).join(" / ");
     $("#fdweCustomPlot").innerHTML = charts.qualityTradeoff([
       { id: "preset", label: shortPolicy(s.policy), x: selected.K / s.dev.denominator, y: selected.acceptedN ? selected.K / selected.acceptedN : null },
       { id: "custom", label: "Custom", x: m.K / s.dev.denominator, y: m.acceptedN ? m.K / m.acceptedN : null }
-    ], "custom") + `<p class="hint">${esc(legend)} Both use the same practice photos.</p>`;
-    $("#fdweCustomResult").textContent = !m.acceptedN
-      ? `No estimates passed for the ${s.dev.denominator} marked fish in the practice photos. The share of kept estimates and weight error are unavailable.`
-      : `${m.acceptedN} estimates passed. Of ${s.dev.denominator} marked fish, ${m.K} were matched, identified correctly and passed the checks (${pct(m.K / s.dev.denominator)}). They made up ${pct(m.K / m.acceptedN)} of the estimates that passed. ${m.weightCorrectMaeG == null ? "There is no average weight error to report for those fish." : `Their average absolute weight error was ${weightText(m.weightCorrectMaeG)}.`}`;
+    ], "custom") + (legend ? `<p class="hint">${esc(legend)}</p>` : "");
+    $("#fdweCustomResult").innerHTML = (m.acceptedN ? "" : '<p class="hint">No estimates passed.</p>') +
+      fdweMetricsMarkup(m.K, m.acceptedN, s.dev.denominator, m.weightCorrectMaeG, m.weightCorrectN);
   }
 
   /* ---------------------------------------------------------------- FishVIS */
@@ -1011,7 +1066,7 @@
   function weightText(value) { return value == null ? "—" : num(value, 1) + " g"; }
   function lengthText(value) { return value == null ? "—" : num(value, 1) + " mm"; }
   function reasonText(row) {
-    return [...new Set((row?.reasons || []).map(x => human(x.code)).filter(x => x !== "dependency rejected"))].join(", ") || "upstream evidence unavailable";
+    return [...new Set((row?.reasons || []).filter(x => x.code !== "dependency_rejected").map(x => resultReason(x.code)))].join(", ") || "Required evidence is unavailable";
   }
   function renderMeasurementWorkspace() {
     const chart = $("#workChart");
@@ -1034,8 +1089,8 @@
     const old = s.previous?.get(w.id);
     const valid = w.effectiveValue != null;
     const { ratio } = fishvisScale(s);
-    const description = s.scale === "off" ? `Still detected at ${num(e.pxLength)} px. Turn the camera scale on to calculate length in millimetres. The weight formula needs that length.` : !e.speciesAccepted ? "Species review did not support this weight formula." :
-      !w.facts.lengthInRange ? `The current length is outside ${e.range.minMm}–${e.range.maxMm} mm.` : "Scale, species review and length range support this estimate.";
+    const description = s.scale === "off" ? "The weight formula needs a length in millimetres. Turn on the camera scale to convert pixels." : !e.speciesAccepted ? "The species identification is too uncertain for this formula." :
+      !w.facts.lengthInRange ? `Length is outside the supported range of ${e.range.minMm}–${e.range.maxMm} mm.` : "Scale, species and length checks passed.";
     const records = s.entities.entities.filter(other => other.species === e.species && other !== e).map(other => ({
       id: other.objectId, length: by[other.entityId]["regression:length"].effectiveValue,
       weight: by[other.entityId]["LWR:weight"].effectiveValue
@@ -1046,7 +1101,7 @@
     const steps = [
       ["frame", "Frame", "Frame where this fish was detected", `This fish was measured in frame ${e.detection.frameIndex} at ${num(e.detection.timeS, 2)} s. The boxes show saved detections.`],
       ["pixel", "Pixels", "Pixels measured across the fish’s outline", "This is the longest distance across the fish’s outline, measured in pixels."],
-      ["length", "Length", "Length in millimetres", s.scale === "on" ? `${num(e.pxLength)} px × ${num(ratio, 4)} mm/px = ${lengthText(tl.effectiveValue)}. The default scale comes from comparing pixel and recorded lengths for fish in this camera setup.` : "Turn the camera scale on to convert pixels to millimetres."],
+      ["length", "Length", "Length in millimetres", s.scale === "on" ? `${num(e.pxLength)} px × ${num(ratio, 4)} mm/px = ${lengthText(tl.effectiveValue)}. The default scale compares pixel and recorded lengths from this camera.` : "Turn on the camera scale to convert pixels to millimetres."],
       ["weight", "Weight", "Weight estimated from the fish’s length", "The formula uses the fish’s length and species to estimate its weight."]
     ];
     const step = steps.find(x => x[0] === s.step);
@@ -1073,12 +1128,12 @@
         <div class="measureChain measureSteps" role="group" aria-label="Measurement steps">${steps.map(([id, name, label]) =>
           `<button class="miniBtn ${id === s.step ? "on" : ""}" data-step="${id}" data-focus="step-${id}" aria-label="${label}" aria-pressed="${id === s.step}">${name}</button>`).join("")}</div>
         <p class="stepText">${esc(step[3])}</p>
-        ${s.step === "weight" ? `<div class="mathFormula" role="math" aria-label="Estimated weight in grams equals ${e.formula.a} multiplied by total length in centimetres to the power of ${e.formula.b}"><span class="formulaWeight">W</span><span class="formulaEquals">=</span><span class="formulaCoefficient">${e.formula.a}</span><span class="formulaTimes">×</span><span class="formulaLength"><span>Total length (cm)</span><sup>${e.formula.b}</sup></span>${valid ? `<span class="formulaResult">${weightText(w.effectiveValue)}</span>` : ""}</div><p class="hint">The formula uses length in centimetres and estimates weight in grams. This clip has no recorded weight from a scale.</p><p class="hint">The formula comes from FishBase. The shaded band covers lengths recorded for this species in ${model.n} FishVIS observations.</p>` : ""}
+        ${s.step === "weight" ? `<div class="mathFormula" role="math" aria-label="Estimated weight in grams equals ${e.formula.a} multiplied by total length in centimetres to the power of ${e.formula.b}"><span class="formulaWeight">W</span><span class="formulaEquals">=</span><span class="formulaCoefficient">${e.formula.a}</span><span class="formulaTimes">×</span><span class="formulaLength"><span>Total length (cm)</span><sup>${e.formula.b}</sup></span>${valid ? `<span class="formulaResult">${weightText(w.effectiveValue)}</span>` : ""}</div><p class="hint">FishBase estimates weight in grams from length in centimetres. The shaded band spans ${model.n} FishVIS length observations for this species. The clip has no scale weights.</p>` : ""}
         <div class="inlineActions"><button class="miniBtn" data-fish="${esc(e.objectId)}" data-focus="frame">Go to measurement frame</button>
           <a href="${esc(e.evidence.full)}" target="_blank" rel="noopener">View saved frame</a></div>
       </section>
       <section class="resultExplanation" aria-labelledby="fishChanges"><h3 id="fishChanges">Why did it change?</h3>
-        ${s.previous ? `<p>${selectedChange} ${esc(description)}</p>
+        ${s.previous ? `<p>${selectedChange}</p>
           <p>${impactSummary || "No weights changed."} ${s.scale === "off" ? "Detections and pixel lengths remain available." : ""}</p>` :
           "<p>Try changing or withdrawing the scale to compare results.</p>"}
       </section>
@@ -1129,7 +1184,7 @@
       s.end = counts.frames.length - 1;
       $("#gWindow").disabled = false;
       $("#gTrackSelect").innerHTML = '<option value="">No track selected</option>' +
-        counts.tracks.map(track => `<option value="${esc(track.trackId)}">Track #${esc(track.trackId)} · ${track.times.length} samples</option>`).join("");
+        counts.tracks.map(track => `<option value="${esc(track.trackId)}">Track #${esc(track.trackId)} · ${track.times.length} sampled frames</option>`).join("");
       buildGriidcSnapshot();
       renderGriidc();
     }).catch(e => { s.init = null; s.error = e; sceneError("griidc", e); });
@@ -1359,22 +1414,21 @@
     paintChart("Fish detections in sampled frames", `${frames[s.start].demoTimeS}–${frames[s.end].demoTimeS} s · ${values.length} selected ${values.length === 1 ? "frame" : "frames"}`,
       charts.countScatter(frames, s.frame, s.start, s.end, s.highlightTrack, { duration, windows: Math.ceil(duration / 3) }),
       `<div class="chartLegend">${charts.countScatterLegend(s.highlightTrack)}</div>
-      <p class="chartHint" id="countPlotHint">Select a dot to jump to its frame. The line joins the means in 3-second windows. Whiskers show the lowest and highest selected counts in each window and collapse to the mean when those counts match.${s.highlightTrack != null ? ` Track #${s.highlightTrack} was recorded in ${samples.length} of ${frames.length} sampled frames.` : ""}</p>`);
+      <p class="chartHint" id="countPlotHint">Select a dot to jump to its frame. The line joins 3-second means and whiskers show the count range.${s.highlightTrack != null ? ` Track #${s.highlightTrack} appears in ${samples.length} of ${frames.length} sampled frames.` : ""}</p>`);
     paintVerify(`
       <div class="resultHeader"><div><div class="resultName">Video frame at ${selected.demoTimeS} s</div><div class="resultNumber">${selected.count} <span>detections</span></div></div>
         <button class="miniBtn" data-explain="mainWhy" aria-controls="mainWhy" data-focus="why">Why?</button></div>
-      <dl class="resultGrid"><div><dt>Window median (${values.length} ${values.length === 1 ? "sample" : "samples"})</dt><dd>${median}</dd></div><div><dt>Recorded fish in the pool</dt><dd>${s.counts.inventory.count} fish</dd></div></dl>
-      <p class="hint">The same fish can appear in several snapshots.</p>
+      <dl class="resultGrid"><div><dt>Window median (${values.length} ${values.length === 1 ? "sample" : "samples"})</dt><dd>${median}</dd></div><div><dt>Pool inventory</dt><dd>${s.counts.inventory.count} fish</dd></div></dl>
+      <p class="hint">One fish can appear in several frames.</p>
       <section class="resultExplanation" tabindex="-1" id="mainWhy"><h3>How were they counted?</h3>
-        <p>Each blue dot counts detections in one frame, sampled once per second. The line and whiskers summarize the selected frames in consecutive 3-second windows.</p>
+        <p>Each dot counts detections in one frame, sampled once per second. The pool inventory is for the whole clip.</p>
         <p><strong>Median · ${median}</strong> — ${values.length === 1 ? "The range contains just one count." : values.length % 2 ? "This is the middle count after sorting." : `The two middle counts are ${values[Math.floor(center)]} and ${values[Math.ceil(center)]}. Their average is ${median}.`}</p>
-        <p class="hint">Records list ${s.counts.inventory.count} fish in the pool. Each chart point shows how many fish the model found at that moment.</p>
-        <button class="miniBtn" data-audit="GRIIDC" data-record="frame:${selected.analysisFrame}">Audit frame record</button>
+        <button class="miniBtn" data-audit="GRIIDC" data-record="frame:${selected.analysisFrame}">Audit frame count</button>
       </section>
       <section class="resultExplanation" tabindex="-1" id="countIdentity"><h3>Unique fish count · unavailable</h3>
-        <p>When a fish disappears and comes back, we can’t always tell if it’s the same fish.</p>
+        <p>We can’t always match fish that disappear and reappear.</p>
         ${samples.length ? `<p>Track #${s.highlightTrack} appears at ${samples.map(i => frames[i].demoTimeS + " s").join(", ")}.</p>` : ""}
-        <button class="miniBtn" data-audit="GRIIDC" data-record="unique">Audit identity decision</button>
+        <button class="miniBtn" data-audit="GRIIDC" data-record="unique">Audit unique count</button>
       </section>`);
   }
 
@@ -1426,13 +1480,16 @@
     }
     return r.observation_id;
   }
+  function ledgerStatus(r) {
+    if (r.status === "accepted") return "Valid";
+    return r.scene === "GRIIDC" && r.observation_id === "unique" ? "Unavailable" : "Withheld";
+  }
   function reasonOf(r) {
-    if (r.status !== "accepted") return `<span class="reasonBad">${esc((r.reasons && r.reasons[0]) || "rejected")}</span>`;
-    if (r.source === "measured") return "measured reference";
-    if (r.source === "LWR") return "LWR · FishBase";
-    if (r.source === "regression") return "regression · " + esc((r.method || "model").replace(/-20\d\d.*$/, ""));
-    if (r.type === "count") return "detection · count-v2";
-    return "detection · " + esc((r.method || "model").replace(/-20\d\d.*$/, ""));
+    if (r.status !== "accepted") return [...new Set((r.reasons || []).map(resultReason))].join(" · ") || "Required evidence is unavailable";
+    if (r.source === "measured") return "Recorded scale reading";
+    if (r.source === "LWR") return "FishBase length–weight formula";
+    if (r.source === "regression") return r.type === "length" ? "Image-based length estimate" : "Photo-based weight estimate";
+    return r.type === "count" ? "Fish detections in one frame" : "Fish detection";
   }
   function paintLedger() {
     const s = state.ledger;
@@ -1454,18 +1511,19 @@
     const body = rows.map(r => {
       const [evLabel, evClass] = evidenceOf(r);
       const valid = r.status === "accepted";
-      const value = r.value == null ? '<span class="nullVal">null</span>'
+      const reason = reasonOf(r);
+      const value = r.value == null ? '<span class="nullVal" aria-label="Unavailable">—</span>'
         : `<span class="valCell">${esc(num(r.value, r.type === "count" ? 0 : 1))}${r.unit ? " " + esc(r.unit) : ""}</span>`;
       return `<tr class="row" data-obs="${esc(r.scene + "|" + r.observation_id)}" data-status="${esc(r.status)}">
         <td class="idCell" title="${esc(r.observation_id)}">${esc(ledgerId(r))}</td>
         <td><span class="evBadge ${evClass}">${evLabel}</span></td>
         <td>${value}</td>
-        <td><span class="statusBadge ${valid ? "valid" : "revoked"}">${valid ? "VALID" : "REVOKED"}</span></td>
-        <td class="reasonCell ${valid ? "" : "revoked"}" title="${esc((r.reasons || []).join(", ") || r.method || "")}">${reasonOf(r)}</td>
+        <td><span class="statusBadge ${valid ? "valid" : "revoked"}">${ledgerStatus(r)}</span></td>
+        <td class="reasonCell ${valid ? "" : "revoked"}" title="${esc(reason)}">${esc(reason)}</td>
       </tr>`;
     }).join("");
     table.innerHTML = `<colgroup><col class="c1" /><col class="c2" /><col class="c3" /><col class="c4" /><col class="c5" /></colgroup>
-      <thead><tr><th>ID</th><th>Evidence</th><th>Value</th><th>Status</th><th>Reason / Provenance</th></tr></thead>
+      <thead><tr><th>ID</th><th>Evidence</th><th>Value</th><th>Status</th><th>Source or reason</th></tr></thead>
       <tbody>${body}</tbody>`;
     const selectedKey = state.ledger.selected;
     $$("#ledgerTable tbody tr").forEach(tr => {
@@ -1479,7 +1537,7 @@
       };
     });
     const note = $("#ledgerNote");
-    if (note) note.textContent = `snapshot ${s.snapshot.snapshot_id} · ${rows.length} visible records`;
+    if (note) note.textContent = `${rows.length} of ${all.length} records shown`;
     const jb = $("#ledgerJson"), cb = $("#ledgerCsv");
     if (jb) jb.disabled = false;
     if (cb) cb.disabled = false;
@@ -1502,7 +1560,7 @@
     const body = $("#ledgerDrawerBody");
     if (!body) return;
     if (!rec) {
-      body.innerHTML = '<div class="drawerEmpty"><b>Result details</b><br />Select a row to see where the result came from and which checks it passed.</div>';
+      body.innerHTML = '<div class="drawerEmpty"><b>Result details</b><br />Select a row to see its source and checks.</div>';
       return;
     }
     const checks = normalizeChecks(rec.checks);
@@ -1511,15 +1569,17 @@
     const meta = fields.map(f => `<div class="k">${esc(f)}</div><div class="v">${fmtMeta(rec[f])}</div>`).join("");
     const checkHtml = checks.length
       ? checks.map(c => `<span class="check ${c.ok ? "ok" : "fail"}">${c.ok ? "✓" : "✗"} ${c.key === "value" && rec.status !== "accepted" ? "candidate value (audit only)" : esc(c.key)}${c.value != null ? " · " + esc(typeof c.value === "number" ? num(c.value, 3) : c.value) : ""}</span>`).join("")
-      : '<span class="hint">no per-check evidence on this record</span>';
+      : '<span class="hint">No individual checks recorded.</span>';
     const depHtml = deps.length
       ? deps.map(d => `<button class="depChip" data-dep="${esc(d)}" data-dep-scene="${esc(rec.scene)}">${esc(d)}</button>`).join("")
       : '<span class="hint">This result uses no other records.</span>';
     body.innerHTML = `
       <div class="drawerTop">
         <span class="oid">${esc(rec.observation_id)}</span>
-        <span class="statusBadge ${rec.status === "accepted" ? "valid" : "revoked"}">${rec.status === "accepted" ? "VALID" : "REVOKED"}</span>
+        <span class="statusBadge ${rec.status === "accepted" ? "valid" : "revoked"}">${ledgerStatus(rec)}</span>
       </div>
+      <p class="hint">${rec.scene === "GRIIDC" && rec.observation_id === "unique" && rec.status !== "accepted"
+        ? "No unique count was calculated. Fish identities could not be confirmed across frames." : esc(reasonOf(rec))}</p>
       <button class="miniBtn" id="ledgerSourceButton">View source</button>
       <div class="dsTitle">Records used for this result</div>
       <div class="depRow">${depHtml}</div>
@@ -1663,16 +1723,16 @@
     state.tab = tab;
     document.body.dataset.task = tab;
     const boxLegends = {
-      available: ["overlayAvailable", "Weight estimate available"],
-      withheld: ["overlayWithheld", "Weight estimate withheld"],
+      available: ["overlayAvailable", tab === "fdwe" ? "Estimate" : "Weight estimate available"],
+      withheld: ["overlayWithheld", tab === "fdwe" ? "Withheld" : "Weight estimate withheld"],
       detected: ["overlayDetected", "Detection only"],
-      measured: ["overlayMeasured", "Weighed reference"]
+      measured: ["overlayMeasured", "Scale reading"]
     };
     const legendKeys = { fishvis: ["available", "withheld", "detected"], fdwe: ["available", "withheld", "measured"], griidc: ["detected"] };
     $("#legend").innerHTML = legendKeys[tab].map(key => {
       const [swatch, label] = boxLegends[key];
       return `<span class="legendItem"><i class="legendSwatch ${swatch}"></i>${label}</span>`;
-    }).join("");
+    }).join("") + (tab === "fdwe" ? '<span class="legendItem">P = unmatched prediction</span>' : "");
     $$("#tabs button").forEach(b => {
       b.classList.toggle("on", b.dataset.tab === tab);
       b.setAttribute("aria-pressed", b.dataset.tab === tab);
@@ -1723,7 +1783,7 @@
     if (tab === "fdwe" && state.fdweIndex) {
       Object.assign(s, { policy: "fdwe_baseline", selected: null, species: "", level: 0.9, tolerance: 50, brush: null,
         plot: { mode: "pan", viewport: null }, weightChart: "scatter", changed: new Set(), onlyChanged: false, reason: "", previous: null, ruleOrigin: null });
-      $("#fdweSpecies").value = "";
+      setWeightSpecies("");
       resetDevelopmentGate();
       buildGallery();
       await changeFdweSample(state.fdweIndex.defaultSampleId);
@@ -1762,6 +1822,15 @@
       renderDevelopmentGate();
     }
   }
+  function setWeightSpecies(species, notice = "") {
+    const s = state.scenes.fdwe;
+    s.species = species;
+    s.brush = null;
+    s.onlyChanged = false;
+    s.plot.viewport = null;
+    $("#fdweSpecies").setAttribute("aria-pressed", String(Boolean(species)));
+    $("#fdweSpeciesNotice").textContent = notice;
+  }
   async function changeFdweSample(value, selected = null) {
     const s = state.scenes.fdwe, my = ++s.seq;
     s.sampleId = value;
@@ -1784,8 +1853,12 @@
       s.sample = sample; s.loaded = true;
       canvas.setAttribute("aria-label", "Fish photo with weight annotations");
       buildFdweSnapshot();
-      const { preds, K } = predStats(fdweEvalRows());
-      s.selected = selected || K[0]?.id || preds[0]?.id || fdweEvalRows()[0]?.id;
+      const rows = fdweEvalRows();
+      const speciesPair = s.species && rows.find(row => paired(row) && row.meta.trueSpecies === s.species);
+      if (s.species && !speciesPair) setWeightSpecies("", `${photoName(value)} has no matched whiting. Showing all species.`);
+      else $("#fdweSpeciesNotice").textContent = "";
+      const { preds, K } = predStats(rows);
+      s.selected = selected || speciesPair?.id || K[0]?.id || preds[0]?.id || rows[0]?.id;
       if (!s.gallery) buildGallery();
       renderFdwe();
       refreshLedger();
@@ -1964,10 +2037,19 @@
     $$("#fdwePolicyButtons button").forEach(b => b.onclick = () => setFdwePolicy(b.dataset.policy));
     const hiddenPolicy = $("#fdwePolicy");
     if (hiddenPolicy) hiddenPolicy.onchange = e => setFdwePolicy(e.target.value);
-    $("#fdweSpecies").onchange = e => {
+    $("#fdweSpecies").onclick = () => {
       const s = state.scenes.fdwe;
-      s.species = e.target.value; s.brush = null;
-      renderWeightWorkspace();
+      if (s.species) {
+        setWeightSpecies("");
+        renderWeightWorkspace();
+        return;
+      }
+      const points = weightPoints().filter(point => point.species === chartSpecies);
+      const match = points.find(point => point.id === s.selected) ||
+        points.find(point => point.imageId === s.sampleId) || points[0];
+      if (!match) return;
+      setWeightSpecies(chartSpecies);
+      selectWeightPoint(match.id);
     };
     $("#fdweLevel").oninput = e => changeWeightOptions({ level: Number(e.target.value), dragging: true });
     $("#fdweTolerance").oninput = e => changeWeightOptions({ tolerance: Number(e.target.value), dragging: true });

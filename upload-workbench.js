@@ -24,6 +24,8 @@
   let playbackLoop = null;
   let selectedTrack = null;
   let timelineMode = "detections";
+  let fullMeasurementTimeline = false;
+  let measurementTimeline = null;
   const S = {
     file: null, kind: null, img: null, dets: [], selected: -1,
     scale: null, scaleSource: null, calibVersion: 0, manual: [],
@@ -55,15 +57,15 @@
   function showScaleHelp() {
     const fixed = hasFixedScale(), manual = S.scale?.source === "manual";
     $("#uw-domain-info").textContent = !S.ready ? "Automatic scale" : fixed ? "FishVIS · verified camera" :
-      S.countOnly ? "Count only" : manual ? "Your two-point scale" : "General analysis";
+      S.countOnly ? "Count only" : manual ? "Scale from your measurement" : "Image scale";
     $("#uw-scale-info").textContent = !S.ready ? "Open a file to check for a known scale." :
       fixed ? "Lengths in cm use the FishVIS camera scale." : S.countOnly ? "No reliable scale for this scene." :
       manual ? fmt(S.scale.mmPerPx, 4) + " mm per pixel · same plane only." :
-      "No known size. Add a distance to convert pixels to cm.";
+      "Add a known distance to measure in centimetres.";
     $("#uw-distance").hidden = !S.ready || S.countOnly;
     $("#uw-distance-label").hidden = !!S.measuring;
     $("#uw-distance-label").textContent = fixed ? "cm · FishVIS camera scale" :
-      manual ? "cm · Your distance (" + S.scale.distanceMm + " mm)" : "Pixels only · No known size for cm";
+      manual ? "cm · Your distance (" + S.scale.distanceMm + " mm)" : "Lengths in pixels";
     $("#uw-manual-start").hidden = !!(fixed || manual || S.measuring);
     $("#uw-clear-distance").hidden = !manual;
     $("#uw-manual-box").hidden = !S.measuring;
@@ -390,6 +392,7 @@
     setPendingInspection(null);
     selectedTrack = null;
     timelineMode = "detections";
+    fullMeasurementTimeline = false;
     S.example = sample?.choice.dataset.example || null;
     for (const choice of document.querySelectorAll("[data-clip]")) {
       choice.setAttribute("aria-pressed", "false");
@@ -544,7 +547,8 @@
       ctx.lineWidth = (selected ? 3 : 2) / displayRatio;
       ctx.strokeRect(x, y, w, h);
       ctx.setLineDash([]);
-      const label = d._tr ? "E" + d._tr.id : `#${i + 1}`;
+      const track = selected && selectedTrack && belongsToTrack(d, selectedTrack) ? selectedTrack : d._tr;
+      const label = track ? "E" + track.id : `#${i + 1}`;
       ctx.font = `600 ${fs}px 'JetBrains Mono', monospace`;
       const gap = 5 / displayRatio;
       const tw = ctx.measureText(label).width + gap * 2;
@@ -842,12 +846,9 @@
     return S.run?.lengthRangeSource?.replay?.originalMaskBlocks?.find(issue => issue.trackId === track?.id);
   }
 
-  function lengthReading(result, track, unit) {
-    const field = unit === "px" ? "px" : "mm";
+  function trackLengthRange(track, unit) {
     const observationField = unit === "px" ? "lenPx" : "lenMm";
     const divisor = unit === "cm" ? 10 : 1;
-    const value = result?.length?.[field];
-    if (!usableLength(value)) return null;
     const frameValues = new Map();
     const excluded = lengthRecheck(track);
     for (const observation of track?.observations || []) {
@@ -868,7 +869,13 @@
     const values = [...frameValues.values()];
     const low = frames > 1 ? Math.min(...values) : null;
     const high = frames > 1 ? Math.max(...values) : null;
-    return {value: value / divisor, frames, low, high, frameTimes: [...frameValues.keys()], supplemented: frames > originalFrames, excluded};
+    return {frames, low, high, frameTimes: [...frameValues.keys()], supplemented: frames > originalFrames, excluded};
+  }
+
+  function lengthReading(result, track, unit) {
+    const value = result?.length?.[unit === "px" ? "px" : "mm"];
+    if (!usableLength(value)) return null;
+    return {value: unit === "cm" ? value / 10 : value, ...trackLengthRange(track, unit)};
   }
 
   function lengthRangeText(low, high, unit) {
@@ -884,7 +891,7 @@
     const range = lengthRangeText(reading.low, reading.high, unit);
     const amount = `About ${fmt(reading.value, 1)} ${unit}`;
     const scaleNote = unit === "px" ? " Centimetres require a scale." : "";
-    if (range) return `${amount}. ${range} across ${reading.frames} frames.${scaleNote}`;
+    if (range) return `${amount}. ${range} across ${reading.frames}${reading.excluded ? " other" : ""} frames.${scaleNote}`;
     const source = reading.frames > 1 ? ` across ${reading.frames} measured frames` : reading.frames === 1 || !track && S.kind === "video" ? " from one frame" : S.kind === "image" ? " in this photo" : "";
     return amount + source + "." + scaleNote;
   }
@@ -893,7 +900,7 @@
     const mass = res.mass;
     if (mass.g == null) return weightLimits[mass.reasons?.[0]] || "No supported estimate.";
     const prefix = mass.status === "experimental" ? "Experimental estimate: " : "Estimated ";
-    const range = mass.lo != null && mass.hi != null ? ` (range ${fmt(mass.lo, 0)}–${fmt(mass.hi, 0)} g)` : "";
+    const range = mass.lo != null && mass.hi != null ? ` (range ${fmt(mass.lo, 1)}–${fmt(mass.hi, 1)} g)` : "";
     return prefix + fmt(mass.g, 1) + " g" + range;
   }
 
@@ -912,11 +919,12 @@
     const d = current();
     const track = selectedTrack || d?._tr;
     const result = track?.result || (d && resultFor(d));
+    const scope = S.kind === "video" && track?.result ? `Fish E${track.id} across its track · ` : "";
     length.textContent = S.countOnly ? "No verified scale for this clip." : result
-      ? lengthLabel(result, d, track)
+      ? scope + lengthLabel(result, d, track)
       : "Select a detected fish to see its length.";
     weight.textContent = S.countOnly ? "This clip supports counting only." : result
-      ? weightLabel(result)
+      ? scope + weightLabel(result)
       : "Select a fish to check its weight.";
   }
 
@@ -930,7 +938,7 @@
       badge.textContent = selectedTrack ? "Outside this frame" : "—"; badge.className = "badge";
       sel.value = "";
       body.innerHTML = selectedTrack
-        ? kv("Selection", "Fish E" + selectedTrack.id) + "<p>This track has no detection in the current frame.</p>"
+        ? kv("Selection", "Fish E" + selectedTrack.id) + "<p>No detection is linked to this fish in this frame.</p>"
         : "<p>Select a fish after analysis.</p>";
       return;
     }
@@ -940,13 +948,14 @@
     badge.className = `px-2 py-1 rounded text-[10px] font-mono font-bold border ${S.countOnly || res.mass.status === "valid" ? "bg-emerald-50 text-emerald-700 border-emerald-200" : d._blocked ? "bg-rose-50 text-rose-700 border-rose-200" : "bg-amber-50 text-amber-700 border-amber-200"}`;
     const sp = speciesFor(d);
     const dec = decisionFor(d);
-    const detection = d._tr ? "Fish E" + d._tr.id : "Detection #" + (d._detIndex != null ? d._detIndex + 1 : S.selected + 1);
+    const track = selectedTrack && belongsToTrack(d, selectedTrack) ? selectedTrack : d._tr;
+    const detection = track ? "Fish E" + track.id : "Detection #" + (d._detIndex != null ? d._detIndex + 1 : S.selected + 1);
     const species = dec?.accepted ? sp?.name : null;
-    const description = dec?.source === "human_override" ? "User-confirmed label" : dec?.accepted ? "Accepted model suggestion" : sp?.name ? "Suggestion needs review" : "No accepted suggestion";
+    const description = dec?.source === "human_override" ? "Confirmed by you" : "Model suggestion passed checks";
     body.innerHTML = kv("Selection", detection) +
       (S.countOnly ? "" : kv("Species", species || "Unconfirmed") + (species ? kv("Label status", description) : "")) +
-      (Number.isFinite(d.score) ? kv("Detector score", fmt(d.score, 2)) +
-        "<p>Closer to 1 means the box looks more like a fish to the detector.</p>" : "");
+      (Number.isFinite(d.score) ? kv("Detector score (0–1)", fmt(d.score, 2)) +
+        "<p>Higher scores indicate a stronger match to a fish.</p>" : "");
     sel.value = S.countOnly ? "" : (d._tr?.override || d._override || "");
   }
 
@@ -977,12 +986,13 @@
       return;
     }
     const weight = unit === "g";
-    const subset = `${items.length} of ${total} ${acrossVideo ? (total === 1 ? "track" : "tracks") : (total === 1 ? "detection" : "detections")} · ${weight ? "estimated weights" : unit === "px" ? "pixel lengths" : "measured lengths"}`;
+    const subject = acrossVideo ? (total === 1 ? "track" : "tracks") : (total === 1 ? "detection" : "detections");
+    const subset = `${items.length} of ${total} ${subject} with ${weight ? "estimates" : "lengths"}`;
     const max = Math.max(1, ...items.map(item => Math.max(item.value, item.high ?? 0)));
     const position = value => 100 * Math.min(1, Math.max(0, value / max));
     const selected = acrossVideo ? "t" + S.entities.indexOf(selectedTrack || current()?._tr) : "d" + S.selected;
     let hasRange = false;
-    const contents = `<p>${subset}${acrossVideo ? " across the video" : ""}</p><div class="fishResultPlot" role="group" aria-label="${weight ? "Weight estimates by fish" : "Lengths by fish"}">
+    const contents = `<p>${subset}</p><div class="fishResultPlot" role="group" aria-label="${weight ? "Weight estimates by fish" : "Lengths by fish"}">
       ${items.map(item => {
         const {key,label:fishLabel,value,low,high,frames,supplemented,experimental} = item;
         const amount = `${fmt(value, 1)} ${unit}`;
@@ -996,13 +1006,13 @@
         const label = `${fishLabel}. ${caption}`;
         return `<button type="button" data-fish-result="${key}" aria-pressed="false" aria-label="${esc(label)}" title="${esc(label)}">
           <span>${fishLabel}${item.excluded ? '<sup class="rangeNote">*</sup>' : ""}</span><span class="plotTrack${weight ? "" : " lengthTrack"}" aria-hidden="true">${marker}</span>
-          <span class="plotValue">${rangeText || `${experimental || !weight ? "≈ " : ""}${amount}`}</span></button>`;
+          <span class="plotValue">${experimental || !weight ? "≈ " : ""}${amount}</span></button>`;
       }).join("")}</div>`;
     const legend = weight ? hasRange ? "Dots show estimates. Orange lines show their estimated ranges." : ""
-      : hasRange ? "Dots show the reported length. Green lines show the range across measured frames."
+      : hasRange ? "Dots show reported lengths. Green lines span the shortest and longest measurements across frames."
       : acrossVideo && items.every(item => item.frames === 1) ? "Each fish has one measured frame." : "";
     const note = items.filter(item => item.excluded).map(item =>
-      `<p class="rangeNote">* ${item.label}’s original outline touched the crop edge. Only the other frames set the range.</p>`).join("");
+      `<p class="rangeNote">* ${item.label} keeps its original reading. The range excludes that frame because the outline touched the crop edge.</p>`).join("");
     const markup = contents + (legend ? `<p>${legend}</p>` : "") + note;
     if (container._resultContents !== markup) {
       const focusedKey = container.contains(document.activeElement) ? document.activeElement.dataset.fishResult : null;
@@ -1062,7 +1072,7 @@
     }));
     const res = (d._tr && d._tr.result) ? d._tr.result : resultFor(d);
     if (lengthRecheck(d._tr)) {
-      issues.push({text: "The original outline touched the crop edge.", effect: "That measurement may be incomplete. The green range uses only the other frames."});
+      issues.push({text: "The original outline touched the crop edge.", effect: "The observed range uses the other frames."});
     }
     if (!S.countOnly && !d._blocked && !S.scale && !hasFixedScale() && res.length.mm == null) {
       issues.push({ text: "Pixels only.", effect: "Add a known distance to get centimetres." });
@@ -1076,7 +1086,7 @@
       }
     }
     if (!S.countOnly && res.mass.g != null && res.mass.status === "experimental") {
-      issues.push({ text: "The selected camera or model is outside its validated domain.", effect: "Weight is shown as experimental and excluded from the supported-weight subtotal." });
+      issues.push({ text: "This setup is outside the model’s tested conditions.", effect: "The experimental estimate is excluded from the supported subtotal." });
     }
     const blocked = issues.some(issue => issue.level === "block");
     badge.hidden = !blocked;
@@ -1290,7 +1300,7 @@
     box.hidden = !S.dets.length && !S.entities.length;
     const option = (key, label, detail) => `<option value="${key}">${esc(detail ? label + " · " + detail : label)}</option>`;
     const tracks = S.entities.map((tr, i) =>
-      option("t" + i, "Fish E" + tr.id + " · jump to evidence", tr.result?.speciesDecision?.accepted ? tr.result.species.scientificName : null));
+      option("t" + i, "Fish E" + tr.id + " · open its frame", tr.result?.speciesDecision?.accepted ? tr.result.species.scientificName : null));
     const detections = S.dets.map((d, i) =>
       option("d" + i, d._tr ? "Fish E" + d._tr.id + " · stay in this frame" : "Detection " + (i + 1),
         S.countOnly ? "detector score " + fmt(d.score, 2) : decisionFor(d)?.accepted ? speciesFor(d)?.name : null));
@@ -1340,39 +1350,53 @@
   }
 
   function timelineMeasurements() {
-    const observations = new Map();
-    if (S.countOnly) return observations;
+    const frames = S.frames.map(({t}) => ({t, cm: [], px: [], g: []}));
+    if (S.countOnly) return frames;
+    const indexes = new Map(S.frames.map(({t}, index) => [t, index]));
     const hasScale = Boolean(S.scale || hasFixedScale());
-    for (const track of S.entities) {
+    for (const [trackIndex, track] of S.entities.entries()) {
+      const ranges = {px: trackLengthRange(track, "px"), cm: trackLengthRange(track, "cm")};
       for (const observation of track.observations) {
         if (!observation.detValid || observation.measureValid === false) continue;
-        const frame = observations.get(observation.t) || { cm: [], px: [], g: [] };
-        if (Number.isFinite(observation.lenPx) && observation.lenPx > 0) frame.px.push(observation.lenPx);
-        if (hasScale && Number.isFinite(observation.lenMm) && observation.lenMm > 0) {
-          frame.cm.push(observation.lenMm / 10);
-          const detection = { ...observation.d, _m: {lenMm: observation.lenMm}, _tr: track };
-          const mass = massFor(detection);
-          if (mass.status === "valid" && mass.method === "length_weight" && Number.isFinite(mass.g) && mass.g > 0) frame.g.push(mass.g);
+        const index = indexes.get(observation.t);
+        if (index == null || !S.frames[index].dets.includes(observation.d)) continue;
+        const frame = frames[index];
+        const point = {id: `E${track.id}`, trackIndex, detection: observation.d};
+        for (const [unit, value] of [["px", observation.lenPx], ["cm", hasScale ? observation.lenMm / 10 : null]]) {
+          if (!usableLength(value)) continue;
+          const {frames: supportingFrames, low, high, excluded} = ranges[unit];
+          frame[unit].push({...point, value, low, high, supportingFrames, excluded: excluded?.t === observation.t});
         }
-        observations.set(observation.t, frame);
+        if (!hasScale || !usableLength(observation.lenMm) || ranges.cm.excluded?.t === observation.t) continue;
+        const mass = massFor({...observation.d, _m: {lenMm: observation.lenMm}, _tr: track});
+        if (mass.status !== "valid" || mass.method !== "length_weight" || !usableLength(mass.g)) continue;
+        const {interval} = mass;
+        const supported = interval?.nominalCoverage === 0.9 && usableLength(interval.lower) &&
+          Number.isFinite(interval.upper) && interval.lower <= mass.g && interval.upper >= mass.g;
+        frame.g.push({...point, value: mass.g, low: supported ? interval.lower : null, high: supported ? interval.upper : null});
       }
     }
-    return observations;
+    return frames;
   }
 
+  const timeline = $("#uw-timeline");
+  const timelineZoom = $("[data-timeline-zoom]");
+  const measurementDetails = $("[data-measurement-details]");
+
   function renderTimeline() {
-    const cont = $("#uw-timeline");
     const duration = video.duration;
     const series = S.kind === "video" && S.analyzed && Number.isFinite(duration) && duration > 0 ? S.sample : [];
     $("#uw-timeline-panel").hidden = !series.length;
     if (!series.length) {
       timelineMode = "detections";
-      cont.innerHTML = "";
+      fullMeasurementTimeline = false;
+      measurementTimeline = null;
+      timeline.innerHTML = "";
+      timelineZoom.hidden = measurementDetails.hidden = true;
       syncVideoControls();
       return;
     }
-    const observations = timelineMeasurements();
-    const measurements = [...observations.values()];
+    const measurements = timelineMeasurements();
     const lengthUnit = measurements.some(frame => frame.cm.length) ? "cm" : "px";
     const available = { detections: true, length: measurements.some(frame => frame[lengthUnit].length), weight: measurements.some(frame => frame.g.length) };
     if (!available[timelineMode]) timelineMode = "detections";
@@ -1391,31 +1415,49 @@
     const notice = $("#uw-tl-unavailable");
     notice.hidden = unavailable.length === 0;
     notice.textContent = unavailable.length ? S.countOnly ? "This clip has detection counts only."
-      : unavailable.length === 2 ? "No length measurements or supported weight estimates are available for individual frames."
+      : unavailable.length === 2 ? "No lengths or supported weight estimates by frame."
         : unavailable[0] === "Length" ? "No reliable frame lengths are available."
           : "Weight estimates by frame need a measured length and a supported species formula." : "";
-    const windows = Math.min(24, Math.ceil((S.run?.framesPlanned ?? series.length) / 3));
-    const focused = cont.contains(document.activeElement) ? document.activeElement.dataset.chartId : null;
+    const attributes = ["data-measurement-id", "data-timeline-frame", "data-chart-id"];
+    const active = timeline.contains(document.activeElement) ? document.activeElement : null;
+    const focusedAttribute = attributes.find(attribute => active?.hasAttribute(attribute));
+    const focused = focusedAttribute ? active.getAttribute(focusedAttribute) : null;
+    timelineZoom.hidden = measurementDetails.hidden = timelineMode === "detections";
+    const help = $("#uw-tl-help"), legend = $("#uw-tl-legend");
     if (timelineMode === "detections") {
+      measurementTimeline = null;
+      const windows = Math.min(24, Math.ceil((S.run?.framesPlanned ?? series.length) / 3));
       const frames = series.map(({t,n}) => ({demoTimeS:t,count:n}));
       const charts = window.FishLedgerCharts;
-      cont.innerHTML = charts.countScatter(frames, 0, 0, frames.length - 1, null, { upload:true, duration, windows });
-      $("#uw-tl-legend").innerHTML = charts.countScatterLegend();
-      $("#uw-tl-help").textContent = series.length === 1
-        ? "Select the sampled frame to inspect its detections. The window mean is the single observed count."
-        : `Select a dot to see that frame. The line shows means across ${windows} time windows.`;
+      timeline.innerHTML = charts.countScatter(frames, 0, 0, frames.length - 1, null, { upload:true, duration, windows });
+      legend.innerHTML = charts.countScatterLegend();
+      help.textContent = `${windows} time ${windows === 1 ? "window" : "windows"} · Select a dot to see its frame.`;
     } else {
-      const unit = timelineMode === "length" ? lengthUnit : "g";
-      const frames = series.map(({t}) => ({t, values: observations.get(t)?.[unit] || []}));
-      cont.innerHTML = window.FishUploadTimelineCharts.render(frames, duration, windows, timelineMode, unit);
-      $("#uw-tl-legend").innerHTML = '<span><i class="chartEstimate" aria-hidden="true">●</i>Frame mean</span>' +
-        '<span><i class="chartMeasured" aria-hidden="true">─</i>Mean across a time window</span>' +
-        '<span><i class="chartMeasured" aria-hidden="true">↕</i>Lowest and highest observed values</span><span>○ No value in this frame</span>';
-      $("#uw-tl-help").textContent = "Select a dot to see that frame. Gaps mean no measurements.";
+      const weight = timelineMode === "weight";
+      const unit = weight ? "g" : lengthUnit;
+      const frames = measurements.map(frame => ({t: frame.t, values: frame[unit]}));
+      const width = timeline.clientWidth;
+      const stripScroll = timeline.querySelector(".measurementStripScroll")?.scrollLeft;
+      measurementTimeline = {frames, unit, width};
+      timelineZoom.textContent = fullMeasurementTimeline ? "Zoom to data" : "Full timeline";
+      timeline.innerHTML = window.FishUploadTimelineCharts.render(frames, duration, timelineMode, unit, {fullTimeline: fullMeasurementTimeline, width});
+      if (stripScroll) timeline.querySelector(".measurementStripScroll").scrollLeft = stripScroll;
+      legend.innerHTML = '<span><i class="chartEstimate" aria-hidden="true">●</i>' + (weight ? "Fish estimate" : "Fish length") + '</span>' +
+        '<span><i class="chartWarning" aria-hidden="true">↕</i>' + (weight ? "Nominal 90% prediction interval" : "Observed range for the same fish") + '</span>';
+      help.textContent = weight
+        ? "Intervals apply where a supported species formula uses a valid length. Coverage has not been verified for this clip. Select a dot to inspect its fish."
+        : "Ranges span the shortest and longest valid lengths recorded for the same fish. Select a dot to inspect its fish.";
     }
     syncVideoControls();
-    markSeeking(cont, "data-chart-id", pendingFrameKey());
-    if (focused != null) cont.querySelector(`[data-chart-id="${focused}"]`)?.focus({preventScroll:true});
+    if (pendingInspection && measurementTimeline) renderMeasurementDetails(nearestSampleIndex(S.currentFrameTime));
+    markTimelineSeeking();
+    if (focused != null) timeline.querySelector(`[${focusedAttribute}="${focused}"]`)?.focus({preventScroll:true});
+  }
+
+  if (typeof ResizeObserver === "function") {
+    new ResizeObserver(() => {
+      if (measurementTimeline && timeline.clientWidth !== measurementTimeline.width) renderTimeline();
+    }).observe(timeline);
   }
 
   function nearestSampleIndex(time) {
@@ -1426,6 +1468,46 @@
       if (gap < distance) { index = i; distance = gap; }
     }
     return index;
+  }
+
+  function selectedMeasurement(index) {
+    if (S.playing || S.currentFrameTime !== S.frames[index]?.t) return null;
+    return measurementTimeline.frames[index]?.values.find(point => point.detection === current()) || null;
+  }
+
+  function renderMeasurementDetails(index, point = selectedMeasurement(index)) {
+    const frame = measurementTimeline.frames[index];
+    const weight = timelineMode === "weight";
+    const quantity = weight ? "weight estimate" : "length";
+    let message = "Select a dot to inspect a fish.";
+    let choices = "";
+    if (frame && !S.playing && S.currentFrameTime === frame.t) {
+      const time = `${fmt(frame.t, 2)} s`;
+      if (point) {
+        const {unit} = measurementTimeline;
+        const amount = `${fmt(point.value, 1)} ${unit}`;
+        const range = point.low == null ? "" : `<b class="readingBounds">${fmt(point.low, 1)}–${fmt(point.high, 1)} ${unit}</b>`;
+        const basis = weight
+          ? range ? `Nominal 90% prediction interval ${range}.` : "No model interval available."
+          : range ? `Observed range ${range} across ${point.supportingFrames} ${point.excluded ? "other " : ""}frames.`
+            : "An observed range needs readings from at least two valid frames.";
+        const cropNote = point.excluded ? " This reading is excluded from the range because the outline touched the crop edge." : "";
+        message = `<strong class="readingHead">Fish ${point.id} · ${time} · <span>${amount}</span></strong> <span class="readingBasis">${basis}${cropNote}</span>`;
+      } else {
+        message = frame.values.length ? `Choose a fish with a ${quantity} at ${time}.` : `No ${quantity} at ${time}.`;
+      }
+      if (frame.values.length > 1 || !point && frame.values.length) {
+        choices = `<div class="measurementChoices" role="group" aria-label="Fish measured in this frame">${frame.values.map(item =>
+          `<button type="button" class="miniButton" data-measurement-choice="${index}:${item.trackIndex}" aria-pressed="${item === point}">Fish ${item.id}</button>`).join("")}</div>`;
+      }
+    }
+    const markup = `<p>${message}</p>${choices}`;
+    if (measurementDetails._content === markup) return;
+    const focused = measurementDetails.contains(document.activeElement) ? document.activeElement.dataset.measurementChoice : null;
+    measurementDetails.innerHTML = markup;
+    measurementDetails._content = markup;
+    if (focused) (measurementDetails.querySelector(`[data-measurement-choice="${focused}"]`) ||
+      timeline.querySelector(`[data-measurement-id="${focused}"]`))?.focus({preventScroll:true});
   }
 
   function syncVideoControls() {
@@ -1444,8 +1526,12 @@
     if (next) next.disabled = S.busy || step < 0 || step >= S.frames.length - 1;
     if (step >= 0) {
       const selected = !S.playing && !video.seeking && S.currentFrameTime === S.frames[step].t;
-      if (timelineMode === "detections") window.FishLedgerCharts.syncCountScatter($("#uw-timeline"), time, step, selected);
-      else window.FishUploadTimelineCharts.sync($("#uw-timeline"), time, step, selected);
+      if (timelineMode === "detections") window.FishLedgerCharts.syncCountScatter(timeline, time, step, selected);
+      else {
+        const point = selectedMeasurement(step);
+        window.FishUploadTimelineCharts.sync(timeline, time, step, selected, point?.trackIndex);
+        renderMeasurementDetails(step, point);
+      }
     }
   }
 
@@ -1481,11 +1567,22 @@
     next?.setAttribute("data-seeking", "");
   }
 
+  function markTimelineSeeking() {
+    const frame = pendingFrameKey();
+    const trackIndex = S.entities.indexOf(pendingInspection?.track);
+    const point = frame != null && trackIndex >= 0 ? `${frame}:${trackIndex}` : null;
+    if (timelineMode === "detections") markSeeking(timeline, "data-chart-id", frame);
+    else {
+      markSeeking(timeline, "data-measurement-id", point);
+      markSeeking(timeline, "data-timeline-frame", frame);
+    }
+  }
+
   function setPendingInspection(request) {
     pendingInspection = request;
     const key = pendingFishKey();
     for (const id of ["#uw-length-plot", "#uw-weight-plot"]) markSeeking($(id), "data-fish-result", key);
-    markSeeking($("#uw-timeline"), "data-chart-id", pendingFrameKey());
+    markTimelineSeeking();
     const live = $("#uw-seek-status");
     const message = !request || S.busy ? "" : key
       ? `Opening Fish E${request.track.id}…`
@@ -1551,7 +1648,7 @@
     if (!sample && d._tr && S.analyzed) { jumpToFish(d._tr, { reveal }); return; }
     S.selected = index;
     selectedTrack = S.entities.includes(d._tr) ? d._tr : null;
-    drawOverlay(); renderSelected(); renderGate(); renderFishPicker();
+    drawOverlay(); renderSelected(); renderGate(); renderFishPicker(); syncVideoControls();
     if (reveal) revealMediaPreview();
   }
 
@@ -1577,10 +1674,34 @@
     const point = keyboard ? direct : nearestTimelinePoint(event, direct);
     if (!point) return;
     event.preventDefault();
-    inspectSample(S.frames[Number(point.dataset.chartId)]);
+    if (point.dataset.measurementId) chooseMeasurement(point.dataset.measurementId);
+    else inspectSample(S.frames[Number(point.dataset.chartId)]);
   }
-  $("#uw-timeline").addEventListener("click", chooseTimelinePoint);
-  $("#uw-timeline").addEventListener("keydown", chooseTimelinePoint);
+
+  function chooseMeasurement(key) {
+    const [index, trackIndex] = key.split(":").map(Number);
+    const point = measurementTimeline?.frames[index]?.values.find(item => item.trackIndex === trackIndex);
+    if (point) inspectSample(S.frames[index], point.detection, {track: S.entities[trackIndex]});
+  }
+
+  timeline.addEventListener("click", event => {
+    const frame = event.target.closest("[data-timeline-frame]");
+    if (frame) {
+      if (!S.busy && !S.measuring) inspectSample(S.frames[Number(frame.dataset.timelineFrame)]);
+      return;
+    }
+    chooseTimelinePoint(event);
+  });
+  timeline.addEventListener("keydown", chooseTimelinePoint);
+  measurementDetails.addEventListener("click", event => {
+    const button = event.target.closest("[data-measurement-choice]");
+    if (button && !S.busy && !S.measuring) chooseMeasurement(button.dataset.measurementChoice);
+  });
+  timelineZoom.addEventListener("click", () => {
+    if (S.busy || S.measuring || !measurementTimeline) return;
+    fullMeasurementTimeline = !fullMeasurementTimeline;
+    renderTimeline();
+  });
   for (const button of document.querySelectorAll("[data-timeline-mode]")) {
     button.addEventListener("click", () => {
       if (S.busy || S.measuring || button.disabled || timelineMode === button.dataset.timelineMode) return;
@@ -2100,7 +2221,7 @@
       renderTimeline();
       await openResultFrame();
       if (tok !== S.task) return;
-      if (S.countOnly) $("#uw-species-status").textContent = "This clip is configured for counting.";
+      if (S.countOnly) $("#uw-species-status").textContent = "This clip supports counting only.";
       else if (S.classifierError) $("#uw-species-status").textContent = "Species suggestions are unavailable.";
       else {
         const scope = domain() === "fishvis" ? "The FishVIS model" : domain() === "fdwe" ? "The FDWE model" : "The general model";
@@ -2196,6 +2317,7 @@
     setPendingInspection(null);
     $("#uw-play").textContent = "❚❚";
     if (playbackLoop == null) drawLoop();
+    syncVideoControls();
   });
   video.addEventListener("pause", () => {
     S.playing = false;

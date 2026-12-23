@@ -62,13 +62,10 @@
     .fishResultPlot button:is(:active,[data-seeking]) { background:var(--accent-light);border:1px dashed var(--accent); }
     @media (pointer:coarse) { .fishResultPlot button { min-height:42px; } }
     .fishResultPlot .plotTrack { position:relative;height:12px;display:block;border-left:1px solid var(--line2);background:linear-gradient(var(--line),var(--line)) center / 100% 1px no-repeat; }
-    .fishResultPlot .plotInterval { position:absolute;top:5px;height:2px;background:var(--chart-warning); }
-    .fishResultPlot .plotDot { position:absolute;top:2px;width:8px;height:8px;border-radius:50%;transform:translateX(-50%);background:var(--chart-estimate); }
-    .lengthTrack .plotInterval { height:3px;top:10px;background:var(--chart-measured); }
-    .lengthTrack .plotInterval::before,.lengthTrack .plotInterval::after { content:"";position:absolute;top:-2px;width:1px;height:7px;background:inherit; }
-    .lengthTrack .plotInterval::before { left:0; }
-    .lengthTrack .plotInterval::after { right:0; }
-    .lengthTrack .plotDot { top:-1px;background:var(--ink); }
+    .fishResultPlot .plotInterval { position:absolute;top:50%;height:2px;transform:translateY(-50%);background:var(--chart-warning); }
+    .fishResultPlot .plotDot { position:absolute;top:50%;width:8px;height:8px;border-radius:50%;transform:translate(-50%,-50%);background:var(--chart-estimate); }
+    .lengthTrack .plotInterval { background:var(--chart-measured); }
+    .lengthTrack .plotDot { border:1.5px solid var(--ink);background:transparent; }
     .resultOverview .rangeNote { color:var(--warning); }
     @supports (grid-template-columns:subgrid) {
       .fishResultPlot { grid-template-columns:max-content minmax(18px,1fr) max-content;column-gap:8px; }
@@ -118,15 +115,60 @@
     .countHeading h2 { margin:0;font-size:.9375rem; }
     #uw-result-count { margin:2px 0 0;color:var(--muted);font-size:.8125rem; }
     #uw-timeline svg { display:block;width:100%;height:auto;touch-action:manipulation; }
-    #uw-timeline .chartText { font-size:clamp(13px,1.38vw,19px); }
+    #uw-timeline { container-type:inline-size; }
+    #uw-timeline .chartText { font-size:13px; }
+    @media(max-width:480px) { #uw-timeline .chartText { font-size:22px; } }
+    @media(max-width:360px) { #uw-timeline .chartText { font-size:25px; } }
+    @supports (font-size:calc(1px * (1px / 1px))) {
+      /* Aim for 12 CSS px as the 640-unit chart scales to its container. */
+      #uw-timeline .chartText { font-size:clamp(12px, calc(640 * 12px * (1px / 100cqw)), 25px); }
+    }
     #uw-timeline .chartPoint { cursor:pointer; }
     #uw-timeline .chartPoint:focus-visible circle { stroke:var(--ink);stroke-width:3px; }
     #uw-timeline .chartPoint[data-seeking] circle { stroke:var(--accent);stroke-width:3px;stroke-dasharray:3 2; }
     .timelineModes { display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 2px; }
     .timelineModes button[aria-pressed="true"] { color:var(--ink);background:var(--accent-light);border-color:var(--accent);font-weight:700; }
     .timelineModes button:disabled { color:var(--muted);opacity:.7; }
-    .timelineRanges { fill:none;stroke:var(--chart-measured);stroke-width:2.25;pointer-events:none; }
-    .timelineMissing { fill:var(--card);stroke:var(--chart-neutral);stroke-width:1.6; }
+    .timelineToolbar { display:flex;align-items:center;justify-content:space-between;gap:4px 10px;flex-wrap:wrap; }
+    [data-timeline-zoom] { min-height:34px; }
+    #uw-timeline .measurementPlot { margin-top:8px; }
+    #uw-timeline .measurementPlot .chartText { font-size:12px; }
+    #uw-timeline .measurementPlot .chartPoint:focus { outline:none; }
+    .measurementPlot .chartPoint circle { fill:var(--chart-estimate);stroke:var(--panel);stroke-width:1.3; }
+    .measurementPlot .chartPoint:is(:hover,[aria-pressed="true"]) circle { stroke:var(--ink);stroke-width:2.3; }
+    .measurementPlot .chartPoint[aria-pressed="true"] circle { fill:var(--accent);r:6; }
+    .measurementPlot[data-measurement-kind="length"] .chartPoint circle { fill:none;stroke:var(--chart-estimate);
+      stroke-width:1.8;pointer-events:all; }
+    .measurementPlot[data-measurement-kind="length"] .chartPoint:is(:hover,[aria-pressed="true"]) circle { stroke:var(--ink);stroke-width:2.3; }
+    .measurementInterval { fill:none;stroke:var(--chart-warning);stroke-width:1.5;stroke-linecap:round;pointer-events:none; }
+    .measurementInterval[data-selected] { stroke-width:2.4; }
+    .measurementReading { fill:var(--ink);font-size:11.5px;font-weight:600;pointer-events:none; }
+    .measurementStamp { pointer-events:none; }
+    .measurementStamp rect { fill:var(--accent); }
+    .measurementStamp text { fill:var(--on-accent);font-size:12px;font-weight:700; }
+    .measurementFullClip { margin:3px 0 10px; }
+    .measurementStripHeading { display:flex;align-items:center;justify-content:space-between;gap:3px 8px;flex-wrap:wrap; }
+    .measurementStripScroll { overflow-x:auto;padding:2px 1px; }
+    .measurementStripRail { padding-inline:4px; }
+    .measurementStrip { position:relative;isolation:isolate;height:42px;margin-top:3px;background:var(--panel);
+      border:1px solid var(--edge);border-radius:4px; }
+    .measurementStrip::before { content:"";position:absolute;inset:50% 0 auto;height:1px;background:var(--line);z-index:-1; }
+    .measurementExtent { position:absolute;inset-block:0;background:var(--accent-light);border-inline:1px solid var(--line2);
+      pointer-events:none;z-index:-1; }
+    .measurementStrip button { position:absolute;inset-block:0;padding:0;cursor:pointer;background:none;border:0;border-radius:3px;
+      touch-action:manipulation; }
+    .measurementStrip button::after { content:"";position:absolute;left:var(--tick-position);top:50%;
+      transform:translate(-50%,-50%);width:3px;height:11px;border-radius:2px;background:var(--chart-neutral);pointer-events:none; }
+    .measurementStrip button[data-has-value="true"]::after { height:21px;background:var(--chart-estimate); }
+    .measurementStrip button:is(:hover,[aria-pressed="true"]) { background:var(--accent-light); }
+    .measurementStrip button[aria-pressed="true"] { box-shadow:inset 0 0 0 1px var(--accent); }
+    .measurementStrip button[aria-pressed="true"]::after { background:var(--accent); }
+    .measurementScale { display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted); }
+    [data-measurement-details] { margin-top:9px;padding:7px 9px;border:1px solid var(--edge);border-radius:4px;background:var(--panel); }
+    [data-measurement-details] p { margin:0; }
+    .measurementChoices { display:flex;flex-wrap:wrap;gap:4px;margin-top:5px; }
+    .measurementChoices button { min-height:36px; }
+    .measurementChoices button[aria-pressed="true"] { background:var(--accent-light);border-color:var(--accent); }
     #uw-tl-help { margin-top:3px; }
     .sampleNavigation { display:flex;flex-wrap:wrap;gap:5px; }
     .sampleNavigation button { min-height:34px; }
@@ -184,7 +226,6 @@
       .inputPanel { display:block; }
       .mediaCard { scroll-margin-top:8px; }
       .stage { --stage-height:clamp(176px,54vw,365px); }
-      #uw-timeline .chartText { font-size:19px; }
       .sampleNavigation button,.scrubRow .miniButton,.scrubRow input[type=range] { min-height:42px; }
     }
     @media(max-width:480px) {
@@ -194,8 +235,13 @@
       .sampleButtons img { grid-row:auto;aspect-ratio:2.6/1;height:auto;min-height:0; }
     }
     @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important;transition-duration:.01ms !important;animation-duration:.01ms !important; } }
+    #uw-tl-details { padding:10px 12px;font-variant-numeric:tabular-nums; }
+    #uw-tl-details .readingHead { display:inline-block;max-width:100%;margin-right:8px; }
+    #uw-tl-details .readingHead span { color:var(--accent);font-size:1.16rem;white-space:nowrap; }
+    #uw-tl-details .readingBasis { color:var(--muted); }
+    #uw-tl-details .readingBounds { color:var(--chart-warning);white-space:nowrap; }
   </style>
-  <link rel="stylesheet" href="./fishledger-ocean.css?v=chi10" />
+  <link rel="stylesheet" href="./fishledger-ocean.css?v=research12" />
 </head>
 <body class="uploadPage">
 <header class="topbar">
@@ -214,7 +260,7 @@
 
 <main class="uploadMain">
   <div class="uploadHeading">
-    <div class="headingCopy"><h1>Analyze a photo or video</h1><p>Choose an example or open your own file. Analysis runs in this browser.</p></div>
+    <div class="headingCopy"><h1>Analyze a photo or video</h1><p>Analysis runs in your browser.</p></div>
   </div>
 
   <aside class="inputPanel" aria-label="Source and settings">
@@ -224,12 +270,12 @@
         <button type="button" aria-pressed="false" data-example="trawl" data-count-only data-clip="assets/demo-videos/ifremer-trawl-10s.mp4">
           <img decoding="async" alt="" src="assets/demo-videos/ifremer-trawl-poster.jpg">
           <span class="clipTitle">Trawl camera <small>10 s</small></span>
-          <span class="clipPurpose">Count fish in an Ifremer clip.</span>
+          <span class="clipPurpose">Count fish during a trawl.</span>
         </button>
         <button type="button" aria-pressed="false" data-example="conveyor" data-conveyor-crop data-clip="assets/demo-videos/fishvis-multispecies-10s.mp4">
           <img decoding="async" alt="" src="assets/demo-videos/fishvis-poster.jpg">
           <span class="clipTitle">Conveyor camera <small>10 s</small></span>
-          <span class="clipPurpose">Measure fish in a FishVIS clip.</span>
+          <span class="clipPurpose">Measure fish on a belt.</span>
         </button>
         <button type="button" aria-pressed="false" data-example="tank" data-count-only data-clip="assets/demo-videos/griidc-mahi-15s.mp4">
           <img decoding="async" alt="" src="assets/demo-videos/griidc-poster.jpg">
@@ -253,6 +299,11 @@
         <input id="uw-file" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm" class="srOnly" />
       </label>
       <p id="uw-file-badge" class="hidden stateText"></p>
+      <div class="testVideo">
+        <a id="uw-test-video" href="assets/demo-videos/fishvis-b02-840-10s.mp4" download="FishLedger-upload-test.mp4">Download a test video</a>
+        <span class="micro">FishVIS · 10 s · 3.1 MB</span>
+      </div>
+      <p class="helpText">Choose the downloaded MP4, then select <strong>Analyze video</strong>.</p>
     </section>
 
     <section aria-labelledby="uw-settings-title">
@@ -265,11 +316,11 @@
       </section>
 
       <section class="inputSection">
-        <label for="uw-species" class="fieldLabel"><strong>Species for the selected fish</strong></label>
+        <label for="uw-species" class="fieldLabel"><strong>Species</strong></label>
         <select id="uw-species" class="fieldControl" aria-describedby="uw-species-status" disabled>
           <option value="">Use the model’s suggestion</option>
         </select>
-        <p id="uw-species-status" class="helpText">Analyze the file to review species suggestions.</p>
+        <p id="uw-species-status" class="helpText">Choose a fish after analysis.</p>
       </section>
 
       <section class="inputSection">
@@ -327,13 +378,17 @@
       </div>
       <p id="uw-result-count">Analyze a photo or video to see fish detections.</p>
       <div id="uw-timeline-panel" hidden>
-        <div class="timelineModes" role="group" aria-label="Video chart">
-          <button type="button" class="miniButton" data-timeline-mode="detections" aria-controls="uw-timeline" aria-pressed="true">Detections</button>
-          <button type="button" class="miniButton" data-timeline-mode="length" aria-controls="uw-timeline" aria-pressed="false">Length</button>
-          <button type="button" class="miniButton" data-timeline-mode="weight" aria-controls="uw-timeline" aria-pressed="false">Weight</button>
+        <div class="timelineToolbar">
+          <div class="timelineModes" role="group" aria-label="Video chart">
+            <button type="button" class="miniButton" data-timeline-mode="detections" aria-controls="uw-timeline" aria-pressed="true">Detections</button>
+            <button type="button" class="miniButton" data-timeline-mode="length" aria-controls="uw-timeline" aria-pressed="false">Length</button>
+            <button type="button" class="miniButton" data-timeline-mode="weight" aria-controls="uw-timeline" aria-pressed="false">Weight</button>
+          </div>
+          <button type="button" class="miniButton" data-timeline-zoom aria-controls="uw-timeline" hidden>Full timeline</button>
         </div>
         <p id="uw-tl-unavailable" class="helpText" hidden></p>
         <div id="uw-timeline"></div>
+        <div id="uw-tl-details" data-measurement-details role="status" aria-atomic="true" hidden></div>
         <div class="chartLegend" id="uw-tl-legend"></div>
         <p class="helpText" id="uw-tl-help"></p>
       </div>
@@ -407,8 +462,8 @@
 <script src="prediction-interval.js"></script>
 <script src="capture-geometry.js"></script>
 <script src="upload-infer.js?v=chi8"></script>
-<script src="fishledger-charts.js?v=chi9-layout"></script>
-<script src="upload-timeline-charts.js?v=chi8"></script>
-<script src="upload-workbench.js?v=chi10"></script>
+<script src="fishledger-charts.js?v=chi12"></script>
+<script src="upload-timeline-charts.js?v=chi13"></script>
+<script src="upload-workbench.js?v=chi13"></script>
 </body>
 </html>

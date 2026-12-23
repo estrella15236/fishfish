@@ -8,7 +8,7 @@ const mode = process.argv[3] || 'trawl';
 (async () => {
   const browser = await chromium.launch({channel:'chrome',headless:true});
   try {
-    const page = await browser.newPage({viewport:{width:1366,height:768}});
+    const page = await browser.newPage({viewport:{width:1366,height:768}, hasTouch:true});
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     page.on('response', r => { if (r.status() >= 400) console.warn(r.status(),r.url()); });
@@ -27,6 +27,7 @@ const mode = process.argv[3] || 'trawl';
       const s = window.FishUploadWorkbench.state();
       return {frames:s.frames.length, first:s.frames[0]?.t,last:s.frames.at(-1)?.t,
         duration:document.querySelector('#upload-video').duration,saved:!!s.run?.precomputed,
+        windows:Math.min(24, Math.ceil((s.run?.framesPlanned ?? s.frames.length) / 3)),
         points:document.querySelectorAll('#uw-timeline [data-count-observation]').length};
     });
     console.log(info);
@@ -34,6 +35,25 @@ const mode = process.argv[3] || 'trawl';
     assert.equal(info.saved, mode !== 'file');
     assert(info.first < info.duration*.15 && info.last > info.duration*.85);
     const timelineMode = name => page.locator(`[data-timeline-mode="${name}"]`);
+    const timelineLayout = () => page.locator('#uw-timeline svg').evaluate(svg => {
+      const bounds = svg.getBoundingClientRect();
+      const labels = [...svg.querySelectorAll('text')];
+      const boxes = labels.map(label => label.getBoundingClientRect());
+      const pad = .25;
+      return {
+        fit: boxes.every(box => box.left >= bounds.left - pad && box.top >= bounds.top - pad &&
+          box.right <= bounds.right + pad && box.bottom <= bounds.bottom + pad),
+        overlap: boxes.some((a, i) => boxes.slice(i + 1).some(b =>
+          Math.min(a.right, b.right) - Math.max(a.left, b.left) > pad &&
+          Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > pad)),
+        readable: labels.every(label => parseFloat(getComputedStyle(label).fontSize) * svg.getScreenCTM().a >= 10),
+        ticks: labels.filter(label => (label.style.textAnchor || label.getAttribute('text-anchor')) === 'middle' &&
+          /^\d+(?:\.\d+)?$/.test(label.textContent)).map(label => Number(label.textContent)),
+      };
+    });
+    const expectedTicks = await page.evaluate(() => FishLedgerCharts.uploadTimeTicks(document.querySelector('#upload-video').duration));
+    assert.deepEqual(await page.evaluate(() => [10.023, 15.041, .36].map(FishLedgerCharts.uploadTimeTicks)),
+      [[0, 2, 4, 6, 8, 10], [0, 5, 10, 15], [0, .1, .2, .3]]);
     assert.equal(await timelineMode('detections').getAttribute('aria-pressed'), 'true');
     if (mode === 'trawl' || mode === 'tank') {
       assert(await timelineMode('length').isDisabled());
@@ -58,7 +78,9 @@ const mode = process.argv[3] || 'trawl';
       const row = (kind, fish) => page.locator(`#uw-${kind}-plot button`).filter({hasText:new RegExp(`Fish E${fish}\\b`)});
       const waitForSelection = (fish, time) => page.waitForFunction(({fish, time}) => {
         const s = window.FishUploadWorkbench.state();
-        return s.dets[s.selected]?._tr?.id === fish && Math.abs(s.currentFrameTime - time) < .025;
+      const v = document.querySelector('#upload-video');
+      return !v.seeking && Math.abs(v.currentTime - time) < .025 &&
+        s.dets[s.selected]?._tr?.id === fish && Math.abs(s.currentFrameTime - time) < .025;
       }, {fish, time}, {timeout:8000});
       const lengthRows = page.locator('#uw-length-plot button');
       const weightRows = page.locator('#uw-weight-plot button');
@@ -80,6 +102,13 @@ const mode = process.argv[3] || 'trawl';
       assert.deepEqual(rangeMm.frameTimesSec, lengthEvidence.supplementTimes);
       assert(rangeMm.max < pointMm);
       assert.match(await row('length', 9).getAttribute('aria-label'), /Observed range 14\.5–16\.2 cm across 4 frames.*crop edge/);
+      assert.equal(await row('length', 9).locator('.plotValue').innerText(), '≈ 17.1 cm');
+      assert.match(await page.locator('#uw-length-plot > .rangeNote').innerText(), /Fish E9.*outline touched the crop edge/);
+      const aligned = await page.locator('.fishResultPlot .plotInterval').evaluateAll(lines => lines.every(line => {
+        const range = line.getBoundingClientRect(), point = line.nextElementSibling.getBoundingClientRect();
+        return Math.abs((range.top + range.bottom) / 2 - (point.top + point.bottom) / 2) < .1;
+      }));
+      assert(aligned, 'reported points and ranges share a center line');
       const firstLengthRow = await lengthRows.first().elementHandle();
       const secondWeightRow = row('weight', 2);
       await row('length', 3).press('Enter');
@@ -112,6 +141,7 @@ const mode = process.argv[3] || 'trawl';
       });
       await waitForSelection(9, 1.25);
       assert.match(await page.innerText('#uw-gate'), /crop edge/);
+      assert.match(await page.innerText('#uw-result-length'), /17\.1 cm.*14\.5–16\.2 cm across 4 other frames/);
       await secondWeightRow.press('Enter');
       await waitForSelection(2, 2.25);
 
@@ -132,24 +162,71 @@ const mode = process.argv[3] || 'trawl';
       }
 
       await timelineMode('length').click();
-      const lengthBins = await page.locator('[data-measurement-bin]').evaluateAll(rows => rows.map(row => ({
-        n: Number(row.dataset.values), min: Number(row.dataset.min),
-        mean: Number(row.dataset.mean), max: Number(row.dataset.max)
-      })));
-      assert.equal(lengthBins.reduce((sum, bin) => sum + bin.n, 0), 12);
-      assert(lengthBins.some(bin => bin.min < bin.mean && bin.mean < bin.max));
+      const points = page.locator('#uw-timeline [data-measurement-id]');
+      const point = (frame, track) => page.locator(`#uw-timeline [data-measurement-id="${frame}:${track}"]`);
+      const details = page.locator('[data-measurement-details]');
+      const frameStrip = page.locator('#uw-timeline [data-timeline-frame]');
+      assert.equal(await points.count(), 12);
+      assert.equal(await frameStrip.count(), 20);
+      const [e1, e9] = [point(2, 0), point(2, 8)];
+      await e1.press('Enter');
+      await waitForSelection(1, 1.25);
+      assert.match(await details.innerText(), /Fish E1 · 1\.25 s/);
+      await e9.press('Space');
+      await waitForSelection(9, 1.25);
+      assert.equal(await e1.getAttribute('aria-pressed'), 'false');
+      assert.equal(await e9.getAttribute('aria-pressed'), 'true');
+      assert.deepEqual(await e9.evaluate(el => [Number(el.dataset.value), Number(el.dataset.low), Number(el.dataset.high)]),
+        [pointMm / 10, rangeMm.min / 10, rangeMm.max / 10]);
+      assert.match(await details.innerText(), /Fish E9 · 1\.25 s · 17\.1 cm.*14\.5–16\.2 cm across 4 other frames.*crop edge/);
+      await details.getByRole('button', {name:'Fish E1', exact:true}).click();
+      await waitForSelection(1, 1.25);
+      assert.equal(await e1.getAttribute('aria-pressed'), 'true');
+
       await timelineMode('weight').click();
-      const weightMarks = await page.locator('[data-measurement-observation][data-missing="false"]').evaluateAll(rows => {
+      const weightMarks = await points.evaluateAll(rows => {
         const frames = window.FishUploadWorkbench.state().frames;
-        return rows.map(row => [frames[Number(row.parentElement.dataset.chartId)].t, +row.dataset.measurementObservation]);
+        return rows.map(({dataset}) => [frames[Number(dataset.chartId)].t, +dataset.value, +dataset.low, +dataset.high]);
       });
       assert.deepEqual(weightMarks.map(([time]) => time), [2.25, 2.75, 3.25, 4.25]);
       assert(Math.abs(weightMarks[0][1] - 211.1480993736553) < .0001);
+      assert(weightMarks.every(([, value, low, high]) => low < value && value < high));
+      const e4 = point(8, 3);
+      await e4.scrollIntoViewIfNeeded();
+      const e4Center = await e4.locator('circle').evaluate(dot => {
+        const center = new DOMPoint(dot.cx.baseVal.value, dot.cy.baseVal.value).matrixTransform(dot.getScreenCTM());
+        return {x:center.x,y:center.y};
+      });
+      await page.mouse.click(e4Center.x, e4Center.y);
+      await waitForSelection(4, 4.25);
+      assert.equal(await e4.getAttribute('aria-pressed'), 'true');
+      assert.match(await details.innerText(), /Fish E4 · 4\.25 s · 86\.1 g.*Nominal 90% prediction interval 56\.0–132\.3 g/);
+      const e4Model = await page.evaluate(() => FishUploadWorkbench.exportPayload().entities.find(entity => entity.entityId === 'E4').mass);
+      assert.deepEqual(weightMarks.at(-1).slice(1), [e4Model.g, e4Model.interval.lower, e4Model.interval.upper]);
+      assert.equal(await page.locator('#uw-timeline [data-interval-for="8:3"] line').count(), 3);
+
+      const zoom = page.locator('[data-timeline-zoom]');
+      const domain = () => page.locator('#uw-timeline svg').evaluate(el => [Number(el.dataset.measurementFrom), Number(el.dataset.measurementTo)]);
+      const focused = await domain();
+      assert(focused[0] > 0 && focused[1] < info.duration);
+      assert.equal(await zoom.innerText(), 'Full timeline');
+      await zoom.click();
+      assert.deepEqual(await domain(), [0, info.duration]);
+      assert.equal(await zoom.innerText(), 'Zoom to data');
+      assert.equal(await e4.getAttribute('aria-pressed'), 'true');
+      await zoom.click();
+      assert.deepEqual(await domain(), focused);
+
+      await secondWeightRow.press('Enter');
+      await waitForSelection(2, 2.25);
       assert.equal(await secondWeightRow.getAttribute('aria-pressed'), 'true');
-      const missing = page.locator('#uw-timeline [data-chart-id="19"]');
-      assert.equal(await missing.locator('[data-missing]').getAttribute('data-missing'), 'true');
+      const missing = frameStrip.nth(19);
+      assert.equal(await missing.getAttribute('data-has-value'), 'false');
       await missing.press('Enter');
       await checkTime(.975);
+      assert.equal(await missing.getAttribute('aria-pressed'), 'true');
+      assert.match(await details.innerText(), /No weight estimate at 9\.75 s/);
+      assert.match(await page.locator('#uw-result-weight').innerText(), /Fish E2 across its track/);
       assert.equal(await secondWeightRow.getAttribute('aria-pressed'), 'true');
       await row('length', 1).press('Enter');
       await waitForSelection(1, 1.25);
@@ -159,6 +236,18 @@ const mode = process.argv[3] || 'trawl';
       assert.match(await page.locator('#uw-entity-badge').innerText(),/Outside this frame/);
       assert(await firstLengthRow.evaluate(el => el.isConnected));
       await page.setViewportSize({width:390,height:940});
+      await timelineMode('length').click();
+      await e9.scrollIntoViewIfNeeded();
+      const e9Center = await e9.locator('circle').evaluate(dot => {
+        const center = new DOMPoint(dot.cx.baseVal.value, dot.cy.baseVal.value).matrixTransform(dot.getScreenCTM());
+        return {x:center.x,y:center.y};
+      });
+      await page.touchscreen.tap(e9Center.x, e9Center.y);
+      await waitForSelection(9, 1.25);
+      await details.getByRole('button', {name:'Fish E1', exact:true}).tap();
+      await waitForSelection(1, 1.25);
+      await details.getByRole('button', {name:'Fish E9', exact:true}).tap();
+      await waitForSelection(9, 1.25);
       await row('length', 4).press('Enter');
       await waitForSelection(4, 4.25);
       await row('length', 4).scrollIntoViewIfNeeded();
@@ -176,11 +265,8 @@ const mode = process.argv[3] || 'trawl';
       await waitForSelection(7, 3.25);
       assert.deepEqual(await plotPosition(), beforeMobileSwitch);
       await page.setViewportSize({width:320,height:800});
-      const labelsFit = await page.locator('#uw-timeline svg').evaluate(svg => [...svg.querySelectorAll('text')].every(label => {
-        const box = label.getBBox(), view = svg.viewBox.baseVal;
-        return box.x >= 0 && box.y >= 0 && box.x + box.width <= view.width && box.y + box.height <= view.height;
-      }));
-      assert(labelsFit, 'measurement chart labels fit at 320 px');
+      await timelineMode('detections').click();
+      assert.deepEqual(await timelineLayout(), {fit: true, overlap: false, readable: true, ticks: expectedTicks});
       const nearDot = page.locator('#uw-timeline [data-chart-id="4"] circle');
       await nearDot.scrollIntoViewIfNeeded();
       const near = await nearDot.evaluate(dot => {
@@ -193,7 +279,6 @@ const mode = process.argv[3] || 'trawl';
       await checkTime(.225);
       assert.equal(await nearDot.evaluate(dot => dot.parentElement.getAttribute('aria-pressed')), 'true');
       await page.setViewportSize({width:1366,height:768});
-      await timelineMode('detections').click();
     }
     if (mode === 'lab') {
       assert(await timelineMode('weight').isDisabled());
@@ -201,21 +286,67 @@ const mode = process.argv[3] || 'trawl';
       assert(await timelineMode('length').isEnabled());
       await timelineMode('length').click();
       assert.match(await page.locator('#uw-timeline').innerText(), /px/);
-      assert.equal(await page.locator('[data-measurement-observation][data-missing="false"]').count(), 8);
-      assert.match(await page.locator('#uw-length-plot').innerText(), /136\.2–170\.9 px/);
-      assert.match(await page.locator('#uw-result-length').innerText(), /8 frames.*Centimetres require a scale/);
+      const pixelPoints = page.locator('[data-measurement-id]');
+      assert.equal(await pixelPoints.count(), 8);
+      assert.equal(await page.locator('#uw-length-plot .plotValue').innerText(), '≈ 156.4 px');
+      assert.match(await page.locator('#uw-result-length').innerText(), /136\.2–170\.9 px across 8 frames.*Centimetres require a scale/);
       assert.match(await page.locator('#uw-length-plot button').getAttribute('aria-label'), /Median length 156\.4 px/);
       const range = await page.evaluate(() => FishUploadWorkbench.exportPayload().entities[0].observedLengthRange);
       assert.equal(range.mm, null);
       assert.deepEqual(range.px.frameTimesSec, [.5,1.5,2.5,3.5,4.5,5.5,6.5,7.5]);
       assert.equal(range.px.min, 136.23509092741122);
       assert.equal(range.px.max, 170.85666507338834);
+      await pixelPoints.last().press('Enter');
+      await checkTime(.9375);
+      const pixelReading = await pixelPoints.last().getAttribute('data-value');
+      assert.match(await page.locator('[data-measurement-details]').innerText(),
+        new RegExp(`7\\.50 s · ${Number(pixelReading).toFixed(1)} px.*136\\.2–170\\.9 px across 8 frames`));
       assert.equal(await page.locator('#uw-length-plot button').count(), 1);
+      // Exercise the single-reading case with the lab clip's first real observation.
+      const initialValidity = await page.evaluate(() => {
+        const observations = FishUploadWorkbench.state().entities[0].observations;
+        const previous = observations.map(observation => observation.measureValid);
+        observations.slice(1).forEach(observation => { observation.measureValid = false; });
+        return previous;
+      });
+      try {
+        await timelineMode('detections').click();
+        await timelineMode('length').click();
+        assert.equal(await pixelPoints.count(), 1);
+        assert.equal(await pixelPoints.first().getAttribute('data-low'), '');
+        assert.equal(await pixelPoints.first().getAttribute('data-high'), '');
+        assert.equal(await page.locator('[data-timeline-frame][data-has-value="false"]').count(), 7);
+        await pixelPoints.first().press('Enter');
+        await checkTime(.0625);
+        assert.match(await page.locator('[data-measurement-details]').innerText(), /at least two valid frames/);
+      } finally {
+        await page.evaluate(validity => {
+          FishUploadWorkbench.state().entities[0].observations.forEach((observation, index) => {
+            observation.measureValid = validity[index];
+          });
+        }, initialValidity);
+        await timelineMode('detections').click();
+        await timelineMode('length').click();
+      }
+      assert.equal(await pixelPoints.count(), 8);
     }
     if (process.env.PREVIEW_PNG) await page.screenshot({path:process.env.PREVIEW_PNG,fullPage:true});
-    for (const width of [1366,1024,750,390,320]) {
+    for (const width of [1600,1366,1121,1024,750,390,320]) {
       await page.setViewportSize({width,height:800});
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'overflow at '+width);
+      for (const chart of ['detections', 'length', 'weight']) {
+        const tab = timelineMode(chart);
+        if (await tab.isDisabled()) continue;
+        if (await tab.getAttribute('aria-pressed') !== 'true') await tab.click();
+        const layout = await timelineLayout();
+        assert(layout.fit && !layout.overlap && layout.readable, `${chart} axis at ${width} px: ${JSON.stringify(layout)}`);
+        if (chart === 'detections') {
+          assert.deepEqual(layout.ticks, expectedTicks);
+          assert.match(await page.locator('#uw-tl-help').innerText(), new RegExp(`^${info.windows} time windows?`));
+        } else {
+          assert.match(await page.locator('#uw-tl-help').innerText(), chart === 'weight' ? /Coverage has not been verified/ : /shortest and longest valid lengths/);
+        }
+      }
     }
     if (mode === 'conveyor') {
       await page.locator('[data-example="trawl"]').click();

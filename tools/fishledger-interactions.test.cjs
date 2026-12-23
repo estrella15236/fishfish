@@ -1,7 +1,54 @@
 // Run against the preview from tools/fishledger-ui.test.cjs --serve.
 const assert = require('node:assert/strict');
+const fs = require('node:fs/promises');
 const { chromium } = require(process.env.PLAYWRIGHT_PATH || '../../notes/test-tools/node_modules/playwright');
 const base = process.argv[2] || 'http://127.0.0.1:8031/fishfish/';
+
+// A prediction that missed a match may have the same suffix as a scale ID.
+// Exercise all photos, including Photo 1's P3/#3 and P4/#4.
+async function photoLabels(page, width, policy) {
+  await page.setViewportSize({width, height:875});
+  await page.goto(new URL('index.html#fdwe', base).href);
+  await page.waitForFunction(() => window.__fishledger?.state.scenes.fdwe.gallery?.length === 12);
+  await page.locator('#fdwePolicyButtons [data-policy="fdwe_' + policy + '"]').click();
+  const photos = await page.locator('#fdweSample option').evaluateAll(opts => opts.map(o => o.value));
+  assert.equal(photos.length, 12);
+  let unpaired = 0;
+  for (const photo of photos) {
+    await page.selectOption('#fdweSample', photo);
+    await page.waitForFunction(id => window.__fishledger.state.scenes.fdwe.sample?.imageId === id, photo);
+    const rows = await page.locator('#fdweCanvas').evaluate(async canvas => {
+      const s = window.__fishledger.state.scenes.fdwe;
+      const source = new Image();
+      source.src = s.sample.imagePath;
+      await source.decode();
+      canvas.scrollIntoView({block:'center', behavior:'instant'});
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      const rotated = canvas.dataset.rotated === 'true';
+      return s.snapshot.evaluation.observations.filter(o => o.evidenceSource === 'regression').map(o => {
+        const rect = canvas.getBoundingClientRect();
+        const [l,t,r,b] = o.meta.box;
+        const x = rotated ? source.naturalHeight - (t+b)/2 : (l+r)/2;
+        const y = (rotated ? (l+r)/2 : (t+b)/2) - Number(canvas.dataset.cropY);
+        canvas.dispatchEvent(new MouseEvent('click', {clientX:rect.left+x*rect.width/canvas.width,
+          clientY:rect.top+y*rect.height/canvas.height}));
+        return {id:o.id, entity:o.entityId, selected:s.selected, matched:o.meta.matched,
+          label:document.querySelector('#verifyBody .resultName').textContent};
+      });
+    });
+    const [download] = await Promise.all([page.waitForEvent('download'), page.click('#fdweExportJson')]);
+    const {records} = JSON.parse(await fs.readFile(await download.path(), 'utf8'));
+    for (const row of rows) {
+      const suffix = row.entity.split(':').at(-1);
+      assert.equal(row.selected, row.id);
+      assert(row.label.includes((row.matched ? 'Fish #' : 'Unmatched P') + suffix), row.label);
+      assert.equal(records.find(r => r.observation_id === row.id).entity_id, row.entity);
+      if (!row.matched) unpaired++;
+    }
+  }
+  assert(unpaired > 0);
+  console.log('PASS ', width, policy, 'selection, unmatched IDs and exports across 12 photos');
+}
 
 async function chartGestures(page) {
   await page.goto(new URL('index.html#fdwe', base).href);
@@ -139,6 +186,8 @@ async function resultTransitions(page) {
     await chartGestures(page);
     await measureControls(page);
     await resultTransitions(page);
+    await photoLabels(page, 390, 'baseline');
+    await photoLabels(page, 320, 'strict');
     assert.deepEqual(errors, []);
   } finally { await browser.close(); }
 })().catch(e => {console.error(e); process.exitCode = 1;});

@@ -202,10 +202,18 @@ body:not([data-task="griidc"]) #gError { display: none; }
   gap: 12px;
 }
 #fdwePractice .miniBtn { white-space: normal; }
-.estimateChecks .fdweTestMetrics { min-width: 0; }
-.estimateChecks .metricRow { align-items: flex-start; }
-.estimateChecks .metricRow > b { flex-shrink: 0; white-space: nowrap; }
-.estimateChecks .barLegend { flex-wrap: wrap; }
+.fdweMetrics { margin: 0; min-width: 0; font-size: .875rem; }
+.fdweMetrics > div {
+  display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+  align-items: baseline; gap: 5px 9px; padding: 5px 0; border-bottom: 1px solid var(--line);
+}
+.fdweMetrics dt { font-weight: 650; }
+.fdweMetrics dd { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: end; gap: 0 7px; margin: 0; }
+.fdweMetrics dd b { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fdweMetrics dd span { color: var(--muted); font-size: .8125rem; text-align: right; }
+.fdweMetricBaseline { flex-basis: 100%; }
+#fdweEvalCard .fdweMetricKey { grid-column: 1 / -1; }
+.fdweMetricKey { margin-block: 5px; }
 #fishvisPlot .chartText { font-size: 14px; }
 #chartSummary { font-size: .8125rem; color: var(--muted); text-align: right; }
 .chartTools, .plotModes, .plotMagnification { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
@@ -279,7 +287,7 @@ body[data-task="fdwe"] #fdweCanvas { width: 100%; height: auto; }
   background: var(--card); border: 1px solid var(--line2); border-radius: 4px; padding: 5px 7px; width: 100%; min-width: 0;
 }
 .chartSpeciesFilter { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
-.chartSpeciesFilter select { width: auto; max-width: 100%; }
+.chartSpeciesFilter button[aria-pressed="true"] { color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
 .customControls { display: grid; gap: 8px 12px; grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); margin-block: 8px; }
 .practiceStepper { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 5px; max-width: 19rem; }
 .practiceStepper input { appearance: textfield; font-variant-numeric: tabular-nums; }
@@ -412,7 +420,6 @@ input[type=range] { accent-color: var(--accent); }
 .connector span, .connector.broken span { background: var(--card); }
 .contractLocked { background: #523734; border-color: #976853; }
 .lockHead, .lockVal, .lockReason { color: var(--red); }
-.maeBar { background: var(--bg); }
 table.ledgerTable th, table.ledgerTable tr.row:hover { background: var(--panel); }
 table.ledgerTable tr.row.sel { background: var(--accent-light); }
 table.ledgerTable tr.row.flash { background: #504437; }

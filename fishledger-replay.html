@@ -12,6 +12,7 @@ main{max-width:1100px;margin:0 auto;padding:24px}
 h1{font-size:20px;margin:0 0 4px}h2{font-size:14px;margin:0 0 8px}
 .muted{color:#64748b;font-size:11px}
 table{width:100%;border-collapse:collapse;font-size:11px}th,td{text-align:left;border-bottom:1px solid #eef2f7;padding:5px}
+.tableScroll{overflow:auto;margin-top:8px}
 th{color:#64748b}select{padding:6px;border:1px solid #cbd5e1;border-radius:8px}
 .badge{display:inline-block;padding:2px 7px;border-radius:6px;font-size:10px;font-weight:700;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe}
 .warn{background:#fffbeb;color:#b45309;border-color:#fde68a}
@@ -22,18 +23,18 @@ th{color:#64748b}select{padding:6px;border:1px solid #cbd5e1;border-radius:8px}
 <main>
   <div class="card">
     <h1>Compare estimate checks on 12 photos</h1>
-    <p class="muted">Choose a set of checks to see which saved estimates it keeps. The checks use the model’s own results and photo quality. The recorded fish labels and weights are used to score the results afterward.</p>
+    <p class="muted">Checks use saved model scores and photo quality. Recorded species and weights score the results afterward.</p>
     <p><span class="badge" id="status">loading…</span></p>
   </div>
   <div class="card">
     <h2>Checks to apply</h2>
     <select id="policy" aria-label="Checks to apply"></select>
-    <table id="summary"></table>
+    <div class="tableScroll"><table id="summary"></table></div>
     <p class="muted" id="note"></p>
   </div>
   <div class="card">
-    <h2>First 40 estimate records</h2>
-    <table id="records"></table>
+    <h2>Estimate records</h2>
+    <div class="tableScroll"><table id="records"></table></div>
   </div>
 </main>
 <script src="fishledger-policies.generated.js"></script>
@@ -43,6 +44,8 @@ th{color:#64748b}select{padding:6px;border:1px solid #cbd5e1;border-radius:8px}
   const status=document.querySelector('#status'), sel=document.querySelector('#policy');
   const cfg=await fetch('configs/fishledger-fdwe-policies.json',{cache:'no-store'}).then(r=>r.json());
   const cache=await fetch('validation/fishledger/fdwe-browser-cache.json',{cache:'no-store'}).then(r=>r.json());
+  const photoNumber = new Map(cache.samples.map((sample, index) => [sample.imageId, index + 1]));
+  const escapeHtml = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
   function metrics(policy){
     let accepted=0, correct=0, matched=0, errs=[];
     const rows=[];
@@ -58,22 +61,25 @@ th{color:#64748b}select{padding:6px;border:1px solid #cbd5e1;border-radius:8px}
       }
     }
     const mae=errs.length?errs.reduce((a,b)=>a+b,0)/errs.length:null;
-    return {accepted,correct,matched,precision:accepted?correct/accepted:null,mae,rows};
+    return {accepted,correct,matched,precision:accepted?correct/accepted:null,mae,weightN:errs.length,rows};
   }
   const results={};
   const names = { fdwe_baseline: 'Basic checks', fdwe_lenient: 'Clear photo', fdwe_moderate: 'Clear photo + edge', fdwe_strict: 'Species + edge' };
   for(const p of cfg.policies){ sel.appendChild(new Option(names[p.id] || p.label,p.id)); results[p.id]=metrics(p); }
   function render(id){
     const x=results[id];
-    document.querySelector('#summary').innerHTML=`<tr><th>Estimates kept</th><th>Matched and identified correctly</th><th>Share of kept estimates matched and identified correctly</th><th>Average absolute weight error (g)</th><th>Photos</th></tr>
-      <tr><td>${x.accepted}</td><td>${x.correct}</td><td>${x.precision==null?'—':(100*x.precision).toFixed(1)+'%'}</td><td>${x.mae==null?'—':x.mae.toFixed(2)}</td><td>${cache.samples.length}</td></tr>`;
-    document.querySelector('#records').innerHTML=`<tr><th>image</th><th>object</th><th>status</th><th>value</th><th>reasons</th></tr>`+
-      x.rows.slice(0,40).map(r=>`<tr><td>${r.image}</td><td>${r.id}</td><td>${r.status}</td><td>${r.value==null?'null':r.value.toFixed(1)}</td><td>${r.reasons||''}</td></tr>`).join('');
-    document.querySelector('#note').textContent='The weight error uses kept estimates with a matched scale reading.';
+    document.querySelector('#summary').innerHTML=`<tr><th>Estimates kept</th><th>Precision</th><th>Weight MAE</th></tr>
+      <tr><td>${x.accepted}</td><td>${x.precision==null?'—':(100*x.precision).toFixed(1)+'%'} (${x.correct} / ${x.accepted} kept)</td>
+      <td>${x.mae==null?'—':x.mae.toFixed(2)+' g'} (n = ${x.weightN})</td></tr>`;
+    document.querySelector('#records').innerHTML='<tr><th>Photo</th><th>Estimate ID</th><th>Status</th><th>Weight (g)</th><th>Why withheld?</th></tr>'+
+      x.rows.map(r=>`<tr><td title="${escapeHtml(r.image)}">${photoNumber.get(r.image)}</td><td>${escapeHtml(r.id)}</td>
+      <td>${r.status==='accepted'?'Kept':'Withheld'}</td><td>${r.value==null?'—':r.value.toFixed(1)}</td>
+      <td title="${escapeHtml(r.reasons)}">${escapeHtml(r.reasons.replaceAll('_',' ').replaceAll('|',' · '))}</td></tr>`).join('');
+    document.querySelector('#note').textContent='Precision counts kept estimates matched to the right fish and species. Mean absolute error uses all kept estimates with a matched scale reading, including wrong species.';
   }
   sel.addEventListener('change',()=>render(sel.value));
   render(sel.value);
-  status.textContent='ready'; status.className='badge ok';
+  status.textContent=cache.samples.length+' photos · all species'; status.className='badge ok';
   window.__fishledgerReplay={results,cache,config:cfg};
 })().catch(e=>{document.querySelector('#status').textContent='error: '+e.message;document.querySelector('#status').className='badge warn';});
 </script>

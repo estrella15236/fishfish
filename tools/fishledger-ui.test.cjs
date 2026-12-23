@@ -611,16 +611,48 @@ async function setFilters(page, f) {
     await page.click('[data-weight-chart="scatter"]');
     await page.waitForFunction(() => window.__fishledger.state.scenes.fdwe.gallery?.length &&
       !!document.querySelector("#fdwePlot"));
-    const speciesSelect = page.locator("#fdweSpecies");
-    const speciesNames = await speciesSelect.locator("option").evaluateAll(options => options.map(option => option.value).filter(Boolean));
-    await speciesSelect.selectOption(speciesNames[0]);
-    const speciesFilter = await page.evaluate(() => {
+    const speciesToggle = page.getByRole("button", { name: "Whiting only" });
+    await speciesToggle.press("Enter");
+    const firstWhiting = "2021_09_30_den_helder_462_rgb.png";
+    const secondWhiting = "2021_09_30_den_helder_464_rgb.png";
+    await waitFdwe(page, firstWhiting);
+    const inspectSpecies = () => page.evaluate(() => {
       const scene = window.__fishledger.state.scenes.fdwe;
-      const ids = [...document.querySelectorAll('#fdwePlot [data-chart-action="weight"]')].map(point => point.dataset.chartId);
-      return { count: ids.length, allMatch: ids.every(id => scene.candidateRows.get(id).row.meta.trueSpecies === scene.species) };
+      const marks = [...document.querySelectorAll('#chartSurface [data-chart-action="weight"]')]
+        .map(point => scene.candidateRows.get(point.dataset.chartId));
+      return {
+        count: marks.length, photos: [...new Set(marks.map(mark => mark.imageId))],
+        allMatch: marks.every(mark => mark.row.meta.trueSpecies === "whiting" && mark.row.meta.species === "whiting"),
+        selected: scene.candidateRows.get(scene.selected)?.row.meta,
+        summary: document.querySelector("#chartSummary").textContent,
+        verify: document.querySelector("#verifyBody .resultName").textContent
+      };
     });
-    check("FDWE_species_filter_direct", "the visible species selector filters the chart", speciesFilter, speciesFilter.count > 0 && speciesFilter.allMatch);
-    await speciesSelect.selectOption("");
+    const acrossWhiting = await inspectSpecies();
+    check("FDWE_species_filter_direct", "Whiting shows three pairs across two photos and opens Photo 10 with matched whiting selected", acrossWhiting,
+      acrossWhiting.count === 3 && acrossWhiting.photos.join() === [firstWhiting, secondWhiting].join() && acrossWhiting.allMatch &&
+      acrossWhiting.selected?.trueSpecies === "whiting" && acrossWhiting.selected?.species === "whiting" &&
+      acrossWhiting.summary.includes("2 of 12 photos") && /Photo 10.*whiting/.test(acrossWhiting.verify));
+    await page.click('[data-weight-chart="paired"]');
+    const photoTen = await inspectSpecies();
+    await page.selectOption("#fdweSample", secondWhiting);
+    await waitFdwe(page, secondWhiting);
+    const photoEleven = await inspectSpecies();
+    const sourceJson = JSON.parse(fs.readFileSync(await download(page, "#fdweExportJson"), "utf8"));
+    check("FDWE_whiting_photo_scope", "Photo 10 shows two pairs, Photo 11 shows one, and exports keep all selected-photo records", {
+      photoTen: photoTen.summary, photoEleven: photoEleven.summary, records: sourceJson.records.length
+    }, photoTen.count === 2 && photoTen.allMatch && photoEleven.count === 1 && photoEleven.allMatch &&
+      /Photo 11.*whiting/.test(photoEleven.verify) && sourceJson.records.length > photoEleven.count &&
+      sourceJson.records.some(record => record.observation_id === "pred:2021_09_30_den_helder_464_rgb:0"));
+    const defaultPhoto = "2021_02_25_den_helder_1148_rgb.png";
+    await page.selectOption("#fdweSample", defaultPhoto);
+    await waitFdwe(page, defaultPhoto);
+    const clearedSpecies = await inspectSpecies();
+    check("FDWE_whiting_clear_on_other_photo", "choosing a photo without comparable whiting restores all species", clearedSpecies,
+      clearedSpecies.count === 2 && clearedSpecies.summary.includes("All species") &&
+      await speciesToggle.getAttribute("aria-pressed") === "false" &&
+      /Photo 1 has no matched whiting/.test(await page.locator("#fdweSpeciesNotice").innerText()));
+    await page.click('[data-weight-chart="scatter"]');
     const plotArea = page.locator("#fdwePlot .scatterHitArea");
     const plotMarks = page.locator('#fdwePlot [data-chart-action="weight"]');
     const originalCount = await plotMarks.count();
@@ -739,9 +771,10 @@ async function setFilters(page, f) {
       await dot.press("Enter");
       testFocus.push(await dot.evaluate(el => el === document.activeElement && el.dataset.chartId === window.__fishledger.state.scenes.fdwe.policy));
     }
-    const testResults = await page.locator("#fdweEvalCard").innerText();
+    const testResults = (await page.locator("#fdweTestHeading").innerText()) + "\n" + await page.locator("#fdweEvalCard").innerText();
     check("FDWE_visible_test_dots", "all four dots are keyboard-operable and Species + edge shows the original results", { testIds, testFocus, testResults },
-      testIds.length === 4 && testFocus.every(Boolean) && /197 marked fish/.test(testResults) && testResults.includes("94.9%"));
+      testIds.length === 4 && testFocus.every(Boolean) && ["197 annotated fish", "94.9%", "37 / 39 kept estimates",
+        "18.8%", "37 / 197 annotated fish", "24.30 g", "n = 37 correct matches", "Basic checks 38.56 g"].every(text => testResults.includes(text)));
     const detectionScore = page.locator("#fdweCustomDetection");
     const speciesScore = page.locator("#fdweCustomSpecies");
     const customEdge = page.getByLabel("Exclude fish near the image edge");
@@ -766,8 +799,8 @@ async function setFilters(page, f) {
       Math.abs(Number(stepped[1]) - strict.minSpeciesProb + 0.01) < 1e-12 &&
       Math.abs(Number(keyboardStepped[0]) - Number(stepped[0]) - 0.01) < 1e-12 &&
       Math.abs(Number(keyboardStepped[1]) - Number(stepped[1]) + 0.01) < 1e-12 &&
-      await page.locator("#fdweCustomDetectionHint").innerText() === "Require a more certain fish detection." &&
-      await page.locator("#fdweCustomSpeciesHint").innerText() === "Require a more certain species identification.");
+      await page.locator("#fdweCustomDetectionHint").innerText() === "Confidence that a fish is present." &&
+      await page.locator("#fdweCustomSpeciesHint").innerText() === "Confidence in the species label.");
     await detectionScore.fill("");
     const invalidScore = await practiceResult.innerText();
     const clearedPracticePlot = await practicePlot.locator("svg").count() === 0;
@@ -785,9 +818,9 @@ async function setFilters(page, f) {
     const noKeptResult = await page.locator("#fdweCustomResult").innerText();
     const noKeptLegend = await page.locator("#fdweCustomPlot").innerText();
     await page.click("#fdweCustomReset");
-    check("FDWE_visible_practice_zero", "practice results use 424 marked fish and describe an absent custom dot", { noKeptResult, noKeptLegend },
-      /No estimates passed for the 424 marked fish/.test(noKeptResult) && !noKeptLegend.includes("filled dot") &&
-      (await page.locator("#fdweCustomPlot").innerText()).includes("land on the same point"));
+    check("FDWE_visible_practice_zero", "zero accepted estimates still show recall against 424 annotations, with no custom point", { noKeptResult, noKeptLegend },
+      ["No estimates passed.", "0.0%", "0 / 424 annotated fish", "n = 0 correct matches"].every(text => noKeptResult.includes(text)) &&
+      !noKeptLegend.includes("Filled dot") && (await page.locator("#fdweCustomPlot").innerText()).includes("Same point"));
     const checkedAfterReset = await customEdge.isChecked() && await customBlur.isChecked();
     await customEdge.uncheck();
     const noEdge = await practiceResult.innerText();
@@ -804,8 +837,8 @@ async function setFilters(page, f) {
     const fallbackBlur = await practiceResult.innerText();
     check("FDWE_practice_quality_checkboxes", "checkboxes reuse preset cutoffs, retain custom checks on policy switch, and reset explicitly",
       { checkedAfterReset, noEdge, noBlur, retained, fallbackEdge, fallbackBlur },
-      checkedAfterReset && noEdge.startsWith("152 estimates passed.") && noBlur.startsWith("98 estimates passed.") &&
-      noBlur === retained && fallbackEdge.startsWith("247 estimates passed.") && fallbackBlur.startsWith("240 estimates passed."));
+      checkedAfterReset && noEdge.includes(" / 152 kept estimates") && noBlur.includes(" / 98 kept estimates") &&
+      noBlur === retained && fallbackEdge.includes(" / 247 kept estimates") && fallbackBlur.includes(" / 240 kept estimates"));
 
     section("Media layout and count range");
     for (const width of [1600, 750, 390, 320]) {
@@ -850,6 +883,15 @@ async function setFilters(page, f) {
           (tab !== "fishvis" || measurementLayout) && (tab !== "fdwe" || estimateLayout));
       }
     }
+    await openTab(page, "fdwe");
+    const gateAxes = await page.locator("#fdweChecks .gatePlot").evaluateAll(plots => plots.map(plot => {
+      const outer = plot.getBoundingClientRect();
+      return [...plot.querySelectorAll("text")].every(text => {
+        const bounds = text.getBoundingClientRect();
+        return bounds.left >= outer.left && bounds.right <= outer.right && bounds.top >= outer.top && bounds.bottom <= outer.bottom;
+      });
+    }));
+    check("FDWE_metrics_at_320", "test and practice plot labels fit their charts at 320 px", gateAxes, gateAxes.length === 2 && gateAxes.every(Boolean));
     await page.setViewportSize({ width: 1600, height: 844 });
     await openTab(page, "fishvis");
     await page.click("#resetTask");
@@ -978,6 +1020,11 @@ async function setFilters(page, f) {
       equalBins.length === 1 && equalBins[0].frames === 1 && equalBins[0].mean === 14 && !equalBins[0].whisker &&
       await page.locator('#countPlot [data-chart-id="4"]').getAttribute("aria-pressed") === "true");
 
+    await page.getByRole("button", { name: "Audit unique count" }).click();
+    const uniqueAudit = await page.locator("#ledgerDrawerBody").innerText();
+    check("Count_unique_audit_unavailable", "the unique-count audit explains why no count was calculated", uniqueAudit,
+      /Unavailable/.test(uniqueAudit) && /No unique count was calculated/.test(uniqueAudit) &&
+      /identities could not be confirmed/.test(uniqueAudit));
     const touchContext = await browser.newContext({ viewport: { width: 390, height: 850 }, isMobile: true, hasTouch: true });
     try {
       const touchPage = await touchContext.newPage();

@@ -44,7 +44,7 @@ function makeElement(id) {
     replaceChildren() { this.innerHTML = ''; },
     contains() { return false; },
     setAttribute() {},
-    querySelector() { return null; },
+    querySelector(selector) { return selector === ".fishResultPlot" ? {scrollTop:0} : null; }, querySelectorAll() { return []; },
     getBoundingClientRect() { return { left: 0, top: 0, width: 1000, height: 600 }; },
     getContext() { return (this._ctx ||= makeCtx()); },
     pause() {}, play() { return Promise.resolve(); }, load() {}, removeAttribute() {},
@@ -131,7 +131,7 @@ function harness({ classifierLoaded = true, ensureClassifierResult = true, detFa
     h.S.kind = 'image'; h.S.dets = [d]; h.S.selected = 0; h.S.scale = { mmPerPx: 2 };
     const w = h.weightFor(d); h.recomputeSummary(); h.renderSelected(); h.renderSummary();
     assert.equal(w, null, 'blocked detection must not have a weight');
-    assert.equal(h.get('#uw-entity-badge').textContent, 'BLOCKED');
+    assert.equal(h.get('#uw-entity-badge').textContent, 'Measurement blocked');
     assert.equal(h.S.summary.weighed, 0);
     assert.equal(h.S.summary.complete, null);
     cases.push({ id: 'B03_blocked_measurement_has_no_weight', pass: true, observed: { weight: w, badge: h.get('#uw-entity-badge').textContent, summary: h.S.summary } });
@@ -160,7 +160,7 @@ function harness({ classifierLoaded = true, ensureClassifierResult = true, detFa
     h.S.kind = 'image'; h.S.dets = [d]; h.S.selected = 0; h.S.scale = { mmPerPx: 2, source: 'manual' };
     h.recomputeSummary(); const before = h.S.summary.subtotal;
     h.get('#uw-scale-mode').value = 'none';
-    const p = h.dispatch('#uw-scale-mode', 'change');
+    const p = h.dispatch('#uw-clear-distance', 'click');
     await Promise.resolve(p); await new Promise(r => setTimeout(r, 0));
     const after = h.weightFor(d);
     assert.equal(h.S.scale, null);
@@ -200,7 +200,7 @@ function harness({ classifierLoaded = true, ensureClassifierResult = true, detFa
     assert.equal(h.S.dets[h.S.selected], h.S.entities[0].best.box);
     cases.push({ id: 'B07_seek_restores_matching_frame', pass: true, observed: { videoTime: h.video.currentTime, displayTime: h.S.currentFrameTime, detTimes: h.S.dets.map(d => d._t) } });
   }
-  // Direct fixed-camera model: grams and experimental status (not silently complete)
+  // General uploads cannot inherit the global fixed-camera regression. B09 verifies grams on a validated profile.
   {
     const h = harness();
     h.context.FISHFISH_DIRECT_WEIGHT = { modelVersion: 'test-direct', domain: 'test', offset: 0, b1: 0, b2: 0, sigmaRes: 0.2,
@@ -208,9 +208,9 @@ function harness({ classifierLoaded = true, ensureClassifierResult = true, detFa
     const d = fish(); d._m = { lenPx: 100, lenMm: null }; d._sp = { name: 'Trachurus trachurus', prob: 0.9, accepted: true, top: [] };
     h.S.kind = 'image'; h.S.dets = [d]; h.S.selected = 0;
     const w = h.weightFor(d);
-    assert(w && Math.abs(w.W - 1000) < 1e-6, 'direct model must convert log(kg) to grams');
-    assert.equal(w.status, 'experimental', 'direct model on a general upload is experimental');
-    cases.push({ id: 'direct_weight_grams_and_experimental', pass: true, observed: w });
+    assert.equal(w, null, 'a general upload has no matching direct-weight profile');
+    assert.equal(h.exportPayload().entities[0].measurement.weightG, null);
+    cases.push({ id: 'general_upload_ignores_fixed_camera_weight', pass: true, observed: w });
   }
   // Species acceptance is independent of LWR availability
   {
@@ -323,7 +323,7 @@ function harness({ classifierLoaded = true, ensureClassifierResult = true, detFa
     assert.equal(out.summary.acceptedSpecies, 1);
     assert.match(status, /accepted 1 of 1/, 'status bar must count the accepted FishVIS entity');
     assert.equal(expEnt.speciesDecision.source, 'fishvis_head', 'export must preserve the FishVIS source');
-    assert.match(detail, /Gadus morhua.*Accepted model suggestion/, 'detail panel must show the accepted FishVIS species');
+    assert.match(detail, /Gadus morhua.*Model suggestion passed checks/, 'detail panel must show the accepted FishVIS species');
     cases.push({ id: 'P1A_unified_species_decision_fishvis_wins', pass: true, observed: { status, source: sp.decision.source, exportAccepted: expEnt.speciesDecision.accepted } });
   }
   // ---------------------------------------------------------------------

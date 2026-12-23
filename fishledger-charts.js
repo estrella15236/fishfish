@@ -11,13 +11,14 @@
   const title = value => `<title>${esc(value)}</title>`;
   // The rotated title needs room for the larger text used on phones.
   const svg = (id, label, inner) => `<svg id="${id}" viewBox="-12 0 ${W + 12} ${H + 4}" aria-label="${esc(label)}">${inner}</svg>`;
-  function axes(x, y, xTicks, yTicks, xLabel, yLabel, right = R, bottom = B, height = H) {
-    return yTicks.map(v => line(L, y(v), right, y(v), 'class="chartGrid"') +
-      text(L - 7, y(v) + 4, v, 'text-anchor="end"')).join("") +
-      xTicks.map(v => text(x(v), bottom + 16, v, 'text-anchor="middle"')).join("") +
-      line(L, bottom, right, bottom, 'class="chartGrid"') +
-      text((L + right) / 2, height - 5, xLabel, 'text-anchor="middle"') +
+  function axes(x, y, xTicks, yTicks, xLabel, yLabel, right = R, bottom = B, height = H, horizontalTitle = false) {
+    const yTitle = horizontalTitle ? text(L + 3, 28, yLabel) :
       text(13, (bottom + T) / 2, yLabel, `text-anchor="middle" transform="rotate(-90 13 ${(bottom + T) / 2})"`);
+    return yTicks.map(v => line(L, y(v), right, y(v), 'class="chartGrid"') +
+      text(L - (horizontalTitle ? 9 : 7), y(v) + 4, v, 'text-anchor="end"')).join("") +
+      xTicks.map(v => text(x(v), bottom + (horizontalTitle ? 25 : 16), v, 'text-anchor="middle"')).join("") +
+      line(L, bottom, right, bottom, 'class="chartGrid"') +
+      text((L + right) / 2, height - (horizontalTitle ? 12 : 5), xLabel, 'text-anchor="middle"') + yTitle;
   }
   function pointAttrs(action, id, label) {
     return `class="chartPoint" data-chart-action="${action}" data-chart-id="${esc(id)}" role="button" tabindex="0" aria-label="${esc(label)}"`;
@@ -345,21 +346,28 @@
       <span><i class="chartMeasured" aria-hidden="true">↕</i>Window minimum and maximum</span>
       ${track == null ? "" : `<span><i class="chartWarning" aria-hidden="true">●</i>Track #${track} recorded</span><span>○ Track not recorded</span>`}`;
   }
+  function uploadTimeTicks(duration) {
+    const target = duration / 6;
+    const magnitude = 10 ** Math.floor(Math.log10(target));
+    const step = [1, 2, 5, 10].find(factor => factor >= target / magnitude) * magnitude;
+    const last = Math.floor(duration / step + Number.EPSILON * 8);
+    return Array.from({ length: last + 1 }, (_, i) => Number((i * step).toPrecision(10)));
+  }
   function countScatter(frames, frame, start, end, track, { upload = false, duration, windows }) {
-    const bottom = upload ? 139 : B, height = upload ? 178 : H;
+    const top = upload ? 38 : T, bottom = upload ? 175 : B, height = upload ? 248 : H;
     const largest = Math.max(...frames.map(f => f.count));
-    const step = Math.max(1, Math.ceil(largest / 25)) * 5;
+    const step = Math.max(1, Math.ceil(largest / (upload ? 20 : 25))) * 5;
     const max = Math.max(step, Math.ceil(largest / step) * step);
-    const x = scale(upload ? 0 : -0.5, duration, L, R), y = scale(0, max, bottom, T);
+    const x = scale(upload ? 0 : -0.5, duration, L, R), y = scale(0, max, bottom, top);
     const yTicks = Array.from({ length: max / step + 1 }, (_, i) => i * step);
-    const xTicks = upload ? Array.from({ length: 5 }, (_, i) => +((duration * i / 4).toPrecision(4)))
+    const xTicks = upload ? uploadTimeTicks(duration)
       : frames.filter((_, i) => i % 2 === 0).map(f => f.demoTimeS);
     const windowStart = x(frames[start].demoTimeS - .5), windowEnd = x(frames[end].demoTimeS + .5);
     const band = upload ? "" : `<rect data-count-window x="${windowStart}" y="${T}" width="${windowEnd - windowStart}" height="${bottom - T}" fill="var(--accent-light)"/>`;
-    const raw = axes(x, y, xTicks, yTicks, "Time in clip (s)", "Detections", R, bottom, height);
+    const raw = axes(x, y, xTicks, yTicks, "Time in clip (s)", "Detections", R, bottom, height, upload);
     const summaries = countWindowMarks(frames.slice(start, end + 1), duration, windows, x, y);
     const current = x(frames[frame].demoTimeS);
-    const cursor = line(current, T, current, bottom, `class="chartReference"${upload ? ` data-count-playhead="${R}"` : ""}`);
+    const cursor = line(current, top, current, bottom, `class="chartReference"${upload ? ` data-count-playhead="${R}"` : ""}`);
     const trackPresence = track == null ? null : frames.map(f => f.trackIds.includes(track));
     const trackY = H + 9;
     const points = frames.map((f, i) => {
@@ -380,7 +388,7 @@
     }).join("");
     const stripLine = trackPresence ? line(L, trackY, R, trackY, 'class="chartGrid"') : "";
     const label = `Sampled detections by time, with window means and observed ranges.${trackPresence ? ` The lower row shows presence of track ${track}.` : ""}`;
-    return `<svg id="countPlot" viewBox="0 0 ${W} ${trackPresence ? height + 21 : height}" aria-label="${esc(label)}"
+    return `<svg id="countPlot" viewBox="0 0 ${upload ? W + 20 : W} ${trackPresence ? height + 21 : height}" aria-label="${esc(label)}"
       aria-describedby="${upload ? "uw-tl-help" : "countPlotHint"}"${upload ? ` data-count-duration="${duration}" data-count-nearest="${frame}" data-count-pressed="${frame}"` : ""}>${band + raw + cursor + summaries + stripLine + points}</svg>`;
   }
 
@@ -412,16 +420,16 @@
     const x = scale(0, 1, 39, 226), y = scale(0, 1, 100, 28);
     const grid = [0, 0.5, 1].map(value =>
       line(x(0), y(value), x(1), y(value), 'class="chartGrid"') +
-      text(x(0) - 3, y(value) + 3, Math.round(value * 100) + "%", 'text-anchor="end"') +
+      text(x(0) - 3, y(value) + (value ? 3 : 0), Math.round(value * 100) + "%", 'text-anchor="end"') +
       text(x(value), 118, Math.round(value * 100) + "%", 'text-anchor="middle"')).join("");
     const dots = rows.filter(row => row.x != null && row.y != null).map(row => {
       const px = x(row.x), py = y(row.y);
-      const label = `${row.label}. ${number(100 * row.x, 1)}% of marked fish were matched, identified correctly and kept. ${number(100 * row.y, 1)}% of kept estimates were matched and identified correctly.`;
+      const label = `${row.label}. Recall ${number(100 * row.x, 1)}% of annotated fish. Precision ${number(100 * row.y, 1)}% of kept estimates. Both count correct matches.`;
       const id = row.action == null ? "" : pointAttrs("policy", row.action, label);
       return `<circle ${id} cx="${px}" cy="${py}" r="${row.id === selected ? 5 : 4}" fill="${row.id === selected ? "var(--accent)" : "var(--card)"}" stroke="var(--accent)" stroke-width="2">${title(label)}</circle>`;
     }).join("");
-    return `<svg class="gatePlot" viewBox="0 0 246 143" aria-label="Correct matches among kept estimates versus coverage of marked fish">
-      ${grid}${text(x(0) + 4, 17, "Correct matches")}${text(x(0.5), 137, "Fish covered", 'text-anchor="middle"')}${dots}</svg>`;
+    return `<svg class="gatePlot" viewBox="0 0 246 143" aria-label="Precision versus end-to-end recall">
+      ${grid}${text(x(0) + 4, 17, "Precision")}${text(x(0.5), 137, "Recall", 'text-anchor="middle"')}${dots}</svg>`;
   }
-  window.FishLedgerCharts = { weightPairs, weightScatterLegend, mountWeightScatter, lengthWeight, countScatter, countScatterLegend, syncCountScatter, qualityTradeoff };
+  window.FishLedgerCharts = { weightPairs, weightScatterLegend, mountWeightScatter, lengthWeight, countScatter, countScatterLegend, syncCountScatter, qualityTradeoff, uploadTimeTicks };
 })();

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "fishledger-ui-acceptance-v2",
-  "target": "http://127.0.0.1:8211/fishfish/",
+  "target": "http://127.0.0.1:8224/fishfish/",
   "checks": [
     {
       "id": "01 撤销 · scale off",
@@ -859,8 +859,8 @@
     },
     {
       "id": "09_snapshot_stable",
-      "expected": "ledger-f6aa33cc",
-      "actual": "ledger-f6aa33cc",
+      "expected": "ledger-c7b1360d",
+      "actual": "ledger-c7b1360d",
       "pass": true
     },
     {
@@ -1070,7 +1070,7 @@
     {
       "id": "FDWE_target_and_observed_coverage",
       "expected": "95% target with observed coverage for accepted pairs",
-      "actual": "Photo 1 · Fish #4\nScale reading\nUnavailable\nEstimated weight\n28.0 g\nEstimate minus scale reading\nUnavailable\nPrediction interval\n16.6–47.5 g\n\nThis candidate has no one-to-one weight reference.\n\nObserved coverage · current image\n2/2\nWhy?\n\n100.0% observed in the displayed pairs.\n\nAccepted matched estimates\n2/2\nIntervals within ±50 g\n0/2\nHow was it calculated?\n\nThis candidate has no one-to-one weight reference.\n\nThe model estimates weight from the fish in the photo. We compare that estimate with the scale reading.\n\nError\n=\n|\nln\n(\n𝐸\n𝑆\n)\n|\nRange\n=\n𝐸\n×\n[\n𝑒\n−\n𝑞\n,\n𝑒\n𝑞\n]\n\nE is the estimate and S is the scale reading. The cutoff q = 0.527 sets the width of the range.\n\nThe same fish helped train the model and set these ranges. Coverage on new fish may differ. Observed coverage applies to the displayed pairs.\n\nDetector score\n✓ 0.251 / ≥ 0.250\nFish species score\n✓ 1.000 / ≥ 0.800\nMargin to nearest edge\n✓ 238.8 / ≥ 0.0\nWhole-image sharpness\n✓ 230.7 / ≥ 0.0\nWhat changed?\n\nTarget coverage changed from 90.0% to 95.0%. This changes the width of the estimated ranges. 10 of 20 comparable fish across all photos changed status.\n\nWhat if?\nAudit record",
+      "actual": "Photo 1 · Unmatched P4 · grey gurnard (predicted)\nScale reading\nUnavailable\nEstimated weight\n28.0 g\nEstimate minus scale reading\nUnavailable\nPrediction interval\n16.6–47.5 g\n\nThis estimate has no paired scale reading.\n\nObserved interval coverage · All species · Photo 1\n2/2\nWhy?\n\n100.0% observed in the displayed pairs.\n\nDisplayed estimates kept\n2/2\nIntervals within ±50 g\n0/2\nHow was it calculated?\nError\n=\n|\nln\n(\n𝐸\n𝑆\n)\n|\nRange\n=\n𝐸\n×\n[\n𝑒\n−\n𝑞\n,\n𝑒\n𝑞\n]\n\nE = estimate · S = scale reading · q = 0.527 (interval cutoff)\n\nPractice photos helped train the model and set these intervals. Coverage on new fish may differ. Observed coverage applies to the displayed pairs.\n\nDetector score\n✓ 0.251 / ≥ 0.250\nFish species score\n✓ 1.000 / ≥ 0.800\nMargin to nearest edge\n✓ 238.8 / ≥ 0.0\nWhole-image sharpness\n✓ 230.7 / ≥ 0.0\nWhat changed?\n\nTarget coverage changed from 90.0% to 95.0%. This changes the width of the estimated ranges. 10 of 20 comparable fish across all photos changed status.\n\nWhat if?\nAudit record",
       "pass": true
     },
     {
@@ -1084,10 +1084,82 @@
     },
     {
       "id": "FDWE_species_filter_direct",
-      "expected": "the visible species selector filters the chart",
+      "expected": "Whiting shows three pairs across two photos and opens Photo 10 with matched whiting selected",
       "actual": {
-        "count": 1,
-        "allMatch": true
+        "count": 3,
+        "photos": [
+          "2021_09_30_den_helder_462_rgb.png",
+          "2021_09_30_den_helder_464_rgb.png"
+        ],
+        "allMatch": true,
+        "selected": {
+          "img": "2021_09_30_den_helder_462_rgb.png",
+          "predIndex": 1,
+          "species": "whiting",
+          "matched": true,
+          "iou": 0.9120493079633964,
+          "trueSpecies": "whiting",
+          "trueW": 180,
+          "occlusion": "00_00",
+          "box": [
+            593.8125,
+            625,
+            729.1875,
+            1155
+          ],
+          "duplicatePrediction": false,
+          "intervalG": [
+            70.88001081662478,
+            167.30278873831426
+          ]
+        },
+        "summary": "Whiting · 3 matched pairs · 2 of 12 photos",
+        "verify": "Photo 10 · Fish #3 · whiting"
+      },
+      "pass": true
+    },
+    {
+      "id": "FDWE_whiting_photo_scope",
+      "expected": "Photo 10 shows two pairs, Photo 11 shows one, and exports keep all selected-photo records",
+      "actual": {
+        "photoTen": "Whiting · 2 matched pairs · Photo 10",
+        "photoEleven": "Whiting · 1 matched pair · Photo 11",
+        "records": 8
+      },
+      "pass": true
+    },
+    {
+      "id": "FDWE_whiting_clear_on_other_photo",
+      "expected": "choosing a photo without comparable whiting restores all species",
+      "actual": {
+        "count": 2,
+        "photos": [
+          "2021_02_25_den_helder_1148_rgb.png"
+        ],
+        "allMatch": false,
+        "selected": {
+          "img": "2021_02_25_den_helder_1148_rgb.png",
+          "predIndex": 0,
+          "species": "plaice",
+          "matched": true,
+          "iou": 0.9634757870979095,
+          "trueSpecies": "plaice",
+          "trueW": 136,
+          "occlusion": "00_00",
+          "box": [
+            397.75,
+            610.375,
+            898.25,
+            841.625
+          ],
+          "duplicatePrediction": false,
+          "intervalG": [
+            61.11823448248787,
+            144.26142086993175
+          ]
+        },
+        "summary": "All species · 2 matched pairs · Photo 1",
+        "verify": "Photo 1 · Fish #4 · plaice"
       },
       "pass": true
     },
@@ -1096,7 +1168,7 @@
       "expected": "20 pairs from 12 images with a named rejection marker",
       "actual": {
         "originalCount": 20,
-        "originalSummary": "20 fish with a scale reading · 12 photos",
+        "originalSummary": "All species · 20 matched pairs · 12 of 12 photos",
         "rejectedLabel": "Photo 1 · plaice, 136.0 g weighed, 93.9 g estimated, Estimate withheld"
       },
       "pass": true
@@ -1291,7 +1363,7 @@
           true,
           true
         ],
-        "testResults": "0%\n0%\n50%\n50%\n100%\n100%\nCorrect matches\nFish covered\nOf estimates kept, share with the right fish and species\n94.9%\nOf 197 marked fish, share matched and identified correctly with an estimate kept\n18.8%\nAverage absolute weight error for those fish\n38.56 → 24.30 g\nStarting estimate error · 38.56 g\nSpecies + edge"
+        "testResults": "Test results · 197 annotated fish\n0%\n0%\n50%\n50%\n100%\n100%\nPrecision\nRecall\nPrecision\n94.9%\n37 / 39 kept estimates\nRecall\n18.8%\n37 / 197 annotated fish\nWeight MAE\n24.30 g\nn = 37 correct matches\nBasic checks 38.56 g\n\nA correct match is kept and linked one-to-one to an annotated fish of the right species. MAE is mean absolute error."
       },
       "pass": true
     },
@@ -1327,10 +1399,10 @@
     },
     {
       "id": "FDWE_visible_practice_zero",
-      "expected": "practice results use 424 marked fish and describe an absent custom dot",
+      "expected": "zero accepted estimates still show recall against 424 annotations, with no custom point",
       "actual": {
-        "noKeptResult": "No estimates passed for the 424 marked fish in the practice photos. The share of kept estimates and weight error are unavailable.",
-        "noKeptLegend": "0%\n0%\n50%\n50%\n100%\n100%\nCorrect matches\nFish covered\n\nThe open dot shows Species + edge. Both use the same practice photos."
+        "noKeptResult": "No estimates passed.\n\nPrecision\n—\n0 kept estimates\nRecall\n0.0%\n0 / 424 annotated fish\nWeight MAE\n—\nn = 0 correct matches\n\nA correct match is kept and linked one-to-one to an annotated fish of the right species. MAE is mean absolute error.",
+        "noKeptLegend": "0%\n0%\n50%\n50%\n100%\n100%\nPrecision\nRecall\n\nOpen dot · Species + edge"
       },
       "pass": true
     },
@@ -1339,11 +1411,11 @@
       "expected": "checkboxes reuse preset cutoffs, retain custom checks on policy switch, and reset explicitly",
       "actual": {
         "checkedAfterReset": true,
-        "noEdge": "152 estimates passed. Of 424 marked fish, 142 were matched, identified correctly and passed the checks (33.5%). They made up 93.4% of the estimates that passed. Their average absolute weight error was 29.8 g.",
-        "noBlur": "98 estimates passed. Of 424 marked fish, 93 were matched, identified correctly and passed the checks (21.9%). They made up 94.9% of the estimates that passed. Their average absolute weight error was 27.1 g.",
-        "retained": "98 estimates passed. Of 424 marked fish, 93 were matched, identified correctly and passed the checks (21.9%). They made up 94.9% of the estimates that passed. Their average absolute weight error was 27.1 g.",
-        "fallbackEdge": "247 estimates passed. Of 424 marked fish, 216 were matched, identified correctly and passed the checks (50.9%). They made up 87.4% of the estimates that passed. Their average absolute weight error was 33.4 g.",
-        "fallbackBlur": "240 estimates passed. Of 424 marked fish, 212 were matched, identified correctly and passed the checks (50.0%). They made up 88.3% of the estimates that passed. Their average absolute weight error was 31.1 g."
+        "noEdge": "Precision\n93.4%\n142 / 152 kept estimates\nRecall\n33.5%\n142 / 424 annotated fish\nWeight MAE\n29.80 g\nn = 142 correct matches\n\nA correct match is kept and linked one-to-one to an annotated fish of the right species. MAE is mean absolute error.",
+        "noBlur": "Precision\n94.9%\n93 / 98 kept estimates\nRecall\n21.9%\n93 / 424 annotated fish\nWeight MAE\n27.08 g\nn = 93 correct matches\n\nA correct match is kept and linked one-to-one to an annotated fish of the right species. MAE is mean absolute error.",
+        "retained": "Precision\n94.9%\n93 / 98 kept estimates\nRecall\n21.9%\n93 / 424 annotated fish\nWeight MAE\n27.08 g\nn = 93 correct matches\n\nA correct match is kept and linked one-to-one to an annotated fish of the right species. MAE is mean absolute error.",
+        "fallbackEdge": "Precision\n87.4%\n216 / 247 kept estimates\nRecall\n50.9%\n216 / 424 annotated fish\nWeight MAE\n33.43 g\nn = 216 correct matches\n\nA correct match is kept and linked one-to-one to an annotated fish of the right species. MAE is mean absolute error.",
+        "fallbackBlur": "Precision\n88.3%\n212 / 240 kept estimates\nRecall\n50.0%\n212 / 424 annotated fish\nWeight MAE\n31.13 g\nn = 212 correct matches\n\nA correct match is kept and linked one-to-one to an annotated fish of the right species. MAE is mean absolute error."
       },
       "pass": true
     },
@@ -1360,7 +1432,7 @@
           "x": 374.390625,
           "y": 260.25,
           "width": 820.8125,
-          "height": 1411.734375
+          "height": 1452.078125
         },
         "media": {
           "x": 375.390625,
@@ -1372,19 +1444,19 @@
           "x": 1211.203125,
           "y": 260.25,
           "width": 334.40625,
-          "height": 1411.734375
+          "height": 1452.078125
         },
         "verify": {
           "x": 54.390625,
           "y": 260.25,
           "width": 304,
-          "height": 1411.734375
+          "height": 1452.078125
         },
         "chart": {
           "x": 375.390625,
           "y": 884.15625,
           "width": 818.8125,
-          "height": 471.03125
+          "height": 469.53125
         },
         "chartParent": "observe",
         "outputs": {
@@ -1395,13 +1467,13 @@
         },
         "test": {
           "x": 400.390625,
-          "y": 1381.1875,
+          "y": 1379.6875,
           "width": 768.8125,
           "height": 22.5
         },
         "practice": {
           "x": 1235.203125,
-          "y": 743.46875,
+          "y": 724.625,
           "width": 286.40625,
           "height": 22.5
         },
@@ -1539,7 +1611,7 @@
           "x": 374.390625,
           "y": 260.25,
           "width": 820.8125,
-          "height": 960.71875
+          "height": 941.21875
         },
         "media": {
           "x": 375.390625,
@@ -1551,19 +1623,19 @@
           "x": 1211.203125,
           "y": 260.25,
           "width": 334.40625,
-          "height": 960.71875
+          "height": 941.21875
         },
         "verify": {
           "x": 54.390625,
           "y": 260.25,
           "width": 304,
-          "height": 960.71875
+          "height": 941.21875
         },
         "chart": {
           "x": 375.390625,
           "y": 816.421875,
           "width": 818.8125,
-          "height": 403.546875
+          "height": 384.046875
         },
         "chartParent": "observe",
         "outputs": {
@@ -1618,7 +1690,7 @@
           "x": 25.5,
           "y": 293.609375,
           "width": 699,
-          "height": 1856.640625
+          "height": 2041.671875
         },
         "media": {
           "x": 26.5,
@@ -1628,21 +1700,21 @@
         },
         "explore": {
           "x": 380,
-          "y": 2160.25,
+          "y": 2345.28125,
           "width": 344.5,
-          "height": 1321.140625
+          "height": 1227.140625
         },
         "verify": {
           "x": 25.5,
-          "y": 2160.25,
+          "y": 2345.28125,
           "width": 344.5,
-          "height": 1321.140625
+          "height": 1227.140625
         },
         "chart": {
           "x": 26.5,
           "y": 841.953125,
           "width": 697,
-          "height": 426.3125
+          "height": 424.8125
         },
         "chartParent": "observe",
         "outputs": {
@@ -1653,13 +1725,13 @@
         },
         "test": {
           "x": 51.5,
-          "y": 1294.265625,
+          "y": 1292.765625,
           "width": 647,
           "height": 22.5
         },
         "practice": {
           "x": 51.5,
-          "y": 1566.078125,
+          "y": 1625.265625,
           "width": 647,
           "height": 22.5
         },
@@ -1709,13 +1781,13 @@
           "x": 380,
           "y": 1333.078125,
           "width": 344.5,
-          "height": 813.890625
+          "height": 688.703125
         },
         "verify": {
           "x": 25.5,
           "y": 1333.078125,
           "width": 344.5,
-          "height": 813.890625
+          "height": 688.703125
         },
         "chart": {
           "x": 314.890625,
@@ -1766,22 +1838,22 @@
         "steps": [
           {
             "label": "Frame where this fish was detected",
-            "y": 1615.078125,
+            "y": 1595.578125,
             "fits": true
           },
           {
             "label": "Pixels measured across the fish’s outline",
-            "y": 1615.078125,
+            "y": 1595.578125,
             "fits": true
           },
           {
             "label": "Length in millimetres",
-            "y": 1615.078125,
+            "y": 1595.578125,
             "fits": true
           },
           {
             "label": "Weight estimated from the fish’s length",
-            "y": 1615.078125,
+            "y": 1595.578125,
             "fits": true
           }
         ],
@@ -1797,7 +1869,7 @@
           "x": 25.5,
           "y": 293.609375,
           "width": 699,
-          "height": 915.921875
+          "height": 896.421875
         },
         "media": {
           "x": 26.5,
@@ -1807,21 +1879,21 @@
         },
         "explore": {
           "x": 380,
-          "y": 1219.53125,
+          "y": 1200.03125,
           "width": 344.5,
-          "height": 928.90625
+          "height": 872.375
         },
         "verify": {
           "x": 25.5,
-          "y": 1219.53125,
+          "y": 1200.03125,
           "width": 344.5,
-          "height": 928.90625
+          "height": 872.375
         },
         "chart": {
           "x": 26.5,
           "y": 849.78125,
           "width": 697,
-          "height": 358.75
+          "height": 339.25
         },
         "chartParent": "observe",
         "outputs": {
@@ -1876,7 +1948,7 @@
           "x": 14,
           "y": 297.609375,
           "width": 362,
-          "height": 2073.9375
+          "height": 2149.78125
         },
         "media": {
           "x": 15,
@@ -1886,21 +1958,21 @@
         },
         "explore": {
           "x": 14,
-          "y": 3698.90625,
+          "y": 3661.90625,
           "width": 362,
-          "height": 475.21875
+          "height": 456.375
         },
         "verify": {
           "x": 14,
-          "y": 2381.546875,
+          "y": 2457.390625,
           "width": 362,
-          "height": 1307.359375
+          "height": 1194.515625
         },
         "chart": {
           "x": 15,
           "y": 694.921875,
           "width": 360,
-          "height": 436.09375
+          "height": 434.59375
         },
         "chartParent": "observe",
         "outputs": {
@@ -1911,13 +1983,13 @@
         },
         "test": {
           "x": 40,
-          "y": 1157.015625,
+          "y": 1155.515625,
           "width": 310,
           "height": 22.5
         },
         "practice": {
           "x": 40,
-          "y": 1634.90625,
+          "y": 1622.59375,
           "width": 310,
           "height": 22.5
         },
@@ -1965,7 +2037,7 @@
         },
         "explore": {
           "x": 14,
-          "y": 2390.3125,
+          "y": 2265.125,
           "width": 362,
           "height": 599.09375
         },
@@ -1973,7 +2045,7 @@
           "x": 14,
           "y": 1566.421875,
           "width": 362,
-          "height": 813.890625
+          "height": 688.703125
         },
         "chart": {
           "x": 27,
@@ -2024,22 +2096,22 @@
         "steps": [
           {
             "label": "Frame where this fish was detected",
-            "y": 1848.421875,
+            "y": 1828.921875,
             "fits": true
           },
           {
             "label": "Pixels measured across the fish’s outline",
-            "y": 1848.421875,
+            "y": 1828.921875,
             "fits": true
           },
           {
             "label": "Length in millimetres",
-            "y": 1848.421875,
+            "y": 1828.921875,
             "fits": true
           },
           {
             "label": "Weight estimated from the fish’s length",
-            "y": 1848.421875,
+            "y": 1828.921875,
             "fits": true
           }
         ],
@@ -2055,7 +2127,7 @@
           "x": 14,
           "y": 276.609375,
           "width": 362,
-          "height": 788.5
+          "height": 749.5
         },
         "media": {
           "x": 15,
@@ -2065,21 +2137,21 @@
         },
         "explore": {
           "x": 14,
-          "y": 1709.65625,
+          "y": 1606.96875,
           "width": 362,
-          "height": 910.0625
+          "height": 872.375
         },
         "verify": {
           "x": 14,
-          "y": 1075.109375,
+          "y": 1036.109375,
           "width": 362,
-          "height": 624.546875
+          "height": 560.859375
         },
         "chart": {
           "x": 15,
           "y": 739.296875,
           "width": 360,
-          "height": 324.8125
+          "height": 285.8125
         },
         "chartParent": "observe",
         "outputs": {
@@ -2134,31 +2206,31 @@
           "x": 14,
           "y": 366.21875,
           "width": 292,
-          "height": 2171.40625
+          "height": 2239.90625
         },
         "media": {
           "x": 15,
-          "y": 564.71875,
+          "y": 540.21875,
           "width": 290,
           "height": 185
         },
         "explore": {
           "x": 14,
-          "y": 3975.796875,
+          "y": 3931.453125,
           "width": 292,
-          "height": 494.0625
+          "height": 456.375
         },
         "verify": {
           "x": 14,
-          "y": 2547.625,
+          "y": 2616.125,
           "width": 292,
-          "height": 1418.171875
+          "height": 1305.328125
         },
         "chart": {
           "x": 15,
-          "y": 749.71875,
+          "y": 725.21875,
           "width": 290,
-          "height": 469.40625
+          "height": 487.40625
         },
         "chartParent": "observe",
         "outputs": {
@@ -2169,13 +2241,13 @@
         },
         "test": {
           "x": 40,
-          "y": 1245.125,
+          "y": 1238.625,
           "width": 240,
-          "height": 45
+          "height": 22.5
         },
         "practice": {
           "x": 40,
-          "y": 1743.8125,
+          "y": 1722.84375,
           "width": 240,
           "height": 45
         },
@@ -2223,7 +2295,7 @@
         },
         "explore": {
           "x": 14,
-          "y": 2457.921875,
+          "y": 2352.234375,
           "width": 292,
           "height": 637.4375
         },
@@ -2231,7 +2303,7 @@
           "x": 14,
           "y": 1587.03125,
           "width": 292,
-          "height": 860.890625
+          "height": 755.203125
         },
         "chart": {
           "x": 27,
@@ -2313,7 +2385,7 @@
           "x": 14,
           "y": 328.609375,
           "width": 292,
-          "height": 734.671875
+          "height": 695.671875
         },
         "media": {
           "x": 15,
@@ -2323,21 +2395,21 @@
         },
         "explore": {
           "x": 14,
-          "y": 1766.515625,
+          "y": 1626.140625,
           "width": 292,
-          "height": 928.90625
+          "height": 872.375
         },
         "verify": {
           "x": 14,
-          "y": 1073.28125,
+          "y": 1034.28125,
           "width": 292,
-          "height": 683.234375
+          "height": 581.859375
         },
         "chart": {
           "x": 15,
           "y": 743.703125,
           "width": 290,
-          "height": 318.578125
+          "height": 279.578125
         },
         "chartParent": "observe",
         "outputs": {
@@ -2385,11 +2457,20 @@
       "pass": true
     },
     {
+      "id": "FDWE_metrics_at_320",
+      "expected": "test and practice plot labels fit their charts at 320 px",
+      "actual": [
+        true,
+        true
+      ],
+      "pass": true
+    },
+    {
       "id": "FishVIS_visible_result_explanations",
       "expected": "calculation and scale-change explanations are visible after toggling scale",
       "actual": [
-        "How was it calculated?\nFrame\nPixels\nLength\nWeight\n\nThe formula uses the fish’s length and species to estimate its weight.\n\nW\n=\n0.00661\n×\nTotal length (cm)3.08\n\nThe formula uses length in centimetres and estimates weight in grams. This clip has no recorded weight from a scale.\n\nThe formula comes from FishBase. The shaded band covers lengths recorded for this species in 108 FishVIS observations.\n\nGo to measurement frame\nView saved frame",
-        "Why did it change?\n\nSelected estimate: 270.7 g → Unavailable. Still detected at 199.8 px. Turn the camera scale on to calculate length in millimetres. The weight formula needs that length.\n\n8 became unavailable Detections and pixel lengths remain available."
+        "How was it calculated?\nFrame\nPixels\nLength\nWeight\n\nThe formula uses the fish’s length and species to estimate its weight.\n\nW\n=\n0.00661\n×\nTotal length (cm)3.08\n\nFishBase estimates weight in grams from length in centimetres. The shaded band spans 108 FishVIS length observations for this species. The clip has no scale weights.\n\nGo to measurement frame\nView saved frame",
+        "Why did it change?\n\nSelected estimate: 270.7 g → Unavailable.\n\n8 became unavailable Detections and pixel lengths remain available."
       ],
       "pass": true
     },
@@ -2398,8 +2479,8 @@
       "expected": "ten right arrows withdraw the estimate from 270.7 g and ten left arrows restore it",
       "actual": {
         "plusFive": "5",
-        "withdrawn": "Why did it change?\n\nSelected estimate: 270.7 g → Unavailable. The current length is outside 222–325 mm.\n\n1 became unavailable · 7 changed value",
-        "restored": "Why did it change?\n\nSelected estimate: Unavailable → 270.7 g. Scale, species review and length range support this estimate.\n\n1 restored · 7 changed value"
+        "withdrawn": "Why did it change?\n\nSelected estimate: 270.7 g → Unavailable.\n\n1 became unavailable · 7 changed value",
+        "restored": "Why did it change?\n\nSelected estimate: Unavailable → 270.7 g.\n\n1 restored · 7 changed value"
       },
       "pass": true
     },
@@ -2408,7 +2489,7 @@
       "expected": "one mouse drag compares the final estimate with the drag starting value",
       "actual": {
         "scale": "5.5",
-        "pointerChange": "Why did it change?\n\nSelected estimate: 270.7 g → Unavailable. The current length is outside 222–325 mm.\n\n1 became unavailable · 7 changed value"
+        "pointerChange": "Why did it change?\n\nSelected estimate: 270.7 g → Unavailable.\n\n1 became unavailable · 7 changed value"
       },
       "pass": true
     },
@@ -2608,7 +2689,7 @@
     {
       "id": "Count_even_explanation",
       "expected": "the middle two counts are numbers",
-      "actual": "How were they counted?\n\nEach blue dot counts detections in one frame, sampled once per second. The line and whiskers summarize the selected frames in consecutive 3-second windows.\n\nMedian · 13.5 — The two middle counts are 13 and 14. Their average is 13.5.\n\nRecords list 16 fish in the pool. Each chart point shows how many fish the model found at that moment.\n\nAudit frame record",
+      "actual": "How were they counted?\n\nEach dot counts detections in one frame, sampled once per second. The pool inventory is for the whole clip.\n\nMedian · 13.5 — The two middle counts are 13 and 14. Their average is 13.5.\n\nAudit frame count",
       "pass": true
     },
     {
@@ -2639,6 +2720,12 @@
       "pass": true
     },
     {
+      "id": "Count_unique_audit_unavailable",
+      "expected": "the unique-count audit explains why no count was calculated",
+      "actual": "unique\nUnavailable\n\nNo unique count was calculated. Fish identities could not be confirmed across frames.\n\nView source\nRecords used for this result\nThis result uses no other records.\nTechnical checks and full record",
+      "pass": true
+    },
+    {
       "id": "FishVIS_mobile_scale",
       "expected": "first-screen entry, focused control, visible status, and baseline reset",
       "actual": {
@@ -2650,7 +2737,7 @@
         },
         "feedbackBox": {
           "x": 38,
-          "y": 533.5,
+          "y": 471.3125,
           "width": 314,
           "height": 94.21875
         },
@@ -2937,8 +3024,8 @@
       "pass": true
     }
   ],
-  "passed": 124,
-  "total": 124,
+  "passed": 128,
+  "total": 128,
   "allPassed": true,
   "errors": []
 }

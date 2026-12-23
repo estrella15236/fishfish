@@ -1,7 +1,7 @@
 /* Keep the light near the surface. The controls and data have their own
    backplates so their contrast does not depend on the photograph. */
 body[data-task], body.uploadPage {
-  --shoal: url("./assets/fishledger-shoal.jpg");
+  --shoal: url("./assets/fishledger-pelagic.jpg");
   --sea-line: #45697a;
   --sea-panel: #0f2636;
   min-height: 100vh;
@@ -16,8 +16,8 @@ body[data-task]::before, body.uploadPage::before {
   height: clamp(390px, 35vw, 640px);
   z-index: -1;
   pointer-events: none;
-  background: linear-gradient(90deg, #051b2def, #082135b8 45%, #07213165 81%, #061a2b96),
-              var(--shoal) 52% 42% / cover;
+  background: linear-gradient(90deg, #051b2def, #082135b8 45%, #07213191 81%, #061a2baa),
+              var(--shoal) 52% 46% / cover;
   mask-image: linear-gradient(black 40%, transparent);
 }
 .appGrid, .uploadMain { align-items: stretch; }
@@ -38,6 +38,11 @@ body[data-task]::before, body.uploadPage::before {
 .uploadMain .countCard { border-color: var(--sea-line); }
 .uploadMain .mediaCard, .uploadMain .countCard { border-radius: 7px; }
 .uploadMain .inputPanel { align-content: start; }
+.testVideo { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; margin-top: 6px; }
+.testVideo a { display: inline-flex; align-items: center; min-height: 36px; font-size: .875rem; }
+.testVideo a::before { content: "↓"; margin-right: 6px; font-size: 1.125rem; }
+.testVideo .micro { white-space: nowrap; }
+@media (pointer: coarse) { .testVideo a { min-height: 44px; } }
 .verifyCol .impactCard { margin: 0 12px 12px; }
 body:not([data-task="fdwe"]) .verifyCol .impactCard { display: none; }
 .verifyCol, .controlCol { container-type: inline-size; }
@@ -107,7 +112,7 @@ html:has(.opening[open]) { overflow: hidden; }
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, #01263715, #03172558 46%, #04182c60 68%, #031522d9),
+  background: linear-gradient(180deg, #0126372b, #03172540 46%, #04182c16 68%, #031522c2),
               var(--shoal) center / cover;
   animation: surfaceLight 1.18s 1.44s ease-in-out both;
 }
@@ -161,6 +166,7 @@ html:has(.opening[open]) { overflow: hidden; }
 @keyframes surfaceLight { from { opacity: 0; } to { opacity: 1; } }
 @keyframes enterWorkspace { to { opacity: 0; } }
 @media (max-width: 900px) {
+  .opening::before { background-position: 68% center; }
   body[data-task]::before, body.uploadPage::before {
     background: linear-gradient(90deg, #061c2bef, #071f33c4), var(--shoal) 65% center / cover;
   }

@@ -4,7 +4,7 @@
 
 ## 工作区背景
 
-`assets/fishledger-shoal.jpg` 为 FishLedger 生成的水下鱼群装饰图，仅用于开场与工作区背景。检测、测量与评估均使用各场景注明的原始样本。
+`assets/fishledger-pelagic.jpg` 为 FishLedger 生成的水下鱼群远景，仅用于开场与工作区背景。检测、测量与评估均使用各场景注明的原始样本。
 
 ## 模型
 
@@ -86,6 +86,7 @@
 
 - `fishfish-public-data-evidence.zip`：两段真实视频、FishVIS 80 帧与窗口标注、GRIIDC 表格/TXT、Rockfish 四张 CSV、killifish 预览配对与下载脚本。包内 `SHA256SUMS.json` 可核验。
 - FishVIS：Zenodo 21682300 v1.02，CC BY 4.0；10 s 窗口 2532–2611，80 帧，7 鱼种 + 1 鱿鱼。视频 SHA-256 `975c9382...6656`。
+- [FishVIS v1.02](https://doi.org/10.5281/zenodo.21682300) 上传测试片段（CC BY 4.0）：`assets/demo-videos/fishvis-b02-840-10s.mp4`，run_01 batch_04 第 840–919 帧，转码为 10 秒 MP4。下载仅更换文件名。相机配置按原文件内容匹配，标注不参与浏览器推理。
 - GRIIDC：R6.x804.000:0048，DOI 10.7266/P99AAVCN，CC0；原片 `GOPR0080.MP4` SHA-256 `7e2f883e...56d1`；15 s 样例 SHA-256 `cfba3187...e7da`；参考总重 5473.6 g 来自同批实称组均值。
 - Rockfish：Dryad 10.5061/dryad.ghx3ffbnk，CC0；四张作者 CSV 已核验；视频文件尚未取得（file_stream 403）。
 - Behavior lab 使用 [Dryad Predator Cue Experiments](https://doi.org/10.5061/dryad.xwdbrv1pt) 的 CC0 源视频 `AMHP13pre.MP4`。截取 28–36 秒，裁切至 512 × 288（左上角 448, 416），缩放至 768 × 432，转码为无声 15 fps H.264。画面为侧拍特立尼达鳉鱼。未使用实测鱼长、重量或物种标签作为模型的输出。
