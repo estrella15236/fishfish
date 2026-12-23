@@ -116,6 +116,12 @@ html:has(.opening[open]) { overflow: hidden; }
               var(--shoal) center / cover;
   animation: surfaceLight 1.18s 1.44s ease-in-out both;
 }
+.openingCopy { position: relative; text-align: center; padding-inline: 16px; }
+.openingCopy p {
+  margin: clamp(32px, 5vw, 72px) 0 0;
+  font-size: clamp(1rem, 2.15vw, 1.625rem);
+  text-shadow: 0 2px 12px #031927, 0 2px 24px #031927;
+}
 .wordmark {
   position: relative;
   font: 400 min(14vw, 21vh, 174px)/1 Georgia, serif;

@@ -253,14 +253,14 @@
     <a class="pageLink" href="index.html#fishvis">Measure fish</a>
     <a class="pageLink" href="index.html#fdwe">Estimate weight</a>
     <a class="pageLink" href="index.html#griidc">Count fish</a>
-    <a class="pageLink" href="index.html#ledger">Audit Ledger</a>
+    <a class="pageLink" href="index.html#ledger">Ledger</a>
     <a class="pageLink active" href="upload.html" aria-current="page">Upload</a>
   </nav>
 </header>
 
 <main class="uploadMain">
   <div class="uploadHeading">
-    <div class="headingCopy"><h1>Analyze a photo or video</h1><p>Analysis runs in your browser.</p></div>
+    <div class="headingCopy"><h1>Analyze a photo or video</h1><p id="uw-analysis-mode" hidden></p></div>
   </div>
 
   <aside class="inputPanel" aria-label="Source and settings">
@@ -406,8 +406,8 @@
     </section>
     <div class="resultOverview">
       <span id="uw-seek-status" role="status"></span>
-      <section><h3>Length</h3><p id="uw-result-length">Select a detected fish. Centimetres require a known scale.</p><div id="uw-length-plot"></div></section>
-      <section><h3>Weight estimate</h3><p id="uw-result-weight">Estimates depend on the species and scale or camera setup.</p><div id="uw-weight-plot"></div></section>
+      <section><h3>Length</h3><p id="uw-result-length">Select a detected fish. Length in millimetres requires a known scale.</p><div id="uw-length-plot"></div></section>
+      <section><h3>Estimated weight</h3><p id="uw-result-weight">Select a fish to check its estimated weight.</p><div id="uw-weight-plot"></div></section>
     </div>
     <section class="inspectionDetails" aria-labelledby="uw-quality-title">
       <div class="summaryHeading"><h2 id="uw-quality-title" class="panelTitle">Quality checks</h2><span id="uw-gate-badge" class="badge" hidden></span></div>
@@ -427,6 +427,7 @@
   <p class="helpText">Video excerpts from Ifremer, FishVIS, GRIIDC and Dryad. <a href="./CREDITS.md">Sources and licenses</a></p>
   <nav class="footerNav" aria-label="Project resources">
     <a href="validate.html">Reproducibility</a>
+    <a href="fishledger-replay.html">Detailed photo results</a>
     <a href="archive/">Archive</a>
   </nav>
 </footer>
@@ -462,8 +463,8 @@
 <script src="prediction-interval.js"></script>
 <script src="capture-geometry.js"></script>
 <script src="upload-infer.js?v=chi8"></script>
-<script src="fishledger-charts.js?v=chi12"></script>
+<script src="fishledger-charts.js?v=chi14"></script>
 <script src="upload-timeline-charts.js?v=chi13"></script>
-<script src="upload-workbench.js?v=chi13-clip"></script>
+<script src="upload-workbench.js?v=chi14"></script>
 </body>
 </html>

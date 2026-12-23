@@ -59,13 +59,13 @@
     $("#uw-domain-info").textContent = !S.ready ? "Automatic scale" : fixed ? "FishVIS · verified camera" :
       S.countOnly ? "Count only" : manual ? "Scale from your measurement" : "Image scale";
     $("#uw-scale-info").textContent = !S.ready ? "Open a file to check for a known scale." :
-      fixed ? "Lengths in cm use the FishVIS camera scale." : S.countOnly ? "No reliable scale for this scene." :
+      fixed ? "Lengths in mm use the FishVIS camera scale." : S.countOnly ? "No reliable scale for this scene." :
       manual ? fmt(S.scale.mmPerPx, 4) + " mm per pixel · same plane only." :
-      "Add a known distance to measure in centimetres.";
+      "Add a known distance to measure in millimetres.";
     $("#uw-distance").hidden = !S.ready || S.countOnly;
     $("#uw-distance-label").hidden = !!S.measuring;
-    $("#uw-distance-label").textContent = fixed ? "cm · FishVIS camera scale" :
-      manual ? "cm · Your distance (" + S.scale.distanceMm + " mm)" : "Lengths in pixels";
+    $("#uw-distance-label").textContent = fixed ? "mm · FishVIS camera scale" :
+      manual ? "mm · Your distance (" + S.scale.distanceMm + " mm)" : "Lengths in pixels";
     $("#uw-manual-start").hidden = !!(fixed || manual || S.measuring);
     $("#uw-clear-distance").hidden = !manual;
     $("#uw-manual-box").hidden = !S.measuring;
@@ -93,6 +93,9 @@
     $("#uw-detect").disabled = !S.ready || S.busy || !!S.measuring;
     $("#uw-tiled").disabled = S.busy;
     $("#uw-detect").textContent = S.busy ? "Analyzing…" : S.kind === "image" ? "Analyze photo" : "Analyze video";
+    const mode = $("#uw-analysis-mode");
+    mode.hidden = !S.analyzed || S.busy;
+    mode.textContent = S.run?.precomputed ? "Saved example analysis" : "Browser analysis";
     if (S.kind) uploadMain.dataset.mediaKind = S.kind;
     else delete uploadMain.dataset.mediaKind;
     uploadMain.dataset.analysisState = S.busy ? "running" : S.analyzed ? "complete" : "empty";
@@ -849,21 +852,20 @@
 
   function trackLengthRange(track, unit) {
     const observationField = unit === "px" ? "lenPx" : "lenMm";
-    const divisor = unit === "cm" ? 10 : 1;
     const frameValues = new Map();
     const excluded = lengthRecheck(track);
     for (const observation of track?.observations || []) {
       if (excluded?.t === observation.t) continue;
       const length = observation[observationField];
       if (observation.detValid && observation.measureValid !== false && Number.isFinite(observation.t) && usableLength(length)) {
-        frameValues.set(observation.t, length / divisor);
+        frameValues.set(observation.t, length);
       }
     }
     const originalFrames = frameValues.size;
     for (const observation of track?.lengthRangeObservations || []) {
       const length = observation[observationField];
       if (Number.isFinite(observation.t) && usableLength(length) && !frameValues.has(observation.t)) {
-        frameValues.set(observation.t, length / divisor);
+        frameValues.set(observation.t, length);
       }
     }
     const frames = frameValues.size;
@@ -876,7 +878,7 @@
   function lengthReading(result, track, unit) {
     const value = result?.length?.[unit === "px" ? "px" : "mm"];
     if (!usableLength(value)) return null;
-    return {value: unit === "cm" ? value / 10 : value, ...trackLengthRange(track, unit)};
+    return {value, ...trackLengthRange(track, unit)};
   }
 
   function lengthRangeText(low, high, unit) {
@@ -886,12 +888,12 @@
   }
 
   function lengthLabel(result, d, track) {
-    const unit = usableLength(result.length.mm) ? "cm" : "px";
+    const unit = usableLength(result.length.mm) ? "mm" : "px";
     const reading = lengthReading(result, track, unit);
     if (!reading) return d?._blocked ? "No reliable outline. See quality checks." : "No reliable length for this fish.";
     const range = lengthRangeText(reading.low, reading.high, unit);
     const amount = `About ${fmt(reading.value, 1)} ${unit}`;
-    const scaleNote = unit === "px" ? " Centimetres require a scale." : "";
+    const scaleNote = unit === "px" ? " Millimetres require a scale." : "";
     if (range) return `${amount}. ${range} across ${reading.frames}${reading.excluded ? " other" : ""} frames.${scaleNote}`;
     const source = reading.frames > 1 ? ` across ${reading.frames} measured frames` : reading.frames === 1 || !track && S.kind === "video" ? " from one frame" : S.kind === "image" ? " in this photo" : "";
     return amount + source + "." + scaleNote;
@@ -944,7 +946,9 @@
       return;
     }
     const res = (d._tr && d._tr.result) ? d._tr.result : resultFor(d);
-    const statusText = S.countOnly ? "Detected" : d._blocked ? "Measurement blocked" : !hasFixedScale() && !S.scale ? "Detected" : res.mass.status === "valid" ? "Weight available" : res.mass.status === "experimental" ? "Experimental estimate" : "Weight unavailable";
+    const weightStatus = res.mass.status === "valid" ? "Weight available" : res.mass.status === "experimental" ? "Experimental estimate" :
+      res.mass.reasons?.some(reason => withheldReasons.has(reason)) ? "Weight withheld" : "Weight unavailable";
+    const statusText = S.countOnly ? "Detection only" : d._blocked ? "Measurement withheld" : !hasFixedScale() && !S.scale ? "Detection only" : weightStatus;
     badge.textContent = statusText;
     badge.className = `px-2 py-1 rounded text-[10px] font-mono font-bold border ${S.countOnly || res.mass.status === "valid" ? "bg-emerald-50 text-emerald-700 border-emerald-200" : d._blocked ? "bg-rose-50 text-rose-700 border-rose-200" : "bg-amber-50 text-amber-700 border-amber-200"}`;
     const sp = speciesFor(d);
@@ -965,7 +969,7 @@
     const results = S.countOnly ? [] : acrossVideo
       ? S.entities.map((track, index) => ({key: "t" + index, label: "Fish E" + track.id, result: track.result, track}))
       : S.dets.map((fish, index) => ({key: "d" + index, label: "Fish " + (index + 1), result: resultFor(fish)}));
-    const lengthUnit = Boolean(S.scale || hasFixedScale()) && results.some(item => usableLength(item.result?.length.mm)) ? "cm" : "px";
+    const lengthUnit = Boolean(S.scale || hasFixedScale()) && results.some(item => usableLength(item.result?.length.mm)) ? "mm" : "px";
     const lengthItems = results.flatMap(({key, label, result, track}) => {
       const reading = lengthReading(result, track, lengthUnit);
       return reading ? [{key, label, ...reading}] : [];
@@ -1076,7 +1080,7 @@
       issues.push({text: "The original outline touched the crop edge.", effect: "The observed range uses the other frames."});
     }
     if (!S.countOnly && !d._blocked && !S.scale && !hasFixedScale() && res.length.mm == null) {
-      issues.push({ text: "Pixels only.", effect: "Add a known distance to get centimetres." });
+      issues.push({ text: "Pixels only.", effect: "Add a known distance to get millimetres." });
     }
     if (!S.countOnly && (S.scale || hasFixedScale()) && res.mass.g == null && !d._blocked) {
       const reasons = res.mass.reasons || [];
@@ -1351,24 +1355,24 @@
   }
 
   function timelineMeasurements() {
-    const frames = S.frames.map(({t}) => ({t, cm: [], px: [], g: []}));
+    const frames = S.frames.map(({t}) => ({t, mm: [], px: [], g: []}));
     if (S.countOnly) return frames;
     const indexes = new Map(S.frames.map(({t}, index) => [t, index]));
     const hasScale = Boolean(S.scale || hasFixedScale());
     for (const [trackIndex, track] of S.entities.entries()) {
-      const ranges = {px: trackLengthRange(track, "px"), cm: trackLengthRange(track, "cm")};
+      const ranges = {px: trackLengthRange(track, "px"), mm: trackLengthRange(track, "mm")};
       for (const observation of track.observations) {
         if (!observation.detValid || observation.measureValid === false) continue;
         const index = indexes.get(observation.t);
         if (index == null || !S.frames[index].dets.includes(observation.d)) continue;
         const frame = frames[index];
         const point = {id: `E${track.id}`, trackIndex, detection: observation.d};
-        for (const [unit, value] of [["px", observation.lenPx], ["cm", hasScale ? observation.lenMm / 10 : null]]) {
+        for (const [unit, value] of [["px", observation.lenPx], ["mm", hasScale ? observation.lenMm : null]]) {
           if (!usableLength(value)) continue;
           const {frames: supportingFrames, low, high, excluded} = ranges[unit];
           frame[unit].push({...point, value, low, high, supportingFrames, excluded: excluded?.t === observation.t});
         }
-        if (!hasScale || !usableLength(observation.lenMm) || ranges.cm.excluded?.t === observation.t) continue;
+        if (!hasScale || !usableLength(observation.lenMm) || ranges.mm.excluded?.t === observation.t) continue;
         const mass = massFor({...observation.d, _m: {lenMm: observation.lenMm}, _tr: track});
         if (mass.status !== "valid" || mass.method !== "length_weight" || !usableLength(mass.g)) continue;
         const {interval} = mass;
@@ -1398,7 +1402,7 @@
       return;
     }
     const measurements = timelineMeasurements();
-    const lengthUnit = measurements.some(frame => frame.cm.length) ? "cm" : "px";
+    const lengthUnit = measurements.some(frame => frame.mm.length) ? "mm" : "px";
     const available = { detections: true, length: measurements.some(frame => frame[lengthUnit].length), weight: measurements.some(frame => frame.g.length) };
     if (!available[timelineMode]) timelineMode = "detections";
     const unavailable = [];

@@ -56,7 +56,7 @@
     const m = o.meta || {};
     const status = o.status;
     const value = status === "accepted" ? (o.effectiveValue == null ? null : o.effectiveValue) : null;
-    const checks = (o.contractChecks && o.contractChecks.length) ? o.contractChecks : (o.checks || null);
+    const checks = (o.contractChecks && o.contractChecks.length) ? o.contractChecks.filter(check => status === "accepted" || check.key !== "value") : (o.checks || null);
     const measured = (o.evidenceSource || o.source) === "measured";
     const MODES = { precomputed: "precomputed_replay", cached: "cached_observation_policy_evaluation", simulation: "scale_simulation", live: "live_inference" };
     return {
@@ -144,6 +144,10 @@
   function matches(record, filters) {
     if (!filters) return true;
     if (filters.scene && record.scene !== filters.scene) return false;
+    if (filters.asset_id && record.asset_id !== filters.asset_id) return false;
+    if (filters.entity_id && record.entity_id !== filters.entity_id) return false;
+    if (filters.frame_index != null && record.frame_index !== filters.frame_index) return false;
+    if (filters.observation_id && record.observation_id !== filters.observation_id) return false;
     if (filters.source && record.source !== filters.source) return false;
     if (filters.type && record.type !== filters.type) return false;
     if (filters.status && record.status !== filters.status) return false;
