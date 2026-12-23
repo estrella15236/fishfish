@@ -33,6 +33,10 @@ async function check(browser, width) {
   const touch = width < 500, errors = [];
   const page = await browser.newPage({viewport:{width,height:touch ? 844 : 960}, isMobile:touch, hasTouch:touch});
   page.setDefaultTimeout(15000);
+  const mediaRequests = [];
+  page.on('request', request => {
+    if (new URL(request.url()).pathname.endsWith('/fishvis-multispecies-10s.mp4')) mediaRequests.push(request.url());
+  });
   page.on('pageerror', e => errors.push(e.message));
   page.on('response', r => { if (r.status() >= 400) errors.push(r.status() + ' ' + r.url()); });
   await page.goto(new URL('upload.html?examples&from=fishvis',base).href,{timeout:90000, waitUntil:'domcontentloaded'});
@@ -50,6 +54,7 @@ async function check(browser, width) {
     });
     observer.observe(panel, {childList:true,subtree:true,attributes:true});
   });
+  await page.locator('#uw-detect:not([disabled])').waitFor({timeout:90000});
   await activate(page.locator('#uw-detect'));
   await page.locator('#uw-timeline [data-count-observation]').first().waitFor({timeout:90000});
   assert.equal(await page.evaluate(() => window.firstPlotReady),true,'chart must accept clicks as soon as it appears');
@@ -112,12 +117,13 @@ async function check(browser, width) {
     await activate(zoom);
     const last = clip.frames.at(-1);
     await activate(strip.last());
-    await page.waitForFunction(t => FishUploadWorkbench.state().currentFrameTime === t,last.t);
+    await page.waitForFunction(t => FishUploadWorkbench.state().currentFrameTime === t,last.t,{timeout:5000});
     assert.doesNotMatch(await readout.innerText(), /86\.1 g|17\.1 cm/);
     console.log(width, kind, expected[kind].length * 2, 'point selections, zoom and missing frame passed');
   }
   await activate(mode('detections'));
   assert.deepEqual(await counts(),before);
+  assert.equal(mediaRequests.length,1,'all video seeks reuse the downloaded and verified clip');
   assert.deepEqual(errors,[]);
   await page.close();
 }

@@ -430,7 +430,7 @@
     const isVideo = file.type.startsWith("video/") || (!file.type && /\.(mp4|webm)$/i.test(file.name));
     renderSummary(); renderSelected(); renderGate(); renderTimeline();
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    status(sample ? "Opening video…" : "Opening file…");
+    status(sample ? "Downloading video…" : "Opening file…");
     video.pause();
     video.removeAttribute("src");
     video.load();
@@ -449,6 +449,26 @@
     };
     const loaded = (async () => {
       if (isVideo) {
+        let playbackFile = file;
+        if (sample) {
+          const request = new AbortController();
+          S.previewRequest = request;
+          try {
+            const response = await fetch(sample.url, {signal: request.signal});
+            if (!response.ok) throw new Error("HTTP " + response.status);
+            playbackFile = new File([await response.blob()], file.name, {type: file.type});
+          } catch (error) {
+            if (request.signal.aborted || S.file !== file) return;
+            status("The video could not download. Select the clip to retry.");
+            return;
+          } finally {
+            if (S.previewRequest === request) S.previewRequest = null;
+          }
+          if (S.file !== file) return;
+          // Playback, camera verification and saved analysis all use the same bytes.
+          mediaUrl = URL.createObjectURL(playbackFile);
+          status("Opening video…");
+        }
         const decoded = await new Promise(resolve => {
           const finish = () => {
             clearTimeout(timeout);
@@ -460,7 +480,7 @@
           const timeout = setTimeout(finish, 4000);
           video.addEventListener("loadedmetadata", finish);
           video.addEventListener("error", finish);
-          video.src = sample?.url || mediaUrl;
+          video.src = mediaUrl;
         });
         if (S.file !== file) return;
         if (!decoded) { cannotDecode(); return; }
@@ -469,29 +489,10 @@
         await seekVideo(Math.min(.01, video.duration / 2));
         if (S.file !== file) return;
         drawFrame(); updateControls();
-        // Play the built-in video over HTTP while the copy for capture verification loads.
-        // A user-provided file still binds only by content hash.
-        let verifiedFile = file;
-        if (sample) {
-          status("Video ready. Checking its camera settings…");
-          const request = new AbortController();
-          S.previewRequest = request;
-          try {
-            const response = await fetch(sample.url, { signal: request.signal });
-            if (!response.ok) throw new Error("HTTP " + response.status);
-            verifiedFile = new File([await response.blob()], file.name, { type: file.type });
-          } catch (error) {
-            if (request.signal.aborted || S.file !== file) return;
-            status("The video can play, but its analysis settings could not load. Select the clip to retry.");
-            return;
-          } finally {
-            if (S.previewRequest === request) S.previewRequest = null;
-          }
-        }
+        if (sample) status("Video ready. Checking its camera settings…");
+        await bindCaptureProfile(playbackFile, file);
         if (S.file !== file) return;
-        await bindCaptureProfile(verifiedFile, file);
-        if (S.file !== file) return;
-        S.file = verifiedFile;
+        S.file = playbackFile;
         status("Ready to analyze.");
       } else {
         const img = new Image();
