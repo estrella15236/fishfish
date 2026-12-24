@@ -317,7 +317,7 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
 .toast.ok{background:#0f172a;color:#e2e8f0}
 .toast.bad{background:#7f1d1d;color:#fee2e2}
 </style>
-<link rel="stylesheet" href="./fishledger-workspace.css?v=chi14" />
+<link rel="stylesheet" href="./fishledger-workspace.css?v=restore15" />
 <link rel="stylesheet" href="./fishledger-ocean.css?v=chi14" />
 </head>
 <body data-task="fishvis">
@@ -332,7 +332,7 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
 <header class="topbar">
   <div class="brandBlock">
     <span class="brandMark" aria-hidden="true"></span>
-    <div class="brand">FishLedger</div>
+    <div><div class="brand">FishLedger</div><div class="subtitle">Fish measurement and audit</div></div>
   </div>
   <nav class="scenePills" id="tabs" aria-label="Measurement tasks">
     <button data-tab="fishvis" class="on" aria-pressed="true">Measure fish</button>
@@ -348,18 +348,13 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
 <main class="workspace">
   <div class="workspaceTitle">
     <div class="titleCopy">
-      <h1 id="workspaceHeading">What can you still report about Fish #21?</h1>
-      <p id="fvGuidePrompt" aria-live="polite" hidden></p>
+      <p class="datasetLabel" id="workspaceDataset">FishVIS · Fixed-view video</p>
+      <h1 id="workspaceHeading">Measure fish from video</h1>
+      <p id="workspaceDescription">Select a fish, then change the camera scale to see what happens to its length and weight.</p>
+      <button class="btn" id="fvScaleJump" type="button">Go to camera scale</button>
     </div>
     <div class="workspaceActions">
-      <div class="guideNav" id="fvGuideNav" role="group" aria-label="Challenge steps" hidden>
-        <span id="fvGuideProgress"></span>
-        <span id="fvGuideStatus" role="status"></span>
-        <button class="miniBtn" id="fvGuideBack" type="button">Back</button>
-        <button class="miniBtn" id="fvGuideNext" type="button">Next</button>
-      </div>
-      <button class="btn" id="fvGuideStart" type="button" disabled>Start challenge</button>
-      <button class="btn" id="resetTask" type="button">Reset</button>
+      <button class="btn" id="resetTask">Reset task</button>
     </div>
   </div>
   <div class="appGrid">
@@ -373,27 +368,27 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
     <div class="legend" id="legend" aria-label="Box colors"></div>
     <div class="canvasTools">
       <div class="toolSet" id="tools-fdwe">
-        <label class="photoSelect">Photo <select id="fdweSample" class="sampleSelect" aria-label="Choose a fish photo"></select></label>
-        <label class="photoSelect">Fish <select id="fdweFish" class="sampleSelect" aria-label="Choose a fish in the photo"></select></label>
+        <label class="photoSelect">Choose a photo <select id="fdweSample" class="sampleSelect" aria-label="Choose a fish photo"></select><span id="fdwePhotoCount" class="hint"></span></label>
         <span class="grow"></span>
+        <button class="miniBtn" id="fdweExportJson" title="Export selected image JSON">JSON</button>
+        <button class="miniBtn" id="fdweExportCsv" title="Export selected image CSV">CSV</button>
       </div>
       <div class="toolSet on" id="tools-fishvis">
         <button class="miniBtn playBtn" id="fvPlay" aria-label="Play or pause video">▶</button>
         <input type="range" id="fvTimeRange" min="0" max="0" step="0.01" value="0" aria-label="FishVIS timeline" />
         <select class="sampleSelect" id="fvSpeed" aria-label="Measurement video speed"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="3">3×</option></select>
         <div class="chartButtons" id="fvVideoLayers" role="group" aria-label="Detection boxes">
-          <button class="miniBtn on" data-layer="selected" type="button" aria-pressed="true">Selected fish</button>
-          <button class="miniBtn" data-layer="evidence" type="button" aria-pressed="false">Show all boxes</button>
+          <button class="miniBtn on" data-layer="evidence" type="button" aria-pressed="true">Show all boxes</button>
           <button class="miniBtn" data-layer="original" type="button" aria-pressed="false">Hide boxes</button>
         </div>
       </div>
       <div class="toolSet" id="tools-griidc">
         <button class="miniBtn playBtn" id="gPlay" aria-label="Play or pause count video">▶</button>
-        <button class="miniBtn" id="gPrev" aria-label="Previous sampled frame">‹</button>
+        <button class="miniBtn" id="gPrev" aria-label="Previous frame">‹</button>
         <input type="range" id="gFrameRange" min="0" max="14" step="1" value="0" aria-label="GRIIDC frame timeline" />
-        <button class="miniBtn" id="gNext" aria-label="Next sampled frame">›</button>
+        <button class="miniBtn" id="gNext" aria-label="Next frame">›</button>
+        <span class="toolLabel mono" id="gFrameLabel">Frame 0</span>
         <select class="sampleSelect" id="gSpeed" aria-label="Count video speed"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="3">3×</option></select>
-        <label class="checkField"><input type="checkbox" id="gBoxes" checked /> Boxes</label>
       </div>
     </div>
 
@@ -416,24 +411,20 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
       <div class="errorOverlay" id="fdweError"></div>
       <div class="errorOverlay" id="fvError"></div>
       <div class="errorOverlay" id="gError"></div>
-      <p class="hint" id="gFrameLabel"></p>
     </div>
-    <div id="fvFrameTools">
+    <div id="fvFrameTools"><p class="hint" id="fvFrameHint">Click a fish to inspect it.</p>
       <div class="chartButtons" role="group" aria-label="Recorded fish measurements">
-        <button class="miniBtn" id="fvPrevFish" type="button" aria-label="Previous fish">Previous</button>
-        <button class="miniBtn" id="fvShowFrame" type="button">Show frame</button>
-        <button class="miniBtn" id="fvJumpFrame" type="button" aria-label="Next fish">Next</button>
+        <button class="miniBtn" id="fvPrevFish" type="button">Previous fish</button>
+        <button class="miniBtn" id="fvJumpFrame" type="button">Next fish</button>
       </div>
-      <div class="batchBar">
-        <p id="fvBatchSummary" role="status"></p>
-        <button class="miniBtn" id="fvBatchView" type="button" aria-pressed="false">Batch</button>
-      </div>
-      <p class="hint" id="fvFrameHint"></p>
     </div>
 
-    <section id="fvOutputs" class="measureOutputs" aria-label="Measurement batch" hidden>
-      <div class="cascade" id="fvCascade"></div>
-    </section>
+    <div id="fvOutputs" class="measureOutputs">
+      <section class="cascadeCard" aria-labelledby="fvOutputsHeading">
+        <h3 id="fvOutputsHeading">Current outputs</h3>
+        <div class="cascade" id="fvCascade"></div>
+        <p class="hint"><a id="fvCompareReference" href="#fdwe">Compare estimates with scale readings</a> using fish photos from FDWE.</p>
+      </section>
       <div class="chartPanel" id="workChart">
         <div class="chartHeading"><h3 id="chartTitle">Length–weight relationship</h3><span id="chartSummary"></span></div>
         <div class="chartSpeciesFilter" id="fdweSpeciesFilter" role="group" aria-label="Filter by species" hidden>
@@ -444,10 +435,11 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
         <div id="chartSurface"></div>
         <div id="chartActions"></div>
       </div>
+    </div>
     <div id="fdweChecks" class="estimateChecks" hidden>
-      <section class="microCard" id="fdweTestResults" aria-labelledby="fdweTestHeading" hidden>
+      <section class="microCard" aria-labelledby="fdweTestHeading">
         <h3 id="fdweTestHeading">Test results · 197 annotated fish</h3>
-        <p class="hint">All species · replay of fixed predictions. Select a point to apply its checks.</p>
+        <p class="hint">All species. Select a dot to apply its checks.</p>
         <div id="fdweEvalCard"><span class="hint">Loading test results…</span></div>
       </section>
     </div>
@@ -455,21 +447,29 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
   </section>
 
   <section class="panelCol verifyCol" id="verify">
-    <div class="sectionHead"><h2>Verify</h2></div>
+    <div class="sectionHead"><h2>Verify</h2><span id="verifyLabel">Selected fish</span></div>
     <div class="verifyBody" id="verifyBody"><p>Loading measurement evidence…</p></div>
+    <div class="impactCard">
+      <div class="impactTitle"><b>Selected photo · all species</b><span class="hint" id="fdweImpactSample">Photo 1</span></div>
+      <div class="cmpRow">
+        <span class="cmpLabel">Estimates kept</span>
+        <span class="cmpNum"><b id="cmpAcceptedNow">—</b><span class="hint"> / <span id="cmpAcceptedBase">—</span> basic</span></span>
+      </div>
+      <div class="cmpRow">
+        <span class="cmpLabel">Kept with correct species and a scale reading</span>
+        <span class="cmpNum"><b id="cmpKNow">—</b><span class="hint"> / <span id="cmpKBase">—</span> basic</span></span>
+      </div>
+      <div class="cmpRow">
+        <span class="cmpLabel">Wrong species or unmatched predictions blocked</span>
+        <span class="cmpNum hot" id="cmpBlocked">0</span>
+      </div>
+    </div>
   </section>
 
   <section class="panelCol controlCol" id="explore">
-    <div class="sectionHead"><h2>Explore</h2><span id="modeBadge" class="modeBadge">Saved example</span></div>
+    <div class="sectionHead"><h2>Explore</h2><span id="ctrlPolicyTag">Scale on</span><span id="modeBadge" class="modeBadge">Saved example results</span></div>
     <div class="ctrlBody">
       <div class="ctrlView" id="ctrl-fdwe">
-        <label class="field">Analysis view
-          <select id="fdweView" class="sampleSelect" aria-controls="workChart fdweChecks">
-            <option value="compare">Compare</option><option value="intervals">Intervals</option>
-            <option value="practice">Practice</option><option value="test">Test results</option>
-          </select>
-        </label>
-        <div id="fdweIntervalControls" hidden>
         <div class="sliderField">
           <label for="fdweLevel">Target interval coverage <output id="fdweLevelValue">0.90</output></label>
           <input type="range" id="fdweLevel" min="0.80" max="0.99" step="0.01" value="0.90" aria-describedby="fdweCoverageHint" disabled />
@@ -481,8 +481,6 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
           <input type="range" id="fdweTolerance" min="5" max="300" step="5" value="50" />
           <p class="hint">Checks if the whole interval fits within this distance of the estimate.</p>
         </div>
-        </div>
-        <div id="fdwePolicyControls">
         <div class="ctrlLabel">Checks for keeping estimates</div>
         <div class="seg" id="fdwePolicyButtons" role="group" aria-label="Checks for keeping weight estimates">
           <button data-policy="fdwe_baseline" class="on" aria-describedby="gateExplanation">Basic checks</button>
@@ -490,16 +488,10 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
           <button data-policy="fdwe_moderate" aria-describedby="gateExplanation">Clear photo + edge</button>
           <button data-policy="fdwe_strict" aria-describedby="gateExplanation">Species + edge</button>
         </div>
-        <p class="hint gateExplanation" id="gateExplanation">Checks detection and species confidence.</p>
-        </div>
-        <div class="fdweExport" id="fdweExport" role="group" aria-label="Export current photo">
-          <span class="hint">Export current photo</span>
-          <button class="miniBtn" id="fdweExportJson" title="Export current photo as JSON">JSON</button>
-          <button class="miniBtn" id="fdweExportCsv" title="Export current photo as CSV">CSV</button>
-        </div>
-        <section class="microCard" id="fdwePractice" aria-labelledby="fdweCustomHeading" hidden>
+        <p class="hint gateExplanation" id="gateExplanation" aria-live="polite">Checks detection and species confidence.</p>
+        <section class="microCard" id="fdwePractice" aria-labelledby="fdweCustomHeading">
           <h3 id="fdweCustomHeading">Practice checks · 424 annotated fish</h3>
-          <p class="hint">All species. These photos helped develop the model. Changes apply only to this practice set.</p>
+          <p class="hint">All species. These photos helped train the weight model.</p>
           <div class="customControls">
             <div class="field">
               <label for="fdweCustomDetection">Minimum detection score</label>
@@ -533,29 +525,44 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
       </div>
 
       <div class="ctrlView on" id="ctrl-fishvis">
-        <div class="switchCard">
-          <b>Calibration</b>
-          <div class="switch" id="scaleToggle" role="group" aria-label="Calibration">
-            <button data-scale="on" class="on" aria-pressed="true" disabled>On</button>
-            <button data-scale="off" aria-pressed="false" disabled>Off</button>
+        <div class="guideCard">
+          <div class="guideHeader"><strong>Optional, three-minute challenge</strong><button class="miniBtn" id="fvGuideStart">Start challenge</button></div>
+          <p id="fvGuidePrompt" aria-live="polite">What would make this fish’s estimate unusable?</p>
+          <div class="guideNav" id="fvGuideNav" hidden>
+            <button class="miniBtn" id="fvGuideBack">Back</button>
+            <span id="fvGuideProgress"></span>
+            <button class="miniBtn" id="fvGuideNext">Next</button>
           </div>
         </div>
-        <div class="sliderField">
-          <label for="fvOffset">Scale adjustment <output id="fvOffsetValue">0%</output></label>
-          <input type="range" id="fvOffset" min="-10" max="10" step="0.5" value="0" disabled />
-          <div class="rangeTicks"><span>−10%</span><button class="axisTick" type="button" data-offset="0" disabled>0%</button><button class="axisTick" type="button" data-offset="5" disabled>+5%</button><span>+10%</span></div>
+        <label class="field">Selected fish<select id="fvFish"></select></label>
+        <div class="switchCard">
+          <div><b>Use the camera’s scale</b><div class="hint">Pixels → millimetres → estimated weight</div></div>
+          <div class="switch" id="scaleToggle" role="group" aria-label="Physical scale calibration" aria-describedby="fvScaleStatus">
+            <button data-scale="on" class="on">On</button>
+            <button data-scale="off">Off</button>
+          </div>
+          <p class="hint" id="fvScaleStatus" role="status"></p>
         </div>
-        <label class="field" id="fvFishField" hidden>Recorded fish<select id="fvFish"></select></label>
+        <div class="sliderField">
+          <label for="fvOffset">Change the scale <output id="fvOffsetValue">0%</output></label>
+          <input type="range" id="fvOffset" min="-10" max="10" step="0.5" value="0" aria-describedby="fvScaleHint" />
+          <div class="rangeTicks"><span>−10%</span><button class="axisTick" data-offset="0">0%</button><button class="axisTick" data-offset="5">+5%</button><span>+10%</span></div>
+          <p class="hint" id="fvScaleHint">Test how scale affects the estimates.</p>
+        </div>
         <div id="fvExploreChart"></div>
       </div>
 
       <div class="ctrlView" id="ctrl-griidc">
-        <div class="chartButtons" id="gViewButtons" role="group" aria-label="Count analysis">
-          <button type="button" class="miniBtn on" data-count-view="frames" aria-pressed="true">Sampled frames</button>
-          <button type="button" class="miniBtn" data-count-view="window" aria-pressed="false">Time window</button>
-        </div>
-        <div id="gWindowControls" hidden>
+        <div class="safetyCard countFrameCard">
+          <div class="hint">Fish detected in this frame</div>
+          <div class="bigStat"><span class="n" id="gFrameCount">—</span><span class="u">fish</span></div>
+          <div class="stepper" role="group" aria-label="Step through sampled frames">
+            <button class="miniBtn" id="gFramePrev" aria-label="Previous sampled frame" aria-disabled="true">‹</button>
+            <span class="frameValue" id="gFrameValue">—</span>
+            <button class="miniBtn" id="gFrameNext" aria-label="Next sampled frame" aria-disabled="true">›</button>
+          </div>
           <p class="hint" id="gFrameOutside" hidden>This frame is outside the selected time range.</p>
+        </div>
         <fieldset class="countWindow" id="gWindow" disabled>
           <legend>Count summary time range</legend>
           <div class="countWindowValues">
@@ -577,18 +584,17 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
           </div>
         </fieldset>
         <label class="field">Highlight a track<select id="gTrackSelect" aria-describedby="gTrackHint"><option value="">No track selected</option></select></label>
-        <p class="hint" id="gTrackHint">A track links sightings. A fish can have more than one track.</p>
+        <p class="hint" id="gTrackHint">Tracks link sightings across frames.</p>
+        <label class="checkField"><input type="checkbox" id="gBoxes" checked /> Show detection boxes</label>
         <section class="countFrequency" aria-labelledby="frequencyHeading">
           <h3 id="frequencyHeading">Frames by fish count</h3>
           <p class="hint">Select a bar to cycle through its frames.</p>
           <div id="gFrequency"></div>
         </section>
-        </div>
       </div>
     </div>
   </section>
 
-  <div id="gCompactChart" hidden></div>
   </div>
 
   <section class="panelCol ledgerCol" id="ledger" aria-labelledby="ledgerHeading">
@@ -637,16 +643,17 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
 
 <!-- Compatibility controls: state-binding DOM kept for the acceptance harness. -->
 <table id="fvTable" class="compatTable" aria-hidden="true"><tbody></tbody></table>
+<span id="gTime" class="srOnly"></span>
 <select id="fdwePolicy" class="srOnly" aria-hidden="true" tabindex="-1"></select>
 <select id="gFrame" class="srOnly" aria-hidden="true" tabindex="-1"></select>
 <select id="ledgerScene" class="srOnly" aria-hidden="true" tabindex="-1">
   <option value="">All scenes</option><option value="FDWE">FDWE</option><option value="FishVIS">FishVIS</option><option value="GRIIDC">GRIIDC</option>
 </select>
 <select id="ledgerSource" class="srOnly" aria-hidden="true" tabindex="-1">
-  <option value="">All sources</option><option value="measured">Scale reading</option><option value="regression">Image estimates</option><option value="LWR">Length–weight formula</option><option value="detection">Detection</option>
+  <option value="">All sources</option><option value="measured">measured</option><option value="regression">regression</option><option value="LWR">LWR</option><option value="detection">detection</option>
 </select>
 <select id="ledgerType" class="srOnly" aria-hidden="true" tabindex="-1">
-  <option value="">All types</option><option value="weight">Weight</option><option value="length">Length</option><option value="count">Count</option>
+  <option value="">All types</option><option value="weight">weight</option><option value="length">length</option><option value="count">count</option>
 </select>
 <select id="ledgerStatus" class="srOnly" aria-hidden="true" tabindex="-1">
   <option value="">All statuses</option><option value="accepted">accepted</option><option value="rejected">rejected</option>
@@ -657,7 +664,7 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
 <script src="fishledger-contracts.js"></script>
 <script src="fishledger-ledger.js?v=chi14"></script>
 <script src="prediction-interval.js"></script>
-<script src="fishledger-charts.js?v=chi14"></script>
-<script src="fishledger-app.js?v=chi14"></script>
+<script src="fishledger-charts.js?v=restore15"></script>
+<script src="fishledger-app.js?v=restore15"></script>
 </body>
 </html>
