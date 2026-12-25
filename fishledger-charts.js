@@ -32,34 +32,44 @@
     return Array.from({ length: Math.max(0, last - first + 1) }, (_, i) =>
       Number(((first + i) * step).toFixed(3)));
   }
-  function weightPairs(rows, selected, intervals = false) {
+  function weightDifference(estimate, actual) {
+    const difference = Number(number(estimate - actual, 1));
+    return `${difference < 0 ? "−" : difference > 0 ? "+" : ""}${number(Math.abs(difference), 1)} g`;
+  }
+  function weightPairs(rows, selected, intervals = false, intervalExtent = 0) {
     if (!rows.length) return '<p class="chartEmpty">No matched pairs in this view.</p>';
+    // Keep the axis keyed to the photo's evidence across policy changes.
     const max = Math.ceil(Math.max(50, ...rows.flatMap(row =>
-      [row.actual, row.accepted ? row.estimate : 0, intervals ? row.interval?.upper ?? 0 : 0])) / 50) * 50;
+      [row.actual, row.estimate]), intervalExtent) / 50) * 50;
     const position = value => (100 * value / max).toFixed(3) + "%";
-    const axis = weightTicks([0, max]).map(value => `<span style="left:${position(value)}">${value}</span>`).join("");
+    const ticks = weightTicks([0, max]);
+    const axis = ticks.map((value, index) => `<span style="left:${position(value)}">${value}${index === ticks.length - 1 ? "&nbsp;g" : ""}</span>`).join("");
     const pairs = [...rows].sort((a, b) => Number(a.fishId) - Number(b.fishId)).map(row => {
       const interval = intervals && row.interval;
       const measured = `${number(row.actual, 1)} g`;
-      const estimate = row.accepted ? `${number(row.estimate, 1)} g` : "—";
+      const estimate = row.accepted ? `${number(row.estimate, 1)} g` : null;
+      const difference = estimate ? weightDifference(row.estimate, row.actual) : null;
       const intervalLabel = interval ? ` · ${number(interval.lower, 1)}–${number(interval.upper, 1)} g` : "";
-      const label = `Fish #${row.fishId}, weighed ${measured}, ${row.accepted ? "estimated " + estimate : "estimate withheld. " + row.reason}${intervalLabel}`;
+      const label = `Fish #${row.fishId}, scale reading ${measured}, ${estimate ? `estimate ${estimate}, difference ${difference}` : "estimate withheld. " + row.reason}${intervalLabel}`;
       return `<button type="button" class="fdwePair" data-chart-action="weight" data-chart-id="${esc(row.id)}"
         aria-label="${esc(label)}" aria-pressed="${row.id === selected}">
         <strong class="fdwePairId">#${esc(row.fishId)}</strong>
+        <span class="fdwePairActual">${measured}</span>
+        <span class="fdwePairPrediction">${estimate || `<span class="fdwePairReason withheld">Withheld · ${esc(row.reason)}</span>`}</span>
+        <span class="fdwePairDifference">${difference || "—"}</span>
         <span class="fdwePairTrack" aria-hidden="true">
           ${interval ? `<i class="fdwePairInterval" style="left:${position(interval.lower)};right:${position(max - interval.upper)}"></i>` : ""}
+          ${estimate ? `<i class="fdwePairGap" style="left:${position(Math.min(row.actual, row.estimate))};right:${position(max - Math.max(row.actual, row.estimate))}"></i>` : ""}
           <i class="fdwePairMark fdwePairMeasured" style="left:${position(row.actual)}"></i>
-          ${row.accepted ? `<i class="fdwePairMark fdwePairEstimate" style="left:${position(row.estimate)}"></i>` : ""}
+          ${estimate ? `<i class="fdwePairMark fdwePairEstimate" style="left:${position(row.estimate)}"></i>` : ""}
         </span>
-        <span class="fdwePairValues"><span>${measured}</span><span>${estimate}</span></span>
-        ${row.accepted ? interval ? `<span class="fdwePairReason">Interval${intervalLabel}</span>` : "" :
-          `<span class="fdwePairReason withheld">Withheld · ${esc(row.reason)}</span>`}
+        ${intervals ? `<span class="fdwePairRange">${interval ? "Interval" + intervalLabel : ""}</span>` : ""}
       </button>`;
     }).join("");
     return `<div id="fdwePairs" role="group" aria-label="Weighed and estimated fish weights">
-      <div class="fdwePairAxis" aria-hidden="true"><span></span><div>${axis}</div><span>Weight (g)</span></div>
+      <div class="fdwePairHead" aria-hidden="true"><span>Fish</span><span>Scale reading</span><span>Estimate</span><span>Difference</span></div>
       ${pairs}
+      <div class="fdwePairAxis" aria-hidden="true"><div>${axis}</div></div>
     </div>`;
   }
   const scatterMarks = {
@@ -279,7 +289,7 @@
       const v = spread(from, to, i, 40);
       return `${x(v)},${y(weight(v))}`;
     }).join(" ");
-    const band = `<rect x="${x(minMm)}" y="${top}" width="${x(maxMm) - x(minMm)}" height="${bottom - top}" fill="var(--accent-light)"/>`;
+    const band = `<rect data-reporting-range x="${x(minMm)}" y="${top}" width="${x(maxMm) - x(minMm)}" height="${bottom - top}" fill="var(--accent-light)"/>`;
     const raw = yTicks.map(v => line(left, y(v), right, y(v), 'class="chartGrid"') +
       text(left - 6, y(v) + 5, v, 'text-anchor="end"')).join("") +
       xTicks.map(v => text(x(v), bottom + 19, v, 'text-anchor="middle"')).join("") +
@@ -290,17 +300,17 @@
       const label = `Fish #${r.id}, ${number(r.length, 1)} mm, ${number(r.weight, 1)} g`;
       return `<circle ${pointAttrs("fish", r.id, label)} cx="${x(r.length)}" cy="${y(r.weight)}" r="4" fill="var(--card)" stroke="var(--accent)" stroke-width="2">${title(label)}</circle>`;
     }).join("");
-    const baseline = active.baselineWeight != null && active.length != null && active.length !== active.baseline
-      ? `<circle cx="${x(active.baseline)}" cy="${y(active.baselineWeight)}" r="5" fill="var(--card)" stroke="var(--chart-neutral)" stroke-width="2"><title>Baseline estimate</title></circle>`
+    const baseline = active.baselineWeight != null
+      ? `<circle data-baseline-point cx="${x(active.baseline)}" cy="${y(active.baselineWeight)}" r="5" fill="var(--card)" stroke="var(--chart-neutral)" stroke-width="2"><title>Baseline estimate at saved scale</title></circle>`
       : "";
     let mark = "";
     if (active.length != null) {
       const px = x(active.length), label = `Fish #${active.id}, ${number(active.length, 1)} mm`;
       mark = active.weight != null
-        ? `<circle cx="${px}" cy="${y(active.weight)}" r="6" fill="var(--accent)" stroke="var(--card)" stroke-width="2">${title(label + `, ${number(active.weight, 1)} g`)}</circle>`
+        ? `<circle ${pointAttrs("fish", active.id, label + `, ${number(active.weight, 1)} g`)} data-current-point aria-pressed="true" cx="${px}" cy="${y(active.weight)}" r="6" fill="var(--overlay-available)" stroke="var(--card)" stroke-width="2">${title(label + `, ${number(active.weight, 1)} g`)}</circle>`
         : `<g data-withheld-length>${title(label + ", weight withheld")}
-          ${line(px, bottom, px, top, 'stroke="var(--chart-warning)" stroke-dasharray="5 4" stroke-width="2"')}
-          <path d="M ${px - 5} ${bottom - 1} L ${px} ${bottom - 9} L ${px + 5} ${bottom - 1} Z" fill="var(--chart-warning)"/>
+          ${line(px, bottom, px, top, 'stroke="var(--overlay-withheld)" stroke-dasharray="5 4" stroke-width="2"')}
+          <path d="M ${px - 5} ${bottom - 1} L ${px} ${bottom - 9} L ${px + 5} ${bottom - 1} Z" fill="var(--overlay-withheld)"/>
         </g>`;
     }
     return `<svg id="fishvisPlot" viewBox="0 0 320 200" aria-label="Length–weight curve with supported lengths shaded">${band + raw + baseline + other + mark}</svg>`;
@@ -353,7 +363,75 @@
     const last = Math.floor(duration / step + Number.EPSILON * 8);
     return Array.from({ length: last + 1 }, (_, i) => Number((i * step).toPrecision(10)));
   }
-  function countScatter(frames, frame, start, end, track, { upload = false, duration, windows, analysis = true }) {
+  function countReplayLayout(width, frames, duration) {
+    width = Math.max(240, width || 620);
+    const compact = width < 600;
+    const left = compact ? 30 : 42, right = width - (compact ? 20 : 36);
+    const x = scale(-0.5, duration, left, right);
+    return { width, left, right, start: x(frames[0].demoTimeS), end: x(frames.at(-1).demoTimeS) };
+  }
+  function replayCountScatter(frames, frame, start, end, track, { duration, windows, analysis, inventory, replay }) {
+    const { width, left, right } = replay;
+    const compact = width < 600;
+    const top = 18, bottom = top + (compact ? 109 : Math.round(Math.min(148, Math.max(112, innerHeight * 0.158))));
+    const trackY = bottom + 31;
+    const height = track == null ? bottom + 23 : trackY + 10;
+    const largest = Math.max(inventory ?? 0, ...frames.map(f => f.count));
+    const step = Math.max(1, Math.ceil(largest / 25)) * 5;
+    const max = Math.max(step, Math.ceil(largest / step) * step);
+    const x = scale(-0.5, duration, left, right), y = scale(0, max, bottom, top);
+    const grid = Array.from({ length: max / step + 1 }, (_, i) => {
+      const value = i * step;
+      return line(left, y(value), right, y(value), 'class="chartGrid"') +
+        text(left - 8, y(value) + 4, value, 'text-anchor="end"');
+    }).join("");
+    const timeTicks = frames.filter((_, i) => i % 2 === 0 || i === frames.length - 1)
+      .map(f => text(x(f.demoTimeS), bottom + 16, f.demoTimeS + " s", 'text-anchor="middle"')).join("");
+    const rangeStart = x(Math.max(-0.5, frames[start].demoTimeS - 0.5));
+    const rangeEnd = x(Math.min(duration, frames[end].demoTimeS + 0.5));
+    const band = `<rect data-count-window x="${rangeStart}" y="${top}" width="${rangeEnd - rangeStart}" height="${bottom - top}"/>`;
+    const reference = inventory == null ? "" : line(left, y(inventory), right, y(inventory), 'class="countInventoryLine"') +
+      text(right - 3, y(inventory) - 6, "Inventory reference", 'text-anchor="end" data-count-reference');
+    const summaries = analysis ? countWindowMarks(frames.slice(start, end + 1), duration, windows, x, y) : "";
+    const current = x(frames[frame].demoTimeS);
+    const cursor = line(current, top, current, track == null ? bottom : trackY + 9, 'class="countSampleCursor"');
+    const trackPresence = track == null ? null : frames.map(f => f.trackIds.includes(track));
+    const points = frames.map((f, i) => {
+      const present = trackPresence?.[i];
+      const selected = i === frame;
+      const cx = x(f.demoTimeS), cy = y(f.count);
+      const detections = `${f.count} ${f.count === 1 ? "detection" : "detections"}`;
+      const label = `${f.demoTimeS} s, ${detections}${trackPresence ? `, track #${track} ${present ? "recorded" : "not recorded"}` : ""}`;
+      const hitSize = compact ? 11 : 17;
+      const leftHit = Math.max(cx - hitSize, i > 0 ? (cx + x(frames[i - 1].demoTimeS)) / 2 : cx - hitSize);
+      const rightHit = Math.min(cx + hitSize, i + 1 < frames.length ? (cx + x(frames[i + 1].demoTimeS)) / 2 : cx + hitSize);
+      const kind = selected ? "selected" : i >= start && i <= end ? "included" : "outside";
+      const status = inventory != null && f.count > inventory ? "above" : "";
+      const point = `<g ${pointAttrs("frame", i, label)} aria-pressed="${selected}">
+        <rect class="countHit" x="${leftHit}" y="${cy - 14}" width="${rightHit - leftHit}" height="28" rx="5" fill="transparent"/>
+        <circle data-count-observation="${f.count}" class="countPoint ${kind} ${status}" cx="${cx}" cy="${cy}" r="${selected ? 6.5 : 4}"/>
+        ${title(label)}</g>`;
+      if (!trackPresence) return point;
+      const marker = `<circle data-track-present="${present}" class="countTrackDot ${selected ? "current" : ""}" cx="${cx}" cy="${trackY}" r="${present ? 4.5 : 3.5}"/>`;
+      const trackSample = present ? `<g ${pointAttrs("count-track-frame", i, `Track #${track} recorded at ${f.demoTimeS} s`)} aria-pressed="${selected}">
+        <rect class="countHit" x="${leftHit}" y="${trackY - 10}" width="${rightHit - leftHit}" height="20" rx="4" fill="transparent"/>
+        ${marker}</g>` : marker;
+      return point + trackSample;
+    }).join("");
+    const trackRow = track == null ? "" : line(left, trackY, right, trackY, 'class="chartGrid"') +
+      text(left - 6, trackY + 4, "T" + track, 'data-count-track-label text-anchor="end"');
+    const sample = frames[frame];
+    const sampleLabel = `${sample.count} at ${sample.demoTimeS} s`;
+    const labelX = Math.max(34, Math.min(width - 36, current));
+    const closeToReference = compact && inventory != null && current > right - 105
+      && Math.abs(y(sample.count) - y(inventory)) < 12;
+    const labelY = closeToReference ? y(sample.count) + 17 : Math.max(12, y(sample.count) - 12);
+    const annotation = text(labelX, labelY, sampleLabel, 'text-anchor="middle" data-count-annotation');
+    const markerLegend = track == null ? "" : `<div class="countTrackLegend"><span><i aria-hidden="true">●</i> Recorded</span><span><i aria-hidden="true">○</i> Missing</span></div>`;
+    return `<svg id="countPlot" viewBox="0 0 ${width} ${height}" aria-label="Sampled detections by time" aria-describedby="countPlotHint" data-count-analysis="${analysis}">${band + grid + timeTicks + reference + cursor + summaries + trackRow + points + annotation}</svg>${markerLegend}`;
+  }
+  function countScatter(frames, frame, start, end, track, { upload = false, duration, windows, analysis = true, inventory = null, replay = null }) {
+    if (replay) return replayCountScatter(frames, frame, start, end, track, { duration, windows, analysis, inventory, replay });
     const top = upload ? 38 : T, bottom = upload ? 175 : analysis ? B : 102, height = upload ? 248 : analysis ? H : 145;
     const largest = Math.max(...frames.map(f => f.count));
     const step = Math.max(1, Math.ceil(largest / (upload ? 20 : 25))) * 5;
@@ -431,5 +509,5 @@
     return `<svg class="gatePlot" viewBox="0 0 246 143" aria-label="Precision versus end-to-end recall">
       ${grid}${text(x(0) + 4, 17, "Precision")}${text(x(0.5), 137, "Recall", 'text-anchor="middle"')}${dots}</svg>`;
   }
-  window.FishLedgerCharts = { weightPairs, weightScatterLegend, mountWeightScatter, lengthWeight, countScatter, countScatterLegend, syncCountScatter, qualityTradeoff, uploadTimeTicks };
+  window.FishLedgerCharts = { weightDifference, weightPairs, weightScatterLegend, mountWeightScatter, lengthWeight, countScatter, countScatterLegend, countReplayLayout, syncCountScatter, qualityTradeoff, uploadTimeTicks };
 })();

@@ -1,0 +1,178 @@
+body[data-task="fdwe"] .workspaceTitle {
+  min-height: 0;
+  margin-block: 0 10px;
+}
+body[data-task="fdwe"] .workspaceTitle h1 {
+  font-size: clamp(26px, 2.75vw, 40px);
+}
+body[data-task="fdwe"] #observe .sectionHead { padding-right: 13px; }
+body[data-task="fdwe"] #observe .sectionHead h2 { display: none; }
+body[data-task="fdwe"] #observe #mediaLabel { display: inline; }
+body[data-task="fdwe"] #observe > .legend {
+  position: static;
+  justify-content: flex-start;
+  max-width: none;
+  border-bottom: 1px solid var(--line);
+}
+body[data-task="fdwe"] .canvasTools { overflow: visible; }
+body[data-task="fdwe"] #fdwePolicyControls {
+  gap: 4px 12px;
+  padding: 6px 12px 7px;
+  border-bottom: 1px solid var(--line);
+}
+body[data-task="fdwe"] #fdwePolicyButtons {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: max-content;
+  max-width: 100%;
+}
+body[data-task="fdwe"] #fdweView { width: 100%; max-width: 100%; }
+body[data-task="fdwe"] #fdweChartDock { min-width: 0; }
+body[data-task="fdwe"] #observe #fdweChartDock #workChart {
+  display: block;
+  padding: 12px;
+}
+body[data-task="fdwe"] #workChart .chartHeading { flex-wrap: wrap; }
+body[data-task="fdwe"] #workChart #chartSummary {
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+body[data-task="fdwe"] #fdweIntervalControls {
+  padding: 12px;
+  background: var(--card);
+  border-top: 1px solid var(--line);
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 12px;
+}
+body[data-task="fdwe"] #chartActions .fdweDifferenceKey { margin: 0; }
+body[data-task="fdwe"] .fdweReason { min-height: 0; }
+body[data-task="fdwe"] .fdwePair,
+body[data-task="fdwe"] .fdwePairHead {
+  display: grid;
+  grid-template-columns: minmax(2.5ch, .55fr) minmax(7ch, 1fr) minmax(9ch, 1.35fr) minmax(7ch, 1fr);
+  gap: 3px 6px;
+  padding: 6px 8px;
+  font-size: .8125rem;
+  font-variant-numeric: tabular-nums;
+}
+body[data-task="fdwe"] .fdwePairHead {
+  color: var(--muted);
+  line-height: 1.2;
+}
+body[data-task="fdwe"] .fdwePair {
+  margin-bottom: 5px;
+  grid-template-rows: minmax(2.3em, auto) 18px;
+}
+body[data-task="fdwe"] .fdwePair :is(.fdwePairActual, .fdwePairDifference) { white-space: nowrap; }
+body[data-task="fdwe"] .fdwePairActual { color: var(--chart-measured); }
+body[data-task="fdwe"] .fdwePairPrediction { color: var(--chart-estimate); }
+body[data-task="fdwe"] .fdwePairDifference { font-weight: 650; }
+body[data-task="fdwe"] .fdwePairReason.withheld {
+  display: block;
+  line-height: 1.13;
+}
+body[data-task="fdwe"] .fdwePairTrack { grid-column: 1 / -1; height: 18px; margin-inline: 5px 31px; }
+body[data-task="fdwe"] .fdwePairMark { top: 50%; }
+body[data-task="fdwe"] .fdwePairMeasured { width: 3px; height: 17px; border-radius: 1px; }
+body[data-task="fdwe"] .fdwePairEstimate {
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--card);
+  background: var(--chart-estimate);
+}
+body[data-task="fdwe"] .fdwePairGap {
+  position: absolute;
+  top: 50%;
+  border-top: 2px solid var(--chart-neutral);
+}
+body[data-task="fdwe"] .fdwePairInterval {
+  top: 90%;
+  border-color: var(--accent);
+}
+body[data-task="fdwe"] .fdwePairRange {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: .75rem;
+}
+body[data-task="fdwe"] .fdwePairRange:empty { display: none; }
+body[data-task="fdwe"] .fdwePairAxis {
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0 0 6px;
+  padding: 0 40px 0 14px;
+}
+body[data-task="fdwe"] #canvasStage { min-height: 0; }
+body[data-task="fdwe"] #stage-fdwe { position: relative; }
+body[data-task="fdwe"] #fdweCanvas { width: 100%; height: auto; }
+
+@media (min-width: 901px) {
+  body[data-task="fdwe"] .appGrid {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    grid-template-areas: "observe observe" "verify explore";
+    gap: 9px 12px;
+  }
+  body[data-task="fdwe"] #observe {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    align-items: start;
+    overflow: visible;
+  }
+  body[data-task="fdwe"] #observe > .sectionHead { display: none; }
+  body[data-task="fdwe"] #observe > .canvasTools { grid-area: 1 / 1; align-self: stretch; border-bottom: 1px solid var(--line); }
+  body[data-task="fdwe"] #observe > .legend { grid-area: 1 / 2; align-self: stretch; }
+  body[data-task="fdwe"] #fdwePolicyControls {
+    grid-area: 2 / 1 / auto / -1;
+    grid-template-columns: max-content max-content minmax(0, 1fr);
+    align-items: center;
+    min-height: 52px;
+  }
+  body[data-task="fdwe"] #fdwePolicyControls .gateExplanation { grid-column: auto; }
+  body[data-task="fdwe"] #observe > #canvasStage {
+    grid-area: 3 / 1;
+    width: 100%;
+    height: auto;
+    align-self: stretch;
+    border-radius: 0 0 0 6px;
+  }
+  body[data-task="fdwe"] #stage-fdwe { min-height: 230px; }
+  body[data-task="fdwe"] #fdweCanvas {
+    width: auto;
+    max-width: 100%;
+    max-height: clamp(275px, 42vh, 450px);
+    object-fit: contain;
+  }
+  body[data-task="fdwe"] #fdweChartDock {
+    grid-area: 3 / 2;
+    align-self: stretch;
+    border-left: 1px solid var(--line);
+    background: var(--card);
+    border-radius: 0 0 6px 0;
+  }
+  body[data-task="fdwe"] #fdweChecks { grid-area: 3 / 2; }
+  body[data-task="fdwe"] #fdweChartDock #workChart { border-top: none; }
+  body[data-task="fdwe"] .fdweReadings {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-block: 5px;
+  }
+  body[data-task="fdwe"] #verifyBody :is(.fdweReason, .hint) { margin-block: 5px; }
+  body[data-task="fdwe"] #verify > .sectionHead { display: none; }
+  body[data-task="fdwe"] #explore > .sectionHead { justify-content: end; min-height: 25px; padding-block: 2px; }
+  body[data-task="fdwe"] #explore > .sectionHead h2 { display: none; }
+  body[data-task="fdwe"] #explore > .ctrlBody { padding-block: 7px; }
+}
+@media (max-width: 475px) {
+  body[data-task="fdwe"] #observe > .sectionHead { display: none; }
+  body[data-task="fdwe"] .workspace { padding-top: 12px; }
+  body[data-task="fdwe"] .workspaceTitle {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  body[data-task="fdwe"] #fdwePolicyControls .gateExplanation { min-height: 3em; }
+  body[data-task="fdwe"] #workChart[data-fdwe-chart="paired"] #chartSummary { flex-basis: 100%; min-height: 2.9em; }
+  body[data-task="fdwe"] .fdwePair { grid-template-rows: 3.35em 18px; }
+  body[data-task="fdwe"] #fdwePolicyButtons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+  body[data-task="fdwe"] #fdwePolicyButtons button { min-height: 35px; }
+  body[data-task="fdwe"] #fdweCanvas { flex-shrink: 0; }
+}

@@ -1,0 +1,101 @@
+body[data-task="fishvis"] .workspaceTitle {
+  min-block-size: 76px;
+  margin-bottom: 8px;
+}
+body[data-task="fishvis"] .workspaceTitle h1 {
+  font-size: clamp(1.7rem, 2.55vw, 2.45rem);
+  max-width: 37ch;
+}
+body[data-task="fishvis"] .workspaceActions { justify-content: flex-end; }
+body[data-task="fishvis"] #fvGuideStart:not([aria-pressed="true"]) { min-inline-size: 180px; }
+body[data-task="fishvis"] #fvGuideProgress { display: block; color: var(--accent); font-size: .8125rem; }
+body[data-task="fishvis"] #fvGuideStatus { color: var(--muted); }
+body[data-task="fishvis"] #fvGuideStatus.complete { color: var(--green); }
+body[data-task="fishvis"] :is(#fvGuideStatus, #fvGuideHintText) { margin: 2px 0 0; font-size: .8125rem; }
+body[data-task="fishvis"] #fvGuideHintText { position: absolute; z-index: 4; max-width: min(32rem, calc(100vw - 48px)); background: var(--dark); padding: 8px 12px; border: 1px solid var(--line2); border-radius: 4px; }
+body[data-task="fishvis"] .guideNav { flex-wrap: nowrap; }
+body[data-task="fishvis"] .guideNav .miniBtn { min-height: 40px; }
+body[data-task="fishvis"] :is(#fvGuideNext:enabled, #fvGuideInspect) { color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
+body[data-task="fishvis"] .appGrid {
+  grid-template-columns: minmax(0, 1fr) minmax(296px, 30%);
+  grid-template-areas: "observe explore";
+  align-items: start;
+}
+body[data-task="fishvis"] #verify { display: none; }
+body[data-task="fishvis"] #fvMeasurement { border-top: 1px solid var(--line); background: var(--sea-panel); }
+body[data-task="fishvis"] #fvMeasurement .verifyBody { padding: 9px 12px; }
+body[data-task="fishvis"] .canvasStage { height: min(47vh, calc(100vh - 477px)); min-height: 230px; }
+body[data-task="fishvis"] #stage-fishvis[data-fv-letterboxed] {
+  container-type: size;
+  overflow: hidden;
+  background: var(--dark);
+}
+body[data-task="fishvis"] #stage-fishvis[data-fv-letterboxed] .vwrap {
+  /* Leave at least 31 source pixels above and 33 below the filmed area. */
+  width: min(100cqw, 100cqh * 678 / 406);
+  height: auto;
+  aspect-ratio: 678 / 542;
+  flex: none;
+}
+body[data-task="fishvis"] .canvasTools { min-height: 37px; padding-block: 3px; }
+body[data-task="fishvis"] .legend { min-height: 23px; padding-block: 2px; }
+body[data-task="fishvis"] #observe .sectionHead { padding-block: 3px; min-height: 37px; }
+body[data-task="fishvis"] #fvFrameTools { padding-block: 5px; }
+body[data-task="fishvis"] #fvMeasurement .verifyBody { padding-block: 6px; }
+body[data-task="fishvis"] #fvMeasurement .fvMeasureChain { margin-top: 3px; }
+body[data-task="fishvis"] .fvChainHeader { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 8px; }
+body[data-task="fishvis"] .fvMeasureChain {
+  display: grid;
+  grid-template-columns: minmax(0, .78fr) auto minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 5px;
+  margin-top: 6px;
+}
+body[data-task="fishvis"] .fvMeasureChain > span { color: var(--muted); font-size: .875rem; }
+body[data-task="fishvis"] .fvMeasureChain .measureReadout {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 54px;
+  padding: 5px clamp(5px, 1vw, 12px);
+  background: var(--card);
+  border: 1px solid var(--line);
+  line-height: 1.2;
+}
+body[data-task="fishvis"] .fvMeasureChain .measureReadout[aria-pressed="true"] { background: var(--accent-light); border-color: var(--accent); }
+body[data-task="fishvis"] .fvMeasureChain [data-step="frame"] .measureReadoutLabel { font-size: 1rem; font-weight: 700; }
+body[data-task="fishvis"] .fvMeasureChain .measureReadoutValue { font-size: clamp(.8125rem, 2.6vw, 1.125rem); font-variant-numeric: tabular-nums; }
+body[data-task="fishvis"] .fvMeasureChain :is(.measureReadoutValue, .measureReadoutLabel) { white-space: normal; overflow-wrap: anywhere; }
+body[data-task="fishvis"] [data-weight-available="true"] [data-step="weight"] .measureReadoutValue { color: var(--overlay-available); }
+body[data-task="fishvis"] #fvMeasureReason { min-block-size: 0; color: var(--chart-warning); }
+body[data-task="fishvis"] #fvMeasureReason:empty { display: none; }
+body[data-task="fishvis"] #fvCalculation .equation { color: var(--muted); font-size: .8125rem; }
+body[data-task="fishvis"] #fvFrameTools { background: var(--sea-panel); border-top: 1px solid var(--line); }
+body[data-task="fishvis"] .batchBar { flex-wrap: wrap; }
+@media (min-width: 1170px) {
+  body[data-task="fishvis"] .workspaceTitle { min-block-size: 88px; }
+}
+@media (max-width: 820px) {
+  body[data-task="fishvis"] .appGrid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "observe" "explore"; }
+}
+@media (max-width: 680px) {
+  body[data-task="fishvis"] .workspaceTitle { display: grid; align-content: start; min-block-size: 151px; gap: 7px; }
+  body[data-task="fishvis"] .workspaceActions { justify-content: flex-start; }
+  body[data-task="fishvis"] .guideNav { flex-wrap: wrap; }
+  body[data-task="fishvis"] .canvasStage { height: clamp(220px, 67vw, 340px); }
+}
+@media (max-width: 400px) {
+  body[data-task="fishvis"] .fvMeasureChain { gap: 3px; }
+  body[data-task="fishvis"] .fvMeasureChain .measureReadoutLabel { font-size: .75rem; }
+  body[data-task="fishvis"] #fvFrameTools .chartButtons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body[data-task="fishvis"] .fvMeasureChain { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.14fr) auto minmax(0, 1.2fr) auto minmax(0, 1.05fr); }
+  body[data-task="fishvis"] .fvMeasureChain .measureReadout { min-height: 61px; padding-inline: 4px; }
+  body[data-task="fishvis"] .fvMeasureChain .measureReadoutValue { font-size: .85rem; }
+}
+@media (max-width: 360px) {
+  body[data-task="fishvis"] .fvMeasureChain { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+  body[data-task="fishvis"] .fvMeasureChain button:nth-of-type(2) + span { display: none; }
+  body[data-task="fishvis"] .fvMeasureChain button:nth-of-type(3) { grid-column: 1; grid-row: 2; }
+  body[data-task="fishvis"] .fvMeasureChain button:nth-of-type(3) + span { grid-column: 2; grid-row: 2; }
+  body[data-task="fishvis"] .fvMeasureChain button:nth-of-type(4) { grid-column: 3; grid-row: 2; }
+}

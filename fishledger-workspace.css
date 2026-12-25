@@ -20,6 +20,7 @@
   --overlay-available: #86e09e;
   --overlay-withheld: #ffb15c;
   --overlay-detected: #72c9f4;
+  --count-track: #a7e7c7;
   --overlay-measured: #c8efc9;
   --green: var(--chart-measured);
   --blue: var(--chart-estimate);
@@ -151,9 +152,6 @@ body[data-task="griidc"] .clipLibrary[href$="griidc"] { display: inline-flex; al
 .toolSet { flex-wrap: wrap; align-content: center; row-gap: 4px; }
 .canvasStage { flex: none; height: clamp(280px, 47vh, 510px); }
 body[data-task="griidc"] #legend { display: none; }
-@media (min-width: 901px) {
-  body[data-task="griidc"] .canvasStage { height: clamp(252px, 34vh, 450px); }
-}
 body:not([data-task="fdwe"]) #fdweError,
 body:not([data-task="fishvis"]) #fvError,
 body:not([data-task="griidc"]) #gError { display: none; }
@@ -393,8 +391,6 @@ summary { font-weight: 650; cursor: pointer; }
 .measureVerify .inlineActions .miniBtn, .countVerify .miniBtn { min-height: 36px; }
 .verifyReadouts div { padding-block: 6px; }
 .verifyReadouts dd { font-size: 1rem; }
-#gFrameLabel { display: none; position: absolute; inset: auto 0 0 auto; padding: 4px 8px; margin: 0; background: var(--dark); }
-body[data-task="griidc"] #gFrameLabel:not(:empty) { display: block; }
 #gViewButtons { margin: 0; }
 #gWindowControls { display: grid; gap: 12px; }
 #gCompactChart { grid-area: chart; min-width: 0; }
@@ -544,12 +540,10 @@ table.ledgerTable tr.row.flash { background: #504437; }
   .subtitle { display: none; }
   .workspaceTitle { align-items: flex-start; flex-direction: column; }
   .appGrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "observe observe" "verify explore"; }
-  body[data-task="griidc"] .appGrid { grid-template-areas: "observe observe" "verify explore" "chart chart"; }
   .ledgerCol, #observe, #verify { scroll-margin-top: 90px; }
 }
 @media (max-width: 515px) {
   .appGrid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "observe" "verify" "explore"; }
-  body[data-task="griidc"] .appGrid { grid-template-areas: "observe" "verify" "explore" "chart"; }
   .workspace { padding-top: 21px; }
   .workspaceTitle { margin-bottom: 18px; }
   .topbar { gap: 5px 7px; }
@@ -565,4 +559,163 @@ table.ledgerTable tr.row.flash { background: #504437; }
   .ledgerDrawer { border-top: 1px solid var(--line); border-left: 0; }
   .legend { height: auto; }
   .toolSet .chips { max-width: 140px; }
+}
+
+/* Count replay. The time plot remains a single shared DOM node. */
+body[data-task="griidc"] {
+  --count-review: #f5c482;
+  --count-inventory: #99c4cb;
+}
+body[data-task="griidc"] .workspaceTitle {
+  min-block-size: 0;
+  margin: 0 0 8px;
+  gap: 8px 18px;
+}
+body[data-task="griidc"] .workspaceTitle h1 {
+  font-size: clamp(24px, 2.52vw, 37px);
+  letter-spacing: -.028em;
+}
+#gSource {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 14px;
+  margin-top: 1px;
+  color: var(--muted);
+  font-size: .8125rem;
+}
+body[data-task="griidc"] #gSource .clipLibrary { min-height: 20px; margin: 0; }
+#gCountHighest {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  min-width: 104px;
+}
+#gCountHighest:hover { background: #d2f1ed; }
+body[data-task="griidc"] .appGrid {
+  grid-template-columns: minmax(0, 2.08fr) minmax(285px, 1fr);
+  grid-template-areas: "observe verify" "chart chart" "explore explore";
+  align-items: stretch;
+  gap: 9px 14px;
+}
+body[data-task="griidc"] .appGrid > :is(.evidenceCol, .verifyCol) > .sectionHead { display: none; }
+body[data-task="griidc"] #observe > .canvasTools {
+  order: 1;
+  padding: 4px 10px;
+  border-top: 1px solid var(--line);
+  border-bottom: 0;
+  overflow: visible;
+}
+body[data-task="griidc"] .canvasStage {
+  height: clamp(310px, 44.4vh, 500px);
+  background: #081823;
+}
+#tools-griidc .miniBtn { min-width: 32px; min-height: 34px; }
+#tools-griidc .miniBtn[aria-disabled="true"] { opacity: .5; }
+#gFrameRange { accent-color: var(--accent); }
+#gPlaybackTime { min-width: 41px; color: var(--muted); font-variant-numeric: tabular-nums; }
+body[data-task="griidc"] #verify { justify-content: start; }
+body[data-task="griidc"] #verifyBody { padding: 12px clamp(12px, 1.45vw, 24px) 6px; }
+.countVerify .resultName { color: var(--muted); font-weight: 600; }
+.countVerify .resultNumber { margin: 2px 0 10px; color: var(--accent); font-size: clamp(52px, 5vw, 76px); line-height: .98; }
+body[data-task="griidc"] .countVerify .resultNumber span { color: var(--ink); font-size: clamp(17px, 1.6vw, 25px); }
+.countVerify .verifyReadouts { margin: 0; gap: 12px; }
+.countVerify .verifyReadouts dd { color: var(--ink); }
+.countVerify .inlineActions { margin-top: 7px; gap: 4px 7px; }
+.countVerify .countUnique {
+  color: var(--accent); text-decoration: underline; text-underline-offset: 3px;
+  border: 0; background: transparent; padding: 0; border-radius: 2px;
+}
+.countVerify .countUnique:hover { color: var(--ink); }
+.countVerify .miniBtn { min-height: 33px; }
+.countReview { padding-top: 3px; }
+.countVerify .countReview p { margin: 3px 0; font-size: .875rem; line-height: 1.32; }
+.countReview .countWarning { color: var(--count-review); font-weight: 700; }
+#gCountWhyText { color: var(--ink); }
+#gCountTip { max-width: 42ch; }
+#gTrackControls {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 8px; align-items: center;
+  margin: auto clamp(12px, 1.45vw, 24px) 10px;
+  padding-top: 9px; border-top: 1px solid var(--line);
+}
+#gTrackControls label { font-size: .8125rem; color: var(--muted); }
+#gTrackSelect { grid-column: 2 / -1; min-width: 0; width: 100%; min-height: 33px; padding: 3px 6px; border: 1px solid var(--line2); border-radius: 4px; background: var(--panel); }
+#gTrackHint { grid-column: 1 / 3; margin: 1px 0 0; align-content: center; min-height: 30px; }
+#gTrackJump { grid-column: 3; justify-self: end; }
+#gCompactChart {
+  border: 1px solid var(--sea-line); border-radius: 7px;
+  background: var(--sea-panel); overflow: hidden;
+}
+#gCompactChart #workChart { border: 0; border-radius: 0; padding: 7px 0 0; background: transparent; }
+#gCompactChart .chartHeading { margin-inline: 13px; justify-content: flex-start; flex-wrap: wrap; }
+#gCompactChart .chartHeading h3 { font-size: 1rem; }
+#gCompactChart #chartSummary { color: var(--muted); }
+#gCompactChart .countChartMeta { display: flex; align-items: center; flex-wrap: wrap; margin-left: auto; gap: 4px 10px; font-size: .8125rem; color: var(--muted); }
+#gCompactChart .countChartMeta strong { color: var(--accent); font-variant-numeric: tabular-nums; }
+#gCompactChart #chartSurface { position: relative; }
+#gCompactChart #countPlot { display: block; max-height: none; }
+#gCompactChart #countPlot .chartText { font-size: 13px; }
+#gCompactChart #countPlot .countMeanLine,
+#gCompactChart #countPlot .countRangeStem,
+#gCompactChart #countPlot .countMeanMark { opacity: .38; stroke-width: 1.2px; pointer-events: none; }
+#gCompactChart .countSampleCursor { stroke: var(--accent); stroke-width: 1px; opacity: .6; pointer-events: none; }
+#gCompactChart .countInventoryLine { stroke: var(--count-inventory); stroke-dasharray: 5 5; opacity: .75; pointer-events: none; }
+#gCompactChart [data-count-reference] { fill: var(--count-inventory); paint-order: stroke; stroke: var(--sea-panel); stroke-width: 4px; pointer-events: none; }
+#gCompactChart [data-count-window] { fill: var(--accent-light); opacity: .23; pointer-events: none; }
+#gCompactChart .countPoint { fill: var(--chart-estimate); stroke: var(--sea-panel); stroke-width: 1px; pointer-events: none; }
+#gCompactChart .countPoint.outside { fill: var(--chart-neutral); opacity: .58; }
+#gCompactChart .countPoint.selected { fill: var(--accent); stroke-width: 1.4px; }
+#gCompactChart .countPoint.selected.above { stroke: var(--count-review); stroke-width: 2.4px; }
+#gCompactChart [data-count-annotation] { fill: var(--accent); font-weight: 700; paint-order: stroke; stroke: var(--sea-panel); stroke-width: 4px; pointer-events: none; }
+#gCompactChart .countTrackDot { fill: var(--sea-panel); stroke: var(--chart-neutral); stroke-width: 1.2px; pointer-events: none; }
+#gCompactChart .countTrackDot[data-track-present="true"] { fill: var(--count-track); stroke: var(--count-track); }
+#gCompactChart .countTrackDot.current { stroke: var(--count-track); stroke-width: 2.4px; }
+#gCompactChart [data-count-track-label], .countTrackLegend i { fill: var(--count-track); color: var(--count-track); font-weight: 700; font-style: normal; }
+.countTrackLegend { display: flex; justify-content: flex-end; gap: 5px 12px; padding-inline: 13px; font-size: .8125rem; line-height: 1.25; color: var(--muted); }
+#gWindowControls { padding: 0 0 5px; gap: 4px; }
+#gWindow { border: 0; border-radius: 0; padding: 0; }
+#gWindow .countWindowTrack { height: 38px; align-items: start; margin-left: max(0px, calc(var(--count-left, 42px) - 12px)); margin-right: max(0px, calc(var(--count-right, 42px) - 12px)); }
+#gWindow .countWindowTrack input { height: 19px; accent-color: var(--accent); }
+#gWindow .countWindowTrack input::-webkit-slider-thumb { height: 18px; border-radius: 5px; }
+#gWindow .countWindowTrack input::-moz-range-thumb { width: 20px; height: 16px; }
+#gWindow .countWindowValues { margin-inline: var(--count-left, 42px) var(--count-right, 42px); }
+#gWindow .countWindowValues span { color: var(--muted); font-size: inherit; }
+#gFrameOutside { margin: 0 13px 4px; }
+body[data-task="griidc"] #explore .ctrlBody { padding: 9px 13px 12px; }
+body[data-task="griidc"] #explore .sectionHead { padding-block: 6px; }
+#ctrl-griidc #countPlotHint { margin: 0; }
+#ctrl-griidc #gFrequency { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(225px, 100%), 1fr)); gap: 2px 15px; }
+
+@media (min-width: 901px) {
+  body[data-task="griidc"] .topbar { height: 53px; }
+}
+@media (min-width: 901px) and (min-height: 900px) {
+  .countVerify .resultNumber { margin-block: 10px 20px; }
+  .countVerify .verifyReadouts dd { font-size: 1.25rem; }
+  .countVerify .inlineActions { margin-block: 16px 10px; }
+  .countVerify .countReview p { font-size: 1rem; line-height: 1.5; }
+  #gTrackControls { padding-block: 16px 6px; gap: 8px; }
+}
+@media (max-width: 900px) {
+  body[data-task="griidc"] .appGrid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "observe" "verify" "chart" "explore"; }
+  body[data-task="griidc"] .canvasStage { height: auto; aspect-ratio: 16 / 9; }
+  body[data-task="griidc"] .workspace { padding-top: 12px; }
+  body[data-task="griidc"] .workspaceTitle h1 { font-size: clamp(23px, 5.6vw, 30px); }
+  .countVerify .resultNumber { font-size: clamp(42px, 11vw, 60px); }
+  #gTrackControls { margin-top: 7px; }
+  body[data-task="griidc"] .ledgerHead { flex-wrap: wrap; height: auto; flex-basis: auto; padding-block: 6px; }
+  body[data-task="griidc"] .filterPills { flex-wrap: wrap; }
+  #gCompactChart .chartHeading { gap: 3px 9px; }
+  #gCompactChart .countChartMeta { margin-left: 0; }
+  #gCompactChart #countPlot .chartText { font-size: 10px; }
+}
+@media (max-width: 420px) {
+  body[data-task="griidc"] #observe > .canvasTools { padding-inline: 5px; }
+  #tools-griidc #gFrameRange { width: 1px; min-width: 42px; }
+  #tools-griidc .checkField { gap: 2px; }
+  #tools-griidc .checkField input { margin-inline: 0; }
+  #tools-griidc { gap: 4px; }
+  #tools-griidc .miniBtn { min-width: 27px; padding-inline: 5px; }
+  #tools-griidc .sampleSelect { min-width: 49px; padding-inline: 3px; }
+  #gPlaybackTime { min-width: 30px; font-size: .8125rem; }
 }
