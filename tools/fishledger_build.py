@@ -228,9 +228,11 @@ def main():
         "assets": {
             "css": "styles.css",
             "fdweIndex": "validation/fishledger/v2/fdwe-index.json",
+            "fdweFullTest": "validation/fishledger/v2/fdwe-full-test.json",
             "fdweDefault": f"validation/fishledger/v2/fdwe/{cache['defaultSampleId'].replace('.png', '')}.json",
             "fdweEval": "validation/fishledger/fdwe-policy-eval.json",
             "fishvisCache": "validation/fishledger/v2/fishvis-entities.json",
+            "fishvisCoverage": "validation/fishledger/v2/fishvis-coverage.json",
             "fishvisConfig": "configs/fishledger-fishvis-v2.json",
             "fishvisVideo": "assets/phase2/fishvis-b04-760-1087.webm",
             "griidcScene": "assets/demo-videos/griidc-scene.json",
@@ -258,6 +260,11 @@ def main():
         },
     }
     (V2 / "entry-manifest.json").write_text(json.dumps(entry_manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+    # Build interactive coverage only after the fixed evaluation and its asset hashes are complete.
+    for script in ("build-fishvis-coverage.cjs", "build-fdwe-full.cjs"):
+        subprocess.run(["node", str(TOOLS / script)], cwd=SITE, check=True)
+    for key in ("fishvisCoverage", "fdweFullTest"):
+        outputs.append(entry("output", entry_manifest["assets"][key]))
     manifest["outputs"] = outputs + [entry("output", "validation/fishledger/v2/entry-manifest.json"),
                                      entry("output", "validation/fishledger/v2/fdwe-index.json")]
     manifest["buildId"] = entry_manifest["buildId"]

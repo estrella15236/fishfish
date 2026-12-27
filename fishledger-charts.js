@@ -10,7 +10,7 @@
   const line = (x1, y1, x2, y2, extra = "") => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${extra}/>`;
   const title = value => `<title>${esc(value)}</title>`;
   // The rotated title needs room for the larger text used on phones.
-  const svg = (id, label, inner) => `<svg id="${id}" viewBox="-12 0 ${W + 12} ${H + 4}" aria-label="${esc(label)}">${inner}</svg>`;
+  const svg = (id, label, inner) => `<svg id="${id}" aria-label="${esc(label)}">${inner}</svg>`;
   function axes(x, y, xTicks, yTicks, xLabel, yLabel, right = R, bottom = B, height = H, horizontalTitle = false) {
     const yTitle = horizontalTitle ? text(L + 3, 28, yLabel) :
       text(13, (bottom + T) / 2, yLabel, `text-anchor="middle" transform="rotate(-90 13 ${(bottom + T) / 2})"`);
@@ -84,11 +84,11 @@
     return keys.map(key => scatterMarks[key]).map(mark =>
       `<span><svg class="scatterLegendMark" viewBox="-8 -8 16 16" aria-hidden="true" style="color:var(--chart-${mark.color})">${mark.shape}</svg>${mark.label}</span>`).join("");
   }
-  function drawWeightScatter(rows, selected, brushed, view, intervals) {
-    const x = scale(...view.x, L, R), y = scale(...view.y, B, T);
+  function drawWeightScatter(rows, selected, brushed, view, intervals, right) {
+    const x = scale(...view.x, L, right), y = scale(...view.y, B, T);
     const low = Math.max(view.x[0], view.y[0]), high = Math.min(view.x[1], view.y[1]);
     const reference = high > low ? line(x(low), y(low), x(high), y(high), 'class="chartReference"') : "";
-    const raw = axes(x, y, weightTicks(view.x), weightTicks(view.y), "Weighed (g)", "Estimated (g)") + reference;
+    const raw = axes(x, y, weightTicks(view.x), weightTicks(view.y), "Weighed (g)", "Estimated (g)", right) + reference;
     const points = [];
     const marks = rows.map(r => {
       if (r.actual < view.x[0] || r.actual > view.x[1]) return "";
@@ -117,18 +117,26 @@
   }
 
   function mountWeightScatter(container, rows, { selected, brushed, viewState, intervals, onPoint, onGroup, onClearGroup, onView }) {
-    const full = Math.ceil(Math.max(100, ...rows.flatMap(row => [row.actual, row.accepted ? row.estimate : 0,
-      intervals ? row.interval?.upper ?? 0 : 0])) / 100) * 100;
+    const maximum = Math.max(0, ...rows.flatMap(row => [row.actual, row.accepted ? row.estimate : 0,
+      intervals ? row.interval?.upper ?? 0 : 0]));
+    const rounded = Math.max(100, Math.ceil(maximum / 100) * 100);
+    // Take the shorter axis as the reference so the focus ring fits at either upper edge.
+    const markerFraction = 1 - 10 / (B - T);
+    const full = maximum > rounded * markerFraction
+      ? Math.ceil(maximum / markerFraction / 10) * 10
+      : rounded;
     const home = { x: [0, full], y: [0, full] };
     container.innerHTML = svg("fdwePlot", "Measured and estimated fish weights",
-      `<defs><clipPath id="fdwePlotClip"><rect x="${L}" y="${T}" width="${R - L}" height="${B - T}"/></clipPath></defs>
-      <rect class="scatterHitArea" x="${L}" y="${T}" width="${R - L}" height="${B - T}" fill="transparent"/>
+      `<defs><clipPath id="fdwePlotClip"><rect x="${L}" y="${T}" height="${B - T}"/></clipPath></defs>
+      <rect class="scatterHitArea" x="${L}" y="${T}" height="${B - T}" fill="transparent"/>
       <g class="scatterContent"></g><rect class="chartBrush" hidden x="0" y="0" width="0" height="0"/>`);
     const plot = container.querySelector("#fdwePlot");
     plot.setAttribute("aria-describedby", "weightPlotHint");
     plot.setAttribute("tabindex", "0");
     const content = plot.querySelector(".scatterContent");
     const brush = plot.querySelector(".chartBrush");
+    const plotRects = plot.querySelectorAll("#fdwePlotClip rect, .scatterHitArea");
+    let right;
     let gesture = null, points = [], hovered = null;
     const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
     const boundedRange = ([min, max]) => {
@@ -145,7 +153,7 @@
     function draw(view) {
       const next = { x: boundedRange(view.x), y: boundedRange(view.y) };
       viewState.viewport = next.x[1] - next.x[0] === full && next.y[1] - next.y[0] === full ? null : next;
-      const frame = drawWeightScatter(rows, selected, brushed, viewport(), intervals);
+      const frame = drawWeightScatter(rows, selected, brushed, viewport(), intervals, right);
       points = frame.points;
       content.innerHTML = frame.markup;
       showHoveredPoint(null);
@@ -160,7 +168,7 @@
       draw({ x: resized(view.x), y: resized(view.y) });
     }
     const mouse = e => new DOMPoint(e.clientX, e.clientY).matrixTransform(plot.getScreenCTM().inverse());
-    const inPlot = p => p.x >= L && p.x <= R && p.y >= T && p.y <= B;
+    const inPlot = p => p.x >= L && p.x <= right && p.y >= T && p.y <= B;
     function nearestPoint(event) {
       const p = mouse(event);
       if (!inPlot(p)) return null;
@@ -182,12 +190,12 @@
       plot.toggleAttribute("data-over-point", Boolean(hovered));
     }
     function boxTo(p) {
-      const x = clamp(p.x, L, R), y = clamp(p.y, T, B);
+      const x = clamp(p.x, L, right), y = clamp(p.y, T, B);
       return { x: Math.min(gesture.x, x), y: Math.min(gesture.y, y),
         width: Math.abs(x - gesture.x), height: Math.abs(y - gesture.y) };
     }
     function translate(view, dx, dy) {
-      const shiftX = dx * (view.x[1] - view.x[0]) / (R - L);
+      const shiftX = dx * (view.x[1] - view.x[0]) / (right - L);
       const shiftY = dy * (view.y[1] - view.y[0]) / (B - T);
       draw({ x: view.x.map(v => v + shiftX), y: view.y.map(v => v + shiftY) });
     }
@@ -271,12 +279,22 @@
       // Zoom and pan redraw the points. Keep keyboard focus on the plot.
       plot.focus({ preventScroll: true });
     });
-    draw(viewport());
-    return { setMode, zoom, reset };
+    function resize() {
+      // A narrower viewBox keeps labels and hit targets readable without stretching the plot.
+      const width = clamp(Math.round(container.clientWidth * 1.15), 280, W + 12);
+      const nextRight = width - (W + 12 - R);
+      if (right === nextRight) return;
+      right = nextRight;
+      plot.setAttribute("viewBox", `-12 0 ${width} ${H + 4}`);
+      plotRects.forEach(rect => rect.setAttribute("width", right - L));
+      draw(viewport());
+    }
+    resize();
+    return { setMode, zoom, reset, resize };
   }
   function lengthWeight(species, active, records) {
     const { minMm, maxMm, a, b } = species;
-    const left = 54, right = 296, top = 32, bottom = 154;
+    const left = 54, right = 296, top = 32, bottom = 149;
     const weight = length => a * (length / 10) ** b;
     const extent = active.scaleBounds || [active.baseline, active.length ?? active.baseline];
     const min = Math.max(0, Math.floor(Math.min(minMm, ...extent) / 25) * 25 - 25);
@@ -291,13 +309,13 @@
     }).join(" ");
     const band = `<rect data-reporting-range x="${x(minMm)}" y="${top}" width="${x(maxMm) - x(minMm)}" height="${bottom - top}" fill="var(--accent-light)"/>`;
     const raw = yTicks.map(v => line(left, y(v), right, y(v), 'class="chartGrid"') +
-      text(left - 6, y(v) + 5, v, 'text-anchor="end"')).join("") +
-      xTicks.map(v => text(x(v), bottom + 19, v, 'text-anchor="middle"')).join("") +
-      text(left, 21, "Estimated weight (g)") + text(right, bottom + 41, "Total length (mm)", 'text-anchor="end"') +
+      text(left - 16, y(v), v, 'text-anchor="end" dominant-baseline="middle"')).join("") +
+      xTicks.map(v => text(x(v), bottom + 21, v, 'text-anchor="middle"')).join("") +
+      text(left, 21, "Estimated weight (g)") + text(right, bottom + 46, "Total length (mm)", 'text-anchor="end"') +
       line(x(minMm), bottom, x(minMm), top, 'class="chartReference"') + line(x(maxMm), bottom, x(maxMm), top, 'class="chartReference"') +
       `<polyline points="${path(minMm, maxMm)}" fill="none" stroke="var(--accent)" stroke-width="2.5"/>`;
     const other = records.filter(r => r.length >= min && r.length <= max).map(r => {
-      const label = `Fish #${r.id}, ${number(r.length, 1)} mm, ${number(r.weight, 1)} g`;
+      const label = `${r.label || `Fish #${r.id}`}, ${number(r.length, 1)} mm, ${number(r.weight, 1)} g`;
       return `<circle ${pointAttrs("fish", r.id, label)} cx="${x(r.length)}" cy="${y(r.weight)}" r="4" fill="var(--card)" stroke="var(--accent)" stroke-width="2">${title(label)}</circle>`;
     }).join("");
     const baseline = active.baselineWeight != null
@@ -305,7 +323,7 @@
       : "";
     let mark = "";
     if (active.length != null) {
-      const px = x(active.length), label = `Fish #${active.id}, ${number(active.length, 1)} mm`;
+      const px = x(active.length), label = `${active.label || `Fish #${active.id}`}, ${number(active.length, 1)} mm`;
       mark = active.weight != null
         ? `<circle ${pointAttrs("fish", active.id, label + `, ${number(active.weight, 1)} g`)} data-current-point aria-pressed="true" cx="${px}" cy="${y(active.weight)}" r="6" fill="var(--overlay-available)" stroke="var(--card)" stroke-width="2">${title(label + `, ${number(active.weight, 1)} g`)}</circle>`
         : `<g data-withheld-length>${title(label + ", weight withheld")}
@@ -373,7 +391,7 @@
   function replayCountScatter(frames, frame, start, end, track, { duration, windows, analysis, inventory, replay }) {
     const { width, left, right } = replay;
     const compact = width < 600;
-    const top = 18, bottom = top + (compact ? 109 : Math.round(Math.min(148, Math.max(112, innerHeight * 0.158))));
+    const top = 18, bottom = top + (compact ? 109 : Math.round(Math.min(148, Math.max(100, innerHeight * 0.14))));
     const trackY = bottom + 31;
     const height = track == null ? bottom + 23 : trackY + 10;
     const largest = Math.max(inventory ?? 0, ...frames.map(f => f.count));

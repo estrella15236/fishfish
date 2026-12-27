@@ -131,7 +131,7 @@ function harness({ classifierLoaded = true, ensureClassifierResult = true, detFa
     h.S.kind = 'image'; h.S.dets = [d]; h.S.selected = 0; h.S.scale = { mmPerPx: 2 };
     const w = h.weightFor(d); h.recomputeSummary(); h.renderSelected(); h.renderSummary();
     assert.equal(w, null, 'blocked detection must not have a weight');
-    assert.equal(h.get('#uw-entity-badge').textContent, 'Measurement blocked');
+    assert.equal(h.get('#uw-entity-badge').textContent, 'Measurement withheld');
     assert.equal(h.S.summary.weighed, 0);
     assert.equal(h.S.summary.complete, null);
     cases.push({ id: 'B03_blocked_measurement_has_no_weight', pass: true, observed: { weight: w, badge: h.get('#uw-entity-badge').textContent, summary: h.S.summary } });

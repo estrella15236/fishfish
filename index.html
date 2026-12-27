@@ -317,10 +317,10 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
 .toast.ok{background:#0f172a;color:#e2e8f0}
 .toast.bad{background:#7f1d1d;color:#fee2e2}
 </style>
-<link rel="stylesheet" href="./fishledger-workspace.css?v=count-v3" />
+<link rel="stylesheet" href="./fishledger-workspace.css?v=chi-detail-1" />
 <link rel="stylesheet" href="./fishledger-ocean.css?v=chi14" />
-<link rel="stylesheet" href="./fishledger-measure.css?v=research-v3" />
-<link rel="stylesheet" href="./fishledger-weight.css?v=research-v3" />
+<link rel="stylesheet" href="./fishledger-measure.css?v=coverage-1" />
+<link rel="stylesheet" href="./fishledger-weight.css?v=coverage-1" />
 </head>
 <body data-task="fishvis">
 <dialog class="opening" id="opening" aria-label="FishLedger">
@@ -350,18 +350,12 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
 <main class="workspace">
   <div class="workspaceTitle">
     <div class="titleCopy">
-      <span id="fvGuideProgress" hidden></span>
       <h1 id="workspaceHeading" tabindex="-1">Can you make this weight estimate disappear without changing the image?</h1>
       <div id="gSource" hidden><span>GRIIDC · Saved replay</span><a class="clipLibrary" href="./upload.html?examples&amp;from=griidc">Try other videos</a></div>
-      <div id="fvGuideMessage" hidden>
-        <p id="fvGuideStatus" role="status"></p>
-        <p class="hint" id="fvGuideHintText" hidden></p>
-      </div>
     </div>
     <div class="workspaceActions">
       <div class="guideNav" id="fvGuideNav" role="group" aria-label="Challenge steps" hidden>
         <button class="miniBtn" id="fvGuideBack" type="button">Back</button>
-        <button class="miniBtn" id="fvGuideHint" type="button" aria-controls="fvGuideHintText" aria-expanded="false">Hint</button>
         <button class="miniBtn" id="fvGuideNext" type="button" aria-describedby="fvGuideStatus" disabled>Next</button>
         <button class="miniBtn" id="fvGuideReturn" type="button" hidden>Return to Fish #21</button>
         <button class="miniBtn" id="fvGuideRetry" type="button" hidden>Retry frame</button>
@@ -382,8 +376,12 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
     <div class="legend" id="legend" aria-label="Box colors"></div>
     <div class="canvasTools">
       <div class="toolSet" id="tools-fdwe">
+        <label class="photoSelect">Dataset <select id="fdweCoverage" class="sampleSelect" aria-describedby="fdweCoverageStatus" disabled>
+          <option value="demo">Demo examples</option><option value="full">Full test set</option>
+        </select></label>
         <label class="photoSelect">Photo <select id="fdweSample" class="sampleSelect" aria-label="Choose a fish photo"></select></label>
         <label class="photoSelect">Fish <select id="fdweFish" class="sampleSelect" aria-label="Choose a fish in the photo"></select></label>
+        <span class="hint" id="fdweCoverageStatus" role="status"></span>
         <span class="grow"></span>
       </div>
       <div class="toolSet on" id="tools-fishvis">
@@ -408,14 +406,17 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
     </div>
 
     <div id="fdwePolicyControls" hidden>
-      <div class="ctrlLabel">Checks for keeping estimates</div>
-      <div class="seg" id="fdwePolicyButtons" role="group" aria-label="Checks for keeping weight estimates">
+      <div class="fdwePolicyCopy">
+        <h3 id="fdwePolicyHeading">Checks for keeping estimates</h3>
+        <p class="hint" id="gateExplanation">Checks detection and species confidence.</p>
+        <p class="hint" id="fdwePolicyGuide" role="status"></p>
+      </div>
+      <div class="seg" id="fdwePolicyButtons" role="group" aria-labelledby="fdwePolicyHeading">
         <button data-policy="fdwe_baseline" class="on" aria-describedby="gateExplanation">Basic checks</button>
         <button data-policy="fdwe_lenient" aria-describedby="gateExplanation">Clear photo</button>
         <button data-policy="fdwe_moderate" aria-describedby="gateExplanation">Clear photo + edge</button>
         <button data-policy="fdwe_strict" aria-describedby="gateExplanation">Species + edge</button>
       </div>
-      <p class="hint gateExplanation" id="gateExplanation">Checks detection and species confidence.</p>
     </div>
     <div class="canvasStage" id="canvasStage">
       <div class="stageView" id="stage-fdwe">
@@ -463,17 +464,36 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
         <button class="miniBtn" id="fvBatchView" type="button" aria-pressed="false">Batch</button>
       </div>
       <p class="hint" id="fvFrameHint"></p>
+      <div id="fvCoverageIssue" hidden>
+        <p class="hint" id="fvCoverageStatus" role="status"></p>
+        <button type="button" class="miniBtn" id="fvCoverageRetry">Retry full records</button>
+      </div>
     </div>
 
     <section id="fvOutputs" class="measureOutputs" aria-label="Measurement batch" hidden>
+      <div class="fvBatchControls">
+        <label class="field">Record set
+          <select id="fvCoverageScope" class="sampleSelect">
+            <option value="all">All tracked records</option>
+            <option value="evaluation">Original evaluation set</option>
+          </select>
+        </label>
+        <label class="field">Recorded fish <select id="fvFish" class="sampleSelect"></select></label>
+      </div>
       <div class="cascade" id="fvCascade"></div>
     </section>
       <div class="chartPanel" id="workChart">
-        <div class="chartHeading"><h3 id="chartTitle">Length–weight relationship</h3><span id="chartSummary"></span></div>
-        <div class="chartSpeciesFilter" id="fdweSpeciesFilter" role="group" aria-label="Filter by species" hidden>
-          <button class="miniBtn" id="fdweSpecies" type="button" aria-pressed="false" disabled>Whiting only</button>
-          <span class="hint" id="fdweSpeciesNotice" role="status"></span>
+        <div class="chartHeading">
+          <h3 id="chartTitle">Length–weight relationship</h3>
+          <div class="chartSpeciesFilter" id="fdweSpeciesFilter" hidden>
+            <label for="fdweSpecies">Species</label>
+            <select class="sampleSelect" id="fdweSpecies" aria-describedby="chartSummary fdweSpeciesNotice" disabled>
+              <option value="">All species</option>
+            </select>
+          </div>
+          <span id="chartSummary"></span>
         </div>
+        <p class="hint" id="fdweSpeciesNotice" role="status"></p>
         <div class="chartTools" id="chartTools" hidden></div>
         <div id="chartSurface"></div>
         <div id="chartActions"></div>
@@ -494,7 +514,7 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
     <div id="gTrackControls" hidden>
       <label for="gTrackSelect">Track</label>
       <select id="gTrackSelect" aria-describedby="gTrackHint"><option value="">No track selected</option></select>
-      <p class="hint" id="gTrackHint">Follow a recorded track across samples.</p>
+      <p class="hint" id="gTrackHint" role="status">Follow a recorded track across samples.</p>
       <button type="button" class="miniBtn" id="gTrackJump" hidden></button>
     </div>
   </section>
@@ -581,13 +601,18 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
             <button data-scale="off" aria-pressed="false" disabled>Off</button>
           </div>
         </div>
-        <div class="sliderField">
+        <div class="sliderField fvOffsetControl">
           <label for="fvOffset">Scale adjustment <output id="fvOffsetValue">0%</output></label>
           <input type="range" id="fvOffset" min="-10" max="10" step="0.5" value="0" disabled />
-          <div class="rangeTicks"><span>−10%</span><button class="axisTick" type="button" data-offset="0" disabled>0%</button><button class="axisTick" type="button" data-offset="5" disabled>+5%</button><span>+10%</span></div>
+          <div class="rangeTicks fvOffsetTicks"><span>−10%</span><button class="axisTick" type="button" data-offset="0" disabled>0%</button><button class="axisTick" type="button" data-offset="5" disabled>+5%</button><span>+10%</span></div>
         </div>
-        <label class="field" id="fvFishField" hidden>Recorded fish<select id="fvFish"></select></label>
         <div id="fvExploreChart"></div>
+        <div id="fvGuideMessage" hidden>
+          <span id="fvGuideProgress" hidden></span>
+          <button class="miniBtn" id="fvGuideHint" type="button" aria-controls="fvGuideHintText" aria-expanded="false">Hint</button>
+          <p id="fvGuideStatus" role="status"></p>
+          <p class="hint" id="fvGuideHintText" hidden></p>
+        </div>
       </div>
 
       <div class="ctrlView" id="ctrl-griidc">
@@ -614,7 +639,7 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
       <button class="miniBtn" id="backWorkspace">Back to workspace</button>
     </div>
     <div class="ledgerScope">
-      <p id="ledgerScope" role="status">Current records from loaded examples</p>
+      <p id="ledgerScope" role="status">All loaded examples</p>
       <button class="miniBtn" id="ledgerAllRecords" hidden>Show all current records</button>
     </div>
     <div class="ledgerHead">
@@ -672,9 +697,9 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
 <div class="toast" id="toast"></div>
 <script src="fishledger-policies.generated.js"></script>
 <script src="fishledger-contracts.js"></script>
-<script src="fishledger-ledger.js?v=chi14"></script>
+<script src="fishledger-ledger.js?v=coverage-1"></script>
 <script src="prediction-interval.js"></script>
-<script src="fishledger-charts.js?v=research-v3"></script>
-<script src="fishledger-app.js?v=research-v3"></script>
+<script src="fishledger-charts.js?v=coverage-1"></script>
+<script src="fishledger-app.js?v=coverage-1"></script>
 </body>
 </html>

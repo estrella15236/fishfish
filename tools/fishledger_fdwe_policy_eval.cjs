@@ -93,11 +93,11 @@ function evaluate(dataset, policy) {
   };
 }
 
-function browserCache() {
+function browserCache(imageOrder) {
   const byImg = {};
   for (const o of test.observations) (byImg[o.meta.img] = byImg[o.meta.img] || []).push(o);
   const chosen = Object.keys(byImg).sort((a, b) => byImg[b].length - byImg[a].length || a.localeCompare(b)).slice(0, 12);
-  const order = ['2021_02_25_den_helder_1148_rgb.png', ...chosen.filter(x => x !== '2021_02_25_den_helder_1148_rgb.png').sort()];
+  const order = imageOrder || ['2021_02_25_den_helder_1148_rgb.png', ...chosen.filter(x => x !== '2021_02_25_den_helder_1148_rgb.png').sort()];
   const display = id => `assets/fdwe/test-samples/${id.replace(/\.png$/, '.jpg')}`;
   const samples = order.map(img => {
     const stem = img.replace(/\.png$/, '');
@@ -117,7 +117,7 @@ function browserCache() {
     }));
     return { imageId: img, imagePath: display(img), width: 1280, height: 1280,
       originalPath: `images/test/${img}`,
-      observations: byImg[img], references: refs };
+      observations: byImg[img] || [], references: refs };
   });
   return { schemaVersion: 'fishledger-browser-cache-v2', dataset: 'FDWE', split: 'test',
     policyConfig: 'configs/fishledger-fdwe-policies.json', policies: cfg.policies,
@@ -163,4 +163,5 @@ function main() {
   console.log(JSON.stringify(summary, null, 1));
 }
 
-main();
+if (require.main === module) main();
+module.exports = { browserCache };

@@ -1,0 +1,308 @@
+{
+  "schemaVersion": "fishledger-fishvis-coverage-v1",
+  "runId": "run-mxkmkxwn",
+  "source": "validation/fishledger/v2/fishvis-run41s.json",
+  "evaluationCohort": "validation/fishledger/v2/fishvis-entities.json",
+  "referenceMapping": "validation/phase2/evaluation.json",
+  "sampleCount": 82,
+  "trackedRecords": 22,
+  "entities": [
+    {
+      "objectId": "19",
+      "referenceObjectId": "19",
+      "entityId": "E6",
+      "trackIds": [
+        "T6",
+        "T13"
+      ],
+      "detection": {
+        "frameIndex": 766,
+        "timeS": 0.75,
+        "bbox": [
+          564.0298330307007,
+          245.41161575317383,
+          649.9339982986451,
+          412.23382301330565
+        ],
+        "detValid": true,
+        "measureValid": true
+      },
+      "pxLength": 173.3666634621547,
+      "lengthMm": 272.8742436842701,
+      "species": "Melanogrammus aeglefinus",
+      "speciesAccepted": true,
+      "speciesReason": "accepted_fishvis_head",
+      "auditReasons": [],
+      "evidence": {
+        "crop": "validation/phase2/evidence/obj19_E6_f766_crop.jpg",
+        "full": "validation/phase2/evidence/obj19_E6_f766_full.jpg",
+        "sourceFrame": 766,
+        "observation": "validation/fishledger/v2/fishvis-run41s.json#entities/5/observations/1"
+      }
+    },
+    {
+      "objectId": "E7",
+      "referenceObjectId": null,
+      "entityId": "E7",
+      "trackIds": [
+        "T7"
+      ],
+      "detection": {
+        "frameIndex": 762,
+        "timeS": 0.25,
+        "bbox": [
+          568.7937229156494,
+          142.0792639732361,
+          677.7356735229492,
+          225.48794288635256
+        ],
+        "detValid": false,
+        "measureValid": false
+      },
+      "pxLength": null,
+      "lengthMm": null,
+      "species": null,
+      "speciesAccepted": false,
+      "speciesReason": null,
+      "auditReasons": [
+        "geometry_blocked",
+        "near_frame_edge",
+        "no_saved_pixel_measurement"
+      ],
+      "evidence": {
+        "sourceFrame": 762,
+        "observation": "validation/fishledger/v2/fishvis-run41s.json#entities/6/observations/0"
+      }
+    },
+    {
+      "objectId": "20",
+      "referenceObjectId": "20",
+      "entityId": "E9",
+      "trackIds": [
+        "T9"
+      ],
+      "detection": {
+        "frameIndex": 770,
+        "timeS": 1.25,
+        "bbox": [
+          561.3164777755737,
+          195.3281334400177,
+          607.0642267227173,
+          371.9828265666962
+        ],
+        "detValid": true,
+        "measureValid": true
+      },
+      "pxLength": 185.82787734890587,
+      "lengthMm": 292.487843247357,
+      "species": "Melanogrammus aeglefinus",
+      "speciesAccepted": true,
+      "speciesReason": "accepted_fishvis_head",
+      "auditReasons": [],
+      "evidence": {
+        "crop": "validation/phase2/evidence/obj20_E9_f770_crop.jpg",
+        "full": "validation/phase2/evidence/obj20_E9_f770_full.jpg",
+        "sourceFrame": 770,
+        "observation": "validation/fishledger/v2/fishvis-run41s.json#entities/8/observations/2"
+      }
+    },
+    {
+      "objectId": "E16",
+      "referenceObjectId": null,
+      "entityId": "E16",
+      "trackIds": [
+        "T17"
+      ],
+      "detection": {
+        "frameIndex": 850,
+        "timeS": 11.25,
+        "bbox": [
+          0.11867777109146119,
+          296.001944732666,
+          17.761993253231047,
+          354.0704887390137
+        ],
+        "detValid": false,
+        "measureValid": false
+      },
+      "pxLength": null,
+      "lengthMm": null,
+      "species": null,
+      "speciesAccepted": false,
+      "speciesReason": null,
+      "auditReasons": [
+        "geometry_blocked",
+        "near_frame_edge",
+        "overlap",
+        "no_saved_pixel_measurement"
+      ],
+      "evidence": {
+        "sourceFrame": 850,
+        "observation": "validation/fishledger/v2/fishvis-run41s.json#entities/14/observations/0"
+      }
+    },
+    {
+      "objectId": "33",
+      "referenceObjectId": "33",
+      "entityId": "E21",
+      "trackIds": [
+        "T24"
+      ],
+      "detection": {
+        "frameIndex": 1082,
+        "timeS": 40.25,
+        "bbox": [
+          223.804292178154,
+          131.19055523872376,
+          280.8698277711868,
+          316.32658495903013
+        ],
+        "detValid": true,
+        "measureValid": true
+      },
+      "pxLength": 194.79476378999513,
+      "lengthMm": 306.6014698636361,
+      "species": "Melanogrammus aeglefinus",
+      "speciesAccepted": true,
+      "speciesReason": "accepted_fishvis_head",
+      "auditReasons": [],
+      "evidence": {
+        "crop": "validation/phase2/evidence/obj33_E21_f1082_crop.jpg",
+        "full": "validation/phase2/evidence/obj33_E21_f1082_full.jpg",
+        "sourceFrame": 1082,
+        "observation": "validation/fishledger/v2/fishvis-run41s.json#entities/17/observations/31"
+      }
+    },
+    {
+      "objectId": "E22",
+      "referenceObjectId": null,
+      "entityId": "E22",
+      "trackIds": [
+        "T25",
+        "T27"
+      ],
+      "detection": {
+        "frameIndex": 986,
+        "timeS": 28.25,
+        "bbox": [
+          649.0686976432801,
+          247.23985233306885,
+          676.5715184211731,
+          337.5674772262573
+        ],
+        "detValid": false,
+        "measureValid": false
+      },
+      "pxLength": null,
+      "lengthMm": null,
+      "species": null,
+      "speciesAccepted": false,
+      "speciesReason": null,
+      "auditReasons": [
+        "geometry_blocked",
+        "near_frame_edge",
+        "overlap",
+        "no_saved_pixel_measurement"
+      ],
+      "evidence": {
+        "sourceFrame": 986,
+        "observation": "validation/fishledger/v2/fishvis-run41s.json#entities/18/observations/0"
+      }
+    },
+    {
+      "objectId": "34",
+      "referenceObjectId": "34",
+      "entityId": "E23",
+      "trackIds": [
+        "T28"
+      ],
+      "detection": {
+        "frameIndex": 1038,
+        "timeS": 34.75,
+        "bbox": [
+          39.91331217885018,
+          157.61460328102112,
+          87.38919326663017,
+          327.74105315208436
+        ],
+        "detValid": true,
+        "measureValid": true
+      },
+      "pxLength": 200.32473636573192,
+      "lengthMm": 315.30549089088703,
+      "species": "Clupea harengus",
+      "speciesAccepted": false,
+      "speciesReason": "fishvis_below_threshold",
+      "auditReasons": [],
+      "evidence": {
+        "crop": "validation/phase2/evidence/obj34_E23_f1038_crop.jpg",
+        "full": "validation/phase2/evidence/obj34_E23_f1038_full.jpg",
+        "sourceFrame": 1038,
+        "observation": "validation/fishledger/v2/fishvis-run41s.json#entities/19/observations/9"
+      }
+    },
+    {
+      "objectId": "36",
+      "referenceObjectId": "36",
+      "entityId": "E24",
+      "trackIds": [
+        "T30",
+        "T31"
+      ],
+      "detection": {
+        "frameIndex": 1078,
+        "timeS": 39.75,
+        "bbox": [
+          36.325872731208804,
+          153.1585069656372,
+          96.36095917224884,
+          274.93212432861327
+        ],
+        "detValid": true,
+        "measureValid": true
+      },
+      "pxLength": 128.3199127181748,
+      "lengthMm": 201.97192720529682,
+      "species": "Hippoglossoides platessoides",
+      "speciesAccepted": false,
+      "speciesReason": "fishvis_below_threshold",
+      "auditReasons": [],
+      "evidence": {
+        "crop": "validation/phase2/evidence/obj36_E24_f1078_crop.jpg",
+        "full": "validation/phase2/evidence/obj36_E24_f1078_full.jpg",
+        "sourceFrame": 1078,
+        "observation": "validation/fishledger/v2/fishvis-run41s.json#entities/20/observations/11"
+      }
+    },
+    {
+      "objectId": "E25",
+      "referenceObjectId": null,
+      "entityId": "E25",
+      "trackIds": [
+        "T32"
+      ],
+      "detection": {
+        "frameIndex": 1086,
+        "timeS": 40.75,
+        "bbox": [
+          3.1117645382881163,
+          211.9002332210541,
+          63.83073431253433,
+          405.6926317691803
+        ],
+        "detValid": true,
+        "measureValid": true
+      },
+      "pxLength": 202.41047403728888,
+      "lengthMm": 318.58838322026577,
+      "species": "Melanogrammus aeglefinus",
+      "speciesAccepted": true,
+      "speciesReason": "accepted_fishvis_head",
+      "auditReasons": [],
+      "evidence": {
+        "sourceFrame": 1086,
+        "observation": "validation/fishledger/v2/fishvis-run41s.json#entities/21/observations/6"
+      }
+    }
+  ]
+}

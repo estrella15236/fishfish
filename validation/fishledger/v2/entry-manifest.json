@@ -9,9 +9,11 @@
   "assets": {
     "css": "styles.css",
     "fdweIndex": "validation/fishledger/v2/fdwe-index.json",
+    "fdweFullTest": "validation/fishledger/v2/fdwe-full-test.json",
     "fdweDefault": "validation/fishledger/v2/fdwe/2021_02_25_den_helder_1148_rgb.json",
     "fdweEval": "validation/fishledger/fdwe-policy-eval.json",
     "fishvisCache": "validation/fishledger/v2/fishvis-entities.json",
+    "fishvisCoverage": "validation/fishledger/v2/fishvis-coverage.json",
     "fishvisConfig": "configs/fishledger-fishvis-v2.json",
     "fishvisVideo": "assets/phase2/fishvis-b04-760-1087.webm",
     "fishvisPlayback": "assets/phase2/fishvis-b04-760-1087-playback.mp4",

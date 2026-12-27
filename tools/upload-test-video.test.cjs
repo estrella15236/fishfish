@@ -68,7 +68,7 @@ const base = process.argv[2] || 'http://127.0.0.1:8031/fishfish/';
           assert.equal(e.observedLengthRange.mm, null);
           assert.equal(mark.low, null);
           assert.equal(mark.high, null);
-          assert(Math.abs(mark.value - e.measurement.lengthMm / 10) < 1e-6);
+          assert(Math.abs(mark.value - e.measurement.lengthMm) < 1e-6);
         } else {
           assert(Math.abs(mark.value - e.measurement.weightG) < 1e-6);
           assert(Math.abs(mark.low - e.measurement.interval.lower) < 1e-6);

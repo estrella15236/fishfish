@@ -20,6 +20,7 @@
   if (!C) throw new Error("fishledger-contracts.js must load before fishledger-ledger.js");
 
   const SCHEMA_VERSION = "fishledger-record-v2";
+  const FDWE_FIELDS = ["fdwe_pairing", "fdwe_predicted_species", "fdwe_reference_species", "fdwe_candidate_g", "fdwe_error_g"];
   const FIELDS = [
     // identity
     "schema_version", "run_id", "snapshot_id", "scene", "observation_id", "entity_id", "reference_id",
@@ -96,7 +97,8 @@
       value,
       unit: o.unit == null ? null : o.unit,
       checks,
-      reasons: (o.reasons || []).map(x => x.code),
+      reasons: [...new Set([...(o.reasons || []).map(x => x.code),
+        ...(status !== "accepted" && Array.isArray(o.auditReasons) ? o.auditReasons : [])])],
       reference_value: o.referenceValue != null ? o.referenceValue : (ctx.reference_value == null ? null : ctx.reference_value),
       reference_unit: o.referenceUnit != null ? o.referenceUnit : (ctx.reference_unit == null ? null : ctx.reference_unit),
       reference_provenance: o.referenceProvenance != null ? o.referenceProvenance : (ctx.reference_provenance == null ? null : ctx.reference_provenance)
@@ -224,8 +226,9 @@
 
   function exportCSV(snapshot, filters) {
     const records = visibleRows(snapshot, filters);
-    const lines = [FIELDS.join(",")];
-    for (const r of records) lines.push(FIELDS.map(f => csvCell(r[f])).join(","));
+    const fields = snapshot.scene === "FDWE" || records.some(record => record.scene === "FDWE") ? [...FIELDS, ...FDWE_FIELDS] : FIELDS;
+    const lines = [fields.join(",")];
+    for (const r of records) lines.push(fields.map(f => csvCell(r[f])).join(","));
     return "﻿" + lines.join("\n");
   }
 

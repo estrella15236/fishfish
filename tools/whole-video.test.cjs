@@ -2,6 +2,7 @@
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const {chromium} = require(process.env.PLAYWRIGHT_PATH || '../../notes/test-tools/node_modules/playwright');
+const {useLabVideoFixture} = require('./lab-video-fixture.cjs');
 const base = process.argv[2] || 'http://127.0.0.1:8031/fishfish/';
 const mode = process.argv[3] || 'trawl';
 
@@ -12,6 +13,7 @@ const mode = process.argv[3] || 'trawl';
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     page.on('response', r => { if (r.status() >= 400) console.warn(r.status(),r.url()); });
+    if (mode === 'lab') await useLabVideoFixture(page);
     await page.goto(new URL('upload.html?examples&from=fishvis',base).href, {timeout:90000});
     assert.equal(await page.locator('#uw-analysis-scope:visible').count(),0);
     if (mode === 'file') {
@@ -101,8 +103,8 @@ const mode = process.argv[3] || 'trawl';
       assert.deepEqual(rangeMm.frameTimesSec, [3.75,5.75,7.75,9.75]);
       assert.deepEqual(rangeMm.frameTimesSec, lengthEvidence.supplementTimes);
       assert(rangeMm.max < pointMm);
-      assert.match(await row('length', 9).getAttribute('aria-label'), /Observed range 14\.5–16\.2 cm across 4 frames.*crop edge/);
-      assert.equal(await row('length', 9).locator('.plotValue').innerText(), '≈ 17.1 cm');
+      assert.match(await row('length', 9).getAttribute('aria-label'), /Observed range 145\.4–161\.8 mm across 4 frames.*crop edge/);
+      assert.equal(await row('length', 9).locator('.plotValue').innerText(), '≈ 170.7 mm');
       assert.match(await page.locator('#uw-length-plot > .rangeNote').innerText(), /Fish E9.*outline touched the crop edge/);
       const aligned = await page.locator('.fishResultPlot .plotInterval').evaluateAll(lines => lines.every(line => {
         const range = line.getBoundingClientRect(), point = line.nextElementSibling.getBoundingClientRect();
@@ -141,7 +143,7 @@ const mode = process.argv[3] || 'trawl';
       });
       await waitForSelection(9, 1.25);
       assert.match(await page.innerText('#uw-gate'), /crop edge/);
-      assert.match(await page.innerText('#uw-result-length'), /17\.1 cm.*14\.5–16\.2 cm across 4 other frames/);
+      assert.match(await page.innerText('#uw-result-length'), /170\.7 mm.*145\.4–161\.8 mm across 4 other frames/);
       await secondWeightRow.press('Enter');
       await waitForSelection(2, 2.25);
 
@@ -177,8 +179,8 @@ const mode = process.argv[3] || 'trawl';
       assert.equal(await e1.getAttribute('aria-pressed'), 'false');
       assert.equal(await e9.getAttribute('aria-pressed'), 'true');
       assert.deepEqual(await e9.evaluate(el => [Number(el.dataset.value), Number(el.dataset.low), Number(el.dataset.high)]),
-        [pointMm / 10, rangeMm.min / 10, rangeMm.max / 10]);
-      assert.match(await details.innerText(), /Fish E9 · 1\.25 s · 17\.1 cm.*14\.5–16\.2 cm across 4 other frames.*crop edge/);
+        [pointMm, rangeMm.min, rangeMm.max]);
+      assert.match(await details.innerText(), /Fish E9 · 1\.25 s · 170\.7 mm.*145\.4–161\.8 mm across 4 other frames.*crop edge/);
       await details.getByRole('button', {name:'Fish E1', exact:true}).click();
       await waitForSelection(1, 1.25);
       assert.equal(await e1.getAttribute('aria-pressed'), 'true');
@@ -289,7 +291,7 @@ const mode = process.argv[3] || 'trawl';
       const pixelPoints = page.locator('[data-measurement-id]');
       assert.equal(await pixelPoints.count(), 8);
       assert.equal(await page.locator('#uw-length-plot .plotValue').innerText(), '≈ 156.4 px');
-      assert.match(await page.locator('#uw-result-length').innerText(), /136\.2–170\.9 px across 8 frames.*Centimetres require a scale/);
+      assert.match(await page.locator('#uw-result-length').innerText(), /136\.2–170\.9 px across 8 frames.*Millimetres require a scale/);
       assert.match(await page.locator('#uw-length-plot button').getAttribute('aria-label'), /Median length 156\.4 px/);
       const range = await page.evaluate(() => FishUploadWorkbench.exportPayload().entities[0].observedLengthRange);
       assert.equal(range.mm, null);

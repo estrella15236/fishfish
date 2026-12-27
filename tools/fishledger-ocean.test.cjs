@@ -14,6 +14,7 @@ async function testOpening(page) {
       image: parseFloat(getComputedStyle(dialog,'::before').animationDelay)};
   });
   assert(animation.open);
+  assert.match(await opening.innerText(), /Which measurements can you still report\?/);
   assert.equal(animation.letters, 'FishLedger');
   assert(animation.starts.every((time,i,a) => !i || time > a[i-1]));
   assert(animation.image >= animation.end);
@@ -48,6 +49,7 @@ async function testOpening(page) {
 
 async function testFrequency(page) {
   await page.goto(base + 'index.html#griidc');
+  await page.click('[data-count-view="window"]');
   const rows = page.locator('#gFrequency button');
   await rows.first().waitFor();
   const frequencies = () => rows.evaluateAll(buttons => buttons.map(el => [+el.dataset.frequency, parseInt(el.lastElementChild.textContent)]));
@@ -68,7 +70,11 @@ async function testFrequency(page) {
   assert.deepEqual(await frequencies(), [[14,1],[17,1]]);
   assert.equal(await page.locator('#gFrequency [aria-current=true]').count(), 0);
   await rows.first().click();
-  assert.equal(await page.locator('#gFrameValue').innerText(), '5 s');
+  await page.waitForFunction(() => {
+    const v = document.querySelector('#griidcVideo');
+    return v.paused && !v.seeking && Math.abs(v.currentTime - 5) < .05;
+  });
+  assert.match(await page.locator('#verifyBody').innerText(), /5 s · Selected sample\s+14 detections/);
   console.log('PASS Count frequency, keyboard cycling, window filtering and click-to-seek');
 }
 
@@ -82,27 +88,44 @@ async function testPanels(page) {
       await page.waitForSelector('#uw-length-plot button');
     } else {
       await page.click('[data-tab='+task+']');
-      await page.waitForSelector({griidc:'#countPlot',fdwe:'#fdweCustomPlot svg',fishvis:'#fishvisPlot'}[task]);
+      await page.waitForSelector({griidc:'#countPlot',fdwe:'#fdwePairs',fishvis:'#fishvisPlot'}[task]);
     }
-    for(const width of [1920,1440,1121,1120,901,900,820,390,320]) {
-      await page.setViewportSize({width,height:920});
+    for(const width of [2880,2560,1920,1440,1121,1120,901,900,820,390,320]) {
+      // Cover a tall 16:10 laptop as well as a short ultrawide window.
+      await page.setViewportSize({width,height:width === 2880 ? 1800 : 920});
       const info = await page.evaluate(async upload => {
         await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
         const selector = upload ? '.uploadMain>aside,.centerColumn' : '.appGrid>.panelCol';
-        return {overflow: document.documentElement.scrollWidth-innerWidth, panels:[...document.querySelectorAll(selector)].map(el => {
-          const {top,bottom} = el.getBoundingClientRect();
-          return {top,bottom};
+        const grid = document.querySelector(upload ? '.uploadMain' : '.appGrid');
+        return {overflow: document.documentElement.scrollWidth-innerWidth, width:grid.getBoundingClientRect().width,
+          panels:[...document.querySelectorAll(selector)].filter(el => el.getClientRects().length).map(el => {
+          const {top,bottom,left,right} = el.getBoundingClientRect();
+          return {top,bottom,left,right};
         })};
       },upload);
       assert.equal(info.overflow,0,task+' overflow at '+width);
-      assert.equal(info.panels.length,3);
+      const context = task+' at '+width;
+      if (width >= 1920) assert(info.width >= width * .85,context+' wide workspace');
+      assert.equal(info.panels.length,task === 'fishvis' ? 2 : 3, context);
+      const [first,second,third] = info.panels;
+      if (width > (upload ? 1120 : 900)) {
+        if (task === 'fdwe') {
+          assert(first.bottom <= second.top,context);
+          assert.equal(second.top,third.top,context);
+        } else {
+          assert.equal(first.top,second.top,context);
+          if (upload) assert.equal(first.top,third.top,context);
+          if (task === 'griidc') assert(third.top >= first.bottom,context);
+        }
+      }
       for (const a of info.panels) for (const b of info.panels) {
-        if (width > (upload ? 1120 : 900)) assert.equal(a.top,b.top);
-        if (a.top === b.top) assert(Math.abs(a.bottom-b.bottom)<1,task+' bottoms at '+width);
+        if (a === b) continue;
+        assert(a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top,context+' overlap');
+        if (a.top === b.top && task !== 'fishvis') assert(Math.abs(a.bottom-b.bottom)<1,context+' bottoms');
       }
     }
   }
-  console.log('PASS Four workspaces at nine widths, inline panels share a baseline');
+  console.log('PASS Four workspaces at eleven widths, task-specific rows and wide-screen margins');
 }
 
 (async () => {

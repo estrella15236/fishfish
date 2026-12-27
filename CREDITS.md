@@ -31,7 +31,12 @@
   数据集标注含 *Trachurus trachurus*、*Sardina pilchardus*、*Engraulis encrasicolus*；标注 CSV 与模型预测分开保存，未喂给模型。
   该片段没有物理尺度、体长或体重真值，因此只展示检测、跟踪与自动鱼种，不显示体重。
 
-## 首页场景一（默认）：FDWE 自动鱼种 + 逐鱼估重
+## Estimate weight 与 FDWE 自动鱼种和逐鱼估重
+
+- **`assets/fdwe/test-samples/` 和 `assets/fdwe/full-test/`** 使用 Sokolova 等人（2023）发布的
+  [FDWE v3](https://doi.org/10.4121/a6d5a40e-0358-47cf-9ec1-335df0e4a3c3)，Wageningen University & Research，CC BY 4.0。
+  12 张演示照片属于 99 张测试照片的一部分，切换到完整测试集后复用这 12 张并按需加载另外 87 张。
+  网页使用 1280 × 1280 的 JPEG 展示副本。配对与审核使用已有测试集记录，未对展示副本重新推理。
 
 - **`assets/fdwe/*.jpg`、`assets/fdwe/scene-fdwe.json`**：FDWE（Fish Detection and Weight Estimation），
   Wageningen University & Research，**CC BY 4.0**。

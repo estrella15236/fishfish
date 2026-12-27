@@ -14,13 +14,13 @@ for (const key of clip.entities) {
   const {t, lenMm} = observations[0], mass = track.result.mass;
   const samples = new Map();
   if (!clip.run.lengthRangeSource.replay.originalMaskBlocks.some(o => o.trackId === id && o.t === t)) {
-    samples.set(t, lenMm / 10);
+    samples.set(t, lenMm);
   }
   for (const o of track.lengthRangeObservations || []) {
-    if (Number.isFinite(o.t) && o.lenMm > 0 && !samples.has(o.t)) samples.set(o.t, o.lenMm / 10);
+    if (Number.isFinite(o.t) && o.lenMm > 0 && !samples.has(o.t)) samples.set(o.t, o.lenMm);
   }
   assert(samples.size > 1);
-  expected.length.push({id, t, value: lenMm / 10, low: Math.min(...samples.values()), high: Math.max(...samples.values())});
+  expected.length.push({id, t, value: lenMm, low: Math.min(...samples.values()), high: Math.max(...samples.values())});
   if (mass.status === 'valid' && mass.method === 'length_weight') {
     assert.equal(mass.interval.nominalCoverage, .9);
     expected.weight.push({id, t, value: mass.g, low: mass.interval.lower, high: mass.interval.upper});
@@ -107,7 +107,7 @@ async function check(browser, width) {
         const details = await readout.innerText();
         assert(details.includes('E'+item.id) && details.includes(item.value.toFixed(1)),details);
         if (kind === 'weight' && item.id === 4) assert.match(details,/56\.0.*132\.3/s);
-        if (kind === 'length' && item.id === 9) assert.match(details,/14\.5.*16\.2/s);
+        if (kind === 'length' && item.id === 9) assert.match(details,/145\.4.*161\.8 mm/s);
         if (process.argv[3] && view === 'focused' && ((kind==='weight' && item.id===4) || (kind==='length' && item.id===9))) {
           await page.locator('#uw-timeline-panel').screenshot({path:path.join(process.argv[3],kind+'-'+width+'.png')});
         }
@@ -118,7 +118,7 @@ async function check(browser, width) {
     const last = clip.frames.at(-1);
     await activate(strip.last());
     await page.waitForFunction(t => FishUploadWorkbench.state().currentFrameTime === t,last.t,{timeout:5000});
-    assert.doesNotMatch(await readout.innerText(), /86\.1 g|17\.1 cm/);
+    assert.doesNotMatch(await readout.innerText(), /86\.1 g|170\.7 mm/);
     console.log(width, kind, expected[kind].length * 2, 'point selections, zoom and missing frame passed');
   }
   await activate(mode('detections'));

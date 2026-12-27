@@ -28,14 +28,16 @@
   --gray: var(--chart-neutral);
   --on-accent: #102d37;
   --display-font: Georgia, "Times New Roman", serif;
+  --workbench-width: clamp(1622px, calc(100vw - 90px), clamp(2480px, 190vh, 3000px));
+  --workbench-ui-size: .8125rem;
 }
 html, body { height: auto; overflow: visible; }
-body { font: 14px/1.5 "Segoe UI", system-ui, sans-serif; min-width: 0; }
+body { font: var(--workbench-body-size, 14px)/1.5 "Segoe UI", system-ui, sans-serif; min-width: 0; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 [hidden] { display: none !important; }
 .topbar {
   position: sticky; top: 0; gap: 22px; height: 68px;
-  padding: 0 max(clamp(14px, 3.4vw, 56px), calc((100% - 1510px) / 2));
+  padding: 0 max(clamp(14px, 3.4vw, 56px), calc((100% - var(--workbench-width)) / 2 + 56px));
   background: var(--dark);
 }
 .brandBlock { min-width: 160px; flex-direction: row; justify-content: start; align-items: center; gap: 10px; }
@@ -62,15 +64,15 @@ body { font: 14px/1.5 "Segoe UI", system-ui, sans-serif; min-width: 0; }
 .brand { font: 700 22px/1.05 var(--display-font); letter-spacing: -.04em; }
 .subtitle { color: var(--muted); letter-spacing: 0; text-transform: none; font-size: .8125rem; margin-top: 3px; }
 .scenePills { max-width: 480px; background: transparent; border: 0; border-radius: 0; gap: 4px; padding-block: 0; }
-.scenePills button { border-radius: 0; border-bottom: 2px solid transparent; font-size: 13px; padding: 11px 9px 9px; }
+.scenePills button { border-radius: 0; border-bottom: 2px solid transparent; font-size: var(--workbench-ui-size); padding: 11px 9px 9px; }
 .scenePills button:hover { color: var(--ink); background: var(--card); }
 .scenePills button.on { color: var(--accent); background: transparent; border-color: var(--accent); box-shadow: none; }
 .topActions { min-width: auto; white-space: nowrap; }
 .btn, .miniBtn { background: var(--panel); border-radius: 4px; }
 .btn:hover, .miniBtn:hover { background: var(--accent-light); }
-.btn { font-size: 13px; font-weight: 600; padding: 7px 11px; }
-.miniBtn { font-size: .8125rem; padding: 4px 8px; min-height: 28px; }
-.workspace { max-width: 1622px; margin: 0 auto; padding: 10px clamp(14px, 3.4vw, 56px) 22px; }
+.btn { font-size: var(--workbench-ui-size); font-weight: 600; padding: 7px 11px; }
+.miniBtn { font-size: var(--workbench-ui-size); padding: 4px 8px; min-height: 28px; }
+.workspace { max-width: var(--workbench-width); margin: 0 auto; padding: 10px clamp(14px, 3.4vw, 56px) 22px; }
 .workspaceTitle { display: flex; justify-content: space-between; gap: 12px; align-items: center; min-block-size: 96px; margin-bottom: 12px; }
 .workspaceTitle h1 { font: 400 clamp(26px, 3vw, 46px)/1.1 var(--display-font); letter-spacing: -.035em; margin: 0; }
 #fvGuidePrompt { margin: 4px 0 0; font-size: 1rem; color: var(--ink); }
@@ -106,7 +108,7 @@ body[data-task="fishvis"] #fvFrameTools {
 .photoSelect { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; color: var(--muted); font-size: .8125rem; }
 .photoSelect select { min-height: 34px; }
 .workspace :is(.hint,.toolLabel,.miniBtn,.sampleChip,.keyChip,.chartHint,.chartLegend,.rangeTicks,.ctrlLabel,.switch button,.switchCard b,.seg button,.seg2 button,.cmpLabel,.metricRow,.metricRow b,.node,.resultName,.resultGrid dt,.reasonCell,.valCell,.idCell,.evBadge,.statusBadge,.drawerFooter,.metaGrid,.check,.dsTitle,.depChip,.modeBadge,.legend,#chartSummary,.sectionHead > span) {
-  font-size: .8125rem;
+  font-size: var(--workbench-ui-size);
 }
 .workspace .seg { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .workspace .seg button { white-space: normal; }
@@ -473,6 +475,11 @@ summary { font-weight: 650; cursor: pointer; }
 #ledger .ledgerDrawer, #ledger .ledgerTableWrap { max-height: 310px; }
 #ledgerDrawerBody .hint { margin-block: 7px; }
 .ledgerDetailTabs { margin-top: 6px; }
+.ledgerReviewFlag, .ledgerReviewDetails dt { color: var(--count-review, var(--chart-warning)); font-weight: 700; }
+.ledgerReviewFlag { display: block; margin-top: 3px; }
+.ledgerReviewDetails { margin: 8px 0; padding-left: 10px; border-left: 2px solid var(--count-review, var(--chart-warning)); font-size: .875rem; }
+.ledgerReviewDetails div + div { margin-top: 6px; }
+.ledgerReviewDetails dd { margin: 0; color: var(--ink); }
 .measureChain { display: grid; gap: 5px; margin: 8px 0; }
 .measureChain button { display: flex; justify-content: space-between; text-align: left; gap: 5px; }
 .measureSteps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; }
@@ -631,6 +638,7 @@ body[data-task="griidc"] .countVerify .resultNumber span { color: var(--ink); fo
 .countReview { padding-top: 3px; }
 .countVerify .countReview p { margin: 3px 0; font-size: .875rem; line-height: 1.32; }
 .countReview .countWarning { color: var(--count-review); font-weight: 700; }
+.countReview .countQuestion { color: var(--ink); font-weight: 650; }
 #gCountWhyText { color: var(--ink); }
 #gCountTip { max-width: 42ch; }
 #gTrackControls {
@@ -640,8 +648,10 @@ body[data-task="griidc"] .countVerify .resultNumber span { color: var(--ink); fo
 }
 #gTrackControls label { font-size: .8125rem; color: var(--muted); }
 #gTrackSelect { grid-column: 2 / -1; min-width: 0; width: 100%; min-height: 33px; padding: 3px 6px; border: 1px solid var(--line2); border-radius: 4px; background: var(--panel); }
-#gTrackHint { grid-column: 1 / 3; margin: 1px 0 0; align-content: center; min-height: 30px; }
-#gTrackJump { grid-column: 3; justify-self: end; }
+#gTrackHint { grid-column: 1 / 3; margin: 1px 0 0; align-content: center; min-height: 30px; font-size: .875rem; }
+#gTrackHint[data-track-state="recorded"] { color: var(--count-track); font-weight: 700; }
+#gTrackHint[data-track-state="missing"] { color: var(--count-review); font-weight: 700; }
+#gTrackJump { grid-column: 3; justify-self: end; color: var(--accent); border-color: var(--count-inventory); }
 #gCompactChart {
   border: 1px solid var(--sea-line); border-radius: 7px;
   background: var(--sea-panel); overflow: hidden;
@@ -654,11 +664,11 @@ body[data-task="griidc"] .countVerify .resultNumber span { color: var(--ink); fo
 #gCompactChart .countChartMeta strong { color: var(--accent); font-variant-numeric: tabular-nums; }
 #gCompactChart #chartSurface { position: relative; }
 #gCompactChart #countPlot { display: block; max-height: none; }
-#gCompactChart #countPlot .chartText { font-size: 13px; }
+#gCompactChart #countPlot .chartText { font-size: var(--workbench-ui-size); }
 #gCompactChart #countPlot .countMeanLine,
 #gCompactChart #countPlot .countRangeStem,
-#gCompactChart #countPlot .countMeanMark { opacity: .38; stroke-width: 1.2px; pointer-events: none; }
-#gCompactChart .countSampleCursor { stroke: var(--accent); stroke-width: 1px; opacity: .6; pointer-events: none; }
+#gCompactChart #countPlot .countMeanMark { opacity: .55; stroke-width: 1.2px; pointer-events: none; }
+#gCompactChart .countSampleCursor { stroke: var(--accent); stroke-width: 1px; opacity: .75; pointer-events: none; }
 #gCompactChart .countInventoryLine { stroke: var(--count-inventory); stroke-dasharray: 5 5; opacity: .75; pointer-events: none; }
 #gCompactChart [data-count-reference] { fill: var(--count-inventory); paint-order: stroke; stroke: var(--sea-panel); stroke-width: 4px; pointer-events: none; }
 #gCompactChart [data-count-window] { fill: var(--accent-light); opacity: .23; pointer-events: none; }
@@ -670,6 +680,7 @@ body[data-task="griidc"] .countVerify .resultNumber span { color: var(--ink); fo
 #gCompactChart .countTrackDot { fill: var(--sea-panel); stroke: var(--chart-neutral); stroke-width: 1.2px; pointer-events: none; }
 #gCompactChart .countTrackDot[data-track-present="true"] { fill: var(--count-track); stroke: var(--count-track); }
 #gCompactChart .countTrackDot.current { stroke: var(--count-track); stroke-width: 2.4px; }
+#gCompactChart .countTrackDot.current[data-track-present="false"] { stroke: var(--count-review); }
 #gCompactChart [data-count-track-label], .countTrackLegend i { fill: var(--count-track); color: var(--count-track); font-weight: 700; font-style: normal; }
 .countTrackLegend { display: flex; justify-content: flex-end; gap: 5px 12px; padding-inline: 13px; font-size: .8125rem; line-height: 1.25; color: var(--muted); }
 #gWindowControls { padding: 0 0 5px; gap: 4px; }
@@ -688,13 +699,30 @@ body[data-task="griidc"] #explore .sectionHead { padding-block: 6px; }
 
 @media (min-width: 901px) {
   body[data-task="griidc"] .topbar { height: 53px; }
+  .countReview { min-block-size: 82px; }
 }
-@media (min-width: 901px) and (min-height: 900px) {
+@media (min-width: 901px) and (max-height: 820px) {
+  body[data-task="griidc"] #verifyBody { padding-block: 10px 4px; }
+  .countVerify .resultNumber { margin-bottom: 6px; font-size: clamp(46px, 4.3vw, 58px); }
+  #gTrackControls { padding-top: 7px; margin-bottom: 8px; }
+}
+@media (min-width: 901px) and (min-height: 1000px) {
   .countVerify .resultNumber { margin-block: 10px 20px; }
   .countVerify .verifyReadouts dd { font-size: 1.25rem; }
   .countVerify .inlineActions { margin-block: 16px 10px; }
+  .countReview { min-block-size: 105px; }
   .countVerify .countReview p { font-size: 1rem; line-height: 1.5; }
   #gTrackControls { padding-block: 16px 6px; gap: 8px; }
+}
+@media (min-width: 1800px) {
+  :root {
+    --workbench-ui-size: clamp(.875rem, .7vw, 1rem);
+    --workbench-body-size: calc(var(--workbench-ui-size) + 1px);
+  }
+  .scenePills { max-width: 36rem; }
+  body[data-task="griidc"] .canvasStage { height: clamp(310px, 46.5vh, 720px); }
+  body[data-task="griidc"] .workspaceTitle h1 { font-size: clamp(37px, 2.25vw, 50px); }
+  .countVerify .resultNumber { font-size: clamp(62px, 4vw, 100px); }
 }
 @media (max-width: 900px) {
   body[data-task="griidc"] .appGrid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "observe" "verify" "chart" "explore"; }
@@ -702,7 +730,7 @@ body[data-task="griidc"] #explore .sectionHead { padding-block: 6px; }
   body[data-task="griidc"] .workspace { padding-top: 12px; }
   body[data-task="griidc"] .workspaceTitle h1 { font-size: clamp(23px, 5.6vw, 30px); }
   .countVerify .resultNumber { font-size: clamp(42px, 11vw, 60px); }
-  #gTrackControls { margin-top: 7px; }
+  #gTrackControls { margin-top: 3px; }
   body[data-task="griidc"] .ledgerHead { flex-wrap: wrap; height: auto; flex-basis: auto; padding-block: 6px; }
   body[data-task="griidc"] .filterPills { flex-wrap: wrap; }
   #gCompactChart .chartHeading { gap: 3px 9px; }

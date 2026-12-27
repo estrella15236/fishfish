@@ -41,7 +41,7 @@ async function photoLabels(page, width, policy) {
     for (const row of rows) {
       const suffix = row.entity.split(':').at(-1);
       assert.equal(row.selected, row.id);
-      assert(row.label.includes((row.matched ? 'Fish #' : 'Unmatched P') + suffix), row.label);
+      assert(row.label.includes((row.matched ? 'Fish #' : 'Unmatched prediction P') + suffix), row.label);
       assert.equal(records.find(r => r.observation_id === row.id).entity_id, row.entity);
       if (!row.matched) unpaired++;
     }
@@ -52,6 +52,7 @@ async function photoLabels(page, width, policy) {
 
 async function chartGestures(page) {
   await page.goto(new URL('index.html#fdwe', base).href);
+  await page.click('[data-weight-chart="scatter"]');
   const chart = page.locator('#fdwePlot');
   await chart.waitFor();
   await page.click('[data-plot-zoom="in"]');
@@ -172,7 +173,7 @@ async function resultTransitions(page) {
     for (const id of [4, 7, 2, 6, 4]) buttons.find(b => b.textContent.includes('E'+id)).click();
   });
   await ready(4);
-  assert.match(await page.innerText('#uw-result-length'), /22\.5 cm.*22\.4–22\.6 cm/);
+  assert.match(await page.innerText('#uw-result-length'), /224\.5 mm.*224\.0–225\.5 mm/);
   assert.match(await page.innerText('#uw-result-weight'), /86\.1 g/);
   console.log('PASS  Rapid changes end at E4 with matching evidence');
 }

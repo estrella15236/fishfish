@@ -8,11 +8,23 @@ body[data-task="fishvis"] .workspaceTitle h1 {
 }
 body[data-task="fishvis"] .workspaceActions { justify-content: flex-end; }
 body[data-task="fishvis"] #fvGuideStart:not([aria-pressed="true"]) { min-inline-size: 180px; }
-body[data-task="fishvis"] #fvGuideProgress { display: block; color: var(--accent); font-size: .8125rem; }
-body[data-task="fishvis"] #fvGuideStatus { color: var(--muted); }
+body[data-task="fishvis"] #fvGuideMessage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--accent);
+  border-radius: 4px;
+  background: var(--sea-panel);
+}
+body[data-task="fishvis"] #fvGuideProgress { color: var(--accent); font-size: .875rem; font-weight: 700; }
+body[data-task="fishvis"] #fvGuideHint { grid-column: 2; justify-self: end; }
+body[data-task="fishvis"] #fvGuideStatus { color: var(--ink); font-weight: 600; }
 body[data-task="fishvis"] #fvGuideStatus.complete { color: var(--green); }
-body[data-task="fishvis"] :is(#fvGuideStatus, #fvGuideHintText) { margin: 2px 0 0; font-size: .8125rem; }
-body[data-task="fishvis"] #fvGuideHintText { position: absolute; z-index: 4; max-width: min(32rem, calc(100vw - 48px)); background: var(--dark); padding: 8px 12px; border: 1px solid var(--line2); border-radius: 4px; }
+body[data-task="fishvis"] :is(#fvGuideStatus, #fvGuideHintText) { grid-column: 1 / -1; margin: 0; font-size: .875rem; }
 body[data-task="fishvis"] .guideNav { flex-wrap: nowrap; }
 body[data-task="fishvis"] .guideNav .miniBtn { min-height: 40px; }
 body[data-task="fishvis"] :is(#fvGuideNext:enabled, #fvGuideInspect) { color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
@@ -69,11 +81,108 @@ body[data-task="fishvis"] .fvMeasureChain :is(.measureReadoutValue, .measureRead
 body[data-task="fishvis"] [data-weight-available="true"] [data-step="weight"] .measureReadoutValue { color: var(--overlay-available); }
 body[data-task="fishvis"] #fvMeasureReason { min-block-size: 0; color: var(--chart-warning); }
 body[data-task="fishvis"] #fvMeasureReason:empty { display: none; }
-body[data-task="fishvis"] #fvCalculation .equation { color: var(--muted); font-size: .8125rem; }
+body[data-task="fishvis"] #fvCalculation .equation { color: var(--ink); font-size: .875rem; }
+.fvOffsetControl {
+  --fv-offset-side: 1.125rem;
+  --fv-offset-thumb: 16px;
+  --fv-offset-fill: var(--accent);
+  --fv-offset-track: var(--line2);
+}
+#fvOffset {
+  appearance: none;
+  box-sizing: border-box;
+  width: calc(100% - 2 * var(--fv-offset-side));
+  height: var(--fv-offset-thumb);
+  margin-inline: var(--fv-offset-side);
+  padding: 0;
+  border: 0;
+  background: linear-gradient(to right, var(--fv-offset-fill) var(--fv-offset-position, 50%),
+    var(--fv-offset-track) var(--fv-offset-position, 50%)) center / calc(100% - var(--fv-offset-thumb)) 4px no-repeat;
+}
+#fvOffset:disabled { --fv-offset-fill: var(--muted); }
+#fvOffset::-webkit-slider-runnable-track { height: var(--fv-offset-thumb); }
+#fvOffset::-moz-range-track, #fvOffset::-moz-range-progress { background: transparent; }
+#fvOffset::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--fv-offset-thumb);
+  height: var(--fv-offset-thumb);
+  border-radius: 50%;
+  background: var(--fv-offset-fill);
+}
+#fvOffset::-moz-range-thumb {
+  width: var(--fv-offset-thumb);
+  height: var(--fv-offset-thumb);
+  border: 0;
+  border-radius: 50%;
+  background: var(--fv-offset-fill);
+}
+.fvOffsetTicks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) 0;
+  justify-items: start;
+  margin-inline: calc(var(--fv-offset-side) + var(--fv-offset-thumb) / 2);
+}
+.fvOffsetTicks > * { translate: -50% 0; white-space: nowrap; }
+.fvOffsetTicks > [data-offset="0"] { grid-column: 3; }
+.fvOffsetTicks > [data-offset="5"] { grid-column: 4; }
+.fvOffsetTicks > :last-child { grid-column: 5; }
+@media (forced-colors: active) {
+  #fvOffset {
+    forced-color-adjust: none;
+    --fv-offset-fill: Highlight;
+    --fv-offset-track: CanvasText;
+  }
+  #fvOffset:disabled { --fv-offset-fill: GrayText; }
+  #fvOffset:focus-visible { outline-color: Highlight; }
+}
+body[data-task="fishvis"] #ctrl-fishvis[data-evidence-stage="length"] > :is(.switchCard, .sliderField) {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+body[data-task="fishvis"] #ctrl-fishvis[data-evidence-stage="weight"] [data-current-point] {
+  r: 7.5px;
+  stroke: var(--ink);
+  stroke-width: 2px;
+}
+body[data-task="fishvis"] #fvExploreChart .chartLegend { font-size: var(--workbench-ui-size); }
+body[data-task="fishvis"] #fvExploreChart #fishvisPlot .chartText { font-size: var(--fv-axis-font, 16px); }
 body[data-task="fishvis"] #fvFrameTools { background: var(--sea-panel); border-top: 1px solid var(--line); }
 body[data-task="fishvis"] .batchBar { flex-wrap: wrap; }
+body[data-task="fishvis"] .fvBatchControls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  padding: 8px 12px;
+}
+body[data-task="fishvis"] .fvBatchControls .field { min-width: 0; }
+body[data-task="fishvis"] :is(#fvCoverageScope, #fvFish) { max-width: 100%; min-height: 34px; }
+body[data-task="fishvis"] #fvCoverageIssue { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+body[data-task="fishvis"] #fvCoverageStatus { margin: 0; }
 @media (min-width: 1170px) {
   body[data-task="fishvis"] .workspaceTitle { min-block-size: 88px; }
+}
+@media (min-width: 1800px) {
+  body[data-task="fishvis"] .workspaceTitle h1 { font-size: clamp(2.45rem, 2.1vw, 3.15rem); }
+  body[data-task="fishvis"] .canvasStage { height: min(52vh, calc(100vh - 477px)); }
+  body[data-task="fishvis"] .fvMeasureChain .measureReadoutValue { font-size: clamp(1.125rem, 1vw, 1.5rem); }
+}
+@media (min-width: 1800px) and (min-height: 960px) {
+  body[data-task="fishvis"] #fvExploreChart #fishvisPlot { max-height: clamp(310px, 24vh, 380px); }
+  body[data-task="fishvis"] #ctrl-fishvis :is(.switchCard b, .sliderField label, .sliderField output),
+  body[data-task="fishvis"] #fvCalculation .equation { font-size: clamp(.9375rem, .7vw, 1rem); }
+  body[data-task="fishvis"] #ctrl-fishvis .switchCard { padding: 10px 12px; }
+  body[data-task="fishvis"] #scaleToggle button { min-width: 52px; min-height: 36px; }
+  body[data-task="fishvis"] #fvExploreChart .chartHeading h3 { font-size: 1rem; }
+}
+@media (min-width: 821px) and (max-height: 800px) {
+  body[data-task="fishvis"] #ctrl-fishvis { gap: 6px; }
+  body[data-task="fishvis"] #ctrl-fishvis .switchCard { padding-block: 5px; }
+  body[data-task="fishvis"] .fvOffsetControl { padding-block-start: 5px; }
+  body[data-task="fishvis"] #fvExploreChart > .chartPanel { padding: 8px; }
+  body[data-task="fishvis"] #fishvisPlot { max-height: clamp(140px, calc(100vh - 580px), 172px); }
+  body[data-task="fishvis"] #fvGuideMessage { margin-top: 4px; padding-block: 6px; }
+  body[data-task="fishvis"] :is(#fvGuideStatus, #fvGuideHintText) { line-height: 1.35; }
 }
 @media (max-width: 820px) {
   body[data-task="fishvis"] .appGrid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "observe" "explore"; }

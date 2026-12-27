@@ -108,6 +108,7 @@ async function setPolicy(page, id) {
 }
 async function openTab(page, tab) {
   if (tab === "ledger") {
+    await page.click("#openLedger");
     await page.waitForFunction(() => window.__fishledger.state.ledger.snapshot, null, { timeout: 60000 });
     await page.waitForTimeout(100);
     return;
@@ -145,12 +146,18 @@ async function fvCounts(page) {
     };
   });
 }
+async function useFrozenCohort(page) {
+  await page.click('#fvBatchView');
+  await page.selectOption('#fvCoverageScope', 'evaluation');
+  await page.waitForFunction(() => window.__fishledger.state.scenes.fishvis.snapshot.records.length === 52);
+  await page.click('#fvBatchView');
+}
 async function ledgerState(page) {
   return page.evaluate(() => {
     const s = window.__fishledger.state.ledger.snapshot;
     const by = k => { const o = {}; for (const r of s.records) o[r[k]] = (o[r[k]] || 0) + 1; return o; };
     return { n: s.records.length, status: by("status"), scene: by("scene"), source: by("source"),
-      snapshot_id: s.snapshot_id, rows: document.querySelectorAll("#ledgerTable tbody tr").length };
+      snapshot_id: s.snapshot_id, rows: document.querySelectorAll("#ledgerTable tbody tr[data-obs]").length };
   });
 }
 async function setFilters(page, f) {
@@ -183,6 +190,10 @@ async function setFilters(page, f) {
     /* ---------------------------------------------------------------- 01 撤销 */
     section("01 撤销 · scale off");
     await openTab(page, "fishvis");
+    const fullVideo = await fvCounts(page);
+    check("01_full_video", "22 recorded entities, 19 lengths and 12 estimates", fullVideo,
+      fullVideo.entities === 22 && fullVideo.px === 19 && fullVideo.tl === 19 && fullVideo.lwr === 12);
+    await useFrozenCohort(page);
     await page.click('#scaleToggle button[data-scale="off"]');
     await page.waitForTimeout(250);
     let fv = await fvCounts(page);
@@ -391,8 +402,8 @@ async function setFilters(page, f) {
       return { sample: s.scenes.fdwe.sampleId, policy: s.scenes.fdwe.policy, scale: s.scenes.fishvis.scale,
         frame: s.scenes.griidc.frame, mode: document.querySelector("#modeBadge").innerText };
     });
-    check("08_reset_defaults", { sample: "2021_02_25_den_helder_1148_rgb.png", policy: "fdwe_baseline", scale: "on", frame: 0, mode: "Saved example results" },
-      reset, reset.sample === "2021_02_25_den_helder_1148_rgb.png" && reset.policy === "fdwe_baseline" && reset.scale === "on" && reset.frame === 0 && reset.mode === "Saved example results");
+    check("08_reset_defaults", { sample: "2021_02_25_den_helder_1148_rgb.png", policy: "fdwe_baseline", scale: "on", frame: 0, mode: "Saved example" },
+      reset, reset.sample === "2021_02_25_den_helder_1148_rgb.png" && reset.policy === "fdwe_baseline" && reset.scale === "on" && reset.frame === 0 && reset.mode === "Saved example");
 
     // Unknown upload -> general, not an inherited sample contract.
     const up = await context.newPage();
@@ -409,6 +420,8 @@ async function setFilters(page, f) {
 
     /* ---------------------------------------------------------------- 09 一致 */
     section("09 一致 · filters and downloads");
+    await openTab(page, "fishvis");
+    await useFrozenCohort(page);
     await openTab(page, "fdwe");
     await page.selectOption("#fdweSample", "2021_02_25_den_helder_1148_rgb.png"); await waitFdwe(page, "2021_02_25_den_helder_1148_rgb.png");
     await setPolicy(page, "fdwe_strict");
@@ -424,7 +437,7 @@ async function setFilters(page, f) {
     for (const cse of cases) {
       await setFilters(page, cse.f);
       const vis = await page.evaluate(f => window.__fishledger.visibleRows(f), cse.f);
-      const domRows = await page.evaluate(() => [...document.querySelectorAll("#ledgerTable tbody tr")].map(tr => [tr.dataset.obs, tr.dataset.status]));
+      const domRows = await page.evaluate(() => [...document.querySelectorAll("#ledgerTable tbody tr[data-obs]")].map(tr => [tr.dataset.obs, tr.dataset.status]));
       const jp9 = await download(page, "#ledgerJson");
       const cp9 = await download(page, "#ledgerCsv");
       const j9 = JSON.parse(fs.readFileSync(jp9, "utf8"));
@@ -561,6 +574,11 @@ async function setFilters(page, f) {
       return { rotated: canvas.dataset.rotated === "true", selected: scene.selected, expected: target.id };
     });
     check("FDWE_rotated_photo_hit_test", "clicking the transformed fish box selects the same underlying audit record", clicked, clicked.rotated && clicked.selected === clicked.expected);
+    check("FDWE_primary_pairs", "This photo is the default", await page.locator("#fdwePairs").count(),
+      await page.locator("#fdwePairs").isVisible() && !await page.locator("#fdwePlot").isVisible() &&
+      await page.locator("#fdweView").inputValue() === "compare");
+    await page.selectOption("#fdweView", "intervals");
+    await page.click('[data-weight-action="calculation"]');
     const previousViewport = page.viewportSize();
     for (const width of [320, 1121, 1440]) {
       await page.setViewportSize({ width, height: 900 });
@@ -572,47 +590,78 @@ async function setFilters(page, f) {
         math.width > 0 && math.content <= math.width && math.fraction && math.powers === 2);
     }
     await page.setViewportSize(previousViewport);
+    await page.click('[data-weight-action="calculation"]');
     await waitFdwe(page, "2021_02_25_den_helder_1148_rgb.png");
-    check("FDWE_primary_scatter", "across-photo comparison shown first", await page.locator("#fdwePlot").count(), await page.locator("#fdwePlot").count() === 1);
-    await page.click('[data-weight-chart="paired"]');
+    await page.selectOption("#fdweView", "compare");
     const pairs = page.locator('#fdwePairs [data-chart-action="weight"]');
     await pairs.first().waitFor();
     const pairsMatch = await pairs.evaluateAll(marks => {
       const state = window.__fishledger.state.scenes.fdwe;
       return marks.every(mark => state.candidateRows.get(mark.dataset.chartId)?.imageId === state.sampleId);
     });
-    const unitLayout = await page.locator("#fdwePairs").evaluate(svg => {
-      const labels = [...svg.querySelectorAll("text")];
-      const unit = labels.find(el => el.textContent.includes("(g)")) || labels.find(el => el.textContent === "g");
-      const ticks = labels.filter(el => /^[0-9]+$/.test(el.textContent));
-      return { unitText: unit.textContent, unitRight: unit.getBoundingClientRect().right,
-        tickLeft: Math.min(...ticks.map(el => el.getBoundingClientRect().left)) };
-    });
-    check("FDWE_pair_weight_unit_clear", "weight unit has its own vertical-axis space", unitLayout,
-      unitLayout.unitText === "Weight (g)" && unitLayout.unitRight < unitLayout.tickLeft);
+    const pairLabels = await pairs.allInnerTexts();
+    check("FDWE_pair_weight_unit_clear", "two rows with fish numbers and weights in grams", pairLabels,
+      pairLabels.length === 2 && pairLabels.some(t => /#3/.test(t) && /116\.0\s*g/.test(t) && /112\.9\s*g/.test(t)) &&
+      pairLabels.some(t => /#4/.test(t) && /136\.0\s*g/.test(t) && /93\.9\s*g/.test(t)));
     const lastPair = pairs.last();
-    await page.waitForFunction(() => !document.querySelector("#fdweLevel").disabled);
+    const scalePositions = () => pairs.locator(".fdwePairMeasured").evaluateAll(marks =>
+      marks.map(mark => { const { x, y } = mark.getBoundingClientRect(); return [x, y]; }));
+    const basicPositions = await scalePositions();
+    const differences = await pairs.locator(".fdwePairDifference").allInnerTexts();
+    check("FDWE_signed_difference", "estimate minus scale reading for #3 and #4", differences,
+      differences.join() === "−3.1 g,−42.1 g");
     await setPolicy(page, "fdwe_strict");
+    const withheld = await pairs.allInnerTexts();
+    check("FDWE_pair_reasons", "measured references and individual reasons remain in place", withheld,
+      withheld.length === 2 && withheld.some(t => /#3/.test(t) && /116\.0\s*g/.test(t) && /Near image edge/i.test(t)) &&
+      withheld.some(t => /#4/.test(t) && /136\.0\s*g/.test(t) && /Low species score/i.test(t)) &&
+      !/112\.9|93\.9|−3\.1|−42\.1/.test(withheld.join(" ")));
+    const strictPositions = await scalePositions();
+    check("FDWE_scale_positions", "two fixed scale marks, no current estimate or gap after withdrawal",
+      { basicPositions, strictPositions }, basicPositions.length === 2 && strictPositions.length === 2 &&
+      basicPositions.every(([x,y], i) => Math.abs(x-strictPositions[i][0]) < 1 && Math.abs(y-strictPositions[i][1]) < 1) &&
+      await pairs.locator(".fdwePairEstimate,.fdwePairGap,.fdwePairInterval").count() === 0);
+    await page.selectOption("#fdweView", "intervals");
+    await page.waitForFunction(() => !document.querySelector("#fdweLevel").disabled);
     check("FDWE_empty_matched_intervals", "enabled target with no accepted pairs in this image",
-      await page.locator("#fdweCoverageHint").innerText(),
+      await page.locator("#chartActions").innerText(),
       await page.locator("#fdweLevel").isEnabled() &&
-      /No matching estimates with a weight range passed the checks/.test(await page.locator("#fdweCoverageHint").innerText()));
+      /No available intervals in the current view/.test(await page.locator("#chartActions").innerText()));
+    await page.selectOption("#fdweView", "compare");
     await setPolicy(page, "fdwe_baseline");
+    await page.selectOption("#fdweView", "intervals");
     await page.click('[data-level="0.95"]');
     check("FDWE_target_and_observed_coverage", "95% target with observed coverage for accepted pairs",
-      await page.locator("#verifyBody").innerText(),
+      await page.locator("#chartActions").innerText(),
       await page.locator("#fdweLevel").inputValue() === "0.95" &&
-      /observed in the displayed pairs/.test(await page.locator("#verifyBody").innerText()));
+      /Observed coverage.*\(2\/2\)/.test(await page.locator("#chartActions").innerText()));
+    await page.click('[data-level="0.90"]');
+    await page.selectOption("#fdweView", "compare");
     const pairId = await lastPair.getAttribute("data-chart-id");
     await lastPair.press("Enter");
     await page.waitForFunction(id => window.__fishledger.state.scenes.fdwe.selected === id, pairId);
-    check("Z00_paired_secondary", "current-image data, keyboard selection and visible selected pair",
+    check("Z00_paired_primary", "current-image data, keyboard selection and visible selected pair",
       { pairsMatch, pairId }, pairsMatch && await lastPair.getAttribute("aria-pressed") === "true");
     await page.click('[data-weight-chart="scatter"]');
     await page.waitForFunction(() => window.__fishledger.state.scenes.fdwe.gallery?.length &&
       !!document.querySelector("#fdwePlot"));
-    const speciesToggle = page.getByRole("button", { name: "Whiting only" });
-    await speciesToggle.press("Enter");
+    const speciesPicker = page.locator("select#fdweSpecies");
+    const expectedSpecies = new Map();
+    const galleryIndex = JSON.parse(fs.readFileSync(path.join(root, "validation/fishledger/v2/fdwe-index.json"), "utf8"));
+    for (const entry of galleryIndex.samples) {
+      const photo = JSON.parse(fs.readFileSync(path.join(root, entry.path), "utf8"));
+      for (const { evidenceSource, meta } of photo.observations) {
+        if (evidenceSource !== "regression" || !meta?.matched || meta.trueSpecies !== meta.species || !(meta.trueW > 0)) continue;
+        const species = meta.trueSpecies;
+        if (!expectedSpecies.has(species)) expectedSpecies.set(species, []);
+        expectedSpecies.get(species).push(photo.imageId);
+      }
+    }
+    const speciesOptions = await speciesPicker.locator("option").evaluateAll(nodes => nodes.map(o => [o.value, o.textContent.trim()]));
+    check("FDWE_species_options", "All species and every paired species", speciesOptions,
+      await speciesPicker.inputValue() === "" && speciesOptions[0]?.[1] === "All species" &&
+      speciesOptions.map(o => o[0]).sort().join() === ["", ...expectedSpecies.keys()].sort().join());
+    await speciesPicker.selectOption("whiting");
     const firstWhiting = "2021_09_30_den_helder_462_rgb.png";
     const secondWhiting = "2021_09_30_den_helder_464_rgb.png";
     await waitFdwe(page, firstWhiting);
@@ -632,7 +681,12 @@ async function setFilters(page, f) {
     check("FDWE_species_filter_direct", "Whiting shows three pairs across two photos and opens Photo 10 with matched whiting selected", acrossWhiting,
       acrossWhiting.count === 3 && acrossWhiting.photos.join() === [firstWhiting, secondWhiting].join() && acrossWhiting.allMatch &&
       acrossWhiting.selected?.trueSpecies === "whiting" && acrossWhiting.selected?.species === "whiting" &&
-      acrossWhiting.summary.includes("2 of 12 photos") && /Photo 10.*whiting/.test(acrossWhiting.verify));
+      /Whiting.*2 of 12 photos.*3 matched pairs.*3 estimates available/i.test(acrossWhiting.summary) &&
+      /Photo 10.*whiting/.test(acrossWhiting.verify));
+    const whitingJSON = JSON.parse(fs.readFileSync(await download(page, "#fdweExportJson"), "utf8"));
+    check("FDWE_species_export", "three scale readings and three available estimates", whitingJSON.records.length,
+      whitingJSON.records.length === 6 && ["measured", "regression"].every(source =>
+        whitingJSON.records.filter(r => r.source === source && r.value > 0).length === 3));
     await page.click('[data-weight-chart="paired"]');
     const photoTen = await inspectSpecies();
     await page.selectOption("#fdweSample", secondWhiting);
@@ -647,11 +701,29 @@ async function setFilters(page, f) {
     const defaultPhoto = "2021_02_25_den_helder_1148_rgb.png";
     await page.selectOption("#fdweSample", defaultPhoto);
     await waitFdwe(page, defaultPhoto);
+    await page.click('[data-weight-chart="scatter"]');
     const clearedSpecies = await inspectSpecies();
     check("FDWE_whiting_clear_on_other_photo", "choosing a photo without comparable whiting restores all species", clearedSpecies,
-      clearedSpecies.count === 2 && clearedSpecies.summary.includes("All species") &&
-      await speciesToggle.getAttribute("aria-pressed") === "false" &&
-      /Photo 1 has no matched whiting/.test(await page.locator("#fdweSpeciesNotice").innerText()));
+      clearedSpecies.count === 20 && clearedSpecies.summary.includes("All species") &&
+      await speciesPicker.inputValue() === "" &&
+      /Photo 1\b/.test(clearedSpecies.verify));
+    for (const [species, photos] of expectedSpecies) {
+      await speciesPicker.selectOption(species);
+      await page.waitForFunction(key => {
+        const s = window.__fishledger.state.scenes.fdwe;
+        return s.snapshot && s.species === key && s.candidateRows.get(s.selected)?.row.meta.trueSpecies === key;
+      }, species);
+      const scope = await inspectSpecies();
+      check("FDWE_species_" + species, "matches the paired observations in the saved gallery", scope.summary,
+        scope.count === photos.length && scope.photos.sort().join() === [...new Set(photos)].sort().join() &&
+        scope.selected.trueSpecies === species && scope.summary.includes(photos.length + " matched pair"));
+    }
+    await speciesPicker.selectOption("");
+    const allSpecies = await inspectSpecies();
+    check("FDWE_species_restore", "All species restores the entire gallery", allSpecies.summary,
+      allSpecies.count === 20 && /All species.*12 photos.*20 matched pairs/.test(allSpecies.summary));
+    await page.selectOption("#fdweSample", defaultPhoto);
+    await waitFdwe(page, defaultPhoto);
     await page.click('[data-weight-chart="scatter"]');
     const plotArea = page.locator("#fdwePlot .scatterHitArea");
     const plotMarks = page.locator('#fdwePlot [data-chart-action="weight"]');
@@ -660,12 +732,24 @@ async function setFilters(page, f) {
     await setPolicy(page, "fdwe_strict");
     const rejected = page.locator('#fdwePlot [data-interval-status="rejected"]').first();
     const rejectedLabel = await rejected.getAttribute("aria-label");
+    const affectedToggle = page.locator('[data-weight-action="toggle-changed"]');
+    const affectedLabel = await affectedToggle.innerText();
+    await affectedToggle.click();
+    const changedJSON = JSON.parse(fs.readFileSync(await download(page, "#fdweExportJson"), "utf8"));
+    const changedCSV = parseCSV(fs.readFileSync(await download(page, "#fdweExportCsv"), "utf8"));
+    check("FDWE_affected_export", "13 changed pairs, each with a scale record and a withheld estimate, one snapshot",
+      { affectedLabel, records: changedJSON.records.length, csv: changedCSV.length, marks: await plotMarks.count() },
+      /\b13\b/.test(affectedLabel) && await plotMarks.count() === 13 && changedJSON.records.length === 26 &&
+      changedJSON.records.filter(r => r.source === "measured" && r.value > 0).length === 13 &&
+      changedJSON.records.filter(r => r.source === "regression" && r.value === null && r.reasons.length).length === 13 &&
+      changedCSV.length === 26 && changedCSV.every((r, i) => r.snapshot_id === changedJSON.snapshot_id &&
+        r.observation_id === changedJSON.records[i].observation_id && csvValue(r.value) === changedJSON.records[i].value));
+    await affectedToggle.click();
     check("FDWE_scatter_rejected_shape", "20 pairs from 12 images with a named rejection marker",
       { originalCount, originalSummary, rejectedLabel }, originalCount === 20 &&
-      /12 photos/.test(originalSummary) && /Estimate withheld/.test(rejectedLabel) &&
+      /12 photos/.test(originalSummary) && /estimate withheld/i.test(rejectedLabel) &&
       await rejected.locator("path").count() === 1);
     await setPolicy(page, "fdwe_baseline");
-    await page.click('[data-level="0.90"]');
     await plotArea.evaluate(el => el.scrollIntoView({ block: "center" }));
     const near = await plotMarks.evaluateAll(points => {
       const matrix = points[0].ownerSVGElement.getScreenCTM();
@@ -763,6 +847,7 @@ async function setFilters(page, f) {
     check("Z08_escape_clears_group", "Escape clears the group and keeps keyboard focus on the plot", keyboardClear,
       keyboardClear.brush === null && keyboardClear.focus === "fdwePlot");
 
+    await page.selectOption("#fdweView", "test");
     const testDots = page.locator('#fdweEvalCard [data-chart-action="policy"]');
     const testIds = await testDots.evaluateAll(dots => dots.map(dot => dot.dataset.chartId));
     const testFocus = [];
@@ -775,6 +860,7 @@ async function setFilters(page, f) {
     check("FDWE_visible_test_dots", "all four dots are keyboard-operable and Species + edge shows the original results", { testIds, testFocus, testResults },
       testIds.length === 4 && testFocus.every(Boolean) && ["197 annotated fish", "94.9%", "37 / 39 kept estimates",
         "18.8%", "37 / 197 annotated fish", "24.30 g", "n = 37 correct matches", "Basic checks 38.56 g"].every(text => testResults.includes(text)));
+    await page.selectOption("#fdweView", "practice");
     const detectionScore = page.locator("#fdweCustomDetection");
     const speciesScore = page.locator("#fdweCustomSpecies");
     const customEdge = page.getByLabel("Exclude fish near the image edge");
@@ -827,7 +913,9 @@ async function setFilters(page, f) {
     await customEdge.check();
     await customBlur.uncheck();
     const noBlur = await practiceResult.innerText();
+    await page.selectOption("#fdweView", "compare");
     await setPolicy(page, "fdwe_baseline");
+    await page.selectOption("#fdweView", "practice");
     const retained = await practiceResult.innerText();
     await page.click("#fdweCustomReset");
     await customEdge.check();
@@ -840,6 +928,8 @@ async function setFilters(page, f) {
       checkedAfterReset && noEdge.includes(" / 152 kept estimates") && noBlur.includes(" / 98 kept estimates") &&
       noBlur === retained && fallbackEdge.includes(" / 247 kept estimates") && fallbackBlur.includes(" / 240 kept estimates"));
 
+    await page.selectOption("#fdweView", "compare");
+    await page.click('[data-weight-chart="paired"]');
     section("Media layout and count range");
     for (const width of [1600, 750, 390, 320]) {
       await page.setViewportSize({ width, height: 844 });
@@ -853,66 +943,122 @@ async function setFilters(page, f) {
           const videoButtons = selector => [...document.querySelectorAll(selector)].map(b => ({
             y: b.getBoundingClientRect().y, fits: b.scrollWidth <= b.clientWidth && b.scrollHeight <= b.clientHeight
           }));
-          const steps = [...document.querySelectorAll(".measureSteps button")];
-          return { observe: bounds("observe"), media: bounds("canvasStage"), explore: bounds("explore"), verify: bounds("verify"),
+          const steps = [...document.querySelectorAll("#verifyBody [data-step]")];
+          return { observe: bounds("observe"), media: bounds("canvasStage"), explore: bounds("explore"), verify: bounds("verifyBody"),
             chart: bounds("workChart"), chartParent: document.querySelector("#workChart").parentElement.id,
-            outputs: bounds("fvOutputsHeading"), test: bounds("fdweTestHeading"), practice: bounds("fdweCustomHeading"),
-            practiceParent: document.getElementById("fdwePractice").parentElement.id,
-            fishButtons: videoButtons("#fvFrameTools button"), boxButtons: videoButtons("#tools-fishvis #fvVideoLayers button"),
-            steps: steps.map(button => ({ label: button.getAttribute("aria-label"), y: button.getBoundingClientRect().y, fits: button.scrollWidth <= button.clientWidth })),
+            summary: bounds("fvBatchSummary"), pairVisible: !!document.querySelector("#fdwePairs")?.getClientRects().length,
+            practiceVisible: !!document.querySelector("#fdwePractice").getClientRects().length,
+            testVisible: !!document.querySelector("#fdweTestHeading").getClientRects().length,
+            fishButtons: videoButtons("#fvFrameTools .chartButtons button"), boxButtons: videoButtons("#tools-fishvis #fvVideoLayers button"),
+            steps: steps.map(button => ({ label: button.innerText, y: button.getBoundingClientRect().y, fits: button.scrollWidth <= button.clientWidth })),
             overflow: document.documentElement.scrollWidth > innerWidth };
         });
-        const sameRow = buttons => buttons.length === 2 && buttons.every(b => b.fits && b.y === buttons[0].y);
-        const measureChartLayout = width > 900
-          ? layout.chartParent === "fvExploreChart" && layout.chart.x > layout.observe.x + layout.observe.width
-          : layout.chartParent === "fvOutputs" && (width > 515
-            ? layout.outputs.x < layout.chart.x && Math.abs(layout.outputs.y - layout.chart.y) < 15
-            : layout.outputs.y < layout.chart.y);
-        const measurementLayout = measureChartLayout && layout.outputs.y > layout.media.y + layout.media.height && layout.steps.length === 4 &&
-          layout.steps.every(step => step.y === layout.steps[0].y && step.fits && step.label) &&
-          sameRow(layout.fishButtons) && layout.fishButtons[0].y > layout.media.y + layout.media.height &&
-          sameRow(layout.boxButtons) && layout.boxButtons[0].y < layout.media.y;
-        const estimateLayout = layout.test.y > layout.media.y + layout.media.height && (width > 900
-          ? layout.practiceParent === "ctrl-fdwe" && layout.practice.x > layout.observe.x + layout.observe.width
-          : layout.practiceParent === "fdweChecks" && layout.practice.y > layout.test.y);
+        const sameRow = (buttons, n) => buttons.length === n && buttons.every(b => b.fits && Math.abs(b.y - buttons[0].y) <= 3);
+        const desktop = width > 900;
+        const measurementLayout = (desktop ? layout.chartParent === "fvExploreChart" : layout.chart.y > layout.media.y) &&
+          layout.summary.y >= layout.media.y + layout.media.height - 1 && layout.steps.length === 4 &&
+          layout.steps.every(step => step.label && step.fits) && layout.fishButtons.every(b => b.fits) &&
+          sameRow(layout.fishButtons, 2) &&
+          layout.steps[0].y >= layout.media.y + layout.media.height - 1 &&
+          layout.boxButtons.length === 3 && layout.boxButtons.every(b => b.fits &&
+            (b.y < layout.media.y || b.y >= layout.media.y + layout.media.height - 1)) &&
+          (!desktop || sameRow(layout.boxButtons, 3));
+        const estimateLayout = layout.pairVisible && !layout.practiceVisible && !layout.testVisible &&
+          (desktop ? layout.chart.x >= layout.media.x + layout.media.width - 1 &&
+            Math.abs(layout.chart.y - layout.media.y) < 70 :
+            layout.chart.y >= layout.media.y + layout.media.height - 1);
         check(`media_${tab}_${width}`, "media and controls fit their responsive locations", layout,
-          !layout.overflow && (width > 900 ?
-            layout.verify.x < layout.observe.x && layout.observe.x < layout.explore.x && layout.observe.width > layout.explore.width :
+          !layout.overflow && (tab === "griidc" ?
+            layout.chart.y >= layout.media.y + layout.media.height - 1 &&
+            (desktop ? layout.observe.x < layout.verify.x && layout.chart.width > layout.observe.width
+              : layout.media.y < layout.verify.y && layout.verify.y < layout.chart.y && layout.chart.y < layout.explore.y) :
+            tab === "fdwe" ? layout.media.y < layout.verify.y :
+            desktop ? layout.media.x + layout.media.width <= layout.chart.x + 1 :
             layout.media.y < Math.min(layout.explore.y, layout.verify.y)) &&
-          (tab === "fishvis" && width > 900 || layout.chart.y >= layout.media.y + layout.media.height) &&
           (tab !== "fishvis" || measurementLayout) && (tab !== "fdwe" || estimateLayout));
       }
     }
     await openTab(page, "fdwe");
-    const gateAxes = await page.locator("#fdweChecks .gatePlot").evaluateAll(plots => plots.map(plot => {
+    const gateAxes = [];
+    for (const view of ["test", "practice"]) {
+      await page.selectOption("#fdweView", view);
+      gateAxes.push(await page.locator("#fdweChecks .gatePlot:visible").evaluate(plot => {
       const outer = plot.getBoundingClientRect();
       return [...plot.querySelectorAll("text")].every(text => {
         const bounds = text.getBoundingClientRect();
         return bounds.left >= outer.left && bounds.right <= outer.right && bounds.top >= outer.top && bounds.bottom <= outer.bottom;
       });
-    }));
+      }));
+    }
+    await page.selectOption("#fdweView", "compare");
     check("FDWE_metrics_at_320", "test and practice plot labels fit their charts at 320 px", gateAxes, gateAxes.length === 2 && gateAxes.every(Boolean));
     await page.setViewportSize({ width: 1600, height: 844 });
     await openTab(page, "fishvis");
     await page.click("#resetTask");
-    const explanations = page.locator("#verifyBody .resultExplanation");
+    const advance = page.locator("#fvGuideNext");
+    const guideStage = () => page.evaluate(() => window.__fishledger.state.scenes.fishvis.guide);
+    const verifyGate = async (step) => {
+      // Include a dispatched click to check the event handler as well as native disabled behavior.
+      const locked = await advance.isDisabled();
+      await advance.dispatchEvent("click");
+      await advance.press("Enter");
+      await advance.press("Space");
+      const active = await guideStage();
+      check("FishVIS_locked_" + step, "cannot progress before the task is complete", { locked, active },
+        locked && active === step - 1);
+    };
+    await page.click("#fvGuideStart");
+    await verifyGate(1);
+    await page.locator('[data-step="frame"]').press("Enter");
+    await page.waitForSelector("#fvGuideNext:enabled");
+    await advance.click();
+    await verifyGate(2);
+    await page.click('[data-scale="off"]');
+    await advance.click();
+    await verifyGate(3);
+    await page.click('[data-scale="on"]');
+    const adjust = page.locator("#fvOffset");
+    const lengthResult = page.locator('[data-step="length"]');
+    const weightResult = page.locator('[data-step="weight"]');
+    for (let i = 0; i < 6; i++) await adjust.press("ArrowRight");
+    const nearLimit = await lengthResult.innerText();
+    const nearWeight = await weightResult.innerText();
+    const withinRange = await advance.isDisabled();
+    await adjust.press("ArrowRight");
+    const overLimit = await lengthResult.innerText();
+    const withheldWeight = await weightResult.innerText();
+    const beyondRange = await advance.isEnabled();
+    await adjust.press("ArrowLeft");
+    check("FishVIS_one_notch", "3%, 3.5%, 3% withdraws and restores only the estimate",
+      { nearLimit, nearWeight, overLimit, withheldWeight }, /323\.8 mm/.test(nearLimit) &&
+      /\d+\.\d g/.test(nearWeight) && /325\.4 mm/.test(overLimit) && /—/.test(withheldWeight) &&
+      withinRange && beyondRange && await advance.isDisabled() && await weightResult.innerText() === nearWeight);
+    await page.click('[data-offset="5"]');
+    await advance.click();
+    await verifyGate(4);
+    await page.click('[data-offset="0"]');
+    await advance.click();
+    check("FishVIS_finished", "the restored estimate can be audited", await weightResult.innerText(),
+      await guideStage() < 0 && /270\.7 g/.test(await weightResult.innerText()) &&
+      await page.locator('[data-audit="FishVIS"]').first().isVisible());
+    await page.click("#resetTask");
     await page.click('#scaleToggle [data-scale="off"]');
-    const explanationText = await explanations.allInnerTexts();
-    check("FishVIS_visible_result_explanations", "calculation and scale-change explanations are visible after toggling scale", explanationText,
-      explanationText.length === 2 && /How was it calculated/.test(explanationText[0]) &&
-      /Why did it change/.test(explanationText[1]) && /Detections and pixel lengths remain available/.test(explanationText[1]));
+    const explanationText = await page.locator("#verifyBody").innerText();
+    check("FishVIS_visible_result_explanations", "missing calibration is explained once and pixels stay available", explanationText,
+      (explanationText.match(/Calibration missing/g) || []).length === 1 && /199\.8 px/.test(explanationText) &&
+      !/314\.4 mm|270\.7 g/.test(explanationText) && await page.locator("#fvOffset").isDisabled());
     await page.click("#resetTask");
     const scaleSlider = page.locator("#fvOffset");
-    const scaleExplanation = explanations.nth(1);
+    const scaleExplanation = () => page.locator("#verifyBody,#fvBatchSummary").allInnerTexts().then(text => text.join(" "));
     for (let i = 0; i < 10; i++) await scaleSlider.press("ArrowRight");
-    const withdrawn = await scaleExplanation.innerText();
+    const withdrawn = await scaleExplanation();
     const plusFive = await scaleSlider.inputValue();
     for (let i = 0; i < 10; i++) await scaleSlider.press("ArrowLeft");
-    const restored = await scaleExplanation.innerText();
+    const restored = await scaleExplanation();
     check("FishVIS_scale_keyboard_comparison", "ten right arrows withdraw the estimate from 270.7 g and ten left arrows restore it",
       { plusFive, withdrawn, restored }, plusFive === "5" && await scaleSlider.inputValue() === "0" &&
-      withdrawn.includes("270.7 g → Unavailable") && withdrawn.includes("1 became unavailable") &&
-      restored.includes("Unavailable → 270.7 g") && restored.includes("1 restored"));
+      withdrawn.includes("330.1 mm") && withdrawn.includes("Above the 325 mm limit") && !withdrawn.includes("270.7 g") &&
+      restored.includes("270.7 g") && restored.includes("314.4 mm"));
     await scaleSlider.scrollIntoViewIfNeeded();
     const sliderBox = await scaleSlider.boundingBox();
     const sliderY = sliderBox.y + sliderBox.height / 2;
@@ -920,15 +1066,17 @@ async function setFilters(page, f) {
     await page.mouse.down();
     await page.mouse.move(sliderBox.x + sliderBox.width * 0.75, sliderY, { steps: 12 });
     await page.mouse.up();
-    const pointerChange = await scaleExplanation.innerText();
+    const pointerChange = await scaleExplanation();
     check("FishVIS_scale_pointer_comparison", "one mouse drag compares the final estimate with the drag starting value",
       { scale: await scaleSlider.inputValue(), pointerChange }, Number(await scaleSlider.inputValue()) >= 4 &&
-      pointerChange.includes("270.7 g → Unavailable") && pointerChange.includes("1 became unavailable"));
+      pointerChange.includes("Above the 325 mm limit") && /2 withheld/.test(pointerChange));
     await openTab(page, "griidc");
     await page.click("#resetTask");
+    await page.click('[data-count-view="window"]');
+    const sampleTime = target => target.locator("#gFrameRange").inputValue().then(v => v + " s");
     await page.selectOption("#gTrackSelect", "6");
     const trackMarks = await page.locator('#countPlot [data-track-present]').evaluateAll(nodes => nodes.map(node => node.dataset.trackPresent));
-    check("Count_track_presence_strip", "orange marks align with recorded samples at 0, 2 and 3 s", trackMarks,
+    check("Count_track_presence_strip", "markers align with recorded samples at 0, 2 and 3 s", trackMarks,
       trackMarks.length === 15 && trackMarks.flatMap((value, i) => value === "true" ? [i] : []).join() === "0,2,3");
     const countBounds = ["#gWindowStart", "#gWindowEnd"];
     const countRange = async (targetPage = page) => Promise.all(countBounds.map(id => targetPage.locator(id).inputValue()));
@@ -964,16 +1112,35 @@ async function setFilters(page, f) {
       const v = document.querySelector("#griidcVideo");
       return v.paused && !v.seeking && Math.abs(v.currentTime - 4) < 0.1;
     });
-    const high = await page.locator("#gFrameValue").innerText();
+    const high = await sampleTime(page);
+    const highResult = await page.locator("#verifyBody .resultNumber").innerText();
+    const highlighted = await page.locator("#gCountWarning").isVisible();
+    await page.click("#gWhy");
+    const review = await page.locator("#verifyBody").innerText();
+    check("Count_peak_review", "17 detections with inventory 16 and a review prompt", review,
+      highlighted && /17\s*detections/i.test(highResult) && /16 fish/i.test(review) && /duplicate boxes or false detections/i.test(review));
+    await page.click("#gTrackJump");
+    const recorded = await sampleTime(page);
+    const trackResult = await page.locator("#verifyBody .resultNumber").innerText();
+    await page.click("#gNext");
+    const gap = await page.locator("#gTrackHint").innerText();
+    check("Count_no_automatic_warning", "stepping to the peak keeps the review prompt hidden",
+      await page.locator("#verifyBody").innerText(), await page.locator("#gCountWarning").count() === 0);
+    await page.click("#gNext");
+    const afterPeak = await page.locator("#verifyBody").innerText();
+    check("Count_track_revisit", "recorded at 3 s, missing at 4 s, no review warning at 5 s",
+      {recorded, trackResult, gap, afterPeak}, recorded === "3 s" && /13\s*detections/i.test(trackResult) &&
+      /not recorded at 4 s/i.test(gap) && /14\s*detections/i.test(afterPeak) && !/Above inventory/i.test(afterPeak));
     await countLowest.press("Enter");
-    const low = await page.locator("#gFrameValue").innerText();
-    const startBoundary = await page.locator("#gFramePrev").isDisabled();
-    await page.locator("#gFrameNext").click();
-    const steppedFrame = await page.locator("#gFrameValue").innerText();
+    const low = await sampleTime(page);
+    const lowResult = await page.locator("#verifyBody .resultNumber").innerText();
+    const startBoundary = await page.locator("#gPrev").isDisabled();
+    await page.locator("#gNext").click();
+    const steppedFrame = await sampleTime(page);
     check("Count_extreme_jumps_and_step", "extreme buttons seek within the full range, pause playback and break ties at the earliest frame",
       { high, low, steppedFrame, startBoundary }, high === "4 s" && low === "0 s" && steppedFrame === "1 s" && startBoundary &&
       await countVideo.evaluate(el => el.paused) &&
-      (await countHighest.innerText()).includes("17 fish · 4 s") && (await countLowest.innerText()).includes("11 fish · 0 s"));
+      (await countHighest.innerText()) === "Show peak" && /11\s*detections/i.test(lowResult));
     async function dragBound(targetPage, id, from, to, dispatch) {
       const input = targetPage.locator(id);
       await input.scrollIntoViewIfNeeded();
@@ -1000,61 +1167,59 @@ async function setFilters(page, f) {
     await countLowest.click();
     check("Count_extreme_jumps_selected_range", "changing the range updates the low and high buttons and keeps the current frame separate",
       { outsideRange, low: await countLowest.innerText(), high: await countHighest.innerText() }, outsideRange &&
-      (await countLowest.innerText()).includes("14 fish · 5 s") && (await countHighest.innerText()).includes("17 fish · 4 s") &&
-      await page.locator("#gFrameValue").innerText() === "5 s" && !await page.locator("#gFrameOutside").isVisible());
+      /14\s*detections/i.test(await page.locator("#verifyBody .resultNumber").innerText()) &&
+      await countHighest.getAttribute("data-count-frame") === "4" &&
+      await sampleTime(page) === "5 s" && !await page.locator("#gFrameOutside").isVisible());
     await page.locator(countBounds[0]).press("ArrowRight");
     await page.locator(countBounds[0]).press("ArrowRight");
     const equal = await countRange();
-    const equalMedian = await page.locator("#verifyBody .resultGrid dt").first().innerText();
+    const equalMedian = await page.locator("#gMedian").innerText();
     const equalBins = (await rangeSummary()).bins;
-    check("Count_single_frame_jump", "a one-frame range has one jump button", await countLowest.innerText(),
-      (await countLowest.innerText()).includes("Only sampled frame") && !await countHighest.isVisible());
+    check("Count_single_frame_jump", "a one-frame range has one jump button", await countHighest.innerText(),
+      await countHighest.isVisible() && !await countLowest.isVisible() && await countHighest.getAttribute("data-count-frame") === "5");
     await page.locator(countBounds[1]).press("ArrowRight");
-    const evenText = await page.locator("#mainWhy").innerText();
-    check("Count_even_explanation", "the middle two counts are numbers", evenText, /middle counts are \d+ and \d+/.test(evenText));
+    const even = await rangeSummary();
+    check("Count_even_median", "median equals the average of the middle two counts", even, even.shown === even.median);
     await page.locator('#countPlot [data-chart-id="4"]').press("Enter");
     await page.waitForFunction(() => Math.abs(document.querySelector("#griidcVideo").currentTime - 4) < 0.1);
     check("Count_range_keyboard_and_seek", "bounds stop at equality, can separate again, and chart dot seeks video", {
       equal, equalMedian, equalBins, range: await countRange(), time: await page.locator("#griidcVideo").evaluate(el => el.currentTime)
-    }, equal.join(",") === "5,5" && equalMedian === "Window median (1 sample)" && (await countRange()).join(",") === "5,6" &&
+    }, equal.join(",") === "5,5" && equalMedian === "14" && (await countRange()).join(",") === "5,6" &&
       equalBins.length === 1 && equalBins[0].frames === 1 && equalBins[0].mean === 14 && !equalBins[0].whisker &&
       await page.locator('#countPlot [data-chart-id="4"]').getAttribute("aria-pressed") === "true");
 
-    await page.getByRole("button", { name: "Audit unique count" }).click();
+    await page.click("#openLedger");
+    await page.locator('#ledgerTable tr[data-obs="GRIIDC|unique"]').click();
     const uniqueAudit = await page.locator("#ledgerDrawerBody").innerText();
     check("Count_unique_audit_unavailable", "the unique-count audit explains why no count was calculated", uniqueAudit,
-      /Unavailable/.test(uniqueAudit) && /No unique count was calculated/.test(uniqueAudit) &&
-      /identities could not be confirmed/.test(uniqueAudit));
+      /Unavailable/.test(uniqueAudit) && /identit|across frames|unique fish/i.test(uniqueAudit));
     const touchContext = await browser.newContext({ viewport: { width: 390, height: 850 }, isMobile: true, hasTouch: true });
     try {
-      const touchPage = await touchContext.newPage();
+      let touchPage = await touchContext.newPage();
       touchPage.on("pageerror", e => errors.push(e.message));
       await touchPage.goto(base + "index.html");
       await touchPage.locator("#opening button").tap();
       await touchPage.locator("#opening").waitFor({state:"hidden"});
-      const jump = touchPage.locator("#fvScaleJump");
+      const jump = touchPage.locator("#fvGuideStart");
       const off = touchPage.locator('#scaleToggle [data-scale="off"]');
       await touchPage.waitForFunction(() => /270\.7 g/.test(document.querySelector("#verifyBody").textContent));
       const jumpBox = await jump.boundingBox();
-      await jump.press("Enter");
-      const focusedOff = await off.evaluate(el => document.activeElement === el);
-      await off.press("Enter");
-      const scaleFeedback = await touchPage.locator("#fvScaleStatus").innerText();
-      const feedbackBox = await touchPage.locator("#fvScaleStatus").boundingBox();
-      const unavailable = /Unavailable/.test(await touchPage.locator("#verifyBody").innerText());
-      const disabledWeight = await touchPage.locator("#fvCascade .nodeCount").last().innerText();
-      await touchPage.click("#resetTask");
+      await jump.tap();
+      await off.tap();
+      const scaleFeedback = await touchPage.locator("#verifyBody").innerText();
+      const disabledWeight = await touchPage.locator("#fvBatchSummary").innerText();
+      await touchPage.locator("#resetTask").tap();
       await touchPage.waitForFunction(() => /270\.7 g/.test(document.querySelector("#verifyBody").textContent));
-      check("FishVIS_mobile_scale", "first-screen entry, focused control, visible status, and baseline reset",
-        { jumpBox, feedbackBox, scaleFeedback, disabledWeight },
-        jumpBox.y + jumpBox.height < 844 && focusedOff && feedbackBox.y >= 0 &&
-        feedbackBox.y + feedbackBox.height < 844 && /Detections \(13\/13\) and pixel lengths \(13\/13\)/.test(scaleFeedback) &&
-        unavailable && disabledWeight === "0/13" && await touchPage.locator("#fvCascade .nodeCount").last().innerText() === "8/13");
+      check("FishVIS_mobile_scale", "first-screen challenge, retained pixels and baseline reset",
+        { jumpBox, scaleFeedback, disabledWeight },
+        jumpBox.y + jumpBox.height < 844 && /Calibration missing/.test(scaleFeedback) && /199\.8 px/.test(scaleFeedback) &&
+        /0( of |\/)22/.test(disabledWeight) && /12( of |\/)22/.test(await touchPage.locator("#fvBatchSummary").innerText()));
       await touchPage.goto(base + "index.html#fdwe");
       await touchPage.locator('[data-weight-chart="scatter"]').tap();
       await touchPage.waitForFunction(() => window.__fishledger?.state.scenes.fdwe.gallery?.length &&
         !!document.querySelector("#fdwePlot"));
       await touchPage.waitForFunction(() => window.__fishledger.state.scenes.fdwe.dev);
+      await touchPage.selectOption("#fdweView", "practice");
       await touchPage.locator("#fdwePractice").evaluate(el => el.scrollIntoView({ block: "center" }));
       await touchPage.getByRole("button", { name: "Increase minimum detection score" }).tap();
       await touchPage.getByRole("button", { name: "Increase minimum species score" }).tap();
@@ -1063,6 +1228,8 @@ async function setFilters(page, f) {
       const touchedScores = await Promise.all(["#fdweCustomDetection", "#fdweCustomSpecies"].map(sel => touchPage.locator(sel).inputValue()));
       check("FDWE_practice_touch", "both score steppers and the blur checkbox respond to touch",
         { touchedScores, blur: await touchedBlur.isChecked() }, touchedScores.join() === "0.26,0.81" && await touchedBlur.isChecked());
+      await touchPage.selectOption("#fdweView", "compare");
+      await touchPage.locator('[data-weight-chart="scatter"]').tap();
       const area = touchPage.locator("#fdwePlot .scatterHitArea");
       await area.scrollIntoViewIfNeeded();
       const touch = await touchContext.newCDPSession(touchPage);
@@ -1094,6 +1261,7 @@ async function setFilters(page, f) {
       const touchLocked = await touchView();
       // Test the default Pan gesture in a fresh view to isolate the two CDP gestures.
       await touchPage.reload();
+      await touchPage.locator('[data-weight-chart="scatter"]').tap();
       await touchPage.waitForFunction(() => window.__fishledger?.state.scenes.fdwe.gallery?.length);
       await touchPage.locator('[data-plot-zoom="in"]').tap();
       const defaultTouchZoom = await touchView();
@@ -1104,8 +1272,17 @@ async function setFilters(page, f) {
         defaultTouchZoom.mode === "pan" && touchPan.mode === "pan" &&
         JSON.stringify(touchZoom.viewport) === JSON.stringify(touchLocked.viewport) &&
         !!defaultTouchZoom.viewport && !!touchPan.viewport && touchPan.viewport.x[0] > defaultTouchZoom.viewport.x[0]);
+      // Keep the previous CDP pan gesture from consuming the next control tap.
+      await touchPage.close();
+      touchPage = await touchContext.newPage();
+      touchPage.on("pageerror", e => errors.push(e.message));
       await touchPage.goto(base + "index.html#griidc");
-      await touchPage.waitForFunction(() => !document.querySelector("#gWindow").disabled);
+      await touchPage.waitForFunction(() => !document.querySelector("#gWindow").disabled &&
+        document.querySelector("#griidcVideo").readyState >= 2 && document.querySelector("#countPlot"));
+      const timeWindow = touchPage.locator('[data-count-view="window"]');
+      await timeWindow.evaluate(button => button.scrollIntoView({block: "center", behavior: "instant"}));
+      await timeWindow.tap();
+      await touchPage.locator("#gWindowControls").waitFor();
       const countTouch = await touchContext.newCDPSession(touchPage);
       for (const [id, from, to] of [[countBounds[0], 0, 3], [countBounds[1], 14, 8]]) {
         await dragBound(touchPage, id, from, to, async (x1, x2, y) => {
@@ -1120,9 +1297,9 @@ async function setFilters(page, f) {
         touchBounds.join(",") === "3,8" && await touchPage.locator("#gStartTime").innerText() === "3 s" &&
         await touchPage.locator("#gEndTime").innerText() === "8 s");
       await touchPage.locator("#gCountHighest").tap();
-      const touchedHigh = await touchPage.locator("#gFrameValue").innerText();
-      await touchPage.locator("#gFrameNext").tap();
-      const touchedNext = await touchPage.locator("#gFrameValue").innerText();
+      const touchedHigh = await sampleTime(touchPage);
+      await touchPage.locator("#gNext").tap();
+      const touchedNext = await sampleTime(touchPage);
       check("Count_jump_touch", "touch jumps to the selected range's highest count and steps to the next frame",
         { touchedHigh, touchedNext }, touchedHigh === "4 s" && touchedNext === "5 s");
     } finally { await touchContext.close(); }
@@ -1132,10 +1309,11 @@ async function setFilters(page, f) {
       await page.setViewportSize({ width, height: 844 });
       for (const [tab, video, play, range, label] of [
         ["fishvis", "#fvVideo", "#fvPlay", "#fvTimeRange", "#fvFrameHint"],
-        ["griidc", "#griidcVideo", "#gPlay", "#gFrameRange", "#gTime"]
+        ["griidc", "#griidcVideo", "#gPlay", "#gFrameRange", "#verifyBody .resultName"]
       ]) {
         await openTab(page, tab);
         await page.waitForFunction(sel => document.querySelector(sel).readyState >= 2, video);
+        if (tab === "fishvis") await page.click('[data-layer="evidence"]');
         const speed = tab === "fishvis" ? "#fvSpeed" : "#gSpeed";
         const rates = await page.locator(speed).evaluate(select => [...select.options].map(option => +option.value));
         await page.selectOption(speed, "3");
@@ -1161,7 +1339,8 @@ async function setFilters(page, f) {
         }
         check(`video_${tab}_${width}`, "decoded, played, paused, and sought with annotation feedback",
           { result, boxesMatch, faster, rates }, faster && rates.join(",") === "0.5,0.75,1,1.25,1.5,2,3" &&
-            (tab === "fishvis" ? boxesMatch : /video 14/.test(result)));
+            (tab === "fishvis" ? boxesMatch : /14 s/.test(result) &&
+              /11\s*detections/i.test(await page.locator("#verifyBody .resultNumber").innerText())));
         await page.selectOption(speed, "1");
       }
       for (const tab of ["fishvis", "fdwe", "griidc"]) {
