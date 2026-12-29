@@ -15,6 +15,7 @@
   const shaShort = v => v ? String(v).replace(/^sha256:/, "").slice(0, 12) : "—";
   const L = window.FishLedger;
   const C = window.FishLedgerContracts;
+  const review = window.FishLedgerMeasureReview;
   const charts = window.FishLedgerCharts;
   let weightPlotControls;
   const modes = {
@@ -39,7 +40,7 @@
     identity_resolved_missing: "Fish identities could not be confirmed",
     identity_unresolved: "Fish identities could not be confirmed",
     length_missing: "Length unavailable",
-    length_out_of_range: "Length outside the supported range",
+    length_out_of_range: "Outside the project weight range",
     scale_missing: "Camera scale unavailable",
     sharpness_below_threshold: "Photo too blurry",
     species_below_threshold: "Species score too low",
@@ -70,7 +71,8 @@
         policyChange: null, reason: "" },
       fishvis: { scale: "on", offset: 0, mode: "precomputed", entities: null, config: null, selected: "21", snapshot: null,
         loaded: false, error: null, videoReady: false, step: "weight", layer: "selected",
-        guide: -1, guideProgress: null, batch: false, previous: null, playback: null },
+        guide: -1, guideProgress: null, batch: false, previous: null, playback: null,
+        reviews: new Map(), reviewDrafts: new Map(), reviewEvidence: null },
       griidc: { frame: 0, start: 0, end: 14, showBoxes: true, highlightTrack: null, scene: null, counts: null, tracks: null,
         mode: "precomputed", view: "window", why: false, reviewingPeak: false, snapshot: null, loaded: false, error: null }
     },
@@ -1035,6 +1037,29 @@
 
   /* ---------------------------------------------------------------- FishVIS */
   const challengeFish = "21";
+  const reviewSpecies = {
+    "Atlantic cod": "Gadus morhua", "Haddock": "Melanogrammus aeglefinus",
+    "Whiting": "Merlangius merlangus", "Atlantic herring": "Clupea harengus",
+    "European hake": "Merluccius merluccius", "American plaice": "Hippoglossoides platessoides",
+    "European plaice": "Pleuronectes platessa", "Common dab": "Limanda limanda",
+    "Saithe": "Pollachius virens", "Horse mackerel": "Trachurus trachurus",
+    "Anglerfish": "Lophius piscatorius", "Lemon sole": "Microstomus kitt", "Other / unknown": null
+  };
+  const reviewTrack = (s, e) => s.reviewEvidence?.tracks[e.entityId];
+  function reviewedFish(s, e, ignoreManual = false) {
+    const track = reviewTrack(s, e);
+    const revision = ignoreManual ? null : s.reviews.get(e.entityId);
+    const originalName = Object.keys(reviewSpecies).find(name => reviewSpecies[name] && reviewSpecies[name] === e.species) ||
+      track?.votes.original?.name || null;
+    const manual = Boolean(revision?.species);
+    const species = manual ? reviewSpecies[revision.species] : e.species;
+    return {
+      track, revision, manual, species, name: manual ? revision.species : originalName,
+      originalName, accepted: manual ? Boolean(species) : Boolean(e.speciesAccepted),
+      quality: Boolean(revision?.endpoints) || !review.flags(track).length,
+      px: revision?.endpoints?.px ?? (e.detection.measureValid && Number.isFinite(e.pxLength) ? e.pxLength : null)
+    };
+  }
   const fishvisReference = fish => fish.referenceObjectId === undefined ? fish.objectId : fish.referenceObjectId;
   const fishvisName = fish => fishvisReference(fish) != null ? `Fish #${fishvisReference(fish)}` :
     `Track ${fish.trackIds.join(" / ")} · ${fish.entityId}`;
@@ -1069,7 +1094,7 @@
     $('#fvCoverageScope option[value="all"]').disabled = !s.coverage;
     $("#fvFish").innerHTML = s.entities.entities.map(fish =>
       `<option value="${esc(fish.objectId)}">${esc(fishvisName(fish))}</option>`).join("");
-    const baseline = C.evaluateContracts(fishvisObservations("on", 0), "fishvis_v2_scale_on").observations;
+    const baseline = C.evaluateContracts(fishvisObservations("on", 0, true), "fishvis_v2_scale_on").observations;
     s.baselineWeights = new Map(baseline.filter(row => row.evidenceSource === "LWR").map(row => [row.entityId, row.effectiveValue]));
     buildFishvisSnapshot();
     renderCompatFishvisTable();
@@ -1097,10 +1122,12 @@
     if (!s.init) s.init = Promise.all([
         loadJSON(state.entry.assets.fishvisConfig),
         loadJSON(state.entry.assets.fishvisCache),
-        loadFishvisCoverage().catch(() => null)
-    ]).then(([cfg, cache, coverage]) => {
+        loadFishvisCoverage().catch(() => null),
+        loadJSON(review.path + "evidence.json").catch(() => null)
+    ]).then(([cfg, cache, coverage, evidence]) => {
       s.config = cfg; s.evaluationCohort = cache;
       s.coverage = validFishvisCoverage(cache, coverage) ? coverage : null;
+      s.reviewEvidence = evidence?.version === "fishvis-measure-review-v1" && evidence.ratio === cfg.lengthModel.mmPerFeretPx ? evidence : null;
       s.loaded = true; s.error = null;
       syncFishvisCoverageIssue(!s.coverage);
       setFishvisScope("all");
@@ -1126,19 +1153,40 @@
       calibration_id: state.scenes.fishvis.scale === "on" ? fishvisScale(state.scenes.fishvis).id : state.scenes.fishvis.config.lengthModel.calibrationId
     };
   }
-  function fishvisObservations(scaleMode = state.scenes.fishvis.scale, offset = state.scenes.fishvis.offset) {
+  function fishvisObservations(scaleMode = state.scenes.fishvis.scale, offset = state.scenes.fishvis.offset, ignoreManual = false) {
     const s = state.scenes.fishvis, cfg = s.config;
     const scale = scaleMode === "on", calibration = fishvisScale(s, offset);
     const out = [];
     for (const e of s.entities.entities) {
       const detId = `det:${e.entityId}`, pxId = `px:${e.entityId}`, tlId = `tl:${e.entityId}`, wId = `w:${e.entityId}`;
-      const hasPixels = e.detection.measureValid && Number.isFinite(e.pxLength) && e.pxLength > 0;
-      const length = hasPixels ? e.pxLength * calibration.ratio : null;
-      const model = cfg.species[e.species], range = e.range || model, formula = e.formula || model;
+      const effective = reviewedFish(s, e, ignoreManual);
+      const hasPixels = Number.isFinite(effective.px) && effective.px > 0;
+      const length = hasPixels && effective.quality ? effective.px * calibration.ratio : null;
+      const model = cfg.species[effective.species];
+      const range = (!effective.manual && e.range) || model, formula = (!effective.manual && e.formula) || model;
       const inRange = length == null || !range ? undefined : length >= range.minMm && length <= range.maxMm;
+      const reviewed = effective.revision?.endpoints;
+      const flags = review.flags(effective.track);
+      const measurementReview = {
+        policy: "fishvis-measure-review-v1",
+        original: { species: effective.originalName, scientificName: e.species, accepted: e.speciesAccepted,
+          px: e.pxLength, frame: e.detection.frameIndex, model: effective.track?.votes.original || null },
+        evidence: { source: s.reviewEvidence?.sourceAsset || null, source_sha256: s.reviewEvidence?.sourceSHA256 || null,
+          frames: effective.track?.frames.map(row => row.frame) || [], geometry: effective.track?.geometry || null,
+          source_inspection: effective.track?.sourceInspection || null,
+          multiframe_candidate: effective.track?.votes.multiframe || null },
+        effective: { species: effective.name, scientificName: effective.species, accepted: effective.accepted,
+          speciesSource: effective.manual ? "reviewer" : "model", measurementSource: reviewed ? "reviewer" : "model",
+          quality: effective.quality, endpoints: reviewed || null },
+        revisions: effective.revision?.events || []
+      };
       const base = { split: "dev_demo", frameIndex: e.detection.frameIndex, timeS: e.detection.timeS,
         trackIds: e.trackIds, bbox: e.detection.bbox, evidenceRef: e.evidence.crop || e.evidence.observation || null,
         auditReasons: e.auditReasons || [] };
+      const frame = reviewed && effective.track?.frames.find(row => row.frame === reviewed.frame);
+      const measurement = { ...base, ...frame && {
+        frameIndex: frame.frame, timeS: (frame.frame - 760) / 8, bbox: frame.box, evidenceRef: reviewed.asset
+      }, auditReasons: [...base.auditReasons, ...(!effective.quality ? flags : [])], measurementReview };
       const referenceObjectId = fishvisReference(e);
       const refFields = referenceObjectId == null ? {} : { referenceId: `fishvis:object:${referenceObjectId}`,
         referenceValue: e.evaluationOnly?.truthLengthMm, referenceUnit: e.evaluationOnly ? "mm" : null,
@@ -1150,27 +1198,35 @@
         value: 1, unit: "fish", method: "fishvis-det-r5", methodVersion: "fishvis-det-r5",
         facts: { detectionValid: e.detection.detValid }, dedupeKey: `${e.entityId}|count|detection`, dependsOn: []
       }));
-      out.push(Object.assign({}, base, {
+      out.push(Object.assign({}, measurement, {
         id: pxId, entityId: e.entityId, observationType: "length", evidenceSource: "detection",
-        value: hasPixels ? e.pxLength : null, unit: "px", method: "fishvis-det-r5", methodVersion: "fishvis-det-r5",
-        facts: { detectionValid: e.detection.detValid, bboxValid: e.detection.measureValid, imageValid: true },
+        value: hasPixels ? effective.px : null, unit: "px", method: reviewed ? "reviewer-endpoints" : "fishvis-det-r5",
+        methodVersion: reviewed ? "fishvis-measure-review-v1" : "fishvis-det-r5",
+        facts: { detectionValid: e.detection.detValid, bboxValid: hasPixels, imageValid: true },
         dedupeKey: `${e.entityId}|length|px`, dependsOn: [detId]
       }));
-      out.push(Object.assign({}, base, refFields, {
+      out.push(Object.assign({}, measurement, refFields, {
         id: tlId, entityId: e.entityId, observationType: "length", evidenceSource: "regression",
         value: length, unit: "mm", method: "fixed-view-ratio", methodVersion: cfg.lengthModel.id,
         calibrationId: scale ? calibration.id : cfg.lengthModel.calibrationId,
-        facts: { requiresScale: true, scaleValid: scale, lengthTypeMatch: true, imageValid: true,
+        facts: { requiresScale: true, scaleValid: scale, lengthTypeMatch: true, imageValid: effective.quality,
           methodKnown: true, calibrationRequired: true },
         dedupeKey: `${e.entityId}|length|mm`, dependsOn: [pxId]
       }));
       const wVal = length != null && formula ? formula.a * Math.pow(length / 10, formula.b) : null;
-      out.push(Object.assign({}, base, refFields, {
+      const legacyG = scale && effective.quality && effective.accepted && inRange && e.detection.detValid ? wVal : null;
+      const weightResearch = window.ResearchLWR?.evaluate({
+        species: effective.name, accepted: effective.accepted, lengthMm: scale ? length : null,
+        scale, quality: Boolean(effective.track) && effective.quality, simulated: offset !== 0, legacyG
+      });
+      out.push(Object.assign({}, measurement, refFields, {
         id: wId, entityId: e.entityId, observationType: "weight", evidenceSource: "LWR",
         value: wVal, unit: "g", method: "LWR-fishvis-v2", methodVersion: "fishvis-v2",
         calibrationId: scale ? calibration.id : cfg.lengthModel.calibrationId,
-        facts: { scaleValid: scale, lengthValid: scale && hasPixels, lengthTypeMatch: true, lengthInRange: inRange,
-          speciesFormula: Boolean(formula), speciesAccepted: e.speciesAccepted, imageValid: true, methodKnown: true },
+        weightResearch,
+        facts: { scaleValid: scale, lengthValid: scale && hasPixels && effective.quality, lengthTypeMatch: true,
+          lengthInRange: inRange, speciesFormula: Boolean(formula), speciesAccepted: effective.accepted,
+          imageValid: effective.quality, methodKnown: true },
         dedupeKey: `${e.entityId}|weight|LWR`, dependsOn: [tlId]
       }));
     }
@@ -1251,6 +1307,18 @@
     $("#fvBatchView").setAttribute("aria-pressed", s.batch);
     el.innerHTML = [["Accepted detections", det], ["Pixel lengths", px], ["Total lengths", tl], ["Weight estimates", lwr]]
       .map(([label, count]) => `<div class="node ${count ? "valid" : "revoked"}"><span>${label}</span><strong class="nodeCount">${count}/${total}</strong></div>`).join("");
+    const batch = $("#fvBatchResearch");
+    if (!s.batch) { batch.replaceChildren(); return; }
+    const rows = fvByEntity();
+    batch.innerHTML = `<table aria-label="Batch weight evidence"><caption>Study comparisons (${Object.values(rows).filter(row => row["LWR:weight"]?.weightResearch?.referenceG != null).length}) are excluded from totals.</caption><thead><tr><th scope="col">Record</th><th scope="col">Length</th><th scope="col">Reporting tier</th>
+      <th scope="col">Estimate</th><th scope="col">Study comparison</th></tr></thead><tbody>${
+      s.entities.entities.map(fish => {
+        const row = rows[fish.entityId]["LWR:weight"];
+        const research = row.weightResearch;
+        return `<tr><th scope="row"><button type="button" class="miniBtn" data-batch-fish="${esc(fish.objectId)}">${esc(fishvisName(fish))}</button></th>
+          <td>${lengthText(rows[fish.entityId]["regression:length"].effectiveValue)}</td><td>${esc(research?.reportingTier || research?.tier || (row.effectiveValue == null ? "Withheld" : "Legacy estimate"))}</td>
+          <td>${weightText(row.effectiveValue)}</td><td>${weightText(research?.referenceG)}</td></tr>`;
+      }).join("")}</tbody></table>`;
   }
   function seekFishvis() {
     const s = state.scenes.fishvis;
@@ -1436,10 +1504,7 @@
     if (s.selected !== String(objectId)) s.guideFinished = false;
     s.selected = String(objectId);
     s.inspectedDetection = null;
-    if (s.selected !== challengeFish && s.guideProgress) {
-      s.guideProgress.frameSeek = null;
-      s.guideProgress.limitCrossed = false;
-    }
+    if (s.selected !== challengeFish && s.guideProgress) s.guideProgress.frameSeek = null;
     if (s.loaded) { renderFishvis(); seekFishvis(); }
   }
 
@@ -1486,6 +1551,41 @@
   function reasonText(row) {
     return [...new Set((row?.reasons || []).filter(x => x.code !== "dependency_rejected").map(x => resultReason(x.code)))].join(", ") || "Required evidence is unavailable";
   }
+  function lwrDetails(research) {
+    if (!research) return "";
+    return `<div class="fvResearchDetails">${window.ResearchLWR?.html(research) || ""}</div>`;
+  }
+  function saveFishReview(entity, action, change) {
+    const s = state.scenes.fishvis, id = entity.entityId;
+    const revision = s.reviews.get(id) || { species: null, endpoints: null, events: [] };
+    const values = () => {
+      const rows = fvByEntity()[id];
+      const effective = reviewedFish(s, entity);
+      return { species: effective.name, speciesAccepted: effective.accepted, geometryPass: effective.quality,
+        pixels: rows["detection:length"].effectiveValue, lengthMm: rows["regression:length"].effectiveValue,
+        weightG: rows["LWR:weight"].effectiveValue, tier: rows["LWR:weight"].weightResearch?.tier ?? null };
+    };
+    const before = values();
+    const next = action === "restore" ? { species: null, endpoints: null, events: revision.events } :
+      { ...revision, ...(action === "species" ? { species: change.species } : { endpoints: change.endpoints }) };
+    s.reviews.set(id, next);
+    s.previous = new Map(s.snapshot.evaluation.observations.map(row => [row.id, { status: row.status, value: row.effectiveValue }]));
+    s.mode = s.offset ? "simulation" : "cached";
+    buildFishvisSnapshot();
+    const reviewDraft = s.reviewDrafts.get(id);
+    if (action === "restore") Object.assign(reviewDraft, { points: [], complete: false, species: "", message: "Restored the saved decision and original outline." });
+    if (action === "species") reviewDraft.message = `Reviewer selected ${change.species}.`;
+    if (action === "endpoints") reviewDraft.message = "Applied source-frame endpoints and recalculated the length.";
+    const index = revision.events.length;
+    next.events = [...revision.events, {
+      revision: index + 1, parent_revision: index || null, time: new Date().toISOString(), source: "researcher_review", action,
+      ...change, before, after: values()
+    }];
+    buildFishvisSnapshot();
+    if (s.guide === 3 && action === "restore") s.guideProgress.estimateRestored = true;
+    refreshLedger();
+    paintMode();
+  }
   function fishvisMissingMeasurement(fish) {
     const notes = fish.auditReasons || [];
     if (notes.includes("near_frame_edge") && notes.includes("overlap")) return "The fish reaches the frame edge, with overlap in some saved observations.";
@@ -1522,30 +1622,79 @@
 
     const by = fvByEntity(), rows = by[e.entityId];
     const pixels = rows["detection:length"], tl = rows["regression:length"], w = rows["LWR:weight"];
-    const model = s.config.species[e.species], range = e.range || model, formula = e.formula || model;
+    const effective = reviewedFish(s, e);
+    const model = s.config.species[effective.species];
+    const range = (!effective.manual && e.range) || model, formula = (!effective.manual && e.formula) || model;
     const { ratio } = fishvisScale(s);
     const length = tl.effectiveValue, weight = w.effectiveValue;
     const lengthLabel = length != null && s.offset !== 0 ? "Simulated length" : "Length";
-    const identity = pixels.effectiveValue == null ? "Detection only" :
-      e.speciesAccepted ? model?.commonName || "Species accepted" : "Species unconfirmed";
+    const identity = effective.manual ? `${effective.name} · Human review` :
+      pixels.effectiveValue == null ? "Detection only" : effective.accepted ? effective.name || "Species accepted" : "Species unconfirmed";
     let reason = "";
     if (pixels.effectiveValue == null) reason = fishvisMissingMeasurement(e);
+    else if (!effective.quality) reason = review.flags(effective.track).map(flag => review.messages[flag]).join(" ");
     else if (s.scale === "off") reason = "Calibration missing";
-    else if (range && length > range.maxMm) reason = `Above the ${range.maxMm} mm limit`;
-    else if (range && length < range.minMm) reason = `Below the ${range.minMm} mm limit`;
-    else if (!e.speciesAccepted) reason = "Species identification uncertain";
+    else if (range && length > range.maxMm) reason = `Above the FishVIS limit of ${range.maxMm} mm`;
+    else if (range && length < range.minMm) reason = `Below the FishVIS limit of ${range.minMm} mm`;
+    else if (!effective.accepted) reason = "Species identification uncertain";
     else if (weight == null) reason = reasonText(w);
     if (model && pixels.effectiveValue != null) {
-      const records = s.entities.entities.filter(other => other.species === e.species && other !== e && by[other.entityId]["LWR:weight"].effectiveValue != null)
+      const peers = s.entities.entities.filter(other => other !== e &&
+        by[other.entityId]["LWR:weight"].measurementReview?.effective.scientificName === effective.species);
+      const records = peers.filter(other => by[other.entityId]["LWR:weight"].effectiveValue != null)
         .map(other => ({ id: other.objectId, label: fishvisName(other), length: by[other.entityId]["regression:length"].effectiveValue,
           weight: by[other.entityId]["LWR:weight"].effectiveValue }));
       const slider = $("#fvOffset");
-      const scaleBounds = [Number(slider.min), Number(slider.max)].map(offset => e.lengthMm * (1 + offset / 100));
-      const active = { id: e.objectId, label: fishvisName(e), baseline: e.lengthMm, baselineWeight: s.baselineWeights.get(e.entityId), length, weight, scaleBounds };
-      const curve = { ...model, ...range };
-      const name = e.speciesAccepted ? model.commonName : `Possible ${model.commonName.toLowerCase()}`;
-      paintChart("Length vs. weight", `${name} · ${range.minMm}–${range.maxMm} mm`, charts.lengthWeight(curve, active, records),
-        '<div class="chartLegend"><span><i class="chartAccent" aria-hidden="true">■</i>Reporting range</span><span>○ At saved scale</span><span><i class="chartWarning" aria-hidden="true">┆</i>Weight withheld</span></div>');
+      const baseRatio = fishvisScale(s, 0).ratio;
+      const factors = [slider.min, slider.max].map(offset => 1 + Number(offset) / 100);
+      const baseline = effective.quality ? effective.px * baseRatio : null;
+      const scaleBounds = baseline == null ? [] : factors.map(factor => baseline * factor);
+      const focusLengths = peers.flatMap(other => {
+        const peer = by[other.entityId];
+        const decision = peer["LWR:weight"].measurementReview.effective;
+        const px = peer["detection:length"].effectiveValue;
+        if (!decision.accepted || !decision.quality || !Number.isFinite(px)) return [];
+        const window = (decision.speciesSource === "model" && other.range) || model;
+        const from = Math.max(px * baseRatio * factors[0], window.minMm);
+        const through = Math.min(px * baseRatio * factors[1], window.maxMm);
+        return from <= through ? [from, through] : [];
+      });
+      const canFocus = focusLengths.length > 0 || scaleBounds.length > 0;
+      const full = !canFocus || s.lengthWeightView === "full";
+      const baselineWeight = baseline != null && !effective.revision?.endpoints && !effective.manual && (s.offset || weight == null)
+        ? s.baselineWeights.get(e.entityId) ?? null : null;
+      const research = w.weightResearch;
+      const study = research?.studyFormula && { ...research.studyFormula,
+        minMm: research.studyFormula.rangeMm[0], maxMm: research.studyFormula.rangeMm[1] };
+      const project = { a: formula.a, b: formula.b, minMm: range.minMm, maxMm: range.maxMm };
+      const studyWeight = research?.referenceG ?? null;
+      const active = { id: e.objectId, label: fishvisName(e), baseline, baselineWeight, length, weight, studyWeight, scaleBounds, simulated: s.offset !== 0 };
+      const name = effective.accepted ? model.commonName : `Possible ${model.commonName.toLowerCase()}`;
+      const headline = study ? `${name} · Cefas study ${study.minMm}–${study.maxMm} mm` : name;
+      const curveKey = `<div class="chartLegend fvCurveLegend">
+        ${study ? '<span><i class="fvStudyKey" aria-hidden="true"></i>Cefas study curve</span>' : ""}
+        <span><i class="fvProjectKey" aria-hidden="true"></i>FishVIS window <b>${range.minMm}–${range.maxMm} mm</b></span>
+      </div>`;
+      const curveControls = `<div class="fvCurveControls">
+        ${canFocus ? `<button type="button" class="miniBtn" id="fvCurveZoom" aria-controls="fishvisPlot">${full ? "Zoom to fish records" : "Show full curve"}</button>` : ""}
+        ${study ? '<button type="button" class="miniBtn" data-coefficients aria-haspopup="dialog">Compare a &amp; b</button>' : ""}
+      </div>`;
+      const estimateStatus = `<span>${weight == null ? `<i class="fvWithheldKey" aria-hidden="true"></i>FishVIS estimate <b>withheld</b>` :
+        `<i class="fvEstimateKey" aria-hidden="true"></i>${s.offset ? "Simulated estimate" : "FishVIS estimate"} <b>${weightText(weight)}</b>`}</span>`;
+      const studyStatus = study ? `<span>${studyWeight == null ? "Study comparison unavailable" :
+        `<i class="fvComparisonKey" aria-hidden="true"></i>Study comparison <b>${weightText(studyWeight)}</b>`}</span>` : "";
+      const selectedStatus = `<div class="chartLegend fvCurveReadout">
+        <span><b>${esc(active.label)}</b> · ${length == null ? "Physical length unavailable" : `${lengthText(length)}${s.offset ? " at simulated scale" : ""}`}</span>
+        ${estimateStatus}${studyStatus}${baselineWeight == null ? "" : '<span>○ Saved-scale reference</span>'}
+      </div>`;
+      paintChart("Length vs. weight", headline,
+        curveKey + curveControls + charts.lengthWeight(project, study, active, records, focusLengths, full), selectedStatus);
+      const zoom = $("#fvCurveZoom");
+      if (zoom) zoom.onclick = () => {
+        s.lengthWeightView = full ? "records" : "full";
+        renderMeasurementWorkspace();
+        $("#fvCurveZoom")?.focus({ preventScroll: true });
+      };
       requestAnimationFrame(fitFishvisChartLabels);
     } else {
       const hint = pixels.effectiveValue == null ? "A saved pixel length is required for the curve." : "The saved species has no supported length–weight curve.";
@@ -1555,13 +1704,22 @@
     const steps = {
       frame: { label: "Frame", record: rows["detection:count"], calculation: `Saved detection in frame ${e.detection.frameIndex} at ${num(e.detection.timeS, 2)} s.` },
       pixel: { label: "Pixels", record: pixels, calculation: pixels.effectiveValue == null ? "No reliable pixel length is available."
+        : effective.revision?.endpoints ? `Reviewer marked both endpoints on frame ${effective.revision.endpoints.frame}.`
+        : !effective.quality ? "The saved outline span is retained for review. Endpoint quality checks block total length."
         : "Pixel length is the longest distance across the detected outline. The frame shows the saved detection box." },
       length: { label: lengthLabel, record: tl, calculation: pixels.effectiveValue == null ? "A physical length needs a reliable pixel length."
+        : !effective.quality ? "Inspect the source frame and verify the endpoints to recover total length."
         : length == null ? "The conversion needs a millimetres-per-pixel calibration."
         : `${s.offset ? "Simulated" : "Saved"} calibration · ${num(pixels.effectiveValue)} px × ${num(ratio, 4)} mm/px ≈ ${lengthText(length)}` },
-      weight: { label: "Estimated weight", record: w, calculation: weight == null ? "The equation needs a supported species and a usable length within the reporting range."
+      weight: { label: "Estimated weight", record: w, calculation: weight == null ? "FishVIS needs a confirmed species and a length in its weight range."
         : `${formula.a} × (${num(length / 10, 2)} cm)^${formula.b} ≈ ${weightText(weight)}` }
     };
+    const options = [...new Set([...Object.keys(reviewSpecies), ...(effective.track?.votes.original?.top3 || []).map(candidate => candidate[0])])]
+      .sort((a, b) => a.localeCompare(b));
+    if (!s.reviewDrafts.has(e.entityId)) s.reviewDrafts.set(e.entityId, {});
+    const draft = s.reviewDrafts.get(e.entityId);
+    const reviewPanel = { track: effective.track, revision: effective.revision, draft, data: s.reviewEvidence, options,
+      original: { name: effective.originalName, accepted: e.speciesAccepted }, effective };
     const step = steps[s.step];
     const readout = (key, label, value) => {
       return `<button class="miniBtn measureReadout" type="button" data-step="${key}" data-focus="step-${key}" aria-label="${label}${value ? `, ${value === "—" ? "unavailable" : value}` : ""}" aria-controls="fvCalculation" aria-pressed="${s.step === key}">
@@ -1581,10 +1739,26 @@
           <span aria-hidden="true">→</span>${readout("weight", "Estimated", weightText(weight))}
         </div>
         <p class="statusText" id="fvMeasureReason">${esc(reason)}</p>
-        <section class="measureDetail" id="fvCalculation" aria-label="${step.label} evidence">
-          <p class="equation">${esc(step.calculation)}</p>
-        </section>
+        <div class="fvMeasureDetails">
+          <section class="measureDetail" id="fvCalculation" aria-label="${step.label} evidence">
+            <p class="equation">${esc(step.calculation)}</p>
+          </section>
+          <div class="fvEvidencePanels">
+            ${lwrDetails(w.weightResearch)}
+            ${review.markup(reviewPanel)}
+          </div>
+        </div>
       </div>`);
+    const panel = $("#fvReview");
+    if (panel) {
+      panel.ontoggle = () => {
+        if (panel.open && s.guide === 2 && e.objectId === challengeFish) {
+          s.guideProgress.reviewSeen = true;
+          renderGuide();
+        }
+      };
+      review.bind(panel, { ...reviewPanel, allowed: options, rerender: renderFishvis, save: (action, change) => saveFishReview(e, action, change) });
+    }
   }
   function changeFishvisScale(scale, offset, dragging = false) {
     const s = state.scenes.fishvis;
@@ -1607,8 +1781,8 @@
   const challenge = [
     ["Where did this estimate come from?", "Select Frame in the calculation chain or click Fish #21 in its measurement frame."],
     ["What survives without calibration?", "Turn calibration Off and compare pixels, total length, and estimated weight."],
-    ["Can length remain while weight disappears?", "Turn calibration On at 0%. Then try +5% on the scale adjustment."],
-    ["Can you recover the estimate?", "Keep calibration On and return the scale adjustment to 0%."]
+    ["What does the model see across frames?", "Turn calibration On at 0% and open Review frames & measurements."],
+    ["Can you record and reverse a review?", "Confirm Haddock under Reviewer species. Then restore the saved model and length."]
   ];
 
   function guideEvidence() {
@@ -1626,10 +1800,7 @@
     const baseline = chain && s.scale === "on" && s.offset === 0 && accepted(length) && accepted(weight);
     const pixelsOnly = chain && s.scale === "off" && length.effectiveValue == null && weight.effectiveValue == null &&
       hasReason(length, "scale_missing") && hasReason(weight, "scale_missing");
-    const beyondLimit = chain && s.scale === "on" && s.offset !== 0 && accepted(length) &&
-      length.effectiveValue > fish.range.maxMm && weight.effectiveValue == null &&
-      weight.reasons.length > 0 && weight.reasons.every(reason => reason.code === "length_out_of_range");
-    return { fish, pixels, length, weight, chain, baseline, pixelsOnly, beyondLimit };
+    return { fish, pixels, length, weight, chain, baseline, pixelsOnly };
   }
 
   function observeGuideScale() {
@@ -1638,11 +1809,6 @@
     const evidence = guideEvidence();
     if (!evidence) return;
     if (s.guide === 1 && evidence.pixelsOnly) progress.calibrationOff = true;
-    if (s.guide === 2) {
-      if (evidence.baseline) progress.baselineRecovered = true;
-      progress.limitCrossed = progress.baselineRecovered && evidence.beyondLimit;
-    }
-    if (s.guide === 3 && evidence.baseline) progress.estimateRestored = true;
   }
 
   function guideResult() {
@@ -1668,12 +1834,14 @@
       : waiting("Still needed: turn calibration Off.");
     if (s.offsetPending) return waiting("Release the slider or key to confirm the adjustment.");
     if (s.guide === 2) {
-      if (!progress.baselineRecovered) return waiting("Still needed: restore the estimate with calibration On at 0%.");
-      return progress.limitCrossed && evidence.beyondLimit ? done("Simulated length exceeds the reporting limit. Weight withheld.")
-        : waiting("Still needed: move above this fish’s reporting limit.");
+      if (!evidence.baseline) return waiting("Restore calibration at the saved scale to recover the estimate.");
+      return progress.reviewSeen ? done("Source frames and classifier scores are available for review.")
+        : waiting("Open Review frames & measurements.");
     }
+    const edits = s.reviews.get(fish.entityId)?.events || [];
+    if (!edits.some(edit => edit.action === "species" && edit.species === "Haddock")) return waiting("Confirm Haddock in the reviewer species menu.");
     return progress.estimateRestored && evidence.baseline ? done(`Estimate restored · ${weightText(weight.effectiveValue)}`)
-      : waiting("Still needed: recover the estimate with calibration On at 0%.");
+      : waiting("Restore the saved model and length. Ledger will retain both revisions.");
   }
 
   function renderGuide() {
@@ -2105,20 +2273,26 @@
   function reasonOf(r) {
     if (r.status !== "accepted") {
       const fish = r.scene === "FishVIS" && state.scenes.fishvis.entities?.entities.find(entity => entity.entityId === r.entity_id);
+      if (r.measurement_review?.effective.quality === false) {
+        const flags = r.measurement_review.evidence.geometry?.flags || [];
+        if (flags.length) return flags.map(flag => review.messages[flag]).join(" ");
+      }
       if (fish && fish.pxLength == null) return fishvisMissingMeasurement(fish);
       if (r.scene === "FishVIS" && r.type === "weight" && r.reasons.includes("dependency_rejected")) return "Needs a physical length";
       if (r.reasons.includes("scale_missing")) return "Calibration missing";
       if (r.scene === "FishVIS" && r.reasons.includes("length_out_of_range")) {
         const length = state.scenes.fishvis.snapshot?.records.find(row => row.entity_id === r.entity_id && row.unit === "mm")?.value;
-        const range = fish && (fish.range || state.scenes.fishvis.config.species[fish.species]);
-        if (range && length != null) return length > range.maxMm ? `Above the ${range.maxMm} mm limit` : `Below the ${range.minMm} mm limit`;
+        const audited = r.measurement_review?.effective;
+        const range = fish && ((audited?.speciesSource !== "reviewer" && fish.range) ||
+          state.scenes.fishvis.config.species[audited?.scientificName || fish.species]);
+        if (range && length != null) return length > range.maxMm ? `Above the FishVIS limit of ${range.maxMm} mm` : `Below the FishVIS limit of ${range.minMm} mm`;
       }
       if (fish && r.reasons.includes("species_not_accepted")) return "Species identification uncertain";
       return [...new Set(r.reasons.map(code => code === "edge_margin_below_threshold" ? "Too close to the edge" : resultReason(code)))].join(" · ") ||
         "Required evidence is unavailable";
     }
     if (r.source === "measured") return "Recorded scale reading";
-    if (r.source === "LWR") return "FishBase length–weight formula";
+    if (r.source === "LWR") return r.reporting_tier || "FishBase length–weight formula";
     if (r.source === "regression") return r.type === "length" ? "Pixels converted using calibration" : "Direct estimate from the photo";
     if (r.unit === "px") return "Measured from the image outline";
     return r.scene === "GRIIDC" ? "Detections in one sampled frame" : "Recorded detection frame";
@@ -2181,7 +2355,8 @@
         <th scope="row" class="idCell"><button type="button" class="ledgerRowButton" aria-pressed="${key === s.selected}">${esc(label)}</button></th>
         <td class="valCell">${esc(ledgerValue(r))}</td>
         <td><span class="statusBadge ${valid ? "valid" : "revoked"}">${ledgerStatus(r)}</span></td>
-        <td class="reasonCell ${valid ? "" : "revoked"}">${esc(reasonOf(r))}${review}${match ? ` <span class="ledgerFdwePairing">${esc(match)}</span>` : ""}</td>
+        <td class="reasonCell ${valid ? "" : "revoked"}">${esc(reasonOf(r))}${review}${match ? ` <span class="ledgerFdwePairing">${esc(match)}</span>` : ""}
+        ${r.study_comparison_g == null ? "" : ` <span class="ledgerFdwePairing">Study comparison ${weightText(r.study_comparison_g)} · excluded</span>`}</td>
       </tr>`;
     }).join("");
     table.innerHTML = `<colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup>
@@ -2226,7 +2401,8 @@
       return `<span class="check ${ok ? "ok" : "fail"}">${ok ? "Pass" : "Fail"} · ${esc(label + value + details)}</span>`;
     }).join("");
     const candidate = rec.status !== "accepted" && rec.scene === "FDWE" && rec.source === "regression" ? raw?.value : null;
-    const meta = L.FIELDS.filter(f => f !== "depends_on" && f !== "checks")
+    const fieldNames = rec.scene === "FishVIS" ? [...L.FIELDS, "reporting_tier", "study_comparison_g", "length_weight_research", "measurement_review"] : L.FIELDS;
+    const meta = fieldNames.filter(f => f !== "depends_on" && f !== "checks")
       .map(f => `<div class="k">${esc(f)}</div><div class="v">${fmtMeta(rec[f])}</div>`).join("");
     return `${candidate == null ? "" : `<p class="hint">Candidate estimate for review · ${weightText(candidate)}</p>`}
       ${rec.reasons.length ? `<p class="hint">${esc(rec.reasons.join(" · "))}</p>` : ""}
@@ -2242,7 +2418,9 @@
     const deps = rec.depends_on.map(id => findRecordByKey(rec.scene + "|" + id)).filter(Boolean);
     const fdweReference = rec.scene === "FDWE" && rec.reference_id && state.ledger.snapshot.records.find(row =>
       row.scene === rec.scene && row.asset_id === rec.asset_id && row.source === "measured" && row.entity_id === rec.reference_id);
-    const original = rec.scene === "FishVIS" && state.scenes.fishvis.entities?.entities.find(fish => fish.entityId === rec.entity_id)?.evidence.full;
+    const original = rec.scene === "FishVIS" && (rec.measurement_review?.effective.endpoints?.asset ||
+      state.scenes.fishvis.entities?.entities.find(fish => fish.entityId === rec.entity_id)?.evidence.full);
+    const revisions = rec.measurement_review?.revisions || [];
     const detail = rec.scene === "GRIIDC" && rec.observation_id === "unique" ? "Fish identities could not be confirmed across frames." :
       rec.scene === "FDWE" && rec.source === "regression" ? `${reasonOf(rec)}. Checks use the photo and prediction scores. Difference is estimated minus weighed.` : reasonOf(rec);
     const inventory = ledgerReviewInventory(rec);
@@ -2263,6 +2441,11 @@
         ${pairing ? `<p class="hint">${esc(pairing)}</p>` : ""}
         ${rec.status !== "accepted" && rec.fdwe_candidate_g != null ? `<p class="hint">Saved candidate estimate · ${esc(weightText(rec.fdwe_candidate_g))}</p>` : ""}
         ${review}
+        ${lwrDetails(rec.length_weight_research)}
+        ${revisions.length ? `<details><summary>Review history · ${revisions.length}</summary><ol>${
+          revisions.map(item => `<li>${esc(human(item.action))} · ${esc(item.after.species || "Species unresolved")} ·
+            ${lengthText(item.before.lengthMm)} → ${lengthText(item.after.lengthMm)} ·
+            ${weightText(item.before.weightG)} → ${weightText(item.after.weightG)}</li>`).join("")}</ol></details>` : ""}
         <div class="chartButtons"><button class="miniBtn" id="ledgerSourceButton">View source</button>
           ${original ? `<a href="${esc(original)}" target="_blank" rel="noopener">Original frame</a>` : ""}</div>
         ${deps.length ? `<div class="dsTitle">Uses</div><div class="depRow">${deps.map(dep =>
@@ -2536,7 +2719,7 @@
     } else if (tab === "fishvis") {
       Object.assign(s, { scale: "on", offset: 0, selected: challengeFish, layer: "selected", step: "weight",
         previous: null, guide: -1, guideProgress: null, guideFinished: false, batch: false, scrubOrigin: null,
-        offsetPending: false, inspectedDetection: null });
+        offsetPending: false, inspectedDetection: null, reviewDrafts: new Map() });
       if (s.loaded) { setFishvisScope("all"); seekFishvis(); }
       else renderGuide();
     } else if (tab === "griidc" && s.loaded) {
@@ -3009,7 +3192,7 @@
         s.guide++;
         s.guideProgress.hint = false;
         if (s.guide >= 1) s.step = "weight";
-        if (s.guide === 2) s.guideProgress.baselineRecovered = false;
+        if (s.guide === 2) s.guideProgress.reviewSeen = Boolean($("#fvReview")?.open);
         if (s.guide === 3) s.guideProgress.estimateRestored = false;
         renderFishvis();
       }
@@ -3043,6 +3226,12 @@
       if (!s.loaded) return;
       s.batch = !s.batch;
       renderCascade();
+    };
+    $("#fvBatchResearch").onclick = event => {
+      const button = event.target.closest("[data-batch-fish]");
+      if (!button) return;
+      selectFishvisEntity(button.dataset.batchFish);
+      $("#verify").scrollIntoView({ block: "nearest" });
     };
     $("#fvVideo").onclick = e => {
       const s = state.scenes.fishvis, video = e.currentTarget, canvas = $("#fvCanvas");

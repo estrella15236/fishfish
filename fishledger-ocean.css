@@ -57,6 +57,17 @@ body:not([data-task="fdwe"]) .verifyCol .impactCard { display: none; }
 .countFrequency { border-top: 1px dashed var(--sea-line); padding-top: 14px; }
 .countFrequency h3 { margin: 0; font-size: .9375rem; }
 .countFrequency p { margin: 4px 0 9px; }
+body[data-task="griidc"] .workspaceTitle h1 {
+  font-size: clamp(1.875rem, 2.9vw, 3.375rem);
+  text-wrap: balance;
+}
+body[data-task="griidc"] .workspaceActions { flex-shrink: 0; }
+#gSource {
+  margin-top: .25rem;
+  font-size: clamp(.9375rem, calc(.875rem + .15vw), 1.0625rem);
+}
+body[data-task="griidc"] #gSource .clipLibrary { font-size: inherit; min-height: 28px; }
+@media (pointer: coarse) { body[data-task="griidc"] #gSource .clipLibrary { min-height: 36px; } }
 #gFrequency button {
   display: grid;
   grid-template-columns: auto 1fr 8ch;

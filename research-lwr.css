@@ -1,0 +1,9 @@
+.studyCurve { margin-block: 8px; line-height: 1.45; overflow-wrap:anywhere; }
+.studyCurve summary { cursor:pointer; color:var(--accent,#abe5e1); font-weight:600; }
+.studyBody { padding:.55rem 0 0; max-width:48rem; }
+.studyLinks { display:flex; flex-wrap:wrap; gap:.4rem 1.25rem; margin-top:.35rem; font-size:.93em; }
+.studyLinks:has(details[open]) { display:grid; }
+.studyLinks details[open] summary { margin-bottom:.35rem; }
+.studyLinks details > div { margin-bottom:.35rem; color:var(--muted,#abc4d0); }
+.fvBatchResearch caption { padding:.4rem 0; color:var(--muted); text-align:left; }
+#localCapture[hidden], #sampleOnly[hidden], #examples button[hidden] { display:none; }

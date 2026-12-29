@@ -318,9 +318,12 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
 .toast.bad{background:#7f1d1d;color:#fee2e2}
 </style>
 <link rel="stylesheet" href="./fishledger-workspace.css?v=chi-detail-1" />
-<link rel="stylesheet" href="./fishledger-ocean.css?v=chi14" />
-<link rel="stylesheet" href="./fishledger-measure.css?v=coverage-1" />
-<link rel="stylesheet" href="./fishledger-weight.css?v=coverage-1" />
+<link rel="stylesheet" href="./fishledger-ocean.css?v=study2" />
+<link rel="stylesheet" href="./fishledger-measure.css?v=study2" />
+<link rel="stylesheet" href="./measure-review.css?v=study2" />
+<link rel="stylesheet" href="./fishledger-weight.css?v=study2" />
+<link rel="stylesheet" href="research-lwr.css?v=study2">
+<link rel="stylesheet" href="coefficients.css?v=study2">
 </head>
 <body data-task="fishvis">
 <dialog class="opening" id="opening" aria-label="FishLedger">
@@ -371,6 +374,7 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
     <div class="sectionHead">
       <h2>Observe</h2>
       <a class="clipLibrary" href="./upload.html?examples&amp;from=fishvis">Try other videos</a>
+      <a class="clipLibrary" id="fvMultiview" href="./multiview.html">3D scan</a>
       <span id="mediaLabel">Measurement frame</span>
     </div>
     <div class="legend" id="legend" aria-label="Box colors"></div>
@@ -481,6 +485,7 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
         <label class="field">Recorded fish <select id="fvFish" class="sampleSelect"></select></label>
       </div>
       <div class="cascade" id="fvCascade"></div>
+      <div class="fvBatchResearch" id="fvBatchResearch"></div>
     </section>
       <div class="chartPanel" id="workChart">
         <div class="chartHeading">
@@ -640,6 +645,7 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
     </div>
     <div class="ledgerScope">
       <p id="ledgerScope" role="status">All loaded examples</p>
+      <a class="miniBtn" href="multiview.html#records" id="scanArchive" hidden>Scan ledger</a>
       <button class="miniBtn" id="ledgerAllRecords" hidden>Show all current records</button>
     </div>
     <div class="ledgerHead">
@@ -697,9 +703,15 @@ table.ledgerTable tr.row.flash{background:#fef9c3}
 <div class="toast" id="toast"></div>
 <script src="fishledger-policies.generated.js"></script>
 <script src="fishledger-contracts.js"></script>
-<script src="fishledger-ledger.js?v=coverage-1"></script>
+<script src="fishledger-ledger.js?v=study2"></script>
 <script src="prediction-interval.js"></script>
-<script src="fishledger-charts.js?v=coverage-1"></script>
-<script src="fishledger-app.js?v=coverage-1"></script>
+<script src="fishledger-charts.js?v=study2"></script>
+<script src="lwr-data.js"></script>
+<script src="research-bins.js"></script>
+<script src="scan-store.js"></script>
+<script src="research-lwr.js?v=study2"></script>
+<script src="measure-review.js?v=study2"></script>
+<script src="fishledger-app.js?v=study2"></script>
+<script src="coefficients.js?v=study2"></script>
 </body>
 </html>

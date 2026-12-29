@@ -123,3 +123,9 @@
 - **`assets/hero-bass.webm`、`assets/hero-multifish.webm`**：FishSizing Dataset（Zenodo 19408363），
   CC BY 4.0。原片仅 5 fps、时长不足 1 秒，且本站算法在双鱼同框帧检测率 1/6，已不再用于首页；
   文件保留供内部复现。
+
+## Measurement review and study comparisons
+
+- [FishVIS v1.02](https://doi.org/10.5281/zenodo.21682300), CC BY 4.0. Selected batch 04 frames converted to WebP for point review.
+- [AutoFish](https://vbn.aau.dk/en/datasets/autofish/), Bengtson et al., CC BY 4.0. The static examples include resized grid views and cropped fish images with model predictions.
+- [Cefas Technical Report 150, Table 4](https://www.cefas.co.uk/publications/techrep/TechRep150.pdf#page=17), IBTS3E. [ICES DATRAS](https://datras.ices.dk/WebServices/Webservices.aspx) survey summaries for formula comparison. [FishBase Bayesian length–weight parameters](https://doi.org/10.1111/jai.12299) for the separate FishVIS estimates.

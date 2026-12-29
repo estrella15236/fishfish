@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D scan · FishLedger</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="fishledger-workspace.css"><link rel="stylesheet" href="fishledger-ocean.css">
+<link rel="stylesheet" href="multiview.css?v=study2">
+<script defer src="research-bins.js"></script><script defer src="research-lwr.js?v=study2"></script><script defer src="scan-store.js"></script><script defer src="multiview.js?v=study2"></script>
+<link rel="stylesheet" href="research-lwr.css?v=study2">
+</head>
+<body class="uploadPage">
+<header class="scanNav">
+<a class="home" href="index.html#fishvis"><span class="brandMark"></span><span><b>FishLedger</b><small>Fish measurement and audit</small></span></a>
+<nav><a href="index.html#fishvis">Measure fish</a><a href="index.html#fdwe">Estimate weight</a><a href="index.html#griidc">Count fish</a><a href="index.html#ledger">Ledger</a><a href="upload.html">Upload</a><a aria-current="page" href="multiview.html">3D scan</a></nav>
+</header>
+<main>
+<div class="heading"><h1>Multi-angle scan</h1><p>One still fish. One moving phone.</p><a href="#records" id="ledgerJump">Scan ledger (0)</a></div>
+<div class="layout">
+<aside class="capture">
+<h2>Capture a fish</h2>
+<ol><li><a href="marker-card.pdf" download="FishLedger-marker-card.pdf">Print the reference card</a> at 100% on A4. Check the 40 mm squares and the 100 mm line.</li>
+<li>Lay one straight fish beside the flat card. Keep both still and fully in view.</li>
+<li>Film a slow arc from above and both sides. Change tilt, keep one lens and avoid zoom.</li></ol>
+<div id="localCapture" hidden><label class="pick">Choose phone video<input type="file" id="clip" accept=".mp4,.mov,.webm,video/mp4,video/quicktime,video/webm"></label>
+<p class="small">MP4, MOV or WebM up to 150 MB. The first 30 seconds run on this computer.</p></div>
+<p class="small" id="sampleOnly">Try the recorded examples below. New 3D scans require the local app. <a href="upload.html">Upload a 2D video</a></p>
+<h2>Inspect real data</h2>
+<div id="examples">
+<button data-example="board">Calibration check <small>8 views of a 20 mm grid</small></button>
+<button data-example="139">Fish in four views <small>Same fish, different poses</small></button>
+<button data-example="316">Review a prediction <small>When all four views agree</small></button>
+<button hidden data-example="video">Analyze a sample video <small>Live run without a scale card</small></button>
+</div>
+</aside>
+<section class="center" aria-label="Scan viewer">
+<div class="toolbar"><h2 id="title">Scan viewer</h2><div class="tabs"><button id="source">Frames</button><button id="cloud">3D points</button></div></div>
+<div id="stage"><canvas id="view" tabindex="0" aria-label="Measurement evidence. Drag or use arrow keys to rotate points."></canvas>
+<div id="badge"></div><button id="reset" aria-label="Reset rotation">Reset view</button>
+<div id="wait" hidden><progress></progress><span id="activity" role="status"></span><button id="cancel">Cancel</button></div>
+</div>
+<div id="strip" aria-label="Source views"></div>
+<div class="controls"><span id="hint"></span><button id="overlay">Hide marks</button></div>
+<div id="edits" hidden><button id="mark">Mark head and tail</button><button id="clear">Clear frame</button><button id="rerun">Rebuild from marks</button><span id="markCount"></span></div>
+<p id="error" role="alert"></p><p id="credit"></p>
+</section>
+<aside class="audit"><h2>Measurement evidence</h2><div id="metrics"></div><div id="why"></div>
+<section id="species" hidden><h3>Species suggestion</h3><div id="prediction"></div>
+<label>Researcher decision<select id="name"><option value="">Unconfirmed</option></select></label>
+<div class="actions"><button id="confirm">Confirm</button><button id="restore">Restore model</button></div>
+<p id="decision"></p>
+<details id="conditions"><summary>Check weight conditions</summary>
+<label><input id="size" type="checkbox"> Print dimensions verified</label>
+<label><input id="whole" type="checkbox"> Whole, intact fish</label>
+<label><input id="pinchedTL" type="checkbox"> Straight fish, compressed tail, snout and longest tail tip checked</label>
+<label><input id="northSeaQ3GOV" type="checkbox"> North Sea, July–September, GOV survey trawl</label>
+</details><div id="weight"></div></section>
+<details id="technical"><summary>Inspect calculation</summary><div id="facts"></div></details>
+<button id="save" class="primary">Save to scan ledger</button>
+</aside></div>
+<section id="records"><div class="toolbar"><h2>Scan ledger</h2><div class="actions"><button id="json">Export JSON</button><button id="csv">Export CSV</button></div></div>
+<p>Save stores sampled frames, points and review history in this browser. JSON includes this evidence. Calibration checks stay separate from fish.</p>
+<p id="archiveStatus" role="status"></p>
+<div id="entries"></div></section>
+</main>
+</body></html>

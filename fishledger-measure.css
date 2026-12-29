@@ -141,12 +141,36 @@ body[data-task="fishvis"] #ctrl-fishvis[data-evidence-stage="length"] > :is(.swi
   border-radius: 4px;
 }
 body[data-task="fishvis"] #ctrl-fishvis[data-evidence-stage="weight"] [data-current-point] {
-  r: 7.5px;
+  r: 4.5px;
   stroke: var(--ink);
   stroke-width: 2px;
 }
 body[data-task="fishvis"] #fvExploreChart .chartLegend { font-size: var(--workbench-ui-size); }
 body[data-task="fishvis"] #fvExploreChart #fishvisPlot .chartText { font-size: var(--fv-axis-font, 16px); }
+#fvExploreChart #fishvisPlot { max-height: none; }
+#fvExploreChart {
+  --fv-study: #65e5d4;
+  --fv-prior: #bcbbf9;
+}
+#fvExploreChart .fvCurveLegend { margin-block: 6px 5px; column-gap: 12px; }
+#fvExploreChart .fvCurveControls { display: flex; flex-wrap: wrap; gap: 5px; margin-block: 6px 9px; }
+#fvExploreChart .fvCurveControls .miniBtn { min-height: 32px; }
+#fvExploreChart .fvCurveReadout { padding-block-start: 5px; border-top: 1px solid var(--line); column-gap: 12px; }
+#fvExploreChart :is(.fvCurveLegend, .fvCurveReadout) i { display: inline-block; margin: 0 6px 0 0; vertical-align: middle; }
+#fvExploreChart :is(.fvCurveLegend, .fvCurveReadout) b { color: var(--ink); font-weight: 650; font-variant-numeric: tabular-nums; }
+#fvExploreChart .fvCurveLegend b { white-space: nowrap; }
+#fvExploreChart :is(.fvStudyKey, .fvProjectKey) { width: 15px; border-top: 2px solid var(--fv-study); }
+#fvExploreChart .fvProjectKey { border-color: var(--fv-prior); border-top-style: dashed; }
+#fvExploreChart .fvWithheldKey { height: 11px; border-left: 2px dashed var(--overlay-withheld); }
+#fvExploreChart :is(.fvEstimateKey, .fvComparisonKey) { width: 8px; height: 8px; }
+#fvExploreChart .fvEstimateKey { border-radius: 50%; background: var(--overlay-available); }
+#fvExploreChart .fvComparisonKey { border: 1.5px solid var(--fv-study); rotate: 45deg; }
+#fishvisPlot .fvProjectBand { fill: var(--fv-prior); fill-opacity: .12; }
+#fishvisPlot :is(.fvStudyCurve, .fvProjectCurve, .fvStudyPoint, .fvWithheldLine) { fill: none; vector-effect: non-scaling-stroke; }
+#fishvisPlot .fvStudyCurve { stroke: var(--fv-study); stroke-width: 2.4px; }
+#fishvisPlot .fvProjectCurve { stroke: var(--fv-prior); stroke-width: 2px; stroke-dasharray: 4 3; }
+#fishvisPlot .fvStudyPoint { stroke: var(--fv-study); stroke-width: 1.7px; }
+#fishvisPlot .fvWithheldLine { stroke: var(--overlay-withheld); stroke-width: 1.3px; stroke-dasharray: 4 4; }
 body[data-task="fishvis"] #fvFrameTools { background: var(--sea-panel); border-top: 1px solid var(--line); }
 body[data-task="fishvis"] .batchBar { flex-wrap: wrap; }
 body[data-task="fishvis"] .fvBatchControls {
@@ -168,7 +192,6 @@ body[data-task="fishvis"] #fvCoverageStatus { margin: 0; }
   body[data-task="fishvis"] .fvMeasureChain .measureReadoutValue { font-size: clamp(1.125rem, 1vw, 1.5rem); }
 }
 @media (min-width: 1800px) and (min-height: 960px) {
-  body[data-task="fishvis"] #fvExploreChart #fishvisPlot { max-height: clamp(310px, 24vh, 380px); }
   body[data-task="fishvis"] #ctrl-fishvis :is(.switchCard b, .sliderField label, .sliderField output),
   body[data-task="fishvis"] #fvCalculation .equation { font-size: clamp(.9375rem, .7vw, 1rem); }
   body[data-task="fishvis"] #ctrl-fishvis .switchCard { padding: 10px 12px; }
@@ -180,7 +203,6 @@ body[data-task="fishvis"] #fvCoverageStatus { margin: 0; }
   body[data-task="fishvis"] #ctrl-fishvis .switchCard { padding-block: 5px; }
   body[data-task="fishvis"] .fvOffsetControl { padding-block-start: 5px; }
   body[data-task="fishvis"] #fvExploreChart > .chartPanel { padding: 8px; }
-  body[data-task="fishvis"] #fishvisPlot { max-height: clamp(140px, calc(100vh - 580px), 172px); }
   body[data-task="fishvis"] #fvGuideMessage { margin-top: 4px; padding-block: 6px; }
   body[data-task="fishvis"] :is(#fvGuideStatus, #fvGuideHintText) { line-height: 1.35; }
 }

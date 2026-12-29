@@ -244,7 +244,9 @@
     #uw-tl-details .readingBasis { color:var(--muted); }
     #uw-tl-details .readingBounds { color:var(--chart-warning);white-space:nowrap; }
   </style>
-  <link rel="stylesheet" href="./fishledger-ocean.css?v=research12" />
+  <link rel="stylesheet" href="./fishledger-ocean.css?v=study2" />
+<link rel="stylesheet" href="research-lwr.css?v=study2">
+<link rel="stylesheet" href="coefficients.css?v=study2">
 </head>
 <body class="uploadPage">
 <header class="topbar">
@@ -291,6 +293,7 @@
 
     <section>
       <h2 class="panelTitle">Your own file</h2>
+      <p class="helpText"><a href="multiview.html">3D scan with a phone</a> · One still fish and a printed marker card.</p>
       <label class="dropzone">
         <strong>Choose a photo or video</strong>
         <span>JPG, PNG, WebP, MP4 or WebM</span>
@@ -318,6 +321,7 @@
         <select id="uw-species" class="fieldControl" aria-describedby="uw-species-status" disabled>
           <option value="">Use the model’s suggestion</option>
         </select>
+        <button class="miniBtn" type="button" data-coefficients aria-haspopup="dialog">Compare species formulas</button>
         <p id="uw-species-status" class="helpText">Choose a fish after analysis.</p>
       </section>
 
@@ -445,6 +449,8 @@
 </div>
 
 <script src="lwr-data.js"></script>
+<script src="research-bins.js"></script>
+<script src="research-lwr.js?v=study2"></script>
 <script src="direct-weight-data.js"></script>
 <script src="fdwe-heads.js"></script>
 <script src="fishvis-heads.js"></script>
@@ -461,8 +467,9 @@
 <script src="prediction-interval.js"></script>
 <script src="capture-geometry.js"></script>
 <script src="upload-infer.js?v=chi8"></script>
-<script src="fishledger-charts.js?v=chi14"></script>
+<script src="fishledger-charts.js?v=study2"></script>
 <script src="upload-timeline-charts.js?v=chi13"></script>
-<script src="upload-workbench.js?v=chi14"></script>
+<script src="upload-workbench.js?v=study2"></script>
+<script src="coefficients.js?v=study2"></script>
 </body>
 </html>

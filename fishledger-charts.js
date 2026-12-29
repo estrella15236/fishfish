@@ -2,6 +2,7 @@
 (function () {
   "use strict";
   const W = 620, H = 228, L = 54, R = 600, T = 17, B = 185;
+  const scatterHeight = 275, scatterBottom = 232;
   const esc = value => String(value).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const number = (value, digits = 0) => Number(value).toFixed(digits);
   const spread = (min, max, i, count) => min + (max - min) * i / (count - 1);
@@ -81,18 +82,21 @@
   };
   function weightScatterLegend(intervals) {
     const keys = intervals ? ["covered", "outside", "unavailable", "rejected"] : ["estimated", "rejected"];
-    return keys.map(key => scatterMarks[key]).map(mark =>
+    const marks = keys.map(key => scatterMarks[key]).map(mark =>
       `<span><svg class="scatterLegendMark" viewBox="-8 -8 16 16" aria-hidden="true" style="color:var(--chart-${mark.color})">${mark.shape}</svg>${mark.label}</span>`).join("");
+    return marks + `<span><svg class="scatterLegendMark" viewBox="-8 -8 16 16" aria-hidden="true">
+      ${line(-6, 4, 6, -4, 'class="chartReference"')}</svg>Equal weights</span>`;
   }
   function drawWeightScatter(rows, selected, brushed, view, intervals, right) {
-    const x = scale(...view.x, L, right), y = scale(...view.y, B, T);
+    const x = scale(...view.x, L, right), y = scale(...view.y, scatterBottom, T);
     const low = Math.max(view.x[0], view.y[0]), high = Math.min(view.x[1], view.y[1]);
     const reference = high > low ? line(x(low), y(low), x(high), y(high), 'class="chartReference"') : "";
-    const raw = axes(x, y, weightTicks(view.x), weightTicks(view.y), "Weighed (g)", "Estimated (g)", right) + reference;
+    const raw = axes(x, y, weightTicks(view.x), weightTicks(view.y), "Weighed (g)", "Estimated (g)",
+      right, scatterBottom, scatterHeight) + reference;
     const points = [];
     const marks = rows.map(r => {
       if (r.actual < view.x[0] || r.actual > view.x[1]) return "";
-      const px = x(r.actual), py = r.accepted ? y(r.estimate) : B - 9;
+      const px = x(r.actual), py = r.accepted ? y(r.estimate) : scatterBottom - 9;
       const status = !r.accepted ? "rejected" : !intervals ? "estimated" : !r.interval ? "unavailable" : r.within ? "covered" : "outside";
       const mark = scatterMarks[status];
       const color = `var(--chart-${mark.color})`;
@@ -117,18 +121,17 @@
   }
 
   function mountWeightScatter(container, rows, { selected, brushed, viewState, intervals, onPoint, onGroup, onClearGroup, onView }) {
-    const maximum = Math.max(0, ...rows.flatMap(row => [row.actual, row.accepted ? row.estimate : 0,
-      intervals ? row.interval?.upper ?? 0 : 0]));
-    const rounded = Math.max(100, Math.ceil(maximum / 100) * 100);
-    // Take the shorter axis as the reference so the focus ring fits at either upper edge.
-    const markerFraction = 1 - 10 / (B - T);
-    const full = maximum > rounded * markerFraction
-      ? Math.ceil(maximum / markerFraction / 10) * 10
-      : rounded;
-    const home = { x: [0, full], y: [0, full] };
+    const weighedMax = Math.max(0, ...rows.map(row => row.actual));
+    const estimatedMax = Math.max(0, ...rows.filter(row => row.accepted).map(row =>
+      Math.max(row.estimate, intervals ? row.interval?.upper ?? 0 : 0)));
+    // Leave space for the focus ring at the upper edges, including the narrowest plot.
+    const markerFraction = 1 - 10 / Math.min(280 - (W + 12 - R) - L, scatterBottom - T);
+    const upperBound = (maximum, step) => Math.max(50, Math.ceil(maximum / markerFraction / step) * step);
+    const xMax = upperBound(weighedMax, 50), yMax = upperBound(estimatedMax, 25);
+    const home = { x: [0, xMax], y: [0, yMax] };
     container.innerHTML = svg("fdwePlot", "Measured and estimated fish weights",
-      `<defs><clipPath id="fdwePlotClip"><rect x="${L}" y="${T}" height="${B - T}"/></clipPath></defs>
-      <rect class="scatterHitArea" x="${L}" y="${T}" height="${B - T}" fill="transparent"/>
+      `<defs><clipPath id="fdwePlotClip"><rect x="${L}" y="${T}" height="${scatterBottom - T}"/></clipPath></defs>
+      <rect class="scatterHitArea" x="${L}" y="${T}" height="${scatterBottom - T}" fill="transparent"/>
       <g class="scatterContent"></g><rect class="chartBrush" hidden x="0" y="0" width="0" height="0"/>`);
     const plot = container.querySelector("#fdwePlot");
     plot.setAttribute("aria-describedby", "weightPlotHint");
@@ -139,7 +142,7 @@
     let right;
     let gesture = null, points = [], hovered = null;
     const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
-    const boundedRange = ([min, max]) => {
+    const boundedRange = ([min, max], full) => {
       const width = clamp(max - min, full / 32, full);
       const left = clamp((max + min - width) / 2, 0, full - width);
       return [left, left + width];
@@ -151,8 +154,8 @@
       onView(!viewState.viewport);
     }
     function draw(view) {
-      const next = { x: boundedRange(view.x), y: boundedRange(view.y) };
-      viewState.viewport = next.x[1] - next.x[0] === full && next.y[1] - next.y[0] === full ? null : next;
+      const next = { x: boundedRange(view.x, xMax), y: boundedRange(view.y, yMax) };
+      viewState.viewport = next.x[1] - next.x[0] === xMax && next.y[1] - next.y[0] === yMax ? null : next;
       const frame = drawWeightScatter(rows, selected, brushed, viewport(), intervals, right);
       points = frame.points;
       content.innerHTML = frame.markup;
@@ -168,7 +171,7 @@
       draw({ x: resized(view.x), y: resized(view.y) });
     }
     const mouse = e => new DOMPoint(e.clientX, e.clientY).matrixTransform(plot.getScreenCTM().inverse());
-    const inPlot = p => p.x >= L && p.x <= right && p.y >= T && p.y <= B;
+    const inPlot = p => p.x >= L && p.x <= right && p.y >= T && p.y <= scatterBottom;
     function nearestPoint(event) {
       const p = mouse(event);
       if (!inPlot(p)) return null;
@@ -190,13 +193,13 @@
       plot.toggleAttribute("data-over-point", Boolean(hovered));
     }
     function boxTo(p) {
-      const x = clamp(p.x, L, right), y = clamp(p.y, T, B);
+      const x = clamp(p.x, L, right), y = clamp(p.y, T, scatterBottom);
       return { x: Math.min(gesture.x, x), y: Math.min(gesture.y, y),
         width: Math.abs(x - gesture.x), height: Math.abs(y - gesture.y) };
     }
     function translate(view, dx, dy) {
       const shiftX = dx * (view.x[1] - view.x[0]) / (right - L);
-      const shiftY = dy * (view.y[1] - view.y[0]) / (B - T);
+      const shiftY = dy * (view.y[1] - view.y[0]) / (scatterBottom - T);
       draw({ x: view.x.map(v => v + shiftX), y: view.y.map(v => v + shiftY) });
     }
     function finishGesture() {
@@ -285,53 +288,88 @@
       const nextRight = width - (W + 12 - R);
       if (right === nextRight) return;
       right = nextRight;
-      plot.setAttribute("viewBox", `-12 0 ${width} ${H + 4}`);
+      plot.setAttribute("viewBox", `-12 0 ${width} ${scatterHeight + 4}`);
       plotRects.forEach(rect => rect.setAttribute("width", right - L));
       draw(viewport());
     }
     resize();
     return { setMode, zoom, reset, resize };
   }
-  function lengthWeight(species, active, records) {
-    const { minMm, maxMm, a, b } = species;
-    const left = 54, right = 296, top = 32, bottom = 149;
-    const weight = length => a * (length / 10) ** b;
-    const extent = active.scaleBounds || [active.baseline, active.length ?? active.baseline];
-    const min = Math.max(0, Math.floor(Math.min(minMm, ...extent) / 25) * 25 - 25);
-    const max = Math.ceil(Math.max(maxMm, ...extent) / 25) * 25 + 25;
-    const yMax = Math.ceil(weight(maxMm) / 40) * 40;
-    const x = scale(min, max, left, right), y = scale(0, yMax, bottom, top);
-    const xTicks = [min, Math.round((min + max) / 2), max];
-    const yTicks = [0, yMax / 2, yMax];
-    const path = (from, to) => Array.from({ length: 40 }, (_, i) => {
-      const v = spread(from, to, i, 40);
-      return `${x(v)},${y(weight(v))}`;
-    }).join(" ");
-    const band = `<rect data-reporting-range x="${x(minMm)}" y="${top}" width="${x(maxMm) - x(minMm)}" height="${bottom - top}" fill="var(--accent-light)"/>`;
-    const raw = yTicks.map(v => line(left, y(v), right, y(v), 'class="chartGrid"') +
-      text(left - 16, y(v), v, 'text-anchor="end" dominant-baseline="middle"')).join("") +
-      xTicks.map(v => text(x(v), bottom + 21, v, 'text-anchor="middle"')).join("") +
-      text(left, 21, "Estimated weight (g)") + text(right, bottom + 46, "Total length (mm)", 'text-anchor="end"') +
-      line(x(minMm), bottom, x(minMm), top, 'class="chartReference"') + line(x(maxMm), bottom, x(maxMm), top, 'class="chartReference"') +
-      `<polyline points="${path(minMm, maxMm)}" fill="none" stroke="var(--accent)" stroke-width="2.5"/>`;
-    const other = records.filter(r => r.length >= min && r.length <= max).map(r => {
-      const label = `${r.label || `Fish #${r.id}`}, ${number(r.length, 1)} mm, ${number(r.weight, 1)} g`;
-      return `<circle ${pointAttrs("fish", r.id, label)} cx="${x(r.length)}" cy="${y(r.weight)}" r="4" fill="var(--card)" stroke="var(--accent)" stroke-width="2">${title(label)}</circle>`;
+  function lengthWeight(project, study, active, records, focusLengths, full) {
+    const left = 52, right = 337, top = 27, bottom = 210;
+    const weight = (curve, length) => curve.a * (length / 10) ** curve.b;
+    const axisStep = (span, intervals) => {
+      const target = Math.max(span, 1) / intervals;
+      const magnitude = 10 ** Math.floor(Math.log10(target));
+      return [1, 2, 2.5, 5, 10].find(factor => factor * magnitude >= target) * magnitude;
+    };
+    const lengthWindow = full ? [project.minMm, project.maxMm, study?.minMm, study?.maxMm] : focusLengths;
+    const lengths = [...lengthWindow, ...active.scaleBounds, active.length, ...records.map(record => record.length)].filter(Number.isFinite);
+    const low = Math.min(...lengths), high = Math.max(...lengths);
+    const xStep = axisStep(high - low, 4);
+    const min = Math.max(0, Math.floor((low - xStep * .08) / xStep) * xStep);
+    const max = Math.ceil((high + xStep * .08) / xStep) * xStep;
+    const visible = curve => [Math.max(min, curve.minMm), Math.min(max, curve.maxMm)];
+    const curveWeights = [project, study].filter(Boolean).flatMap(curve => {
+      const [from, to] = visible(curve);
+      return from <= to ? [weight(curve, from), weight(curve, to)] : [];
+    });
+    const weights = [...curveWeights, active.weight, active.studyWeight, active.baselineWeight,
+      ...records.map(record => record.weight)].filter(Number.isFinite);
+    const weightLow = !full && weights.length ? Math.min(...weights) : 0;
+    const weightHigh = weights.length ? Math.max(...weights) : 1;
+    const yStep = axisStep(weightHigh - weightLow, 5);
+    const yMin = Math.max(0, Math.floor((weightLow - yStep * .12) / yStep) * yStep);
+    const yMax = Math.ceil((weightHigh + yStep * .12) / yStep) * yStep;
+    const x = scale(min, max, left, right), y = scale(yMin, yMax, bottom, top);
+    const ticks = (start, end, step) => Array.from({ length: Math.round((end - start) / step) + 1 }, (_, i) => start + step * i);
+    const tickText = new Intl.NumberFormat("en-US").format;
+    const grid = ticks(yMin, yMax, yStep).map(value => line(left, y(value), right, y(value), 'class="chartGrid"') +
+      text(left - 10, y(value), tickText(value), 'text-anchor="end" dominant-baseline="middle"')).join("") +
+      ticks(min, max, xStep).map(value => text(x(value), bottom + 21, tickText(value), 'text-anchor="middle"')).join("") +
+      text(left, 12, "Estimated weight (g)") +
+      text(right, bottom + 41, "Total length (mm)", 'text-anchor="end"');
+    const [projectStart, projectEnd] = visible(project);
+    const band = projectStart >= projectEnd ? "" : `<rect data-reporting-range class="fvProjectBand" x="${x(projectStart)}" y="${top}"
+      width="${x(projectEnd) - x(projectStart)}" height="${bottom - top}"/>`;
+    const curveLine = (curve, type, label) => {
+      const [from, to] = visible(curve);
+      if (from >= to) return "";
+      const points = Array.from({ length: 60 }, (_, i) => {
+        const length = spread(from, to, i, 60);
+        return `${x(length).toFixed(2)},${y(weight(curve, length)).toFixed(2)}`;
+      }).join(" ");
+      return `<polyline data-${type}-curve class="fv${type === "study" ? "Study" : "Project"}Curve" points="${points}">${title(label)}</polyline>`;
+    };
+    const projectLabel = `FishVIS reporting window, ${project.minMm}–${project.maxMm} mm`;
+    const studyLabel = study && `Cefas study curve, ${study.minMm}–${study.maxMm} mm`;
+    const curves = (study ? curveLine(study, "study", studyLabel) : "") + curveLine(project, "project", projectLabel);
+    const other = records.map(record => {
+      const label = `${record.label}, ${number(record.length, 1)} mm, FishVIS estimate ${number(record.weight, 1)} g`;
+      return `<circle ${pointAttrs("fish", record.id, label)} cx="${x(record.length)}" cy="${y(record.weight)}" r="3.2"
+        fill="var(--card)" stroke="var(--chart-neutral)" stroke-width="1.4">${title(label)}</circle>`;
     }).join("");
-    const baseline = active.baselineWeight != null
-      ? `<circle data-baseline-point cx="${x(active.baseline)}" cy="${y(active.baselineWeight)}" r="5" fill="var(--card)" stroke="var(--chart-neutral)" stroke-width="2"><title>Baseline estimate at saved scale</title></circle>`
-      : "";
-    let mark = "";
-    if (active.length != null) {
-      const px = x(active.length), label = `${active.label || `Fish #${active.id}`}, ${number(active.length, 1)} mm`;
-      mark = active.weight != null
-        ? `<circle ${pointAttrs("fish", active.id, label + `, ${number(active.weight, 1)} g`)} data-current-point aria-pressed="true" cx="${px}" cy="${y(active.weight)}" r="6" fill="var(--overlay-available)" stroke="var(--card)" stroke-width="2">${title(label + `, ${number(active.weight, 1)} g`)}</circle>`
-        : `<g data-withheld-length>${title(label + ", weight withheld")}
-          ${line(px, bottom, px, top, 'stroke="var(--overlay-withheld)" stroke-dasharray="5 4" stroke-width="2"')}
-          <path d="M ${px - 5} ${bottom - 1} L ${px} ${bottom - 9} L ${px + 5} ${bottom - 1} Z" fill="var(--overlay-withheld)"/>
-        </g>`;
-    }
-    return `<svg id="fishvisPlot" viewBox="0 0 320 200" aria-label="Length–weight curve with supported lengths shaded">${band + raw + baseline + other + mark}</svg>`;
+    const baseline = active.baselineWeight == null ? "" :
+      `<circle data-baseline-point cx="${x(active.baseline)}" cy="${y(active.baselineWeight)}" r="4.5"
+        fill="var(--card)" stroke="var(--chart-neutral)" stroke-width="1.6">${title(`FishVIS estimate at saved scale, ${number(active.baselineWeight, 1)} g`)}</circle>`;
+    const lenLabel = active.length == null ? "Physical length unavailable" : `${number(active.length, 1)} mm${active.simulated ? " at simulated scale" : ""}`;
+    const estimateLabel = active.weight == null ? "FishVIS estimate withheld" :
+      `${active.simulated ? "Simulated estimate" : "FishVIS estimate"} ${number(active.weight, 1)} g`;
+    const comparisonLabel = active.studyWeight == null ? "Study comparison unavailable" : `Study comparison ${number(active.studyWeight, 1)} g`;
+    const label = `${active.label}, ${lenLabel}, ${estimateLabel}`;
+    const px = x(active.length);
+    const mark = active.length == null ? "" : active.weight == null
+      ? `<g data-withheld-length>${title(label)}${line(px, bottom, px, top, 'class="fvWithheldLine"')}
+        <path d="M ${px - 4} ${bottom - 1} L ${px} ${bottom - 7} L ${px + 4} ${bottom - 1} Z" fill="var(--overlay-withheld)"/></g>`
+      : `<circle ${pointAttrs("fish", active.id, label)} data-current-point aria-pressed="true" cx="${px}" cy="${y(active.weight)}" r="4.5"
+        fill="var(--overlay-available)" stroke="var(--card)" stroke-width="1.5">${title(label)}</circle>`;
+    const py = y(active.studyWeight), diamondRadius = 8;
+    const comparison = active.studyWeight == null || active.length == null ? "" :
+      `<path data-study-point class="fvStudyPoint" d="M ${px} ${py - diamondRadius} L ${px + diamondRadius} ${py}
+        L ${px} ${py + diamondRadius} L ${px - diamondRadius} ${py} Z">${title(comparisonLabel)}</path>`;
+    const description = [full ? "Full curve view" : "Zoomed to fish records", studyLabel, projectLabel, label, study && comparisonLabel].filter(Boolean).join(". ");
+    return `<svg id="fishvisPlot" viewBox="0 0 360 258" role="group" data-view="${full ? "full" : "records"}"
+      data-domain="${[min, max, yMin, yMax].join(',')}" aria-label="${esc(description)}">${band + grid + curves + other + baseline + mark + comparison}</svg>`;
   }
   function countWindowMarks(frames, duration, windows, x, y) {
     const width = duration / windows;

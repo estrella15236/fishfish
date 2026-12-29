@@ -1051,6 +1051,18 @@
     else selectFish(index, null, { reveal: false });
   });
 
+  // The Upload pipeline has its own eligibility policy. A study comparison
+  // never changes its weight, confidence interval or subtotals.
+  function uploadStudy(e) {
+    const length = e.length;
+    if (!window.ResearchLWR || !e.speciesDecision?.accepted || length?.definition !== "TL" ||
+        length.status !== "valid" || !(length.mm > 0) || e.detectionValid === false ||
+        e.identityStatus !== "confirmed" || e.mass?.status === "blocked") return null;
+    const result = window.ResearchLWR.evaluate({ mode: "upload", species: e.species?.scientificName,
+      lengthMm: length.mm, scale: true, quality: true, accepted: true });
+    return result.referenceG == null ? null : result;
+  }
+
   function renderGate() {
     const d = current(), body = $("#uw-gate"), badge = $("#uw-gate-badge");
     if (!d) {
@@ -1100,6 +1112,8 @@
     body.innerHTML = issues.length
       ? '<ul class="qualityIssues">' + issues.map(issue => `<li><strong>${esc(issue.text)}</strong><br>${esc(issue.effect)}${issue.action ? "<br>" + esc(issue.action) : ""}</li>`).join("") + "</ul>"
       : S.countOnly ? "<p>No detector score issues flagged. This clip supports counting.</p>" : "<p>No issues flagged for this sighting.</p>";
+    const study = !S.countOnly && !d._blocked && uploadStudy(res);
+    if (study) body.insertAdjacentHTML("beforeend", window.ResearchLWR.html(study));
   }
 
   function computeSummaryFromResults(results, frames, allowSingleTotal = false, opts = {}) {
@@ -2459,6 +2473,7 @@
           lengthSource: e.length ? e.length.source : "none",
           modelId: m.modelVersion || null,
           scaleQuality: e.length ? e.length.status : "unavailable",
+          studyComparison: uploadStudy(e),
           weightG: m.g != null ? m.g : null,
           weightMethod: m.method || "none",
           coefficientSource: m.lw ? m.lw.src : null,
@@ -2527,6 +2542,7 @@
   function toCSV() {
     const rows = [["entity_id", "scientific_name", "species_decision", "species_score", "species_source", "species_reason", "detection_valid", "identity_status", "length_mm", "length_definition", "length_status", "calibration_revision", "mass_g", "mass_status", "mass_method", "mass_lo90", "mass_hi90", "interval_method", "interval_coverage", "reasons", "best_frame_time", "valid_frame_times", "rejected_frames", "profile_id", "time_offset_s", "superseded_by", "length_px", "scale_source"]];
     rows[0].push("observed_length_min_mm", "observed_length_max_mm", "observed_length_frame_times_mm", "observed_length_min_px", "observed_length_max_px", "observed_length_frame_times_px");
+    rows[0].push("study_comparison_g", "study_formula", "study_min_mm", "study_max_mm");
     for (const {result: e, track} of resultsForExport()) {
       const dec = e.speciesDecision || {};
       const ev = e.evidence || {};
@@ -2538,6 +2554,8 @@
         const range = observedLengthRange(e, track, unit);
         row.push(range?.min ?? "", range?.max ?? "", range?.frameTimesSec.join("|") ?? "");
       }
+      const study = uploadStudy(e);
+      row.push(study?.referenceG ?? "", study?.studyFormula.id ?? "", ...(study?.studyFormula.rangeMm ?? ["",""]));
     }
     const s = S.summary || {};
     rows.push([]); rows.push(["summary_observed", s.observedEntityCount, "confirmed", s.confirmedIdentityCount, "valid", s.validWeightCount, "experimental", s.experimentalWeightCount, "pending", s.pendingWeightCount, "excluded_tracklets", s.excludedTrackletCount, "valid_subtotal_g", s.validSubtotalG, "experimental_subtotal_g", s.experimentalSubtotalG, "complete_total_g", s.completeTotalG, "coverage", s.observedWeightCoverage, "complete_reasons", (s.completeReasons || []).join("|")]);

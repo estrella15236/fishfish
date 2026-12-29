@@ -21,6 +21,7 @@
 
   const SCHEMA_VERSION = "fishledger-record-v2";
   const FDWE_FIELDS = ["fdwe_pairing", "fdwe_predicted_species", "fdwe_reference_species", "fdwe_candidate_g", "fdwe_error_g"];
+  const MEASURE_FIELDS = ["reporting_tier", "study_comparison_g", "length_weight_research", "measurement_review"];
   const FIELDS = [
     // identity
     "schema_version", "run_id", "snapshot_id", "scene", "observation_id", "entity_id", "reference_id",
@@ -101,7 +102,13 @@
         ...(status !== "accepted" && Array.isArray(o.auditReasons) ? o.auditReasons : [])])],
       reference_value: o.referenceValue != null ? o.referenceValue : (ctx.reference_value == null ? null : ctx.reference_value),
       reference_unit: o.referenceUnit != null ? o.referenceUnit : (ctx.reference_unit == null ? null : ctx.reference_unit),
-      reference_provenance: o.referenceProvenance != null ? o.referenceProvenance : (ctx.reference_provenance == null ? null : ctx.reference_provenance)
+      reference_provenance: o.referenceProvenance != null ? o.referenceProvenance : (ctx.reference_provenance == null ? null : ctx.reference_provenance),
+      ...(o.measurementReview ? { measurement_review: o.measurementReview } : {}),
+      ...(o.weightResearch ? {
+        reporting_tier: o.weightResearch.reportingTier || o.weightResearch.tier,
+        study_comparison_g: o.weightResearch.referenceG,
+        length_weight_research: o.weightResearch
+      } : {})
     };
   }
 
@@ -226,7 +233,9 @@
 
   function exportCSV(snapshot, filters) {
     const records = visibleRows(snapshot, filters);
-    const fields = snapshot.scene === "FDWE" || records.some(record => record.scene === "FDWE") ? [...FIELDS, ...FDWE_FIELDS] : FIELDS;
+    const fields = [...FIELDS];
+    if (snapshot.scene === "FDWE" || records.some(record => record.scene === "FDWE")) fields.push(...FDWE_FIELDS);
+    if (snapshot.scene === "FishVIS" || records.some(record => record.scene === "FishVIS")) fields.push(...MEASURE_FIELDS);
     const lines = [fields.join(",")];
     for (const r of records) lines.push(fields.map(f => csvCell(r[f])).join(","));
     return "﻿" + lines.join("\n");
